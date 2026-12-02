@@ -26,11 +26,15 @@ image = (modal.Image.from_registry(HALO_IMAGE).entrypoint([]).env({"HF_HOME": f"
 volume = modal.Volume.from_name("halo-runs", version=2)
 
 
-@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, timeout=20 * 60, retries=0)
-def run_eval(data: str, seed: int, adapter: str, name: str) -> dict:
+@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, timeout=25 * 60, retries=0)
+def run_eval(data: str, seed: int, adapter: str, name: str, two_pass: bool = False, sizes: str = "") -> dict:
     command = ["python", "-m", "scenespec.eval", "--data", data, "--seed", str(seed), "--bootstrap_mujoco", "--out", f"/tmp/{name}_rows.json"]
     if adapter:
         command += ["--adapter", adapter]
+    if two_pass:
+        command += ["--two_pass"]
+    if sizes:
+        command += ["--sizes", sizes]
     start = time.time()
     done = subprocess.run(command, cwd="/checkout", capture_output=True, text=True)
     lines = done.stdout.strip().splitlines()
@@ -43,8 +47,8 @@ def run_eval(data: str, seed: int, adapter: str, name: str) -> dict:
 
 
 @app.local_entrypoint()
-def main(data: str, name: str, seed: int = 0, adapter: str = ""):
+def main(data: str, name: str, seed: int = 0, adapter: str = "", two_pass: bool = False, sizes: str = ""):
     if "test_v0" in data:
         raise SystemExit("the frozen test set is not scored from here")
-    call = run_eval.spawn(data, seed, adapter, name)
+    call = run_eval.spawn(data, seed, adapter, name, two_pass, sizes)
     print(f"spawned {call.object_id}; collect with: modal volume get halo-runs results/{name}.json scenespec/results/{name}.json")

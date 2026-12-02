@@ -122,7 +122,7 @@ def main():
     results = score_tasks(tasks, "greedy", sizes, generated=answers, sim=sim)
     summary = summarize(results, "greedy", note, False)
     if args.out:
-        Path(args.out).write_text(json.dumps(dict(summary=summary, results=results), indent=1) + "\n")
+        Path(args.out).write_text(json.dumps(dict(summary=summary, results=results, outputs=answers), indent=1) + "\n")
     rates = summary["rates"]
     print(json.dumps(dict(metric="pass_rate_percent", value=rates["all"]["percent"], stages=stages, stage3=note, seed=args.seed, decoding="greedy, one try", passes=2 if args.two_pass else 1,
                           model="saved answers: " + args.answers if args.answers else args.model, adapter=args.adapter or None, data=args.data, tasks=len(tasks), scored=summary["scored"],

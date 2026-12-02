@@ -305,3 +305,18 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
 - Wall time inside the function: 61.4 s (generation 23.4 s). The model loaded from a warm volume cache.
 - Cost: not read. Estimate: about 0.20 dollars. Estimated balance about 5.80 dollars.
 - Result: `scenespec/results/gemma_base_hints_v0.json`. Analysis in GEMMA_LOG.md.
+
+### 2026-12-02, 16:48 to 17:14 CST: v4, the two-pass size-hint run (cap 3.50 dollars for all of it)
+
+- Started by Claude Code on the participant's go; the 3-dollar line was lifted for this run. Estimates at 0.002
+  dollars per H200 second in the function plus container starts; none is a dashboard reading.
+  1. `gemma-infer-v0`, revised hint question on the 307 check tasks: 60.7 s. Estimate before 0.20 (cap 0.25),
+     after about 0.18.
+  2. `gemma-infer-v0`, hints for 1,718 training tasks and 257 dev tasks: 134.9 s. Estimate before 0.45, after
+     about 0.33.
+  3. `gemma-sft` v4, 4,316 rows, 2 epochs: 757.1 s, peak 56,278 MiB. Estimate before 1.80, after about 1.60.
+  4. `scenespec-eval-gpu`, v4 two-pass on 257 tasks: 402.8 s. Estimate before 0.65, after about 0.85.
+  5. `hf-backup` for v4 (CPU): about 0.01.
+- Estimated total about 2.97 dollars, under the 3.50 cap. Estimated balance about 2.80 dollars from the 5.98 read
+  at 16:20 minus the 0.20 for the first hint run. The dashboard is the truth.
+- Problems: none. All runs detached, results collected from the volume.

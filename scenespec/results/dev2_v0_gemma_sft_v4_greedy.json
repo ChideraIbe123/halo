@@ -1,0 +1,5223 @@
+{
+ "summary": {
+  "method": "greedy",
+  "tasks": 75,
+  "unsupported": {},
+  "scored": 75,
+  "stage3_ran": true,
+  "stage3_note": "local mujoco",
+  "stage1": 72,
+  "stage2": 47,
+  "stage3": 47,
+  "passed": 47,
+  "by_group": {
+   "unseen_object": {
+    "scored": 75,
+    "stage2": 47,
+    "passed": 47
+   }
+  },
+  "headline": {
+   "unseen_object": {
+    "scored": 73,
+    "passed": 46
+   }
+  },
+  "rates": {
+   "all": {
+    "passed": 47,
+    "scored": 75,
+    "percent": 62.7,
+    "interval95": [
+     51.4,
+     72.7
+    ]
+   },
+   "unseen_object": {
+    "passed": 47,
+    "scored": 75,
+    "percent": 62.7,
+    "interval95": [
+     51.4,
+     72.7
+    ]
+   }
+  },
+  "failure_causes": {
+   "all": {
+    "size": 18,
+    "fit": 7,
+    "json": 3,
+    "overlap": 1
+   },
+   "unseen_object": {
+    "size": 18,
+    "fit": 7,
+    "json": 3,
+    "overlap": 1
+   }
+  },
+  "stage2_checks": {
+   "kind_matches_relation": {
+    "True": 72
+   },
+   "graspable_width": {
+    "True": 72
+   },
+   "object_fits_target": {
+    "False": 7,
+    "True": 65
+   },
+   "not_in_goal_at_start": {
+    "True": 71,
+    "False": 1
+   },
+   "object_size_plausible": {
+    "True": 58,
+    "False": 14
+   },
+   "target_size_plausible": {
+    "True": 67,
+    "False": 5
+   }
+  },
+  "stage4": {
+   "rates": {
+    "all": {
+     "passed": 44,
+     "scored": 75,
+     "percent": 58.7,
+     "interval95": [
+      47.4,
+      69.1
+     ]
+    },
+    "unseen_object": {
+     "passed": 44,
+     "scored": 75,
+     "percent": 58.7,
+     "interval95": [
+      47.4,
+      69.1
+     ]
+    }
+   },
+   "tasks_without_a_stage4_verdict": 0,
+   "failed_checks": {
+    "object_lifted": 3,
+    "object_carried": 3,
+    "goal_reached": 3
+   },
+   "passed_stage3_but_not_stage4": 3
+  }
+ },
+ "results": [
+  {
+   "id": "dev2_v0_avocado_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "place the avocado in the white cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.05], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.1, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_fits_target",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": false,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "fit"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.05,
+     0.05,
+     0.07
+    ],
+    "object_reference_low": [
+     0.05,
+     0.05,
+     0.07
+    ],
+    "object_reference_high": [
+     0.08,
+     0.085,
+     0.13
+    ],
+    "target_half_m": 0.045,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_avocado_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the avocado into the pen",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.06, 0.05], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.012, \"height_m\": 0.14, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "checks": {},
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "out_of_bounds: target.half_m=0.012 not in [0.03, 0.15]",
+   "causes": [
+    "json"
+   ],
+   "against_reference": null
+  },
+  {
+   "id": "dev2_v0_avocado_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the avocado and put it in the white basket",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.105, 0.07, 0.065], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.1, \"xy_m\": [0.58, 0.14]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.065,
+     0.07,
+     0.105
+    ],
+    "object_reference_low": [
+     0.05,
+     0.05,
+     0.07
+    ],
+    "object_reference_high": [
+     0.08,
+     0.085,
+     0.13
+    ],
+    "target_half_m": 0.11,
+    "target_half_reference": [
+     0.06,
+     0.2
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.08,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_avocado_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the avocado on the tray",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.105, 0.07, 0.065], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.13, \"height_m\": 0.02, \"xy_m\": [0.55, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.065,
+     0.07,
+     0.105
+    ],
+    "object_reference_low": [
+     0.05,
+     0.05,
+     0.07
+    ],
+    "object_reference_high": [
+     0.08,
+     0.085,
+     0.13
+    ],
+    "target_half_m": 0.13,
+    "target_half_reference": [
+     0.09,
+     0.25
+    ],
+    "target_height_m": 0.02,
+    "target_height_reference": [
+     0.02,
+     0.06
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_avocado_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the avocado inside the clear lunchbox on the right",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.105, 0.07, 0.065], \"xy_m\": [0.45, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.085, \"height_m\": 0.085, \"xy_m\": [0.55, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.065,
+     0.07,
+     0.105
+    ],
+    "object_reference_low": [
+     0.05,
+     0.05,
+     0.07
+    ],
+    "object_reference_high": [
+     0.08,
+     0.085,
+     0.13
+    ],
+    "target_half_m": 0.085,
+    "target_half_reference": [
+     0.06,
+     0.13
+    ],
+    "target_height_m": 0.085,
+    "target_height_reference": [
+     0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_battery_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the battery and place it inside the shoe box",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.025, 0.025], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.09, \"xy_m\": [0.56, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.025,
+     0.065
+    ],
+    "object_reference_low": [
+     0.01,
+     0.01,
+     0.044
+    ],
+    "object_reference_high": [
+     0.035,
+     0.035,
+     0.062
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.09,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_battery_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the battery on top of the black bin",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.025, 0.025], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.25, \"xy_m\": [0.55, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.025,
+     0.065
+    ],
+    "object_reference_low": [
+     0.01,
+     0.01,
+     0.044
+    ],
+    "object_reference_high": [
+     0.035,
+     0.035,
+     0.062
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.075,
+     0.2
+    ],
+    "target_height_m": 0.25,
+    "target_height_reference": [
+     0.1,
+     0.25
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_battery_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the battery inside the flask",
+   "unsupported": null,
+   "headline": false,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.014, 0.014, 0.04], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.16, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.014,
+     0.014,
+     0.04
+    ],
+    "object_reference_low": [
+     0.01,
+     0.01,
+     0.044
+    ],
+    "object_reference_high": [
+     0.035,
+     0.035,
+     0.062
+    ],
+    "target_half_m": 0.035,
+    "target_half_reference": [
+     0.0125,
+     0.05
+    ],
+    "target_height_m": 0.16,
+    "target_height_reference": [
+     0.12,
+     0.3
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_battery_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the battery in the blue bowl",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.025, 0.025], \"xy_m\": [0.42, -0.14], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.055, \"xy_m\": [0.56, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.025,
+     0.065
+    ],
+    "object_reference_low": [
+     0.01,
+     0.01,
+     0.044
+    ],
+    "object_reference_high": [
+     0.035,
+     0.035,
+     0.062
+    ],
+    "target_half_m": 0.075,
+    "target_half_reference": [
+     0.05,
+     0.15
+    ],
+    "target_height_m": 0.055,
+    "target_height_reference": [
+     0.04,
+     0.12
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_battery_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the battery on the container",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.025, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.08, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.025,
+     0.065
+    ],
+    "object_reference_low": [
+     0.01,
+     0.01,
+     0.044
+    ],
+    "object_reference_high": [
+     0.035,
+     0.035,
+     0.062
+    ],
+    "target_half_m": 0.06,
+    "target_half_reference": [
+     0.04,
+     0.125
+    ],
+    "target_height_m": 0.08,
+    "target_height_reference": [
+     0.04,
+     0.15
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_crayon_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the crayon in the crayon box",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.008, 0.008, 0.08], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.09, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible,target_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": false
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.008,
+     0.008,
+     0.08
+    ],
+    "object_reference_low": [
+     0.007,
+     0.007,
+     0.085
+    ],
+    "object_reference_high": [
+     0.014,
+     0.014,
+     0.12
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.09,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_crayon_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "place the crayon inside the clear cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.008, 0.008, 0.08], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.008,
+     0.008,
+     0.08
+    ],
+    "object_reference_low": [
+     0.007,
+     0.007,
+     0.085
+    ],
+    "object_reference_high": [
+     0.014,
+     0.014,
+     0.12
+    ],
+    "target_half_m": 0.035,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_crayon_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the green crayon in the box",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.089, 0.008, 0.008], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": false,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": false,
+    "object_carried": false,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.008,
+     0.008,
+     0.089
+    ],
+    "object_reference_low": [
+     0.007,
+     0.007,
+     0.085
+    ],
+    "object_reference_high": [
+     0.014,
+     0.014,
+     0.12
+    ],
+    "target_half_m": 0.06,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.05,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_crayon_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the crayon inside the silver pot",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.085, 0.009, 0.009], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.11, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": false,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": false,
+    "object_carried": false,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.009,
+     0.009,
+     0.085
+    ],
+    "object_reference_low": [
+     0.007,
+     0.007,
+     0.085
+    ],
+    "object_reference_high": [
+     0.014,
+     0.014,
+     0.12
+    ],
+    "target_half_m": 0.09,
+    "target_half_reference": [
+     0.06,
+     0.2
+    ],
+    "target_height_m": 0.11,
+    "target_height_reference": [
+     0.06,
+     0.18
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_crayon_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the crayon into the box",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.008, 0.008], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": false,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": false,
+    "object_carried": false,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.008,
+     0.008,
+     0.09
+    ],
+    "object_reference_low": [
+     0.007,
+     0.007,
+     0.085
+    ],
+    "object_reference_high": [
+     0.014,
+     0.014,
+     0.12
+    ],
+    "target_half_m": 0.06,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.05,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_cutter_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the heart shaped cookie cutter and put it in the clear lunch box",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.015], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.07,
+     0.08
+    ],
+    "object_reference_low": [
+     0.012,
+     0.05,
+     0.06
+    ],
+    "object_reference_high": [
+     0.03,
+     0.1,
+     0.13
+    ],
+    "target_half_m": 0.08,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_cutter_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the cookie cutter on the counter and put it on the gray basket on the left",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.015], \"xy_m\": [0.5, 0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.13, \"xy_m\": [0.5, -0.16]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.07,
+     0.07
+    ],
+    "object_reference_low": [
+     0.012,
+     0.05,
+     0.06
+    ],
+    "object_reference_high": [
+     0.03,
+     0.1,
+     0.13
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.06,
+     0.2
+    ],
+    "target_height_m": 0.13,
+    "target_height_reference": [
+     0.08,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_cutter_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the cookie cutter into the cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.095, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_fits_target",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": false,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "fit"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.065,
+     0.065
+    ],
+    "object_reference_low": [
+     0.012,
+     0.05,
+     0.06
+    ],
+    "object_reference_high": [
+     0.03,
+     0.1,
+     0.13
+    ],
+    "target_half_m": 0.045,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.095,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_cutter_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put one cutter on the wooden tray",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.035, 0.018], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.025, \"xy_m\": [0.55, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.018,
+     0.035,
+     0.16
+    ],
+    "object_reference_low": [
+     0.012,
+     0.05,
+     0.06
+    ],
+    "object_reference_high": [
+     0.03,
+     0.1,
+     0.13
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.09,
+     0.25
+    ],
+    "target_height_m": 0.025,
+    "target_height_reference": [
+     0.02,
+     0.06
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_cutter_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the cookie cutter on the black box on the table",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.015], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.07,
+     0.07
+    ],
+    "object_reference_low": [
+     0.012,
+     0.05,
+     0.06
+    ],
+    "object_reference_high": [
+     0.03,
+     0.1,
+     0.13
+    ],
+    "target_half_m": 0.06,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.05,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eggplant_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the eggplant on the counter and put it on the gray basket on the left",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.07, 0.065], \"xy_m\": [0.5, 0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.13, \"xy_m\": [0.5, -0.16]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:not_in_goal_at_start",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": false,
+    "object_size_plausible": true,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "overlap"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.065,
+     0.07,
+     0.19
+    ],
+    "object_reference_low": [
+     0.035,
+     0.035,
+     0.1
+    ],
+    "object_reference_high": [
+     0.09,
+     0.09,
+     0.25
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.06,
+     0.2
+    ],
+    "target_height_m": 0.13,
+    "target_height_reference": [
+     0.08,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eggplant_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the eggplant inside the green block",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.065, 0.06], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": false
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.065,
+     0.15
+    ],
+    "object_reference_low": [
+     0.035,
+     0.035,
+     0.1
+    ],
+    "object_reference_high": [
+     0.09,
+     0.09,
+     0.25
+    ],
+    "target_half_m": 0.1,
+    "target_half_reference": [
+     0.0125,
+     0.04
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.018,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eggplant_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the eggplant inside the silver pot",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.07, 0.07], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.14, \"xy_m\": [0.58, 0.14]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.07,
+     0.07,
+     0.19
+    ],
+    "object_reference_low": [
+     0.035,
+     0.035,
+     0.1
+    ],
+    "object_reference_high": [
+     0.09,
+     0.09,
+     0.25
+    ],
+    "target_half_m": 0.13,
+    "target_half_reference": [
+     0.06,
+     0.2
+    ],
+    "target_height_m": 0.14,
+    "target_height_reference": [
+     0.06,
+     0.18
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eggplant_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the eggplant on the green block",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.065, 0.06], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.05, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.065,
+     0.18
+    ],
+    "object_reference_low": [
+     0.035,
+     0.035,
+     0.1
+    ],
+    "object_reference_high": [
+     0.09,
+     0.09,
+     0.25
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.0125,
+     0.04
+    ],
+    "target_height_m": 0.05,
+    "target_height_reference": [
+     0.018,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eggplant_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the eggplant on the lunchbox",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.07, 0.07], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.07, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.07,
+     0.07,
+     0.19
+    ],
+    "object_reference_low": [
+     0.035,
+     0.035,
+     0.1
+    ],
+    "object_reference_high": [
+     0.09,
+     0.09,
+     0.25
+    ],
+    "target_half_m": 0.11,
+    "target_half_reference": [
+     0.06,
+     0.13
+    ],
+    "target_height_m": 0.07,
+    "target_height_reference": [
+     0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eraser_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the eraser inside the box",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.012], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.012,
+     0.02,
+     0.05
+    ],
+    "object_reference_low": [
+     0.008,
+     0.015,
+     0.035
+    ],
+    "object_reference_high": [
+     0.045,
+     0.065,
+     0.15
+    ],
+    "target_half_m": 0.05,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.05,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eraser_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put one eraser inside the tray",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.012], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.025, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.012,
+     0.02,
+     0.05
+    ],
+    "object_reference_low": [
+     0.008,
+     0.015,
+     0.035
+    ],
+    "object_reference_high": [
+     0.045,
+     0.065,
+     0.15
+    ],
+    "target_half_m": 0.1,
+    "target_half_reference": [
+     0.09,
+     0.25
+    ],
+    "target_height_m": 0.025,
+    "target_height_reference": [
+     0.02,
+     0.06
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eraser_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the eraser in the pan",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.012], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.045, \"xy_m\": [0.55, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.012,
+     0.02,
+     0.05
+    ],
+    "object_reference_low": [
+     0.008,
+     0.015,
+     0.035
+    ],
+    "object_reference_high": [
+     0.045,
+     0.065,
+     0.15
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.08,
+     0.25
+    ],
+    "target_height_m": 0.045,
+    "target_height_reference": [
+     0.04,
+     0.07
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eraser_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the eraser on the white box",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.012], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.012,
+     0.02,
+     0.05
+    ],
+    "object_reference_low": [
+     0.008,
+     0.015,
+     0.035
+    ],
+    "object_reference_high": [
+     0.045,
+     0.065,
+     0.15
+    ],
+    "target_half_m": 0.06,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.05,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_eraser_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick the eraser and put it on the plate",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.012], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.012,
+     0.02,
+     0.05
+    ],
+    "object_reference_low": [
+     0.008,
+     0.015,
+     0.035
+    ],
+    "object_reference_high": [
+     0.045,
+     0.065,
+     0.15
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.075,
+     0.14
+    ],
+    "target_height_m": 0.02,
+    "target_height_reference": [
+     0.015,
+     0.03
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_lighter_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the lighter on top of the black bin",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.022, 0.015], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.25, \"xy_m\": [0.56, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.022,
+     0.065
+    ],
+    "object_reference_low": [
+     0.01,
+     0.022,
+     0.055
+    ],
+    "object_reference_high": [
+     0.016,
+     0.04,
+     0.085
+    ],
+    "target_half_m": 0.11,
+    "target_half_reference": [
+     0.075,
+     0.2
+    ],
+    "target_height_m": 0.25,
+    "target_height_reference": [
+     0.1,
+     0.25
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_lighter_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the lighter in the cream colored plate",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.022, 0.015], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.018, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.022,
+     0.065
+    ],
+    "object_reference_low": [
+     0.01,
+     0.022,
+     0.055
+    ],
+    "object_reference_high": [
+     0.016,
+     0.04,
+     0.085
+    ],
+    "target_half_m": 0.09,
+    "target_half_reference": [
+     0.075,
+     0.14
+    ],
+    "target_height_m": 0.018,
+    "target_height_reference": [
+     0.015,
+     0.03
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_lighter_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "place the lighter inside the jar",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.015, 0.065], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.025,
+     0.065
+    ],
+    "object_reference_low": [
+     0.01,
+     0.022,
+     0.055
+    ],
+    "object_reference_high": [
+     0.016,
+     0.04,
+     0.085
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.025,
+     0.045
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.07,
+     0.18
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_lighter_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the lighter into the pen",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.015, 0.06], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.015, \"height_m\": 0.14, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "checks": {},
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "out_of_bounds: target.half_m=0.015 not in [0.03, 0.15]",
+   "causes": [
+    "json"
+   ],
+   "against_reference": null
+  },
+  {
+   "id": "dev2_v0_lighter_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the lighter in the brown bowl",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.022, 0.015], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.045, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.022,
+     0.065
+    ],
+    "object_reference_low": [
+     0.01,
+     0.022,
+     0.055
+    ],
+    "object_reference_high": [
+     0.016,
+     0.04,
+     0.085
+    ],
+    "target_half_m": 0.075,
+    "target_half_reference": [
+     0.05,
+     0.15
+    ],
+    "target_height_m": 0.045,
+    "target_height_reference": [
+     0.04,
+     0.12
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_marshmallow_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the marshmallow inside the flask",
+   "unsupported": null,
+   "headline": false,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.14, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.025,
+     0.025
+    ],
+    "object_reference_low": [
+     0.022,
+     0.025,
+     0.025
+    ],
+    "object_reference_high": [
+     0.05,
+     0.05,
+     0.055
+    ],
+    "target_half_m": 0.035,
+    "target_half_reference": [
+     0.0125,
+     0.05
+    ],
+    "target_height_m": 0.14,
+    "target_height_reference": [
+     0.12,
+     0.3
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_marshmallow_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the marshmallow on top of the tennis ball",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.032, 0.025, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.0335, \"height_m\": 0.067, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.025,
+     0.032
+    ],
+    "object_reference_low": [
+     0.022,
+     0.025,
+     0.025
+    ],
+    "object_reference_high": [
+     0.05,
+     0.05,
+     0.055
+    ],
+    "target_half_m": 0.0335,
+    "target_half_reference": [
+     0.0175,
+     0.0375
+    ],
+    "target_height_m": 0.067,
+    "target_height_reference": [
+     0.035,
+     0.075
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_marshmallow_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the marshmallow on the calculator",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.025, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.015, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.025,
+     0.035
+    ],
+    "object_reference_low": [
+     0.022,
+     0.025,
+     0.025
+    ],
+    "object_reference_high": [
+     0.05,
+     0.05,
+     0.055
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.0275,
+     0.0925
+    ],
+    "target_height_m": 0.015,
+    "target_height_reference": [
+     0.007,
+     0.025
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_marshmallow_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the marshmallow on the container",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.025, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.08, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.025,
+     0.035
+    ],
+    "object_reference_low": [
+     0.022,
+     0.025,
+     0.025
+    ],
+    "object_reference_high": [
+     0.05,
+     0.05,
+     0.055
+    ],
+    "target_half_m": 0.06,
+    "target_half_reference": [
+     0.04,
+     0.125
+    ],
+    "target_height_m": 0.08,
+    "target_height_reference": [
+     0.04,
+     0.15
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_marshmallow_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the marshmallow into the pen",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.012, \"height_m\": 0.14, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "checks": {},
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "out_of_bounds: target.half_m=0.012 not in [0.03, 0.15]",
+   "causes": [
+    "json"
+   ],
+   "against_reference": null
+  },
+  {
+   "id": "dev2_v0_microphone_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the microphone into the can",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.12], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.15, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.04,
+     0.04,
+     0.12
+    ],
+    "object_reference_low": [
+     0.025,
+     0.03,
+     0.14
+    ],
+    "object_reference_high": [
+     0.055,
+     0.055,
+     0.25
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.0175,
+     0.0425
+    ],
+    "target_height_m": 0.15,
+    "target_height_reference": [
+     0.035,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_microphone_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put a microphone in the storage box",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.055, 0.055], \"xy_m\": [0.42, -0.17], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.58, 0.14]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.055,
+     0.055,
+     0.19
+    ],
+    "object_reference_low": [
+     0.025,
+     0.03,
+     0.14
+    ],
+    "object_reference_high": [
+     0.055,
+     0.055,
+     0.25
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.05,
+     0.2
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.05,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_microphone_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the microphone in the white bucket",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.05, 0.05], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.24, \"xy_m\": [0.58, 0.14]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.05,
+     0.05,
+     0.16
+    ],
+    "object_reference_low": [
+     0.025,
+     0.03,
+     0.14
+    ],
+    "object_reference_high": [
+     0.055,
+     0.055,
+     0.25
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.09,
+     0.16
+    ],
+    "target_height_m": 0.24,
+    "target_height_reference": [
+     0.15,
+     0.28
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_microphone_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the microphone on the tape",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.05, 0.05], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.055, \"height_m\": 0.048, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.05,
+     0.05,
+     0.16
+    ],
+    "object_reference_low": [
+     0.025,
+     0.03,
+     0.14
+    ],
+    "object_reference_high": [
+     0.055,
+     0.055,
+     0.25
+    ],
+    "target_half_m": 0.055,
+    "target_half_reference": [
+     0.02,
+     0.065
+    ],
+    "target_height_m": 0.048,
+    "target_height_reference": [
+     0.012,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_microphone_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the microphone on the bottle",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.05, 0.05], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.22, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.05,
+     0.05,
+     0.16
+    ],
+    "object_reference_low": [
+     0.025,
+     0.03,
+     0.14
+    ],
+    "object_reference_high": [
+     0.055,
+     0.055,
+     0.25
+    ],
+    "target_half_m": 0.035,
+    "target_half_reference": [
+     0.015,
+     0.04
+    ],
+    "target_height_m": 0.22,
+    "target_height_reference": [
+     0.1,
+     0.28
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_milk_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the milk on the lunchbox",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.055, 0.14], \"xy_m\": [0.42, -0.14], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.07, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.055,
+     0.065,
+     0.14
+    ],
+    "object_reference_low": [
+     0.04,
+     0.05,
+     0.09
+    ],
+    "object_reference_high": [
+     0.095,
+     0.095,
+     0.26
+    ],
+    "target_half_m": 0.09,
+    "target_half_reference": [
+     0.06,
+     0.13
+    ],
+    "target_height_m": 0.07,
+    "target_height_reference": [
+     0.05,
+     0.1
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_milk_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the milk in the clear cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.12], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.14, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_fits_target,target_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": false,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": false
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "fit",
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.05,
+     0.05,
+     0.12
+    ],
+    "object_reference_low": [
+     0.04,
+     0.05,
+     0.09
+    ],
+    "object_reference_high": [
+     0.095,
+     0.095,
+     0.26
+    ],
+    "target_half_m": 0.045,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.14,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_milk_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the milk on the cylindrical block",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.18], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": false
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.065,
+     0.065,
+     0.18
+    ],
+    "object_reference_low": [
+     0.04,
+     0.05,
+     0.09
+    ],
+    "object_reference_high": [
+     0.095,
+     0.095,
+     0.26
+    ],
+    "target_half_m": 0.05,
+    "target_half_reference": [
+     0.0125,
+     0.04
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.018,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_milk_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the milk in the crate",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.095, 0.065, 0.19], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.24, \"xy_m\": [0.56, 0.14]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.065,
+     0.095,
+     0.19
+    ],
+    "object_reference_low": [
+     0.04,
+     0.05,
+     0.09
+    ],
+    "object_reference_high": [
+     0.095,
+     0.095,
+     0.26
+    ],
+    "target_half_m": 0.14,
+    "target_half_reference": [
+     0.1,
+     0.225
+    ],
+    "target_height_m": 0.24,
+    "target_height_reference": [
+     0.12,
+     0.3
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_milk_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the milk in the kettle on the table",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.055, 0.12], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.085, \"height_m\": 0.17, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.055,
+     0.06,
+     0.12
+    ],
+    "object_reference_low": [
+     0.04,
+     0.05,
+     0.09
+    ],
+    "object_reference_high": [
+     0.095,
+     0.095,
+     0.26
+    ],
+    "target_half_m": 0.085,
+    "target_half_reference": [
+     0.065,
+     0.12
+    ],
+    "target_height_m": 0.17,
+    "target_height_reference": [
+     0.16,
+     0.27
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_soap_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the soap from the table and put it in the container",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.085, 0.055, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.055,
+     0.085
+    ],
+    "object_reference_low": [
+     0.02,
+     0.05,
+     0.075
+    ],
+    "object_reference_high": [
+     0.04,
+     0.075,
+     0.105
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.04,
+     0.125
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.04,
+     0.15
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_soap_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the soap on top of the tennis ball",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.0335, \"height_m\": 0.067, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.05,
+     0.07
+    ],
+    "object_reference_low": [
+     0.02,
+     0.05,
+     0.075
+    ],
+    "object_reference_high": [
+     0.04,
+     0.075,
+     0.105
+    ],
+    "target_half_m": 0.0335,
+    "target_half_reference": [
+     0.0175,
+     0.0375
+    ],
+    "target_height_m": 0.067,
+    "target_height_reference": [
+     0.035,
+     0.075
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_soap_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the soap from the table and put it in the wooden tray",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.055, 0.025], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.035, \"xy_m\": [0.56, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.055,
+     0.09
+    ],
+    "object_reference_low": [
+     0.02,
+     0.05,
+     0.075
+    ],
+    "object_reference_high": [
+     0.04,
+     0.075,
+     0.105
+    ],
+    "target_half_m": 0.1,
+    "target_half_reference": [
+     0.09,
+     0.25
+    ],
+    "target_height_m": 0.035,
+    "target_height_reference": [
+     0.02,
+     0.06
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_soap_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the soap on top of the measuring cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.075, 0.05, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.09, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.05,
+     0.075
+    ],
+    "object_reference_low": [
+     0.02,
+     0.05,
+     0.075
+    ],
+    "object_reference_high": [
+     0.04,
+     0.075,
+     0.105
+    ],
+    "target_half_m": 0.045,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.09,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_soap_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the soap on the container",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.085, 0.055, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.07, \"height_m\": 0.09, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.055,
+     0.085
+    ],
+    "object_reference_low": [
+     0.02,
+     0.05,
+     0.075
+    ],
+    "object_reference_high": [
+     0.04,
+     0.075,
+     0.105
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.04,
+     0.125
+    ],
+    "target_height_m": 0.09,
+    "target_height_reference": [
+     0.04,
+     0.15
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_syringe_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the syringe on the white plate",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.015,
+     0.12
+    ],
+    "object_reference_low": [
+     0.008,
+     0.01,
+     0.07
+    ],
+    "object_reference_high": [
+     0.03,
+     0.04,
+     0.17
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.075,
+     0.14
+    ],
+    "target_height_m": 0.02,
+    "target_height_reference": [
+     0.015,
+     0.03
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_syringe_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the syringe in the can",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.012, 0.012, 0.095], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.12, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.012,
+     0.012,
+     0.095
+    ],
+    "object_reference_low": [
+     0.008,
+     0.01,
+     0.07
+    ],
+    "object_reference_high": [
+     0.03,
+     0.04,
+     0.17
+    ],
+    "target_half_m": 0.035,
+    "target_half_reference": [
+     0.0175,
+     0.0425
+    ],
+    "target_height_m": 0.12,
+    "target_height_reference": [
+     0.035,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_syringe_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the syringe and put it in the orange plastic kettle",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.17, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.015,
+     0.12
+    ],
+    "object_reference_low": [
+     0.008,
+     0.01,
+     0.07
+    ],
+    "object_reference_high": [
+     0.03,
+     0.04,
+     0.17
+    ],
+    "target_half_m": 0.08,
+    "target_half_reference": [
+     0.065,
+     0.12
+    ],
+    "target_height_m": 0.17,
+    "target_height_reference": [
+     0.16,
+     0.27
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_syringe_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the syringe on the calculator",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.012, 0.012], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.02, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.012,
+     0.012,
+     0.12
+    ],
+    "object_reference_low": [
+     0.008,
+     0.01,
+     0.07
+    ],
+    "object_reference_high": [
+     0.03,
+     0.04,
+     0.17
+    ],
+    "target_half_m": 0.075,
+    "target_half_reference": [
+     0.0275,
+     0.0925
+    ],
+    "target_height_m": 0.02,
+    "target_height_reference": [
+     0.007,
+     0.025
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_syringe_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the syringe and put it in the white basket",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.015,
+     0.12
+    ],
+    "object_reference_low": [
+     0.008,
+     0.01,
+     0.07
+    ],
+    "object_reference_high": [
+     0.03,
+     0.04,
+     0.17
+    ],
+    "target_half_m": 0.1,
+    "target_half_reference": [
+     0.06,
+     0.2
+    ],
+    "target_height_m": 0.08,
+    "target_height_reference": [
+     0.08,
+     0.2
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_teabag_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the teabag from the table and put it in the white mug",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.015], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.09, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_fits_target",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": false,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "fit"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.05,
+     0.06
+    ],
+    "object_reference_low": [
+     0.005,
+     0.04,
+     0.055
+    ],
+    "object_reference_high": [
+     0.015,
+     0.07,
+     0.08
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.035,
+     0.045
+    ],
+    "target_height_m": 0.09,
+    "target_height_reference": [
+     0.08,
+     0.115
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_teabag_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the teabag in the white cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.015], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.09, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_fits_target",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": false,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "fit"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.05,
+     0.06
+    ],
+    "object_reference_low": [
+     0.005,
+     0.04,
+     0.055
+    ],
+    "object_reference_high": [
+     0.015,
+     0.07,
+     0.08
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.09,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_teabag_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the teabag in the bin",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.055, 0.015], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.2, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.055,
+     0.065
+    ],
+    "object_reference_low": [
+     0.005,
+     0.04,
+     0.055
+    ],
+    "object_reference_high": [
+     0.015,
+     0.07,
+     0.08
+    ],
+    "target_half_m": 0.1,
+    "target_half_reference": [
+     0.075,
+     0.2
+    ],
+    "target_height_m": 0.2,
+    "target_height_reference": [
+     0.1,
+     0.25
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_teabag_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the teabag in the mug",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.015], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.09, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_fits_target",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": false,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "fit"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.015,
+     0.05,
+     0.06
+    ],
+    "object_reference_low": [
+     0.005,
+     0.04,
+     0.055
+    ],
+    "object_reference_high": [
+     0.015,
+     0.07,
+     0.08
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.035,
+     0.045
+    ],
+    "target_height_m": 0.09,
+    "target_height_reference": [
+     0.08,
+     0.115
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_teabag_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the teabag inside the crate",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.055, 0.018], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.14, \"xy_m\": [0.56, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.018,
+     0.055,
+     0.065
+    ],
+    "object_reference_low": [
+     0.005,
+     0.04,
+     0.055
+    ],
+    "object_reference_high": [
+     0.015,
+     0.07,
+     0.08
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.1,
+     0.225
+    ],
+    "target_height_m": 0.14,
+    "target_height_reference": [
+     0.12,
+     0.3
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_toothpaste_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the toothpaste and put it in the green cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.025, 0.15], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.025,
+     0.03,
+     0.15
+    ],
+    "object_reference_low": [
+     0.025,
+     0.035,
+     0.09
+    ],
+    "object_reference_high": [
+     0.045,
+     0.06,
+     0.21
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_toothpaste_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the toothpaste in the metal cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.035, 0.15], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.035,
+     0.035,
+     0.15
+    ],
+    "object_reference_low": [
+     0.025,
+     0.035,
+     0.09
+    ],
+    "object_reference_high": [
+     0.045,
+     0.06,
+     0.21
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_toothpaste_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick the toothpaste and put it in the cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.15], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.12, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.03,
+     0.03,
+     0.15
+    ],
+    "object_reference_low": [
+     0.025,
+     0.035,
+     0.09
+    ],
+    "object_reference_high": [
+     0.045,
+     0.06,
+     0.21
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.12,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_toothpaste_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the toothpaste from the counter and put it in the container",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.035, 0.035], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.08, \"xy_m\": [0.58, 0.14]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.035,
+     0.035,
+     0.18
+    ],
+    "object_reference_low": [
+     0.025,
+     0.035,
+     0.09
+    ],
+    "object_reference_high": [
+     0.045,
+     0.06,
+     0.21
+    ],
+    "target_half_m": 0.11,
+    "target_half_reference": [
+     0.04,
+     0.125
+    ],
+    "target_height_m": 0.08,
+    "target_height_reference": [
+     0.04,
+     0.15
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_toothpaste_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the toothpaste inside the silver cup",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.15], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": false,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.03,
+     0.03,
+     0.15
+    ],
+    "object_reference_low": [
+     0.025,
+     0.035,
+     0.09
+    ],
+    "object_reference_high": [
+     0.045,
+     0.06,
+     0.21
+    ],
+    "target_half_m": 0.04,
+    "target_half_reference": [
+     0.0275,
+     0.045
+    ],
+    "target_height_m": 0.1,
+    "target_height_reference": [
+     0.06,
+     0.13
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_zucchini_00",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the cut zucchini on the green plate",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.06], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.56, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.12
+    ],
+    "object_reference_low": [
+     0.025,
+     0.025,
+     0.12
+    ],
+    "object_reference_high": [
+     0.065,
+     0.065,
+     0.25
+    ],
+    "target_half_m": 0.12,
+    "target_half_reference": [
+     0.075,
+     0.14
+    ],
+    "target_height_m": 0.02,
+    "target_height_reference": [
+     0.015,
+     0.03
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_zucchini_01",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the zucchini inside the green block",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.055, 0.05], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.09, \"xy_m\": [0.58, 0.14]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": false
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "size"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.05,
+     0.055,
+     0.16
+    ],
+    "object_reference_low": [
+     0.025,
+     0.025,
+     0.12
+    ],
+    "object_reference_high": [
+     0.065,
+     0.065,
+     0.25
+    ],
+    "target_half_m": 0.11,
+    "target_half_reference": [
+     0.0125,
+     0.04
+    ],
+    "target_height_m": 0.09,
+    "target_height_reference": [
+     0.018,
+     0.05
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_zucchini_02",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the zucchini in the white bucket",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.06, 0.055], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.24, \"xy_m\": [0.58, 0.14]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.055,
+     0.06,
+     0.2
+    ],
+    "object_reference_low": [
+     0.025,
+     0.025,
+     0.12
+    ],
+    "object_reference_high": [
+     0.065,
+     0.065,
+     0.25
+    ],
+    "target_half_m": 0.13,
+    "target_half_reference": [
+     0.09,
+     0.16
+    ],
+    "target_height_m": 0.24,
+    "target_height_reference": [
+     0.15,
+     0.28
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_zucchini_03",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "pick up the zucchini and put it on top of the kettle",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.06, 0.055], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.22, \"xy_m\": [0.58, 0.12]}}",
+   "tries": 1,
+   "tries_passed": 1,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
+   },
+   "tries_passed_stage4": 1,
+   "stage4_supported": true,
+   "stage4_any": true,
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "detail": "",
+   "causes": [],
+   "against_reference": {
+    "object_sorted_m": [
+     0.055,
+     0.06,
+     0.18
+    ],
+    "object_reference_low": [
+     0.025,
+     0.025,
+     0.12
+    ],
+    "object_reference_high": [
+     0.065,
+     0.065,
+     0.25
+    ],
+    "target_half_m": 0.1,
+    "target_half_reference": [
+     0.065,
+     0.12
+    ],
+    "target_height_m": 0.22,
+    "target_height_reference": [
+     0.16,
+     0.27
+    ]
+   }
+  },
+  {
+   "id": "dev2_v0_zucchini_04",
+   "bucket": "eval_unseen_object",
+   "group": "unseen_object",
+   "text": "put the zucchini inside the green jar",
+   "unsupported": null,
+   "headline": true,
+   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.05, 0.15], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.18, \"xy_m\": [0.58, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_fits_target",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": false,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true
+   },
+   "tries_passed_stage4": 0,
+   "stage4_supported": true,
+   "stage4_any": false,
+   "stage4_checks": null,
+   "detail": "",
+   "causes": [
+    "fit"
+   ],
+   "against_reference": {
+    "object_sorted_m": [
+     0.05,
+     0.055,
+     0.15
+    ],
+    "object_reference_low": [
+     0.025,
+     0.025,
+     0.12
+    ],
+    "object_reference_high": [
+     0.065,
+     0.065,
+     0.25
+    ],
+    "target_half_m": 0.045,
+    "target_half_reference": [
+     0.025,
+     0.045
+    ],
+    "target_height_m": 0.18,
+    "target_height_reference": [
+     0.07,
+     0.18
+    ]
+   }
+  }
+ ]
+}

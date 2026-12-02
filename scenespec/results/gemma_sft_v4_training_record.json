@@ -1,0 +1,175 @@
+{
+ "note": "Made for the White Circle Halo Competition. Private backup, not a release. v4 did not beat v3 on either dev set.",
+ "base_model": "google/gemma-4-26B-A4B-it",
+ "base_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+ "run": "gemma-sft-v4",
+ "trained": "2026-12-02, Halo 1.3.0 SFT through whitehalo on one Modal H200, image public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+ "code_commit": "e3998a73 plus the highlighter fix (see the repo log)",
+ "training_script": "scenespec/cloud/gemma_sft.py",
+ "config": {
+  "moe_balancing": "none",
+  "expert_parallel_size": 1,
+  "attn_implementation": "sdpa",
+  "assistant_message_template": "<|turn>model\n",
+  "pad_token": "<pad>",
+  "use_peft": true,
+  "lora_r": 64,
+  "lora_alpha": 128,
+  "lora_target_modules": [
+   "q_proj",
+   "k_proj",
+   "v_proj",
+   "o_proj"
+  ],
+  "learning_rate": 0.0001,
+  "lr_scheduler_type": "cosine",
+  "warmup_steps": 20,
+  "per_device_train_batch_size": 4,
+  "gradient_accumulation_steps": 1,
+  "max_length": 1024,
+  "packing": false,
+  "logging_steps": 1,
+  "logging_first_step": true,
+  "report_to": "none",
+  "remove_unused_columns": false,
+  "dataloader_num_workers": 2,
+  "seed": 0,
+  "num_train_epochs": 2.0,
+  "save_strategy": "epoch",
+  "save_total_limit": 1,
+  "save_only_model": true
+ },
+ "steps": 2158,
+ "seconds": 757.1,
+ "gpu_peak_used_mib": 56278,
+ "rows": 4316,
+ "training_file": "sft_v4.jsonl",
+ "training_file_sha256": "a5d361a8b5cf0afd58afa89547db834a0ceab8562e618e1c25d0cdc775a2c95b",
+ "rows_file": "sft_v4_verified.jsonl: the v3 rows, each with the size hint the base model gave for its task",
+ "checker": "strict, size tolerance 0, references sizes_v3_names_reviewed",
+ "generated_with": [
+  "openai: gpt-6.2-sol",
+  "modal: google/gemma-4-26B-A4B-it",
+  "modal: google/gemma-4-26B-A4B-it with our gemma-sft-v1 adapter",
+  "modal: google/gemma-4-26B-A4B-it with our gemma-sft-v2 adapter"
+ ],
+ "proposers": {
+  "v2_rows": [
+   {
+    "name": "teacher_saved",
+    "generated_with": [
+     "openai: gpt-6.2-sol"
+    ],
+    "outputs": [
+     "scenespec/results/teacher_gpt-6.2-sol_train_v1_outputs.json"
+    ],
+    "verified": "scenespec/results/strict_teacher_train_v1_stage4.json"
+   },
+   {
+    "name": "teacher_reasked_with_rules",
+    "generated_with": [
+     "openai: gpt-6.2-sol"
+    ],
+    "outputs": [
+     "scenespec/results/teacher_gpt-6.2-sol_fewshot_v1_train_v2_reask_outputs.json"
+    ],
+    "verified": "scenespec/results/strict_teacher_reask_train_v2_stage4.json"
+   },
+   {
+    "name": "gemma_base_fewshot",
+    "generated_with": [
+     "modal: google/gemma-4-26B-A4B-it"
+    ],
+    "outputs": [
+     "scenespec/results/gemma_base_fewshot_v1_train_v2_part0.json",
+     "scenespec/results/gemma_base_fewshot_v1_train_v2_part140.json"
+    ],
+    "verified": "scenespec/results/strict_gemma_fewshot_v1_train_v2_stage4.json"
+   },
+   {
+    "name": "gemma_tuned_v1",
+    "generated_with": [
+     "modal: google/gemma-4-26B-A4B-it + gemma-sft-v1 adapter"
+    ],
+    "outputs": [
+     "scenespec/results/gemma_sft_v1_train_v2_part0.json",
+     "scenespec/results/gemma_sft_v1_train_v2_part350.json"
+    ],
+    "verified": "scenespec/results/strict_gemma_sft_v1_train_v2_stage4.json"
+   }
+  ],
+  "new_rows": [
+   {
+    "name": "teacher",
+    "generated_with": [
+     "openai: gpt-6.2-sol"
+    ],
+    "outputs": [
+     "scenespec/results/teacher_gpt-6.2-sol_train_v3_new_outputs.json"
+    ],
+    "verified": "scenespec/results/strict_teacher_train_v3_new_stage4.json"
+   },
+   {
+    "name": "teacher_reasked_with_rules",
+    "generated_with": [
+     "openai: gpt-6.2-sol"
+    ],
+    "outputs": [
+     "scenespec/results/teacher_gpt-6.2-sol_fewshot_v1_train_v3_new_reask_outputs.json"
+    ],
+    "verified": "scenespec/results/strict_teacher_reask_train_v3_new_stage4.json"
+   },
+   {
+    "name": "gemma_base_fewshot",
+    "generated_with": [
+     "modal: google/gemma-4-26B-A4B-it"
+    ],
+    "outputs": [
+     "scenespec/results/gemma_base_fewshot_v1_train_v3_new.json"
+    ],
+    "verified": "scenespec/results/strict_gemma_base_fewshot_v1_train_v3_new_stage4.json"
+   },
+   {
+    "name": "gemma_tuned_v2",
+    "generated_with": [
+     "modal: google/gemma-4-26B-A4B-it with our gemma-sft-v2 adapter"
+    ],
+    "outputs": [
+     "scenespec/results/gemma_sft_v2_train_v3_new.json"
+    ],
+    "verified": "scenespec/results/strict_gemma_sft_v2_train_v3_new_stage4.json"
+   }
+  ]
+ },
+ "guard": {
+  "expected": {
+   "trainable_parameters": "45957120",
+   "lora_excluded": "108 of 223",
+   "peft_tensors": "230"
+  },
+  "seen": {
+   "lora_excluded": "108 of 223",
+   "trainable_parameters": "45957120",
+   "peft_tensors": "230"
+  },
+  "stopped": false
+ },
+ "held_out_names": [
+  "avocado",
+  "battery",
+  "crayon",
+  "cutter",
+  "eggplant",
+  "eraser",
+  "lighter",
+  "marshmallow",
+  "microphone",
+  "milk",
+  "soap",
+  "syringe",
+  "teabag",
+  "toothpaste",
+  "zucchini"
+ ],
+ "two_pass": "Prompts carry one extra line, a size hint from the base model (adapter off) asked with the revised hint question (HINT_VERSION 1 in scenespec/prompt.py). Answers are the v3 answers, unchanged. At inference: python -m scenespec.eval --two_pass."
+}

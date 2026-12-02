@@ -35,13 +35,17 @@ The object to move is: {object}
 How big is this object in real life? Answer with one short line and nothing else, in this form:
 about L x W x H cm
 where L, W and H are its typical length, width and height in centimetres."""
+# The revised hint question: one line of context about the setting, nothing about any single object, no sizes of objects.
+HINT_CONTEXT = "Context: the object is a small household item or a toy on a table. A robot gripper that opens 7.5 cm picks it up. Animals and vehicles are toys."
+HINT_VERSION = 1          # which hint question the two-pass mode asks: 0 is the plain one, 1 adds HINT_CONTEXT
 HINT_LINE = "Size hint for the object, a first guess that may be wrong: {hint}"
 
 
-def build_hint_prompt(text, contract):
+def build_hint_prompt(text, contract, version=None):
     """The first-pass question: the base model says in plain words how big the object of this task sentence is. The
     whole sentence is given, not the bare name, so "salt cellar" is read in context. No reference size is used."""
-    return HINT_TEMPLATE.format(text=text, object=contract["object"])
+    question = HINT_TEMPLATE.format(text=text, object=contract["object"])
+    return f"{HINT_CONTEXT}\n\n{question}" if (HINT_VERSION if version is None else version) == 1 else question
 
 
 def clean_hint(answer):

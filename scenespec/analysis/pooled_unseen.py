@@ -15,7 +15,7 @@ from pathlib import Path
 from scenespec.run_pilot import wilson
 
 R = "scenespec/results/"
-METHODS = {"tuned_v3": ("dev_v0_strict3_gemma_sft_v3_greedy", "dev2_v0_gemma_sft_v3_greedy"), "tuned_v2": ("dev_v0_strict3_gemma_sft_v2_greedy", "dev2_v0_gemma_sft_v2_greedy"),
+METHODS = {"tuned_v4_two_pass": ("dev_v0_strict3_gemma_sft_v4_greedy", "dev2_v0_gemma_sft_v4_greedy"), "tuned_v3": ("dev_v0_strict3_gemma_sft_v3_greedy", "dev2_v0_gemma_sft_v3_greedy"), "tuned_v2": ("dev_v0_strict3_gemma_sft_v2_greedy", "dev2_v0_gemma_sft_v2_greedy"),
            "fewshot_earlier": ("dev_v0_strict3_gemma_fewshot_v0_greedy", "dev2_v0_gemma_fewshot_v0_greedy")}
 WORDS = {"object_size_plausible": "object size", "target_size_plausible": "target size", "object_fits_target": "does not fit", "not_in_goal_at_start": "overlap at start",
          "graspable_width": "too wide to grasp", "kind_matches_relation": "wrong target kind"}

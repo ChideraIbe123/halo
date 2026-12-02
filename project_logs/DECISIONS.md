@@ -596,3 +596,17 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   measured. Nothing was trained. A v4 run needs a new go.
 - OpenRouter lists `google/gemma-4-26b-a4b-it`, but there is no OpenRouter key in this project and a hosted copy
   may not be our pinned revision, so the hints were generated on Modal with the same weights the eval loads.
+
+## 2026-12-02. v4: two-pass with a size hint
+
+- The hint question was revised once: one line of context (a small household item or toy on a table, a gripper
+  that opens 7.5 cm, animals and vehicles are toys), nothing about any single object, no reference size. Chosen
+  over the plain question by the in-range rate on the 150 training tasks alone (68.0 against 59.3); on the unseen
+  tasks it is lower (74.5 against 77.7), and that was not used for the choice.
+- v4 is all v3 rows with the hint line added and the answers unchanged, wrong hints kept; same settings as v3.
+- Result: v4 does not beat v3 on either dev set, so v3 stays the model carried forward.
+- Still to do when the Modal credit lands, as the participant asked: the few-shot prompt with the same hint, so
+  any gain from hints is not credited to fine-tuning alone.
+- A fallback launcher for one eval run on Hugging Face Jobs is written, `scenespec/cloud/hf_job_eval.py`. It only
+  prints the command. It has not been launched, and one point is unchecked: whether the bucket that `hf jobs run`
+  uploads a local folder to is private.

@@ -634,6 +634,72 @@ The 11 unseen names of the first dev set, object size inside its range (tasks):
 - Built, not run: `scenespec/build_training_set_v4.py` (adds the hint line to every prompt) and `--two_pass` in
   `scenespec/eval.py` (hint with the adapter off, answer with it on). The one-pass mode is unchanged.
 
+### Tuned v4, two-pass with a size hint (2026-12-02): it does not beat v3
+
+v4 = the v3 rows with one more prompt line, the size hint base Gemma gave for that task (adapter off, revised
+hint question). Answers unchanged, rows with a wrong hint kept. Same LoRA settings, 2 epochs, 2,158 steps, 757.1 s,
+peak 56,278 MiB; the start-of-run guard saw v2's counts. Scored with the eval command itself:
+`python -m scenespec.eval --two_pass --adapter ...` on both dev sets in one run (402.8 s). One try, stages 1 to 3.
+
+Hint question, share of hints inside the reference range (chosen by the 150 training tasks only):
+
+| Hint question | 150 training tasks | 157 unseen tasks |
+|---|---|---|
+| Plain | 59.3 | 77.7 |
+| With the context line (chosen) | 68.0 | 74.5 |
+
+Dev set, 182 tasks:
+
+| Method | All | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|
+| Tuned v4, two-pass | 76.4 [69.7, 82.0] | 85.0 [70.9, 92.9] | 59.8 [48.9, 69.7] | 93.3 [84.1, 97.4] |
+| Tuned v3 | 76.9 [70.3, 82.4] | 85.0 [70.9, 92.9] | 61.0 [50.2, 70.8] | 93.3 [84.1, 97.4] |
+| Tuned v2 | 73.1 [66.2, 79.0] | 90.0 [76.9, 96.0] | 53.7 [42.9, 64.0] | 88.3 [77.8, 94.2] |
+| Few-shot (earlier examples) | 65.9 [58.8, 72.4] | 70.0 [54.6, 81.9] | 70.7 [60.1, 79.5] | 56.7 [44.1, 68.4] |
+
+With stage 4: v4 73.8 overall and 57.3 on unseen objects; v3 78.1 and 66.7.
+
+Second dev set, 75 tasks:
+
+| Method | All | Without reviewer_only names (55) | Real sentences (16) | Swapped sentences (59) |
+|---|---|---|---|---|
+| Tuned v4, two-pass | 47, 62.7 [51.4, 72.7] | 31, 56.4 [43.3, 68.6] | 7, 43.8 [23.1, 66.8] | 40, 67.8 [55.1, 78.3] |
+| Tuned v3 | 50, 66.7 [55.4, 76.3] | 34, 61.8 [48.6, 73.5] | 9, 56.2 [33.2, 76.9] | 41, 69.5 [56.9, 79.7] |
+| Tuned v2 | 47, 62.7 [51.4, 72.7] | 34, 61.8 [48.6, 73.5] | 9, 56.2 [33.2, 76.9] | 38, 64.4 [51.7, 75.4] |
+| Few-shot (earlier examples) | 32, 42.7 [32.1, 53.9] | 25, 45.5 [33.0, 58.5] | 5, 31.2 [14.2, 55.6] | 27, 45.8 [33.7, 58.3] |
+
+Pooled 26 unseen names, 157 tasks (`scenespec/results/pooled_unseen_v4.json`):
+
+| Method | Passes | Object size inside its range | All other checks pass |
+|---|---|---|---|
+| Tuned v4, two-pass | 96, 61.1 [53.3, 68.4] | 109, 69.4 [61.8, 76.1] | 138, 87.9 [81.9, 92.1] |
+| Tuned v3 | 100, 63.7 [55.9, 70.8] | 114, 72.6 [65.2, 79.0] | 138, 87.9 [81.9, 92.1] |
+| Tuned v2 | 91, 58.0 [50.1, 65.4] | 106, 67.5 [59.8, 74.3] | 133, 84.7 [78.3, 89.5] |
+| Few-shot (earlier examples) | 90, 57.3 [49.5, 64.8] | 132, 84.1 [77.5, 89.0] | 105, 66.9 [59.2, 73.8] |
+
+Hint use (`scenespec/results/hint_use_v4.json`; "follows" = all three sorted extents within 15 percent of the
+hint; 254 of 257 answers have a readable hint):
+
+| Hint | Answers | Follows the hint | Written size in range | Passes |
+|---|---|---|---|---|
+| Right (inside the range) | 192 | 36 (18.8%) | 155 | 137 |
+| Wrong | 62 | 3 (4.8%) | 52 | 49 |
+
+On unseen objects only: hint right 116 answers, follows 21 (18.1%); hint wrong 38, follows 3 (7.9%).
+
+- v4 overrides bad hints (it follows 3 of 62) but it also ignores most good ones (it follows 36 of 192). It
+  learned that the hint line can be disregarded: in training the answer was the same whatever the hint said, and
+  about a third of the hints were wrong.
+- Per name (v4 / v3 / v2 / few-shot passes): fork 0/3/3/5 of 10, hint right on 9 and never followed, v4 writes
+  0.018 x 0.035 x 0.18; chopstick 6/0/1/7 of 7, hint followed on 4, v4 writes 0.006 x 0.006 x 0.21; toothbrush
+  0/0/0/4 of 4, hint right on all 4 and never followed; cellar 1/4/2/8 of 10, hint right on 9 and never followed;
+  toy 8/8/9/9 of 10, hint wrong on 6 and followed once; battery 0/1/4/1 of 5, hint in range on all 5 (the revised
+  question fixed it) but v4 writes 2.5 cm across; cutter 3/3/2/1 of 5, hint wrong on all 5 and never followed.
+- Chopstick is the one name the hint fixed. The eval's own hints matched my separate hint run on 238 of 257
+  tasks; the rest differ because batches are padded differently.
+- Backup: model `Chidera123/scenespec-gemma4-26b-a4b-lora-v4` (commit 78c846c7...), dataset
+  `Chidera123/scenespec-sft-v4` (commit 40fa474d...), both private.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

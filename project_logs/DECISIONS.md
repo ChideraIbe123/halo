@@ -216,3 +216,36 @@ Short dated entries: the decision, the reason, what was considered and rejected.
     reading, not a ruling. We still have no answer from the organizers.
   - The judges' machine may differ from Modal's container (network access, glibc). The fallback covers that.
   - The test ran on CPU without rendering. Stage 3 needs no rendering.
+
+## 2026-12-01. The bootstrap flag works end to end; files are pinned by hash; Modal runs get deadlines
+
+- `python -m scenespec.run_pilot ... --bootstrap_mujoco` was run as one command in a clean interpreter on the
+  stock Halo image (Modal CPU): it bootstrapped MuJoCo 3.17.0 in 2.1 s and scored the template on the pilot with
+  stage 3 (14 scored, stage 2: 3, stage 3: 3). The whole command took 6.9 s.
+- The fallback was run too, on the Mac, where the Linux wheels cannot load: the scorer printed the reason,
+  recorded it in `stage3_note` and scored stages 1 and 2.
+- Every file the bootstrap downloads is now pinned by SHA-256 in `scenespec/sim/bootstrap_manifest.json` (5
+  wheels for CPython 3.12 on Linux x86_64, 71 Menagerie files at commit `370c4396`). A file is used only when its
+  digest matches, whichever source served it. On any other Python the bootstrap refuses and the scorer falls
+  back.
+- From now on every Modal run, CPU ones included, gets a cost estimate before it starts. Every Modal function
+  has `retries=0` and a timeout, and every local entrypoint waits with a deadline (`spawn().get(timeout=...)`),
+  so a container that cannot start is not restarted for minutes.
+
+## 2026-12-01. Design: a HuggingFace mirror for the bootstrap files (not published)
+
+- What goes in our public HuggingFace dataset repo at submission, under `bootstrap/`:
+  - `wheels/`: the 5 pinned wheels (31 MB): mujoco 3.17.0 (Apache-2.0), etils 1.15.0 (Apache-2.0), glfw 2.11.0
+    (MIT; it bundles the GLFW library, zlib licence), PyOpenGL 3.1.10 (BSD), websockets 17.4 (BSD-3-Clause).
+    Licences as PyPI lists them on 2026-12-01; each wheel's own licence file is to be checked before upload.
+  - `mujoco_menagerie/`: the 71 files at the pinned commit (36 MB), with the Panda (Apache-2.0) and Robotiq 2F-85
+    (BSD-2-Clause) `LICENSE` files, which are already in the list.
+  - `NOTICE`: for each file its project, version, licence, original URL and SHA-256, generated from the manifest.
+- Order of sources per file: the Hub mirror at a pinned repo revision, then the original (PyPI for wheels, GitHub
+  for Menagerie), then give up. Giving up on any file means stage 3 does not run and the scorer falls back to
+  stages 1 and 2. The code path exists already: `MIRRORS` in `scenespec/bootstrap.py` is an empty tuple today.
+- Trust: hashes live in the git repo, not on the mirror, so a changed mirror file is rejected, not run.
+- No token: the repo is public by the final submission, and the judges' rerun has no tokens.
+- Limits: 60 s per download. Total size 67 MB, so the bootstrap stays within seconds of the eval's few minutes.
+- Not decided: the repo name, and whether the mirror sits in the dataset repo or a separate one. Nothing is
+  uploaded until the participant says so.

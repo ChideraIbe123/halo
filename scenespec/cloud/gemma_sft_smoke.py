@@ -30,7 +30,7 @@ image = (
 volume = modal.Volume.from_name("halo-runs", create_if_missing=True, version=2)
 
 
-@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, secrets=[modal.Secret.from_name("huggingface-secret")], timeout=30 * 60)
+@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, secrets=[modal.Secret.from_name("huggingface-secret")], timeout=30 * 60, retries=0)
 def smoke(rows: list[str], max_steps: int, batch_size: int, max_length: int) -> dict:
     import os      # noqa: PLC0415
     import whitehalo as wh      # noqa: PLC0415 - exists only inside the image
@@ -68,7 +68,8 @@ def smoke(rows: list[str], max_steps: int, batch_size: int, max_length: int) -> 
 @app.local_entrypoint()
 def main(data: str, out: str, max_steps: int = 50, batch_size: int = 4, max_length: int = 1024):
     rows = [line for line in Path(data).read_text().splitlines() if line.strip()]
-    result = smoke.remote(rows, max_steps, batch_size, max_length)
+    # a deadline on our side as well: a container that cannot start is otherwise restarted for as long as we wait
+    result = smoke.spawn(rows, max_steps, batch_size, max_length).get(timeout=2100)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result, indent=1))

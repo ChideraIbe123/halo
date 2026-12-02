@@ -44,7 +44,7 @@ def download() -> dict:
     return dict(path=path, revision=REVISION, seconds=round(time.time() - start, 1))
 
 
-@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, secrets=secrets, timeout=40 * 60)
+@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, secrets=secrets, timeout=40 * 60, retries=0)
 def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature: float, seed: int) -> dict:
     """prompts: [{"id", "prompt"}]. Returns the outputs and the run's measurements."""
     import torch      # noqa: PLC0415 - exists only inside the image
@@ -87,7 +87,8 @@ def main(tasks: str, out: str, samples: int = 5, max_new_tokens: int = 256, temp
     with open(tasks) as f:
         rows = [json.loads(line) for line in f]
     prompts = [dict(id=row["id"], prompt=build_prompt(row["text"], row["contract"])) for row in rows]
-    result = generate.remote(prompts, samples, max_new_tokens, temperature, seed)
+    # a deadline on our side as well: a container that cannot start is otherwise restarted for as long as we wait
+    result = generate.spawn(prompts, samples, max_new_tokens, temperature, seed).get(timeout=2700)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "outputs"}, indent=1))

@@ -6,7 +6,7 @@ Track: modal. One entry per Modal run, failed and cancelled ones included. Works
 
 | Runs | GPU hours | CPU hours | Dollars spent |
 |---|---|---|---|
-| 6 | about 0.12 H200 (estimate from wall time) | about 1 core-hour (estimate) | about 0.70 (estimate, not read from the dashboard) |
+| 7 | about 0.12 H200 (estimate from wall time) | about 1 core-hour (estimate) | about 0.70 (estimate, not read from the dashboard) |
 
 Credit: 30 dollars available, 200 pending, possibly 200 more from a teammate (participant's figures, 2026-12-01).
 Workspace spend limit: 0, so jobs stop when credits run out.
@@ -102,3 +102,15 @@ Workspace spend limit: 0, so jobs stop when credits run out.
 - Cost: not read. Estimate: under one cent.
 - Result: works. `scenespec/results/mujoco_bootstrap_check_v0.json`. Details in DECISIONS.md.
 - Problems: none on this attempt.
+
+### 2026-12-01, 22:18 CST, `mujoco-bootstrap-check-v0`, scorer end to end
+
+- Started by: Claude Code. Estimate given before the run: about 30 s of CPU, under one cent.
+- Command: `modal run scenespec/cloud/bootstrap_check.py`. Two functions, 2 CPU cores each, on the stock image:
+  the bootstrap parts, and the scorer as one command with `--bootstrap_mujoco`.
+- Duration: 17 s of wall time. Scorer command 6.9 s, of which the MuJoCo bootstrap 2.1 s.
+- Cost: not read. Estimate: under one cent.
+- Result: both worked. Scorer: 14 scored, stage 2: 3, stage 3: 3, `stage3_note: bootstrapped mujoco 3.17.0`.
+  `scenespec/results/mujoco_bootstrap_check_v0.json`.
+- Guards now in every Modal script: `retries=0`, a function timeout, and a client-side deadline.
+- Problems: none.

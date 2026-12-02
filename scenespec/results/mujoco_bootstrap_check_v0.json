@@ -1,79 +1,124 @@
 {
- "python": "3.12.3",
- "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
- "preinstalled": {
-  "numpy": "2.4.6",
-  "mujoco": null,
-  "absl": "2.4.0",
-  "etils": null,
-  "glfw": null,
-  "OpenGL": null,
-  "websockets": null,
-  "scipy": "1.17.1"
- },
- "mujoco": {
-  "mujoco": "3.17.0",
-  "fetched": [
-   {
-    "file": "etils-1.15.0-py3-none-any.whl",
-    "bytes": 177402,
-    "sha256": "b9e7f3d7ab980c564245cd54e2b928e6abcb0521d6042ad3fdb13eea725309f0"
-   },
-   {
-    "file": "glfw-2.11.0-py2.py3-none-manylinux2014_x86_64.whl",
-    "bytes": 247001,
-    "sha256": "a08e1135d02c9408d7622db3d391e3e33e4187754ec45633e9a482c775f4846c"
-   },
-   {
-    "file": "pyopengl-3.1.10-py3-none-any.whl",
-    "bytes": 3194996,
-    "sha256": "794a943daced39300879e4e47bd94525280685f42dbb5a998d336cfff151d74f"
-   },
-   {
-    "file": "websockets-17.4-py3-none-any.whl",
-    "bytes": 212900,
-    "sha256": "c6bd2c9781915592b209160d0f017d4c7c82ad53075e6b0c24d2a89299e7f9e9"
-   },
-   {
-    "file": "mujoco-3.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
-    "bytes": 26654565,
-    "sha256": "42371356efe53a5f5f73ed03fcb967bdf04048017f80e2fca01e71a360e42da2"
+ "parts": {
+  "python": "3.12.3",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.39",
+  "preinstalled": {
+   "numpy": "2.4.6",
+   "mujoco": null,
+   "absl": "2.4.0",
+   "etils": null,
+   "glfw": null,
+   "OpenGL": null,
+   "websockets": null,
+   "scipy": "1.17.1"
+  },
+  "mujoco": {
+   "mujoco": "3.17.0",
+   "fetched": [
+    "etils-1.15.0-py3-none-any.whl",
+    "glfw-2.11.0-py2.py3-none-manylinux2014_x86_64.whl",
+    "pyopengl-3.1.10-py3-none-any.whl",
+    "websockets-17.4-py3-none-any.whl",
+    "mujoco-3.17.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+   ],
+   "seconds": 1.4
+  },
+  "menagerie": {
+   "root": "/tmp/scenespec_bs2vcqe0/mujoco_menagerie",
+   "files": 71,
+   "bytes": 35567194,
+   "commit": "370c43965323c0944b433b202aac5058b5f907a9",
+   "seconds": 1.7
+  },
+  "checker": {
+   "seconds": 0.26,
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "passed": true,
+   "reason": "",
+   "checks": {
+    "kind_matches_relation": true,
+    "graspable_width": true,
+    "object_fits_target": true,
+    "not_in_goal_at_start": true,
+    "object_size_plausible": true,
+    "target_size_plausible": true,
+    "compiles": true,
+    "model_is_trusted": true,
+    "no_penetration_at_start": true,
+    "object_clear_of_target_at_start": true,
+    "robot_clear_of_scene_at_start": true,
+    "object_stays_put": true,
+    "object_at_rest": true,
+    "object_on_table": true,
+    "no_penetration_at_rest": true,
+    "not_in_goal_at_rest": true
    }
-  ],
-  "seconds": 1.8
+  },
+  "works": true
  },
- "menagerie": {
-  "root": "/tmp/scenespec_kde_9hur/mujoco_menagerie",
-  "files": 71,
-  "bytes": 35567194,
-  "commit": "370c43965323c0944b433b202aac5058b5f907a9",
-  "seconds": 2.1
- },
- "checker": {
-  "seconds": 0.28,
-  "stage1": true,
-  "stage2": true,
-  "stage3": true,
-  "passed": true,
-  "reason": "",
-  "checks": {
-   "kind_matches_relation": true,
-   "graspable_width": true,
-   "object_fits_target": true,
-   "not_in_goal_at_start": true,
-   "object_size_plausible": true,
-   "target_size_plausible": true,
-   "compiles": true,
-   "model_is_trusted": true,
-   "no_penetration_at_start": true,
-   "object_clear_of_target_at_start": true,
-   "robot_clear_of_scene_at_start": true,
-   "object_stays_put": true,
-   "object_at_rest": true,
-   "object_on_table": true,
-   "no_penetration_at_rest": true,
-   "not_in_goal_at_rest": true
-  }
- },
- "works": true
+ "scorer": {
+  "returncode": 0,
+  "seconds": 6.9,
+  "summary": {
+   "method": "template",
+   "tasks": 20,
+   "unsupported": {
+    "object_too_wide_for_gripper": 1,
+    "no_object_size_reference": 2,
+    "object_thinner_than_spec_minimum": 1,
+    "no_target_size_reference": 1,
+    "lid_needs_open_rim": 1
+   },
+   "scored": 14,
+   "stage3_ran": true,
+   "stage3_note": "bootstrapped mujoco 3.17.0 in 2.1 s",
+   "stage1": 14,
+   "stage2": 3,
+   "stage3": 3,
+   "passed": 3,
+   "by_group": {
+    "seen_object": {
+     "scored": 6,
+     "stage2": 2,
+     "passed": 2
+    },
+    "unseen_object": {
+     "scored": 5,
+     "stage2": 1,
+     "passed": 1
+    },
+    "unseen_pair": {
+     "scored": 3,
+     "stage2": 0,
+     "passed": 0
+    }
+   },
+   "stage2_checks": {
+    "kind_matches_relation": {
+     "True": 14
+    },
+    "graspable_width": {
+     "True": 14
+    },
+    "object_fits_target": {
+     "True": 12,
+     "False": 2
+    },
+    "not_in_goal_at_start": {
+     "True": 14
+    },
+    "object_size_plausible": {
+     "True": 7,
+     "False": 7
+    },
+    "target_size_plausible": {
+     "True": 6,
+     "False": 8
+    }
+   }
+  },
+  "stderr": "WARNING: Attach conflict when attaching 'robotiq_2f85' to 'panda nohand', policy is 'warning'\ncone: parent has 0 (default), child has 1, keeping parent value\n\n/checkout/scenespec/compile.py:46: UserWarning: Attach conflict when attaching 'robotiq_2f85' to 'panda nohand', policy is 'warning'\ncone: parent has 0 (default), child has 1, keeping parent value\n  return build_scene_spec(spec, menagerie).compile()\nWARNING: Attach conflict when attaching 'robotiq_2f85' to 'panda nohand', policy is 'warning'\ncone: parent has 0 (default), child has 1, keeping parent value\n\nWARNING: Attach conflict when attaching 'robotiq_2f85' to 'panda nohand', policy is 'warning'\ncone: parent has 0 (default), child has 1, keeping parent value\n\n"
+ }
 }

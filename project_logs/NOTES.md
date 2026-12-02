@@ -416,3 +416,7 @@ Unverified or weak:
   object 89 of 130, unseen pair 84 of 90. Without the reviewer_only names: 215 (54, 77, 84). Not scorable:
   27 excluded by review, 25 too wide for the gripper, 15 with no target reference, 4 balls.
 - Unverified: the eval command has not run on a GPU; the widening plan is a proposal with estimated costs.
+- External lists kept outside the repo in `~/Documents/Halo-Competition/external_lists/`: LVIS v1 categories from
+  the detectron2 repository (SHA-256 2fd8d25a...fc6a) and the YCB object list from the YCB benchmarks site
+  (SHA-256 45833160...f017). YCB dimensions come from Table II of arXiv:1502.03143, copied as printed into
+  `scenespec/data/ycb_table2.json`; the YCB website returned an error.

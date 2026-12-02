@@ -356,23 +356,28 @@ Results: `scenespec/results/dev_v0_strict3_*.json`; job list `scenespec/data/sta
 
 ### Why tuned v2 trails on unseen objects (2026-12-02, from saved outputs, one try)
 
-Passes per unseen object name, of the tasks with that name (script output; `sizes_v3_reviewed`, stages 1 to 3):
+Passes per unseen object name, of the tasks with that name. Current references (`sizes_v3_reviewed`), stages 1 to 3,
+from `scenespec/results/dev_v0_unseen_objects.json` (script `scenespec/analysis/unseen_objects.py`). The totals match
+the rescored table above (58 of 82 is 70.7 percent, 55 of 82 is 67.1).
 
-| Name | Tasks | Tuned v2 | Few-shot (earlier) | Few-shot (strict) | Teacher | Base | v2's failure cause |
-|---|---|---|---|---|---|---|---|
-| toy | 10 | 9 | 8 | 8 | 8 | 5 | size 1 |
-| fork | 10 | 3 | 5 | 10 | 4 | 1 | size 7 |
-| case | 10 | 6 | 6 | 6 | 6 | 2 | size 2, out of bounds 2 |
-| remote | 10 | 10 | 7 | 7 | 7 | 4 | none |
-| cellar | 10 | 2 | 8 | 1 | 8 | 7 | size 8 |
-| carrot | 8 | 1 | 3 | 4 | 6 | 0 | size 7 |
-| chopstick | 7 | 1 | 7 | 7 | 1 | 0 | size 5, fit 3 |
-| lemon | 7 | 7 | 7 | 4 | 7 | 2 | none |
-| strawberry | 5 | 5 | 2 | 1 | 5 | 4 | none |
-| toothbrush | 4 | 0 | 4 | 4 | 0 | 0 | size 4 |
-| glass | 1 | 0 | 0 | 0 | 0 | 0 | target size 1 |
+| Name | Tasks | Tuned v2 | Tuned v1 | Few-shot (earlier) | Few-shot (strict) | Teacher | Base | v2's failure cause |
+|---|---|---|---|---|---|---|---|---|
+| toy | 10 | 9 | 9 | 9 | 8 | 8 | 5 | object size 1 |
+| fork | 10 | 3 | 0 | 5 | 10 | 4 | 1 | object size 7 |
+| case | 10 | 6 | 6 | 6 | 6 | 6 | 2 | object size 2, out of bounds 2 |
+| remote | 10 | 10 | 6 | 7 | 7 | 7 | 4 | none |
+| cellar | 10 | 2 | 2 | 8 | 1 | 8 | 7 | object size 8 |
+| carrot | 8 | 1 | 4 | 3 | 4 | 6 | 0 | object size 7 |
+| chopstick | 7 | 1 | 5 | 7 | 7 | 4 | 0 | object size 5, does not fit 3 |
+| lemon | 7 | 7 | 7 | 7 | 4 | 7 | 2 | none |
+| strawberry | 5 | 5 | 5 | 2 | 1 | 5 | 4 | none |
+| toothbrush | 4 | 0 | 0 | 4 | 4 | 0 | 0 | object size 4 |
+| glass | 1 | 0 | 0 | 0 | 0 | 0 | 0 | target size 1 |
+| **all 11 names** | 82 | 44 | 44 | 58 | 52 | 55 | 25 | |
 
-(Counts above are from the run before the bowl and spoon change, which altered no v2 verdict on these tasks.)
+Correction, 2026-12-02: the first version of this table was read from the files scored before the bowl and spoon
+change and summed to 57 for few-shot and 52 for the teacher. The numbers above are current. The change moved one
+few-shot task and three teacher tasks (chopstick into a bowl) from fail to pass, and none of v2's.
 
 - The gap is concentrated. Five names (fork, cellar, carrot, chopstick, toothbrush) hold 32 of v2's 38 failures
   on unseen objects. On toy, case, remote, lemon and strawberry v2 is level with or ahead of the prompt.
@@ -389,6 +394,70 @@ Passes per unseen object name, of the tasks with that name (script output; `size
 - So yes: v2 reuses or blends sizes from similar training names, and misses by a few millimetres. The training
   set has rows for only 39 object names, and 2,291 of its 5,065 rows are marker, block or pen.
 - Only 11 unseen names are in the dev set, so one name is worth 5 to 12 points of the unseen-object number.
+
+### Size-tolerance sensitivity (2026-12-02, report only; the official tolerance stays 0)
+
+Percent passing stages 1 to 3 at size tolerance 0 / 5 / 10 / 15 percent. One try unless noted. From saved answers,
+`scenespec/results/dev_v0_tolerance_sensitivity.json`.
+
+| Method | All | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|
+| Template | 20.9 / 20.9 / 22.0 / 25.8 | 37.5 / 37.5 / 37.5 / 37.5 | 25.6 / 25.6 / 28.0 / 30.5 | 3.3 / 3.3 / 3.3 / 11.7 |
+| Lookup | 65.4 / 65.4 / 65.4 / 65.4 | 95.0 / 95.0 / 95.0 / 95.0 | 30.5 / 30.5 / 30.5 / 30.5 | 93.3 / 93.3 / 93.3 / 93.3 |
+| Base | 29.7 / 30.8 / 30.8 / 34.6 | 27.5 / 27.5 / 27.5 / 30.0 | 30.5 / 30.5 / 30.5 / 34.1 | 30.0 / 33.3 / 33.3 / 38.3 |
+| Base, best of 5 | 37.9 / 39.0 / 39.6 / 46.2 | 32.5 / 32.5 / 35.0 / 37.5 | 39.0 / 39.0 / 39.0 / 47.6 | 40.0 / 43.3 / 43.3 / 50.0 |
+| Few-shot (earlier) | 65.9 / 65.9 / 66.5 / 68.1 | 70.0 / 70.0 / 70.0 / 72.5 | 70.7 / 70.7 / 72.0 / 72.0 | 56.7 / 56.7 / 56.7 / 60.0 |
+| Few-shot (earlier), best of 5 | 75.8 / 75.8 / 76.9 / 79.1 | 75.0 / 75.0 / 77.5 / 80.0 | 82.9 / 82.9 / 84.1 / 85.4 | 66.7 / 66.7 / 66.7 / 70.0 |
+| Few-shot (strict) | 62.6 / 62.6 / 64.3 / 66.5 | 62.5 / 62.5 / 62.5 / 65.0 | 63.4 / 63.4 / 65.9 / 68.3 | 61.7 / 61.7 / 63.3 / 65.0 |
+| Few-shot (strict), best of 5 | 68.7 / 68.7 / 69.8 / 71.4 | 67.5 / 67.5 / 67.5 / 70.0 | 70.7 / 70.7 / 73.2 / 74.4 | 66.7 / 66.7 / 66.7 / 68.3 |
+| Tuned v1 | 59.3 / 60.4 / 61.0 / 68.1 | 55.0 / 57.5 / 60.0 / 60.0 | 53.7 / 53.7 / 53.7 / 65.9 | 70.0 / 71.7 / 71.7 / 76.7 |
+| Tuned v1, best of 5 | 68.7 / 68.7 / 68.7 / 70.9 | 60.0 / 60.0 / 60.0 / 65.0 | 68.3 / 68.3 / 68.3 / 68.3 | 75.0 / 75.0 / 75.0 / 78.3 |
+| Tuned v2 | 73.1 / 73.1 / 76.9 / 84.6 | 90.0 / 90.0 / 92.5 / 95.0 | 53.7 / 53.7 / 59.8 / 75.6 | 88.3 / 88.3 / 90.0 / 90.0 |
+| Tuned v2, best of 5 | 84.6 / 85.2 / 86.8 / 88.5 | 97.5 / 97.5 / 97.5 / 97.5 | 73.2 / 73.2 / 76.8 / 80.5 | 91.7 / 93.3 / 93.3 / 93.3 |
+| Teacher | 65.4 / 66.5 / 67.6 / 69.8 | 45.0 / 50.0 / 50.0 / 52.5 | 67.1 / 67.1 / 69.5 / 72.0 | 76.7 / 76.7 / 76.7 / 78.3 |
+| Teacher, best of 5 | 71.4 / 73.6 / 74.7 / 76.9 | 55.0 / 57.5 / 57.5 / 65.0 | 73.2 / 76.8 / 78.0 / 79.3 | 80.0 / 80.0 / 81.7 / 81.7 |
+| Lookup, else base | 65.4 / 65.4 / 65.4 / 67.0 | 95.0 / 95.0 / 95.0 / 95.0 | 30.5 / 30.5 / 30.5 / 34.1 | 93.3 / 93.3 / 93.3 / 93.3 |
+| Lookup, else few-shot (strict) | 80.2 / 80.2 / 81.3 / 82.4 | 95.0 / 95.0 / 95.0 / 95.0 | 63.4 / 63.4 / 65.9 / 68.3 | 93.3 / 93.3 / 93.3 / 93.3 |
+| Lookup, else tuned v1 | 75.8 / 75.8 / 75.8 / 81.3 | 95.0 / 95.0 / 95.0 / 95.0 | 53.7 / 53.7 / 53.7 / 65.9 | 93.3 / 93.3 / 93.3 / 93.3 |
+| Lookup, else tuned v2 | 75.8 / 75.8 / 78.6 / 85.7 | 95.0 / 95.0 / 95.0 / 95.0 | 53.7 / 53.7 / 59.8 / 75.6 | 93.3 / 93.3 / 93.3 / 93.3 |
+
+- At 0 and 5 percent the order on unseen objects is the same: few-shot (earlier) 70.7, teacher 67.1, v2 53.7.
+- v2's unseen-object failures are near misses: it gains 6 points at 10 percent and reaches 75.6 at 15 percent,
+  ahead of few-shot (72.0) and the teacher (72.0). The other methods move by 1 to 5 points over the same span,
+  except tuned v1 (53.7 to 65.9).
+- This does not change the official result. It says v2's sizes are close and consistently a little off.
+
+### Which check few-shot fails on unseen objects, by name (2026-12-02, one try)
+
+- Few-shot, earlier examples (24 failures): fork: does not fit 4, object size 1; toy: target size 1; carrot: target size 3, does not fit 2; cellar: does not fit 2; strawberry: object size 3, target size 1; remote: overlap at start 1, target size 3, does not fit 1; case: overlap at start 1, object size 4, target size 1; glass: target size 1.
+- Few-shot, strict examples (30 failures): toy: target size 2; carrot: target size 4; lemon: object size 2, target size 1; cellar: object size 9, target size 2; strawberry: object size 4; case: object size 4, target size 1; remote: overlap at start 1, target size 2; glass: target size 1.
+- No few-shot answer on unseen objects is out of bounds or invalid JSON. The earlier prompt fails mostly on the
+  target's size and on fit; the strict prompt fails mostly on the object's size, 9 of them the salt cellar.
+
+### Copied-size rate on unseen objects (2026-12-02, one try; tracked again for v3)
+
+Share of the 82 unseen-object answers whose three object sizes are exactly the most common size of one training
+object name. v1 is compared with its own training rows, the others with the v2 rows.
+
+| Method | Copied | Percent | Which |
+|---|---|---|---|
+| Tuned v2 | 4 | 4.9 | {'toy <- plush': 2, 'toy <- animal': 1, 'case <- doll': 1} |
+| Tuned v1 | 3 | 3.7 | {'toy <- plush': 3} |
+| Few-shot (earlier) | 1 | 1.2 | {'fork <- screwdriver': 1} |
+| Few-shot (strict) | 8 | 9.8 | {'cellar <- cube': 8} |
+
+- By this definition the rate is low for every method, and it misses v2's fork answers: they are the spoon's
+  second most common size, or differ from it in one number.
+- A looser count, exactly the size of any training row: v2 36.6 percent, v1 28.0, few-shot earlier 32.9, few-shot strict 24.4, base 29.3.
+  It does not separate the methods either: round sizes such as a 5 cm cube are common training rows, and base
+  Gemma writes them without having seen the training set.
+- So neither count is a good measure of copying. The per-name sizes above are the evidence for it.
+
+### Eval command, live (2026-12-02)
+
+`python -m scenespec.eval --data scenespec/data/dev_v0.jsonl --seed 0 --bootstrap_mujoco` in the stock Halo image
+on one H200, Hub off: base 29.7 percent (217 s), with the v2 adapter 73.1 percent (277 s). Each run's 182 answers
+are text-identical to the saved ones. Results: `scenespec/results/eval_dev_v0_*_seed0.json`.
 
 ### Training run `gemma-sft-v2` (2026-12-02)
 

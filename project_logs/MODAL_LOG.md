@@ -234,3 +234,23 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
   Record: `scenespec/results/gemma_sft_v2_backup.json`.
 - Cost: not read. Estimate: under one cent.
 - The dev rescore of the same morning ran on the Mac, not on Modal: 18 jobs, about 5 minutes, no cost.
+
+### 2026-12-02, 10:46 to 10:52 CST, `scenespec-eval-gpu`: the eval command, live (2 x H200)
+
+- Started by: Claude Code, on the participant's go (cap 1.50 dollars). Estimate before: 0.80 dollars.
+- Script: `scenespec/cloud/eval_gpu.py`, detached, 20-minute timeout, no retries. It runs
+  `python -m scenespec.eval --data scenespec/data/dev_v0.jsonl --seed 0 --bootstrap_mujoco [--adapter ...]` in the
+  stock Halo image with nothing installed, `HF_HUB_OFFLINE=1`, the base model from the volume's cache.
+- Hardware: one H200 per run, two runs side by side.
+- Wall time inside the function: base 216.7 s, tuned v2 277.1 s. MuJoCo bootstrap 1.3 to 1.4 s.
+- Result: base 29.7 percent, tuned v2 73.1 percent, stages 1 to 3. Both equal the saved-answer scores; all 182
+  answers of each run are text-identical to the saved ones.
+- Cost: not read. Estimate: about 0.75 dollars (494 s of H200 in the functions plus container start).
+- Problems: none.
+
+### Running tally (estimates, not dashboard readings)
+
+- Balance read by the participant at 10:00 CST on 2026-12-02: 13.19 dollars. The 200-dollar credit has not landed.
+- Since then: eval command test, about 0.75. Estimated balance: about 12.45 dollars.
+- Rule until the credit lands: MuJoCo checks run on the Mac, and any run that would leave less than 3 dollars
+  needs the participant's go first.

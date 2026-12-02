@@ -15,6 +15,7 @@ from scenespec.checker import check_output
 from scenespec.geometry import Contract, unsupported_reason
 from scenespec.lookup import lookup_spec
 from scenespec.spec import SpecError, parse_spec
+from scenespec.tasks.parse import parse
 from scenespec.template import template_spec
 
 METHODS = ("template", "lookup", "greedy", "best_of_k")
@@ -55,7 +56,7 @@ def main():
         for line in f:
             task = json.loads(line)
             contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
-            row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=unsupported_reason(contract, sizes))
+            row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=parse(task["text"]).reason or unsupported_reason(contract, sizes))
             if row["unsupported"] is None:
                 if args.method == "template":
                     candidates = [template_spec(task["text"])]

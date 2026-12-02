@@ -166,3 +166,26 @@ Short dated entries: the decision, the reason, what was considered and rejected.
   Until then `sizes_v1` is a draft and no result depends on it.
 - The circularity rule stays as it is. Where it removes a name's teacher sources, that is reported, not relaxed.
 - Scope of the scrape: names with 10 or more labels, not all 276.
+
+## 2026-12-01. Both keys appeared in the session log
+
+- The Firecrawl API key and the HuggingFace token were pasted into the chat, so both are in the Claude Code
+  session log. They must be redacted before the trajectories are submitted (scan with trufflehog, then check by
+  hand for `fc-` and `hf_` strings). Rotating both after the competition is the safe course.
+- Where they live: Firecrawl key in `halo-private/.env` (gitignored); HuggingFace token in the Modal secret
+  `huggingface-secret`. Neither is in the repo.
+
+## 2026-12-01. Teacher gets no size hints; lid is out of v0; lookup baseline changes
+
+- The teacher model writes specs with no size hints from any scrape. The circularity rule is then satisfied
+  without a teacher pool, and the remaining teacher-pool searches are skipped. `sizes_teacher_v1.json` and
+  `sizes_teacher_pilot_v0.json` are not used for training.
+- "lid" is excluded from v0 as an object, with the reason `lid_needs_open_rim`: a lid goes on an open rim, which
+  v0 cannot build, and the size sources mix small stoppers with pot lids. Cost: 472 labels. In scope is now 4,411
+  labels (train 2,763; 54 held-out objects; 21 held-out pairs).
+- The lookup baseline will be a training-set lookup: per object name in the training split, the median of the
+  verified spec values; unseen names fall back to the template default. It replaces the scraped-table lookup once
+  verified training specs exist.
+- The gripper rule is not applied to the full split until the participant returns `sizes_v1_review.csv`.
+- Order: teacher on the pilot, then about 200 training specs and a 50-step SFT smoke test, then cylinders,
+  capsules and the stage 4 controller (unless a teammate takes those in parallel).

@@ -36,6 +36,8 @@ DEFORMABLE = {"cloth", "towel", "rag", "napkin", "tissue", "paper", "serviette",
 FIXTURE = {"arm", "drawer", "cabinet", "cupboard", "fridge", "refrigerator", "freezer", "microwave", "oven", "sink", "shelf", "rack", "dishwasher", "washer", "machine", "sofa", "couch", "bed", "chair", "floor", "stove", "toaster", "drainer", "hook", "railing", "rail", "wall", "door", "window", "windowsill", "stool", "bench", "ottoman", "carpet", "rug", "ground", "dryer", "burner", "hob", "cooker", "trash", "trashcan", "dustbin", "wardrobe", "closet", "locker", "hanger", "stand", "holder", "dispenser", "printer", "laptop", "keyboard", "tap", "faucet", "basin", "bathtub", "tub", "toilet", "seat", "armrest", "cushion", "pillow", "mattress", "nightstand", "dresser", "bookshelf", "compartment", "slot", "hole", "socket", "outlet", "airfryer", "fryer", "grill", "griddle", "island", "ledge", "sill", "step", "stair", "stairs", "podium", "stovetop", "dishrack", "maker", "backpack"}
 # Directions and arrangements a label uses after "in" / "on" that are not a thing to put something in or on.
 NOT_A_THING = {"left", "right", "upright", "position", "back", "forward", "forwards", "backward", "backwards", "sideways", "slightly", "front", "middle", "center", "centre", "side", "top", "bottom", "edge", "corner", "rest", "place", "spot", "way", "air", "stack", "tower", "pile", "row", "line", "opening", "order", "properly", "too", "directly", "bottom-down", "upside-down", "correctly", "carefully", "gently", "set", "above", "below"}
+# Objects scope v0 leaves out, with the reason reported. A lid is put on an open rim, which v0 cannot build.
+EXCLUDED_OBJECTS = {"lid": "lid_needs_open_rim"}
 TABLE = {"table", "counter", "countertop", "desk", "tabletop", "worktop", "surface"}
 
 
@@ -107,6 +109,8 @@ def parse(text):
     if src and head_noun(src) not in TABLE | NOT_A_THING:
         # the object starts in or on another thing; scope v0 starts every object on the table
         return Parsed(False, "object_starts_on_or_in_something", **fields)
+    if o in EXCLUDED_OBJECTS:
+        return Parsed(False, EXCLUDED_OBJECTS[o], **fields)
     if o in VAGUE:
         return Parsed(False, "vague_object", **fields)
     if g in VAGUE:

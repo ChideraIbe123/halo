@@ -281,3 +281,13 @@ scenespec/data/size_queries_v1.json --tasks scenespec/data/droid_tasks_v0.jsonl 
 - If those suspicions are right, supported labels are about 3,990 with small lids counted, or about 3,520 if lids
   are pot lids. That is an estimate from Claude's flags, to be settled by the hand review.
 - The rule is not yet applied to the split file or the training set.
+
+## 2026-12-01. Lid excluded; pilot rescored (run locally, free)
+
+- Split rebuilt: 4,411 in-scope labels, 584 refused as `lid_needs_open_rim`. Buckets (labels): train 2,763;
+  eval_unseen_object 780; eval_unseen_pair 310; eval_seen 267; excluded 191; eval_unseen_target 100. Leak checks
+  clean.
+- The pilot file is unchanged, so earlier model outputs still line up. Its lid task is now reported unsupported,
+  leaving 14 scored tasks (6 seen object, 5 unseen object, 3 unseen pair).
+- Rescored on 14: template 3, scraped-table lookup 3, base Gemma one try 2, base Gemma best of 5: 3.
+- Stage 3 has now run on base Gemma's passing outputs: 2 of 2 (one try) and 3 of 3 (best of 5) settle.

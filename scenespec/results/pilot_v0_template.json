@@ -6,17 +6,18 @@
    "object_too_wide_for_gripper": 1,
    "no_object_size_reference": 2,
    "object_thinner_than_spec_minimum": 1,
-   "no_target_size_reference": 1
+   "no_target_size_reference": 1,
+   "lid_needs_open_rim": 1
   },
-  "scored": 15,
+  "scored": 14,
   "stage3_ran": true,
-  "stage1": 15,
+  "stage1": 14,
   "stage2": 3,
   "stage3": 3,
   "passed": 3,
   "by_group": {
    "seen_object": {
-    "scored": 7,
+    "scored": 6,
     "stage2": 2,
     "passed": 2
    },
@@ -33,25 +34,25 @@
   },
   "stage2_checks": {
    "kind_matches_relation": {
-    "True": 15
+    "True": 14
    },
    "graspable_width": {
-    "True": 15
+    "True": 14
    },
    "object_fits_target": {
-    "True": 13,
+    "True": 12,
     "False": 2
    },
    "not_in_goal_at_start": {
-    "True": 15
+    "True": 14
    },
    "object_size_plausible": {
-    "True": 8,
+    "True": 7,
     "False": 7
    },
    "target_size_plausible": {
     "True": 6,
-    "False": 9
+    "False": 8
    }
   }
  },
@@ -63,6 +64,8 @@
    "text": "pick up a yellow rubber duck toy and place it in the green bowl",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.07], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
    "stage1": true,
    "stage2": true,
    "stage3": true,
@@ -85,6 +88,33 @@
     "object_on_table": true,
     "no_penetration_at_rest": true,
     "not_in_goal_at_rest": true
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.07,
+     0.07,
+     0.07
+    ],
+    "object_reference_low": [
+     0.041,
+     0.043,
+     0.046
+    ],
+    "object_reference_high": [
+     0.076,
+     0.076,
+     0.102
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.05,
+     0.1
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.038,
+     0.1
+    ]
    }
   },
   {
@@ -108,6 +138,8 @@
    "text": "place the fork on the white plate",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.016, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -120,6 +152,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": false,
     "target_size_plausible": true
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "object_reference_low": [
+     0.005,
+     0.0246,
+     0.178
+    ],
+    "object_reference_high": [
+     0.005,
+     0.0246,
+     0.204
+    ],
+    "target_half_m": 0.08,
+    "target_half_reference": [
+     0.075,
+     0.14
+    ],
+    "target_height_m": 0.016,
+    "target_height_reference": [
+     0.02,
+     0.0254
+    ]
    }
   },
   {
@@ -136,6 +195,8 @@
    "text": "put the remote control in the basket",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -148,6 +209,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": false,
     "target_size_plausible": false
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "object_reference_low": [
+     0.02,
+     0.047,
+     0.17
+    ],
+    "object_reference_high": [
+     0.0254,
+     0.047,
+     0.19
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.06,
+     0.126
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.1,
+     0.2
+    ]
    }
   },
   {
@@ -157,6 +245,8 @@
    "text": "put the salt cellar inside the white pot",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -169,6 +259,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": false,
     "target_size_plausible": false
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "object_reference_low": [
+     0.051,
+     0.051,
+     0.092
+    ],
+    "object_reference_high": [
+     0.092,
+     0.105,
+     0.127
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.09,
+     0.1
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.06,
+     0.1
+    ]
    }
   },
   {
@@ -178,6 +295,8 @@
    "text": "put the eyeglasses case on top of the bottle",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -190,6 +309,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": false,
     "target_size_plausible": false
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "object_reference_low": [
+     0.025,
+     0.06,
+     0.14
+    ],
+    "object_reference_high": [
+     0.042,
+     0.079,
+     0.178
+    ],
+    "target_half_m": 0.08,
+    "target_half_reference": [
+     0.032,
+     0.045
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.14,
+     0.25
+    ]
    }
   },
   {
@@ -199,6 +345,8 @@
    "text": "put the blue pen in the bowl",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.132, 0.012, 0.012], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -211,6 +359,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": true,
     "target_size_plausible": true
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.012,
+     0.012,
+     0.132
+    ],
+    "object_reference_low": [
+     0.0107,
+     0.0107,
+     0.127
+    ],
+    "object_reference_high": [
+     0.0148,
+     0.0148,
+     0.147
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.05,
+     0.1
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.038,
+     0.1
+    ]
    }
   },
   {
@@ -227,6 +402,8 @@
    "text": "put the coffee cup into the mug cup",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.09], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -239,6 +416,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": true,
     "target_size_plausible": false
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.07,
+     0.07,
+     0.09
+    ],
+    "object_reference_low": [
+     0.073,
+     0.073,
+     0.078
+    ],
+    "object_reference_high": [
+     0.09,
+     0.09,
+     0.094
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.035,
+     0.041
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.06,
+     0.095
+    ]
    }
   },
   {
@@ -248,6 +452,8 @@
    "text": "put the orange building block on the tray",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -260,6 +466,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": false,
     "target_size_plausible": true
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "object_reference_low": [
+     0.0078,
+     0.0078,
+     0.0096
+    ],
+    "object_reference_high": [
+     0.0192,
+     0.032,
+     0.064
+    ],
+    "target_half_m": 0.08,
+    "target_half_reference": [
+     0.065,
+     0.1375
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.02,
+     0.065
+    ]
    }
   },
   {
@@ -269,6 +502,8 @@
    "text": "put the pineapple plushie on the black tray",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
    "stage1": true,
    "stage2": true,
    "stage3": true,
@@ -291,6 +526,33 @@
     "object_on_table": true,
     "no_penetration_at_rest": true,
     "not_in_goal_at_rest": true
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "object_reference_low": [
+     null,
+     null,
+     0.075
+    ],
+    "object_reference_high": [
+     null,
+     null,
+     0.15
+    ],
+    "target_half_m": 0.08,
+    "target_half_reference": [
+     0.065,
+     0.1375
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.02,
+     0.065
+    ]
    }
   },
   {
@@ -300,6 +562,8 @@
    "text": "put the black marker in the brown mug",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.128, 0.018, 0.018], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -312,6 +576,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": true,
     "target_size_plausible": false
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.018,
+     0.018,
+     0.128
+    ],
+    "object_reference_low": [
+     0.0165,
+     0.0165,
+     0.139
+    ],
+    "object_reference_high": [
+     0.0165,
+     0.0165,
+     0.139
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.035,
+     0.041
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.06,
+     0.095
+    ]
    }
   },
   {
@@ -321,6 +612,8 @@
    "text": "put the orange ball onto the metal plate",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.016, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 1,
    "stage1": true,
    "stage2": true,
    "stage3": true,
@@ -343,6 +636,33 @@
     "object_on_table": true,
     "no_penetration_at_rest": true,
     "not_in_goal_at_rest": true
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "object_reference_low": [
+     0.0654,
+     0.0654,
+     0.0654
+    ],
+    "object_reference_high": [
+     0.0686,
+     0.0686,
+     0.0686
+    ],
+    "target_half_m": 0.08,
+    "target_half_reference": [
+     0.075,
+     0.14
+    ],
+    "target_height_m": 0.016,
+    "target_height_reference": [
+     0.02,
+     0.0254
+    ]
    }
   },
   {
@@ -357,21 +677,7 @@
    "bucket": "train",
    "group": "seen_object",
    "text": "put the lid on the white flask",
-   "unsupported": null,
-   "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
-   "stage1": true,
-   "stage2": false,
-   "stage3": null,
-   "passed": false,
-   "reason": "stage2:target_size_plausible",
-   "checks": {
-    "kind_matches_relation": true,
-    "graspable_width": true,
-    "object_fits_target": true,
-    "not_in_goal_at_start": true,
-    "object_size_plausible": true,
-    "target_size_plausible": false
-   }
+   "unsupported": "lid_needs_open_rim"
   },
   {
    "id": "pilot_v0_17",
@@ -380,6 +686,8 @@
    "text": "put a sauce bottle in the basket",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.18], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -392,6 +700,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": false,
     "target_size_plausible": false
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.18
+    ],
+    "object_reference_low": [
+     0.046,
+     0.046,
+     0.168
+    ],
+    "object_reference_high": [
+     0.046,
+     0.046,
+     0.168
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.06,
+     0.126
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.1,
+     0.2
+    ]
    }
   },
   {
@@ -401,6 +736,8 @@
    "text": "pick up the green straw and put it into the white mug",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -413,6 +750,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": false,
     "target_size_plausible": false
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "object_reference_low": [
+     0.003,
+     0.003,
+     null
+    ],
+    "object_reference_high": [
+     0.013,
+     0.013,
+     null
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.035,
+     0.041
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.06,
+     0.095
+    ]
    }
   },
   {
@@ -422,6 +786,8 @@
    "text": "put the orange rubber duck in the silver pot",
    "unsupported": null,
    "output": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, 0.15]}}",
+   "tries": 1,
+   "tries_passed": 0,
    "stage1": true,
    "stage2": false,
    "stage3": null,
@@ -434,6 +800,33 @@
     "not_in_goal_at_start": true,
     "object_size_plausible": true,
     "target_size_plausible": false
+   },
+   "against_reference": {
+    "object_sorted_m": [
+     0.06,
+     0.06,
+     0.06
+    ],
+    "object_reference_low": [
+     0.041,
+     0.043,
+     0.046
+    ],
+    "object_reference_high": [
+     0.076,
+     0.076,
+     0.102
+    ],
+    "target_half_m": 0.07,
+    "target_half_reference": [
+     0.09,
+     0.1
+    ],
+    "target_height_m": 0.06,
+    "target_height_reference": [
+     0.06,
+     0.1
+    ]
    }
   }
  ]

@@ -5,20 +5,21 @@
  "labels_episodes": 74740,
  "scope_filter": {
   "no_pick_place_form": 26458,
-  "in_scope": 4883,
   "object_starts_on_or_in_something": 4496,
+  "in_scope": 4411,
   "target_phrase_not_simple": 3608,
   "object_phrase_not_simple": 2504,
-  "target_is_fixture": 1700,
+  "target_is_fixture": 1655,
   "deformable_object": 1391,
   "vague_object": 951,
-  "target_is_table": 671,
-  "object_equals_target": 493,
+  "target_is_table": 633,
+  "lid_needs_open_rim": 584,
+  "object_equals_target": 492,
   "plural_object": 450,
-  "deformable_target": 285,
-  "target_not_a_thing": 224,
-  "vague_target": 186,
-  "plural_target": 123,
+  "deformable_target": 271,
+  "target_not_a_thing": 220,
+  "vague_target": 180,
+  "plural_target": 119,
   "object_not_a_thing": 113
  },
  "settings": {
@@ -66,11 +67,11 @@
   "book": 35,
   "remote": 34,
   "case": 17,
-  "carrot": 15,
   "cellar": 15,
-  "toothbrush": 13,
-  "lemon": 13,
+  "carrot": 15,
   "stick": 13,
+  "lemon": 13,
+  "toothbrush": 13,
   "chopstick": 11,
   "strawberry": 10,
   "disc": 7,
@@ -80,40 +81,40 @@
   "bread": 4,
   "bat": 4,
   "donut": 3,
+  "pliers": 3,
   "vial": 3,
   "controller": 3,
-  "pliers": 3,
+  "cucumber": 2,
   "stand": 2,
   "die": 2,
-  "glass": 2,
-  "plug": 2,
-  "dispenser": 2,
-  "cucumber": 2,
   "bow": 2,
+  "dispenser": 2,
+  "glass": 2,
   "tile": 2,
   "mixer": 2,
-  "bolt": 1,
-  "dish": 1,
+  "plug": 2,
   "spanner": 1,
-  "mango": 1,
-  "watch": 1,
-  "syrup": 1,
   "polish": 1,
-  "saltshaker": 1,
-  "stapler": 1,
-  "hoop": 1,
-  "paket": 1,
-  "bandaid": 1,
-  "radish": 1,
-  "bulb": 1,
-  "jug": 1,
-  "handle": 1,
-  "truck": 1,
-  "dongle": 1,
-  "garment": 1,
-  "carton": 1,
   "tin": 1,
-  "tulip": 1
+  "dongle": 1,
+  "mango": 1,
+  "bandaid": 1,
+  "dish": 1,
+  "carton": 1,
+  "paket": 1,
+  "watch": 1,
+  "hoop": 1,
+  "stapler": 1,
+  "radish": 1,
+  "handle": 1,
+  "syrup": 1,
+  "garment": 1,
+  "saltshaker": 1,
+  "tulip": 1,
+  "jug": 1,
+  "truck": 1,
+  "bolt": 1,
+  "bulb": 1
  },
  "held_out_pairs": [
   [
@@ -161,10 +162,6 @@
    "crate"
   ],
   [
-   "lid",
-   "mug"
-  ],
-  [
    "pen",
    "bowl"
   ],
@@ -203,37 +200,33 @@
   [
    "tool",
    "box"
-  ],
-  [
-   "toothpaste",
-   "cup"
   ]
  ],
  "buckets_texts": {
-  "train": 3104,
+  "train": 2763,
   "eval_unseen_object": 780,
-  "eval_seen": 331,
-  "eval_unseen_pair": 317,
-  "excluded_mentions_held_out": 236,
-  "eval_unseen_target": 115
+  "eval_unseen_pair": 310,
+  "eval_seen": 267,
+  "excluded_mentions_held_out": 191,
+  "eval_unseen_target": 100
  },
  "buckets_groups": {
-  "train": 2219,
+  "train": 2002,
   "eval_unseen_object": 623,
-  "eval_unseen_pair": 225,
-  "eval_seen": 214,
-  "excluded_mentions_held_out": 180,
-  "eval_unseen_target": 104
+  "eval_unseen_pair": 218,
+  "eval_seen": 192,
+  "excluded_mentions_held_out": 156,
+  "eval_unseen_target": 90
  },
  "buckets_distinct_objects": {
-  "eval_seen": 64,
+  "eval_seen": 63,
   "eval_unseen_object": 54,
-  "eval_unseen_pair": 20,
-  "eval_unseen_target": 38,
-  "excluded_mentions_held_out": 49,
-  "train": 202
+  "eval_unseen_pair": 18,
+  "eval_unseen_target": 37,
+  "excluded_mentions_held_out": 48,
+  "train": 201
  },
- "labelled_episode_texts_in_scope": 9,
+ "labelled_episode_texts_in_scope": 7,
  "checks": {
   "held_out_object_word_in_train": [],
   "held_out_pair_in_train": [],
@@ -265,19 +258,15 @@
    "cup",
    "can"
   ],
-  "distinct_object_names": 276,
+  "distinct_object_names": 275,
   "names_covered_exact": 10,
-  "names_uncovered_exact": 266,
-  "texts": 4883,
+  "names_uncovered_exact": 265,
+  "texts": 4411,
   "texts_covered_exact": 2226,
-  "texts_covered_substring_as_implemented": 2341,
-  "episodes": 9664,
+  "texts_covered_substring_as_implemented": 2334,
+  "episodes": 8516,
   "episodes_covered_exact": 5428,
   "top_uncovered_by_texts": [
-   [
-    "lid",
-    472
-   ],
    [
     "spoon",
     273
@@ -433,6 +422,10 @@
    [
     "animal",
     15
+   ],
+   [
+    "ladle",
+    14
    ]
   ],
   "covered_counts": {

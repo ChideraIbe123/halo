@@ -5,7 +5,7 @@ from scenespec.sim.src.rlgym.container import LEGACY, ROUND
 from scenespec.spec import ObjectSpec, SceneSpec, TargetSpec, dump_spec
 from scenespec.tasks.parse import require_supported
 
-OBJECT_XY, TARGET_XY = (0.50, -0.12), (0.50, 0.15)
+OBJECT_XY, TARGET_XY = (0.50, -0.20), (0.50, 0.15)
 # rl-gym's SHAPES (sim_replay.py), as full box extents: length, width, height. A capsule lies along its length.
 NOUN_BOX_M = {"block": (0.05, 0.05, 0.05), "cube": (0.05, 0.05, 0.05), "marker": (0.128, 0.018, 0.018), "pen": (0.132, 0.012, 0.012), "toy": (0.07, 0.07, 0.07),
               "plate": (0.18, 0.18, 0.016), "bottle": (0.06, 0.06, 0.18), "container": (0.06, 0.06, 0.16), "cup": (0.07, 0.07, 0.09), "can": (0.066, 0.066, 0.12)}

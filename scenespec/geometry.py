@@ -6,6 +6,8 @@ reference never counts as a pass.
 import math
 from dataclasses import dataclass
 
+from scenespec.spec import SIZE_M
+
 GRIPPER_MAX_WIDTH_M = 0.075     # the Robotiq 2F-85 opens 0.085 m; the fingers need room on both sides
 FIT_CLEARANCE_M = 0.01          # an object inside a container does not graze its walls
 START_GAP_M = 0.02              # at the start the object's footprint is at least this far from the target's
@@ -24,13 +26,6 @@ class Contract:
     target_name: str
 
 
-def footprint_half_extents(spec):
-    """Half extents along world x and y of the object's footprint at its yaw."""
-    lx, ly, _ = spec.object.size_m
-    c, s = abs(math.cos(spec.object.yaw_rad)), abs(math.sin(spec.object.yaw_rad))
-    return (lx * c + ly * s) / 2, (lx * s + ly * c) / 2
-
-
 def _in_range(value, low, high):
     """Within the reference range widened by SIZE_TOLERANCE. A missing bound (None) is not checked."""
     return (low is None or value >= low * (1 - SIZE_TOLERANCE)) and (high is None or value <= high * (1 + SIZE_TOLERANCE))
@@ -38,6 +33,29 @@ def _in_range(value, low, high):
 
 def _has_values(*ranges):
     return any(v is not None for r in ranges for v in r)
+
+
+def unsupported_reason(contract, sizes):
+    """Why a task cannot be scored against these size references, or None when it can. Such a task is reported as
+    unsupported; it is neither a pass nor a fail for any method."""
+    ref, target = sizes["objects"].get(contract.object_name), sizes["targets"].get(contract.target_name)
+    if ref is None or not _has_values(ref["low"], ref["high"]):
+        return "no_object_size_reference"
+    if target is None or not _has_values(target["half_m"], target["height_m"]):
+        return "no_target_size_reference"
+    if ref["low"][1] is not None and ref["low"][1] > GRIPPER_MAX_WIDTH_M:
+        # lying at rest its two larger extents are horizontal, so a top-down grasp meets at least the middle one
+        return "object_too_wide_for_gripper"
+    if ref["high"][0] is not None and ref["high"][0] * (1 + SIZE_TOLERANCE) < SIZE_M[0]:
+        return "object_thinner_than_spec_minimum"
+    return None
+
+
+def footprint_half_extents(spec):
+    """Half extents along world x and y of the object's footprint at its yaw."""
+    lx, ly, _ = spec.object.size_m
+    c, s = abs(math.cos(spec.object.yaw_rad)), abs(math.sin(spec.object.yaw_rad))
+    return (lx * c + ly * s) / 2, (lx * s + ly * c) / 2
 
 
 def check_geometry(spec, contract, sizes):

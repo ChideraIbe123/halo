@@ -1,0 +1,144 @@
+{
+ "name": "sizes_teacher_pilot_v0",
+ "pool": "teacher",
+ "units": "metres",
+ "note": "One typical size per name, reviewed by hand from the teacher-pool Firecrawl results of 2026-12-01. Used by the lookup baseline, and later as size hints for training data. Only names that appear in training labels are listed: a held-out object name has no entry by construction. Object extents are sorted ascending; null means not found. Domains that supply checker bounds for a held-out object (amazon, ebay, blurb.com, nishienterprise.com, jaxbin.com, chinawood.com, dimensions.com, thehouseland.com, hedonist-style.com, glasses-case.cn) are excluded here for every name. Not found in the teacher pool: bottle (as an object), lid, marker, pen, duck, basket, flask, platform.",
+ "objects": {
+  "ball": {
+   "size": [
+    0.067,
+    0.067,
+    0.067
+   ],
+   "sources": [
+    "https://tenniscoachsingapore.com/colors-numbers-on-tennis-balls/",
+    "https://tt.tennis-warehouse.com/index.php?threads/tennis-ball-size.590455/"
+   ],
+   "note": "tennis ball diameter"
+  },
+  "can": {
+   "size": [
+    0.066,
+    0.066,
+    0.123
+   ],
+   "sources": [
+    "https://www.quora.com/What-are-the-exact-dimensions-width-and-height-of-a-standard-soft-drink-can"
+   ],
+   "note": "US standard can"
+  },
+  "straw": {
+   "size": [
+    0.006,
+    0.006,
+    0.197
+   ],
+   "sources": [
+    "https://www.paperstrawtech.com/how-do-you-choose-the-right-paper-straw-size-for-your-beverage/"
+   ],
+   "note": "standard paper straw"
+  },
+  "doll": {
+   "size": [
+    null,
+    null,
+    0.22
+   ],
+   "sources": [
+    "https://bjd.fandom.com/wiki/Doll_Sizes"
+   ],
+   "note": "height only"
+  },
+  "plush": {
+   "size": [
+    null,
+    0.18,
+    0.25
+   ],
+   "sources": [
+    "https://www.snackplushies.com/blogs/the-snack-scoop/stuffed-animal-size-guide-what-12-inches-really-looks-like-with-real-examples"
+   ],
+   "note": "a large plush; nothing smaller was found"
+  },
+  "block": {
+   "size": [
+    null,
+    0.089,
+    0.089
+   ],
+   "sources": [
+    "https://www.instructables.com/Build-Blocks/"
+   ],
+   "note": "a 3.5 inch wooden block; thickness not found"
+  },
+  "cup": {
+   "size": [
+    0.078,
+    0.078,
+    0.08
+   ],
+   "sources": [
+    "https://www.garciadepou.com/en/how-big-is-a-glass"
+   ],
+   "note": "200 ml cup, from the target search for \"drinking cup\""
+  }
+ },
+ "targets": {
+  "bowl": {
+   "half_m": 0.0825,
+   "height_m": 0.074,
+   "sources": [
+    "https://m.joybuy.de/blog/ceramic-bowls-size-guide/16yf6xLK"
+   ],
+   "note": "13 to 20 cm bowls, mid value"
+  },
+  "cup": {
+   "half_m": 0.041,
+   "height_m": 0.1,
+   "sources": [
+    "https://www.garciadepou.com/en/how-big-is-a-glass"
+   ],
+   "note": ""
+  },
+  "mug": {
+   "half_m": 0.041,
+   "height_m": 0.092,
+   "sources": [
+    "https://www.quora.com/What-are-the-most-common-sizes-height-and-diameter-of-coffee-mugs-in-the-US"
+   ],
+   "note": "rim diameter 76 to 89 mm, height 82 to 102 mm, mid values"
+  },
+  "bottle": {
+   "half_m": 0.04,
+   "height_m": 0.23,
+   "sources": [
+    "https://measuringcentre.com/water-bottle-dimensions/"
+   ],
+   "note": "8 to 10 inch bottles"
+  },
+  "plate": {
+   "half_m": 0.14,
+   "height_m": 0.015,
+   "sources": [
+    "https://mudaustralia.com/us/journal/how-big-are-dinner-plates/"
+   ],
+   "note": "28 x 28 x 1.5 cm"
+  },
+  "tray": {
+   "half_m": 0.175,
+   "height_m": 0.06,
+   "sources": [
+    "https://m.joybuy.de/blog/serving-trays-buying-guide-5-models-compared/xR42SouF"
+   ],
+   "note": "30 x 40 cm board; 35 cm tray with a 6 cm rim"
+  },
+  "pot": {
+   "half_m": 0.12,
+   "height_m": null,
+   "sources": [
+    "https://stahlkitchens.com/blogs/news/cookware-sizing-guide"
+   ],
+   "note": "22 and 26 cm pans; height not found"
+  }
+ }
+}

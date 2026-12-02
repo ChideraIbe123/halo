@@ -136,3 +136,23 @@ Short dated entries: the decision, the reason, what was considered and rejected.
   dataset-building code is in the repo. The MCP server was not installed.
 - The key was pasted into the chat, so it is in the session log. It must be redacted from the trajectories
   before they are submitted, and is best rotated after the competition.
+
+## 2026-12-01. Middle-dimension rule approved; bounds and assumptions
+
+- A task is supported only when its object can be grasped lying at rest: the low end of the reference's middle
+  dimension is at most 0.075 m. Implemented as `unsupported_reason` in `scenespec/geometry.py`. Unsupported
+  tasks are reported and are neither a pass nor a fail for any method.
+- The 58 names that span the limit can only be settled with scraped sizes. Only the pilot's names have
+  references today, so the rule is applied to the pilot and not yet to the full split.
+- Target height limit raised from 0.12 m to 0.30 m. Real bottles and flasks are taller than 0.12 m.
+- Object minimum stays 0.005 m. A task whose object is thinner than that (the 2 mm craft stick) is unsupported
+  until stage 4 shows the gripper can pick such a thing.
+- Assumption, not a sourced value: the compiler gives every object a density of 400 kg per cubic metre.
+- A task with no size reference for its object or target is unsupported as well, so a missing reference can never
+  look like a method's failure.
+
+## 2026-12-01. Order: base Gemma on the pilot before cylinders and the controller
+
+- Base Gemma's 20 pilot outputs are scored on stages 1 and 2 before anything else is built. If base Gemma already
+  passes most of stage 2, fine-tuning has little to add and the tasks must get harder.
+- The inference script is drafted and waits for the participant's go.

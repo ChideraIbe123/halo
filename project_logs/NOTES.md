@@ -224,3 +224,23 @@ container and 16 cm support, and fixed positions.
   as it stands. A lookup table of real sizes would do much better at stage 2; that stronger baseline is not
   built.
 - Unverified: the pilot is not hand-checked. Stage 4 has not run on anything.
+
+## 2026-12-01. Lookup baseline and the supported-task rule on the pilot (run locally, free)
+
+Commands: `python -m scenespec.run_pilot --method template ...` and `--method lookup --table
+scenespec/data/sizes_teacher_pilot_v0.json ...`, same tasks and checker references. Tests: 42 passed with MuJoCo.
+
+- Unsupported, not scored (5 of 20): book (too wide for the gripper), craft stick (thinner than 5 mm),
+  toothbrush and doll (no object reference), "silver platform" (no target reference).
+- Template: 3 of 15. Seen object 2 of 7, unseen object 1 of 5, unseen pair 0 of 3.
+- Lookup: 3 of 15. Seen object 2 of 7, unseen object 1 of 5, unseen pair 0 of 3. It passes different tasks from
+  the template (straw in mug, duck in pot, duck toy in bowl).
+- All 3 that pass stage 2 also pass stage 3, for both methods.
+- **The expected gap did not show.** The lookup is no better on seen objects than the template. Reasons I can
+  see in the results: its table covers 7 object names; several values are poor (the only plush found is 25 cm,
+  the only block 8.9 cm); and it fails target plausibility on 5 tasks and object plausibility on 9. A lookup
+  with a good table should do much better on seen objects. This run does not show that, and it does not show
+  the opposite either.
+- The template's start position moved from y = -0.12 to y = -0.20 so large targets do not overlap the object at
+  the start. The template's pass count did not change.
+- Unverified: 15 scored tasks is a small sample, and the pilot is still not hand-checked.

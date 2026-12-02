@@ -6,7 +6,7 @@ Track: firecrawl. One entry per scrape or search.
 
 | Calls | Credits used | Credits remaining |
 |---|---|---|
-| 58 | 380 | 10,620 (read from the API after the run, 2026-12-01) |
+| 68 | 446 | 10,554 (read from the API after the second run, 2026-12-01) |
 
 ## Role
 
@@ -65,3 +65,32 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
   targeted pass (scraping pages known to carry full dimensions) is the fix, and needs a new go.
 - Not yet enforced: the domain split is per name. `ebay.com` and `amazon.com` supply checker bounds for "toy" and
   "duck"; before any teacher-pool value is used, those domains must be excluded from the teacher pool globally.
+
+### 2026-12-01, 20:37 to 20:38 CST, `sizes_pilot_v0`, second pass
+
+- Started by: Claude Code, on the participant's go (hard cap 150 credits).
+- Feature: the same search with page content. Command: `python -m scenespec.sizes.scrape --queries
+  scenespec/data/size_queries_pilot_v0_pass2.json --raw ../firecrawl_raw --max_credits 150`.
+- Queries: 10 targeted searches, all checker pool, for pen, toothbrush, doll, lid, book, fork, plush, remote,
+  straw and plate. The wording of each is in the queries file.
+- Cost: 66 credits, 5 to 7 per search. Balance 10,620 to 10,554.
+- What came back: 50 results, 44 with page text. With both passes, 296 pages gave 1,547 candidates.
+- Kept: pen (length and diameter from a table of pens), lid (one flask stopper, one tumbler lid), book spine
+  thickness, fork width and thickness (one product), remote thickness (two values), plate height (two products).
+- Thrown out, with reasons: doll results were packaging box sizes, not the doll; toothbrush results had no overall
+  size; plush results were all large plush toys; straw results gave diameters again and no length; test-tube and
+  flask-glassware sizes on a lab supplier page returned for "lid".
+- State of `scenespec/data/sizes_pilot_v0.json` after this pass: 18 object names and 9 target names have a
+  reference. No reference: doll, toothbrush, platform. Still partial: plush (longest dimension only), straw
+  (diameter only).
+- Downstream use: checker bounds only.
+
+### 2026-12-01, teacher-pool table `sizes_teacher_pilot_v0` (no new credits)
+
+- Built by hand from the first pass's teacher-pool pages: `scenespec/data/sizes_teacher_pilot_v0.json`. One
+  typical size for 7 object names and 7 target names, each with its source URLs.
+- Domains that supply checker bounds for a held-out object are excluded from this table for every name: amazon,
+  ebay, blurb.com, nishienterprise.com, jaxbin.com, chinawood.com, dimensions.com, thehouseland.com,
+  hedonist-style.com, glasses-case.cn. That removed the teacher values for block (partly) and duck.
+- Nothing usable in the teacher pool for: bottle as an object, lid, marker, pen, duck, basket, flask.
+- Downstream use: the lookup baseline (`scenespec/lookup.py`). Not used for training yet.

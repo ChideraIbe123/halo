@@ -9,7 +9,8 @@ from pathlib import Path
 import pytest
 
 from scenespec.checker import check_output
-from scenespec.geometry import Contract
+from scenespec.geometry import Contract, unsupported_reason
+from scenespec.lookup import lookup_spec
 
 SIZES = {"objects": {"toy": {"low": [0.03, 0.03, 0.05], "high": [0.06, 0.08, 0.10]}, "fork": {"low": [0.005, 0.02, 0.17], "high": [0.02, 0.03, 0.21]}},
          "targets": {"pot": {"half_m": [0.05, 0.12], "height_m": [0.06, 0.12]}, "plate": {"half_m": [0.08, 0.14], "height_m": [0.01, 0.03]}}}
@@ -70,6 +71,30 @@ def test_object_without_a_size_reference_does_not_pass():
     contract = Contract(object="gadget", target="pot", relation="in", object_name="gadget", target_name="pot")
     report = check_output(json.dumps(scene()), contract, SIZES)
     assert report["stage2"] is False and report["checks"]["object_size_plausible"] is None and "no_reference" in report["reason"]
+
+
+
+@pytest.mark.parametrize("object_ref, reason", [
+    ({"low": [0.01, 0.108, 0.174], "high": [0.03, 0.152, 0.229]}, "object_too_wide_for_gripper"),          # a book lies flat
+    ({"low": [0.002, 0.01, 0.093], "high": [0.002, 0.02, 0.15]}, "object_thinner_than_spec_minimum"),       # a craft stick
+    ({"low": [None, None, None], "high": [None, None, None]}, "no_object_size_reference"),
+    ({"low": [0.005, 0.02, 0.17], "high": [0.02, 0.03, 0.21]}, None),
+])
+def test_task_that_cannot_be_scored_is_reported_unsupported(object_ref, reason):
+    sizes = {"objects": {"thing": object_ref}, "targets": SIZES["targets"]}
+    contract = Contract(object="thing", target="pot", relation="in", object_name="thing", target_name="pot")
+    assert unsupported_reason(contract, sizes) == reason
+
+
+def test_lookup_uses_its_table_for_a_known_name_and_the_default_box_for_an_unknown_one():
+    table = {"objects": {"marker": {"size": [0.017, 0.017, 0.14]}}, "targets": {"mug": {"half_m": 0.04, "height_m": 0.09}}}
+    known = json.loads(lookup_spec("put the black marker in the brown mug", table))
+    assert known["object"]["size_m"] == [0.017, 0.017, 0.14]          # stood on end: lying down it cannot fit a 4 cm mug
+    assert (known["target"]["half_m"], known["target"]["footprint"]) == (0.04, "round")
+    unknown = json.loads(lookup_spec("put the toothbrush in the brown mug", table))
+    assert sorted(unknown["object"]["size_m"]) == [0.06, 0.06, 0.06]
+    with pytest.raises(ValueError, match="object_starts_on_or_in_something"):
+        lookup_spec("remove the marker from the pot and put it in the mug", table)
 
 
 MENAGERIE = os.environ.get("SCENESPEC_MENAGERIE")

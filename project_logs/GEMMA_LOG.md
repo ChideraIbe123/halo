@@ -52,11 +52,30 @@ None yet.
 
 ## Baselines
 
-- Template (rl-gym noun table, `scenespec/template.py`), pilot `pilot_v0`, sizes `sizes_pilot_v0`, checker stages
-  1 to 3, 2026-12-01: 3 of 20 pass. Stage 1: 20. Stage 2: 3. Stage 3: 3 of the 3 that reached it. Unseen object
-  1 of 8, unseen pair 0 of 4. 14 of the 20 tasks can pass stage 2 at all with today's references. Results in
-  `scenespec/results/pilot_v0_template.json`.
+Pilot `pilot_v0` (20 tasks), checker references `sizes_pilot_v0` after the second scrape, checker stages 1 to 3,
+2026-12-01. 5 of the 20 tasks are unsupported and not scored (1 object too wide for the gripper, 1 thinner than
+the 5 mm minimum, 3 with no size reference), leaving 15.
+
+| Method | Scored | Stage 1 | Stage 2 | Stage 3 | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|---|---|---|
+| Template (`scenespec/template.py`) | 15 | 15 | 3 | 3 | 2 of 7 | 1 of 5 | 0 of 3 |
+| Real-size lookup (`scenespec/lookup.py`, table `sizes_teacher_pilot_v0`) | 15 | 15 | 3 | 3 | 2 of 7 | 1 of 5 | 0 of 3 |
+
+- Results: `scenespec/results/pilot_v0_template.json`, `scenespec/results/pilot_v0_lookup.json`.
+- The lookup's table has only 7 object names and several weak values, so this is a weak lookup, not evidence
+  that lookups are weak. See NOTES.md.
 - Base Gemma one try, base Gemma best of k: not measured yet.
+
+## Drafts, not run
+
+- `scenespec/cloud/gemma_infer.py`, Modal app `gemma-base-pilot-v0`: base `google/gemma-4-26B-A4B-it` on one
+  H200, image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, plain `transformers` text generation in bf16 with
+  `attn_implementation="sdpa"` and `enable_thinking=False`. One greedy answer plus 5 samples per task
+  (temperature 0.8, top_p 0.95, 256 new tokens). Reports download, load and generation time, and peak GPU memory.
+  A separate CPU function downloads the weights first.
+- Untested assumptions in that script: that `AutoModelForImageTextToText` loads this model for text-only use
+  in the image's transformers, and that the tokenizer's chat template accepts `enable_thinking`.
+- Prompt: `scenespec/prompt.py`, one user turn that states the task, the contract, the JSON keys and the bounds.
 
 ## Failures and dead ends
 

@@ -2,7 +2,7 @@
  "name": "sizes_pilot_v0",
  "pool": "checker",
  "units": "metres",
- "note": "Size references for the pilot's names, reviewed by hand from Firecrawl search results of 2026-12-01 (checker-pool wording). Object extents are sorted ascending. null means no value was found for that dimension and it is not checked. Names with no usable value are listed under no_reference and fail the plausibility check. Page text is not redistributed; each entry lists the pages its numbers were read from.",
+ "note": "Size references for the pilot's names, reviewed by hand from two Firecrawl search passes of 2026-12-01 (checker pool). Object extents are sorted ascending. null means no value was found for that dimension and it is not checked. Names with no usable value are listed under no_reference and fail the plausibility check. Page text is not redistributed; each entry lists the pages its numbers were read from.",
  "objects": {
   "ball": {
    "low": [
@@ -41,19 +41,20 @@
   },
   "book": {
    "low": [
-    null,
+    0.0086,
     0.108,
     0.174
    ],
    "high": [
-    null,
+    0.032,
     0.152,
     0.229
    ],
    "sources": [
-    "https://www.blurb.com/book-dimensions"
+    "https://www.blurb.com/book-dimensions",
+    "https://bookprinttools.com/calculators/book-spine-width-calculator/"
    ],
-   "note": "mass-market to trade paperback; thickness not found"
+   "note": "mass-market to trade paperback; spine thickness for 150 to 500 pages from the second pass"
   },
   "bottle": {
    "low": [
@@ -174,19 +175,20 @@
   },
   "fork": {
    "low": [
-    null,
-    null,
+    0.005,
+    0.0246,
     0.178
    ],
    "high": [
-    null,
-    null,
-    0.203
+    0.005,
+    0.0246,
+    0.204
    ],
    "sources": [
-    "https://www.nishienterprise.com/blogs/learn-more-about-food/dinner-fork-vs-salad-fork-what-is-the-difference"
+    "https://www.nishienterprise.com/blogs/learn-more-about-food/dinner-fork-vs-salad-fork-what-is-the-difference",
+    "https://www.amazon.com/-/es/TDAKVSBSB-3F3F3BEA/dp/B0H9QLHGVY"
    ],
-   "note": "length only"
+   "note": "length range from the first pass; width and thickness from one product in the second pass"
   },
   "marker": {
    "low": [
@@ -223,19 +225,21 @@
   },
   "remote": {
    "low": [
-    null,
+    0.02,
     0.047,
-    0.19
+    0.17
    ],
    "high": [
-    null,
+    0.0254,
     0.047,
     0.19
    ],
    "sources": [
-    "https://www.ebay.com/itm/800254121589"
+    "https://www.ebay.com/itm/800254121589",
+    "https://www.amazon.com/Universal-Control-Consumption-Operation-Multifunction/dp/B0GLHKRSRD",
+    "https://store.directsupply.com/Product/Family/continu-us-universal-big-button-remote-12708"
    ],
-   "note": "one listing; thickness not found"
+   "note": "two listings and one depth value"
   },
   "stick": {
    "low": [
@@ -269,6 +273,39 @@
     "https://www.webstaurantstore.com/guide/594/types-of-drinking-straws.html"
    ],
    "note": "diameter only"
+  },
+  "pen": {
+   "low": [
+    0.0107,
+    0.0107,
+    0.127
+   ],
+   "high": [
+    0.0148,
+    0.0148,
+    0.147
+   ],
+   "sources": [
+    "https://www.vintagepens.com/pen_measurements.shtml"
+   ],
+   "note": "second pass; a table of fountain and ballpoint pens"
+  },
+  "lid": {
+   "low": [
+    0.05,
+    0.06,
+    0.06
+   ],
+   "high": [
+    0.05,
+    0.0701,
+    0.0701
+   ],
+   "sources": [
+    "https://www.amazon.ie/Replacement-Plastic-Stopper-Vacuum-Thermal/dp/B0H34FLMM7",
+    "https://www.walmart.com/c/kp/thermos-lid-replacement"
+   ],
+   "note": "second pass; one flask stopper and one tumbler lid"
   }
  },
  "targets": {
@@ -368,15 +405,17 @@
     0.14
    ],
    "height_m": [
-    null,
-    null
+    0.02,
+    0.0254
    ],
    "sources": [
     "https://m.hernest.com/blog-detail/how-big-is-a-dinner-plate-b-108.html",
     "https://forte.bunzl.com.au/determining-the-ideal-plate-size-for-your-dinner/",
-    "https://www.portmeirion.com/stories/post/plate-size-guide"
+    "https://www.portmeirion.com/stories/post/plate-size-guide",
+    "https://www.chefsdeal.com/p/china-plates/libbey-803122141000401",
+    "https://www.restaurantsupply.com/products/libbey-701127191000583-8-1-4-inch-round-plate-high-rim-stoneware"
    ],
-   "note": "side plate to dinner plate; thickness not found"
+   "note": "side plate to dinner plate; height from two products in the second pass"
   },
   "pot": {
    "half_m": [
@@ -409,10 +448,8 @@
  },
  "no_reference": {
   "objects": {
-   "doll": "results were dollhouse scale tables, no size",
-   "lid": "results were about flask manufacturing, no lid size",
-   "pen": "results gave refill lengths, not pen sizes",
-   "toothbrush": "results gave brush head sizes only"
+   "doll": "first pass: dollhouse scale tables; second pass: packaging box sizes, not the doll",
+   "toothbrush": "first pass: brush head sizes only; second pass: nothing usable"
   },
   "targets": {
    "platform": "not searched: the label's 'silver platform' names no real product"

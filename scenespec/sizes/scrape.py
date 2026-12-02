@@ -41,21 +41,22 @@ def main():
     raw.mkdir(parents=True, exist_ok=True)
     start = remaining_credits(key)
     log = []
-    for role in ("objects", "targets"):
-        for name, phrase in queries[role].items():
-            for pool, wording in POOL_WORDING.items():
-                file = raw / f"{role}__{name}__{pool}.json"
-                if file.exists():
-                    continue
-                used = start - remaining_credits(key)
-                if used + 10 > args.max_credits:
-                    raise SystemExit(f"stopping: {used} credits used, cap is {args.max_credits}")
-                query = wording.format(phrase=phrase)
-                result = call(key, "/v2/search", {"query": query, "limit": RESULTS_PER_SEARCH, "scrapeOptions": {"formats": ["markdown"], "onlyMainContent": True}})
-                file.write_text(json.dumps(dict(role=role, name=name, pool=pool, query=query, fetched=time.strftime("%Y-%m-%dT%H:%M:%S%z"), response=result)))
-                pages = result["data"].get("web", [])
-                log.append(dict(role=role, name=name, pool=pool, query=query, credits=result.get("creditsUsed"), results=len(pages), with_text=sum(bool(p.get("markdown")) for p in pages)))
-                print(json.dumps(log[-1]))
+    searches = [(role, name, pool, wording.format(phrase=phrase)) for role in ("objects", "targets") for name, phrase in queries.get(role, {}).items()
+                for pool, wording in POOL_WORDING.items()]
+    # a targeted pass names its searches outright: [{"role", "name", "pool", "query"}], pool being a file label such as "checker2"
+    searches += [(e["role"], e["name"], e["pool"], e["query"]) for e in queries.get("searches", [])]
+    for role, name, pool, query in searches:
+        file = raw / f"{role}__{name}__{pool}.json"
+        if file.exists():
+            continue
+        used = start - remaining_credits(key)
+        if used + 10 > args.max_credits:
+            raise SystemExit(f"stopping: {used} credits used, cap is {args.max_credits}")
+        result = call(key, "/v2/search", {"query": query, "limit": RESULTS_PER_SEARCH, "scrapeOptions": {"formats": ["markdown"], "onlyMainContent": True}})
+        file.write_text(json.dumps(dict(role=role, name=name, pool=pool, query=query, fetched=time.strftime("%Y-%m-%dT%H:%M:%S%z"), response=result)))
+        pages = result["data"].get("web", [])
+        log.append(dict(role=role, name=name, pool=pool, query=query, credits=result.get("creditsUsed"), results=len(pages), with_text=sum(bool(p.get("markdown")) for p in pages)))
+        print(json.dumps(log[-1]))
     end = remaining_credits(key)
     print(json.dumps(dict(searches=len(log), credits_reported=sum(e["credits"] or 0 for e in log), credits_before=start, credits_after=end, credits_used=start - end)))
 

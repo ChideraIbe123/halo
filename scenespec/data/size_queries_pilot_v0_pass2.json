@@ -1,0 +1,15 @@
+{
+ "note": "Second, targeted pass for pilot names whose first checker-pool search gave no or partial sizes. All results are checker pool.",
+ "searches": [
+  {"role": "objects", "name": "pen", "pool": "checker2", "query": "ballpoint pen overall length and barrel diameter in mm"},
+  {"role": "objects", "name": "toothbrush", "pool": "checker2", "query": "adult manual toothbrush overall length handle width thickness cm"},
+  {"role": "objects", "name": "doll", "pool": "checker2", "query": "fashion doll product dimensions height width depth inches"},
+  {"role": "objects", "name": "lid", "pool": "checker2", "query": "vacuum flask replacement lid stopper diameter height mm"},
+  {"role": "objects", "name": "book", "pool": "checker2", "query": "paperback book spine thickness mm by page count"},
+  {"role": "objects", "name": "fork", "pool": "checker2", "query": "dinner fork product dimensions length width thickness mm"},
+  {"role": "objects", "name": "plush", "pool": "checker2", "query": "small plush toy product dimensions length width height inches"},
+  {"role": "objects", "name": "remote", "pool": "checker2", "query": "tv remote control product dimensions length width thickness mm"},
+  {"role": "objects", "name": "straw", "pool": "checker2", "query": "standard drinking straw length mm"},
+  {"role": "targets", "name": "plate", "pool": "checker2", "query": "dinner plate height depth mm product dimensions"}
+ ]
+}

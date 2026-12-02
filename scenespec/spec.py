@@ -16,7 +16,7 @@ X_M = (0.30, 0.70)
 Y_M = (-0.30, 0.30)
 YAW_RAD = (-math.pi / 2, math.pi / 2)
 TARGET_HALF_M = (0.03, 0.15)            # half-width or radius; inner, for a container
-TARGET_HEIGHT_M = (0.005, 0.12)         # wall height of a container, thickness of a surface
+TARGET_HEIGHT_M = (0.005, 0.30)         # wall height of a container, thickness of a surface
 
 
 class SpecError(ValueError):

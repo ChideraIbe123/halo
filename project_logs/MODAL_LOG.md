@@ -26,3 +26,9 @@ Workspace spend limit: 0, so jobs stop when credits run out.
 - Result: printed "Modal works". No outputs saved.
 - Problems: none reported.
 - Setup facts: Modal client 1.7.0 in `~/Documents/Halo-Competition/.venv` (Python 3.14), seen on disk 2026-12-01.
+
+### 2026-12-01, `gemma-base-pilot-v0` (drafted, not run)
+
+- Script: `scenespec/cloud/gemma_infer.py`. Nothing has been launched. Waiting for the participant's go, for the
+  Gemma licence to be accepted on HuggingFace, and for the Modal secret `huggingface-secret`.
+- Estimate given to the participant, not a measurement: about 10 to 20 minutes on one H200.

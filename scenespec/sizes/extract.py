@@ -35,7 +35,7 @@ def main():
     files = [json.loads(p.read_text()) for p in sorted(Path(args.raw).glob("*__*__*.json"))]
     checker_domains = {}
     for f in files:
-        if f["pool"] == "checker":
+        if f["pool"].startswith("checker"):
             checker_domains[(f["role"], f["name"])] = {domain(p["url"]) for p in f["response"]["data"].get("web", [])}
     pages = dropped = found = 0
     with open(args.out, "w") as out:

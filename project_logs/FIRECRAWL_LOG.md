@@ -6,7 +6,7 @@ Track: firecrawl. One entry per scrape or search.
 
 | Calls | Credits used | Credits remaining |
 |---|---|---|
-| 174 | 1,463 | 9,537 (read from the API after the third run, 2026-12-01) |
+| 202 | 2,048 | 8,952 (read from the API after the fourth run, 2026-12-01) |
 
 ## Role
 
@@ -136,3 +136,25 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
   25 names keep one or two; only one name keeps three. The rule was not relaxed.
 - Licence note: only numbers and source URLs are kept in the repo.
 - Downstream use: after the participant's review, checker bounds and the gripper rule for the full split.
+
+### 2026-12-01, about 22:50 to 22:58 CST, `sizes_test_v0` (references for names only the test set needs)
+
+- Started by: Claude Code, on the participant's go (hard cap 700 credits).
+- Feature: search with **structured JSON extraction** (`scrapeOptions.formats: [{type: json, prompt, schema}]`).
+  The schema asks for item, length, width, height and diameter in centimetres and a source quote. The prompt and
+  schema are in `scenespec/data/size_queries_test_v0.json`.
+- Command: `python -m scenespec.sizes.scrape --queries scenespec/data/size_queries_test_v0.json --raw
+  ../firecrawl_raw --max_credits 668`, after one call made by hand to check the cost.
+- Real cost: the first call cost 22 credits for 4 results (balance 9,537 to 9,515), against about 6 for a
+  5-result markdown search. All 28 searches: 585 credits. Balance after: 8,952.
+- Names: 27 object names and 1 target name (thermocup), of the 40 and 11 without a reference in the test set.
+  Not searched, with the reason in the queries file: 13 object names and 10 target names that have no single
+  real-world referent, are furniture, or are deformable (fruit, tool, disc, hoop, package, jersey, backrest, ...).
+- What came back: 112 pages, 46 of them with three usable sizes. Only 5 names have three or more such sources
+  (ring, dispenser, broccoli, saltshaker, nut). No usable source for plum, bread, bear, pliers and teaspoon.
+- Output for the blind review: `scenespec/data/sizes_test_v0_sources.csv` (one row per page, with the quote and
+  URL) and `scenespec/data/sizes_test_v0_review.csv` (one row per name, empty `corr_*` columns).
+- Quality notes from reading the first result only: the extraction is clean per page, but pages often describe
+  the wrong thing (a whole stacking toy for "ring", wholesale cases for corn). The review has to decide.
+- Blindness: built from the task list and the web only. No model has been run on the test set.
+- Downstream use: after review, checker bounds for the frozen test set.

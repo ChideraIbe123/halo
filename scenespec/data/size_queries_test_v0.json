@@ -1,0 +1,307 @@
+{
+ "note": "Size references for names that appear in the frozen test set and have none. Checker pool. Structured extraction: Firecrawl reads each page into the schema below. Built without looking at any model output on the test set.",
+ "phrases": {
+  "ring": "toy stacking ring",
+  "plum": "plum fruit",
+  "sponge": "kitchen sponge",
+  "cucumber": "cucumber",
+  "scoop": "measuring scoop",
+  "mixer": "hand mixer",
+  "bread": "bread roll",
+  "cob": "corn on the cob",
+  "die": "six sided dice",
+  "bolt": "hex bolt M8",
+  "corn": "corn on the cob",
+  "bulb": "garlic bulb",
+  "keychain": "keychain",
+  "roll": "paper towel roll",
+  "potato": "potato",
+  "dispenser": "desk tape dispenser",
+  "broccoli": "broccoli head",
+  "dongle": "usb dongle",
+  "bear": "small teddy bear",
+  "pear": "pear fruit",
+  "pliers": "pliers",
+  "radish": "radish",
+  "saltshaker": "salt shaker",
+  "nut": "hex nut M8",
+  "syrup": "syrup bottle",
+  "teaspoon": "teaspoon cutlery",
+  "coaster": "drink coaster",
+  "thermocup": "insulated travel mug"
+ },
+ "skipped_no_referent": {
+  "objects": {
+   "fruit": "no single referent",
+   "tool": "no single referent",
+   "disc": "no single referent",
+   "disk": "no single referent",
+   "hoop": "no single referent",
+   "bow": "ambiguous",
+   "package": "no single referent",
+   "paket": "no single referent",
+   "carton": "ambiguous",
+   "tile": "ambiguous",
+   "trolley": "ambiguous",
+   "jersey": "deformable clothing",
+   "garment": "deformable clothing"
+  },
+  "targets": {
+   "lid": "excluded name",
+   "fleece": "deformable",
+   "bedsheet": "deformable",
+   "pack": "no single referent",
+   "backrest": "furniture",
+   "headboard": "furniture",
+   "head": "furniture",
+   "station": "ambiguous",
+   "base": "no single referent",
+   "vessel": "no single referent"
+  }
+ },
+ "scrape_formats": [
+  {
+   "type": "json",
+   "prompt": "Give the real physical size of ONE typical unit of the thing this page is about, in centimetres, converting from inches or millimetres if needed. Use null for a dimension the page does not state. Do not use package, shipping or pack-of-many sizes. Copy into source_quote the exact text that states the sizes.",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "item": {
+      "type": "string",
+      "description": "the product or thing the sizes describe"
+     },
+     "length_cm": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "width_cm": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "height_cm": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "diameter_cm": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "source_quote": {
+      "type": "string",
+      "description": "the exact sentence or table row on the page that states these sizes"
+     }
+    },
+    "required": [
+     "item",
+     "source_quote"
+    ]
+   }
+  }
+ ],
+ "searches": [
+  {
+   "role": "test",
+   "name": "ring",
+   "pool": "checker_json",
+   "query": "toy stacking ring dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "plum",
+   "pool": "checker_json",
+   "query": "plum fruit dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "sponge",
+   "pool": "checker_json",
+   "query": "kitchen sponge dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "cucumber",
+   "pool": "checker_json",
+   "query": "cucumber dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "scoop",
+   "pool": "checker_json",
+   "query": "measuring scoop dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "mixer",
+   "pool": "checker_json",
+   "query": "hand mixer dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "bread",
+   "pool": "checker_json",
+   "query": "bread roll dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "cob",
+   "pool": "checker_json",
+   "query": "corn on the cob dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "die",
+   "pool": "checker_json",
+   "query": "six sided dice dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "bolt",
+   "pool": "checker_json",
+   "query": "hex bolt M8 dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "corn",
+   "pool": "checker_json",
+   "query": "corn on the cob dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "bulb",
+   "pool": "checker_json",
+   "query": "garlic bulb dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "keychain",
+   "pool": "checker_json",
+   "query": "keychain dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "roll",
+   "pool": "checker_json",
+   "query": "paper towel roll dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "potato",
+   "pool": "checker_json",
+   "query": "potato dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "dispenser",
+   "pool": "checker_json",
+   "query": "desk tape dispenser dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "broccoli",
+   "pool": "checker_json",
+   "query": "broccoli head dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "dongle",
+   "pool": "checker_json",
+   "query": "usb dongle dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "bear",
+   "pool": "checker_json",
+   "query": "small teddy bear dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "pear",
+   "pool": "checker_json",
+   "query": "pear fruit dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "pliers",
+   "pool": "checker_json",
+   "query": "pliers dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "radish",
+   "pool": "checker_json",
+   "query": "radish dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "saltshaker",
+   "pool": "checker_json",
+   "query": "salt shaker dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "nut",
+   "pool": "checker_json",
+   "query": "hex nut M8 dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "syrup",
+   "pool": "checker_json",
+   "query": "syrup bottle dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "teaspoon",
+   "pool": "checker_json",
+   "query": "teaspoon cutlery dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "coaster",
+   "pool": "checker_json",
+   "query": "drink coaster dimensions size in cm",
+   "limit": 4
+  },
+  {
+   "role": "test",
+   "name": "thermocup",
+   "pool": "checker_json",
+   "query": "insulated travel mug dimensions size in cm",
+   "limit": 4
+  }
+ ]
+}

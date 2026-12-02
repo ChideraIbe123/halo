@@ -362,3 +362,17 @@ ran on everything that passed stage 2 and all of it passed, so one column:
   6. That is one task on a sample of six. The pilot is too small to say whether there is room.
 - The 200 training tasks re-verified against the reviewed references (`scenespec/data/sft_smoke_v1*`): 751 of
   1,000 answers pass stages 1 to 3 and 163 of 200 tasks keep one. All ten object names now keep rows.
+
+## 2026-12-02. Dev-set results in one paragraph
+
+On 182 dev tasks, one try: base Gemma 36.8 percent, tuned Gemma 74.2, the teacher 73.6, the hybrid baseline 67.0.
+On the 82 unseen-object tasks: base 35.4, tuned 68.3, hybrid 35.4, teacher 74.4. On seen objects the lookup wins
+(97.5 against 77.5 for the tuned model). Full tables, intervals and failure causes are in GEMMA_LOG.md.
+
+Unverified or weak:
+- Stage 3 has still never failed anything that passed stage 2, and there is no stage 4. "Pass" means plausible
+  sizes, fits, starts clear and settles. It does not yet mean the robot can do the task.
+- Unseen-object tasks come from only 11 object names, so the interval understates the uncertainty across names.
+- The references are reviewed estimates, not measurements, and the teacher's failures are almost all size.
+- One seed, one training run. Costs are estimates from wall time and token counts, not dashboard readings.
+- OpenAI spend so far: 28.43 dollars by token count (pilot 1.12, sample 2.24, dev 2.42, train 22.65).

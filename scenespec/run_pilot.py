@@ -8,6 +8,7 @@ import argparse
 import collections
 import importlib
 import json
+import math
 import os
 import sys
 import tempfile
@@ -22,9 +23,32 @@ from scenespec.spec import SpecError, parse_spec
 from scenespec.tasks.parse import parse
 from scenespec.template import template_spec
 
-METHODS = ("template", "lookup", "greedy", "best_of_k")
+METHODS = ("template", "lookup", "greedy", "best_of_k", "hybrid")
 HEADLINE = {"eval_unseen_object": "unseen_object", "eval_unseen_pair": "unseen_pair", "eval_seen": "seen_object", "train": "seen_object"}
 
+
+
+CAUSE = {"object_size_plausible": "size", "target_size_plausible": "size", "object_fits_target": "fit", "graspable_width": "fit", "not_in_goal_at_start": "overlap",
+         "kind_matches_relation": "json"}
+
+
+def failure_causes(row):
+    """The causes of one failed task: size, fit, overlap, reach, json or sim. A task can have several."""
+    reason = row["reason"]
+    if reason.startswith("stage1:"):
+        return ["reach"] if reason == "stage1:out_of_bounds" and "xy_m" in row.get("detail", "") else ["json"]
+    if reason.startswith("stage3:"):
+        return ["sim"]
+    return sorted({CAUSE[name] for name, ok in row["checks"].items() if ok is not True and name in CAUSE})
+
+
+def wilson(passed, total):
+    """95 percent Wilson interval for a pass rate, as percentages."""
+    if total == 0:
+        return None
+    z, p = 1.96, passed / total
+    centre, half = (p + z * z / (2 * total)) / (1 + z * z / total), z * math.sqrt(p * (1 - p) / total + z * z / (4 * total * total)) / (1 + z * z / total)
+    return [round(100 * max(0.0, centre - half), 1), round(100 * min(1.0, centre + half), 1)]
 
 
 def against_reference(output, contract, sizes):
@@ -64,8 +88,8 @@ def main():
     if args.menagerie:
         simcheck = importlib.import_module("scenespec.simcheck")      # needs mujoco; stages 1 and 2 must run without it
         sim = lambda spec, relation: simcheck.check_sim(spec, relation, Path(args.menagerie))      # noqa: E731
-    table = json.loads(Path(args.table).read_text()) if args.method == "lookup" else None
-    generated = json.loads(Path(args.outputs).read_text())["outputs"] if args.method in ("greedy", "best_of_k") else None
+    table = json.loads(Path(args.table).read_text()) if args.method in ("lookup", "hybrid") else None
+    generated = json.loads(Path(args.outputs).read_text())["outputs"] if args.method in ("greedy", "best_of_k", "hybrid") else None
     results = []
     with open(args.tasks) as f:
         for line in f:
@@ -73,7 +97,12 @@ def main():
             contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
             row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=parse(task["text"]).reason or unsupported_reason(contract, sizes), headline=is_headline(contract, sizes))
             if row["unsupported"] is None:
-                if args.method == "template":
+                if args.method == "hybrid":
+                    # the lookup where the object name is in the training table, the model's one try otherwise
+                    known = task["object_name"] in table["objects"]
+                    candidates = [lookup_spec(task["text"], table)] if known else [generated[task["id"]]["greedy"]]
+                    row["hybrid_source"] = "lookup" if known else "model"
+                elif args.method == "template":
                     candidates = [template_spec(task["text"])]
                 elif args.method == "lookup":
                     candidates = [lookup_spec(task["text"], table)]
@@ -85,6 +114,8 @@ def main():
                 best = next((k for k, r in enumerate(reports) if r["passed"]), 0)
                 row["output"], row["tries"], row["tries_passed"] = candidates[best], len(candidates), sum(r["passed"] for r in reports)
                 row.update({k: reports[best][k] for k in ("stage1", "stage2", "stage3", "passed", "reason", "checks")})
+                row["detail"] = reports[best].get("detail", "")
+                row["causes"] = [] if row["passed"] else failure_causes(row)
                 row["against_reference"] = against_reference(candidates[best], contract, sizes)
             results.append(row)
     scored = [r for r in results if r["unsupported"] is None]
@@ -96,6 +127,9 @@ def main():
                    stage3_ran=sim is not None, stage3_note=stage3_note if sim is None or args.bootstrap_mujoco else "local mujoco", **{k: count(k, scored) for k in ("stage1", "stage2", "stage3", "passed")},
                    by_group={g: dict(scored=len(rows), stage2=count("stage2", rows), passed=count("passed", rows)) for g, rows in sorted(groups.items())},
                    headline={g: dict(scored=sum(r["headline"] for r in rows), passed=sum(r["headline"] and r["passed"] is True for r in rows)) for g, rows in sorted(groups.items())},
+                   rates={g: dict(passed=count("passed", rows), scored=len(rows), percent=round(100 * count("passed", rows) / len(rows), 1), interval95=wilson(count("passed", rows), len(rows)))
+                          for g, rows in [("all", scored), *sorted(groups.items())]},
+                   failure_causes={g: dict(collections.Counter(c for r in rows if not r["passed"] for c in r["causes"]).most_common()) for g, rows in [("all", scored), *sorted(groups.items())]},
                    stage2_checks={name: dict(collections.Counter(str(r["checks"].get(name)) for r in scored if name in r["checks"]))
                                   for name in ("kind_matches_relation", "graspable_width", "object_fits_target", "not_in_goal_at_start", "object_size_plausible", "target_size_plausible")})
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

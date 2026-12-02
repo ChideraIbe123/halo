@@ -39,6 +39,7 @@ def main():
     queries = json.loads(Path(args.queries).read_text())
     raw = Path(args.raw)
     raw.mkdir(parents=True, exist_ok=True)
+    formats = queries.get("scrape_formats", ["markdown"])       # a queries file may ask for structured extraction instead of page text
     start = remaining_credits(key)
     log = []
     searches = [(role, name, pool, wording.format(phrase=phrase)) for role in ("objects", "targets") for name, phrase in queries.get(role, {}).items()
@@ -53,10 +54,10 @@ def main():
         used = start - remaining_credits(key)
         if used + 2 * limit > args.max_credits:
             raise SystemExit(f"stopping: {used} credits used, cap is {args.max_credits}")
-        result = call(key, "/v2/search", {"query": query, "limit": limit, "scrapeOptions": {"formats": ["markdown"], "onlyMainContent": True}})
+        result = call(key, "/v2/search", {"query": query, "limit": limit, "scrapeOptions": {"formats": formats, "onlyMainContent": True}})
         file.write_text(json.dumps(dict(role=role, name=name, pool=pool, query=query, fetched=time.strftime("%Y-%m-%dT%H:%M:%S%z"), response=result)))
         pages = result["data"].get("web", [])
-        log.append(dict(role=role, name=name, pool=pool, query=query, credits=result.get("creditsUsed"), results=len(pages), with_text=sum(bool(p.get("markdown")) for p in pages)))
+        log.append(dict(role=role, name=name, pool=pool, query=query, credits=result.get("creditsUsed"), results=len(pages), with_text=sum(bool(p.get("markdown") or p.get("json")) for p in pages)))
         print(json.dumps(log[-1]))
     end = remaining_credits(key)
     print(json.dumps(dict(searches=len(log), credits_reported=sum(e["credits"] or 0 for e in log), credits_before=start, credits_after=end, credits_used=start - end)))

@@ -16,6 +16,7 @@ def check_output(text, contract, sizes, sim=None):
         spec = parse_spec(text)
     except SpecError as error:
         report["reason"] = f"stage1:{error.reason}"
+        report["detail"] = str(error)
         return report
     report["stage1"] = True
     geometry = check_geometry(spec, contract, sizes)

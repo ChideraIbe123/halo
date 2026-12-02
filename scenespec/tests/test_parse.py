@@ -18,6 +18,7 @@ def test_plain_label_is_read():
     ("put the object in the bowl", "vague_object"),
     ("put the marker in the cup and close the drawer", "target_phrase_not_simple"),
     ("put the glass lid on the pot", "lid_needs_open_rim"),
+    ("put the tennis ball in the bowl", "ball_needs_sphere_shape"),
     ("open the drawer", "no_pick_place_form"),
 ])
 def test_unsupported_label_is_refused_with_its_reason(text, reason):

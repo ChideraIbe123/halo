@@ -6,7 +6,7 @@ Track: modal. One entry per Modal run, failed and cancelled ones included. Works
 
 | Runs | GPU hours | CPU hours | Dollars spent |
 |---|---|---|---|
-| 7 | about 0.12 H200 (estimate from wall time) | about 1 core-hour (estimate) | about 0.70 (estimate, not read from the dashboard) |
+| 15 | about 1.0 H200 (estimate from wall time) | about 1 core-hour (estimate) | about 4.70 (estimate, not read from the dashboard) |
 
 Credit: 30 dollars available, 200 pending, possibly 200 more from a teammate (participant's figures, 2026-12-01).
 Workspace spend limit: 0, so jobs stop when credits run out.
@@ -114,3 +114,30 @@ Workspace spend limit: 0, so jobs stop when credits run out.
   `scenespec/results/mujoco_bootstrap_check_v0.json`.
 - Guards now in every Modal script: `retries=0`, a function timeout, and a client-side deadline.
 - Problems: none.
+
+### 2026-12-01 to 12-02, eight H200 runs for the dev-set measurement, the SFT run and the tuned model
+
+All started by Claude Code under the participant's standing go (step 1; then the gate passed, so steps 2 to 4 of
+the plan with caps of 3 dollars for training and 3 dollars for scoring). One H200 each, image
+`public.ecr.aws/whitecircle/halo:hopper-1.3.0`. Costs are estimates from wall time at about 4.50 dollars an hour;
+none was read from the dashboard. Estimates given before each run were in the same range.
+
+| Time (CST) | Run | Script and purpose | Wall time | Inside the function | Estimated cost |
+|---|---|---|---|---|---|
+| 22:56 to 23:06 | `gemma-infer-v0`, base, dev set | `gemma_infer.py --tasks dev_v0.jsonl`; inference, 182 tasks, 1 greedy + 5 samples, batch 8 | 10.4 min | 453 s: load 42 s, generate 411 s, 128,934 new tokens (314 per s), peak 61.7 GB | 0.80 |
+| 23:08 to 23:10 | `gemma-sft-precheck-v1` | `gemma_sft.py --data sft_smoke_v1.jsonl --epochs 1`; training, 163 rows, save check | 2.3 min | 120 s, 41 steps, peak 56.0 GB | 0.17 |
+| 23:11 to 23:13 | adapter reload, training-style prompt | `gemma_infer.py --limit 8 --adapter ... --prompt-style training` | about 1.5 min | 66 s | 0.12 |
+| 23:13 to 23:15 | adapter reload, thinking-off prompt | same with `--prompt-style thinking_off` | about 1.5 min | 66 s | 0.12 |
+| 23:28 to 23:37 | `gemma-sft-v1` | `gemma_sft.py --data sft_v1.jsonl --name gemma-sft-v1 --epochs 3`; training, 1,610 rows | 8.6 min | 496 s: 1,209 steps in 397 s (0.33 s per step), peak 56.0 GB | 0.65 |
+| 23:28 to 23:37 | base, dev set, training-style prompt | `gemma_infer.py --tasks dev_v0.jsonl --prompt-style training` | 8.7 min | 496 s | 0.66 |
+| 23:37 to 23:47 | tuned, dev set, training-style prompt | `gemma_infer.py ... --adapter /mnt/halo/checkpoints/gemma-sft-v1/checkpoint-1209 --prompt-style training` | 9.4 min | 545 s: generate 511 s, peak 61.8 GB | 0.71 |
+| 23:47 to 23:57 | tuned, dev set, thinking-off prompt | same with `--prompt-style thinking_off` | 9.7 min | not recorded here; see the outputs file | 0.73 |
+
+- Results and outputs: `scenespec/results/gemma_*dev_v0_outputs.json`, `gemma_sft_v1.json`, `gemma_sft_v1.log.txt`,
+  `gemma_sft_precheck_v1.json`. The adapter is in the volume `halo-runs` at
+  `/mnt/halo/checkpoints/gemma-sft-v1/checkpoint-1209` (not on HuggingFace).
+- Apps: base dev `ap-4I9UIhhYHpqjFYDLSxYI7Y`; SFT `ap-HkzOH4f3YNAX9lg0py3ELx`; the others are in the Modal app
+  list under `gemma-infer-v0` and `gemma-sft`.
+- Against the caps: training (pre-check plus run) about 1.05 of 3 dollars; scoring the tuned model (two prompt
+  styles) plus the like-for-like base run about 2.10 of 3 dollars.
+- Problems: none failed. Batching 8 prompts made generation about five times faster than the pilot run.

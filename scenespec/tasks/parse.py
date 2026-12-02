@@ -36,8 +36,9 @@ DEFORMABLE = {"cloth", "towel", "rag", "napkin", "tissue", "paper", "serviette",
 FIXTURE = {"arm", "drawer", "cabinet", "cupboard", "fridge", "refrigerator", "freezer", "microwave", "oven", "sink", "shelf", "rack", "dishwasher", "washer", "machine", "sofa", "couch", "bed", "chair", "floor", "stove", "toaster", "drainer", "hook", "railing", "rail", "wall", "door", "window", "windowsill", "stool", "bench", "ottoman", "carpet", "rug", "ground", "dryer", "burner", "hob", "cooker", "trash", "trashcan", "dustbin", "wardrobe", "closet", "locker", "hanger", "stand", "holder", "dispenser", "printer", "laptop", "keyboard", "tap", "faucet", "basin", "bathtub", "tub", "toilet", "seat", "armrest", "cushion", "pillow", "mattress", "nightstand", "dresser", "bookshelf", "compartment", "slot", "hole", "socket", "outlet", "airfryer", "fryer", "grill", "griddle", "island", "ledge", "sill", "step", "stair", "stairs", "podium", "stovetop", "dishrack", "maker", "backpack"}
 # Directions and arrangements a label uses after "in" / "on" that are not a thing to put something in or on.
 NOT_A_THING = {"left", "right", "upright", "position", "back", "forward", "forwards", "backward", "backwards", "sideways", "slightly", "front", "middle", "center", "centre", "side", "top", "bottom", "edge", "corner", "rest", "place", "spot", "way", "air", "stack", "tower", "pile", "row", "line", "opening", "order", "properly", "too", "directly", "bottom-down", "upside-down", "correctly", "carefully", "gently", "set", "above", "below"}
-# Objects scope v0 leaves out, with the reason reported. A lid is put on an open rim, which v0 cannot build.
-EXCLUDED_OBJECTS = {"lid": "lid_needs_open_rim"}
+# Objects scope v0 leaves out, with the reason reported. A lid goes on an open rim and a ball is a sphere; v0 can
+# build neither, and a ball is not written as a cube.
+EXCLUDED_OBJECTS = {"lid": "lid_needs_open_rim", "ball": "ball_needs_sphere_shape"}
 TABLE = {"table", "counter", "countertop", "desk", "tabletop", "worktop", "surface"}
 
 

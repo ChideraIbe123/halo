@@ -285,3 +285,25 @@ Short dated entries: the decision, the reason, what was considered and rejected.
   - Ball, 89 supported labels: written as a cube, since v0 has no sphere.
 - These stay in scope and are listed as limitations. Decision for the participant: whether ball should wait for
   a sphere shape.
+
+## 2026-12-01. Ball is unsupported; dev set fixed; hybrid baseline; gate
+
+- Ball is unsupported until a sphere shape exists (`ball_needs_sphere_shape`), and no ball is written as a cube
+  in released data. 103 labels. Supported labels are now 3,264 of 4,411 (2,670 headline); train 2,018.
+  `split_v0` was not rebuilt, so the frozen test set is untouched; the exclusion is applied on top.
+- Dev set: `scenespec/data/dev_v0.jsonl`, 182 supported tasks from the eval buckets, none in the test set: 82
+  unseen-object, 60 unseen-pair, 40 seen-object. It came out under 200 because only 11 unseen object names are
+  supported and each name is capped at 10 tasks. It is never trained on: the training-set builder refuses any
+  label in the dev, test or pilot files.
+- Hybrid baseline: the training-set lookup when the object name is in the training set, base Gemma's one try
+  otherwise. The tuned model is reported next to it in every result.
+- Gate (base one try at least 15 points under the teacher's best of 5 overall and 10 under on unseen objects):
+  passed with 46 and 45 points, so teacher data, the SFT run and tuned scoring went ahead without a new go.
+- The frozen test set has not been scored by anything and stays untouched until its references are reviewed.
+
+## 2026-12-02. One prompt for both models in the eval
+
+- The eval command prompts base and tuned Gemma the same way: the chat template with `enable_thinking=False`.
+- Reason: the judges run one command on both models. Under the bare training-style prompt the base model
+  prefixes every answer with the word "thought" and scores 0, which would make the comparison unfair to it. The
+  tuned model scores the same under either prompt (74.2 and 73.1).

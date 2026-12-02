@@ -130,6 +130,76 @@ the 5 mm minimum, 3 with no size reference), leaving 15.
   pilot references. Files: `scenespec/results/pilot_v1refs_*.json`.
 - Teacher data re-verified: 163 of the 200 training tasks keep a spec (`scenespec/data/sft_smoke_v1.jsonl`).
 
+### Dev set `dev_v0` (2026-12-01 to 12-02): 182 tasks, references `sizes_v1_reviewed`, stages 1 to 3
+
+82 unseen-object (11 object names), 60 unseen-pair, 40 seen-object. Percent passing, with a 95 percent Wilson
+interval. Stage 3 ran on everything that passed stage 2 and all of it passed.
+
+| Method | All (182) | Seen object (40) | Unseen object (82) | Unseen pair (60) |
+|---|---|---|---|---|
+| Template | 30.8 [24.5, 37.8] | 37.5 [24.2, 53.0] | 30.5 [21.6, 41.1] | 26.7 [17.1, 39.0] |
+| Training-set lookup (`sft_v1_lookup.json`) | 64.8 [57.7, 71.4] | 97.5 [87.1, 99.6] | 30.5 [21.6, 41.1] | 90.0 [79.9, 95.3] |
+| Base Gemma, one try | 36.8 [30.1, 44.0] | 30.0 [18.1, 45.4] | 35.4 [25.9, 46.2] | 43.3 [31.6, 55.9] |
+| Base Gemma, best of 5 | 48.9 [41.7, 56.1] | 37.5 [24.2, 53.0] | 48.8 [38.3, 59.4] | 56.7 [44.1, 68.4] |
+| Hybrid: lookup if the name is in train, else base Gemma | 67.0 [59.9, 73.4] | 97.5 [87.1, 99.6] | 35.4 [25.9, 46.2] | 90.0 [79.9, 95.3] |
+| **Tuned Gemma `gemma-sft-v1`, one try** | **74.2 [67.4, 80.0]** | 77.5 [62.5, 87.7] | **68.3 [57.6, 77.4]** | 80.0 [68.2, 88.2] |
+| Tuned Gemma, best of 5 | 80.2 [73.8, 85.4] | 82.5 [68.0, 91.3] | 76.8 [66.6, 84.6] | 83.3 [72.0, 90.7] |
+| `openai: gpt-6.2-sol` (teacher), one try | 73.6 [66.8, 79.5] | 60.0 [44.6, 73.7] | 74.4 [64.0, 82.6] | 81.7 [70.1, 89.4] |
+| `openai: gpt-6.2-sol`, best of 5 | 83.0 [76.8, 87.7] | 77.5 [62.5, 87.7] | 80.5 [70.6, 87.6] | 90.0 [79.9, 95.3] |
+
+- Base and tuned Gemma rows use the same prompt (the chat template with `enable_thinking=False`). Temperature 0.8,
+  top_p 0.95 for the samples, seed 0, 256 new tokens.
+- Gate set by the participant: base one try at least 15 points under sol best of 5 overall (46.2 points) and at
+  least 10 under on unseen objects (45.1 points). Passed.
+- Tuned against the hybrid: +7.2 points overall (intervals overlap), +32.9 on unseen objects (intervals do not
+  overlap), -20.0 on seen objects, -10.0 on unseen pairs. The lookup is better wherever the object name is in
+  the training set. The tuned model's gain is on object names it never saw.
+- Failure causes, one try (a task can have several):
+
+| Method | Size | Fit | Overlap | Reach | JSON |
+|---|---|---|---|---|---|
+| Base Gemma | 26 | 68 | 23 | 0 | 12 |
+| Tuned Gemma | 40 | 6 | 2 | 0 | 1 |
+| Teacher (sol) | 41 | 0 | 7 | 0 | 1 |
+| Training-set lookup | 58 | 18 | 0 | 0 | 0 |
+| Template | 113 | 24 | 0 | 0 | 0 |
+
+  Fine-tuning removed base Gemma's fit, overlap and JSON failures. What remains is size plausibility, as for the
+  teacher.
+- Headline-only tasks (low-confidence references left out), tuned one try with the training-style prompt:
+  seen 30 of 39, unseen object 38 of 62, unseen pair 43 of 55.
+- Result files: `scenespec/results/dev_v0_*.json`.
+
+### Prompt style matters for the base model (2026-12-01)
+
+- Halo's SFT trains on a model turn that opens with `<|turn>model\\n` and then the answer. The chat template with
+  `enable_thinking=False` adds an empty thought channel after that: `<|turn>model\\n<|channel>thought\\n<channel|>`.
+  So the two prompts differ by that one piece.
+- Tuned Gemma, one try: 73.1 with the training-style prompt, 74.2 with the thinking-off prompt. No real difference.
+- Base Gemma, one try: 36.8 with the thinking-off prompt, **0 with the training-style prompt**. Without the empty
+  thought channel it starts every answer with the word "thought" before the JSON, and strict parsing rejects all
+  182.
+- Decision: the eval command uses the thinking-off prompt for both models. It is the hub's own thinking-off form
+  and the one under which the base model does best.
+
+### Training run `gemma-sft-v1` (2026-12-01)
+
+- Halo 1.3.0 SFT through `wh.sft(wh.InlineConfig(...))`, one H200, seed 0. Config: `expert_parallel_size: 1`,
+  `use_peft: true`, `lora_r: 64`, `lora_alpha: 128`, `lora_target_modules: [q_proj, k_proj, v_proj, o_proj]`,
+  `attn_implementation: sdpa`, `moe_balancing: none`, `assistant_message_template: "<|turn>model\\n"`,
+  `pad_token: <pad>`, `learning_rate: 1e-4`, cosine schedule, 20 warm-up steps, batch 4, `max_length: 1024`,
+  `packing: false`, 3 epochs, `save_strategy: epoch`, `save_total_limit: 1`, `save_only_model: true`.
+  Script: `scenespec/cloud/gemma_sft.py`.
+- Data: `scenespec/data/sft_v1.jsonl`, 1,610 rows. Teacher `openai: gpt-6.2-sol`, 2,015 training tasks, 5 answers
+  each (10,075 calls, 22.65 dollars); 7,349 answers pass stages 1 to 3; 1,610 tasks keep their first passing
+  answer. No dev, test or pilot label is in it (the builder refuses them).
+- 1,209 steps in 397 s (0.33 s per step). Peak GPU memory 56.0 GB. Loss 1.24 at step 1, 0.13 at step 50,
+  0.07 at the last step, mean 0.107.
+- Checks done first on a one-epoch run (`gemma-sft-precheck-v1`, 163 rows): Halo saves the adapter as
+  `checkpoint-N/adapter_model.safetensors`; PEFT reloads it onto the base model; it generates well-formed specs.
+- Adapter: `/mnt/halo/checkpoints/gemma-sft-v1/checkpoint-1209` in the Modal volume. Not published.
+- Cost: about 0.65 dollars (estimate). Log: `scenespec/results/gemma_sft_v1.log.txt`.
+
 ## SFT smoke test
 
 ### 2026-12-01, `gemma-sft-smoke-v0`: Halo SFT with attention LoRA on one H200 works
@@ -170,7 +240,7 @@ None yet.
 
 ## Models that generated training data
 
-- `openai: gpt-6.2-sol`. 200 training tasks (`train_sample_v0`), 5 answers each, no size hints, 2026-12-01.
-  88 tasks kept after checker stages 1 to 3 (380 of 1,000 answers passed). Cost 2.24 dollars.
-  Output: `scenespec/data/sft_smoke_v0.jsonl` (Halo SFT rows), `sft_smoke_v0_verified.jsonl`.
-  This is a smoke-test set, not the training set.
+- `openai: gpt-6.2-sol`. The training set `sft_v1` (1,610 rows) comes from it alone, with no size hints,
+  2026-12-01. 2,015 tasks, 5 answers each, 22.65 dollars.
+- The same model also produced the 200-task sample of 2026-12-01 (`sft_smoke_v0`, `sft_smoke_v1`), used only for
+  the smoke test and the pre-check.

@@ -2,19 +2,20 @@
  "references": "sizes_v1_reviewed",
  "labels": 4411,
  "by_status": {
-  "supported": 3353,
+  "supported": 3264,
   "no_object_size_reference": 593,
   "object_too_wide_for_gripper": 236,
-  "no_target_size_reference": 174,
+  "no_target_size_reference": 160,
+  "ball_needs_sphere_shape": 103,
   "object_excluded_by_review": 55
  },
- "supported": 3353,
- "supported_headline": 2758,
+ "supported": 3264,
+ "supported_headline": 2670,
  "by_bucket": {
   "eval_seen": {
    "labels": 267,
-   "supported": 194,
-   "headline": 176
+   "supported": 183,
+   "headline": 165
   },
   "eval_unseen_object": {
    "labels": 780,
@@ -28,34 +29,35 @@
   },
   "eval_unseen_target": {
    "labels": 100,
-   "supported": 74,
-   "headline": 46
+   "supported": 72,
+   "headline": 45
   },
   "excluded_mentions_held_out": {
    "labels": 191,
-   "supported": 149,
-   "headline": 131
+   "supported": 148,
+   "headline": 130
   },
   "train": {
    "labels": 2763,
-   "supported": 2093,
-   "headline": 1948
+   "supported": 2018,
+   "headline": 1873
   }
  },
  "test_set": {
   "tasks": 300,
   "by_status": {
-   "supported": 190,
+   "supported": 186,
    "no_object_size_reference": 65,
    "object_too_wide_for_gripper": 21,
    "no_target_size_reference": 13,
-   "object_excluded_by_review": 11
+   "object_excluded_by_review": 11,
+   "ball_needs_sphere_shape": 4
   },
   "by_bucket": {
    "eval_seen": {
     "tasks": 80,
-    "supported": 50,
-    "headline": 42
+    "supported": 46,
+    "headline": 38
    },
    "eval_unseen_object": {
     "tasks": 130,
@@ -74,7 +76,7 @@
   "by_blocker": {},
   "by_object_target_relation": {}
  },
- "supported_object_names": 54,
+ "supported_object_names": 53,
  "no_reference_object_labels": {
   "ring": 86,
   "cylinder": 18,
@@ -95,19 +97,19 @@
  "no_reference_target_labels": {
   "lid": 15,
   "pack": 7,
-  "canister": 7,
   "scale": 5,
   "coffeemaker": 5,
   "coaster": 5,
   "sorter": 4,
   "vase": 4,
-  "cylinder": 4,
   "rod": 4,
   "vessel": 4,
   "pallet": 3,
   "first": 3,
   "organizer": 3,
-  "placemat": 3
+  "placemat": 3,
+  "base": 3,
+  "seal": 3
  },
  "ranges_outside_spec_v0": {
   "box": {
@@ -500,16 +502,16 @@
    "tongs": 10
   },
   "target": {
-   "box": 312,
-   "pot": 230,
+   "box": 304,
+   "pot": 229,
    "basket": 68,
-   "pan": 62,
+   "pan": 61,
    "fork": 1,
-   "bin": 36,
+   "bin": 34,
    "straw": 0,
    "mat": 23,
    "spatula": 0,
-   "dish": 20,
+   "dish": 19,
    "knife": 0,
    "wrench": 0,
    "doll": 0,
@@ -517,14 +519,14 @@
    "ladle": 0,
    "chopstick": 0,
    "tongs": 0,
-   "cup": 568,
+   "cup": 559,
    "marker": 0,
    "block": 37,
    "toy": 4,
-   "bottle": 18,
+   "bottle": 17,
    "pen": 1,
    "spoon": 1,
-   "tray": 191,
+   "tray": 190,
    "can": 15,
    "ball": 2,
    "cube": 11,
@@ -532,7 +534,7 @@
    "jar": 28,
    "remote": 2,
    "crate": 23,
-   "shaker": 1,
+   "shaker": 0,
    "gluestick": 0,
    "case": 8,
    "banana": 0,
@@ -564,5 +566,5 @@
    "flask": 2
   }
  },
- "ball_labels_without_a_sphere_shape": 89
+ "ball_labels_without_a_sphere_shape": 0
 }

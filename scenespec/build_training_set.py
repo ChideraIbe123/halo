@@ -9,6 +9,7 @@ dropped. The assistant turn is the spec in canonical form (scenespec.spec.dump_s
 import argparse
 import collections
 import json
+import multiprocessing
 import os
 import statistics
 from pathlib import Path
@@ -20,28 +21,43 @@ from scenespec.simcheck import check_sim
 from scenespec.spec import dump_spec, parse_spec
 
 
+def _verify(job):
+    """One task's answers through stages 1 to 3, in a worker process."""
+    task, texts, sizes, menagerie = job
+    contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
+    reason = unsupported_reason(contract, sizes)
+    if reason is not None:
+        return task, None, f"unsupported:{reason}"
+    sim = lambda spec, relation: check_sim(spec, relation, Path(menagerie))      # noqa: E731
+    return task, [check_output(text, contract, sizes, sim=sim) for text in texts], None
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tasks", required=True)
     ap.add_argument("--outputs", required=True)
     ap.add_argument("--sizes", required=True)
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"), required=os.environ.get("SCENESPEC_MENAGERIE") is None)
+    ap.add_argument("--never_train", nargs="*", default=[], help="task files (dev, test, pilot) whose labels must not become training rows")
+    ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--out", required=True, help="path stem: writes <stem>.jsonl (SFT rows), <stem>_verified.jsonl and <stem>_lookup.json")
     args = ap.parse_args()
     sizes = json.loads(Path(args.sizes).read_text())
     teacher = json.loads(Path(args.outputs).read_text())
-    sim = lambda spec, relation: check_sim(spec, relation, Path(args.menagerie))      # noqa: E731
-    kept, reasons, answers_passed, answers = [], collections.Counter(), 0, 0
-    stage = collections.Counter()
+    forbidden = {json.loads(line)["text"] for file in args.never_train for line in Path(file).read_text().splitlines() if line.strip()}
     with open(args.tasks) as f:
-        for line in f:
-            task = json.loads(line)
-            contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
-            if unsupported_reason(contract, sizes) is not None:
-                reasons[f"unsupported:{unsupported_reason(contract, sizes)}"] += 1
+        tasks = [json.loads(line) for line in f]
+    leaked = [t["text"] for t in tasks if t["text"] in forbidden]
+    if leaked:
+        raise SystemExit(f"{len(leaked)} tasks are in a never-train file, for example {leaked[0]!r}")
+    answers_of = lambda task: [teacher["outputs"][task["id"]]["greedy"], *teacher["outputs"][task["id"]]["sampled"]]      # noqa: E731
+    kept, reasons, answers_passed, answers = [], collections.Counter(), 0, 0
+    stage, causes = collections.Counter(), collections.Counter()
+    with multiprocessing.Pool(args.workers) as pool:
+        for task, reports, unsupported in pool.imap(_verify, [(t, answers_of(t), sizes, args.menagerie) for t in tasks], chunksize=8):
+            if unsupported:
+                reasons[unsupported] += 1
                 continue
-            answer = teacher["outputs"][task["id"]]
-            reports = [check_output(text, contract, sizes, sim=sim) for text in [answer["greedy"], *answer["sampled"]]]
             answers += len(reports)
             answers_passed += sum(r["passed"] for r in reports)
             for name in ("stage1", "stage2", "stage3"):
@@ -50,7 +66,7 @@ def main():
             if first is None:
                 reasons[reports[0]["reason"]] += 1
                 continue
-            spec = parse_spec([answer["greedy"], *answer["sampled"]][first])
+            spec = parse_spec(answers_of(task)[first])
             kept.append(dict(task=task, spec=json.loads(dump_spec(spec)), answers_passed=sum(r["passed"] for r in reports)))
     stem = Path(args.out)
     with open(f"{stem}.jsonl", "w") as f:
@@ -71,9 +87,10 @@ def main():
                   objects={n: dict(size=median(rows), specs=len(rows)) for n, rows in sorted(objects.items())},
                   targets={n: dict(half_m=median(rows)[0], height_m=median(rows)[1], specs=len(rows)) for n, rows in sorted(targets.items())})
     Path(f"{stem}_lookup.json").write_text(json.dumps(lookup, indent=1) + "\n")
-    print(json.dumps(dict(teacher=f"{teacher['service']}: {teacher['model']}", tasks=len(teacher["outputs"]), tasks_kept=len(kept), answers=answers, answers_passed=answers_passed,
+    print(json.dumps(dict(teacher=f"{teacher['service']}: {teacher['model']}", tasks=len(tasks), tasks_kept=len(kept), answers=answers, answers_passed=answers_passed,
                           answers_passing_stage=dict(stage), dropped_first_answer_reason=dict(reasons.most_common()),
-                          kept_per_object=dict(collections.Counter(r["task"]["object_name"] for r in kept)), kept_per_target=dict(collections.Counter(r["task"]["target_name"] for r in kept))), indent=1))
+                          kept_per_object=dict(collections.Counter(r["task"]["object_name"] for r in kept).most_common()),
+                          kept_per_target=dict(collections.Counter(r["task"]["target_name"] for r in kept).most_common())), indent=1))
 
 
 if __name__ == "__main__":

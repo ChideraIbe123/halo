@@ -136,8 +136,10 @@ none was read from the dashboard. Estimates given before each run were in the sa
 - Results and outputs: `scenespec/results/gemma_*dev_v0_outputs.json`, `gemma_sft_v1.json`, `gemma_sft_v1.log.txt`,
   `gemma_sft_precheck_v1.json`. The adapter is in the volume `halo-runs` at
   `/mnt/halo/checkpoints/gemma-sft-v1/checkpoint-1209` (not on HuggingFace).
-- Apps: base dev `ap-4I9UIhhYHpqjFYDLSxYI7Y`; SFT `ap-HkzOH4f3YNAX9lg0py3ELx`; the others are in the Modal app
-  list under `gemma-infer-v0` and `gemma-sft`.
+- Apps, in table order: `ap-4I9UIhhYHpqjFYDLSxYI7Y`, `ap-MnRwikMPPsLQbdRyrw7xW1`, `ap-zDFkblkRWikPQKyvn6DDTk`,
+  `ap-0NK1bTeZsYYFzCJZcrd7SR`, `ap-QfGslI6desRNzMoKEddL1h` (the SFT run), `ap-HkzOH4f3YNAX9lg0py3ELx`,
+  `ap-rEgxn0663eIVPIR8Nh7E7c`, `ap-dOAd2MuuGg0AC6RHylVOnV`. Each is at
+  `https://modal.com/apps/chideraibe123/main/<id>`.
 - Against the caps: training (pre-check plus run) about 1.05 of 3 dollars; scoring the tuned model (two prompt
   styles) plus the like-for-like base run about 2.10 of 3 dollars.
 - Problems: none failed. Batching 8 prompts made generation about five times faster than the pilot run.

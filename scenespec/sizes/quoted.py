@@ -20,7 +20,7 @@ import re
 TO_CM = {"mm": 0.1, "cm": 1.0, "m": 100.0, "in": 2.54, "ft": 30.48}
 UNIT_WORDS = (("mm", r"mm\b|millimet(?:er|re)s?\b"), ("cm", r"cm\b|centimet(?:er|re)s?\b"), ("in", r"in(?:ch(?:es)?)?\b\.?|[\"”″]"), ("ft", r"ft\b|feet\b|foot\b"),
               ("m", r"m\b|met(?:er|re)s?\b"))
-NUMBER = re.compile(r"(?:(\d+)[ -])?(\d+)/(\d+)|(\d+(?:\.\d+)?)")
+NUMBER = re.compile(r"(?:(\d+)[ -])?(\d+)[/⁄](\d+)|(\d+(?:\.\d+)?)")
 DIMENSIONS = ("length", "width", "height", "thickness", "diameter")
 
 
@@ -43,13 +43,27 @@ def parse_numbers(printed):
 
 
 def unit_in(quote):
-    """The one length unit a quote names, or None. Two different units in one quote (say "9 cm (3.5 in)") is fine
-    when the caller asks about the number that sits next to its own unit; here it is refused as ambiguous."""
+    """The one length unit a quote names, or None when it names none or several. "in" counts as inches only right
+    after a number, so "37 mm in diameter" is millimetres."""
     flat = _flat(quote)
-    found = [unit for unit, pattern in UNIT_WORDS if re.search(rf"(?<![a-z])(?:{pattern})", flat) or re.search(rf"\d\s*(?:{pattern})", flat)]
+    found = []
+    for unit, pattern in UNIT_WORDS:
+        strict = r"in(?:ch(?:es)?)\b|inch\b" if unit == "in" else pattern
+        if re.search(rf"\d[\s-]*(?:{pattern})", flat) or re.search(rf"(?<![a-z])(?:{strict})", flat):
+            found.append(unit)
     if "m" in found and ("mm" in found or "cm" in found):
         found.remove("m")
     return found[0] if len(found) == 1 else None
+
+
+def unit_after(printed, quote):
+    """The unit printed straight after the value in the quote, as in "4.83 inches (12.27 cm)": inches. None if
+    no unit follows it."""
+    flat, value = _flat(quote), re.escape(_flat(printed))
+    for unit, pattern in UNIT_WORDS:
+        if re.search(rf"{value}[\s-]*(?:{pattern})", flat):
+            return unit
+    return None
 
 
 def measurement_cm(measurement, page_text):
@@ -62,7 +76,7 @@ def measurement_cm(measurement, page_text):
         raise Rejected("quote_not_in_page")
     if _flat(printed) not in quote:
         raise Rejected("value_not_in_quote")
-    unit = unit_in(quote)
+    unit = unit_after(printed, quote) or unit_in(quote)
     if unit is None:
         heading = _flat(measurement.get("unit_quote"))
         if not heading or heading not in page:

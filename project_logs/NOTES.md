@@ -420,3 +420,7 @@ Unverified or weak:
   the detectron2 repository (SHA-256 2fd8d25a...fc6a) and the YCB object list from the YCB benchmarks site
   (SHA-256 45833160...f017). YCB dimensions come from Table II of arXiv:1502.03143, copied as printed into
   `scenespec/data/ycb_table2.json`; the YCB website returned an error.
+- OpenAI spend so far, by token count: about 62.5 dollars before today, plus 1.74 dollars for the page reader
+  today, so about 64.3 dollars, plus the unmeasured crashed re-ask attempt (a few dollars at most).
+- The page reader is a second use of `openai: gpt-6.2-sol`. It writes no training row; it reads sizes for the
+  reference review.

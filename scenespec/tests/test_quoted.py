@@ -43,3 +43,10 @@ def test_a_diameter_alone_is_two_extents_not_three():
 def test_a_quote_that_is_not_on_the_page_is_refused():
     got = page_extents_cm(reading(("length", "19", "19 cm long", "")), "A toothbrush.")
     assert got["rejected"] == ["quote_not_in_page"]
+
+
+def test_the_unit_next_to_the_number_wins():
+    page = "The can is 4.83 inches (12.27 cm) tall and 37 mm in diameter, 25mm thick at the rim."
+    got = page_extents_cm(reading(("height", "4.83", "4.83 inches (12.27 cm) tall", ""), ("diameter", "37", "37 mm in diameter", "")), page)
+    assert got["extents_cm"] == [[3.7, 3.7], [3.7, 3.7], [12.268, 12.268]]
+    assert unit_in("25mm thick") == "mm" and unit_in("| C | 26 | 46 |") is None

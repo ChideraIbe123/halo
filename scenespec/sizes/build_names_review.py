@@ -26,7 +26,7 @@ def main():
         ap.add_argument(f"--{name}", required=True)
     args = ap.parse_args()
     pool, ycb = json.loads(Path(args.pool).read_text())["names"], json.loads(Path(args.ycb).read_text())
-    by_name, sources = {}, []
+    by_name, sources, partial = {}, [], {}
     for line in Path(args.readings).read_text().splitlines():
         row = json.loads(line)
         got = page_extents_cm(row["reading"], row["excerpt"])
@@ -34,6 +34,8 @@ def main():
         extents = got["extents_cm"]
         sources.append([row["name"], domain(row["url"]), got["item_measured"], "yes" if row["reading"].get("is_the_item_itself") is True else "no",
                         "" if extents is None else " x ".join(span(e) for e in extents), got["known"], "; ".join(got["rejected"]), quotes.replace("\n", " "), row["url"]])
+        if extents is None and got["known"] and not got["rejected"]:
+            partial.setdefault(row["name"], {}).setdefault(domain(row["url"]), quotes)      # the item itself, but fewer than three sizes
         if extents is not None:
             by_name.setdefault(row["name"], {}).setdefault(domain(row["url"]), (extents, quotes))      # one reading per site
     with open(f"{args.out}_sources.csv", "w", newline="") as f:
@@ -43,7 +45,7 @@ def main():
     with open(f"{args.out}_review.csv", "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["name", "searched_as", "name_source", "real_sentences", "other_droid_episodes", "pages_read", "sources_with_three_sizes", "prop_smallest_cm", "prop_middle_cm", "prop_largest_cm",
-                         "prop_median_cm", "prop_gripper_rule", "source_sites", "quotes", "ycb_published_mm", *CORRECTION_COLUMNS])
+                         "prop_median_cm", "prop_gripper_rule", "source_sites", "quotes", "partial_sources", "partial_quotes", "ycb_published_mm", *CORRECTION_COLUMNS])
         for entry in pool:
             name = entry["name"]
             kept = list(by_name.get(name, {}).values())
@@ -54,7 +56,7 @@ def main():
             rule = "" if not kept else ("object_too_wide_for_gripper" if min(lows[1]) / 100 > GRIPPER_MAX_WIDTH_M else "supported")
             row = ycb["rows"].get(name)
             writer.writerow([name, entry["search_phrase"], entry["source"], entry["real_sentences"], entry["other_droid_episodes"], sum(s[0] == name for s in sources), len(kept), *proposed, median, rule,
-                             " ".join(by_name.get(name, {})), " || ".join(q for _, q in kept)[:600], f"{row['object']}: {row['dims_mm']}" if row else "", *[""] * len(CORRECTION_COLUMNS)])
+                             " ".join(by_name.get(name, {})), " || ".join(q for _, q in kept)[:600], len(partial.get(name, {})), " || ".join(partial.get(name, {}).values())[:400], f"{row['object']}: {row['dims_mm']}" if row else "", *[""] * len(CORRECTION_COLUMNS)])
     names = {e["name"] for e in pool}
     print(json.dumps(dict(names=len(pool), pages_read=len(sources), pages_with_three_sizes=sum(bool(s[4]) for s in sources), pages_not_the_item=sum(s[3] == "no" for s in sources),
                           names_with_2_or_more_sources=sum(len(v) >= 2 for n, v in by_name.items() if n in names), names_with_1_source=sum(len(v) == 1 for n, v in by_name.items() if n in names),

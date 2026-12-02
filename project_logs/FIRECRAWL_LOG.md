@@ -171,3 +171,32 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
   (`scenespec/tests/test_quoted.py`).
 - The same diameter fault is fixed in `build_test_review.py`. That script was not rerun; the reviewed CSV stands.
 - No Firecrawl or OpenAI call was made. Balance unchanged: 8,952 credits.
+
+### 2026-12-02, 10:53 to 11:35 CST. References for new training names (name_pool_v3)
+
+- Started by: Claude Code, on the participant's go (up to 2,500 credits; reading up to 15 dollars of OpenAI).
+- What: plain `/v2/search` with page text (markdown, main content only), 5 results, two wordings per name:
+  "<phrase> dimensions length width height cm" and "<phrase> typical size specifications mm". Queries file
+  `scenespec/data/size_queries_v3.json` (314 searches for 157 names). Raw pages are outside the repo in
+  `~/Documents/Halo-Competition/firecrawl_raw_v3/`.
+- Credits: balance before 8,952, after 6,565. Used 2,387. The run stopped at its cap with 211 of 314 searches done.
+  That is 11.3 credits per search. My estimate of 6 to 7 was wrong: it came from the first 21 searches (7.4 each);
+  later searches returned more PDFs and long pages, which cost more.
+- Coverage: 117 names have at least one search; 43 names have none (the lowest-ranked ones, listed with
+  `pages_read = 0` in the review file). 1,055 pages returned, 904 with text.
+- Problems: the first run was sequential and slow (2 searches a minute); six parallel copies were refused with
+  HTTP 429; three copies with retry and backoff worked. No credits were lost to the 429s.
+- Reading: `scenespec/sizes/read_pages.py` sent the parts of 528 pages that hold a number with a length unit to
+  `gpt-6.2-sol` (the other 376 pages have none and were not sent). Cost by token count: 1.74 dollars. Each number
+  needs a verbatim quote; units and conversion are done by `scenespec/sizes/quoted.py`.
+- What the reader kept: 135 pages with three supported sizes; 169 pages rejected as not the item itself (a Dodge
+  Charger for "charger", a keyboard for "key"); 24 measurements refused for no unit in the quote.
+- One fault found and fixed after the read, at no cost: the unit check refused "37 mm in diameter" (it took "in"
+  for inches) and "4.83 inches (12.27 cm)". The unit printed next to the number now wins; a test covers it.
+- Result for the review: `scenespec/data/sizes_names_v3_review.csv` (one row per name: proposed ranges, quotes,
+  source count, YCB's published size where the name is in Table II, empty `corr_*` columns) and
+  `scenespec/data/sizes_names_v3_sources.csv` (one row per page read).
+  62 names have at least one source with three sizes (36 have two or more); 37 of them look graspable by the
+  middle-size rule and 25 look too wide. 95 names have no three-size source.
+- Downstream use: after the participant's review, checker ranges for new training names and for a second,
+  held-out dev set.

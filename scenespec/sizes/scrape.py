@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -21,8 +22,17 @@ RESULTS_PER_SEARCH = 5
 def call(key, path, body=None):
     data = None if body is None else json.dumps(body).encode()
     request = urllib.request.Request(API + path, data=data, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(request, timeout=180) as response:
-        return json.load(response)
+    for attempt in range(8):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503) or attempt == 7:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 7:
+                raise
+        time.sleep(min(60, 5 * 2 ** attempt))          # a rate limit clears within the minute
 
 
 def remaining_credits(key):
@@ -34,6 +44,7 @@ def main():
     ap.add_argument("--queries", required=True)
     ap.add_argument("--raw", required=True, help="folder for raw responses; keep it outside the repo")
     ap.add_argument("--max_credits", type=int, required=True, help="stop before this run has used more than this")
+    ap.add_argument("--shard", default="0/1", help="k/n: do only every n-th search starting at k, so n copies can run side by side")
     args = ap.parse_args()
     key = os.environ["FIRECRAWL_API_KEY"]
     queries = json.loads(Path(args.queries).read_text())
@@ -47,7 +58,8 @@ def main():
     # a targeted pass names its searches outright: [{"role", "name", "pool", "query"}], pool being a file label such as "checker2"
     searches = [(*entry, RESULTS_PER_SEARCH) for entry in searches]
     searches += [(e["role"], e["name"], e["pool"], e["query"], e.get("limit", RESULTS_PER_SEARCH)) for e in queries.get("searches", [])]
-    for role, name, pool, query, limit in searches:
+    shard, shards = (int(v) for v in args.shard.split("/"))
+    for role, name, pool, query, limit in searches[shard::shards]:
         file = raw / f"{role}__{name}__{pool}.json"
         if file.exists():
             continue

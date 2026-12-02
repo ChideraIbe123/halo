@@ -324,3 +324,47 @@ Short dated entries: the decision, the reason, what was considered and rejected.
 - The frozen test set is still untouched.
 - Not done, and waiting for a decision: rebuilding the training set from answers that pass stage 4; changing the
   size tolerance; cylinders and capsules.
+
+## 2026-12-02. Strict checker (reviewed change)
+
+- Size tolerance is zero for every method. The references are reviewed ranges already; the earlier 20 percent on
+  top let a 9 cm "marker" lie flat in a 13.8 cm "mug".
+- Reviewed change to four target references, given by the participant on 2026-12-02: for narrow containers the
+  opening is the inner width, not the width with a handle. Inner diameter: cup 5.5 to 9 cm, mug 7 to 9 cm, glass
+  5.5 to 8.5 cm, jar 5 to 9 cm. Real-world reason: an object has to pass through the opening, and a mug's handle
+  or a flared rim is not part of it. Implemented in `scenespec/sizes/freeze_review.py` (`TARGET_OPENING_CM`);
+  the new reference file is `scenespec/data/sizes_v2_reviewed.json`. Object references are unchanged.
+- No other reference was changed. Names where saved answers now fail only by under 10 percent are listed in
+  `scenespec/results/dev_v0_strict_near_misses.json` for the participant to check; nothing was loosened for them.
+- Stand-on-end check passed: three hand-written scenes with real sizes (marker in mug, spoon in glass, toothbrush
+  in cup, the object standing and sticking out above the rim) pass the "in" rule and all four strict stages.
+
+## 2026-12-02. Thin objects at stage 4
+
+- The "12 mm limit" was two things. First, a controller timing fault: the fingers closed before the arm had
+  arrived, 17 mm too high. Fixed by waiting 0.8 s before closing and 0.6 s before opening. With that, 12 mm
+  pens are picked up and the 20 hand-written scenes all pass.
+- Second, a limit of the simulated gripper that is not fixed: a lying rod under about 10 mm wide is not held,
+  whatever the grasp height (8 mm square never; 10 mm wide needs to be at least 12 mm tall). Stood on end, the
+  same rods are picked up.
+- Decision, as the participant instructed: pen, pencil, straw and chopstick get no stage 4 verdict
+  (`STAGE4_UNSUPPORTED_OBJECTS`). Their real ranges lie mostly under the limit, and a method must not gain a
+  stage 4 pass by writing them fatter. Stage 4 rates are computed over the other tasks. Training rows for these
+  four names are kept on stages 1 to 3.
+- Time spent: about 30 minutes of the 2-hour cap.
+
+## 2026-12-02. Long Modal jobs run detached
+
+- Long GPU jobs are launched with `modal run --detach ... --no-wait`. The function writes its result to the volume
+  (`/mnt/halo/results/<name>.json`) and it is collected with `modal volume get`. A dropped connection on the Mac
+  no longer stops a run.
+
+## 2026-12-02. Training set v2 comes from several proposers
+
+- Rows are answers that pass every strict stage they can be judged on, up to 3 distinct answers per task, taken
+  round robin from: the saved teacher answers, the teacher re-asked with rules and strict examples (only for
+  tasks with no passing answer), few-shot base Gemma, and tuned v1. Each row records its proposer.
+- `generated_with` for the manifest: `openai: gpt-6.2-sol`, `modal: google/gemma-4-26B-A4B-it`, and our own
+  `gemma-sft-v1` adapter on the same base model.
+- Offline GRPO with the stage reached as the reward comes after v2. Not started.
+- The frozen test set is still untouched.

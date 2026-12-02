@@ -66,16 +66,25 @@ def train(rows: list[str], name: str, epochs: float, max_steps: int, batch_size:
     stop.set()
     volume.commit()
     saved = sorted(str(p.relative_to(output)) for p in output.rglob("*") if p.is_file()) if output.exists() else []
-    return dict(run=name, model=MODEL, returncode=result.returncode, seconds=round(seconds, 1), gpu_peak_used_mib=peak["mib"], rows=len(rows), output_dir=str(output),
+    report = dict(run=name, model=MODEL, returncode=result.returncode, seconds=round(seconds, 1), gpu_peak_used_mib=peak["mib"], rows=len(rows), output_dir=str(output),
                 saved_files=saved[:60], config=entries)
+    (Path(MOUNT) / "results").mkdir(parents=True, exist_ok=True)
+    (Path(MOUNT) / "results" / f"{name}.json").write_text(json.dumps(report, indent=1) + "\n")       # collectable after a detached launch
+    volume.commit()
+    return report
 
 
 @app.local_entrypoint()
 def main(data: str, name: str, out: str, epochs: float = 3.0, max_steps: int = 0, batch_size: int = 4, max_length: int = 1024, learning_rate: float = 1.0e-4,
-         save: bool = True, seed: int = 0):
+         save: bool = True, seed: int = 0, wait: bool = True):
     rows = [line for line in Path(data).read_text().splitlines() if line.strip()]
+    call = train.spawn(rows, name, epochs, max_steps, batch_size, max_length, learning_rate, save, seed)
+    if not wait:
+        # launched with `modal run --detach`: the run goes on without this process; collect the result from the volume
+        print(f"spawned {call.object_id}; collect with: modal volume get halo-runs results/{name}.json {out}")
+        return
     # a deadline on our side as well: a container that cannot start is otherwise restarted for as long as we wait
-    result = train.spawn(rows, name, epochs, max_steps, batch_size, max_length, learning_rate, save, seed).get(timeout=50 * 60)
+    result = call.get(timeout=50 * 60)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps(result, indent=1))

@@ -12,7 +12,7 @@ import modal
 
 APP_NAME = "scenespec-check-cpu"
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
-SIZES = "scenespec/data/sizes_v1_reviewed.json"
+SIZES = "scenespec/data/sizes_v2_reviewed.json"
 CHUNK = 20
 # the module is imported again inside the container, where the checkout sits at /checkout
 REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/checkout")
@@ -66,6 +66,7 @@ def verify_chunk(job: dict) -> list[dict]:
         reports = [checker.check_output(text, contract, sizes, sim=sim, controller=controller) for text in texts]
         out.append(dict(id=task["id"], unsupported=None,
                         answers=[dict(stage1=r["stage1"], stage2=r["stage2"], stage3=r["stage3"], stage4=r["stage4"], passed=r["passed"], reason=r["reason"],
+                                      stage4_unsupported=bool(r.get("stage4_unsupported")),
                                       stage4_failed=[k for k, v in (r.get("stage4_checks") or {}).items() if not v]) for r in reports]))
     return out
 
@@ -101,8 +102,11 @@ def main(tasks: str, jobs: str, out_dir: str):
 
 @app.local_entrypoint()
 def verify(tasks: str, outputs: str, out: str):
+    generated = {}
+    for file in outputs.split(","):            # several output files of one proposer, for example the parts of a split run
+        generated.update(json.loads(Path(file).read_text())["outputs"])
     rows = [json.loads(line) for line in Path(tasks).read_text().splitlines() if line.strip()]
-    generated = json.loads(Path(outputs).read_text())["outputs"]
+    rows = [row for row in rows if row["id"] in generated]
     work = [dict(items=[(t, [generated[t["id"]]["greedy"], *generated[t["id"]]["sampled"]]) for t in chunk]) for chunk in _chunks(rows)]
     merged = [row for chunk in verify_chunk.map(work, order_outputs=True) for row in chunk]
     Path(out).write_text(json.dumps(merged) + "\n")

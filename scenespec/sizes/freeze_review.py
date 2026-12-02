@@ -11,7 +11,10 @@ import csv
 import json
 from pathlib import Path
 
-REFERENCE_NAME = "sizes_v1_reviewed"
+REFERENCE_NAME = "sizes_v2_reviewed"
+# Inner opening (diameter, cm) of narrow containers, reviewed by the participant on 2026-12-02. The table's extents
+# include a handle or a flared rim, which is not the width something has to fit through.
+TARGET_OPENING_CM = {"cup": (5.5, 9.0), "mug": (7.0, 9.0), "glass": (5.5, 8.5), "jar": (5.0, 9.0)}
 HEADLINE_CONFIDENCE = ("high", "medium")
 
 
@@ -52,6 +55,8 @@ def main():
             if rule:            # blank means the name is only ever a target
                 objects[name] = dict(rule=rule, low=[e[0] for e in extents], high=[e[1] for e in extents], **common)
             half, height = target_ranges(*extents, _range_m(row["corr_height_cm"]))
+            if name in TARGET_OPENING_CM:
+                half = [round(v / 200, 5) for v in TARGET_OPENING_CM[name]]
             targets[name] = dict(half_m=half, height_m=height, **common)
     out = dict(name=REFERENCE_NAME, units="metres",
                provenance="Ranges reviewed by the participant with Claude's help from general knowledge of object sizes. Not measured. The scraped ranges and "

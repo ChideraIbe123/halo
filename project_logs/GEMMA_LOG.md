@@ -272,6 +272,75 @@ is its own column: the fixed controller must also complete the task. Percent, 95
 - Code commit at backup time `73c59c59`; training script `scenespec/cloud/gemma_sft.py`; seed 0; the full config is
   in `scenespec/results/gemma_sft_v1_training_record.json` and above under "Training run `gemma-sft-v1`".
 
+### Strict checker and tuned v2 (2026-12-02): the current comparison
+
+Strict checker: size tolerance zero; reviewed inner openings for cup, mug, glass and jar (`sizes_v2_reviewed`);
+stage 4 with the fixed controller. Dev set `dev_v0`, 182 tasks. Stage 4 gives no verdict for pen, pencil, straw
+and chopstick (22 dev tasks), so the stage 4 columns are over the other 160 tasks and are not directly comparable
+with the stage 1 to 3 columns. Percent, 95 percent Wilson interval. Base and tuned rows use the thinking-off
+prompt; one try is greedy.
+
+| Method | All, stages 1 to 3 | Seen object | Unseen object | Unseen pair | All, stage 4 (160 judged) | Unseen object, stage 4 |
+|---|---|---|---|---|---|---|
+| Template | 20.9 [15.6, 27.4] | 37.5 | 25.6 [17.4, 36.0] | 3.3 | 23.8 [17.8, 30.9] | 28.0 |
+| Training-set lookup (strict rows) | 65.4 [58.2, 71.9] | 95.0 | 30.5 [21.6, 41.1] | 93.3 | 65.0 [57.3, 72.0] | 33.3 |
+| Base Gemma, one try | 29.7 [23.5, 36.7] | 27.5 | 30.5 [21.6, 41.1] | 30.0 | 33.1 [26.3, 40.7] | 33.3 |
+| Base Gemma, best of 5 | 37.9 [31.2, 45.1] | 32.5 | 39.0 [29.2, 49.8] | 40.0 | 43.1 [35.7, 50.9] | 42.7 |
+| Base Gemma, few-shot v0 examples, one try | 64.8 [57.7, 71.4] | 67.5 | 69.5 [58.9, 78.4] | 56.7 | 64.4 [56.7, 71.4] | 66.7 |
+| Base Gemma, few-shot v0 examples, best of 5 | 75.8 [69.1, 81.5] | 75.0 | 82.9 [73.4, 89.5] | 66.7 | 76.2 [69.1, 82.2] | 81.3 |
+| Base Gemma, few-shot strict examples, one try | 62.6 [55.4, 69.3] | 62.5 | 63.4 [52.6, 73.0] | 61.7 | 56.2 [48.5, 63.7] | 57.3 |
+| Base Gemma, few-shot strict examples, best of 5 | 68.7 [61.6, 75.0] | 67.5 | 70.7 [60.1, 79.5] | 66.7 | 63.8 [56.1, 70.8] | 66.7 |
+| Tuned v1, one try | 58.2 [51.0, 65.2] | 55.0 | 51.2 [40.6, 61.7] | 70.0 | 58.1 [50.4, 65.5] | 52.0 |
+| Tuned v1, best of 5 | 68.1 [61.0, 74.5] | 57.5 | 68.3 [57.6, 77.4] | 75.0 | 68.1 [60.6, 74.8] | 68.0 |
+| **Tuned v2, one try** | 73.1 [66.2, 79.0] | 90.0 | 53.7 [42.9, 64.0] | 88.3 | 73.1 [65.8, 79.4] | 57.3 |
+| Tuned v2, best of 5 | 84.1 [78.1, 88.7] | 95.0 | 73.2 [62.7, 81.6] | 91.7 | 84.4 [78.0, 89.2] | 76.0 |
+| Lookup, else base Gemma | 65.4 [58.2, 71.9] | 95.0 | 30.5 [21.6, 41.1] | 93.3 | 65.0 [57.3, 72.0] | 33.3 |
+| Lookup, else few-shot base Gemma (strict examples) | 80.2 [73.8, 85.4] | 95.0 | 63.4 [52.6, 73.0] | 93.3 | 76.2 [69.1, 82.2] | 57.3 |
+| Lookup, else tuned v1 | 74.7 [67.9, 80.5] | 95.0 | 51.2 [40.6, 61.7] | 93.3 | 73.8 [66.4, 80.0] | 52.0 |
+| Lookup, else tuned v2 | 75.8 [69.1, 81.5] | 95.0 | 53.7 [42.9, 64.0] | 93.3 | 76.2 [69.1, 82.2] | 57.3 |
+| Teacher (sol), one try | 63.2 [56.0, 69.9] | 45.0 | 63.4 [52.6, 73.0] | 75.0 | 65.0 [57.3, 72.0] | 68.0 |
+| Teacher (sol), best of 5 | 69.8 [62.8, 76.0] | 52.5 | 70.7 [60.1, 79.5] | 80.0 | 71.2 [63.8, 77.7] | 73.3 |
+
+- **Tuned v2 against base Gemma (the headline): 73.1 against 29.7 on one try.**
+- **Tuned v2 against the few-shot prompt:** ahead overall (73.1 against 64.8 with the v0 examples and 62.6 with
+  the strict examples; the intervals overlap slightly with v0's). Ahead on seen objects (90.0 against 67.5) and
+  unseen pairs (88.3 against 56.7). **Behind on unseen objects: 53.7 against 69.5 (v0 examples) and 63.4 (strict
+  examples).** Best of 5: v2 84.1 against 75.8 overall, 73.2 against 82.9 on unseen objects.
+- **Tuned v2 against its teacher:** 73.1 against 63.2 on one try, so the multi-proposer, checker-filtered set
+  produced a student better than the teacher overall. On unseen objects the teacher is ahead (63.4 against 53.7).
+- **Tuned v2 against tuned v1:** 73.1 against 58.2. v1 was trained on rows that only passed the lenient checker.
+- **Against the lookup:** the lookup is at 65.4 overall and 95.0 on seen objects; v2 reaches 90.0 on seen objects
+  without a table. "Lookup, else tuned v2" is 75.8; "lookup, else few-shot base" is 80.2, because few-shot is
+  better on unseen objects.
+- Reading: v2's gain over a prompt comes from names it saw in training. On the 11 unseen object names it has not
+  learned to generalise sizes as well as the base model does when shown the rules and five examples.
+- The strict few-shot examples did not help few-shot (62.6 against 64.8 with the earlier examples); the two sets
+  differ in 3 of 5 examples and the difference is within the noise.
+- Stage 4 under the fixed controller now changes little: after the timing fix every tuned and teacher answer that
+  passes stage 3 on a judged task also passes stage 4; the few-shot run loses 2 (a fork stood on end in a shallow
+  bowl tips out).
+- Files: `scenespec/results/dev_v0_strict_*.json`; near misses in `dev_v0_strict_near_misses.json`.
+
+### Training run `gemma-sft-v2` (2026-12-02)
+
+- Same Halo config and bare prompt as v1 (`scenespec/cloud/gemma_sft.py`), 2 epochs, batch 4, seed 0, one H200.
+  2,534 steps, 869 s inside the function, peak 56.0 GB. Adapter:
+  `/mnt/halo/checkpoints/gemma-sft-v2/checkpoint-2534` in the Modal volume. Not backed up to HuggingFace yet.
+- Data: `scenespec/data/sft_v2.jsonl`, 5,065 rows over 1,791 of 2,015 training tasks, up to 3 distinct answers
+  per task, every one passing all the strict stages it can be judged on (SHA-256
+  `67fc93fb6ff8c6010f43fd4e359bce2d2732b02d5acc577dc5eed01743843be7`). 1,239 rows stand a long object on end
+  (v1's set had 1). Per-row proposer in `sft_v2_verified.jsonl`; summary in `sft_v2_summary.json`.
+
+| Proposer | Tasks asked | Answers | Answers passing | Tasks with a pass | Rows kept |
+|---|---|---|---|---|---|
+| Teacher, saved answers (`openai: gpt-6.2-sol`) | 2,015 | 10,075 | 5,811 | 1,269 | 3,163 |
+| Teacher re-asked with rules and strict examples (`openai: gpt-6.2-sol`) | 760 | 3,800 (290 not asked: cost cap) | 1,880 | 470 | 1,007 |
+| Base Gemma, few-shot (`modal: google/gemma-4-26B-A4B-it`) | 280 | 1,680 | 1,221 | 219 | 353 |
+| Tuned v1 (`modal: google/gemma-4-26B-A4B-it` + `gemma-sft-v1` adapter) | 700 | 4,200 | 2,899 | 514 | 542 |
+
+- Rows for pen, pencil, straw and chopstick are kept on stages 1 to 3, since stage 4 gives them no verdict.
+- Cost: training about 1.15 dollars, v2 dev inference about 0.75 (estimates).
+
 ### Prompt style matters for the base model (2026-12-01)
 
 - Halo's SFT trains on a model turn that opens with `<|turn>model\\n` and then the answer. The chat template with
@@ -342,7 +411,9 @@ None yet.
 
 ## Models that generated training data
 
-- `openai: gpt-6.2-sol`. The training set `sft_v1` (1,610 rows) comes from it alone, with no size hints,
-  2026-12-01. 2,015 tasks, 5 answers each, 22.65 dollars.
-- The same model also produced the 200-task sample of 2026-12-01 (`sft_smoke_v0`, `sft_smoke_v1`), used only for
-  the smoke test and the pre-check.
+- `sft_v2` (5,065 rows, trains `gemma-sft-v2`): `openai: gpt-6.2-sol` (4,170 rows), `modal: google/gemma-4-26B-A4B-it`
+  few-shot (353 rows), `modal: google/gemma-4-26B-A4B-it` with our own `gemma-sft-v1` adapter (542 rows). The
+  few-shot examples shown to the proposers are `scenespec/data/fewshot_v1.jsonl`: four verified teacher rows and
+  one scene written by hand (a marker stood in a mug).
+- `sft_v1` (1,610 rows, trains `gemma-sft-v1`): `openai: gpt-6.2-sol` alone, no size hints.
+- The 200-task sample of 2026-12-01 (`sft_smoke_v0`, `sft_smoke_v1`), same model, used only for the smoke test.

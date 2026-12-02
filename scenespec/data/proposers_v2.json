@@ -1,0 +1,44 @@
+[
+ {
+  "name": "teacher_saved",
+  "generated_with": [
+   "openai: gpt-6.2-sol"
+  ],
+  "outputs": [
+   "scenespec/results/teacher_gpt-6.2-sol_train_v1_outputs.json"
+  ],
+  "verified": "scenespec/results/strict_teacher_train_v1_stage4.json"
+ },
+ {
+  "name": "teacher_reasked_with_rules",
+  "generated_with": [
+   "openai: gpt-6.2-sol"
+  ],
+  "outputs": [
+   "scenespec/results/teacher_gpt-6.2-sol_fewshot_v1_train_v2_reask_outputs.json"
+  ],
+  "verified": "scenespec/results/strict_teacher_reask_train_v2_stage4.json"
+ },
+ {
+  "name": "gemma_base_fewshot",
+  "generated_with": [
+   "modal: google/gemma-4-26B-A4B-it"
+  ],
+  "outputs": [
+   "scenespec/results/gemma_base_fewshot_v1_train_v2_part0.json",
+   "scenespec/results/gemma_base_fewshot_v1_train_v2_part140.json"
+  ],
+  "verified": "scenespec/results/strict_gemma_fewshot_v1_train_v2_stage4.json"
+ },
+ {
+  "name": "gemma_tuned_v1",
+  "generated_with": [
+   "modal: google/gemma-4-26B-A4B-it + gemma-sft-v1 adapter"
+  ],
+  "outputs": [
+   "scenespec/results/gemma_sft_v1_train_v2_part0.json",
+   "scenespec/results/gemma_sft_v1_train_v2_part350.json"
+  ],
+  "verified": "scenespec/results/strict_gemma_sft_v1_train_v2_stage4.json"
+ }
+]

@@ -1,0 +1,445 @@
+{
+ "name": "sft_v2_lookup",
+ "note": "Per name, the median of the verified training specs. Object extents are sorted ascending.",
+ "objects": {
+  "animal": {
+   "size": [
+    0.06,
+    0.07,
+    0.14
+   ],
+   "specs": 15
+  },
+  "apple": {
+   "size": [
+    0.069,
+    0.072,
+    0.074
+   ],
+   "specs": 33
+  },
+  "banana": {
+   "size": [
+    0.04,
+    0.065,
+    0.19
+   ],
+   "specs": 53
+  },
+  "bar": {
+   "size": [
+    0.018,
+    0.04,
+    0.12
+   ],
+   "specs": 59
+  },
+  "block": {
+   "size": [
+    0.035,
+    0.04,
+    0.04
+   ],
+   "specs": 850
+  },
+  "bottle": {
+   "size": [
+    0.06,
+    0.06,
+    0.19
+   ],
+   "specs": 371
+  },
+  "brush": {
+   "size": [
+    0.021,
+    0.0375,
+    0.16
+   ],
+   "specs": 28
+  },
+  "calculator": {
+   "size": [
+    0.015,
+    0.07,
+    0.13
+   ],
+   "specs": 30
+  },
+  "can": {
+   "size": [
+    0.066,
+    0.066,
+    0.122
+   ],
+   "specs": 153
+  },
+  "candy": {
+   "size": [
+    0.015,
+    0.022,
+    0.04
+   ],
+   "specs": 13
+  },
+  "car": {
+   "size": [
+    0.026,
+    0.032,
+    0.075
+   ],
+   "specs": 12
+  },
+  "cube": {
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "specs": 150
+  },
+  "cup": {
+   "size": [
+    0.07,
+    0.07,
+    0.09
+   ],
+   "specs": 434
+  },
+  "doll": {
+   "size": [
+    0.045,
+    0.06,
+    0.12
+   ],
+   "specs": 42
+  },
+  "duck": {
+   "size": [
+    0.06,
+    0.07,
+    0.08
+   ],
+   "specs": 42
+  },
+  "egg": {
+   "size": [
+    0.043,
+    0.043,
+    0.058
+   ],
+   "specs": 14
+  },
+  "glasses": {
+   "size": [
+    0.035,
+    0.0535,
+    0.145
+   ],
+   "specs": 24
+  },
+  "glue": {
+   "size": [
+    0.025,
+    0.025,
+    0.08
+   ],
+   "specs": 27
+  },
+  "jar": {
+   "size": [
+    0.065,
+    0.065,
+    0.1
+   ],
+   "specs": 15
+  },
+  "knife": {
+   "size": [
+    0.0085,
+    0.022,
+    0.2
+   ],
+   "specs": 66
+  },
+  "ladle": {
+   "size": [
+    0.05,
+    0.07,
+    0.26
+   ],
+   "specs": 9
+  },
+  "marker": {
+   "size": [
+    0.015,
+    0.016,
+    0.135
+   ],
+   "specs": 960
+  },
+  "orange": {
+   "size": [
+    0.07,
+    0.072,
+    0.074
+   ],
+   "specs": 36
+  },
+  "pen": {
+   "size": [
+    0.011,
+    0.012,
+    0.14
+   ],
+   "specs": 481
+  },
+  "pencil": {
+   "size": [
+    0.007,
+    0.007,
+    0.18
+   ],
+   "specs": 30
+  },
+  "pepper": {
+   "size": [
+    0.07,
+    0.073,
+    0.095
+   ],
+   "specs": 63
+  },
+  "plush": {
+   "size": [
+    0.06,
+    0.07,
+    0.12
+   ],
+   "specs": 159
+  },
+  "pod": {
+   "size": [
+    0.044,
+    0.05,
+    0.05
+   ],
+   "specs": 30
+  },
+  "scissors": {
+   "size": [
+    0.012,
+    0.065,
+    0.18
+   ],
+   "specs": 41
+  },
+  "screwdriver": {
+   "size": [
+    0.03,
+    0.03,
+    0.18
+   ],
+   "specs": 63
+  },
+  "shaker": {
+   "size": [
+    0.045,
+    0.045,
+    0.085
+   ],
+   "specs": 56
+  },
+  "spatula": {
+   "size": [
+    0.015,
+    0.06,
+    0.26
+   ],
+   "specs": 54
+  },
+  "spoon": {
+   "size": [
+    0.018,
+    0.038,
+    0.17
+   ],
+   "specs": 331
+  },
+  "straw": {
+   "size": [
+    0.006,
+    0.006,
+    0.2
+   ],
+   "specs": 105
+  },
+  "sweet": {
+   "size": [
+    0.015,
+    0.021,
+    0.0335
+   ],
+   "specs": 24
+  },
+  "tape": {
+   "size": [
+    0.025,
+    0.07,
+    0.07
+   ],
+   "specs": 105
+  },
+  "tomato": {
+   "size": [
+    0.06,
+    0.065,
+    0.07
+   ],
+   "specs": 27
+  },
+  "tongs": {
+   "size": [
+    0.025,
+    0.035,
+    0.23
+   ],
+   "specs": 24
+  },
+  "wrench": {
+   "size": [
+    0.009,
+    0.033,
+    0.15
+   ],
+   "specs": 36
+  }
+ },
+ "targets": {
+  "ball": {
+   "half_m": 0.0335,
+   "height_m": 0.067,
+   "specs": 3
+  },
+  "basket": {
+   "half_m": 0.12,
+   "height_m": 0.1,
+   "specs": 101
+  },
+  "bin": {
+   "half_m": 0.12,
+   "height_m": 0.22,
+   "specs": 75
+  },
+  "block": {
+   "half_m": 0.04,
+   "height_m": 0.05,
+   "specs": 6
+  },
+  "board": {
+   "half_m": 0.12,
+   "height_m": 0.02,
+   "specs": 13
+  },
+  "bottle": {
+   "half_m": 0.035,
+   "height_m": 0.21,
+   "specs": 32
+  },
+  "bowl": {
+   "half_m": 0.095,
+   "height_m": 0.065,
+   "specs": 1528
+  },
+  "box": {
+   "half_m": 0.09,
+   "height_m": 0.08,
+   "specs": 567
+  },
+  "bucket": {
+   "half_m": 0.145,
+   "height_m": 0.24,
+   "specs": 3
+  },
+  "calculator": {
+   "half_m": 0.08,
+   "height_m": 0.025,
+   "specs": 3
+  },
+  "can": {
+   "half_m": 0.032,
+   "height_m": 0.168,
+   "specs": 24
+  },
+  "container": {
+   "half_m": 0.09,
+   "height_m": 0.07,
+   "specs": 141
+  },
+  "crate": {
+   "half_m": 0.12,
+   "height_m": 0.12,
+   "specs": 46
+  },
+  "cup": {
+   "half_m": 0.04,
+   "height_m": 0.1,
+   "specs": 815
+  },
+  "flask": {
+   "half_m": 0.04,
+   "height_m": 0.2,
+   "specs": 6
+  },
+  "jar": {
+   "half_m": 0.0415,
+   "height_m": 0.115,
+   "specs": 34
+  },
+  "kettle": {
+   "half_m": 0.08,
+   "height_m": 0.185,
+   "specs": 12
+  },
+  "lunchbox": {
+   "half_m": 0.09,
+   "height_m": 0.065,
+   "specs": 26
+  },
+  "mat": {
+   "half_m": 0.12,
+   "height_m": 0.005,
+   "specs": 42
+  },
+  "mug": {
+   "half_m": 0.04,
+   "height_m": 0.095,
+   "specs": 595
+  },
+  "pan": {
+   "half_m": 0.12,
+   "height_m": 0.045,
+   "specs": 77
+  },
+  "plate": {
+   "half_m": 0.12,
+   "height_m": 0.02,
+   "specs": 238
+  },
+  "pot": {
+   "half_m": 0.1,
+   "height_m": 0.12,
+   "specs": 430
+  },
+  "tape": {
+   "half_m": 0.053,
+   "height_m": 0.048,
+   "specs": 9
+  },
+  "tray": {
+   "half_m": 0.13,
+   "height_m": 0.02,
+   "specs": 239
+  }
+ }
+}

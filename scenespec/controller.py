@@ -18,7 +18,7 @@ from scenespec.simcheck import HOME_Q
 FPS = 15                         # controller frames per second; joint targets are interpolated to the physics step
 GRIPPER_CLOSED, GRIPPER_TRAVEL_S = 255.0, 0.5
 GRASP_BELOW_TOP_M = 0.035        # how far below the object's top the fingertips close, for a tall object
-MIN_GRASP_HEIGHT_M = 0.008       # fingertips never go closer than this to the table
+MIN_GRASP_HEIGHT_M = 0.006       # fingertips never go closer than this to the table
 FINGER_REACH_BELOW_PINCH_M = 0.02
 CLEARANCE_M = 0.04               # the carried object's underside clears the target's top by this
 MIN_LIFT_M = 0.15
@@ -26,8 +26,10 @@ WIDE_ENOUGH_FOR_GRIPPER_M = 0.065   # inner half-width of a container the open g
 MAX_IK_MISS_M = 0.002
 LIFTED_M = 0.02
 REST_SPEED_M_S = 0.02
-# seconds per leg: approach, above, descend, close, lift, carry, lower, open, retreat, settle
-LEG_S = (1.5, 1.0, 1.5, 1.0, 1.2, 2.0, 1.5, 1.0, 1.0, 1.5)
+# seconds per leg: approach, above, descend, wait, close, lift, carry, lower, wait, open, retreat, settle. The two
+# waits let the position-controlled arm arrive before the fingers move: without them it was still 17 mm high when
+# the fingers closed, which missed anything thin.
+LEG_S = (1.5, 1.0, 1.5, 0.8, 1.0, 1.2, 2.0, 1.5, 0.6, 1.0, 1.0, 1.5)
 
 
 def plan(spec, relation):
@@ -45,8 +47,9 @@ def plan(spec, relation):
         bottom = max(2 * WALL_M + 0.015, top + 0.005 + FINGER_REACH_BELOW_PINCH_M - grasp_h)   # fingers stay above the rim
     lift = max(MIN_LIFT_M, top + CLEARANCE_M + grasp_h)
     z = lambda h: TABLE_TOP_M + h      # noqa: E731
-    legs = [((ox, oy, z(lift + 0.05)), 0), ((ox, oy, z(lift)), 0), ((ox, oy, z(grasp_h)), 0), ((ox, oy, z(grasp_h)), 1), ((ox, oy, z(lift)), 1),
-            ((tx, ty, z(lift)), 1), ((tx, ty, z(bottom + grasp_h)), 1), ((tx, ty, z(bottom + grasp_h)), 0), ((tx, ty, z(lift)), 0), ((tx, ty, z(lift)), 0)]
+    grasp, release = (ox, oy, z(grasp_h)), (tx, ty, z(bottom + grasp_h))
+    legs = [((ox, oy, z(lift + 0.05)), 0), ((ox, oy, z(lift)), 0), (grasp, 0), (grasp, 0), (grasp, 1), ((ox, oy, z(lift)), 1),
+            ((tx, ty, z(lift)), 1), (release, 1), (release, 1), (release, 0), ((tx, ty, z(lift)), 0), ((tx, ty, z(lift)), 0)]
     start = (0.35, 0.0, z(0.35))
     positions, grip, marks = [np.array(start, float)], [0.0], []
     previous = np.array(start, float)
@@ -57,7 +60,7 @@ def plan(spec, relation):
             grip.append(float(closed))
         previous = np.array(point, float)
         marks.append(len(positions) - 1)
-    return np.array(positions), np.array(grip), dict(lifted=marks[4], carried=marks[5], end=marks[9])
+    return np.array(positions), np.array(grip), dict(lifted=marks[5], carried=marks[6], end=marks[11])
 
 
 def run_controller(model, spec, relation):

@@ -6,7 +6,7 @@ Track: modal. One entry per Modal run, failed and cancelled ones included. Works
 
 | Runs | GPU hours | CPU hours | Dollars spent |
 |---|---|---|---|
-| 23 | about 1.45 H200 (estimate from wall time) | about 4 core-hours (estimate) | about 7.00 (estimate, not read from the dashboard) |
+| 35 | about 3.3 H200 (estimate from wall time) | about 10 core-hours (estimate) | about 16.00 (estimate, not read from the dashboard) |
 
 Credit: 30 dollars available, 200 pending, possibly 200 more from a teammate (participant's figures, 2026-12-01).
 Workspace spend limit: 0, so jobs stop when credits run out.
@@ -189,3 +189,34 @@ none was read from the dashboard. Estimates given before each run were in the sa
 - Cost: not read. Estimate: well under 1 dollar for all three (a few CPU core-hours).
 - Results: `scenespec/results/dev_v0_s4_*.json`, `teacher_gpt-6.2-sol_train_v1_stage4.json`.
 - Problems: none. The client prints a harmless "asynchronous generator is already running" message on exit.
+
+### 2026-12-02, 00:53 to 02:01 CST, strict rebuild: proposers, training v2, dev scoring
+
+All started by Claude Code on the participant's go (caps for these steps: 12 dollars of GPU, 3 dollars of CPU).
+An estimate was given before each batch. Costs are estimates from wall time, not dashboard readings.
+
+GPU runs, one H200 each, all launched with `modal run --detach ... --no-wait`; each function writes its result to
+the volume under `results/` and it is collected with `modal volume get`:
+
+| Time (CST) | Script and purpose | Tasks | Inside the function | Estimated cost |
+|---|---|---|---|---|
+| 00:55 to 01:13 | `gemma_infer.py --fewshot fewshot_v1.jsonl --batch-size 4`, base Gemma few-shot on the dev set | 182 | 1,004 s, 130,670 new tokens, peak 104.8 GB | 1.35 |
+| 00:55 to 01:10 | same, on training tasks (part 0) | 140 | 741 s, 100,558 tokens | 1.05 |
+| 00:56 to 01:10 | same, on training tasks (part 140) | 140 | 746 s, 100,581 tokens | 1.05 |
+| 00:56 to 01:14 | `gemma_infer.py --adapter gemma-sft-v1 --batch-size 8`, tuned v1 on training tasks (part 0) | 350 | 1,012 s, 259,778 tokens, peak 61.9 GB | 1.40 |
+| 00:56 to 01:14 | same (part 350) | 350 | 1,008 s, 258,885 tokens | 1.40 |
+| 01:36 to 01:51 | `gemma_sft.py --data sft_v2.jsonl --name gemma-sft-v2 --epochs 2`, training | 5,065 rows | 869 s, 2,534 steps, peak 56.0 GB | 1.15 |
+| 01:51 to 02:01 | `gemma_infer.py --adapter gemma-sft-v2`, tuned v2 on the dev set | 182 | 543 s, 134,672 tokens | 0.75 |
+
+- GPU total for these steps: about 8.15 dollars of the 12 dollar cap. The first batch came to about 6.25 against
+  an estimate of 5.90.
+- Apps: `ap-NNY7TJkCkUVigybi50oIqI`, `ap-xkODoZtQcs0v3ITSlrMAlw`, `ap-qUnZhbQqszLgUqgQDDrv4C`,
+  `ap-zzBgM4oHK1ITPS9HtIeE4G`, `ap-MpVavJQYGnU5zU6QAaOUZp`, `ap-q6N5Ty2R4kacxB5htYal7r`, `ap-fvxNpOt7rIflYDzN7wI4X3`.
+
+CPU runs (`scenespec/cloud/check_cpu.py::verify`, 2 cores per container, up to 60 containers, about 2 minutes
+each): saved teacher answers under the strict checker (10,075 answers, run twice because the first run predated
+the stage 4 verdict field), few-shot Gemma proposals (1,680), tuned v1 proposals (4,200), re-asked teacher
+answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated cost well under 1 dollar of the
+3 dollar cap.
+
+- Problems: none on Modal. Detached launches meant nothing depended on the Mac's connection.

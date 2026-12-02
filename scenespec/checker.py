@@ -3,7 +3,7 @@ path is given, so stages 1 and 2 import nothing beyond the standard library.
 
 A stage that an earlier failure made impossible is reported as not run (None), never as passed.
 """
-from scenespec.geometry import check_geometry
+from scenespec.geometry import STAGE4_UNSUPPORTED_OBJECTS, check_geometry
 from scenespec.spec import SpecError, parse_spec
 
 
@@ -37,6 +37,8 @@ def check_output(text, contract, sizes, sim=None, controller=None):
     report["passed"] = report["stage3"]
     if not report["stage3"]:
         report["reason"] = "stage3:" + ",".join(k for k, v in checks.items() if not v)
+    elif contract.object_name in STAGE4_UNSUPPORTED_OBJECTS:
+        report["stage4_unsupported"] = True          # stage 4 stays None: no verdict, whatever size was written
     elif controller is not None:
         checks4, measured4 = controller(spec, contract.relation)
         report["stage4"] = all(checks4.values())

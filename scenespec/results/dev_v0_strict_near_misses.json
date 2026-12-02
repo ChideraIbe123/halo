@@ -1,0 +1,120 @@
+{
+ "note": "Dev-set answers (few-shot, tuned v1, teacher, base, lookup; one try) whose ONLY size failures are under 10 percent outside the reviewed range, strict checker.",
+ "names": [
+  {
+   "name": "bowl (target) half-width",
+   "tasks": 8,
+   "values": {
+    "0.14 vs 0.05 to 0.13 (too large, 8%)": 5,
+    "0.135 vs 0.05 to 0.13 (too large, 4%)": 3
+   }
+  },
+  {
+   "name": "spoon (object) middle",
+   "tasks": 3,
+   "values": {
+    "0.05 vs 0.025 to 0.046 (too large, 9%)": 3
+   }
+  },
+  {
+   "name": "toothbrush (object) middle",
+   "tasks": 2,
+   "values": {
+    "0.022 vs 0.012 to 0.02 (too large, 10%)": 2
+   }
+  },
+  {
+   "name": "bowl (target) height",
+   "tasks": 2,
+   "values": {
+    "0.13 vs 0.04 to 0.12 (too large, 8%)": 1,
+    "0.125 vs 0.04 to 0.12 (too large, 4%)": 1
+   }
+  },
+  {
+   "name": "case (object) largest",
+   "tasks": 2,
+   "values": {
+    "0.24 vs 0.13 to 0.23 (too large, 4%)": 1,
+    "0.25 vs 0.13 to 0.23 (too large, 9%)": 1
+   }
+  },
+  {
+   "name": "egg (object) middle",
+   "tasks": 2,
+   "values": {
+    "0.05 vs 0.04 to 0.048 (too large, 4%)": 2
+   }
+  },
+  {
+   "name": "jar (target) half-width",
+   "tasks": 2,
+   "values": {
+    "0.0485 vs 0.025 to 0.045 (too large, 8%)": 2
+   }
+  },
+  {
+   "name": "book (target) half-width",
+   "tasks": 1,
+   "values": {
+    "0.15 vs 0.0525 to 0.14 (too large, 7%)": 1
+   }
+  },
+  {
+   "name": "lunchbox (target) half-width",
+   "tasks": 1,
+   "values": {
+    "0.14 vs 0.06 to 0.13 (too large, 8%)": 1
+   }
+  },
+  {
+   "name": "spoon (object) largest",
+   "tasks": 1,
+   "values": {
+    "0.26 vs 0.13 to 0.25 (too large, 4%)": 1
+   }
+  },
+  {
+   "name": "box (target) height",
+   "tasks": 1,
+   "values": {
+    "0.22 vs 0.05 to 0.2 (too large, 10%)": 1
+   }
+  },
+  {
+   "name": "jug (target) half-width",
+   "tasks": 1,
+   "values": {
+    "0.11 vs 0.04 to 0.1 (too large, 10%)": 1
+   }
+  },
+  {
+   "name": "basket (target) height",
+   "tasks": 1,
+   "values": {
+    "0.21 vs 0.08 to 0.2 (too large, 5%)": 1
+   }
+  },
+  {
+   "name": "bottle (object) largest",
+   "tasks": 1,
+   "values": {
+    "0.095 vs 0.1 to 0.28 (too small, 5%)": 1
+   }
+  },
+  {
+   "name": "cup (object) smallest",
+   "tasks": 1,
+   "values": {
+    "0.05 vs 0.055 to 0.095 (too small, 9%)": 1
+   }
+  },
+  {
+   "name": "mug (target) height",
+   "tasks": 1,
+   "values": {
+    "0.12 vs 0.08 to 0.115 (too large, 4%)": 1
+   }
+  }
+ ]
+}

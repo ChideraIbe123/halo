@@ -12,7 +12,10 @@ GRIPPER_MAX_WIDTH_M = 0.075     # the Robotiq 2F-85 opens 0.085 m; the fingers n
 FIT_CLEARANCE_M = 0.01          # an object inside a container does not graze its walls
 START_GAP_M = 0.02              # at the start the object's footprint is at least this far from the target's
 WALL_M = 0.006                  # container wall thickness the compiler builds
-SIZE_TOLERANCE = 0.2            # a size may be this far outside the range the sources gave
+SIZE_TOLERANCE = 0.0            # the reviewed references are ranges already: a size must lie inside its range
+# Names stage 4 gives no verdict on. The simulated gripper cannot hold a lying rod under about 10 mm wide, which is
+# most of the real range of these four. A method must not gain a stage 4 pass by writing them fatter.
+STAGE4_UNSUPPORTED_OBJECTS = frozenset({"pen", "pencil", "straw", "chopstick"})
 TARGET_KIND = {"in": "container", "on": "surface"}
 
 

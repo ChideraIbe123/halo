@@ -4,6 +4,8 @@ Each run costs GPU money: ask the participant first and log it in project_logs/M
 
     modal run scenespec/cloud/gemma_infer.py::download          # CPU: fetch the weights into the volume once
     modal run scenespec/cloud/gemma_infer.py --tasks scenespec/data/pilot_v0.jsonl --out scenespec/results/gemma_base_pilot_v0_outputs.json
+    modal run --detach scenespec/cloud/gemma_infer.py --no-wait --tasks <tasks> --out <local path>     # long job: survives a dropped connection;
+                                                                                                      # the result lands in the volume under results/
 
 Needs the Modal secret `huggingface-secret` (HF_TOKEN) and an accepted Gemma licence on that account.
 """
@@ -46,7 +48,7 @@ def download() -> dict:
 
 
 @app.function(image=image, gpu="H200", volumes={MOUNT: volume}, secrets=secrets, timeout=30 * 60, retries=0)
-def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature: float, seed: int, batch_size: int, adapter: str = "", prompt_style: str = "thinking_off") -> dict:
+def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature: float, seed: int, batch_size: int, adapter: str = "", prompt_style: str = "thinking_off", result_name: str = "") -> dict:
     """prompts: [{"id", "prompt"}]. `adapter` is a LoRA folder in the volume, or "" for the base model.
     `prompt_style`: "thinking_off" renders the chat template with enable_thinking=False, which opens the model turn
     with an empty thought channel; "training" ends the prompt at the bare model turn, the text Halo's SFT trains on.
@@ -94,26 +96,38 @@ def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature
     example = chat(prompts[0])
     rendered = dict(inference_prompt=tokenizer.apply_chat_template(example, add_generation_prompt=True, enable_thinking=False, tokenize=False),
                     with_answer=tokenizer.apply_chat_template([*example, {"role": "assistant", "content": "ANSWER"}], tokenize=False), first_prompt_text=tokenizer.decode(encoded["input_ids"][0][-40:]))
-    return dict(run=RUN_NAME, model=MODEL, revision=REVISION, adapter=adapter, prompt_style=prompt_style, gpu=torch.cuda.get_device_name(0), dtype="bfloat16", samples=samples, temperature=temperature,
+    result = dict(run=RUN_NAME, model=MODEL, revision=REVISION, adapter=adapter, prompt_style=prompt_style, gpu=torch.cuda.get_device_name(0), dtype="bfloat16", samples=samples, temperature=temperature,
                 top_p=0.95, max_new_tokens=max_new_tokens, seed=seed, batch_size=batch_size, download_s=round(downloaded - start, 1), load_s=round(loaded - downloaded, 1),
                 generate_s=round(done - loaded, 1), total_s=round(done - start, 1), new_tokens=new_tokens,
                 gpu_bytes_after_load=int(after_load), gpu_peak_bytes_allocated=int(torch.cuda.max_memory_allocated()), gpu_peak_bytes_reserved=int(torch.cuda.max_memory_reserved()),
                 gpu_total_bytes=int(torch.cuda.get_device_properties(0).total_memory), rendered=rendered, outputs=outputs)
+    if result_name:
+        # the result also goes to the volume, so a launch that was detached or lost its connection can be collected later
+        (Path(MOUNT) / "results").mkdir(parents=True, exist_ok=True)
+        (Path(MOUNT) / "results" / f"{result_name}.json").write_text(json.dumps(result, indent=1) + "\n")
+        volume.commit()
+    return result
 
 
 @app.local_entrypoint()
-def main(tasks: str, out: str, samples: int = 5, max_new_tokens: int = 256, temperature: float = 0.8, seed: int = 0, batch_size: int = 8, adapter: str = "", prompt_style: str = "thinking_off", limit: int = 0, fewshot: str = ""):
+def main(tasks: str, out: str, samples: int = 5, max_new_tokens: int = 256, temperature: float = 0.8, seed: int = 0, batch_size: int = 8, adapter: str = "", prompt_style: str = "thinking_off", limit: int = 0, fewshot: str = "", offset: int = 0, wait: bool = True):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from scenespec.prompt import build_fewshot_messages, build_prompt      # noqa: PLC0415 - the checkout is on the path only on the local side
 
     with open(tasks) as f:
         rows = [json.loads(line) for line in f]
-    prompts = [dict(id=row["id"], prompt=build_prompt(row["text"], row["contract"])) for row in rows][: limit or None]
+    prompts = [dict(id=row["id"], prompt=build_prompt(row["text"], row["contract"])) for row in rows][offset: (offset + limit) if limit else None]
     if fewshot:          # a JSONL of verified training examples to show before every task
         examples = [json.loads(line) for line in Path(fewshot).read_text().splitlines() if line.strip()]
-        prompts = [dict(id=row["id"], messages=build_fewshot_messages(row["text"], row["contract"], examples)) for row in rows][: limit or None]
+        prompts = [dict(id=row["id"], messages=build_fewshot_messages(row["text"], row["contract"], examples)) for row in rows][offset: (offset + limit) if limit else None]
+    name = Path(out).stem
+    call = generate.spawn(prompts, samples, max_new_tokens, temperature, seed, batch_size, adapter, prompt_style, name)
+    if not wait:
+        # launched with `modal run --detach`: the run goes on without this process; collect the result from the volume
+        print(f"spawned {call.object_id}; collect with: modal volume get halo-runs results/{name}.json {out}")
+        return
     # a deadline on our side as well: a container that cannot start is otherwise restarted for as long as we wait
-    result = generate.spawn(prompts, samples, max_new_tokens, temperature, seed, batch_size, adapter, prompt_style).get(timeout=35 * 60)
+    result = call.get(timeout=35 * 60)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "outputs"}, indent=1))

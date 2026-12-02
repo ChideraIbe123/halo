@@ -17,7 +17,7 @@ from pathlib import Path
 from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
 
 from scenespec.checker import check_output
-from scenespec.geometry import Contract, is_headline, unsupported_reason
+from scenespec.geometry import STAGE4_UNSUPPORTED_OBJECTS, Contract, is_headline, unsupported_reason
 from scenespec.lookup import lookup_spec
 from scenespec.spec import SpecError, parse_spec
 from scenespec.tasks.parse import parse
@@ -89,7 +89,8 @@ def score_tasks(tasks, method, sizes, table=None, generated=None, sim=None, cont
             row.update({k: reports[best][k] for k in ("stage1", "stage2", "stage3", "stage4", "passed", "reason", "checks")})
             # stage 4 for "best of k" asks whether any try passes all four stages, not only the one shown
             row["tries_passed_stage4"] = sum(r["stage4"] is True for r in reports)
-            row["stage4_any"] = None if controller is None else row["tries_passed_stage4"] > 0
+            row["stage4_supported"] = task["object_name"] not in STAGE4_UNSUPPORTED_OBJECTS
+            row["stage4_any"] = None if controller is None or not row["stage4_supported"] else row["tries_passed_stage4"] > 0
             row["stage4_checks"] = reports[best].get("stage4_checks")
             row["detail"] = reports[best].get("detail", "")
             row["causes"] = [] if row["passed"] else failure_causes(row)
@@ -117,7 +118,8 @@ def summarize(results, method, stage3_note, stage4_ran):
                                   for name in ("kind_matches_relation", "graspable_width", "object_fits_target", "not_in_goal_at_start", "object_size_plausible", "target_size_plausible")})
     if stage4_ran:
         # stage 4 is its own column: a task counts when some try passes all four stages (the one try, for one-try methods)
-        summary["stage4"] = dict(rates={g: rate("stage4_any", rows) for g, rows in every},
+        judged = lambda rows: [r for r in rows if r["stage4_supported"]]      # noqa: E731
+        summary["stage4"] = dict(rates={g: rate("stage4_any", judged(rows)) for g, rows in every}, tasks_without_a_stage4_verdict=len(scored) - len(judged(scored)),
                                  failed_checks=dict(collections.Counter(name for r in scored if r["stage4"] is False for name, ok in (r["stage4_checks"] or {}).items() if not ok).most_common()),
                                  passed_stage3_but_not_stage4=sum(r["passed"] is True and r["stage4_any"] is False for r in scored))
     return summary

@@ -390,3 +390,17 @@ Unverified or weak:
 - Adapter and training set backed up to private HuggingFace repos.
 - Unverified: costs are estimates. The controller's thin-object limit has not been investigated. One training
   run, one seed, 11 unseen object names.
+
+## 2026-12-02. Strict checker, v2 (summary; tables in GEMMA_LOG.md)
+
+- Strict dev results, one try, stages 1 to 3: base 29.7, few-shot 64.8 (62.6 with strict examples), tuned v1 58.2,
+  tuned v2 73.1, teacher 63.2, lookup 65.4. Unseen objects: base 30.5, few-shot 69.5 (63.4), v1 51.2, v2 53.7,
+  teacher 63.4, lookup 30.5.
+- v2 beats the prompt overall and beats its teacher, through seen names. On unseen object names the prompt and
+  the teacher are still ahead.
+- OpenAI: the re-ask cost 34.07 dollars by token count and stopped at its cap with 290 of 3,800 answers not
+  asked. A first attempt crashed on a rate limit after about 90 seconds and saved nothing; its cost was not
+  measured and could be a few dollars. The script now retries longer and never loses a run to one failed call.
+  OpenAI spend so far: about 62.5 dollars by token count, plus that unmeasured attempt.
+- Unverified: one training run per version and one seed; 11 unseen object names; references are reviewed
+  estimates; costs are estimates.

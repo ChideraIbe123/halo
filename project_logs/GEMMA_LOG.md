@@ -103,7 +103,7 @@ the 5 mm minimum, 3 with no size reference), leaving 15.
   "One try" is a sixth, separate answer, not one of the five. Task 06 (salt cellar in pot) passed on that one
   answer and on 0 of the 5 others, so its one-try pass was a lucky draw. Task 11 passed on 3 of 5. The other
   tasks passed on all 5 or none. A like-for-like comparison would take the first of the same five answers:
-  that gives 7 for one try and 7 for best of 5, so sampling adds almost nothing for this model.
+  measured, that gives 6 for one try and 7 for best of 5, so sampling adds one task for this model.
 - Both teachers pass `object_fits_target` and `not_in_goal_at_start` on all 14. Their failures are all size
   plausibility. Astra more often shrinks the object or widens the mug to make things fit.
 - Cost: sol 0.26 dollars, astra 0.86 dollars for 120 calls each (from reported token usage at 2/10 and 8/40

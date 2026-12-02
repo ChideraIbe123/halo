@@ -251,6 +251,8 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
 ### Running tally (estimates, not dashboard readings)
 
 - Balance read by the participant at 10:00 CST on 2026-12-02: 13.19 dollars. The 200-dollar credit has not landed.
-- Since then: eval command test, about 0.75. Estimated balance: about 12.45 dollars.
+- Since then: eval command test, about 0.75 by my estimate. The participant read 12.23 dollars at 11:30 CST, so
+  the two eval runs and their container starts cost about 0.96 dollars. No Modal run since.
+- Balance to use for the next go: 12.23 dollars.
 - Rule until the credit lands: MuJoCo checks run on the Mac, and any run that would leave less than 3 dollars
   needs the participant's go first.

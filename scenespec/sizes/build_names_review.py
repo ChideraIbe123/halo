@@ -25,7 +25,7 @@ def main():
     for name in ("readings", "pool", "ycb", "out"):
         ap.add_argument(f"--{name}", required=True)
     args = ap.parse_args()
-    pool, ycb = json.loads(Path(args.pool).read_text())["names"], json.loads(Path(args.ycb).read_text())
+    pool, ycb = [e for e in json.loads(Path(args.pool).read_text())["names"] if e.get("kept", True)], json.loads(Path(args.ycb).read_text())
     ycb_rows = {}
     for entry in ycb["table"]:          # a pool name that is a word of a YCB object name gets that row, as printed
         for word in entry["object"].lower().replace(",", "").split():
@@ -50,7 +50,7 @@ def main():
     with open(f"{args.out}_review.csv", "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["name", "searched_as", "name_source", "real_sentences", "other_droid_episodes", "pages_read", "sources_with_three_sizes", "prop_smallest_cm", "prop_middle_cm", "prop_largest_cm",
-                         "prop_median_cm", "prop_gripper_rule", "source_sites", "quotes", "partial_sources", "partial_quotes", "ycb_published_mm", *CORRECTION_COLUMNS])
+                         "prop_median_cm", "prop_gripper_rule", "source_sites", "quotes", "partial_sources", "partial_quotes", "ycb_published_mm", "sol_guess_cm (a guess, not a source)", *CORRECTION_COLUMNS])
         for entry in pool:
             name = entry["name"]
             kept = list(by_name.get(name, {}).values())
@@ -60,8 +60,8 @@ def main():
             median = " x ".join(f"{statistics.median((e[k][0] + e[k][1]) / 2 for e, _ in kept):g}" for k in range(3)) if kept else ""
             rule = "" if not kept else ("object_too_wide_for_gripper" if min(lows[1]) / 100 > GRIPPER_MAX_WIDTH_M else "supported")
             row = ycb_rows.get(name)
-            writer.writerow([name, entry["search_phrase"], entry["source"], entry["real_sentences"], entry["other_droid_episodes"], sum(s[0] == name for s in sources), len(kept), *proposed, median, rule,
-                             " ".join(by_name.get(name, {})), " || ".join(q for _, q in kept)[:600], len(partial.get(name, {})), " || ".join(partial.get(name, {}).values())[:400], f"{row['object']}: {row['dims_mm']}" if row else "", *[""] * len(CORRECTION_COLUMNS)])
+            writer.writerow([name, entry.get("search_phrase", name), entry.get("source", "lvis"), entry.get("real_sentences", 0), entry.get("other_droid_episodes", 0), sum(s[0] == name for s in sources), len(kept), *proposed, median, rule,
+                             " ".join(by_name.get(name, {})), " || ".join(q for _, q in kept)[:600], len(partial.get(name, {})), " || ".join(partial.get(name, {}).values())[:400], f"{row['object']}: {row['dims_mm']}" if row else "", entry.get("sol_guess", ""), *[""] * len(CORRECTION_COLUMNS)])
     names = {e["name"] for e in pool}
     print(json.dumps(dict(names=len(pool), pages_read=len(sources), pages_with_three_sizes=sum(bool(s[4]) for s in sources), pages_not_the_item=sum(s[3] == "no" for s in sources),
                           names_with_2_or_more_sources=sum(len(v) >= 2 for n, v in by_name.items() if n in names), names_with_1_source=sum(len(v) == 1 for n, v in by_name.items() if n in names),

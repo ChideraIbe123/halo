@@ -434,24 +434,31 @@ Percent passing stages 1 to 3 at size tolerance 0 / 5 / 10 / 15 percent. One try
 - No few-shot answer on unseen objects is out of bounds or invalid JSON. The earlier prompt fails mostly on the
   target's size and on fit; the strict prompt fails mostly on the object's size, 9 of them the salt cellar.
 
-### Copied-size rate on unseen objects (2026-12-02, one try; tracked again for v3)
+### Written sizes on unseen objects, tuned v2 (2026-12-02, one try; tracked again for v3)
 
-Share of the 82 unseen-object answers whose three object sizes are exactly the most common size of one training
-object name. v1 is compared with its own training rows, the others with the v2 rows.
+This replaces the copied-size rate, which the participant dropped: by its definition every method scored low
+(v2 4 of 82) and it missed the fork case. For each unseen name: the size v2 writes most often, the training name
+whose median size is nearest to it, and the reference range. Script `scenespec/analysis/written_sizes.py`, output
+`scenespec/results/dev_v0_written_sizes_sft_v2.json`.
 
-| Method | Copied | Percent | Which |
-|---|---|---|---|
-| Tuned v2 | 4 | 4.9 | {'toy <- plush': 2, 'toy <- animal': 1, 'case <- doll': 1} |
-| Tuned v1 | 3 | 3.7 | {'toy <- plush': 3} |
-| Few-shot (earlier) | 1 | 1.2 | {'fork <- screwdriver': 1} |
-| Few-shot (strict) | 8 | 9.8 | {'cellar <- cube': 8} |
+| Unseen name | Object size passes | Most common written size (m) | Nearest training name and its median size | Reference range (m) | Outside |
+|---|---|---|---|---|---|
+| toy | 9 of 10 | 0.06 x 0.07 x 0.12 (x2) | plush: 0.06 x 0.07 x 0.12 | 0.02 x 0.03 x 0.04 to 0.07 x 0.09 x 0.15 | none |
+| fork | 3 of 10 | 0.018 x 0.038 x 0.18 (x4) | spoon: 0.018 x 0.038 x 0.17 | 0.005 x 0.02 x 0.15 to 0.02 x 0.03 x 0.21 | middle |
+| remote | 10 of 10 | 0.02 x 0.04 x 0.15 (x4) | brush: 0.021 x 0.0375 x 0.16 | 0.009 x 0.035 x 0.13 to 0.03 x 0.055 x 0.24 | none |
+| cellar | 2 of 10 | 0.035 x 0.035 x 0.045 (x6) | block: 0.035 x 0.04 x 0.04 | 0.03 x 0.035 x 0.05 to 0.07 x 0.08 x 0.14 | largest |
+| carrot | 1 of 8 | 0.035 x 0.045 x 0.16 (x4) | glasses: 0.035 x 0.0535 x 0.145 | 0.018 x 0.018 x 0.08 to 0.04 x 0.04 x 0.21 | middle |
+| case | 6 of 8 | 0.035 x 0.05 x 0.15 (x2) | glasses: 0.035 x 0.0535 x 0.145 | 0.02 x 0.04 x 0.13 to 0.06 x 0.09 x 0.23 | none |
+| chopstick | 2 of 7 | 0.012 x 0.012 x 0.22 (x3) | pen: 0.011 x 0.012 x 0.14 | 0.005 x 0.005 x 0.18 to 0.008 x 0.008 x 0.27 | smallest, middle |
+| lemon | 7 of 7 | 0.055 x 0.06 x 0.08 (x3) | duck: 0.06 x 0.07 x 0.08 | 0.045 x 0.045 x 0.055 to 0.065 x 0.065 x 0.09 | none |
+| strawberry | 5 of 5 | 0.025 x 0.025 x 0.04 (x2) | candy: 0.015 x 0.022 x 0.04 | 0.02 x 0.025 x 0.03 to 0.04 x 0.045 x 0.055 | none |
+| toothbrush | 0 of 4 | 0.014 x 0.022 x 0.18 (x3) | marker: 0.015 x 0.016 x 0.135 | 0.01 x 0.012 x 0.14 to 0.02 x 0.02 x 0.205 | middle |
+| glass | 1 of 1 | 0.07 x 0.07 x 0.1 (x1) | pepper: 0.07 x 0.073 x 0.095 | 0.06 x 0.06 x 0.09 to 0.09 x 0.09 x 0.16 | none |
 
-- By this definition the rate is low for every method, and it misses v2's fork answers: they are the spoon's
-  second most common size, or differ from it in one number.
-- A looser count, exactly the size of any training row: v2 36.6 percent, v1 28.0, few-shot earlier 32.9, few-shot strict 24.4, base 29.3.
-  It does not separate the methods either: round sizes such as a 5 cm cube are common training rows, and base
-  Gemma writes them without having seen the training set.
-- So neither count is a good measure of copying. The per-name sizes above are the evidence for it.
+- The five failing names sit next to a training name and miss the range by one extent: fork is the spoon,
+  cellar the block, chopstick the pen's thickness, carrot and toothbrush a little too wide.
+- Where the neighbour's size happens to lie inside the range (toy and plush, remote and brush, lemon and duck),
+  v2 passes.
 
 ### Eval command, live (2026-12-02)
 

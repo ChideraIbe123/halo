@@ -424,3 +424,10 @@ Unverified or weak:
   today, so about 64.3 dollars, plus the unmeasured crashed re-ask attempt (a few dollars at most).
 - The page reader is a second use of `openai: gpt-6.2-sol`. It writes no training row; it reads sizes for the
   reference review.
+- OpenAI spend, corrected: the dashboard read 43.42 dollars at 11:30 CST on 2026-12-02; my earlier 64.3 was too
+  high because cached input was counted at full price. Since that reading, by token count: the name-pool page
+  reader 1.74 (it may fall partly before 11:30), the LVIS filter about 0.30, the LVIS page reader 1.41. Estimated
+  total about 46.9 dollars. The dashboard is the truth.
+- Organizers' update of 2026-12-02: merge the `competition` branch at db5cca3f and update `base_commit` if the
+  reference benchmarks are used. Checked, not done: the merge would be clean (19 commits, 192 files, no
+  conflict); AGENTS.md changes only a Muse note. It waits for the participant's word because it edits the manifest.

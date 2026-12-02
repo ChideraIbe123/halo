@@ -6,7 +6,7 @@ Track: firecrawl. One entry per scrape or search.
 
 | Calls | Credits used | Credits remaining |
 |---|---|---|
-| 413 | 4,435 | 6,565 (read from the API after the name_pool_v3 run, 2026-12-02 11:35 CST) |
+| 575 | 6,269 | 4,731 (read from the API after the LVIS run, 2026-12-02) |
 
 ## Role
 
@@ -200,3 +200,23 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
   middle-size rule and 25 look too wide. 95 names have no three-size source.
 - Downstream use: after the participant's review, checker ranges for new training names and for a second,
   held-out dev set.
+
+### 2026-12-02, afternoon. References for LVIS training names (name_pool_v3_lvis)
+
+- Started by: Claude Code, on the participant's instruction (one search per name that passes the sol filter, a
+  second only when the first gives no full size, cap 2,000 credits).
+- Names: 791 single-word LVIS categories; 277 dropped by the exclusion rule; 514 judged by `gpt-6.2-sol`; 99 kept
+  (single solid object, guessed middle size at most 7.5 cm); padlock then dropped because it is in the YCB file.
+  98 names searched.
+- What: plain `/v2/search`, page text, 5 results. First search "<name> dimensions length width height cm" for all
+  98; second search "<name> typical size specifications mm" for the 64 names with no three-size page after the
+  first. Queries file `scenespec/data/size_queries_v3_lvis.json`. Raw pages outside the repo in
+  `~/Documents/Halo-Competition/firecrawl_raw_v3_lvis/`.
+- Credits: before 6,565, after the first pass 5,764 (801 used, 8.2 per search), after the second 4,731 (1,033 used,
+  16.1 per search). Total 1,834 of the 2,000 cap. 162 searches.
+- Reading: 423 pages sent to the quote-checked reader, 1.41 dollars by token count. 89 pages have three supported
+  sizes; 205 were rejected as not the item itself.
+- Result for the review: `scenespec/data/sizes_names_v3_lvis_review.csv` and `..._lvis_sources.csv`. 45 names have
+  at least one three-size source (20 have two or more), 32 have partial sizes only, 21 have nothing. Sol's guessed
+  sizes are in their own column, marked as a guess.
+- Downstream use: after review, references for training-only names.

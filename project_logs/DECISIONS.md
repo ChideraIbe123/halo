@@ -610,3 +610,29 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - A fallback launcher for one eval run on Hugging Face Jobs is written, `scenespec/cloud/hf_job_eval.py`. It only
   prints the command. It has not been launched, and one point is unchecked: whether the bucket that `hf jobs run`
   uploads a local folder to is private.
+
+## 2026-12-02, evening. Selection among samples; writeup draft; Hugging Face Jobs on hold
+
+- v3 stays the model. No new hint training and no few-shot-with-hint run for now.
+- Selection among sampled answers was simulated on saved answers (GEMMA_LOG.md). It passed the participant's
+  gate (5 points or more on unseen objects over greedy), so a plan for a real run is written below. Not launched.
+- Plan for the real run, v3 with 8 samples on both dev sets:
+  1. One detached H200 run of `scenespec/cloud/gemma_infer.py` with the v3 adapter on the 257 tasks of
+     `dev_v0_plus_dev2_v0.jsonl`: 1 greedy and 8 sampled answers per task, temperature 0.8, seed 0.
+  2. Everything else from saved files and on the Mac: the context hints (already saved for all 257 tasks), the
+     reference-free filter with the local MuJoCo, the pick, the full checker.
+  3. Fixed before the run: the estimate is the context hint alone. It needs one extra base-model pass and no
+     few-shot pass, so it fits the two-pass eval command; the median version would need a third pass.
+  4. Report: greedy, filter alone, hint pick and the 9-answer ceiling, on the dev set and the second dev set, with
+     the per-bucket table.
+  5. Cost: the v3 run with 1 sample took 651 s for 257 tasks. With 8 samples per prompt I expect 900 to 1,300 s,
+     so 1.80 to 2.60 dollars at the rate Modal has charged. Estimated balance is about 2.80, so this waits for
+     the 200-dollar credit or an explicit go.
+  6. If it holds, the eval command gets a third mode (sample k, filter, pick by hint). Its score then depends
+     on the seed, so the three seeds of the judges' rerun would differ; the manifest must say so.
+- Writeup: the organizers' rules make `competition/SUBMISSION.md` a one-page description that repeats no number
+  the manifest does not hold, and the manifest holds no result yet. So the draft with the dev tables is in
+  `competition/WRITEUP_DRAFT.md`, and SUBMISSION.md got only the words for "What changed and why" and "Limits".
+  The participant asked for the draft in SUBMISSION.md; this split is my reading of the rules and is theirs to undo.
+- Hugging Face Jobs: nothing is launched there until the upload bucket is known to be private. The idea stays
+  private until submission.

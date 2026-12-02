@@ -1,0 +1,246 @@
+{
+ "tasks": 182,
+ "candidates_per_task": 6,
+ "notes": {
+  "no_candidate_passes": 5,
+  "no_hint": 0,
+  "no_fewshot": 1,
+  "pick_is_not_greedy": {
+   "greedy": 0,
+   "filter_only": 4,
+   "hint": 89,
+   "fewshot": 83,
+   "median": 65
+  }
+ },
+ "versions": {
+  "greedy": {
+   "all": {
+    "passed": 133,
+    "scored": 182,
+    "percent": 73.1,
+    "interval95": [
+     66.2,
+     79.0
+    ]
+   },
+   "seen_object": {
+    "passed": 36,
+    "scored": 40,
+    "percent": 90.0,
+    "interval95": [
+     76.9,
+     96.0
+    ]
+   },
+   "unseen_object": {
+    "passed": 44,
+    "scored": 82,
+    "percent": 53.7,
+    "interval95": [
+     42.9,
+     64.0
+    ]
+   },
+   "unseen_pair": {
+    "passed": 53,
+    "scored": 60,
+    "percent": 88.3,
+    "interval95": [
+     77.8,
+     94.2
+    ]
+   }
+  },
+  "filter_only": {
+   "all": {
+    "passed": 135,
+    "scored": 182,
+    "percent": 74.2,
+    "interval95": [
+     67.4,
+     80.0
+    ]
+   },
+   "seen_object": {
+    "passed": 37,
+    "scored": 40,
+    "percent": 92.5,
+    "interval95": [
+     80.1,
+     97.4
+    ]
+   },
+   "unseen_object": {
+    "passed": 45,
+    "scored": 82,
+    "percent": 54.9,
+    "interval95": [
+     44.1,
+     65.2
+    ]
+   },
+   "unseen_pair": {
+    "passed": 53,
+    "scored": 60,
+    "percent": 88.3,
+    "interval95": [
+     77.8,
+     94.2
+    ]
+   }
+  },
+  "hint": {
+   "all": {
+    "passed": 142,
+    "scored": 182,
+    "percent": 78.0,
+    "interval95": [
+     71.5,
+     83.4
+    ]
+   },
+   "seen_object": {
+    "passed": 37,
+    "scored": 40,
+    "percent": 92.5,
+    "interval95": [
+     80.1,
+     97.4
+    ]
+   },
+   "unseen_object": {
+    "passed": 54,
+    "scored": 82,
+    "percent": 65.9,
+    "interval95": [
+     55.1,
+     75.2
+    ]
+   },
+   "unseen_pair": {
+    "passed": 51,
+    "scored": 60,
+    "percent": 85.0,
+    "interval95": [
+     73.9,
+     91.9
+    ]
+   }
+  },
+  "fewshot": {
+   "all": {
+    "passed": 144,
+    "scored": 182,
+    "percent": 79.1,
+    "interval95": [
+     72.6,
+     84.4
+    ]
+   },
+   "seen_object": {
+    "passed": 37,
+    "scored": 40,
+    "percent": 92.5,
+    "interval95": [
+     80.1,
+     97.4
+    ]
+   },
+   "unseen_object": {
+    "passed": 55,
+    "scored": 82,
+    "percent": 67.1,
+    "interval95": [
+     56.3,
+     76.3
+    ]
+   },
+   "unseen_pair": {
+    "passed": 52,
+    "scored": 60,
+    "percent": 86.7,
+    "interval95": [
+     75.8,
+     93.1
+    ]
+   }
+  },
+  "median": {
+   "all": {
+    "passed": 145,
+    "scored": 182,
+    "percent": 79.7,
+    "interval95": [
+     73.2,
+     84.9
+    ]
+   },
+   "seen_object": {
+    "passed": 37,
+    "scored": 40,
+    "percent": 92.5,
+    "interval95": [
+     80.1,
+     97.4
+    ]
+   },
+   "unseen_object": {
+    "passed": 56,
+    "scored": 82,
+    "percent": 68.3,
+    "interval95": [
+     57.6,
+     77.4
+    ]
+   },
+   "unseen_pair": {
+    "passed": 52,
+    "scored": 60,
+    "percent": 86.7,
+    "interval95": [
+     75.8,
+     93.1
+    ]
+   }
+  },
+  "best_of_all": {
+   "all": {
+    "passed": 154,
+    "scored": 182,
+    "percent": 84.6,
+    "interval95": [
+     78.7,
+     89.1
+    ]
+   },
+   "seen_object": {
+    "passed": 39,
+    "scored": 40,
+    "percent": 97.5,
+    "interval95": [
+     87.1,
+     99.6
+    ]
+   },
+   "unseen_object": {
+    "passed": 60,
+    "scored": 82,
+    "percent": 73.2,
+    "interval95": [
+     62.7,
+     81.6
+    ]
+   },
+   "unseen_pair": {
+    "passed": 55,
+    "scored": 60,
+    "percent": 91.7,
+    "interval95": [
+     81.9,
+     96.4
+    ]
+   }
+  }
+ }
+}

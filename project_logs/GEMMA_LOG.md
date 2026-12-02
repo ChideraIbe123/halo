@@ -700,6 +700,47 @@ On unseen objects only: hint right 116 answers, follows 21 (18.1%); hint wrong 3
 - Backup: model `Chidera123/scenespec-gemma4-26b-a4b-lora-v4` (commit 78c846c7...), dataset
   `Chidera123/scenespec-sft-v4` (commit 40fa474d...), both private.
 
+### Selection among sampled answers: simulation on saved answers (2026-12-02, no model run)
+
+Idea: sample several answers, drop those that fail the checks needing no reference size (valid JSON and bounds,
+fit, overlap, stage 3), and keep the one whose object size is closest to a size estimate (smallest worst-case
+log ratio over the three sorted extents). No candidate passes: the greedy answer. Each pick is then scored by
+the full checker, stages 1 to 3. Script `scenespec/analysis/select_sim.py`.
+
+Tuned v2, greedy plus five saved samples, 182 dev tasks (`scenespec/results/select_sim_v2_dev_v0.json`):
+
+| Pick | All | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|
+| Greedy answer | 73.1 [66.2, 79.0] | 90.0 | 53.7 [42.9, 64.0] | 88.3 |
+| Filter alone: first candidate that passes | 74.2 [67.4, 80.0] | 92.5 | 54.9 [44.1, 65.2] | 88.3 |
+| Pick closest to the context hint | 78.0 [71.5, 83.4] | 92.5 | 65.9 [55.1, 75.2] | 85.0 |
+| Pick closest to the few-shot size | 79.1 [72.6, 84.4] | 92.5 | 67.1 [56.3, 76.3] | 86.7 |
+| Pick closest to the median of hint, few-shot and greedy | 79.7 [73.2, 84.9] | 92.5 | 68.3 [57.6, 77.4] | 86.7 |
+| Any of the six passes (ceiling) | 84.6 [78.7, 89.1] | 97.5 | 73.2 [62.7, 81.6] | 91.7 |
+
+- All three estimates gain 12 to 15 points on unseen objects over greedy (53.7): hint 65.9, few-shot size 67.1,
+  median 68.3. Overall 78.0 to 79.7 against 73.1; the ceiling with six answers is 84.6.
+- The filter alone gains almost nothing (4 picks change): the samples that fail the reference-free checks are few.
+  The gain comes from the size estimate.
+- Unseen pairs lose 1 to 2 tasks: the estimate sometimes pulls a right answer to a wrong size.
+- No candidate passes the filter on 5 tasks. The pick differs from greedy on 89 (hint), 83 (few-shot) and 65
+  (median) of 182 tasks.
+
+Tuned v3, greedy plus one saved sample, the 157 pooled unseen tasks (`scenespec/results/select_sim_v3_unseen.json`):
+
+| Pick | Passes | Percent |
+|---|---|---|
+| Greedy answer | 100 | 63.7 [55.9, 70.8] |
+| Filter alone: first candidate that passes | 102 | 65.0 [57.2, 72.0] |
+| Pick closest to the context hint | 104 | 66.2 [58.5, 73.2] |
+| Pick closest to the few-shot size | 102 | 65.0 [57.2, 72.0] |
+| Pick closest to the median of hint, few-shot and greedy | 105 | 66.9 [59.2, 73.8] |
+| Any of the two passes (ceiling) | 108 | 68.8 [61.2, 75.5] |
+
+- With only two candidates the room is small: greedy 100, ceiling 108, median pick 105.
+- These are simulations. The three estimates were compared on the dev set itself, so the best of them is
+  optimistic; a real run should fix the estimate beforehand.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

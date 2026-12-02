@@ -11,6 +11,8 @@ import csv
 import json
 from pathlib import Path
 
+from scenespec.tasks.parse import head_noun
+
 REFERENCE_NAME = "sizes_v3_reviewed"
 # Inner opening (diameter, cm) of narrow containers, reviewed by the participant on 2026-12-02. The table's extents
 # include a handle or a flared rim, which is not the width something has to fit through.
@@ -80,11 +82,34 @@ def add_test_review(path, objects, targets):
     return TEST_TASK_OVERRIDES
 
 
+def add_names_review(path, objects):
+    """Add the supported names of a reviewed new-names table as OBJECT references (they are never targets). Rows
+    marked too wide or excluded carry no ranges and are left out. Each keeps its evidence mark and phrase."""
+    added = 0
+    with open(path, newline="") as f:
+        for row in csv.DictReader(f):
+            name = row["name"].lower()          # task labels are lower case ("iPod" is read as "ipod")
+            if row["corr_gripper_rule"] != "supported":
+                continue
+            if head_noun(name) != name:          # the task parser folds this word into another name ("sharpie" is a marker)
+                print(f"left out: {name} is read as {head_noun(name)} by the task parser")
+                continue
+            if name in objects:
+                raise ValueError(f"{name}: already has a reference")
+            extents = [_range_m(row[f"corr_{k}_cm"]) for k in ("smallest", "middle", "largest")]
+            objects[name] = dict(rule="supported", low=[e[0] for e in extents], high=[e[1] for e in extents], confidence=row["corr_confidence"],
+                                 headline=row["corr_confidence"] in HEADLINE_CONFIDENCE, note=row["corr_note"], evidence=row["corr_evidence"], phrase=row["corr_phrase"] or name,
+                                 review=Path(path).stem)
+            added += 1
+    return added
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--review", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--test_review", help="the blind-reviewed table of names only the frozen test set needs; its names are added with their evidence mark")
+    ap.add_argument("--names_review", action="append", default=[], help="a reviewed table of new object names; may be given several times")
     args = ap.parse_args()
     objects, targets = {}, {}
     with open(args.review, newline="") as f:
@@ -107,6 +132,8 @@ def main():
             if name in TARGET_OPENING_CM:
                 half = [round(v / 200, 5) for v in TARGET_OPENING_CM[name]]
             targets[name] = dict(half_m=half, height_m=height, **common)
+    for path in args.names_review:
+        print(path, add_names_review(path, objects))
     overrides = add_test_review(args.test_review, objects, targets) if args.test_review else {}
     out = dict(name=Path(args.out).stem, units="metres", task_overrides=overrides,
                provenance="Ranges reviewed by the participant with Claude's help from general knowledge of object sizes. Not measured. The scraped ranges and "

@@ -87,7 +87,7 @@ def why_dropped(name, blocked, referenced):
     if name in blocked:
         return "dev, test or held-out object name"
     for other in blocked:
-        if len(other) >= 3 and name != other and (name in (other + "s", other + "es") or name.endswith(other)):
+        if len(other) >= 3 and name != other and name.endswith((other, other + "s", other + "es")):          # "sunglasses" ends with the plural of "glass"
             return f"plural or compound of the dev/test name {other!r}"
     if name in P.VAGUE | P.DEFORMABLE | P.FIXTURE | P.NOT_A_THING | P.TABLE | set(P.EXCLUDED_OBJECTS) or P.is_plural(name):
         return "outside scope v0 (vague, deformable, fixture, not a thing, or plural)"

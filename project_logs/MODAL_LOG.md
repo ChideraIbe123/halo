@@ -256,3 +256,12 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
 - Balance to use for the next go: 12.23 dollars.
 - Rule until the credit lands: MuJoCo checks run on the Mac, and any run that would leave less than 3 dollars
   needs the participant's go first.
+
+### 2026-12-02, 13:24 to 13:30 CST, `scenespec-eval-gpu` on the merge-test branch (2 x H200)
+
+- Started by: Claude Code, on the participant's instruction (cap 1.20 dollars). Estimate before: 0.96 dollars.
+- Same command and setup as the 10:46 run, from a branch with the organizers' `competition` tip merged in.
+- Wall time inside the function: base 200.4 s, tuned v2 277.3 s.
+- Result: base 29.7 percent, tuned v2 73.1 percent; all 182 answers of each run identical to the earlier runs.
+- Cost: not read. Estimate: about 0.95 dollars, from the 0.96 the first pair cost by the participant's balance.
+- Running tally: 12.23 dollars read at 11:30 CST, minus about 0.95. Estimated balance about 11.28 dollars.

@@ -508,3 +508,48 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
    2,000 credits. Pages are read by the quote-checked reader. Quotes and source counts go in the review file.
 5. Review file: `scenespec/data/sizes_names_v3_lvis_review.csv`. If the reviewed file is in the repo before the
    v3 rows are final, these names join v3; if not, they wait for v4.
+
+## 2026-12-02. Review of the new names taken in
+
+- The participant's three reviewed files are kept as delivered (`sizes_names_v3_reviewed.csv`,
+  `sizes_names_v3_lvis_reviewed.csv`, `sizes_names_v3_ycb_reviewed.csv`). Their `corr_*` columns and the new
+  `corr_phrase` were merged by name into my review files. Frozen into
+  `scenespec/data/sizes_v3_names_reviewed.json`: the dev reference plus 125 supported object names (66 DROID,
+  57 LVIS, 2 YCB; 102 high or medium confidence, 23 low). Rows marked too wide or excluded carry no ranges and
+  are not in v3. `sizes_v3_reviewed.json`, which scores the 182-task dev set, is unchanged.
+- `corr_evidence`: "sources" means two or more pages support the range, counting partial sizes; "one_source";
+  "reviewer_only"; and "ycb_published" for sizes printed in YCB Table II.
+- Review exclusions: seven names excluded by the participant as the same object as a dev or test name: dice,
+  teddy, garlic, maize, scooper, keyholder, sunglasses.
+- Exclusion rule fixed: a name ending in the plural of a dev or test name is now dropped ("sunglasses" ends with
+  "glasses"). Rechecked on all three lists: it newly drops sunglasses and nothing else.
+- Swapped sentences use `corr_phrase`: where it differs from the name, two of every three swaps write the phrase
+  and the third the bare name. A phrase the task parser cannot read (one with "of": bar of soap, bottle of oil,
+  bottle of milk, bottle of honey) falls back to the bare name. Peeler is never written "potato peeler" and milk
+  never with "carton".
+
+## 2026-12-02. Second dev set: the held-out draw
+
+- Pool: DROID names that are supported with high or medium confidence, minus eleven names whose same-object
+  partner stays in training (burger, hamburger, torch, flashlight, lock, lego, bung, stopper, capsule, coke, tong).
+- Draw: 15 names with Python's `random.Random(20261202).sample` over the pool sorted by name. Seed 20261202.
+- The drawn names never enter training in any form: no rows, no few-shot example, no lookup entry.
+- Each drawn name gets 5 tasks: its real DROID sentences first, then swapped sentences, marked synthetic.
+- Low confidence names go to training only.
+- Left out after the draw: the LVIS name "Sharpie". The task parser reads "sharpie" as marker, a name already in
+  training, so a task with it would be a marker task. "iPod" is kept as "ipod", since labels are lower case.
+  124 new names remain: 15 held out, 109 for training.
+
+## 2026-12-02. Organizers' competition branch merged (db5cca3f)
+
+- Files we use did change between our base (e4048dd7) and db5cca3f: `scripts/training/sft.py`,
+  `halo/models/peft_targets.py`, `halo/model_loading/parallel/peft_setup.py`, `halo/data/chat_render.py`,
+  `halo/data/completion_spans.py`, `halo/entrypoints/data_setup.py`. No Gemma config, no image tag and no
+  submission schema change. 192 files in all, most of them Muse support, benchmarks, docs and tests.
+- So, as the participant decided: merged on a test branch and ran the eval command once on base and on tuned v2.
+  Base 29.7 percent, v2 73.1 percent, and all 182 answers of each run are identical to the runs before the merge.
+- Then merged into `work` (no conflict) and wrote `base_commit: db5cca3f2f529557a50dc9c76d116469dfbbdb32` into
+  `competition/submission.yaml`. No other manifest field changed.
+- Limit of that test: the eval command loads the model with transformers and peft from the image and uses no Halo
+  training code, so it shows the merge did not disturb our eval path. It does not exercise the changed trainer.
+  Training runs inside the organizers' image, whose tag did not change; v3 will be the first run after the merge.

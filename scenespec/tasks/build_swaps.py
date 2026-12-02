@@ -49,17 +49,25 @@ def tasks_for(name, sizes, real, donors, per_name, prefix):
         phrase = donor["contract"]["object"]
         if donor["text"].count(phrase) != 1 or not can_hold(sizes["objects"][name], sizes["targets"][donor["target_name"]], donor["contract"]["relation"]):
             continue
-        text = donor["text"].replace(phrase, name)
-        parsed = parse(text)
-        if parsed.ok and parsed.object == name and parsed.target == donor["target_name"] and text not in seen:
-            by_slot[(donor["target_name"], donor["contract"]["relation"])].append((text, donor, parsed))
-    slots = sorted(by_slot, key=lambda slot: order(name + "|".join(slot)))
+        # the reviewed phrase ("coffee capsule") and the bare name are both offered; the picker below takes the phrase
+        # in two of every three swaps. A phrase the parser cannot read (one with "of") falls back to the name.
+        options = []
+        for wording in (sizes["objects"][name].get("phrase") or name, name):
+            text = donor["text"].replace(phrase, wording)
+            parsed = parse(text)
+            if parsed.ok and parsed.object == name and parsed.target == donor["target_name"]:
+                options.append((text, donor, parsed))
+        if options:
+            by_slot[(donor["target_name"], donor["contract"]["relation"])].append(options)
+    slots, swaps = sorted(by_slot, key=lambda slot: order(name + "|".join(slot))), 0
     while len(out) < per_name and any(by_slot[s] for s in slots):
         for slot in slots:          # one sentence per target and relation in turn, for variety
             if len(out) < per_name and by_slot[slot]:
-                text, donor, parsed = by_slot[slot].pop(0)
+                options = by_slot[slot].pop(0)
+                text, donor, parsed = options[0] if swaps % 3 != 2 else options[-1]          # every third swap uses the bare name
                 if text in seen:
                     continue
+                swaps += 1
                 seen.add(text)
                 out.append(dict(text=text, contract=dict(object=parsed.object_phrase, target=parsed.target_phrase, relation=parsed.relation), object_name=name, target_name=parsed.target,
                                 synthetic=True, swapped_from=donor["id"]))
@@ -85,7 +93,8 @@ def main():
     rows, short = [], {}
     for name in names:
         made = tasks_for(name, sizes, real[name], donors, args.per_name, args.prefix)
-        rows += [dict(task, bucket=args.bucket, evidence=sizes["objects"][name].get("evidence", "")) for task in made]
+        ref = sizes["objects"][name]
+        rows += [dict(task, bucket=args.bucket, evidence=ref.get("evidence", ""), confidence=ref.get("confidence", ""), name_list=ref.get("review", "")) for task in made]
         if len(made) < args.per_name:
             short[name] = len(made)
     Path(args.out).write_text("".join(json.dumps(row) + "\n" for row in rows))

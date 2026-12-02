@@ -79,14 +79,15 @@ Workspace spend limit: 0, so jobs stop when credits run out.
   `scenespec/results/gemma_sft_smoke_v0.log.txt`.
 - Problems: none. It ran on the first try.
 
-### 2026-12-01, 21:49 to 22:00 CST, `mujoco-bootstrap-check-v0`, first attempt (failed, stopped)
+### 2026-12-01, 21:49 to 22:01 CST, `mujoco-bootstrap-check-v0`, first attempt (failed, stopped)
 
 - Started by: Claude Code. Command: `modal run scenespec/cloud/bootstrap_check.py`.
 - Purpose: checking. Can the full checker run in the stock Halo image with no install step?
 - Hardware: CPU container, 2 cores. No GPU.
 - Result: failed before any of our code ran. The script computed the repo path from `__file__` at import time,
   which does not exist at that depth inside the container (`IndexError`). Modal restarted the container in a
-  loop for about 10 minutes until the run was stopped by hand.
+  loop. The local client was killed at 22:00, but the app only stopped when `modal app stop -y` was run at
+  22:01:30, about 12 minutes after it started.
 - Cost: not read. Estimate: a few cents of CPU.
 - App: `ap-krgukEojM6v95aKbwyxFB0`.
 - Fix: the path is now chosen with `modal.is_local()`.

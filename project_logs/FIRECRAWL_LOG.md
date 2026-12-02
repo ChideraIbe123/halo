@@ -182,8 +182,8 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
 - Credits: balance before 8,952, after 6,565. Used 2,387. The run stopped at its cap with 211 of 314 searches done.
   That is 11.3 credits per search. My estimate of 6 to 7 was wrong: it came from the first 21 searches (7.4 each);
   later searches returned more PDFs and long pages, which cost more.
-- Coverage: 117 names have at least one search; 43 names have none (the lowest-ranked ones, listed with
-  `pages_read = 0` in the review file). 1,055 pages returned, 904 with text.
+- Coverage: 117 names have at least one search; 40 names have none (the lowest-ranked ones). 43 names show
+  `pages_read = 0` in the review file: those 40 and 3 whose pages held no size. 1,055 pages returned, 904 with text.
 - Problems: the first run was sequential and slow (2 searches a minute); six parallel copies were refused with
   HTTP 429; three copies with retry and backoff worked. No credits were lost to the 429s.
 - Reading: `scenespec/sizes/read_pages.py` sent the parts of 528 pages that hold a number with a length unit to

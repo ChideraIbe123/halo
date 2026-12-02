@@ -1,0 +1,16 @@
+Pre-existing code, written before the Halo Competition (before 2026-12-01).
+
+Source: the participant's own repository Robotics-RL-Gym ("rl-gym"), commit 971964a.
+Copied unchanged on 2026-12-01:
+  src/rlgym/sim_replay.py      scene builder (build_model) and the noun tables
+  src/rlgym/harness.py         placement predicates (p_inside, p_on_top)
+  src/rlgym/source_droid.py    imported by sim_replay
+  src/rlgym/robots.py          robot profile loader
+  src/rlgym/container.py       container geometry
+  robots/droid_franka_robotiq.json
+
+The folder layout mirrors rl-gym so the files need no edits. Competition work does not modify these files; it
+wraps them from scenespec/.
+
+Not included: the MuJoCo Menagerie robot models these files load (franka_emika_panda, Apache-2.0;
+robotiq_2f85, BSD-2-Clause), taken from google-deepmind/mujoco_menagerie at commit 370c4396.

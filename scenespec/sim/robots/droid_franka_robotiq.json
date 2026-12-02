@@ -1,0 +1,356 @@
+{
+ "name": "droid_franka_robotiq",
+ "description": "DROID: Franka Panda + Robotiq 2F-85 (LeRobot droid_1.0.1). Values verified in RESULTS.md: TCP offset (FK < 0.1 mm), mount rotation (pad axis on EE y, |dot| 1.000), stroke / closure calibration.",
+ "arm_mjcf": "franka_emika_panda/panda_nohand.xml",
+ "gripper_mjcf": "robotiq_2f85/2f85.xml",
+ "flange_body": "link7",
+ "mount_pos": [
+  0,
+  0,
+  0.107
+ ],
+ "mount_quat": [
+  0.7071068,
+  0,
+  0,
+  -0.7071068
+ ],
+ "gripper_prefix": "g_",
+ "arm_joints": [
+  "joint1",
+  "joint2",
+  "joint3",
+  "joint4",
+  "joint5",
+  "joint6",
+  "joint7"
+ ],
+ "tcp_site": "pinch",
+ "tcp_offset_m": 0.1558,
+ "tcp_yaw_deg": 180.0,
+ "gripper_ctrl_max": 255,
+ "gripper_stroke_m": 0.085,
+ "pad_body_keys": [
+  "pad",
+  "follower"
+ ],
+ "pad_friction": [
+  1.5,
+  0.02,
+  0.001
+ ],
+ "driver_joint": "right_driver_joint",
+ "driver_closed_rad": 0.8,
+ "fps": 15.0,
+ "columns": {
+  "joint_position": "observation.state.joint_position",
+  "cartesian_position": "observation.state.cartesian_position",
+  "gripper_command": "action.gripper_position",
+  "gripper_measured": "observation.state.gripper_position",
+  "robot_id": "collector_id",
+  "joint_command": "action.joint_position"
+ },
+ "cartesian_euler": "xyz",
+ "dataset": "droid_1.0.1",
+ "tcp_yaw_note": "Measured 2026-11-17 by replaying episodes 77, 1350, 11452: the logged hand frame is the sim pinch site turned 180 deg about its z axis (residual under 1 deg and 1 cm at matched frames).",
+ "tcp_offset_note": "FK-derived: the sim pinch site is 0.1558 m along the DROID EE z axis (std 0 over 644 frames); was 0.145 (a 10.8 mm error).",
+ "alternates": [
+  "droid_fr3_robotiq"
+ ],
+ "actuator_gain_scale": {
+  "groups": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    5,
+    6
+   ]
+  ],
+  "kp": [
+   0.399,
+   0.604,
+   1.005
+  ],
+  "kv": [
+   1.249,
+   1.825,
+   2.453
+  ],
+  "note": "A6 (2026-11-08): fitted on the approach phase of 20 DROID episodes (no contact); held-out RMS tracking error 0.0351 -> 0.0151 rad. FR3 profile not fitted."
+ },
+ "demo_targets": "command",
+ "demo_targets_note": "With the A6-fitted (lagging) controller the demo must command what the operator commanded; the measured joints are the reference (q_measured).",
+ "tracking_threshold_rad": 0.08,
+ "tracking_threshold_note": "A6b (2026-11-08): p99 of per-frame max-abs joint error vs measured joints over 10 held-out DROID approach phases (1164 frames) under the fitted gains = 0.0706 rad, rounded up.",
+ "sim_closing_time_ratio": 0.25,
+ "sim_closing_time_note": "A1 vs rlgym.gripper_curve: simulated 90 % closure on a 20-40 mm object in 0.08-0.13 s vs real 0.53 s (ratio ~0.25). Remove once A16 fits the gripper (slew or actuator).",
+ "gripper_slew_s": 0.51,
+ "gripper_slew_note": "Robotiq 2F-85 full-travel time measured on DROID (rlgym.gripper_curve: the logged closure rises 0.13 of the stroke per 15 Hz frame over 3,499 closes). Applied 2026-11-12 after A34: UR5 packs 68 -> 74, DROID dynamics-validated replays 43 -> 45, none lost. Same gripper model on all three profiles.",
+ "physics_fit": {
+  "values": {
+   "arm.kp.g0": 1.5513967866008214,
+   "arm.kp.g1": 1.3195691420205926,
+   "arm.kp.g2": 0.8531923397532464,
+   "arm.kv.g0": 1.376460666049943,
+   "arm.kv.g1": 1.1593181290059424,
+   "arm.kv.g2": 0.8624351020343826,
+   "gripper.full_travel_s": 0.5,
+   "gripper.pad_friction": 1.0
+  },
+  "identified": [
+   "arm.kp.g0",
+   "arm.kp.g1",
+   "arm.kp.g2",
+   "arm.kv.g0",
+   "arm.kv.g1",
+   "arm.kv.g2"
+  ],
+  "log_sigma": {
+   "arm.kp.g0": 0.3866,
+   "arm.kp.g1": 0.5261,
+   "arm.kp.g2": 0.7,
+   "arm.kv.g0": 0.3569,
+   "arm.kv.g1": 0.575,
+   "arm.kv.g2": 0.7,
+   "gripper.full_travel_s": 1.0,
+   "gripper.pad_friction": 0.7
+  },
+  "residual": {
+   "fit_before": 0.008170227823821484,
+   "fit_after": 0.006080636264970043,
+   "heldout_before": 0.006240389933630792,
+   "heldout_after": 0.004904237250240742
+  },
+  "episodes": {
+   "fit": 20,
+   "heldout": 10
+  },
+  "method": "rlgym.calibrate (CEM + coordinate refinement, log-space; unidentified parameters stay nominal)"
+ },
+ "delta_action": {
+  "model": {
+   "W": [
+    [
+     0.007567,
+     -0.001961,
+     -0.007471,
+     0.005469,
+     0.002507,
+     -0.003328,
+     -0.003223
+    ],
+    [
+     0.002645,
+     -0.00379,
+     -0.003868,
+     -0.007823,
+     -0.002245,
+     -0.001008,
+     0.003215
+    ],
+    [
+     -0.010935,
+     0.001011,
+     0.008812,
+     -0.00392,
+     -0.011009,
+     0.003756,
+     0.010116
+    ],
+    [
+     -0.002009,
+     0.005157,
+     0.003217,
+     0.01139,
+     0.0021,
+     0.001394,
+     -0.001991
+    ],
+    [
+     0.005073,
+     -0.000548,
+     -0.001661,
+     0.001768,
+     0.009805,
+     -0.00659,
+     -0.004714
+    ],
+    [
+     -0.00276,
+     0.00697,
+     0.003847,
+     0.013623,
+     0.001789,
+     -0.001031,
+     -0.001011
+    ],
+    [
+     -0.004086,
+     0.002244,
+     0.004834,
+     0.001921,
+     -0.00034,
+     -0.00138,
+     0.003958
+    ],
+    [
+     0.009262,
+     -0.001557,
+     -0.001362,
+     0.003942,
+     0.005041,
+     -0.003245,
+     -0.002274
+    ],
+    [
+     0.001883,
+     -0.002028,
+     -0.003308,
+     -0.01182,
+     -0.003559,
+     0.000306,
+     0.004888
+    ],
+    [
+     -0.005331,
+     0.000844,
+     0.012367,
+     -0.006467,
+     -0.007209,
+     0.007806,
+     0.01339
+    ],
+    [
+     -0.000655,
+     -2e-06,
+     0.002554,
+     0.008121,
+     0.004222,
+     0.003773,
+     -0.003765
+    ],
+    [
+     0.005149,
+     -0.002339,
+     -0.002477,
+     -0.003391,
+     0.000824,
+     -0.004141,
+     -0.000835
+    ],
+    [
+     -0.001102,
+     0.004116,
+     0.002632,
+     0.012832,
+     0.002552,
+     -0.000754,
+     -0.00189
+    ],
+    [
+     -0.004542,
+     0.000547,
+     0.004666,
+     -0.00029,
+     -0.000566,
+     -0.000698,
+     0.001135
+    ],
+    [
+     0.042614,
+     0.005079,
+     0.106694,
+     -0.021819,
+     0.051812,
+     -0.002902,
+     0.013788
+    ],
+    [
+     -0.026332,
+     0.061823,
+     0.018581,
+     -0.147047,
+     -0.048183,
+     0.046867,
+     0.061518
+    ],
+    [
+     0.088393,
+     -0.002561,
+     0.057707,
+     -0.041105,
+     0.059568,
+     0.065092,
+     0.05335
+    ],
+    [
+     0.040901,
+     -0.161007,
+     -0.015474,
+     -0.085388,
+     0.074866,
+     0.081962,
+     -0.063062
+    ],
+    [
+     0.004104,
+     -0.028039,
+     -0.013581,
+     -0.078838,
+     -0.133378,
+     0.034107,
+     0.05733
+    ],
+    [
+     0.026897,
+     -0.044323,
+     -0.018096,
+     -0.00191,
+     0.015093,
+     0.003999,
+     -0.016443
+    ],
+    [
+     -0.015931,
+     -0.025713,
+     0.006325,
+     -0.035426,
+     -0.004646,
+     0.009414,
+     -0.042344
+    ],
+    [
+     0.003822,
+     -0.019277,
+     -0.002896,
+     -0.006346,
+     0.003391,
+     0.015337,
+     -0.006924
+    ]
+   ],
+   "clip": 0.5561009645462036,
+   "features": "[q, a, a-q, 1]"
+  },
+  "residual": {
+   "fit_before": 0.006080636264970043,
+   "fit_after": 0.003485576161031078,
+   "heldout_before": 0.004904237250240742,
+   "heldout_after": 0.0034156174761193108
+  },
+  "heldout_mode": "closed-loop",
+  "episodes": {
+   "fit": 20,
+   "heldout": 10
+  },
+  "ridge": 0.01,
+  "method": "rlgym.delta_action (iterative residual tuning -> ridge delta-action model)"
+ }
+}

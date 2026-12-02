@@ -167,14 +167,6 @@ Short dated entries: the decision, the reason, what was considered and rejected.
 - The circularity rule stays as it is. Where it removes a name's teacher sources, that is reported, not relaxed.
 - Scope of the scrape: names with 10 or more labels, not all 276.
 
-## 2026-12-01. Both keys appeared in the session log
-
-- The Firecrawl API key and the HuggingFace token were pasted into the chat, so both are in the Claude Code
-  session log. They must be redacted before the trajectories are submitted (scan with trufflehog, then check by
-  hand for `fc-` and `hf_` strings). Rotating both after the competition is the safe course.
-- Where they live: Firecrawl key in `halo-private/.env` (gitignored); HuggingFace token in the Modal secret
-  `huggingface-secret`. Neither is in the repo.
-
 ## 2026-12-01. Teacher gets no size hints; lid is out of v0; lookup baseline changes
 
 - The teacher model writes specs with no size hints from any scrape. The circularity rule is then satisfied

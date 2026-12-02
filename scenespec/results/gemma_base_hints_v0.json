@@ -1,0 +1,1566 @@
+{
+ "run": "gemma-infer-v0",
+ "model": "google/gemma-4-26B-A4B-it",
+ "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+ "adapter": "",
+ "prompt_style": "thinking_off",
+ "gpu": "NVIDIA H200",
+ "dtype": "bfloat16",
+ "samples": 0,
+ "temperature": 0.8,
+ "top_p": 0.95,
+ "max_new_tokens": 40,
+ "seed": 0,
+ "batch_size": 16,
+ "download_s": 0.3,
+ "load_s": 37.7,
+ "generate_s": 23.4,
+ "total_s": 61.4,
+ "new_tokens": 3861,
+ "gpu_bytes_after_load": 51611948032,
+ "gpu_peak_bytes_allocated": 53611762688,
+ "gpu_peak_bytes_reserved": 53699674112,
+ "gpu_total_bytes": 150123511808,
+ "rendered": {
+  "inference_prompt": "<bos><|turn>user\nA robot task says: \"pick up the white plush toy and put it in the pot\"\nThe object to move is: white plush toy\n\nHow big is this object in real life? Answer with one short line and nothing else, in this form:\nabout L x W x H cm\nwhere L, W and H are its typical length, width and height in centimetres.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>",
+  "with_answer": "<bos><|turn>user\nA robot task says: \"pick up the white plush toy and put it in the pot\"\nThe object to move is: white plush toy\n\nHow big is this object in real life? Answer with one short line and nothing else, in this form:\nabout L x W x H cm\nwhere L, W and H are its typical length, width and height in centimetres.<turn|>\n<|turn>model\nANSWER<turn|>\n",
+  "first_prompt_text": ", in this form:\nabout L x W x H cm\nwhere L, W and H are its typical length, width and height in centimetres.<turn|>\n<|turn>model\n<|channel>thought\n<channel|>"
+ },
+ "outputs": {
+  "dev_v0_0000": {
+   "greedy": "about 20 x 15 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "dev_v0_0001": {
+   "greedy": "about 15 x 10 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "dev_v0_0002": {
+   "greedy": "about 10 x 10 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev_v0_0003": {
+   "greedy": "about 10 x 10 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0004": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0005": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0006": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0007": {
+   "greedy": "about 10 x 8 x 8 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "dev_v0_0008": {
+   "greedy": "about 15 x 10 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0009": {
+   "greedy": "about 25 x 15 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0010": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev_v0_0011": {
+   "greedy": "about 10 x 10 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0012": {
+   "greedy": "about 25 x 15 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "dev_v0_0013": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0014": {
+   "greedy": "about 24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0015": {
+   "greedy": "about 16 x 6 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 92
+  },
+  "dev_v0_0016": {
+   "greedy": "about 8 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev_v0_0017": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev_v0_0018": {
+   "greedy": "about 23 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "dev_v0_0019": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0020": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "dev_v0_0021": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "dev_v0_0022": {
+   "greedy": "about 6 x 6 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0023": {
+   "greedy": "about 16 x 6 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "dev_v0_0024": {
+   "greedy": "about 24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "dev_v0_0025": {
+   "greedy": "about 6 x 6 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev_v0_0026": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0027": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "dev_v0_0028": {
+   "greedy": "about 21 x 3 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0029": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev_v0_0030": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0031": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0032": {
+   "greedy": "about 3 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0033": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev_v0_0034": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0035": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0036": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0037": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev_v0_0038": {
+   "greedy": "about 6 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev_v0_0039": {
+   "greedy": "about 20 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "dev_v0_0040": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "dev_v0_0041": {
+   "greedy": "about 3 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev_v0_0042": {
+   "greedy": "about 16 x 6 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0043": {
+   "greedy": "about 50 x 75 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0044": {
+   "greedy": "about 6 x 6 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0045": {
+   "greedy": "about 6 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev_v0_0046": {
+   "greedy": "about 10 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 92
+  },
+  "dev_v0_0047": {
+   "greedy": "about 18 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0048": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0049": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "dev_v0_0050": {
+   "greedy": "about 24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 100
+  },
+  "dev_v0_0051": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0052": {
+   "greedy": "about 23 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "dev_v0_0053": {
+   "greedy": "about 6 x 6 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "dev_v0_0054": {
+   "greedy": "about 4 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev_v0_0055": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0056": {
+   "greedy": "about 18 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0057": {
+   "greedy": "about 16 x 6 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev_v0_0058": {
+   "greedy": "about 6 x 6 x 9 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "dev_v0_0059": {
+   "greedy": "about 7 x 7 x 25 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "dev_v0_0060": {
+   "greedy": "about 6 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev_v0_0061": {
+   "greedy": "A cellar is a room, not a portable object, so it has no fixed dimensions.",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0062": {
+   "greedy": "about 6 x 6 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "dev_v0_0063": {
+   "greedy": "about 3 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev_v0_0064": {
+   "greedy": "about 3 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0065": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0066": {
+   "greedy": "about 18 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0067": {
+   "greedy": "about 6 x 4.5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "dev_v0_0068": {
+   "greedy": "about 24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0069": {
+   "greedy": "about 10 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0070": {
+   "greedy": "about 15 x 5 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0071": {
+   "greedy": "about 50 x 75 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0072": {
+   "greedy": "about 6 x 6 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "dev_v0_0073": {
+   "greedy": "about 16 x 6 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "dev_v0_0074": {
+   "greedy": "about 15 x 10 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "dev_v0_0075": {
+   "greedy": "about 8 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 95
+  },
+  "dev_v0_0076": {
+   "greedy": "about 6 x 6 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0077": {
+   "greedy": "about 23 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0078": {
+   "greedy": "about 6 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0079": {
+   "greedy": "about 8 x 8 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev_v0_0080": {
+   "greedy": "about 18 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev_v0_0081": {
+   "greedy": "about 6 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "dev2_v0_avocado_00": {
+   "greedy": "about 12 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_avocado_01": {
+   "greedy": "about 12 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_avocado_02": {
+   "greedy": "about 12 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "dev2_v0_avocado_03": {
+   "greedy": "about 12 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_avocado_04": {
+   "greedy": "about 12 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "dev2_v0_battery_00": {
+   "greedy": "about 6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "dev2_v0_battery_01": {
+   "greedy": "about 6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_battery_02": {
+   "greedy": "about 6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_battery_03": {
+   "greedy": "about 6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_battery_04": {
+   "greedy": "about 6.5 x 1.7 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_crayon_00": {
+   "greedy": "about 9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_crayon_01": {
+   "greedy": "about 9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_crayon_02": {
+   "greedy": "about 9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev2_v0_crayon_03": {
+   "greedy": "about 9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_crayon_04": {
+   "greedy": "about 9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_cutter_00": {
+   "greedy": "about 10 x 8 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 95
+  },
+  "dev2_v0_cutter_01": {
+   "greedy": "about 10 x 10 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 96
+  },
+  "dev2_v0_cutter_02": {
+   "greedy": "about 10 x 10 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev2_v0_cutter_03": {
+   "greedy": "about 15 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_cutter_04": {
+   "greedy": "about 10 x 10 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "dev2_v0_eggplant_00": {
+   "greedy": "about 20 x 8 x 8 cm",
+   "sampled": [],
+   "prompt_tokens": 94
+  },
+  "dev2_v0_eggplant_01": {
+   "greedy": "about 20 x 8 x 8 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_eggplant_02": {
+   "greedy": "about 15 x 8 x 8 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_eggplant_03": {
+   "greedy": "about 20 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_eggplant_04": {
+   "greedy": "about 20 x 8 x 8 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_eraser_00": {
+   "greedy": "about 5 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_eraser_01": {
+   "greedy": "about 5 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_eraser_02": {
+   "greedy": "about 5 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_eraser_03": {
+   "greedy": "about 5 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_eraser_04": {
+   "greedy": "about 5 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_lighter_00": {
+   "greedy": "about 8 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_lighter_01": {
+   "greedy": "about 8 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev2_v0_lighter_02": {
+   "greedy": "about 8 x 2.5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_lighter_03": {
+   "greedy": "about 8 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_lighter_04": {
+   "greedy": "about 8 x 2.5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_marshmallow_00": {
+   "greedy": "about 3 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_marshmallow_01": {
+   "greedy": "about 3 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_marshmallow_02": {
+   "greedy": "about 3 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_marshmallow_03": {
+   "greedy": "about 3 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_marshmallow_04": {
+   "greedy": "about 3 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_microphone_00": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_microphone_01": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_microphone_02": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_microphone_03": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_microphone_04": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_milk_00": {
+   "greedy": "about 7 x 7 x 20 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_milk_01": {
+   "greedy": "about 7 x 7 x 20 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_milk_02": {
+   "greedy": "about 7 x 7 x 20 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_milk_03": {
+   "greedy": "about 10 x 6 x 25 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_milk_04": {
+   "greedy": "about 7 x 7 x 20 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_soap_00": {
+   "greedy": "about 9 x 6 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "dev2_v0_soap_01": {
+   "greedy": "about 9 x 6 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_soap_02": {
+   "greedy": "about 9 x 6 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "dev2_v0_soap_03": {
+   "greedy": "about 9 x 6 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_soap_04": {
+   "greedy": "about 9 x 6 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_syringe_00": {
+   "greedy": "about 15 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_syringe_01": {
+   "greedy": "about 15 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_syringe_02": {
+   "greedy": "about 15 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "dev2_v0_syringe_03": {
+   "greedy": "about 15 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "dev2_v0_syringe_04": {
+   "greedy": "about 15 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "dev2_v0_teabag_00": {
+   "greedy": "about 6 x 5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "dev2_v0_teabag_01": {
+   "greedy": "about 6 x 5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_teabag_02": {
+   "greedy": "about 6 x 5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev2_v0_teabag_03": {
+   "greedy": "about 6 x 5 x 0.5 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev2_v0_teabag_04": {
+   "greedy": "about 6 x 5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "dev2_v0_toothpaste_00": {
+   "greedy": "about 18 x 4 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "dev2_v0_toothpaste_01": {
+   "greedy": "about 20 x 4 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_toothpaste_02": {
+   "greedy": "about 19 x 3.5 x 3.5 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_toothpaste_03": {
+   "greedy": "about 18 x 4 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "dev2_v0_toothpaste_04": {
+   "greedy": "about 20 x 4 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_zucchini_00": {
+   "greedy": "about 10 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "dev2_v0_zucchini_01": {
+   "greedy": "about 20 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_zucchini_02": {
+   "greedy": "about 20 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "dev2_v0_zucchini_03": {
+   "greedy": "about 20 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "dev2_v0_zucchini_04": {
+   "greedy": "about 20 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_adapter_09": {
+   "greedy": "about 5 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_almond_00": {
+   "greedy": "about 1.5 x 1.0 x 1.0 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v1_01750": {
+   "greedy": "about 25 x 15 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v1_01497": {
+   "greedy": "about 7 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_apricot_06": {
+   "greedy": "about 4 x 4 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_asparagus_01": {
+   "greedy": "about 30 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_atomizer_02": {
+   "greedy": "about 5 x 5 x 12 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_00757": {
+   "greedy": "about 18 x 4 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v1_01007": {
+   "greedy": "about 15 x 7 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_barrette_07": {
+   "greedy": "about 8 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_beeper_03": {
+   "greedy": "about 5 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_blackberry_04": {
+   "greedy": "about 1.5 x 1.0 x 1.0 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v1_00497": {
+   "greedy": "about 5 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "train_v3_bobbin_00": {
+   "greedy": "about 5 x 5 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v1_01575": {
+   "greedy": "about 6 x 6 x 22 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v3_brick_00": {
+   "greedy": "about 23 x 11 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_brownie_06": {
+   "greedy": "about 8 x 8 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 94
+  },
+  "train_v1_01799": {
+   "greedy": "about 30 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_bung_05": {
+   "greedy": "about 3 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_burger_05": {
+   "greedy": "about 12 x 12 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_burrito_02": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_00967": {
+   "greedy": "about 15 x 8 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_camera_07": {
+   "greedy": "about 7 x 4 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_01315": {
+   "greedy": "about 6.5 x 6.5 x 12 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_candle_06": {
+   "greedy": "about 7 x 7 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v1_00056": {
+   "greedy": "about 2 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v3_capsule_01": {
+   "greedy": "about 3.7 x 3.7 x 3.7 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v1_00193": {
+   "greedy": "about 10 x 5 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "train_v3_cassette_03": {
+   "greedy": "about 6 x 5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_charger_02": {
+   "greedy": "about 15 x 5 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_cherry_01": {
+   "greedy": "about 2 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_chocolate_02": {
+   "greedy": "about 10 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_cigarette_06": {
+   "greedy": "about 8.4 x 0.8 x 0.08 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_clementine_02": {
+   "greedy": "about 5 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_clip_05": {
+   "greedy": "about 3 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_clock_02": {
+   "greedy": "about 12 x 12 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_clothespin_04": {
+   "greedy": "about 6 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_coke_05": {
+   "greedy": "about 6.5 x 6.5 x 12 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_compass_05": {
+   "greedy": "about 5 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_cone_08": {
+   "greedy": "about 10 x 10 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_cookie_00": {
+   "greedy": "about 5 x 5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_corkscrew_03": {
+   "greedy": "about 10 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v1_01675": {
+   "greedy": "about 5.7 x 5.7 x 5.7 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "train_v1_00325": {
+   "greedy": "about 8 x 8 x 12 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "train_v3_cupcake_01": {
+   "greedy": "about 7 x 7 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_dinosaur_03": {
+   "greedy": "about 15 x 5 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_dog_03": {
+   "greedy": "about 45 x 25 x 30 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v1_00951": {
+   "greedy": "about 25 x 10 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_dropper_00": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_01404": {
+   "greedy": "about 8 x 6 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_eclair_06": {
+   "greedy": "about 12 x 4 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v1_01060": {
+   "greedy": "about 5.5 x 4.0 x 4.0 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_elephant_02": {
+   "greedy": "about 600 x 250 x 300 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_escargot_06": {
+   "greedy": "about 3 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_figurine_08": {
+   "greedy": "about 5 x 5 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_flamingo_09": {
+   "greedy": "about 40 x 15 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_flashlight_04": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_floss_01": {
+   "greedy": "about 25 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_freshener_05": {
+   "greedy": "about 5 x 5 x 12 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_fry_08": {
+   "greedy": "about 6 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_fudge_05": {
+   "greedy": "about 15 x 15 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_funnel_05": {
+   "greedy": "about 15 x 15 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "train_v3_ginger_04": {
+   "greedy": "about 8 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v1_01069": {
+   "greedy": "about 15 x 15 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v1_00617": {
+   "greedy": "about 12 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_grape_05": {
+   "greedy": "about 1.5 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_hamburger_06": {
+   "greedy": "about 12 x 12 x 8 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_hammer_04": {
+   "greedy": "about 33 x 10 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_honey_09": {
+   "greedy": "about 10 x 10 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_inhaler_06": {
+   "greedy": "about 11 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_inkpad_02": {
+   "greedy": "about 12 x 10 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_ipod_04": {
+   "greedy": "about 11 x 6 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v1_01192": {
+   "greedy": "about 7 x 7 x 12 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v1_02011": {
+   "greedy": "about 20 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v1_00779": {
+   "greedy": "about 30 x 8 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v3_lamb-chop_06": {
+   "greedy": "about 10 x 6 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_lego_08": {
+   "greedy": "about 2 x 2 x 1.2 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_lime_08": {
+   "greedy": "about 5 x 5 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_liner_02": {
+   "greedy": "about 7 x 7 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_lock_01": {
+   "greedy": "about 5 x 3 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_lollipop_02": {
+   "greedy": "about 12 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_magnet_06": {
+   "greedy": "about 4 x 2 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "train_v1_00592": {
+   "greedy": "about 14 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_measure_03": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_moose_06": {
+   "greedy": "about 250 x 150 x 120 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_mouse_07": {
+   "greedy": "about 12 x 6 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_muffin_01": {
+   "greedy": "about 8 x 8 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_mushroom_07": {
+   "greedy": "about 4 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_nutcracker_05": {
+   "greedy": "about 15 x 4 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "train_v3_oil_06": {
+   "greedy": "about 7 x 7 x 25 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_onion_04": {
+   "greedy": "about 7 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_opener_01": {
+   "greedy": "about 15 x 5 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v1_01357": {
+   "greedy": "about 7 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_pacifier_03": {
+   "greedy": "about 15 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_padlock_00": {
+   "greedy": "about 5 x 3 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_paperweight_00": {
+   "greedy": "about 10 x 10 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_peach_06": {
+   "greedy": "about 7 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_peeler_05": {
+   "greedy": "about 18 x 4 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 91
+  },
+  "train_v3_peg_06": {
+   "greedy": "about 5 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_00578": {
+   "greedy": "about 14 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v1_01929": {
+   "greedy": "about 19 x 0.7 x 0.7 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v1_01394": {
+   "greedy": "about 7 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_persimmon_00": {
+   "greedy": "about 7 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_phone_06": {
+   "greedy": "about 15 x 7 x 0.8 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_pickle_07": {
+   "greedy": "about 7 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_pinecone_09": {
+   "greedy": "about 5 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v1_01519": {
+   "greedy": "about 20 x 15 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v1_01020": {
+   "greedy": "about 4.5 x 4.5 x 4.5 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_popsicle_07": {
+   "greedy": "about 10 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_prune_02": {
+   "greedy": "about 3 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_puncher_01": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_rabbit_02": {
+   "greedy": "about 20 x 10 x 10 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_raspberry_07": {
+   "greedy": "about 1.5 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "train_v3_rod_09": {
+   "greedy": "about 30 x 1 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "train_v3_roller_02": {
+   "greedy": "about 15 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_salami_04": {
+   "greedy": "about 25 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_sausage_03": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_01959": {
+   "greedy": "about 16 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 93
+  },
+  "train_v3_scourer_00": {
+   "greedy": "about 10 x 10 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_scraper_03": {
+   "greedy": "about 15 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_00341": {
+   "greedy": "about 15 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 90
+  },
+  "train_v3_seashell_05": {
+   "greedy": "about 5 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_01629": {
+   "greedy": "about 7 x 7 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_sharpener_05": {
+   "greedy": "about 3 x 2 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v1_01944": {
+   "greedy": "about 30 x 7 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v1_01703": {
+   "greedy": "about 21 x 3 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_stopper_01": {
+   "greedy": "about 3 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v1_00829": {
+   "greedy": "about 20 x 0.6 x 0.6 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v3_sushi_06": {
+   "greedy": "about 5 x 5 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v1_01753": {
+   "greedy": "about 2 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 89
+  },
+  "train_v3_tachometer_04": {
+   "greedy": "about 6 x 6 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_taco_04": {
+   "greedy": "about 15 x 10 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 94
+  },
+  "train_v1_01921": {
+   "greedy": "about 5 x 5 x 5 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_thermometer_03": {
+   "greedy": "about 15 x 3 x 3 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v3_thimble_02": {
+   "greedy": "about 2 x 2 x 2.5 cm",
+   "sampled": [],
+   "prompt_tokens": 88
+  },
+  "train_v3_tiger_09": {
+   "greedy": "about 300 x 120 x 100 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_timer_02": {
+   "greedy": "about 5 x 5 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_01767": {
+   "greedy": "about 6 x 6 x 6 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v3_tong_03": {
+   "greedy": "about 20 x 5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v1_00833": {
+   "greedy": "about 20 x 5 x 1 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_torch_03": {
+   "greedy": "about 25 x 4 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_tube_07": {
+   "greedy": "about 15 x 2 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_webcam_03": {
+   "greedy": "about 6 x 4 x 4 cm",
+   "sampled": [],
+   "prompt_tokens": 84
+  },
+  "train_v3_whisk_03": {
+   "greedy": "about 30 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v3_whistle_01": {
+   "greedy": "about 10 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  },
+  "train_v1_01861": {
+   "greedy": "about 20 x 5 x 1.5 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_adapter_07": {
+   "greedy": "about 5 x 3 x 2 cm",
+   "sampled": [],
+   "prompt_tokens": 87
+  },
+  "train_v3_almond_04": {
+   "greedy": "about 1.5 x 1.0 x 1.0 cm",
+   "sampled": [],
+   "prompt_tokens": 83
+  },
+  "train_v1_01751": {
+   "greedy": "about 25 x 15 x 15 cm",
+   "sampled": [],
+   "prompt_tokens": 85
+  },
+  "train_v1_01965": {
+   "greedy": "about 7 x 7 x 7 cm",
+   "sampled": [],
+   "prompt_tokens": 86
+  }
+ }
+}

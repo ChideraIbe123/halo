@@ -557,6 +557,83 @@ Sensitivity, v3, tolerance 0 / 5 / 10 / 15 percent (report only): all 76.9 / 76.
 85.0 / 85.0 / 87.5 / 90.0; unseen object 61.0 / 61.0 / 61.0 / 65.9; unseen pair 93.3 / 93.3 / 93.3 / 95.0.
 v2 gained 22 points on unseen objects by 15 percent; v3 gains 5, so its remaining misses are not near misses.
 
+### The two unseen sets pooled (2026-12-02, from saved answers): 26 names, 157 tasks
+
+Unseen objects of the first dev set (11 names, 82 tasks) plus the second dev set (15 names, 75 tasks). One try,
+stages 1 to 3. Script `scenespec/analysis/pooled_unseen.py`, output `scenespec/results/pooled_unseen_v3.json`.
+
+| Method | Passes | Object size inside its range | All other checks pass | Only the size fails | Only another check fails | Both fail |
+|---|---|---|---|---|---|---|
+| Tuned v3 | 100 of 157, 63.7 [55.9, 70.8] | 114 of 157, 72.6 [65.2, 79.0] | 138 of 157, 87.9 [81.9, 92.1] | 38 | 14 | 5 |
+| Tuned v2 | 91 of 157, 58.0 [50.1, 65.4] | 106 of 157, 67.5 [59.8, 74.3] | 133 of 157, 84.7 [78.3, 89.5] | 42 | 15 | 9 |
+| Few-shot (earlier examples) | 90 of 157, 57.3 [49.5, 64.8] | 132 of 157, 84.1 [77.5, 89.0] | 105 of 157, 66.9 [59.2, 73.8] | 15 | 42 | 10 |
+
+- Names led: v3 on 7, few-shot on 5, v2 on 3, tied for the lead on 11.
+- The two methods fail in opposite ways. Few-shot gets the object's size right more often (84.1 against 72.6) and
+  everything else wrong more often (66.9 against 87.9). 38 of v3's 57 failures are the object's size alone.
+- "Other checks" are strict JSON and bounds plus the stage 2 checks other than the object's size; stage 3 is
+  counted where it ran.
+
+The 15 held-out names of the second dev set (5 tasks each):
+
+| Name | v3 | v2 | Few-shot | v3's most common size (m) | Reference range (m) | v3's failed checks | Base hints inside range |
+|---|---|---|---|---|---|---|---|
+| avocado | 3 | 3 | 3 | 0.068 x 0.072 x 0.105 (x2) | 0.05 x 0.05 x 0.07 to 0.08 x 0.085 x 0.13 | does not fit 2, object size 2, target size 1 | 5 of 5 |
+| battery | 1 | 4 | 1 | 0.014 x 0.026 x 0.065 (x3) | 0.01 x 0.01 x 0.044 to 0.035 x 0.035 x 0.062 | object size 4 | 0 of 5 |
+| crayon | 2 | 4 | 1 | 0.009 x 0.009 x 0.082 (x2) | 0.007 x 0.007 x 0.085 to 0.014 x 0.014 x 0.12 | object size 3, target size 1 | 5 of 5 |
+| cutter | 3 | 2 | 1 | 0.015 x 0.07 x 0.075 (x1) | 0.012 x 0.05 x 0.06 to 0.03 x 0.1 x 0.13 | does not fit 1, object size 1 | 0 of 5 |
+| eggplant | 3 | 2 | 2 | 0.065 x 0.07 x 0.19 (x4) | 0.035 x 0.035 x 0.1 to 0.09 x 0.09 x 0.25 | overlap at start 1, target size 1 | 5 of 5 |
+| eraser | 5 | 4 | 5 | 0.012 x 0.02 x 0.05 (x5) | 0.008 x 0.015 x 0.035 to 0.045 x 0.065 x 0.15 | none | 5 of 5 |
+| lighter | 4 | 3 | 0 | 0.012 x 0.022 x 0.065 (x2) | 0.01 x 0.022 x 0.055 to 0.016 x 0.04 x 0.085 | target size 1 | 2 of 5 |
+| marshmallow | 4 | 4 | 4 | 0.03 x 0.035 x 0.035 (x2) | 0.022 x 0.025 x 0.025 to 0.05 x 0.05 x 0.055 | out of bounds 1 | 5 of 5 |
+| microphone | 4 | 4 | 3 | 0.045 x 0.045 x 0.16 (x3) | 0.025 x 0.03 x 0.14 to 0.055 x 0.055 x 0.25 | object size 1 | 5 of 5 |
+| milk | 3 | 1 | 1 | 0.07 x 0.07 x 0.18 (x2) | 0.04 x 0.05 x 0.09 to 0.095 x 0.095 x 0.26 | target size 2 | 4 of 5 |
+| soap | 3 | 4 | 5 | 0.025 x 0.055 x 0.09 (x3) | 0.02 x 0.05 x 0.075 to 0.04 x 0.075 x 0.105 | object size 2 | 5 of 5 |
+| syringe | 5 | 5 | 3 | 0.02 x 0.02 x 0.12 (x2) | 0.008 x 0.01 x 0.07 to 0.03 x 0.04 x 0.17 | none | 4 of 5 |
+| teabag | 2 | 0 | 1 | 0.015 x 0.05 x 0.06 (x3) | 0.005 x 0.04 x 0.055 to 0.015 x 0.07 x 0.08 | does not fit 3 | 5 of 5 |
+| toothpaste | 5 | 5 | 1 | 0.035 x 0.035 x 0.15 (x4) | 0.025 x 0.035 x 0.09 to 0.045 x 0.06 x 0.21 | none | 5 of 5 |
+| zucchini | 3 | 2 | 1 | 0.06 x 0.06 x 0.12 (x1) | 0.025 x 0.025 x 0.12 to 0.065 x 0.065 x 0.25 | target size 2 | 4 of 5 |
+
+### Size hints from base Gemma (2026-12-02): check only, nothing trained
+
+Base Gemma, adapter off, is asked for each task sentence: how big is this object, as "about L x W x H cm". One
+greedy answer, 40 tokens at most. No reference size is used. 157 unseen tasks and 150 training tasks (one per
+training name, four names twice). Script `scenespec/analysis/hint_check.py`, output `scenespec/results/hint_check_v0.json`.
+
+| Set | Hints | All three extents inside the range | Names with every hint inside | Names with no hint inside |
+|---|---|---|---|---|
+| Unseen, 26 names | 157 | 122 (77.7%) | 15 | 3 |
+| Training, 146 names | 150 | 89 (59.3%) | 87 | 59 |
+
+For comparison on the same 157 unseen tasks, the written object size is inside its range for v3 72.6 percent,
+v2 67.5, few-shot 84.1. The hint, at 77.7, is between v3 and few-shot.
+
+The 11 unseen names of the first dev set, object size inside its range (tasks):
+
+| Name | Tasks | v3 | Few-shot | Hint | Hint example |
+|---|---|---|---|---|---|
+| carrot | 8 | 8 | 8 | 8 | about 15 x 3 x 3 cm |
+| case | 10 | 6 | 6 | 6 | about 16 x 6 x 4 cm |
+| cellar | 10 | 4 | 10 | 8 | about 6 x 6 x 10 cm |
+| chopstick | 7 | 0 | 7 | 7 | about 24 x 0.5 x 0.5 cm |
+| fork | 10 | 3 | 9 | 10 | about 20 x 3 x 1 cm |
+| glass | 1 | 1 | 1 | 0 | about 7 x 7 x 25 cm |
+| lemon | 7 | 7 | 7 | 7 | about 8 x 5 x 5 cm |
+| remote | 10 | 10 | 10 | 10 | about 15 x 5 x 2 cm |
+| strawberry | 5 | 5 | 2 | 2 | about 3 x 2 x 2 cm |
+| toothbrush | 4 | 0 | 4 | 4 | about 18 x 1.5 x 1.5 cm |
+| toy | 10 | 9 | 10 | 1 | about 20 x 15 x 15 cm |
+
+- The hint is right exactly where v3 is wrong: fork 10 of 10, chopstick 7 of 7, toothbrush 4 of 4, cellar 8 of 10.
+- It is wrong where v3 is right: toy 1 of 10 (it says 20 x 15 x 15 cm), and on the second dev set battery 0 of 5
+  and cutter 0 of 5.
+- On training names the hint is inside the range for only 59.3 percent. Many misses are toy animals read as
+  real ones (elephant "600 x 250 x 300 cm", moose, dog, flamingo) and food or small parts.
+- So a model trained with hints would see a wrong hint beside a right answer in about 4 of 10 rows. Whether it
+  learns to use the good ones and ignore the bad ones is what a v4 run would test.
+- Built, not run: `scenespec/build_training_set_v4.py` (adds the hint line to every prompt) and `--two_pass` in
+  `scenespec/eval.py` (hint with the adapter off, answer with it on). The one-pass mode is unchanged.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

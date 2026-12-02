@@ -1,0 +1,12506 @@
+{
+ "sets": {
+  "unseen": {
+   "hints": 157,
+   "readable": 156,
+   "inside": 122,
+   "percent_inside": 77.7,
+   "names": 26,
+   "names_with_every_hint_inside": 15,
+   "names_with_no_hint_inside": 3,
+   "per_extent_inside": {
+    "smallest": 138,
+    "middle": 136,
+    "largest": 141
+   }
+  },
+  "training": {
+   "hints": 150,
+   "readable": 150,
+   "inside": 89,
+   "percent_inside": 59.3,
+   "names": 146,
+   "names_with_every_hint_inside": 87,
+   "names_with_no_hint_inside": 59,
+   "per_extent_inside": {
+    "smallest": 115,
+    "middle": 117,
+    "largest": 121
+   }
+  }
+ },
+ "by_name": {
+  "training:adapter": {
+   "hints": 2,
+   "readable": 2,
+   "inside": 2,
+   "percent_inside": 100.0,
+   "example": "about 5 x 3 x 2 cm",
+   "reference": [
+    [
+     0.01,
+     0.025,
+     0.045
+    ],
+    [
+     0.05,
+     0.07,
+     0.16
+    ]
+   ]
+  },
+  "training:almond": {
+   "hints": 2,
+   "readable": 2,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 1.5 x 1.0 x 1.0 cm",
+   "reference": [
+    [
+     0.006,
+     0.01,
+     0.018
+    ],
+    [
+     0.016,
+     0.022,
+     0.036
+    ]
+   ]
+  },
+  "training:animal": {
+   "hints": 2,
+   "readable": 2,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 25 x 15 x 15 cm",
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.05
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  "training:apple": {
+   "hints": 2,
+   "readable": 2,
+   "inside": 2,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 7 cm",
+   "reference": [
+    [
+     0.055,
+     0.06,
+     0.06
+    ],
+    [
+     0.08,
+     0.085,
+     0.085
+    ]
+   ]
+  },
+  "training:apricot": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 4 x 4 x 4 cm",
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.035
+    ],
+    [
+     0.055,
+     0.055,
+     0.06
+    ]
+   ]
+  },
+  "training:asparagus": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 30 x 2 x 2 cm",
+   "reference": [
+    [
+     0.006,
+     0.006,
+     0.15
+    ],
+    [
+     0.024,
+     0.024,
+     0.25
+    ]
+   ]
+  },
+  "training:atomizer": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 5 x 5 x 12 cm",
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.075
+    ],
+    [
+     0.04,
+     0.06,
+     0.14
+    ]
+   ]
+  },
+  "training:banana": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 18 x 4 x 4 cm",
+   "reference": [
+    [
+     0.028,
+     0.03,
+     0.12
+    ],
+    [
+     0.042,
+     0.07,
+     0.22
+    ]
+   ]
+  },
+  "training:bar": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 7 x 1 cm",
+   "reference": [
+    [
+     0.01,
+     0.025,
+     0.08
+    ],
+    [
+     0.035,
+     0.065,
+     0.16
+    ]
+   ]
+  },
+  "training:barrette": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 8 x 3 x 1 cm",
+   "reference": [
+    [
+     0.005,
+     0.008,
+     0.04
+    ],
+    [
+     0.025,
+     0.04,
+     0.105
+    ]
+   ]
+  },
+  "training:beeper": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 5 x 5 x 5 cm",
+   "reference": [
+    [
+     0.01,
+     0.04,
+     0.06
+    ],
+    [
+     0.022,
+     0.058,
+     0.105
+    ]
+   ]
+  },
+  "training:blackberry": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 1.5 x 1.0 x 1.0 cm",
+   "reference": [
+    [
+     0.014,
+     0.015,
+     0.018
+    ],
+    [
+     0.025,
+     0.025,
+     0.04
+    ]
+   ]
+  },
+  "training:block": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 5 cm",
+   "reference": [
+    [
+     0.018,
+     0.025,
+     0.025
+    ],
+    [
+     0.05,
+     0.05,
+     0.08
+    ]
+   ]
+  },
+  "training:bobbin": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 5 x 5 x 3 cm",
+   "reference": [
+    [
+     0.008,
+     0.018,
+     0.018
+    ],
+    [
+     0.013,
+     0.026,
+     0.026
+    ]
+   ]
+  },
+  "training:bottle": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 6 x 6 x 22 cm",
+   "reference": [
+    [
+     0.03,
+     0.03,
+     0.1
+    ],
+    [
+     0.08,
+     0.08,
+     0.28
+    ]
+   ]
+  },
+  "training:brick": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 23 x 11 x 7 cm",
+   "reference": [
+    [
+     0.009,
+     0.015,
+     0.03
+    ],
+    [
+     0.05,
+     0.075,
+     0.1
+    ]
+   ]
+  },
+  "training:brownie": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 8 x 8 x 3 cm",
+   "reference": [
+    [
+     0.018,
+     0.04,
+     0.05
+    ],
+    [
+     0.04,
+     0.07,
+     0.09
+    ]
+   ]
+  },
+  "training:brush": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 30 x 5 x 2 cm",
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.12
+    ],
+    [
+     0.06,
+     0.08,
+     0.3
+    ]
+   ]
+  },
+  "training:bung": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 3 x 3 x 2 cm",
+   "reference": [
+    [
+     0.015,
+     0.015,
+     0.02
+    ],
+    [
+     0.05,
+     0.055,
+     0.06
+    ]
+   ]
+  },
+  "training:burger": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 12 x 12 x 7 cm",
+   "reference": [
+    [
+     0.035,
+     0.06,
+     0.06
+    ],
+    [
+     0.07,
+     0.11,
+     0.12
+    ]
+   ]
+  },
+  "training:burrito": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 5 x 5 cm",
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.12
+    ],
+    [
+     0.075,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  "training:calculator": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 8 x 2 cm",
+   "reference": [
+    [
+     0.007,
+     0.055,
+     0.095
+    ],
+    [
+     0.025,
+     0.1,
+     0.185
+    ]
+   ]
+  },
+  "training:camera": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 7 x 4 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.055,
+     0.095
+    ],
+    [
+     0.08,
+     0.11,
+     0.15
+    ]
+   ]
+  },
+  "training:can": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 6.5 x 6.5 x 12 cm",
+   "reference": [
+    [
+     0.035,
+     0.05,
+     0.08
+    ],
+    [
+     0.085,
+     0.085,
+     0.2
+    ]
+   ]
+  },
+  "training:candle": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 15 cm",
+   "reference": [
+    [
+     0.015,
+     0.02,
+     0.038
+    ],
+    [
+     0.08,
+     0.08,
+     0.26
+    ]
+   ]
+  },
+  "training:candy": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 2 x 2 x 2 cm",
+   "reference": [
+    [
+     0.01,
+     0.015,
+     0.02
+    ],
+    [
+     0.03,
+     0.065,
+     0.16
+    ]
+   ]
+  },
+  "training:capsule": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 3.7 x 3.7 x 3.7 cm",
+   "reference": [
+    [
+     0.025,
+     0.033,
+     0.035
+    ],
+    [
+     0.037,
+     0.042,
+     0.045
+    ]
+   ]
+  },
+  "training:car": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 10 x 5 x 4 cm",
+   "reference": [
+    [
+     0.022,
+     0.028,
+     0.065
+    ],
+    [
+     0.06,
+     0.07,
+     0.16
+    ]
+   ]
+  },
+  "training:cassette": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 6 x 5 x 1 cm",
+   "reference": [
+    [
+     0.01,
+     0.06,
+     0.1
+    ],
+    [
+     0.018,
+     0.07,
+     0.11
+    ]
+   ]
+  },
+  "training:charger": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 5 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.028
+    ],
+    [
+     0.035,
+     0.065,
+     0.13
+    ]
+   ]
+  },
+  "training:cherry": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 2 x 2 x 2 cm",
+   "reference": [
+    [
+     0.016,
+     0.017,
+     0.018
+    ],
+    [
+     0.028,
+     0.03,
+     0.032
+    ]
+   ]
+  },
+  "training:chocolate": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 10 x 5 x 2 cm",
+   "reference": [
+    [
+     0.007,
+     0.03,
+     0.08
+    ],
+    [
+     0.025,
+     0.08,
+     0.17
+    ]
+   ]
+  },
+  "training:cigarette": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 8.4 x 0.8 x 0.08 cm",
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.07
+    ],
+    [
+     0.009,
+     0.009,
+     0.1
+    ]
+   ]
+  },
+  "training:clementine": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 5 cm",
+   "reference": [
+    [
+     0.035,
+     0.043,
+     0.045
+    ],
+    [
+     0.06,
+     0.07,
+     0.075
+    ]
+   ]
+  },
+  "training:clip": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 3 x 1 x 1 cm",
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.025
+    ],
+    [
+     0.03,
+     0.05,
+     0.12
+    ]
+   ]
+  },
+  "training:clock": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 12 x 12 x 5 cm",
+   "reference": [
+    [
+     0.03,
+     0.06,
+     0.08
+    ],
+    [
+     0.07,
+     0.11,
+     0.13
+    ]
+   ]
+  },
+  "training:clothespin": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 6 x 1 x 1 cm",
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.055
+    ],
+    [
+     0.015,
+     0.022,
+     0.1
+    ]
+   ]
+  },
+  "training:coke": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 6.5 x 6.5 x 12 cm",
+   "reference": [
+    [
+     0.053,
+     0.053,
+     0.09
+    ],
+    [
+     0.07,
+     0.07,
+     0.24
+    ]
+   ]
+  },
+  "training:compass": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 2 cm",
+   "reference": [
+    [
+     0.008,
+     0.04,
+     0.045
+    ],
+    [
+     0.025,
+     0.07,
+     0.12
+    ]
+   ]
+  },
+  "training:cone": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 10 x 10 x 15 cm",
+   "reference": [
+    [
+     0.04,
+     0.04,
+     0.07
+    ],
+    [
+     0.08,
+     0.08,
+     0.18
+    ]
+   ]
+  },
+  "training:cookie": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 1 cm",
+   "reference": [
+    [
+     0.006,
+     0.045,
+     0.045
+    ],
+    [
+     0.018,
+     0.09,
+     0.102
+    ]
+   ]
+  },
+  "training:corkscrew": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 10 x 3 x 2 cm",
+   "reference": [
+    [
+     0.012,
+     0.02,
+     0.1
+    ],
+    [
+     0.045,
+     0.08,
+     0.2
+    ]
+   ]
+  },
+  "training:cube": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 5.7 x 5.7 x 5.7 cm",
+   "reference": [
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.05,
+     0.05,
+     0.05
+    ]
+   ]
+  },
+  "training:cup": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 8 x 8 x 12 cm",
+   "reference": [
+    [
+     0.055,
+     0.06,
+     0.065
+    ],
+    [
+     0.095,
+     0.095,
+     0.13
+    ]
+   ]
+  },
+  "training:cupcake": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 6 cm",
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.05
+    ],
+    [
+     0.075,
+     0.08,
+     0.08
+    ]
+   ]
+  },
+  "training:dinosaur": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 5 x 10 cm",
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.08
+    ],
+    [
+     0.1,
+     0.15,
+     0.3
+    ]
+   ]
+  },
+  "training:dog": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 45 x 25 x 30 cm",
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  "training:doll": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 25 x 10 x 10 cm",
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.09
+    ],
+    [
+     0.06,
+     0.1,
+     0.32
+    ]
+   ]
+  },
+  "training:dropper": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 3 x 3 cm",
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.06
+    ],
+    [
+     0.035,
+     0.035,
+     0.12
+    ]
+   ]
+  },
+  "training:duck": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 8 x 6 x 7 cm",
+   "reference": [
+    [
+     0.04,
+     0.045,
+     0.05
+    ],
+    [
+     0.075,
+     0.08,
+     0.1
+    ]
+   ]
+  },
+  "training:eclair": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 12 x 4 x 3 cm",
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.09
+    ],
+    [
+     0.05,
+     0.06,
+     0.16
+    ]
+   ]
+  },
+  "training:egg": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5.5 x 4.0 x 4.0 cm",
+   "reference": [
+    [
+     0.04,
+     0.04,
+     0.053
+    ],
+    [
+     0.048,
+     0.048,
+     0.065
+    ]
+   ]
+  },
+  "training:elephant": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 600 x 250 x 300 cm",
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.08
+    ],
+    [
+     0.1,
+     0.15,
+     0.28
+    ]
+   ]
+  },
+  "training:escargot": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 3 x 2 x 2 cm",
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.045,
+     0.09
+    ]
+   ]
+  },
+  "training:figurine": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 10 cm",
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.05
+    ],
+    [
+     0.07,
+     0.09,
+     0.2
+    ]
+   ]
+  },
+  "training:flamingo": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 40 x 15 x 10 cm",
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.1
+    ],
+    [
+     0.1,
+     0.15,
+     0.3
+    ]
+   ]
+  },
+  "training:flashlight": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 3 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.02,
+     0.09
+    ],
+    [
+     0.045,
+     0.045,
+     0.2
+    ]
+   ]
+  },
+  "training:floss": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 25 x 3 x 3 cm",
+   "reference": [
+    [
+     0.01,
+     0.035,
+     0.045
+    ],
+    [
+     0.022,
+     0.055,
+     0.08
+    ]
+   ]
+  },
+  "training:freshener": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 12 cm",
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.1
+    ],
+    [
+     0.08,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  "training:fry": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 6 x 1 x 1 cm",
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.04
+    ],
+    [
+     0.013,
+     0.013,
+     0.1
+    ]
+   ]
+  },
+  "training:fudge": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 15 x 5 cm",
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.03
+    ],
+    [
+     0.03,
+     0.05,
+     0.06
+    ]
+   ]
+  },
+  "training:funnel": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 15 x 10 cm",
+   "reference": [
+    [
+     0.05,
+     0.05,
+     0.06
+    ],
+    [
+     0.12,
+     0.12,
+     0.16
+    ]
+   ]
+  },
+  "training:ginger": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 8 x 5 x 5 cm",
+   "reference": [
+    [
+     0.02,
+     0.035,
+     0.06
+    ],
+    [
+     0.05,
+     0.085,
+     0.15
+    ]
+   ]
+  },
+  "training:glasses": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 15 x 10 cm",
+   "reference": [
+    [
+     0.03,
+     0.04,
+     0.13
+    ],
+    [
+     0.055,
+     0.06,
+     0.155
+    ]
+   ]
+  },
+  "training:glue": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 12 x 3 x 3 cm",
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.07
+    ],
+    [
+     0.04,
+     0.065,
+     0.17
+    ]
+   ]
+  },
+  "training:grape": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 1.5 x 1.5 x 1.5 cm",
+   "reference": [
+    [
+     0.014,
+     0.015,
+     0.02
+    ],
+    [
+     0.07,
+     0.08,
+     0.15
+    ]
+   ]
+  },
+  "training:hamburger": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 12 x 12 x 8 cm",
+   "reference": [
+    [
+     0.035,
+     0.06,
+     0.06
+    ],
+    [
+     0.07,
+     0.11,
+     0.12
+    ]
+   ]
+  },
+  "training:hammer": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 33 x 10 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.15
+    ],
+    [
+     0.04,
+     0.13,
+     0.3
+    ]
+   ]
+  },
+  "training:honey": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 10 x 10 x 15 cm",
+   "reference": [
+    [
+     0.045,
+     0.05,
+     0.08
+    ],
+    [
+     0.085,
+     0.09,
+     0.2
+    ]
+   ]
+  },
+  "training:inhaler": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 11 x 3 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.065
+    ],
+    [
+     0.035,
+     0.05,
+     0.1
+    ]
+   ]
+  },
+  "training:inkpad": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 12 x 10 x 1 cm",
+   "reference": [
+    [
+     0.012,
+     0.035,
+     0.035
+    ],
+    [
+     0.025,
+     0.07,
+     0.11
+    ]
+   ]
+  },
+  "training:ipod": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 11 x 6 x 1 cm",
+   "reference": [
+    [
+     0.005,
+     0.038,
+     0.075
+    ],
+    [
+     0.014,
+     0.065,
+     0.125
+    ]
+   ]
+  },
+  "training:jar": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 12 cm",
+   "reference": [
+    [
+     0.05,
+     0.055,
+     0.07
+    ],
+    [
+     0.1,
+     0.1,
+     0.18
+    ]
+   ]
+  },
+  "training:knife": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 20 x 3 x 2 cm",
+   "reference": [
+    [
+     0.005,
+     0.015,
+     0.15
+    ],
+    [
+     0.02,
+     0.045,
+     0.33
+    ]
+   ]
+  },
+  "training:ladle": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 30 x 8 x 5 cm",
+   "reference": [
+    [
+     0.04,
+     0.07,
+     0.25
+    ],
+    [
+     0.08,
+     0.1,
+     0.36
+    ]
+   ]
+  },
+  "training:lamb-chop": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 10 x 6 x 2 cm",
+   "reference": [
+    [
+     0.015,
+     0.05,
+     0.08
+    ],
+    [
+     0.035,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  "training:lego": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 2 x 2 x 1.2 cm",
+   "reference": [
+    [
+     0.008,
+     0.008,
+     0.015
+    ],
+    [
+     0.024,
+     0.033,
+     0.065
+    ]
+   ]
+  },
+  "training:lime": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 6 cm",
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.04
+    ],
+    [
+     0.055,
+     0.06,
+     0.07
+    ]
+   ]
+  },
+  "training:liner": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 4 cm",
+   "reference": [
+    [
+     0.025,
+     0.045,
+     0.045
+    ],
+    [
+     0.04,
+     0.075,
+     0.075
+    ]
+   ]
+  },
+  "training:lock": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 5 x 3 x 1 cm",
+   "reference": [
+    [
+     0.012,
+     0.03,
+     0.045
+    ],
+    [
+     0.035,
+     0.065,
+     0.11
+    ]
+   ]
+  },
+  "training:lollipop": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 12 x 2 x 2 cm",
+   "reference": [
+    [
+     0.008,
+     0.018,
+     0.07
+    ],
+    [
+     0.032,
+     0.055,
+     0.15
+    ]
+   ]
+  },
+  "training:magnet": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 4 x 2 x 1 cm",
+   "reference": [
+    [
+     0.005,
+     0.01,
+     0.02
+    ],
+    [
+     0.025,
+     0.06,
+     0.1
+    ]
+   ]
+  },
+  "training:marker": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 14 x 1 x 1 cm",
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.11
+    ],
+    [
+     0.02,
+     0.02,
+     0.15
+    ]
+   ]
+  },
+  "training:measure": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 5 x 5 cm",
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.055
+    ],
+    [
+     0.045,
+     0.08,
+     0.09
+    ]
+   ]
+  },
+  "training:moose": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 250 x 150 x 120 cm",
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  "training:mouse": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 12 x 6 x 4 cm",
+   "reference": [
+    [
+     0.028,
+     0.055,
+     0.09
+    ],
+    [
+     0.045,
+     0.075,
+     0.13
+    ]
+   ]
+  },
+  "training:muffin": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 8 x 8 x 6 cm",
+   "reference": [
+    [
+     0.04,
+     0.055,
+     0.055
+    ],
+    [
+     0.075,
+     0.085,
+     0.09
+    ]
+   ]
+  },
+  "training:mushroom": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 4 x 3 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.05,
+     0.06,
+     0.08
+    ]
+   ]
+  },
+  "training:nutcracker": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 4 x 3 cm",
+   "reference": [
+    [
+     0.01,
+     0.03,
+     0.13
+    ],
+    [
+     0.025,
+     0.06,
+     0.2
+    ]
+   ]
+  },
+  "training:oil": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 25 cm",
+   "reference": [
+    [
+     0.045,
+     0.05,
+     0.15
+    ],
+    [
+     0.09,
+     0.09,
+     0.3
+    ]
+   ]
+  },
+  "training:onion": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 7 cm",
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.05
+    ],
+    [
+     0.085,
+     0.1,
+     0.1
+    ]
+   ]
+  },
+  "training:opener": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 5 x 3 cm",
+   "reference": [
+    [
+     0.008,
+     0.03,
+     0.1
+    ],
+    [
+     0.05,
+     0.07,
+     0.22
+    ]
+   ]
+  },
+  "training:orange": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 7 cm",
+   "reference": [
+    [
+     0.05,
+     0.055,
+     0.055
+    ],
+    [
+     0.09,
+     0.09,
+     0.095
+    ]
+   ]
+  },
+  "training:pacifier": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 3 x 2 cm",
+   "reference": [
+    [
+     0.028,
+     0.035,
+     0.045
+    ],
+    [
+     0.05,
+     0.055,
+     0.07
+    ]
+   ]
+  },
+  "training:padlock": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 3 x 1.5 cm",
+   "reference": [
+    [
+     0.015,
+     0.03,
+     0.045
+    ],
+    [
+     0.032,
+     0.065,
+     0.1
+    ]
+   ]
+  },
+  "training:paperweight": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 10 x 10 x 10 cm",
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.05
+    ],
+    [
+     0.06,
+     0.09,
+     0.11
+    ]
+   ]
+  },
+  "training:peach": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 7 cm",
+   "reference": [
+    [
+     0.045,
+     0.05,
+     0.05
+    ],
+    [
+     0.075,
+     0.08,
+     0.085
+    ]
+   ]
+  },
+  "training:peeler": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 18 x 4 x 3 cm",
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.1
+    ],
+    [
+     0.025,
+     0.075,
+     0.2
+    ]
+   ]
+  },
+  "training:peg": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 1 x 1 cm",
+   "reference": [
+    [
+     0.008,
+     0.008,
+     0.03
+    ],
+    [
+     0.03,
+     0.03,
+     0.15
+    ]
+   ]
+  },
+  "training:pen": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 14 x 1 x 1 cm",
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.12
+    ],
+    [
+     0.013,
+     0.013,
+     0.16
+    ]
+   ]
+  },
+  "training:pencil": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 19 x 0.7 x 0.7 cm",
+   "reference": [
+    [
+     0.006,
+     0.006,
+     0.09
+    ],
+    [
+     0.009,
+     0.009,
+     0.195
+    ]
+   ]
+  },
+  "training:pepper": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 6 x 6 cm",
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.06
+    ],
+    [
+     0.1,
+     0.1,
+     0.14
+    ]
+   ]
+  },
+  "training:persimmon": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 7 x 7 cm",
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.05
+    ],
+    [
+     0.075,
+     0.085,
+     0.09
+    ]
+   ]
+  },
+  "training:phone": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 7 x 0.8 cm",
+   "reference": [
+    [
+     0.007,
+     0.064,
+     0.13
+    ],
+    [
+     0.013,
+     0.08,
+     0.17
+    ]
+   ]
+  },
+  "training:pickle": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 7 x 3 x 3 cm",
+   "reference": [
+    [
+     0.018,
+     0.02,
+     0.05
+    ],
+    [
+     0.045,
+     0.05,
+     0.13
+    ]
+   ]
+  },
+  "training:pinecone": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 3 x 3 cm",
+   "reference": [
+    [
+     0.03,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.075,
+     0.15
+    ]
+   ]
+  },
+  "training:plush": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 20 x 15 x 15 cm",
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  "training:pod": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 4.5 x 4.5 x 4.5 cm",
+   "reference": [
+    [
+     0.025,
+     0.033,
+     0.037
+    ],
+    [
+     0.05,
+     0.055,
+     0.063
+    ]
+   ]
+  },
+  "training:popsicle": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 10 x 2 x 2 cm",
+   "reference": [
+    [
+     0.015,
+     0.03,
+     0.1
+    ],
+    [
+     0.028,
+     0.05,
+     0.17
+    ]
+   ]
+  },
+  "training:prune": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 3 x 2 x 2 cm",
+   "reference": [
+    [
+     0.01,
+     0.018,
+     0.025
+    ],
+    [
+     0.022,
+     0.032,
+     0.045
+    ]
+   ]
+  },
+  "training:puncher": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 3 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.09
+    ],
+    [
+     0.065,
+     0.1,
+     0.16
+    ]
+   ]
+  },
+  "training:rabbit": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 20 x 10 x 10 cm",
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  "training:raspberry": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 1.5 x 1.5 x 1.5 cm",
+   "reference": [
+    [
+     0.012,
+     0.014,
+     0.015
+    ],
+    [
+     0.022,
+     0.024,
+     0.028
+    ]
+   ]
+  },
+  "training:rod": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 30 x 1 x 1 cm",
+   "reference": [
+    [
+     0.008,
+     0.008,
+     0.1
+    ],
+    [
+     0.025,
+     0.025,
+     0.3
+    ]
+   ]
+  },
+  "training:roller": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 5 x 5 cm",
+   "reference": [
+    [
+     0.04,
+     0.045,
+     0.12
+    ],
+    [
+     0.06,
+     0.065,
+     0.25
+    ]
+   ]
+  },
+  "training:salami": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 25 x 5 x 5 cm",
+   "reference": [
+    [
+     0.03,
+     0.03,
+     0.12
+    ],
+    [
+     0.08,
+     0.08,
+     0.3
+    ]
+   ]
+  },
+  "training:sausage": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 3 x 3 cm",
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.045,
+     0.2
+    ]
+   ]
+  },
+  "training:scissors": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 16 x 5 x 2 cm",
+   "reference": [
+    [
+     0.008,
+     0.05,
+     0.12
+    ],
+    [
+     0.016,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  "training:scourer": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 10 x 10 x 5 cm",
+   "reference": [
+    [
+     0.03,
+     0.06,
+     0.06
+    ],
+    [
+     0.06,
+     0.09,
+     0.1
+    ]
+   ]
+  },
+  "training:scraper": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 5 x 2 cm",
+   "reference": [
+    [
+     0.01,
+     0.035,
+     0.14
+    ],
+    [
+     0.03,
+     0.1,
+     0.28
+    ]
+   ]
+  },
+  "training:screwdriver": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 1.5 x 1.5 cm",
+   "reference": [
+    [
+     0.02,
+     0.02,
+     0.1
+    ],
+    [
+     0.038,
+     0.038,
+     0.27
+    ]
+   ]
+  },
+  "training:seashell": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 3 x 3 cm",
+   "reference": [
+    [
+     0.008,
+     0.02,
+     0.03
+    ],
+    [
+     0.04,
+     0.07,
+     0.1
+    ]
+   ]
+  },
+  "training:shaker": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 7 x 7 x 15 cm",
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.06
+    ],
+    [
+     0.06,
+     0.06,
+     0.16
+    ]
+   ]
+  },
+  "training:sharpener": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 3 x 2 x 1.5 cm",
+   "reference": [
+    [
+     0.01,
+     0.015,
+     0.024
+    ],
+    [
+     0.04,
+     0.045,
+     0.065
+    ]
+   ]
+  },
+  "training:spatula": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 30 x 7 x 1 cm",
+   "reference": [
+    [
+     0.01,
+     0.04,
+     0.2
+    ],
+    [
+     0.04,
+     0.1,
+     0.36
+    ]
+   ]
+  },
+  "training:spoon": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 21 x 3 x 1.5 cm",
+   "reference": [
+    [
+     0.008,
+     0.025,
+     0.13
+    ],
+    [
+     0.025,
+     0.06,
+     0.25
+    ]
+   ]
+  },
+  "training:stopper": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 3 x 3 x 2 cm",
+   "reference": [
+    [
+     0.015,
+     0.015,
+     0.025
+    ],
+    [
+     0.045,
+     0.05,
+     0.08
+    ]
+   ]
+  },
+  "training:straw": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 20 x 0.6 x 0.6 cm",
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.13
+    ],
+    [
+     0.012,
+     0.012,
+     0.26
+    ]
+   ]
+  },
+  "training:sushi": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.05,
+     0.075
+    ]
+   ]
+  },
+  "training:sweet": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 2 x 2 x 2 cm",
+   "reference": [
+    [
+     0.01,
+     0.015,
+     0.02
+    ],
+    [
+     0.03,
+     0.065,
+     0.16
+    ]
+   ]
+  },
+  "training:tachometer": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 6 x 6 x 4 cm",
+   "reference": [
+    [
+     0.03,
+     0.055,
+     0.12
+    ],
+    [
+     0.04,
+     0.075,
+     0.21
+    ]
+   ]
+  },
+  "training:taco": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 10 x 5 cm",
+   "reference": [
+    [
+     0.025,
+     0.05,
+     0.1
+    ],
+    [
+     0.06,
+     0.09,
+     0.17
+    ]
+   ]
+  },
+  "training:tape": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 5 x 5 x 5 cm",
+   "reference": [
+    [
+     0.012,
+     0.04,
+     0.04
+    ],
+    [
+     0.05,
+     0.13,
+     0.13
+    ]
+   ]
+  },
+  "training:thermometer": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 15 x 3 x 3 cm",
+   "reference": [
+    [
+     0.006,
+     0.01,
+     0.1
+    ],
+    [
+     0.025,
+     0.045,
+     0.2
+    ]
+   ]
+  },
+  "training:thimble": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 2 x 2 x 2.5 cm",
+   "reference": [
+    [
+     0.014,
+     0.015,
+     0.018
+    ],
+    [
+     0.022,
+     0.023,
+     0.03
+    ]
+   ]
+  },
+  "training:tiger": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 300 x 120 x 100 cm",
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  "training:timer": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 5 x 5 x 2 cm",
+   "reference": [
+    [
+     0.02,
+     0.055,
+     0.06
+    ],
+    [
+     0.07,
+     0.085,
+     0.09
+    ]
+   ]
+  },
+  "training:tomato": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 6 x 6 x 6 cm",
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.05
+    ],
+    [
+     0.075,
+     0.085,
+     0.085
+    ]
+   ]
+  },
+  "training:tong": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 20 x 5 x 1 cm",
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.18
+    ],
+    [
+     0.04,
+     0.06,
+     0.32
+    ]
+   ]
+  },
+  "training:tongs": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 20 x 5 x 1 cm",
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.18
+    ],
+    [
+     0.04,
+     0.06,
+     0.32
+    ]
+   ]
+  },
+  "training:torch": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 25 x 4 x 4 cm",
+   "reference": [
+    [
+     0.02,
+     0.02,
+     0.09
+    ],
+    [
+     0.045,
+     0.045,
+     0.2
+    ]
+   ]
+  },
+  "training:tube": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 15 x 2 x 2 cm",
+   "reference": [
+    [
+     0.01,
+     0.012,
+     0.075
+    ],
+    [
+     0.05,
+     0.06,
+     0.28
+    ]
+   ]
+  },
+  "training:webcam": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 6 x 4 x 4 cm",
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.055
+    ],
+    [
+     0.055,
+     0.075,
+     0.11
+    ]
+   ]
+  },
+  "training:whisk": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 30 x 7 x 7 cm",
+   "reference": [
+    [
+     0.03,
+     0.03,
+     0.18
+    ],
+    [
+     0.075,
+     0.075,
+     0.3
+    ]
+   ]
+  },
+  "training:whistle": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 10 x 3 x 2 cm",
+   "reference": [
+    [
+     0.015,
+     0.018,
+     0.04
+    ],
+    [
+     0.025,
+     0.03,
+     0.07
+    ]
+   ]
+  },
+  "training:wrench": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 1,
+   "percent_inside": 100.0,
+   "example": "about 20 x 5 x 1.5 cm",
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.12
+    ],
+    [
+     0.02,
+     0.07,
+     0.3
+    ]
+   ]
+  },
+  "unseen:avocado": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 12 x 7 x 7 cm",
+   "reference": [
+    [
+     0.05,
+     0.05,
+     0.07
+    ],
+    [
+     0.08,
+     0.085,
+     0.13
+    ]
+   ]
+  },
+  "unseen:battery": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 6.5 x 1.7 x 1.7 cm",
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.044
+    ],
+    [
+     0.035,
+     0.035,
+     0.062
+    ]
+   ]
+  },
+  "unseen:carrot": {
+   "hints": 8,
+   "readable": 8,
+   "inside": 8,
+   "percent_inside": 100.0,
+   "example": "about 15 x 3 x 3 cm",
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  "unseen:case": {
+   "hints": 10,
+   "readable": 10,
+   "inside": 6,
+   "percent_inside": 60.0,
+   "example": "about 16 x 6 x 4 cm",
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  "unseen:cellar": {
+   "hints": 10,
+   "readable": 9,
+   "inside": 8,
+   "percent_inside": 80.0,
+   "example": "about 6 x 6 x 10 cm",
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  "unseen:chopstick": {
+   "hints": 7,
+   "readable": 7,
+   "inside": 7,
+   "percent_inside": 100.0,
+   "example": "about 24 x 0.5 x 0.5 cm",
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.18
+    ],
+    [
+     0.008,
+     0.008,
+     0.27
+    ]
+   ]
+  },
+  "unseen:crayon": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 9 x 0.8 x 0.8 cm",
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.085
+    ],
+    [
+     0.014,
+     0.014,
+     0.12
+    ]
+   ]
+  },
+  "unseen:cutter": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 10 x 8 x 0.5 cm",
+   "reference": [
+    [
+     0.012,
+     0.05,
+     0.06
+    ],
+    [
+     0.03,
+     0.1,
+     0.13
+    ]
+   ]
+  },
+  "unseen:eggplant": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 20 x 8 x 8 cm",
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.1
+    ],
+    [
+     0.09,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  "unseen:eraser": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 5 x 2 x 1 cm",
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.035
+    ],
+    [
+     0.045,
+     0.065,
+     0.15
+    ]
+   ]
+  },
+  "unseen:fork": {
+   "hints": 10,
+   "readable": 10,
+   "inside": 10,
+   "percent_inside": 100.0,
+   "example": "about 20 x 3 x 1 cm",
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  "unseen:glass": {
+   "hints": 1,
+   "readable": 1,
+   "inside": 0,
+   "percent_inside": 0.0,
+   "example": "about 7 x 7 x 25 cm",
+   "reference": [
+    [
+     0.06,
+     0.06,
+     0.09
+    ],
+    [
+     0.09,
+     0.09,
+     0.16
+    ]
+   ]
+  },
+  "unseen:lemon": {
+   "hints": 7,
+   "readable": 7,
+   "inside": 7,
+   "percent_inside": 100.0,
+   "example": "about 8 x 5 x 5 cm",
+   "reference": [
+    [
+     0.045,
+     0.045,
+     0.055
+    ],
+    [
+     0.065,
+     0.065,
+     0.09
+    ]
+   ]
+  },
+  "unseen:lighter": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 2,
+   "percent_inside": 40.0,
+   "example": "about 8 x 2 x 1 cm",
+   "reference": [
+    [
+     0.01,
+     0.022,
+     0.055
+    ],
+    [
+     0.016,
+     0.04,
+     0.085
+    ]
+   ]
+  },
+  "unseen:marshmallow": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 3 x 3 x 3 cm",
+   "reference": [
+    [
+     0.022,
+     0.025,
+     0.025
+    ],
+    [
+     0.05,
+     0.05,
+     0.055
+    ]
+   ]
+  },
+  "unseen:microphone": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 15 x 5 x 5 cm",
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.14
+    ],
+    [
+     0.055,
+     0.055,
+     0.25
+    ]
+   ]
+  },
+  "unseen:milk": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 4,
+   "percent_inside": 80.0,
+   "example": "about 7 x 7 x 20 cm",
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.09
+    ],
+    [
+     0.095,
+     0.095,
+     0.26
+    ]
+   ]
+  },
+  "unseen:remote": {
+   "hints": 10,
+   "readable": 10,
+   "inside": 10,
+   "percent_inside": 100.0,
+   "example": "about 15 x 5 x 2 cm",
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  "unseen:soap": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 9 x 6 x 3 cm",
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.075
+    ],
+    [
+     0.04,
+     0.075,
+     0.105
+    ]
+   ]
+  },
+  "unseen:strawberry": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 2,
+   "percent_inside": 40.0,
+   "example": "about 3 x 2 x 2 cm",
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.045,
+     0.055
+    ]
+   ]
+  },
+  "unseen:syringe": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 4,
+   "percent_inside": 80.0,
+   "example": "about 15 x 1 x 1 cm",
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.07
+    ],
+    [
+     0.03,
+     0.04,
+     0.17
+    ]
+   ]
+  },
+  "unseen:teabag": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 6 x 5 x 1 cm",
+   "reference": [
+    [
+     0.005,
+     0.04,
+     0.055
+    ],
+    [
+     0.015,
+     0.07,
+     0.08
+    ]
+   ]
+  },
+  "unseen:toothbrush": {
+   "hints": 4,
+   "readable": 4,
+   "inside": 4,
+   "percent_inside": 100.0,
+   "example": "about 18 x 1.5 x 1.5 cm",
+   "reference": [
+    [
+     0.01,
+     0.012,
+     0.14
+    ],
+    [
+     0.02,
+     0.02,
+     0.205
+    ]
+   ]
+  },
+  "unseen:toothpaste": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 5,
+   "percent_inside": 100.0,
+   "example": "about 18 x 4 x 4 cm",
+   "reference": [
+    [
+     0.025,
+     0.035,
+     0.09
+    ],
+    [
+     0.045,
+     0.06,
+     0.21
+    ]
+   ]
+  },
+  "unseen:toy": {
+   "hints": 10,
+   "readable": 10,
+   "inside": 1,
+   "percent_inside": 10.0,
+   "example": "about 20 x 15 x 15 cm",
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  "unseen:zucchini": {
+   "hints": 5,
+   "readable": 5,
+   "inside": 4,
+   "percent_inside": 80.0,
+   "example": "about 10 x 3 x 3 cm",
+   "reference": [
+    [
+     0.025,
+     0.025,
+     0.12
+    ],
+    [
+     0.065,
+     0.065,
+     0.25
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "dev_v0_0000",
+   "set": "unseen",
+   "name": "toy",
+   "text": "pick up the white plush toy and put it in the pot",
+   "hint": "about 20 x 15 x 15 cm",
+   "read_m": [
+    0.15,
+    0.15,
+    0.2
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0001",
+   "set": "unseen",
+   "name": "toy",
+   "text": "pick up the pineapple plush toy and put it in the bowl",
+   "hint": "about 15 x 10 x 10 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0002",
+   "set": "unseen",
+   "name": "toy",
+   "text": "put the purple toy into the dish",
+   "hint": "about 10 x 10 x 10 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0003",
+   "set": "unseen",
+   "name": "toy",
+   "text": "place the toy in the silver pot",
+   "hint": "about 10 x 10 x 10 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0004",
+   "set": "unseen",
+   "name": "fork",
+   "text": "put the fork on the mat on the table",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0005",
+   "set": "unseen",
+   "name": "fork",
+   "text": "put the fork inside the red bowl",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0006",
+   "set": "unseen",
+   "name": "toy",
+   "text": "put the carrot plush toy on the pan",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0007",
+   "set": "unseen",
+   "name": "toy",
+   "text": "pick up the apple plush toy and put it in the pot",
+   "hint": "about 10 x 8 x 8 cm",
+   "read_m": [
+    0.08,
+    0.08,
+    0.1
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0008",
+   "set": "unseen",
+   "name": "toy",
+   "text": "put the plum plush toy on the tray",
+   "hint": "about 15 x 10 x 10 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0009",
+   "set": "unseen",
+   "name": "toy",
+   "text": "put a plush toy in the black pot",
+   "hint": "about 25 x 15 x 15 cm",
+   "read_m": [
+    0.15,
+    0.15,
+    0.25
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0010",
+   "set": "unseen",
+   "name": "fork",
+   "text": "put the fork in the bowl",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0011",
+   "set": "unseen",
+   "name": "toy",
+   "text": "put the purple toy in the white bowl",
+   "hint": "about 10 x 10 x 10 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0012",
+   "set": "unseen",
+   "name": "toy",
+   "text": "pick up the plush toy from the counter and put it on the orange plate",
+   "hint": "about 25 x 15 x 15 cm",
+   "read_m": [
+    0.15,
+    0.15,
+    0.25
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0013",
+   "set": "unseen",
+   "name": "carrot",
+   "text": "put the carrot on the silver pan",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0014",
+   "set": "unseen",
+   "name": "chopstick",
+   "text": "put the chopstick in the right blue bowl",
+   "hint": "about 24 x 0.5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.005,
+    0.24
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.18
+    ],
+    [
+     0.008,
+     0.008,
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0015",
+   "set": "unseen",
+   "name": "case",
+   "text": "pick up the black glasses case and put it in the blue box",
+   "hint": "about 16 x 6 x 4 cm",
+   "read_m": [
+    0.04,
+    0.06,
+    0.16
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0016",
+   "set": "unseen",
+   "name": "lemon",
+   "text": "put the toy lemon in the bowl",
+   "hint": "about 8 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.08
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.045,
+     0.055
+    ],
+    [
+     0.065,
+     0.065,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0017",
+   "set": "unseen",
+   "name": "remote",
+   "text": "put the remote in the green storage box",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0018",
+   "set": "unseen",
+   "name": "chopstick",
+   "text": "pick up the chopstick and put it in the transparent bowl",
+   "hint": "about 23 x 0.5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.005,
+    0.23
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.18
+    ],
+    [
+     0.008,
+     0.008,
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0019",
+   "set": "unseen",
+   "name": "fork",
+   "text": "pick one fork and put it in the black box",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0020",
+   "set": "unseen",
+   "name": "remote",
+   "text": "pick up the black remote and place it on the red bowl",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0021",
+   "set": "unseen",
+   "name": "remote",
+   "text": "pick up the black remote and put it on the gray oven mat",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0022",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "put the salt cellar in the red cup",
+   "hint": "about 6 x 6 x 10 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0023",
+   "set": "unseen",
+   "name": "case",
+   "text": "put the eyeglass case in the box",
+   "hint": "about 16 x 6 x 4 cm",
+   "read_m": [
+    0.04,
+    0.06,
+    0.16
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0024",
+   "set": "unseen",
+   "name": "chopstick",
+   "text": "pick the chopstick and put it in the bowl",
+   "hint": "about 24 x 0.5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.005,
+    0.24
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.18
+    ],
+    [
+     0.008,
+     0.008,
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0025",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "put the salt cellar in the pot",
+   "hint": "about 6 x 6 x 10 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0026",
+   "set": "unseen",
+   "name": "carrot",
+   "text": "put the carrot on the silver pot",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0027",
+   "set": "unseen",
+   "name": "remote",
+   "text": "remove the black remote from the top counter and put it in the wooden bowl",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0028",
+   "set": "unseen",
+   "name": "fork",
+   "text": "put the silver fork in the clear jug",
+   "hint": "about 21 x 3 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.03,
+    0.21
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0029",
+   "set": "unseen",
+   "name": "carrot",
+   "text": "put the carrot in the basket",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0030",
+   "set": "unseen",
+   "name": "fork",
+   "text": "put the fork in the coffee cup on the right",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0031",
+   "set": "unseen",
+   "name": "fork",
+   "text": "place the fork in the white bowl",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0032",
+   "set": "unseen",
+   "name": "strawberry",
+   "text": "put the strawberry into the green bowl",
+   "hint": "about 3 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.045,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0033",
+   "set": "unseen",
+   "name": "remote",
+   "text": "put the remote control in the basket",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0034",
+   "set": "unseen",
+   "name": "remote",
+   "text": "put the black remote in the green lunchbox",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0035",
+   "set": "unseen",
+   "name": "carrot",
+   "text": "pick the carrot and put it on the pan",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0036",
+   "set": "unseen",
+   "name": "fork",
+   "text": "put the fork in the glass cup",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0037",
+   "set": "unseen",
+   "name": "fork",
+   "text": "put the fork into the cup",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0038",
+   "set": "unseen",
+   "name": "lemon",
+   "text": "put the lemon in the bowl",
+   "hint": "about 6 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.045,
+     0.055
+    ],
+    [
+     0.065,
+     0.065,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0039",
+   "set": "unseen",
+   "name": "fork",
+   "text": "pick up the silver fork and put it in the green cup",
+   "hint": "about 20 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.15
+    ],
+    [
+     0.02,
+     0.03,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0040",
+   "set": "unseen",
+   "name": "remote",
+   "text": "put the black remote control on the grey book",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0041",
+   "set": "unseen",
+   "name": "strawberry",
+   "text": "put the plastic strawberry in the bowl",
+   "hint": "about 3 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.045,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0042",
+   "set": "unseen",
+   "name": "case",
+   "text": "put the black glasses case in the bowl",
+   "hint": "about 16 x 6 x 4 cm",
+   "read_m": [
+    0.04,
+    0.06,
+    0.16
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0043",
+   "set": "unseen",
+   "name": "case",
+   "text": "put the pillow case in the laundry basket",
+   "hint": "about 50 x 75 x 1 cm",
+   "read_m": [
+    0.01,
+    0.5,
+    0.75
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0044",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "put the salt cellar inside the white pot",
+   "hint": "about 6 x 6 x 10 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0045",
+   "set": "unseen",
+   "name": "lemon",
+   "text": "put the lemon in the box",
+   "hint": "about 6 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.045,
+     0.055
+    ],
+    [
+     0.065,
+     0.065,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0046",
+   "set": "unseen",
+   "name": "carrot",
+   "text": "take the toy carrot from the table and put it on the silver pan",
+   "hint": "about 10 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0047",
+   "set": "unseen",
+   "name": "toothbrush",
+   "text": "put the toothbrush inside the silver cup",
+   "hint": "about 18 x 1.5 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.015,
+    0.18
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.012,
+     0.14
+    ],
+    [
+     0.02,
+     0.02,
+     0.205
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0048",
+   "set": "unseen",
+   "name": "carrot",
+   "text": "put the carrot in the red bowl",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0049",
+   "set": "unseen",
+   "name": "remote",
+   "text": "pick up the remote from the table and place it on the tray on the right",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0050",
+   "set": "unseen",
+   "name": "chopstick",
+   "text": "pick up a chopstick from the right side of the countertop and place it inside the glass bowl on the left",
+   "hint": "about 24 x 0.5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.005,
+    0.24
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.18
+    ],
+    [
+     0.008,
+     0.008,
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0051",
+   "set": "unseen",
+   "name": "remote",
+   "text": "put the black remote in the red cup",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0052",
+   "set": "unseen",
+   "name": "chopstick",
+   "text": "pick up the chopstick and place it in the white paper bowl",
+   "hint": "about 23 x 0.5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.005,
+    0.23
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.18
+    ],
+    [
+     0.008,
+     0.008,
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0053",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "pick up the salt cellar and put it in the bowl",
+   "hint": "about 6 x 6 x 10 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0054",
+   "set": "unseen",
+   "name": "strawberry",
+   "text": "put the toy strawberry in the bowl",
+   "hint": "about 4 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.04
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.045,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0055",
+   "set": "unseen",
+   "name": "remote",
+   "text": "put the remote in the black cup",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.009,
+     0.035,
+     0.13
+    ],
+    [
+     0.03,
+     0.055,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0056",
+   "set": "unseen",
+   "name": "toothbrush",
+   "text": "put the toothbrush into the green cup",
+   "hint": "about 18 x 1.5 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.015,
+    0.18
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.012,
+     0.14
+    ],
+    [
+     0.02,
+     0.02,
+     0.205
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0057",
+   "set": "unseen",
+   "name": "case",
+   "text": "put the spectacle case in the box",
+   "hint": "about 16 x 6 x 4 cm",
+   "read_m": [
+    0.04,
+    0.06,
+    0.16
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0058",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "put the white salt cellar inside the clear cup",
+   "hint": "about 6 x 6 x 9 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0059",
+   "set": "unseen",
+   "name": "glass",
+   "text": "pick up the glass, then put it in the lunchbox",
+   "hint": "about 7 x 7 x 25 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.25
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.06,
+     0.06,
+     0.09
+    ],
+    [
+     0.09,
+     0.09,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0060",
+   "set": "unseen",
+   "name": "lemon",
+   "text": "put the lemon on the plate",
+   "hint": "about 6 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.045,
+     0.055
+    ],
+    [
+     0.065,
+     0.065,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0061",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "put the cellar in the silver bowl",
+   "hint": "A cellar is a room, not a portable object, so it has no fixed dimensions.",
+   "read_m": null,
+   "inside": null,
+   "all_inside": false,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0062",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "pick up the salt cellar from the table and put it in the silver pot",
+   "hint": "about 6 x 6 x 10 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0063",
+   "set": "unseen",
+   "name": "strawberry",
+   "text": "put the strawberry in the box",
+   "hint": "about 3 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.045,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0064",
+   "set": "unseen",
+   "name": "strawberry",
+   "text": "put the strawberry in the purple bowl",
+   "hint": "about 3 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.045,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0065",
+   "set": "unseen",
+   "name": "carrot",
+   "text": "put the carrot inside the silver pot",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0066",
+   "set": "unseen",
+   "name": "toothbrush",
+   "text": "pick the toothbrush and put it in the cup",
+   "hint": "about 18 x 1.5 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.015,
+    0.18
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.012,
+     0.14
+    ],
+    [
+     0.02,
+     0.02,
+     0.205
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0067",
+   "set": "unseen",
+   "name": "case",
+   "text": "put the earphone case on the blue-lidded container",
+   "hint": "about 6 x 4.5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.045,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0068",
+   "set": "unseen",
+   "name": "chopstick",
+   "text": "put the chopstick in the left cup",
+   "hint": "about 24 x 0.5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.005,
+    0.24
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.18
+    ],
+    [
+     0.008,
+     0.008,
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0069",
+   "set": "unseen",
+   "name": "carrot",
+   "text": "put the toy carrot on the red plate",
+   "hint": "about 10 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.04,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0070",
+   "set": "unseen",
+   "name": "case",
+   "text": "put the eyeglasses case on top of the bottle",
+   "hint": "about 15 x 5 x 3 cm",
+   "read_m": [
+    0.03,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0071",
+   "set": "unseen",
+   "name": "case",
+   "text": "put the white pillow case onto the basket",
+   "hint": "about 50 x 75 x 1 cm",
+   "read_m": [
+    0.01,
+    0.5,
+    0.75
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0072",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "pick up the salt cellar from the table and put it in the white bowl",
+   "hint": "about 6 x 6 x 10 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0073",
+   "set": "unseen",
+   "name": "case",
+   "text": "pick up the glasses case and put it in the cardboard box",
+   "hint": "about 16 x 6 x 4 cm",
+   "read_m": [
+    0.04,
+    0.06,
+    0.16
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0074",
+   "set": "unseen",
+   "name": "case",
+   "text": "put the white case on top of the jar",
+   "hint": "about 15 x 10 x 5 cm",
+   "read_m": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.13
+    ],
+    [
+     0.06,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0075",
+   "set": "unseen",
+   "name": "lemon",
+   "text": "pick up the yellow toy lemon from the table and put it in the green bowl",
+   "hint": "about 8 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.08
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.045,
+     0.055
+    ],
+    [
+     0.065,
+     0.065,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0076",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "put the salt cellar in the silver bowl",
+   "hint": "about 6 x 6 x 10 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0077",
+   "set": "unseen",
+   "name": "chopstick",
+   "text": "put the chopstick in the silver cup",
+   "hint": "about 23 x 0.5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.005,
+    0.23
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.18
+    ],
+    [
+     0.008,
+     0.008,
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0078",
+   "set": "unseen",
+   "name": "lemon",
+   "text": "put the lemon in the green bowl",
+   "hint": "about 6 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.045,
+     0.055
+    ],
+    [
+     0.065,
+     0.065,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0079",
+   "set": "unseen",
+   "name": "cellar",
+   "text": "put the salt cellar in the brown box",
+   "hint": "about 8 x 8 x 10 cm",
+   "read_m": [
+    0.08,
+    0.08,
+    0.1
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.05
+    ],
+    [
+     0.07,
+     0.08,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0080",
+   "set": "unseen",
+   "name": "toothbrush",
+   "text": "put the toothbrush in the metal cup",
+   "hint": "about 18 x 1.5 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.015,
+    0.18
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.012,
+     0.14
+    ],
+    [
+     0.02,
+     0.02,
+     0.205
+    ]
+   ]
+  },
+  {
+   "id": "dev_v0_0081",
+   "set": "unseen",
+   "name": "lemon",
+   "text": "pick up the yellow lemon and put it on the tray",
+   "hint": "about 6 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.045,
+     0.055
+    ],
+    [
+     0.065,
+     0.065,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_avocado_00",
+   "set": "unseen",
+   "name": "avocado",
+   "text": "place the avocado in the white cup",
+   "hint": "about 12 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.05,
+     0.05,
+     0.07
+    ],
+    [
+     0.08,
+     0.085,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_avocado_01",
+   "set": "unseen",
+   "name": "avocado",
+   "text": "put the avocado into the pen",
+   "hint": "about 12 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.05,
+     0.05,
+     0.07
+    ],
+    [
+     0.08,
+     0.085,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_avocado_02",
+   "set": "unseen",
+   "name": "avocado",
+   "text": "pick up the avocado and put it in the white basket",
+   "hint": "about 12 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.05,
+     0.05,
+     0.07
+    ],
+    [
+     0.08,
+     0.085,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_avocado_03",
+   "set": "unseen",
+   "name": "avocado",
+   "text": "put the avocado on the tray",
+   "hint": "about 12 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.05,
+     0.05,
+     0.07
+    ],
+    [
+     0.08,
+     0.085,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_avocado_04",
+   "set": "unseen",
+   "name": "avocado",
+   "text": "put the avocado inside the clear lunchbox on the right",
+   "hint": "about 12 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.05,
+     0.05,
+     0.07
+    ],
+    [
+     0.08,
+     0.085,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_battery_00",
+   "set": "unseen",
+   "name": "battery",
+   "text": "pick up the battery and place it inside the shoe box",
+   "hint": "about 6.5 x 1.7 x 1.7 cm",
+   "read_m": [
+    0.017,
+    0.017,
+    0.065
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.044
+    ],
+    [
+     0.035,
+     0.035,
+     0.062
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_battery_01",
+   "set": "unseen",
+   "name": "battery",
+   "text": "put the battery on top of the black bin",
+   "hint": "about 6.5 x 1.7 x 1.7 cm",
+   "read_m": [
+    0.017,
+    0.017,
+    0.065
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.044
+    ],
+    [
+     0.035,
+     0.035,
+     0.062
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_battery_02",
+   "set": "unseen",
+   "name": "battery",
+   "text": "put the battery inside the flask",
+   "hint": "about 6.5 x 1.7 x 1.7 cm",
+   "read_m": [
+    0.017,
+    0.017,
+    0.065
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.044
+    ],
+    [
+     0.035,
+     0.035,
+     0.062
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_battery_03",
+   "set": "unseen",
+   "name": "battery",
+   "text": "put the battery in the blue bowl",
+   "hint": "about 6.5 x 1.7 x 1.7 cm",
+   "read_m": [
+    0.017,
+    0.017,
+    0.065
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.044
+    ],
+    [
+     0.035,
+     0.035,
+     0.062
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_battery_04",
+   "set": "unseen",
+   "name": "battery",
+   "text": "put the battery on the container",
+   "hint": "about 6.5 x 1.7 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.017,
+    0.065
+   ],
+   "inside": [
+    false,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.044
+    ],
+    [
+     0.035,
+     0.035,
+     0.062
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_crayon_00",
+   "set": "unseen",
+   "name": "crayon",
+   "text": "put the crayon in the crayon box",
+   "hint": "about 9 x 0.8 x 0.8 cm",
+   "read_m": [
+    0.008,
+    0.008,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.085
+    ],
+    [
+     0.014,
+     0.014,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_crayon_01",
+   "set": "unseen",
+   "name": "crayon",
+   "text": "place the crayon inside the clear cup",
+   "hint": "about 9 x 0.8 x 0.8 cm",
+   "read_m": [
+    0.008,
+    0.008,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.085
+    ],
+    [
+     0.014,
+     0.014,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_crayon_02",
+   "set": "unseen",
+   "name": "crayon",
+   "text": "put the green crayon in the box",
+   "hint": "about 9 x 0.8 x 0.8 cm",
+   "read_m": [
+    0.008,
+    0.008,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.085
+    ],
+    [
+     0.014,
+     0.014,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_crayon_03",
+   "set": "unseen",
+   "name": "crayon",
+   "text": "put the crayon inside the silver pot",
+   "hint": "about 9 x 0.8 x 0.8 cm",
+   "read_m": [
+    0.008,
+    0.008,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.085
+    ],
+    [
+     0.014,
+     0.014,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_crayon_04",
+   "set": "unseen",
+   "name": "crayon",
+   "text": "put the crayon into the box",
+   "hint": "about 9 x 0.8 x 0.8 cm",
+   "read_m": [
+    0.008,
+    0.008,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.085
+    ],
+    [
+     0.014,
+     0.014,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_cutter_00",
+   "set": "unseen",
+   "name": "cutter",
+   "text": "pick up the heart shaped cookie cutter and put it in the clear lunch box",
+   "hint": "about 10 x 8 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.08,
+    0.1
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.012,
+     0.05,
+     0.06
+    ],
+    [
+     0.03,
+     0.1,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_cutter_01",
+   "set": "unseen",
+   "name": "cutter",
+   "text": "pick up the cookie cutter on the counter and put it on the gray basket on the left",
+   "hint": "about 10 x 10 x 1 cm",
+   "read_m": [
+    0.01,
+    0.1,
+    0.1
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.012,
+     0.05,
+     0.06
+    ],
+    [
+     0.03,
+     0.1,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_cutter_02",
+   "set": "unseen",
+   "name": "cutter",
+   "text": "put the cookie cutter into the cup",
+   "hint": "about 10 x 10 x 1 cm",
+   "read_m": [
+    0.01,
+    0.1,
+    0.1
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.012,
+     0.05,
+     0.06
+    ],
+    [
+     0.03,
+     0.1,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_cutter_03",
+   "set": "unseen",
+   "name": "cutter",
+   "text": "put one cutter on the wooden tray",
+   "hint": "about 15 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.012,
+     0.05,
+     0.06
+    ],
+    [
+     0.03,
+     0.1,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_cutter_04",
+   "set": "unseen",
+   "name": "cutter",
+   "text": "put the cookie cutter on the black box on the table",
+   "hint": "about 10 x 10 x 15 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.15
+   ],
+   "inside": [
+    false,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.012,
+     0.05,
+     0.06
+    ],
+    [
+     0.03,
+     0.1,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eggplant_00",
+   "set": "unseen",
+   "name": "eggplant",
+   "text": "pick up the eggplant on the counter and put it on the gray basket on the left",
+   "hint": "about 20 x 8 x 8 cm",
+   "read_m": [
+    0.08,
+    0.08,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.1
+    ],
+    [
+     0.09,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eggplant_01",
+   "set": "unseen",
+   "name": "eggplant",
+   "text": "put the eggplant inside the green block",
+   "hint": "about 20 x 8 x 8 cm",
+   "read_m": [
+    0.08,
+    0.08,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.1
+    ],
+    [
+     0.09,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eggplant_02",
+   "set": "unseen",
+   "name": "eggplant",
+   "text": "put the eggplant inside the silver pot",
+   "hint": "about 15 x 8 x 8 cm",
+   "read_m": [
+    0.08,
+    0.08,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.1
+    ],
+    [
+     0.09,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eggplant_03",
+   "set": "unseen",
+   "name": "eggplant",
+   "text": "put the eggplant on the green block",
+   "hint": "about 20 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.1
+    ],
+    [
+     0.09,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eggplant_04",
+   "set": "unseen",
+   "name": "eggplant",
+   "text": "put the eggplant on the lunchbox",
+   "hint": "about 20 x 8 x 8 cm",
+   "read_m": [
+    0.08,
+    0.08,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.1
+    ],
+    [
+     0.09,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eraser_00",
+   "set": "unseen",
+   "name": "eraser",
+   "text": "put the eraser inside the box",
+   "hint": "about 5 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.035
+    ],
+    [
+     0.045,
+     0.065,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eraser_01",
+   "set": "unseen",
+   "name": "eraser",
+   "text": "put one eraser inside the tray",
+   "hint": "about 5 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.035
+    ],
+    [
+     0.045,
+     0.065,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eraser_02",
+   "set": "unseen",
+   "name": "eraser",
+   "text": "put the eraser in the pan",
+   "hint": "about 5 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.035
+    ],
+    [
+     0.045,
+     0.065,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eraser_03",
+   "set": "unseen",
+   "name": "eraser",
+   "text": "put the eraser on the white box",
+   "hint": "about 5 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.035
+    ],
+    [
+     0.045,
+     0.065,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_eraser_04",
+   "set": "unseen",
+   "name": "eraser",
+   "text": "pick the eraser and put it on the plate",
+   "hint": "about 5 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.035
+    ],
+    [
+     0.045,
+     0.065,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_lighter_00",
+   "set": "unseen",
+   "name": "lighter",
+   "text": "put the lighter on top of the black bin",
+   "hint": "about 8 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.08
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.022,
+     0.055
+    ],
+    [
+     0.016,
+     0.04,
+     0.085
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_lighter_01",
+   "set": "unseen",
+   "name": "lighter",
+   "text": "put the lighter in the cream colored plate",
+   "hint": "about 8 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.08
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.022,
+     0.055
+    ],
+    [
+     0.016,
+     0.04,
+     0.085
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_lighter_02",
+   "set": "unseen",
+   "name": "lighter",
+   "text": "place the lighter inside the jar",
+   "hint": "about 8 x 2.5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.025,
+    0.08
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.022,
+     0.055
+    ],
+    [
+     0.016,
+     0.04,
+     0.085
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_lighter_03",
+   "set": "unseen",
+   "name": "lighter",
+   "text": "put the lighter into the pen",
+   "hint": "about 8 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.08
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.022,
+     0.055
+    ],
+    [
+     0.016,
+     0.04,
+     0.085
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_lighter_04",
+   "set": "unseen",
+   "name": "lighter",
+   "text": "put the lighter in the brown bowl",
+   "hint": "about 8 x 2.5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.025,
+    0.08
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.022,
+     0.055
+    ],
+    [
+     0.016,
+     0.04,
+     0.085
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_marshmallow_00",
+   "set": "unseen",
+   "name": "marshmallow",
+   "text": "put the marshmallow inside the flask",
+   "hint": "about 3 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.022,
+     0.025,
+     0.025
+    ],
+    [
+     0.05,
+     0.05,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_marshmallow_01",
+   "set": "unseen",
+   "name": "marshmallow",
+   "text": "put the marshmallow on top of the tennis ball",
+   "hint": "about 3 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.022,
+     0.025,
+     0.025
+    ],
+    [
+     0.05,
+     0.05,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_marshmallow_02",
+   "set": "unseen",
+   "name": "marshmallow",
+   "text": "put the marshmallow on the calculator",
+   "hint": "about 3 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.022,
+     0.025,
+     0.025
+    ],
+    [
+     0.05,
+     0.05,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_marshmallow_03",
+   "set": "unseen",
+   "name": "marshmallow",
+   "text": "put the marshmallow on the container",
+   "hint": "about 3 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.022,
+     0.025,
+     0.025
+    ],
+    [
+     0.05,
+     0.05,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_marshmallow_04",
+   "set": "unseen",
+   "name": "marshmallow",
+   "text": "put the marshmallow into the pen",
+   "hint": "about 3 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.022,
+     0.025,
+     0.025
+    ],
+    [
+     0.05,
+     0.05,
+     0.055
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_microphone_00",
+   "set": "unseen",
+   "name": "microphone",
+   "text": "put the microphone into the can",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.14
+    ],
+    [
+     0.055,
+     0.055,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_microphone_01",
+   "set": "unseen",
+   "name": "microphone",
+   "text": "put a microphone in the storage box",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.14
+    ],
+    [
+     0.055,
+     0.055,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_microphone_02",
+   "set": "unseen",
+   "name": "microphone",
+   "text": "put the microphone in the white bucket",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.14
+    ],
+    [
+     0.055,
+     0.055,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_microphone_03",
+   "set": "unseen",
+   "name": "microphone",
+   "text": "put the microphone on the tape",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.14
+    ],
+    [
+     0.055,
+     0.055,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_microphone_04",
+   "set": "unseen",
+   "name": "microphone",
+   "text": "put the microphone on the bottle",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.14
+    ],
+    [
+     0.055,
+     0.055,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_milk_00",
+   "set": "unseen",
+   "name": "milk",
+   "text": "put the milk on the lunchbox",
+   "hint": "about 7 x 7 x 20 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.09
+    ],
+    [
+     0.095,
+     0.095,
+     0.26
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_milk_01",
+   "set": "unseen",
+   "name": "milk",
+   "text": "put the milk in the clear cup",
+   "hint": "about 7 x 7 x 20 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.09
+    ],
+    [
+     0.095,
+     0.095,
+     0.26
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_milk_02",
+   "set": "unseen",
+   "name": "milk",
+   "text": "put the milk on the cylindrical block",
+   "hint": "about 7 x 7 x 20 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.09
+    ],
+    [
+     0.095,
+     0.095,
+     0.26
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_milk_03",
+   "set": "unseen",
+   "name": "milk",
+   "text": "put the milk in the crate",
+   "hint": "about 10 x 6 x 25 cm",
+   "read_m": [
+    0.06,
+    0.1,
+    0.25
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.09
+    ],
+    [
+     0.095,
+     0.095,
+     0.26
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_milk_04",
+   "set": "unseen",
+   "name": "milk",
+   "text": "put the milk in the kettle on the table",
+   "hint": "about 7 x 7 x 20 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.09
+    ],
+    [
+     0.095,
+     0.095,
+     0.26
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_soap_00",
+   "set": "unseen",
+   "name": "soap",
+   "text": "pick up the soap from the table and put it in the container",
+   "hint": "about 9 x 6 x 3 cm",
+   "read_m": [
+    0.03,
+    0.06,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.075
+    ],
+    [
+     0.04,
+     0.075,
+     0.105
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_soap_01",
+   "set": "unseen",
+   "name": "soap",
+   "text": "put the soap on top of the tennis ball",
+   "hint": "about 9 x 6 x 3 cm",
+   "read_m": [
+    0.03,
+    0.06,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.075
+    ],
+    [
+     0.04,
+     0.075,
+     0.105
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_soap_02",
+   "set": "unseen",
+   "name": "soap",
+   "text": "pick up the soap from the table and put it in the wooden tray",
+   "hint": "about 9 x 6 x 3 cm",
+   "read_m": [
+    0.03,
+    0.06,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.075
+    ],
+    [
+     0.04,
+     0.075,
+     0.105
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_soap_03",
+   "set": "unseen",
+   "name": "soap",
+   "text": "put the soap on top of the measuring cup",
+   "hint": "about 9 x 6 x 3 cm",
+   "read_m": [
+    0.03,
+    0.06,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.075
+    ],
+    [
+     0.04,
+     0.075,
+     0.105
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_soap_04",
+   "set": "unseen",
+   "name": "soap",
+   "text": "put the soap on the container",
+   "hint": "about 9 x 6 x 3 cm",
+   "read_m": [
+    0.03,
+    0.06,
+    0.09
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.075
+    ],
+    [
+     0.04,
+     0.075,
+     0.105
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_syringe_00",
+   "set": "unseen",
+   "name": "syringe",
+   "text": "put the syringe on the white plate",
+   "hint": "about 15 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.07
+    ],
+    [
+     0.03,
+     0.04,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_syringe_01",
+   "set": "unseen",
+   "name": "syringe",
+   "text": "put the syringe in the can",
+   "hint": "about 15 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.07
+    ],
+    [
+     0.03,
+     0.04,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_syringe_02",
+   "set": "unseen",
+   "name": "syringe",
+   "text": "pick up the syringe and put it in the orange plastic kettle",
+   "hint": "about 15 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.07
+    ],
+    [
+     0.03,
+     0.04,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_syringe_03",
+   "set": "unseen",
+   "name": "syringe",
+   "text": "put the syringe on the calculator",
+   "hint": "about 15 x 0.5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.005,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.07
+    ],
+    [
+     0.03,
+     0.04,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_syringe_04",
+   "set": "unseen",
+   "name": "syringe",
+   "text": "pick up the syringe and put it in the white basket",
+   "hint": "about 15 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.07
+    ],
+    [
+     0.03,
+     0.04,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_teabag_00",
+   "set": "unseen",
+   "name": "teabag",
+   "text": "pick up the teabag from the table and put it in the white mug",
+   "hint": "about 6 x 5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.05,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.04,
+     0.055
+    ],
+    [
+     0.015,
+     0.07,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_teabag_01",
+   "set": "unseen",
+   "name": "teabag",
+   "text": "put the teabag in the white cup",
+   "hint": "about 6 x 5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.05,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.04,
+     0.055
+    ],
+    [
+     0.015,
+     0.07,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_teabag_02",
+   "set": "unseen",
+   "name": "teabag",
+   "text": "put the teabag in the bin",
+   "hint": "about 6 x 5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.05,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.04,
+     0.055
+    ],
+    [
+     0.015,
+     0.07,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_teabag_03",
+   "set": "unseen",
+   "name": "teabag",
+   "text": "put the teabag in the mug",
+   "hint": "about 6 x 5 x 0.5 cm",
+   "read_m": [
+    0.005,
+    0.05,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.04,
+     0.055
+    ],
+    [
+     0.015,
+     0.07,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_teabag_04",
+   "set": "unseen",
+   "name": "teabag",
+   "text": "put the teabag inside the crate",
+   "hint": "about 6 x 5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.05,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.04,
+     0.055
+    ],
+    [
+     0.015,
+     0.07,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_toothpaste_00",
+   "set": "unseen",
+   "name": "toothpaste",
+   "text": "pick up the toothpaste and put it in the green cup",
+   "hint": "about 18 x 4 x 4 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.18
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.035,
+     0.09
+    ],
+    [
+     0.045,
+     0.06,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_toothpaste_01",
+   "set": "unseen",
+   "name": "toothpaste",
+   "text": "put the toothpaste in the metal cup",
+   "hint": "about 20 x 4 x 4 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.035,
+     0.09
+    ],
+    [
+     0.045,
+     0.06,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_toothpaste_02",
+   "set": "unseen",
+   "name": "toothpaste",
+   "text": "pick the toothpaste and put it in the cup",
+   "hint": "about 19 x 3.5 x 3.5 cm",
+   "read_m": [
+    0.035,
+    0.035,
+    0.19
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.035,
+     0.09
+    ],
+    [
+     0.045,
+     0.06,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_toothpaste_03",
+   "set": "unseen",
+   "name": "toothpaste",
+   "text": "pick up the toothpaste from the counter and put it in the container",
+   "hint": "about 18 x 4 x 4 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.18
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.035,
+     0.09
+    ],
+    [
+     0.045,
+     0.06,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_toothpaste_04",
+   "set": "unseen",
+   "name": "toothpaste",
+   "text": "put the toothpaste inside the silver cup",
+   "hint": "about 20 x 4 x 4 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.035,
+     0.09
+    ],
+    [
+     0.045,
+     0.06,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_zucchini_00",
+   "set": "unseen",
+   "name": "zucchini",
+   "text": "put the cut zucchini on the green plate",
+   "hint": "about 10 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.025,
+     0.025,
+     0.12
+    ],
+    [
+     0.065,
+     0.065,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_zucchini_01",
+   "set": "unseen",
+   "name": "zucchini",
+   "text": "put the zucchini inside the green block",
+   "hint": "about 20 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.025,
+     0.12
+    ],
+    [
+     0.065,
+     0.065,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_zucchini_02",
+   "set": "unseen",
+   "name": "zucchini",
+   "text": "put the zucchini in the white bucket",
+   "hint": "about 20 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.025,
+     0.12
+    ],
+    [
+     0.065,
+     0.065,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_zucchini_03",
+   "set": "unseen",
+   "name": "zucchini",
+   "text": "pick up the zucchini and put it on top of the kettle",
+   "hint": "about 20 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.025,
+     0.12
+    ],
+    [
+     0.065,
+     0.065,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "dev2_v0_zucchini_04",
+   "set": "unseen",
+   "name": "zucchini",
+   "text": "put the zucchini inside the green jar",
+   "hint": "about 20 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.025,
+     0.12
+    ],
+    [
+     0.065,
+     0.065,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_adapter_09",
+   "set": "training",
+   "name": "adapter",
+   "text": "put the adapter on the calculator",
+   "hint": "about 5 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.025,
+     0.045
+    ],
+    [
+     0.05,
+     0.07,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_almond_00",
+   "set": "training",
+   "name": "almond",
+   "text": "put the almond on top of the black bin",
+   "hint": "about 1.5 x 1.0 x 1.0 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.006,
+     0.01,
+     0.018
+    ],
+    [
+     0.016,
+     0.022,
+     0.036
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01750",
+   "set": "training",
+   "name": "animal",
+   "text": "put the stuffed animal in the black bowl",
+   "hint": "about 25 x 15 x 15 cm",
+   "read_m": [
+    0.15,
+    0.15,
+    0.25
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.05
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01497",
+   "set": "training",
+   "name": "apple",
+   "text": "put the plastic apple in the bowl",
+   "hint": "about 7 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.055,
+     0.06,
+     0.06
+    ],
+    [
+     0.08,
+     0.085,
+     0.085
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_apricot_06",
+   "set": "training",
+   "name": "apricot",
+   "text": "put the apricot inside the clear bottle",
+   "hint": "about 4 x 4 x 4 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.035
+    ],
+    [
+     0.055,
+     0.055,
+     0.06
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_asparagus_01",
+   "set": "training",
+   "name": "asparagus",
+   "text": "put the asparagus on top of the black bin",
+   "hint": "about 30 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.3
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.006,
+     0.006,
+     0.15
+    ],
+    [
+     0.024,
+     0.024,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_atomizer_02",
+   "set": "training",
+   "name": "atomizer",
+   "text": "put the atomizer inside the white bowl",
+   "hint": "about 5 x 5 x 12 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.12
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.075
+    ],
+    [
+     0.04,
+     0.06,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00757",
+   "set": "training",
+   "name": "banana",
+   "text": "put the banana in the basket",
+   "hint": "about 18 x 4 x 4 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.18
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.028,
+     0.03,
+     0.12
+    ],
+    [
+     0.042,
+     0.07,
+     0.22
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01007",
+   "set": "training",
+   "name": "bar",
+   "text": "put the chocolate bar inside the plastic bowl",
+   "hint": "about 15 x 7 x 1 cm",
+   "read_m": [
+    0.01,
+    0.07,
+    0.15
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.025,
+     0.08
+    ],
+    [
+     0.035,
+     0.065,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_barrette_07",
+   "set": "training",
+   "name": "barrette",
+   "text": "put the barrette in the kettle on the table",
+   "hint": "about 8 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.08
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.008,
+     0.04
+    ],
+    [
+     0.025,
+     0.04,
+     0.105
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_beeper_03",
+   "set": "training",
+   "name": "beeper",
+   "text": "place the beeper inside the blue box",
+   "hint": "about 5 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    false,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.04,
+     0.06
+    ],
+    [
+     0.022,
+     0.058,
+     0.105
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_blackberry_04",
+   "set": "training",
+   "name": "blackberry",
+   "text": "put the blackberry on the lunchbox on the right",
+   "hint": "about 1.5 x 1.0 x 1.0 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.014,
+     0.015,
+     0.018
+    ],
+    [
+     0.025,
+     0.025,
+     0.04
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00497",
+   "set": "training",
+   "name": "block",
+   "text": "pick up the yellow block from the table and put it in the silver pot",
+   "hint": "about 5 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.025,
+     0.025
+    ],
+    [
+     0.05,
+     0.05,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_bobbin_00",
+   "set": "training",
+   "name": "bobbin",
+   "text": "put the bobbin on the container",
+   "hint": "about 5 x 5 x 3 cm",
+   "read_m": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.008,
+     0.018,
+     0.018
+    ],
+    [
+     0.013,
+     0.026,
+     0.026
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01575",
+   "set": "training",
+   "name": "bottle",
+   "text": "put the red sauce bottle inside the light blue cup",
+   "hint": "about 6 x 6 x 22 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.22
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.03,
+     0.1
+    ],
+    [
+     0.08,
+     0.08,
+     0.28
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_brick_00",
+   "set": "training",
+   "name": "brick",
+   "text": "put the brick on top of the silver flask",
+   "hint": "about 23 x 11 x 7 cm",
+   "read_m": [
+    0.07,
+    0.11,
+    0.23
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.009,
+     0.015,
+     0.03
+    ],
+    [
+     0.05,
+     0.075,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_brownie_06",
+   "set": "training",
+   "name": "brownie",
+   "text": "pick up the brownie on the counter and put it on the gray basket on the left",
+   "hint": "about 8 x 8 x 3 cm",
+   "read_m": [
+    0.03,
+    0.08,
+    0.08
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.018,
+     0.04,
+     0.05
+    ],
+    [
+     0.04,
+     0.07,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01799",
+   "set": "training",
+   "name": "brush",
+   "text": "put the white brush in the black cup",
+   "hint": "about 30 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.3
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.12
+    ],
+    [
+     0.06,
+     0.08,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_bung_05",
+   "set": "training",
+   "name": "bung",
+   "text": "put the bung on top of the bottle",
+   "hint": "about 3 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.015,
+     0.015,
+     0.02
+    ],
+    [
+     0.05,
+     0.055,
+     0.06
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_burger_05",
+   "set": "training",
+   "name": "burger",
+   "text": "put the burger on top of the tennis ball",
+   "hint": "about 12 x 12 x 7 cm",
+   "read_m": [
+    0.07,
+    0.12,
+    0.12
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.035,
+     0.06,
+     0.06
+    ],
+    [
+     0.07,
+     0.11,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_burrito_02",
+   "set": "training",
+   "name": "burrito",
+   "text": "put the burrito in the yellow cup",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.12
+    ],
+    [
+     0.075,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00967",
+   "set": "training",
+   "name": "calculator",
+   "text": "put the calculator into the pot",
+   "hint": "about 15 x 8 x 2 cm",
+   "read_m": [
+    0.02,
+    0.08,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.055,
+     0.095
+    ],
+    [
+     0.025,
+     0.1,
+     0.185
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_camera_07",
+   "set": "training",
+   "name": "camera",
+   "text": "throw the camera in the second bin",
+   "hint": "about 7 x 4 x 3 cm",
+   "read_m": [
+    0.03,
+    0.04,
+    0.07
+   ],
+   "inside": [
+    true,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.055,
+     0.095
+    ],
+    [
+     0.08,
+     0.11,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01315",
+   "set": "training",
+   "name": "can",
+   "text": "put the metal can onto the tray",
+   "hint": "about 6.5 x 6.5 x 12 cm",
+   "read_m": [
+    0.065,
+    0.065,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.035,
+     0.05,
+     0.08
+    ],
+    [
+     0.085,
+     0.085,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_candle_06",
+   "set": "training",
+   "name": "candle",
+   "text": "put the candle on the lunchbox on the right",
+   "hint": "about 7 x 7 x 15 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.015,
+     0.02,
+     0.038
+    ],
+    [
+     0.08,
+     0.08,
+     0.26
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00056",
+   "set": "training",
+   "name": "candy",
+   "text": "pick one candy on the table and put it in the basket",
+   "hint": "about 2 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.015,
+     0.02
+    ],
+    [
+     0.03,
+     0.065,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_capsule_01",
+   "set": "training",
+   "name": "capsule",
+   "text": "put the coffee capsule on the white plate on the left",
+   "hint": "about 3.7 x 3.7 x 3.7 cm",
+   "read_m": [
+    0.037000000000000005,
+    0.037000000000000005,
+    0.037000000000000005
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.025,
+     0.033,
+     0.035
+    ],
+    [
+     0.037,
+     0.042,
+     0.045
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00193",
+   "set": "training",
+   "name": "car",
+   "text": "pick up the blue car and put it in the green lunch box",
+   "hint": "about 10 x 5 x 4 cm",
+   "read_m": [
+    0.04,
+    0.05,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.022,
+     0.028,
+     0.065
+    ],
+    [
+     0.06,
+     0.07,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_cassette_03",
+   "set": "training",
+   "name": "cassette",
+   "text": "put the cassette on the calculator",
+   "hint": "about 6 x 5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.05,
+    0.06
+   ],
+   "inside": [
+    true,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.06,
+     0.1
+    ],
+    [
+     0.018,
+     0.07,
+     0.11
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_charger_02",
+   "set": "training",
+   "name": "charger",
+   "text": "put the charger in the metal cup",
+   "hint": "about 15 x 5 x 3 cm",
+   "read_m": [
+    0.03,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.028
+    ],
+    [
+     0.035,
+     0.065,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_cherry_01",
+   "set": "training",
+   "name": "cherry",
+   "text": "place a cherry on the purple mat",
+   "hint": "about 2 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.016,
+     0.017,
+     0.018
+    ],
+    [
+     0.028,
+     0.03,
+     0.032
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_chocolate_02",
+   "set": "training",
+   "name": "chocolate",
+   "text": "put the chocolate in the plate",
+   "hint": "about 10 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.03,
+     0.08
+    ],
+    [
+     0.025,
+     0.08,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_cigarette_06",
+   "set": "training",
+   "name": "cigarette",
+   "text": "lift the cigarette and put it in the pan",
+   "hint": "about 8.4 x 0.8 x 0.08 cm",
+   "read_m": [
+    0.0008,
+    0.008,
+    0.084
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.07
+    ],
+    [
+     0.009,
+     0.009,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_clementine_02",
+   "set": "training",
+   "name": "clementine",
+   "text": "put the clementine on top of the tennis ball",
+   "hint": "about 5 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.035,
+     0.043,
+     0.045
+    ],
+    [
+     0.06,
+     0.07,
+     0.075
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_clip_05",
+   "set": "training",
+   "name": "clip",
+   "text": "put the clip on the blue plate",
+   "hint": "about 3 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.03
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.025
+    ],
+    [
+     0.03,
+     0.05,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_clock_02",
+   "set": "training",
+   "name": "clock",
+   "text": "pick up the clock and put in the wooden tray",
+   "hint": "about 12 x 12 x 5 cm",
+   "read_m": [
+    0.05,
+    0.12,
+    0.12
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.03,
+     0.06,
+     0.08
+    ],
+    [
+     0.07,
+     0.11,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_clothespin_04",
+   "set": "training",
+   "name": "clothespin",
+   "text": "put the clothespin in the container on the left",
+   "hint": "about 6 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.055
+    ],
+    [
+     0.015,
+     0.022,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_coke_05",
+   "set": "training",
+   "name": "coke",
+   "text": "put the coke in the pan",
+   "hint": "about 6.5 x 6.5 x 12 cm",
+   "read_m": [
+    0.065,
+    0.065,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.053,
+     0.053,
+     0.09
+    ],
+    [
+     0.07,
+     0.07,
+     0.24
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_compass_05",
+   "set": "training",
+   "name": "compass",
+   "text": "put the compass in the grey basket on the right",
+   "hint": "about 5 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.04,
+     0.045
+    ],
+    [
+     0.025,
+     0.07,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_cone_08",
+   "set": "training",
+   "name": "cone",
+   "text": "put the cone in the white bucket",
+   "hint": "about 10 x 10 x 15 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.04,
+     0.04,
+     0.07
+    ],
+    [
+     0.08,
+     0.08,
+     0.18
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_cookie_00",
+   "set": "training",
+   "name": "cookie",
+   "text": "put a cookie inside the styrofoam container",
+   "hint": "about 5 x 5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.006,
+     0.045,
+     0.045
+    ],
+    [
+     0.018,
+     0.09,
+     0.102
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_corkscrew_03",
+   "set": "training",
+   "name": "corkscrew",
+   "text": "put the corkscrew on the container",
+   "hint": "about 10 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.012,
+     0.02,
+     0.1
+    ],
+    [
+     0.045,
+     0.08,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01675",
+   "set": "training",
+   "name": "cube",
+   "text": "put the small rubik's cube in the jar",
+   "hint": "about 5.7 x 5.7 x 5.7 cm",
+   "read_m": [
+    0.057,
+    0.057,
+    0.057
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.02,
+     0.02
+    ],
+    [
+     0.05,
+     0.05,
+     0.05
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00325",
+   "set": "training",
+   "name": "cup",
+   "text": "pick up the orange cup and place it in the black bowl",
+   "hint": "about 8 x 8 x 12 cm",
+   "read_m": [
+    0.08,
+    0.08,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.055,
+     0.06,
+     0.065
+    ],
+    [
+     0.095,
+     0.095,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_cupcake_01",
+   "set": "training",
+   "name": "cupcake",
+   "text": "put the cupcake in the pot",
+   "hint": "about 7 x 7 x 6 cm",
+   "read_m": [
+    0.06,
+    0.07,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.05
+    ],
+    [
+     0.075,
+     0.08,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_dinosaur_03",
+   "set": "training",
+   "name": "dinosaur",
+   "text": "put the dinosaur on the blue seal tape",
+   "hint": "about 15 x 5 x 10 cm",
+   "read_m": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.08
+    ],
+    [
+     0.1,
+     0.15,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_dog_03",
+   "set": "training",
+   "name": "dog",
+   "text": "put the dog on the tray",
+   "hint": "about 45 x 25 x 30 cm",
+   "read_m": [
+    0.25,
+    0.3,
+    0.45
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00951",
+   "set": "training",
+   "name": "doll",
+   "text": "put the brown doll in the blue storage box",
+   "hint": "about 25 x 10 x 10 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.25
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.09
+    ],
+    [
+     0.06,
+     0.1,
+     0.32
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_dropper_00",
+   "set": "training",
+   "name": "dropper",
+   "text": "put the dropper in the lunchbox",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.008,
+     0.01,
+     0.06
+    ],
+    [
+     0.035,
+     0.035,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01404",
+   "set": "training",
+   "name": "duck",
+   "text": "put the orange rubber duck inside the silver pot",
+   "hint": "about 8 x 6 x 7 cm",
+   "read_m": [
+    0.06,
+    0.07,
+    0.08
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.045,
+     0.05
+    ],
+    [
+     0.075,
+     0.08,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_eclair_06",
+   "set": "training",
+   "name": "eclair",
+   "text": "put the eclair inside the lunchbox on the right",
+   "hint": "about 12 x 4 x 3 cm",
+   "read_m": [
+    0.03,
+    0.04,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.09
+    ],
+    [
+     0.05,
+     0.06,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01060",
+   "set": "training",
+   "name": "egg",
+   "text": "put the egg in the small pot",
+   "hint": "about 5.5 x 4.0 x 4.0 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.055
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.04,
+     0.053
+    ],
+    [
+     0.048,
+     0.048,
+     0.065
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_elephant_02",
+   "set": "training",
+   "name": "elephant",
+   "text": "put the elephant in the pan",
+   "hint": "about 600 x 250 x 300 cm",
+   "read_m": [
+    2.5,
+    3.0,
+    6.0
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.08
+    ],
+    [
+     0.1,
+     0.15,
+     0.28
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_escargot_06",
+   "set": "training",
+   "name": "escargot",
+   "text": "put the escargot into the metal bin",
+   "hint": "about 3 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.045,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_figurine_08",
+   "set": "training",
+   "name": "figurine",
+   "text": "put the figurine on the pot",
+   "hint": "about 5 x 5 x 10 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.05
+    ],
+    [
+     0.07,
+     0.09,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_flamingo_09",
+   "set": "training",
+   "name": "flamingo",
+   "text": "put the flamingo on top of the tennis ball",
+   "hint": "about 40 x 15 x 10 cm",
+   "read_m": [
+    0.1,
+    0.15,
+    0.4
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.1
+    ],
+    [
+     0.1,
+     0.15,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_flashlight_04",
+   "set": "training",
+   "name": "flashlight",
+   "text": "put the flashlight on the pot",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.02,
+     0.09
+    ],
+    [
+     0.045,
+     0.045,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_floss_01",
+   "set": "training",
+   "name": "floss",
+   "text": "put the dental floss on top of the silver flask",
+   "hint": "about 25 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.25
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.035,
+     0.045
+    ],
+    [
+     0.022,
+     0.055,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_freshener_05",
+   "set": "training",
+   "name": "freshener",
+   "text": "put the freshener on the blue seal tape",
+   "hint": "about 5 x 5 x 12 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.1
+    ],
+    [
+     0.08,
+     0.09,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_fry_08",
+   "set": "training",
+   "name": "fry",
+   "text": "place the fry in the black bin",
+   "hint": "about 6 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.04
+    ],
+    [
+     0.013,
+     0.013,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_fudge_05",
+   "set": "training",
+   "name": "fudge",
+   "text": "pick up the fudge and put it in the bottle",
+   "hint": "about 15 x 15 x 5 cm",
+   "read_m": [
+    0.05,
+    0.15,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.03
+    ],
+    [
+     0.03,
+     0.05,
+     0.06
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_funnel_05",
+   "set": "training",
+   "name": "funnel",
+   "text": "pick up the funnel from the countertop and put it in the orange plate",
+   "hint": "about 15 x 15 x 10 cm",
+   "read_m": [
+    0.1,
+    0.15,
+    0.15
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.05,
+     0.05,
+     0.06
+    ],
+    [
+     0.12,
+     0.12,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_ginger_04",
+   "set": "training",
+   "name": "ginger",
+   "text": "place the ginger in the bowl",
+   "hint": "about 8 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.08
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.035,
+     0.06
+    ],
+    [
+     0.05,
+     0.085,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01069",
+   "set": "training",
+   "name": "glasses",
+   "text": "put the glasses on the tray",
+   "hint": "about 15 x 15 x 10 cm",
+   "read_m": [
+    0.1,
+    0.15,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.03,
+     0.04,
+     0.13
+    ],
+    [
+     0.055,
+     0.06,
+     0.155
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00617",
+   "set": "training",
+   "name": "glue",
+   "text": "place the paper glue in the mug",
+   "hint": "about 12 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.07
+    ],
+    [
+     0.04,
+     0.065,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_grape_05",
+   "set": "training",
+   "name": "grape",
+   "text": "put the grape inside the green block",
+   "hint": "about 1.5 x 1.5 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.014,
+     0.015,
+     0.02
+    ],
+    [
+     0.07,
+     0.08,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_hamburger_06",
+   "set": "training",
+   "name": "hamburger",
+   "text": "put the hamburger in the white bucket",
+   "hint": "about 12 x 12 x 8 cm",
+   "read_m": [
+    0.08,
+    0.12,
+    0.12
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.035,
+     0.06,
+     0.06
+    ],
+    [
+     0.07,
+     0.11,
+     0.12
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_hammer_04",
+   "set": "training",
+   "name": "hammer",
+   "text": "put the hammer on the green bottle",
+   "hint": "about 33 x 10 x 3 cm",
+   "read_m": [
+    0.03,
+    0.1,
+    0.33
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.15
+    ],
+    [
+     0.04,
+     0.13,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_honey_09",
+   "set": "training",
+   "name": "honey",
+   "text": "put the honey into the basket",
+   "hint": "about 10 x 10 x 15 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.045,
+     0.05,
+     0.08
+    ],
+    [
+     0.085,
+     0.09,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_inhaler_06",
+   "set": "training",
+   "name": "inhaler",
+   "text": "put the inhaler inside the flask",
+   "hint": "about 11 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.11
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.065
+    ],
+    [
+     0.035,
+     0.05,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_inkpad_02",
+   "set": "training",
+   "name": "inkpad",
+   "text": "put the inkpad on the wooden box",
+   "hint": "about 12 x 10 x 1 cm",
+   "read_m": [
+    0.01,
+    0.1,
+    0.12
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.012,
+     0.035,
+     0.035
+    ],
+    [
+     0.025,
+     0.07,
+     0.11
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_ipod_04",
+   "set": "training",
+   "name": "ipod",
+   "text": "put the iPod on the wooden board",
+   "hint": "about 11 x 6 x 1 cm",
+   "read_m": [
+    0.01,
+    0.06,
+    0.11
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.038,
+     0.075
+    ],
+    [
+     0.014,
+     0.065,
+     0.125
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01192",
+   "set": "training",
+   "name": "jar",
+   "text": "put the jar on the plate",
+   "hint": "about 7 x 7 x 12 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.05,
+     0.055,
+     0.07
+    ],
+    [
+     0.1,
+     0.1,
+     0.18
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_02011",
+   "set": "training",
+   "name": "knife",
+   "text": "take the yellow knife and put it in the blue box",
+   "hint": "about 20 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.015,
+     0.15
+    ],
+    [
+     0.02,
+     0.045,
+     0.33
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00779",
+   "set": "training",
+   "name": "ladle",
+   "text": "put the big soup ladle on the yellow chopping board",
+   "hint": "about 30 x 8 x 5 cm",
+   "read_m": [
+    0.05,
+    0.08,
+    0.3
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.07,
+     0.25
+    ],
+    [
+     0.08,
+     0.1,
+     0.36
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_lamb-chop_06",
+   "set": "training",
+   "name": "lamb-chop",
+   "text": "put the lamb-chop on the pot",
+   "hint": "about 10 x 6 x 2 cm",
+   "read_m": [
+    0.02,
+    0.06,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.015,
+     0.05,
+     0.08
+    ],
+    [
+     0.035,
+     0.09,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_lego_08",
+   "set": "training",
+   "name": "lego",
+   "text": "put the lego on top of the silver flask",
+   "hint": "about 2 x 2 x 1.2 cm",
+   "read_m": [
+    0.012,
+    0.02,
+    0.02
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.008,
+     0.015
+    ],
+    [
+     0.024,
+     0.033,
+     0.065
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_lime_08",
+   "set": "training",
+   "name": "lime",
+   "text": "put the lime on the blue seal tape",
+   "hint": "about 5 x 5 x 6 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.035,
+     0.04
+    ],
+    [
+     0.055,
+     0.06,
+     0.07
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_liner_02",
+   "set": "training",
+   "name": "liner",
+   "text": "put the cupcake liner on top of the green block",
+   "hint": "about 7 x 7 x 4 cm",
+   "read_m": [
+    0.04,
+    0.07,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.045,
+     0.045
+    ],
+    [
+     0.04,
+     0.075,
+     0.075
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_lock_01",
+   "set": "training",
+   "name": "lock",
+   "text": "put the lock on top of the silver flask",
+   "hint": "about 5 x 3 x 1 cm",
+   "read_m": [
+    0.01,
+    0.03,
+    0.05
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.012,
+     0.03,
+     0.045
+    ],
+    [
+     0.035,
+     0.065,
+     0.11
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_lollipop_02",
+   "set": "training",
+   "name": "lollipop",
+   "text": "put the lollipop into the plastic jar",
+   "hint": "about 12 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.018,
+     0.07
+    ],
+    [
+     0.032,
+     0.055,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_magnet_06",
+   "set": "training",
+   "name": "magnet",
+   "text": "pick up a magnet on the right and put it in the sugar jar",
+   "hint": "about 4 x 2 x 1 cm",
+   "read_m": [
+    0.01,
+    0.02,
+    0.04
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.01,
+     0.02
+    ],
+    [
+     0.025,
+     0.06,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00592",
+   "set": "training",
+   "name": "marker",
+   "text": "place the marker inside the pot",
+   "hint": "about 14 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.14
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.01,
+     0.11
+    ],
+    [
+     0.02,
+     0.02,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_measure_03",
+   "set": "training",
+   "name": "measure",
+   "text": "put the measure into the bin",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    false,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.055
+    ],
+    [
+     0.045,
+     0.08,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_moose_06",
+   "set": "training",
+   "name": "moose",
+   "text": "put the moose on the yellow plate",
+   "hint": "about 250 x 150 x 120 cm",
+   "read_m": [
+    1.2,
+    1.5,
+    2.5
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_mouse_07",
+   "set": "training",
+   "name": "mouse",
+   "text": "put the computer mouse on top of the silver flask",
+   "hint": "about 12 x 6 x 4 cm",
+   "read_m": [
+    0.04,
+    0.06,
+    0.12
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.028,
+     0.055,
+     0.09
+    ],
+    [
+     0.045,
+     0.075,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_muffin_01",
+   "set": "training",
+   "name": "muffin",
+   "text": "put the muffin on the clear container",
+   "hint": "about 8 x 8 x 6 cm",
+   "read_m": [
+    0.06,
+    0.08,
+    0.08
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.055,
+     0.055
+    ],
+    [
+     0.075,
+     0.085,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_mushroom_07",
+   "set": "training",
+   "name": "mushroom",
+   "text": "put the mushroom in the kettle on the table",
+   "hint": "about 4 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.04
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.05,
+     0.06,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_nutcracker_05",
+   "set": "training",
+   "name": "nutcracker",
+   "text": "pick up the nutcracker from the countertop and put it in the orange plate",
+   "hint": "about 15 x 4 x 3 cm",
+   "read_m": [
+    0.03,
+    0.04,
+    0.15
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.01,
+     0.03,
+     0.13
+    ],
+    [
+     0.025,
+     0.06,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_oil_06",
+   "set": "training",
+   "name": "oil",
+   "text": "put the oil on top of the wooden box",
+   "hint": "about 7 x 7 x 25 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.25
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.05,
+     0.15
+    ],
+    [
+     0.09,
+     0.09,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_onion_04",
+   "set": "training",
+   "name": "onion",
+   "text": "put the onion in the silver pot",
+   "hint": "about 7 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.05
+    ],
+    [
+     0.085,
+     0.1,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_opener_01",
+   "set": "training",
+   "name": "opener",
+   "text": "put the can opener in the white bucket",
+   "hint": "about 15 x 5 x 3 cm",
+   "read_m": [
+    0.03,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.03,
+     0.1
+    ],
+    [
+     0.05,
+     0.07,
+     0.22
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01357",
+   "set": "training",
+   "name": "orange",
+   "text": "put the orange in the box",
+   "hint": "about 7 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.05,
+     0.055,
+     0.055
+    ],
+    [
+     0.09,
+     0.09,
+     0.095
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_pacifier_03",
+   "set": "training",
+   "name": "pacifier",
+   "text": "put the pacifier inside the plastic container",
+   "hint": "about 15 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.028,
+     0.035,
+     0.045
+    ],
+    [
+     0.05,
+     0.055,
+     0.07
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_padlock_00",
+   "set": "training",
+   "name": "padlock",
+   "text": "put the padlock in the silver pot",
+   "hint": "about 5 x 3 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.03,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.015,
+     0.03,
+     0.045
+    ],
+    [
+     0.032,
+     0.065,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_paperweight_00",
+   "set": "training",
+   "name": "paperweight",
+   "text": "place the paperweight on the blue box",
+   "hint": "about 10 x 10 x 10 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.05,
+     0.05
+    ],
+    [
+     0.06,
+     0.09,
+     0.11
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_peach_06",
+   "set": "training",
+   "name": "peach",
+   "text": "put the peach inside the lunchbox",
+   "hint": "about 7 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.045,
+     0.05,
+     0.05
+    ],
+    [
+     0.075,
+     0.08,
+     0.085
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_peeler_05",
+   "set": "training",
+   "name": "peeler",
+   "text": "pick up the peeler and put it on top of the kettle",
+   "hint": "about 18 x 4 x 3 cm",
+   "read_m": [
+    0.03,
+    0.04,
+    0.18
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.008,
+     0.015,
+     0.1
+    ],
+    [
+     0.025,
+     0.075,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_peg_06",
+   "set": "training",
+   "name": "peg",
+   "text": "put the peg in the orange pan",
+   "hint": "about 5 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.008,
+     0.03
+    ],
+    [
+     0.03,
+     0.03,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00578",
+   "set": "training",
+   "name": "pen",
+   "text": "place the green pen inside the white mug",
+   "hint": "about 14 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.14
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.007,
+     0.12
+    ],
+    [
+     0.013,
+     0.013,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01929",
+   "set": "training",
+   "name": "pencil",
+   "text": "put the yellow pencil in the brown mug",
+   "hint": "about 19 x 0.7 x 0.7 cm",
+   "read_m": [
+    0.006999999999999999,
+    0.006999999999999999,
+    0.19
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.006,
+     0.006,
+     0.09
+    ],
+    [
+     0.009,
+     0.009,
+     0.195
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01394",
+   "set": "training",
+   "name": "pepper",
+   "text": "put the orange pepper on the silver pan",
+   "hint": "about 7 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.06
+    ],
+    [
+     0.1,
+     0.1,
+     0.14
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_persimmon_00",
+   "set": "training",
+   "name": "persimmon",
+   "text": "put the persimmon in the crate",
+   "hint": "about 7 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.05
+    ],
+    [
+     0.075,
+     0.085,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_phone_06",
+   "set": "training",
+   "name": "phone",
+   "text": "put the phone on the white board",
+   "hint": "about 15 x 7 x 0.8 cm",
+   "read_m": [
+    0.008,
+    0.07,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.007,
+     0.064,
+     0.13
+    ],
+    [
+     0.013,
+     0.08,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_pickle_07",
+   "set": "training",
+   "name": "pickle",
+   "text": "put the pickle on the tape",
+   "hint": "about 7 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.02,
+     0.05
+    ],
+    [
+     0.045,
+     0.05,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_pinecone_09",
+   "set": "training",
+   "name": "pinecone",
+   "text": "pick up the pinecone and place it on the box",
+   "hint": "about 5 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.03,
+     0.04
+    ],
+    [
+     0.07,
+     0.075,
+     0.15
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01519",
+   "set": "training",
+   "name": "plush",
+   "text": "put the purple plushie in the white bowl",
+   "hint": "about 20 x 15 x 15 cm",
+   "read_m": [
+    0.15,
+    0.15,
+    0.2
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01020",
+   "set": "training",
+   "name": "pod",
+   "text": "put the coffee pod in the black pot",
+   "hint": "about 4.5 x 4.5 x 4.5 cm",
+   "read_m": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.033,
+     0.037
+    ],
+    [
+     0.05,
+     0.055,
+     0.063
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_popsicle_07",
+   "set": "training",
+   "name": "popsicle",
+   "text": "put the popsicle on the kettle",
+   "hint": "about 10 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.1
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.015,
+     0.03,
+     0.1
+    ],
+    [
+     0.028,
+     0.05,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_prune_02",
+   "set": "training",
+   "name": "prune",
+   "text": "put the prune in the kettle on the table",
+   "hint": "about 3 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.018,
+     0.025
+    ],
+    [
+     0.022,
+     0.032,
+     0.045
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_puncher_01",
+   "set": "training",
+   "name": "puncher",
+   "text": "put the puncher on the pot",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.04,
+     0.09
+    ],
+    [
+     0.065,
+     0.1,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_rabbit_02",
+   "set": "training",
+   "name": "rabbit",
+   "text": "put the rabbit on the blue seal tape",
+   "hint": "about 20 x 10 x 10 cm",
+   "read_m": [
+    0.1,
+    0.1,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_raspberry_07",
+   "set": "training",
+   "name": "raspberry",
+   "text": "take the raspberry and place it on top of the clear storage jar",
+   "hint": "about 1.5 x 1.5 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.012,
+     0.014,
+     0.015
+    ],
+    [
+     0.022,
+     0.024,
+     0.028
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_rod_09",
+   "set": "training",
+   "name": "rod",
+   "text": "get the rod from the table and place it in the transparent cup",
+   "hint": "about 30 x 1 x 1 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.3
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.008,
+     0.1
+    ],
+    [
+     0.025,
+     0.025,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_roller_02",
+   "set": "training",
+   "name": "roller",
+   "text": "put the lint roller in the basket",
+   "hint": "about 15 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.045,
+     0.12
+    ],
+    [
+     0.06,
+     0.065,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_salami_04",
+   "set": "training",
+   "name": "salami",
+   "text": "put the salami on top of the silver flask",
+   "hint": "about 25 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.25
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.03,
+     0.12
+    ],
+    [
+     0.08,
+     0.08,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_sausage_03",
+   "set": "training",
+   "name": "sausage",
+   "text": "put the sausage on the white box",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.018,
+     0.018,
+     0.08
+    ],
+    [
+     0.04,
+     0.045,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01959",
+   "set": "training",
+   "name": "scissors",
+   "text": "remove the scissors from the desk and put it in the clear container on the right",
+   "hint": "about 16 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.16
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.008,
+     0.05,
+     0.12
+    ],
+    [
+     0.016,
+     0.09,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_scourer_00",
+   "set": "training",
+   "name": "scourer",
+   "text": "put the wire scourer in the pot",
+   "hint": "about 10 x 10 x 5 cm",
+   "read_m": [
+    0.05,
+    0.1,
+    0.1
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.03,
+     0.06,
+     0.06
+    ],
+    [
+     0.06,
+     0.09,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_scraper_03",
+   "set": "training",
+   "name": "scraper",
+   "text": "put the scraper inside the lunchbox",
+   "hint": "about 15 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.035,
+     0.14
+    ],
+    [
+     0.03,
+     0.1,
+     0.28
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00341",
+   "set": "training",
+   "name": "screwdriver",
+   "text": "pick up the orange screwdriver and put it in the black tray",
+   "hint": "about 15 x 1.5 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.015,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.02,
+     0.1
+    ],
+    [
+     0.038,
+     0.038,
+     0.27
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_seashell_05",
+   "set": "training",
+   "name": "seashell",
+   "text": "put one seashell in the green bowl",
+   "hint": "about 5 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.02,
+     0.03
+    ],
+    [
+     0.04,
+     0.07,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01629",
+   "set": "training",
+   "name": "shaker",
+   "text": "put the shaker in the silver pot",
+   "hint": "about 7 x 7 x 15 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.15
+   ],
+   "inside": [
+    false,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.035,
+     0.035,
+     0.06
+    ],
+    [
+     0.06,
+     0.06,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_sharpener_05",
+   "set": "training",
+   "name": "sharpener",
+   "text": "put the sharpener on the bin",
+   "hint": "about 3 x 2 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.02,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.015,
+     0.024
+    ],
+    [
+     0.04,
+     0.045,
+     0.065
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01944",
+   "set": "training",
+   "name": "spatula",
+   "text": "put the yellow spatula in the pot",
+   "hint": "about 30 x 7 x 1 cm",
+   "read_m": [
+    0.01,
+    0.07,
+    0.3
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.04,
+     0.2
+    ],
+    [
+     0.04,
+     0.1,
+     0.36
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01703",
+   "set": "training",
+   "name": "spoon",
+   "text": "put the spoon in the dishes tray",
+   "hint": "about 21 x 3 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.03,
+    0.21
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.008,
+     0.025,
+     0.13
+    ],
+    [
+     0.025,
+     0.06,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_stopper_01",
+   "set": "training",
+   "name": "stopper",
+   "text": "put the stopper inside the flask",
+   "hint": "about 3 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.015,
+     0.015,
+     0.025
+    ],
+    [
+     0.045,
+     0.05,
+     0.08
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00829",
+   "set": "training",
+   "name": "straw",
+   "text": "put the black straw in the coffee cup on the left",
+   "hint": "about 20 x 0.6 x 0.6 cm",
+   "read_m": [
+    0.006,
+    0.006,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.005,
+     0.13
+    ],
+    [
+     0.012,
+     0.012,
+     0.26
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_sushi_06",
+   "set": "training",
+   "name": "sushi",
+   "text": "put the sushi on the jar",
+   "hint": "about 5 x 5 x 3 cm",
+   "read_m": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.02,
+     0.025,
+     0.03
+    ],
+    [
+     0.04,
+     0.05,
+     0.075
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01753",
+   "set": "training",
+   "name": "sweet",
+   "text": "put the sweet on top of the second bottle to the right",
+   "hint": "about 2 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.015,
+     0.02
+    ],
+    [
+     0.03,
+     0.065,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_tachometer_04",
+   "set": "training",
+   "name": "tachometer",
+   "text": "place the tachometer in the silver pot",
+   "hint": "about 6 x 6 x 4 cm",
+   "read_m": [
+    0.04,
+    0.06,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.03,
+     0.055,
+     0.12
+    ],
+    [
+     0.04,
+     0.075,
+     0.21
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_taco_04",
+   "set": "training",
+   "name": "taco",
+   "text": "pick up the taco on the counter and put it on the gray basket on the left",
+   "hint": "about 15 x 10 x 5 cm",
+   "read_m": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "inside": [
+    true,
+    false,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.025,
+     0.05,
+     0.1
+    ],
+    [
+     0.06,
+     0.09,
+     0.17
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01921",
+   "set": "training",
+   "name": "tape",
+   "text": "put the yellow masking tape in the black bin",
+   "hint": "about 5 x 5 x 5 cm",
+   "read_m": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.012,
+     0.04,
+     0.04
+    ],
+    [
+     0.05,
+     0.13,
+     0.13
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_thermometer_03",
+   "set": "training",
+   "name": "thermometer",
+   "text": "put the thermometer on the tape",
+   "hint": "about 15 x 3 x 3 cm",
+   "read_m": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.006,
+     0.01,
+     0.1
+    ],
+    [
+     0.025,
+     0.045,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_thimble_02",
+   "set": "training",
+   "name": "thimble",
+   "text": "put the thimble on top of the tennis ball",
+   "hint": "about 2 x 2 x 2.5 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.025
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.014,
+     0.015,
+     0.018
+    ],
+    [
+     0.022,
+     0.023,
+     0.03
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_tiger_09",
+   "set": "training",
+   "name": "tiger",
+   "text": "put the tiger on the wooden board",
+   "hint": "about 300 x 120 x 100 cm",
+   "read_m": [
+    1.0,
+    1.2,
+    3.0
+   ],
+   "inside": [
+    false,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.04,
+     0.06,
+     0.1
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_timer_02",
+   "set": "training",
+   "name": "timer",
+   "text": "put the timer in the white bucket",
+   "hint": "about 5 x 5 x 2 cm",
+   "read_m": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "inside": [
+    true,
+    false,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.055,
+     0.06
+    ],
+    [
+     0.07,
+     0.085,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01767",
+   "set": "training",
+   "name": "tomato",
+   "text": "put the tomato inside the empty red bowl",
+   "hint": "about 6 x 6 x 6 cm",
+   "read_m": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.04,
+     0.05,
+     0.05
+    ],
+    [
+     0.075,
+     0.085,
+     0.085
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_tong_03",
+   "set": "training",
+   "name": "tong",
+   "text": "put the tong on the purple mat",
+   "hint": "about 20 x 5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.05,
+    0.2
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.18
+    ],
+    [
+     0.04,
+     0.06,
+     0.32
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_00833",
+   "set": "training",
+   "name": "tongs",
+   "text": "put the black tongs in the coffee cup",
+   "hint": "about 20 x 5 x 1 cm",
+   "read_m": [
+    0.01,
+    0.05,
+    0.2
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.015,
+     0.025,
+     0.18
+    ],
+    [
+     0.04,
+     0.06,
+     0.32
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_torch_03",
+   "set": "training",
+   "name": "torch",
+   "text": "put the torch on the plate on the right",
+   "hint": "about 25 x 4 x 4 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.25
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.02,
+     0.09
+    ],
+    [
+     0.045,
+     0.045,
+     0.2
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_tube_07",
+   "set": "training",
+   "name": "tube",
+   "text": "put the tube in the drink can",
+   "hint": "about 15 x 2 x 2 cm",
+   "read_m": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.012,
+     0.075
+    ],
+    [
+     0.05,
+     0.06,
+     0.28
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_webcam_03",
+   "set": "training",
+   "name": "webcam",
+   "text": "put the webcam inside the lunchbox",
+   "hint": "about 6 x 4 x 4 cm",
+   "read_m": [
+    0.04,
+    0.04,
+    0.06
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.025,
+     0.03,
+     0.055
+    ],
+    [
+     0.055,
+     0.075,
+     0.11
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_whisk_03",
+   "set": "training",
+   "name": "whisk",
+   "text": "pick the whisk and place it in the jar",
+   "hint": "about 30 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.3
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.03,
+     0.03,
+     0.18
+    ],
+    [
+     0.075,
+     0.075,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_whistle_01",
+   "set": "training",
+   "name": "whistle",
+   "text": "put the whistle on top of the black bin",
+   "hint": "about 10 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.1
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.015,
+     0.018,
+     0.04
+    ],
+    [
+     0.025,
+     0.03,
+     0.07
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01861",
+   "set": "training",
+   "name": "wrench",
+   "text": "put the wrench inside the blue cup on the right",
+   "hint": "about 20 x 5 x 1.5 cm",
+   "read_m": [
+    0.015,
+    0.05,
+    0.2
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.005,
+     0.02,
+     0.12
+    ],
+    [
+     0.02,
+     0.07,
+     0.3
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_adapter_07",
+   "set": "training",
+   "name": "adapter",
+   "text": "pick up the adapter and put it in the bottle",
+   "hint": "about 5 x 3 x 2 cm",
+   "read_m": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.01,
+     0.025,
+     0.045
+    ],
+    [
+     0.05,
+     0.07,
+     0.16
+    ]
+   ]
+  },
+  {
+   "id": "train_v3_almond_04",
+   "set": "training",
+   "name": "almond",
+   "text": "put the almond on the cup",
+   "hint": "about 1.5 x 1.0 x 1.0 cm",
+   "read_m": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "inside": [
+    true,
+    true,
+    false
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.006,
+     0.01,
+     0.018
+    ],
+    [
+     0.016,
+     0.022,
+     0.036
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01751",
+   "set": "training",
+   "name": "animal",
+   "text": "put the stuffed animal in the pot",
+   "hint": "about 25 x 15 x 15 cm",
+   "read_m": [
+    0.15,
+    0.15,
+    0.25
+   ],
+   "inside": [
+    false,
+    true,
+    true
+   ],
+   "all_inside": false,
+   "reference": [
+    [
+     0.02,
+     0.03,
+     0.05
+    ],
+    [
+     0.12,
+     0.15,
+     0.25
+    ]
+   ]
+  },
+  {
+   "id": "train_v1_01965",
+   "set": "training",
+   "name": "apple",
+   "text": "take the apple and place it in the bowl",
+   "hint": "about 7 x 7 x 7 cm",
+   "read_m": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "inside": [
+    true,
+    true,
+    true
+   ],
+   "all_inside": true,
+   "reference": [
+    [
+     0.055,
+     0.06,
+     0.06
+    ],
+    [
+     0.08,
+     0.085,
+     0.085
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2423 @@
+{
+ "methods": {
+  "tuned_v3": {
+   "tasks": 157,
+   "names": 26,
+   "passed": {
+    "passed": 100,
+    "of": 157,
+    "percent": 63.7,
+    "interval95": [
+     55.9,
+     70.8
+    ]
+   },
+   "by_set": {
+    "dev": {
+     "passed": 50,
+     "of": 82,
+     "percent": 61.0,
+     "interval95": [
+      50.2,
+      70.8
+     ]
+    },
+    "dev2": {
+     "passed": 50,
+     "of": 75,
+     "percent": 66.7,
+     "interval95": [
+      55.4,
+      76.3
+     ]
+    }
+   },
+   "object_size_in_range": {
+    "passed": 114,
+    "of": 157,
+    "percent": 72.6,
+    "interval95": [
+     65.2,
+     79.0
+    ]
+   },
+   "all_other_checks_pass": {
+    "passed": 138,
+    "of": 157,
+    "percent": 87.9,
+    "interval95": [
+     81.9,
+     92.1
+    ]
+   },
+   "size_ok_but_other_fails": 14,
+   "other_ok_but_size_fails": 38,
+   "both_fail": 5
+  },
+  "tuned_v2": {
+   "tasks": 157,
+   "names": 26,
+   "passed": {
+    "passed": 91,
+    "of": 157,
+    "percent": 58.0,
+    "interval95": [
+     50.1,
+     65.4
+    ]
+   },
+   "by_set": {
+    "dev": {
+     "passed": 44,
+     "of": 82,
+     "percent": 53.7,
+     "interval95": [
+      42.9,
+      64.0
+     ]
+    },
+    "dev2": {
+     "passed": 47,
+     "of": 75,
+     "percent": 62.7,
+     "interval95": [
+      51.4,
+      72.7
+     ]
+    }
+   },
+   "object_size_in_range": {
+    "passed": 106,
+    "of": 157,
+    "percent": 67.5,
+    "interval95": [
+     59.8,
+     74.3
+    ]
+   },
+   "all_other_checks_pass": {
+    "passed": 133,
+    "of": 157,
+    "percent": 84.7,
+    "interval95": [
+     78.3,
+     89.5
+    ]
+   },
+   "size_ok_but_other_fails": 15,
+   "other_ok_but_size_fails": 42,
+   "both_fail": 9
+  },
+  "fewshot_earlier": {
+   "tasks": 157,
+   "names": 26,
+   "passed": {
+    "passed": 90,
+    "of": 157,
+    "percent": 57.3,
+    "interval95": [
+     49.5,
+     64.8
+    ]
+   },
+   "by_set": {
+    "dev": {
+     "passed": 58,
+     "of": 82,
+     "percent": 70.7,
+     "interval95": [
+      60.1,
+      79.5
+     ]
+    },
+    "dev2": {
+     "passed": 32,
+     "of": 75,
+     "percent": 42.7,
+     "interval95": [
+      32.1,
+      53.9
+     ]
+    }
+   },
+   "object_size_in_range": {
+    "passed": 132,
+    "of": 157,
+    "percent": 84.1,
+    "interval95": [
+     77.5,
+     89.0
+    ]
+   },
+   "all_other_checks_pass": {
+    "passed": 105,
+    "of": 157,
+    "percent": 66.9,
+    "interval95": [
+     59.2,
+     73.8
+    ]
+   },
+   "size_ok_but_other_fails": 42,
+   "other_ok_but_size_fails": 15,
+   "both_fail": 10
+  }
+ },
+ "names_led": {
+  "tied for the lead": 11,
+  "fewshot_earlier": 5,
+  "tuned_v3": 7,
+  "tuned_v2": 3
+ },
+ "per_name": {
+  "toy": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 8,
+    "size_ok": 9,
+    "other_ok": 9,
+    "most_common_size_m": [
+     0.06,
+     0.07,
+     0.12
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "target size": 1,
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.02,
+      0.03,
+      0.04
+     ],
+     [
+      0.07,
+      0.09,
+      0.15
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 9,
+    "size_ok": 9,
+    "other_ok": 10,
+    "most_common_size_m": [
+     0.06,
+     0.07,
+     0.12
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.02,
+      0.03,
+      0.04
+     ],
+     [
+      0.07,
+      0.09,
+      0.15
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 9,
+    "size_ok": 10,
+    "other_ok": 9,
+    "most_common_size_m": [
+     0.07,
+     0.07,
+     0.12
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.02,
+      0.03,
+      0.04
+     ],
+     [
+      0.07,
+      0.09,
+      0.15
+     ]
+    ]
+   }
+  },
+  "fork": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 3,
+    "size_ok": 3,
+    "other_ok": 10,
+    "most_common_size_m": [
+     0.018,
+     0.038,
+     0.18
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "object size": 7
+    },
+    "reference": [
+     [
+      0.005,
+      0.02,
+      0.15
+     ],
+     [
+      0.02,
+      0.03,
+      0.21
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 3,
+    "size_ok": 3,
+    "other_ok": 9,
+    "most_common_size_m": [
+     0.018,
+     0.038,
+     0.18
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "object size": 7,
+     "does not fit": 1
+    },
+    "reference": [
+     [
+      0.005,
+      0.02,
+      0.15
+     ],
+     [
+      0.02,
+      0.03,
+      0.21
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 5,
+    "size_ok": 9,
+    "other_ok": 6,
+    "most_common_size_m": [
+     0.01,
+     0.03,
+     0.18
+    ],
+    "written_that_way": 5,
+    "failed_checks": {
+     "does not fit": 4,
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.005,
+      0.02,
+      0.15
+     ],
+     [
+      0.02,
+      0.03,
+      0.21
+     ]
+    ]
+   }
+  },
+  "carrot": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 8,
+    "passed": 8,
+    "size_ok": 8,
+    "other_ok": 8,
+    "most_common_size_m": [
+     0.028,
+     0.028,
+     0.16
+    ],
+    "written_that_way": 2,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.018,
+      0.018,
+      0.08
+     ],
+     [
+      0.04,
+      0.04,
+      0.21
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 8,
+    "passed": 1,
+    "size_ok": 1,
+    "other_ok": 8,
+    "most_common_size_m": [
+     0.035,
+     0.045,
+     0.16
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "object size": 7
+    },
+    "reference": [
+     [
+      0.018,
+      0.018,
+      0.08
+     ],
+     [
+      0.04,
+      0.04,
+      0.21
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 8,
+    "passed": 3,
+    "size_ok": 8,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.025,
+     0.025,
+     0.15
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "target size": 3,
+     "does not fit": 2
+    },
+    "reference": [
+     [
+      0.018,
+      0.018,
+      0.08
+     ],
+     [
+      0.04,
+      0.04,
+      0.21
+     ]
+    ]
+   }
+  },
+  "chopstick": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 7,
+    "passed": 0,
+    "size_ok": 0,
+    "other_ok": 7,
+    "most_common_size_m": [
+     0.012,
+     0.012,
+     0.22
+    ],
+    "written_that_way": 5,
+    "failed_checks": {
+     "object size": 7
+    },
+    "reference": [
+     [
+      0.005,
+      0.005,
+      0.18
+     ],
+     [
+      0.008,
+      0.008,
+      0.27
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 7,
+    "passed": 1,
+    "size_ok": 2,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.012,
+     0.012,
+     0.22
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 5,
+     "does not fit": 3
+    },
+    "reference": [
+     [
+      0.005,
+      0.005,
+      0.18
+     ],
+     [
+      0.008,
+      0.008,
+      0.27
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 7,
+    "passed": 7,
+    "size_ok": 7,
+    "other_ok": 7,
+    "most_common_size_m": [
+     0.006,
+     0.006,
+     0.22
+    ],
+    "written_that_way": 7,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.005,
+      0.005,
+      0.18
+     ],
+     [
+      0.008,
+      0.008,
+      0.27
+     ]
+    ]
+   }
+  },
+  "case": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 6,
+    "size_ok": 6,
+    "other_ok": 9,
+    "most_common_size_m": [
+     0.035,
+     0.06,
+     0.16
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "object size": 4,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.02,
+      0.04,
+      0.13
+     ],
+     [
+      0.06,
+      0.09,
+      0.23
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 6,
+    "size_ok": 6,
+    "other_ok": 8,
+    "most_common_size_m": [
+     0.035,
+     0.05,
+     0.15
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "out of bounds": 2,
+     "object size": 2
+    },
+    "reference": [
+     [
+      0.02,
+      0.04,
+      0.13
+     ],
+     [
+      0.06,
+      0.09,
+      0.23
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 6,
+    "size_ok": 6,
+    "other_ok": 9,
+    "most_common_size_m": [
+     0.04,
+     0.06,
+     0.16
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 4,
+     "overlap at start": 1,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.02,
+      0.04,
+      0.13
+     ],
+     [
+      0.06,
+      0.09,
+      0.23
+     ]
+    ]
+   }
+  },
+  "lemon": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 7,
+    "passed": 7,
+    "size_ok": 7,
+    "other_ok": 7,
+    "most_common_size_m": [
+     0.05,
+     0.055,
+     0.07
+    ],
+    "written_that_way": 2,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.045,
+      0.045,
+      0.055
+     ],
+     [
+      0.065,
+      0.065,
+      0.09
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 7,
+    "passed": 7,
+    "size_ok": 7,
+    "other_ok": 7,
+    "most_common_size_m": [
+     0.055,
+     0.06,
+     0.08
+    ],
+    "written_that_way": 3,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.045,
+      0.045,
+      0.055
+     ],
+     [
+      0.065,
+      0.065,
+      0.09
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 7,
+    "passed": 7,
+    "size_ok": 7,
+    "other_ok": 7,
+    "most_common_size_m": [
+     0.05,
+     0.05,
+     0.08
+    ],
+    "written_that_way": 4,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.045,
+      0.045,
+      0.055
+     ],
+     [
+      0.065,
+      0.065,
+      0.09
+     ]
+    ]
+   }
+  },
+  "remote": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 9,
+    "size_ok": 10,
+    "other_ok": 9,
+    "most_common_size_m": [
+     0.018,
+     0.04,
+     0.16
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "overlap at start": 1
+    },
+    "reference": [
+     [
+      0.009,
+      0.035,
+      0.13
+     ],
+     [
+      0.03,
+      0.055,
+      0.24
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 10,
+    "size_ok": 10,
+    "other_ok": 10,
+    "most_common_size_m": [
+     0.02,
+     0.04,
+     0.15
+    ],
+    "written_that_way": 4,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.009,
+      0.035,
+      0.13
+     ],
+     [
+      0.03,
+      0.055,
+      0.24
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 7,
+    "size_ok": 10,
+    "other_ok": 7,
+    "most_common_size_m": [
+     0.03,
+     0.05,
+     0.18
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "target size": 3,
+     "overlap at start": 1,
+     "does not fit": 1
+    },
+    "reference": [
+     [
+      0.009,
+      0.035,
+      0.13
+     ],
+     [
+      0.03,
+      0.055,
+      0.24
+     ]
+    ]
+   }
+  },
+  "cellar": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 4,
+    "size_ok": 4,
+    "other_ok": 10,
+    "most_common_size_m": [
+     0.04,
+     0.045,
+     0.045
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "object size": 6
+    },
+    "reference": [
+     [
+      0.03,
+      0.035,
+      0.05
+     ],
+     [
+      0.07,
+      0.08,
+      0.14
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 2,
+    "size_ok": 2,
+    "other_ok": 10,
+    "most_common_size_m": [
+     0.035,
+     0.035,
+     0.045
+    ],
+    "written_that_way": 6,
+    "failed_checks": {
+     "object size": 8
+    },
+    "reference": [
+     [
+      0.03,
+      0.035,
+      0.05
+     ],
+     [
+      0.07,
+      0.08,
+      0.14
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 10,
+    "passed": 8,
+    "size_ok": 10,
+    "other_ok": 8,
+    "most_common_size_m": [
+     0.05,
+     0.05,
+     0.05
+    ],
+    "written_that_way": 8,
+    "failed_checks": {
+     "does not fit": 2
+    },
+    "reference": [
+     [
+      0.03,
+      0.035,
+      0.05
+     ],
+     [
+      0.07,
+      0.08,
+      0.14
+     ]
+    ]
+   }
+  },
+  "strawberry": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.025,
+     0.026,
+     0.038
+    ],
+    "written_that_way": 2,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.02,
+      0.025,
+      0.03
+     ],
+     [
+      0.04,
+      0.045,
+      0.055
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.025,
+     0.025,
+     0.04
+    ],
+    "written_that_way": 2,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.02,
+      0.025,
+      0.03
+     ],
+     [
+      0.04,
+      0.045,
+      0.055
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 5,
+    "passed": 2,
+    "size_ok": 2,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.02,
+     0.02,
+     0.03
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 3,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.02,
+      0.025,
+      0.03
+     ],
+     [
+      0.04,
+      0.045,
+      0.055
+     ]
+    ]
+   }
+  },
+  "toothbrush": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 4,
+    "passed": 0,
+    "size_ok": 0,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.018,
+     0.025,
+     0.19
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "object size": 4
+    },
+    "reference": [
+     [
+      0.01,
+      0.012,
+      0.14
+     ],
+     [
+      0.02,
+      0.02,
+      0.205
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 4,
+    "passed": 0,
+    "size_ok": 0,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.014,
+     0.022,
+     0.18
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 4
+    },
+    "reference": [
+     [
+      0.01,
+      0.012,
+      0.14
+     ],
+     [
+      0.02,
+      0.02,
+      0.205
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 4,
+    "passed": 4,
+    "size_ok": 4,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.02,
+     0.02,
+     0.19
+    ],
+    "written_that_way": 3,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.01,
+      0.012,
+      0.14
+     ],
+     [
+      0.02,
+      0.02,
+      0.205
+     ]
+    ]
+   }
+  },
+  "glass": {
+   "tuned_v3": {
+    "set": "dev",
+    "tasks": 1,
+    "passed": 0,
+    "size_ok": 1,
+    "other_ok": 0,
+    "most_common_size_m": [
+     0.065,
+     0.065,
+     0.1
+    ],
+    "written_that_way": 1,
+    "failed_checks": {
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.06,
+      0.06,
+      0.09
+     ],
+     [
+      0.09,
+      0.09,
+      0.16
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev",
+    "tasks": 1,
+    "passed": 0,
+    "size_ok": 1,
+    "other_ok": 0,
+    "most_common_size_m": [
+     0.07,
+     0.07,
+     0.1
+    ],
+    "written_that_way": 1,
+    "failed_checks": {
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.06,
+      0.06,
+      0.09
+     ],
+     [
+      0.09,
+      0.09,
+      0.16
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev",
+    "tasks": 1,
+    "passed": 0,
+    "size_ok": 1,
+    "other_ok": 0,
+    "most_common_size_m": [
+     0.07,
+     0.07,
+     0.12
+    ],
+    "written_that_way": 1,
+    "failed_checks": {
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.06,
+      0.06,
+      0.09
+     ],
+     [
+      0.09,
+      0.09,
+      0.16
+     ]
+    ]
+   }
+  },
+  "avocado": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 3,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.068,
+     0.072,
+     0.105
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "does not fit": 2,
+     "object size": 2,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.05,
+      0.05,
+      0.07
+     ],
+     [
+      0.08,
+      0.085,
+      0.13
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 4,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.065,
+     0.07,
+     0.105
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "does not fit": 1,
+     "out of bounds": 1
+    },
+    "reference": [
+     [
+      0.05,
+      0.05,
+      0.07
+     ],
+     [
+      0.08,
+      0.085,
+      0.13
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 4,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.06,
+     0.06,
+     0.07
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "does not fit": 1,
+     "target size": 1,
+     "out of bounds": 1
+    },
+    "reference": [
+     [
+      0.05,
+      0.05,
+      0.07
+     ],
+     [
+      0.08,
+      0.085,
+      0.13
+     ]
+    ]
+   }
+  },
+  "battery": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 1,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.014,
+     0.026,
+     0.065
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 4
+    },
+    "reference": [
+     [
+      0.01,
+      0.01,
+      0.044
+     ],
+     [
+      0.035,
+      0.035,
+      0.062
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 4,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.016,
+     0.016,
+     0.05
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.01,
+      0.01,
+      0.044
+     ],
+     [
+      0.035,
+      0.035,
+      0.062
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 1,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.018,
+     0.018,
+     0.065
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 4
+    },
+    "reference": [
+     [
+      0.01,
+      0.01,
+      0.044
+     ],
+     [
+      0.035,
+      0.035,
+      0.062
+     ]
+    ]
+   }
+  },
+  "crayon": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 2,
+    "size_ok": 2,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.009,
+     0.009,
+     0.082
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "object size": 3,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.007,
+      0.007,
+      0.085
+     ],
+     [
+      0.014,
+      0.014,
+      0.12
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 5,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.01,
+     0.01,
+     0.09
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "does not fit": 1,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.007,
+      0.007,
+      0.085
+     ],
+     [
+      0.014,
+      0.014,
+      0.12
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 2,
+    "other_ok": 2,
+    "most_common_size_m": [
+     0.01,
+     0.01,
+     0.08
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 3,
+     "target size": 2,
+     "does not fit": 2
+    },
+    "reference": [
+     [
+      0.007,
+      0.007,
+      0.085
+     ],
+     [
+      0.014,
+      0.014,
+      0.12
+     ]
+    ]
+   }
+  },
+  "cutter": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 4,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.015,
+     0.07,
+     0.075
+    ],
+    "written_that_way": 1,
+    "failed_checks": {
+     "does not fit": 1,
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.012,
+      0.05,
+      0.06
+     ],
+     [
+      0.03,
+      0.1,
+      0.13
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 2,
+    "size_ok": 2,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.015,
+     0.04,
+     0.08
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "object size": 3
+    },
+    "reference": [
+     [
+      0.012,
+      0.05,
+      0.06
+     ],
+     [
+      0.03,
+      0.1,
+      0.13
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 4,
+    "other_ok": 1,
+    "most_common_size_m": [
+     0.015,
+     0.08,
+     0.08
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "too wide to grasp": 3,
+     "target size": 2,
+     "does not fit": 1,
+     "overlap at start": 1,
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.012,
+      0.05,
+      0.06
+     ],
+     [
+      0.03,
+      0.1,
+      0.13
+     ]
+    ]
+   }
+  },
+  "eggplant": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 5,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.065,
+     0.07,
+     0.19
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "overlap at start": 1,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.035,
+      0.035,
+      0.1
+     ],
+     [
+      0.09,
+      0.09,
+      0.25
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 2,
+    "size_ok": 5,
+    "other_ok": 2,
+    "most_common_size_m": [
+     0.065,
+     0.07,
+     0.18
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "target size": 2,
+     "overlap at start": 1
+    },
+    "reference": [
+     [
+      0.035,
+      0.035,
+      0.1
+     ],
+     [
+      0.09,
+      0.09,
+      0.25
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 2,
+    "size_ok": 5,
+    "other_ok": 2,
+    "most_common_size_m": [
+     0.06,
+     0.06,
+     0.2
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "target size": 3,
+     "overlap at start": 2
+    },
+    "reference": [
+     [
+      0.035,
+      0.035,
+      0.1
+     ],
+     [
+      0.09,
+      0.09,
+      0.25
+     ]
+    ]
+   }
+  },
+  "eraser": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.012,
+     0.02,
+     0.05
+    ],
+    "written_that_way": 5,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.008,
+      0.015,
+      0.035
+     ],
+     [
+      0.045,
+      0.065,
+      0.15
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 5,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.015,
+     0.025,
+     0.05
+    ],
+    "written_that_way": 5,
+    "failed_checks": {
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.008,
+      0.015,
+      0.035
+     ],
+     [
+      0.045,
+      0.065,
+      0.15
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.015,
+     0.025,
+     0.05
+    ],
+    "written_that_way": 4,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.008,
+      0.015,
+      0.035
+     ],
+     [
+      0.045,
+      0.065,
+      0.15
+     ]
+    ]
+   }
+  },
+  "lighter": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 5,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.012,
+     0.022,
+     0.065
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.01,
+      0.022,
+      0.055
+     ],
+     [
+      0.016,
+      0.04,
+      0.085
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 3,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.015,
+     0.022,
+     0.075
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 1,
+     "out of bounds": 1
+    },
+    "reference": [
+     [
+      0.01,
+      0.022,
+      0.055
+     ],
+     [
+      0.016,
+      0.04,
+      0.085
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 0,
+    "size_ok": 0,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.025,
+     0.025,
+     0.08
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "object size": 4,
+     "does not fit": 1,
+     "target size": 1,
+     "out of bounds": 1
+    },
+    "reference": [
+     [
+      0.01,
+      0.022,
+      0.055
+     ],
+     [
+      0.016,
+      0.04,
+      0.085
+     ]
+    ]
+   }
+  },
+  "marshmallow": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 4,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.03,
+     0.035,
+     0.035
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "out of bounds": 1
+    },
+    "reference": [
+     [
+      0.022,
+      0.025,
+      0.025
+     ],
+     [
+      0.05,
+      0.05,
+      0.055
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 4,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.025,
+     0.035,
+     0.035
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "out of bounds": 1
+    },
+    "reference": [
+     [
+      0.022,
+      0.025,
+      0.025
+     ],
+     [
+      0.05,
+      0.05,
+      0.055
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 5,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.03,
+     0.03,
+     0.03
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.022,
+      0.025,
+      0.025
+     ],
+     [
+      0.05,
+      0.05,
+      0.055
+     ]
+    ]
+   }
+  },
+  "microphone": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 4,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.045,
+     0.045,
+     0.16
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.025,
+      0.03,
+      0.14
+     ],
+     [
+      0.055,
+      0.055,
+      0.25
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 4,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.05,
+     0.05,
+     0.16
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 1,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.025,
+      0.03,
+      0.14
+     ],
+     [
+      0.055,
+      0.055,
+      0.25
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 4,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.05,
+     0.05,
+     0.18
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 1,
+     "target size": 1,
+     "overlap at start": 1
+    },
+    "reference": [
+     [
+      0.025,
+      0.03,
+      0.14
+     ],
+     [
+      0.055,
+      0.055,
+      0.25
+     ]
+    ]
+   }
+  },
+  "milk": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 5,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.07,
+     0.07,
+     0.18
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "target size": 2
+    },
+    "reference": [
+     [
+      0.04,
+      0.05,
+      0.09
+     ],
+     [
+      0.095,
+      0.095,
+      0.26
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 2,
+    "other_ok": 4,
+    "most_common_size_m": [
+     0.045,
+     0.045,
+     0.1
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "object size": 3,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.04,
+      0.05,
+      0.09
+     ],
+     [
+      0.095,
+      0.095,
+      0.26
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 4,
+    "other_ok": 1,
+    "most_common_size_m": [
+     0.07,
+     0.07,
+     0.2
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "target size": 4,
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.04,
+      0.05,
+      0.09
+     ],
+     [
+      0.095,
+      0.095,
+      0.26
+     ]
+    ]
+   }
+  },
+  "soap": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 3,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.025,
+     0.055,
+     0.09
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 2
+    },
+    "reference": [
+     [
+      0.02,
+      0.05,
+      0.075
+     ],
+     [
+      0.04,
+      0.075,
+      0.105
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 4,
+    "size_ok": 4,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.03,
+     0.06,
+     0.09
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "object size": 1
+    },
+    "reference": [
+     [
+      0.02,
+      0.05,
+      0.075
+     ],
+     [
+      0.04,
+      0.075,
+      0.105
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.03,
+     0.055,
+     0.09
+    ],
+    "written_that_way": 4,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.02,
+      0.05,
+      0.075
+     ],
+     [
+      0.04,
+      0.075,
+      0.105
+     ]
+    ]
+   }
+  },
+  "syringe": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.02,
+     0.02,
+     0.12
+    ],
+    "written_that_way": 2,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.008,
+      0.01,
+      0.07
+     ],
+     [
+      0.03,
+      0.04,
+      0.17
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.02,
+     0.02,
+     0.14
+    ],
+    "written_that_way": 1,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.008,
+      0.01,
+      0.07
+     ],
+     [
+      0.03,
+      0.04,
+      0.17
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 5,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.02,
+     0.02,
+     0.15
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "target size": 2,
+     "does not fit": 1
+    },
+    "reference": [
+     [
+      0.008,
+      0.01,
+      0.07
+     ],
+     [
+      0.03,
+      0.04,
+      0.17
+     ]
+    ]
+   }
+  },
+  "teabag": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 2,
+    "size_ok": 5,
+    "other_ok": 2,
+    "most_common_size_m": [
+     0.015,
+     0.05,
+     0.06
+    ],
+    "written_that_way": 3,
+    "failed_checks": {
+     "does not fit": 3
+    },
+    "reference": [
+     [
+      0.005,
+      0.04,
+      0.055
+     ],
+     [
+      0.015,
+      0.07,
+      0.08
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 0,
+    "size_ok": 3,
+    "other_ok": 2,
+    "most_common_size_m": [
+     0.015,
+     0.05,
+     0.065
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "does not fit": 3,
+     "object size": 2
+    },
+    "reference": [
+     [
+      0.005,
+      0.04,
+      0.055
+     ],
+     [
+      0.015,
+      0.07,
+      0.08
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 5,
+    "other_ok": 1,
+    "most_common_size_m": [
+     0.01,
+     0.05,
+     0.06
+    ],
+    "written_that_way": 4,
+    "failed_checks": {
+     "does not fit": 3,
+     "target size": 1
+    },
+    "reference": [
+     [
+      0.005,
+      0.04,
+      0.055
+     ],
+     [
+      0.015,
+      0.07,
+      0.08
+     ]
+    ]
+   }
+  },
+  "toothpaste": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.035,
+     0.035,
+     0.15
+    ],
+    "written_that_way": 4,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.025,
+      0.035,
+      0.09
+     ],
+     [
+      0.045,
+      0.06,
+      0.21
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 5,
+    "size_ok": 5,
+    "other_ok": 5,
+    "most_common_size_m": [
+     0.03,
+     0.035,
+     0.14
+    ],
+    "written_that_way": 3,
+    "failed_checks": {},
+    "reference": [
+     [
+      0.025,
+      0.035,
+      0.09
+     ],
+     [
+      0.045,
+      0.06,
+      0.21
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 5,
+    "other_ok": 1,
+    "most_common_size_m": [
+     0.04,
+     0.04,
+     0.18
+    ],
+    "written_that_way": 5,
+    "failed_checks": {
+     "does not fit": 4,
+     "target size": 4
+    },
+    "reference": [
+     [
+      0.025,
+      0.035,
+      0.09
+     ],
+     [
+      0.045,
+      0.06,
+      0.21
+     ]
+    ]
+   }
+  },
+  "zucchini": {
+   "tuned_v3": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 3,
+    "size_ok": 5,
+    "other_ok": 3,
+    "most_common_size_m": [
+     0.06,
+     0.06,
+     0.12
+    ],
+    "written_that_way": 1,
+    "failed_checks": {
+     "target size": 2
+    },
+    "reference": [
+     [
+      0.025,
+      0.025,
+      0.12
+     ],
+     [
+      0.065,
+      0.065,
+      0.25
+     ]
+    ]
+   },
+   "tuned_v2": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 2,
+    "size_ok": 5,
+    "other_ok": 2,
+    "most_common_size_m": [
+     0.045,
+     0.065,
+     0.12
+    ],
+    "written_that_way": 1,
+    "failed_checks": {
+     "target size": 2,
+     "does not fit": 1
+    },
+    "reference": [
+     [
+      0.025,
+      0.025,
+      0.12
+     ],
+     [
+      0.065,
+      0.065,
+      0.25
+     ]
+    ]
+   },
+   "fewshot_earlier": {
+    "set": "dev2",
+    "tasks": 5,
+    "passed": 1,
+    "size_ok": 4,
+    "other_ok": 2,
+    "most_common_size_m": [
+     0.06,
+     0.06,
+     0.25
+    ],
+    "written_that_way": 2,
+    "failed_checks": {
+     "target size": 3,
+     "object size": 1,
+     "overlap at start": 1
+    },
+    "reference": [
+     [
+      0.025,
+      0.025,
+      0.12
+     ],
+     [
+      0.065,
+      0.065,
+      0.25
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -22,7 +22,7 @@ import warnings
 from pathlib import Path
 
 from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
-from scenespec.prompt import build_prompt
+from scenespec.prompt import build_hint_prompt, build_prompt, clean_hint
 from scenespec.run_pilot import score_tasks, summarize
 
 MODEL = "google/gemma-4-26B-A4B-it"
@@ -30,10 +30,13 @@ REVISION = "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
 SIZES = Path(__file__).parent / "data" / "sizes_v3_reviewed.json"
 # The frozen test set is scored only when the participant says so, with --frozen_test_ok.
 FROZEN_TEST_SHA256_PREFIX = "03c19164af0d"
+HINT_NEW_TOKENS = 40
 
 
-def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens):
-    """{task id: {"greedy": text}}: one greedy answer per task from the model on this machine's GPU."""
+def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False):
+    """{task id: {"greedy": text}}: one greedy answer per task from the model on this machine's GPU. With `two_pass`,
+    the base model (adapter switched off) first says how big each task's object is, and the answer is then written
+    from the prompt with that hint; each entry also carries its "hint". No reference size is used in either pass."""
     import torch      # noqa: PLC0415 - the scoring path must import without torch
     from transformers import AutoModelForImageTextToText, AutoTokenizer      # noqa: PLC0415
 
@@ -51,17 +54,28 @@ def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tok
 
         model = PeftModel.from_pretrained(model, adapter)
     model.eval()
-    outputs = {}
-    for first in range(0, len(tasks), batch_size):
-        batch = tasks[first: first + batch_size]
-        chats = [[{"role": "user", "content": build_prompt(task["text"], task["contract"])}] for task in batch]
-        encoded = tokenizer.apply_chat_template(chats, add_generation_prompt=True, enable_thinking=False, padding=True, return_tensors="pt", return_dict=True).to(model.device)
-        width = encoded["input_ids"].shape[1]
-        with torch.inference_mode():
-            rows = model.generate(**encoded, max_new_tokens=max_new_tokens, do_sample=False)
-        for task, row in zip(batch, rows):
-            outputs[task["id"]] = dict(greedy=tokenizer.decode(row[width:], skip_special_tokens=True).strip())
-    return outputs
+    def answer(prompts, new_tokens):
+        """One greedy answer per prompt, in order."""
+        texts = []
+        for first in range(0, len(prompts), batch_size):
+            chats = [[{"role": "user", "content": prompt}] for prompt in prompts[first: first + batch_size]]
+            encoded = tokenizer.apply_chat_template(chats, add_generation_prompt=True, enable_thinking=False, padding=True, return_tensors="pt", return_dict=True).to(model.device)
+            width = encoded["input_ids"].shape[1]
+            with torch.inference_mode():
+                rows = model.generate(**encoded, max_new_tokens=new_tokens, do_sample=False)
+            texts += [tokenizer.decode(row[width:], skip_special_tokens=True).strip() for row in rows]
+        return texts
+
+    hints = [None] * len(tasks)
+    if two_pass:
+        questions = [build_hint_prompt(task["text"], task["contract"]) for task in tasks]
+        if adapter:
+            with model.disable_adapter():          # the hint comes from the base model
+                hints = [clean_hint(text) for text in answer(questions, HINT_NEW_TOKENS)]
+        else:
+            hints = [clean_hint(text) for text in answer(questions, HINT_NEW_TOKENS)]
+    specs = answer([build_prompt(task["text"], task["contract"], hint) for task, hint in zip(tasks, hints)], max_new_tokens)
+    return {task["id"]: dict(greedy=spec, **({"hint": hint} if two_pass else {})) for task, spec, hint in zip(tasks, specs, hints)}
 
 
 def main():
@@ -78,6 +92,7 @@ def main():
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"), help="use an installed MuJoCo with these Menagerie models instead of the bootstrap")
     ap.add_argument("--answers", help="score these saved answers ({'outputs': {id: {'greedy': text}}}) instead of running a model")
     ap.add_argument("--out", help="also write every task's result here")
+    ap.add_argument("--two_pass", action="store_true", help="first ask the base model how big the object is, then answer with that hint in the prompt (for a model trained that way)")
     ap.add_argument("--frozen_test_ok", action="store_true")
     args = ap.parse_args()
     warnings.filterwarnings("ignore")          # MuJoCo warns once per compiled scene about the gripper attachment
@@ -103,13 +118,13 @@ def main():
     if args.answers:
         answers = json.loads(Path(args.answers).read_text())["outputs"]
     else:
-        answers = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens)
+        answers = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass)
     results = score_tasks(tasks, "greedy", sizes, generated=answers, sim=sim)
     summary = summarize(results, "greedy", note, False)
     if args.out:
         Path(args.out).write_text(json.dumps(dict(summary=summary, results=results), indent=1) + "\n")
     rates = summary["rates"]
-    print(json.dumps(dict(metric="pass_rate_percent", value=rates["all"]["percent"], stages=stages, stage3=note, seed=args.seed, decoding="greedy, one try",
+    print(json.dumps(dict(metric="pass_rate_percent", value=rates["all"]["percent"], stages=stages, stage3=note, seed=args.seed, decoding="greedy, one try", passes=2 if args.two_pass else 1,
                           model="saved answers: " + args.answers if args.answers else args.model, adapter=args.adapter or None, data=args.data, tasks=len(tasks), scored=summary["scored"],
                           unsupported=sum(summary["unsupported"].values()), by_group={g: r for g, r in rates.items()})))
 

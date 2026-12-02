@@ -85,7 +85,8 @@ def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature
         width = encoded["input_ids"].shape[1]
         with torch.inference_mode():
             greedy = model.generate(**encoded, max_new_tokens=max_new_tokens, do_sample=False)
-            sampled = model.generate(**encoded, max_new_tokens=max_new_tokens, do_sample=True, temperature=temperature, top_p=0.95, num_return_sequences=samples)
+            # sampled answers double the cost of a scoring run: they are generated only when asked for (samples > 0)
+            sampled = model.generate(**encoded, max_new_tokens=max_new_tokens, do_sample=True, temperature=temperature, top_p=0.95, num_return_sequences=samples) if samples else greedy[:0]
         decode = lambda row: tokenizer.decode(row[width:], skip_special_tokens=True).strip()      # noqa: E731
         new_tokens += int((greedy[:, width:] != tokenizer.pad_token_id).sum()) + int((sampled[:, width:] != tokenizer.pad_token_id).sum())
         for k, item in enumerate(batch):
@@ -110,13 +111,15 @@ def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature
 
 
 @app.local_entrypoint()
-def main(tasks: str, out: str, samples: int = 5, max_new_tokens: int = 256, temperature: float = 0.8, seed: int = 0, batch_size: int = 8, adapter: str = "", prompt_style: str = "thinking_off", limit: int = 0, fewshot: str = "", offset: int = 0, wait: bool = True):
+def main(tasks: str, out: str, samples: int = 0, max_new_tokens: int = 256, temperature: float = 0.8, seed: int = 0, batch_size: int = 8, adapter: str = "", prompt_style: str = "thinking_off", limit: int = 0, fewshot: str = "", offset: int = 0, wait: bool = True, hint: bool = False, hints: str = ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from scenespec.prompt import build_fewshot_messages, build_prompt      # noqa: PLC0415 - the checkout is on the path only on the local side
+    from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt, clean_hint      # noqa: PLC0415 - the checkout is on the path only on the local side
 
     with open(tasks) as f:
         rows = [json.loads(line) for line in f]
-    prompts = [dict(id=row["id"], prompt=build_prompt(row["text"], row["contract"])) for row in rows][offset: (offset + limit) if limit else None]
+    saved_hints = {k: clean_hint(v["greedy"]) for k, v in json.loads(Path(hints).read_text())["outputs"].items()} if hints else {}      # second pass of the two-pass mode
+    prompts = [dict(id=row["id"], prompt=build_hint_prompt(row["text"], row["contract"]) if hint else build_prompt(row["text"], row["contract"], saved_hints.get(row["id"])))
+               for row in rows][offset: (offset + limit) if limit else None]
     if fewshot:          # a JSONL of verified training examples to show before every task
         examples = [json.loads(line) for line in Path(fewshot).read_text().splitlines() if line.strip()]
         prompts = [dict(id=row["id"], messages=build_fewshot_messages(row["text"], row["contract"], examples)) for row in rows][offset: (offset + limit) if limit else None]

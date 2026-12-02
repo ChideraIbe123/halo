@@ -295,3 +295,13 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
   5. `hf-backup` for v3 (CPU): about 0.01.
 - Estimated total about 4.30 dollars. Estimated balance about 4.90 dollars. The dashboard is the truth.
 - Problems: the scoring estimate in item 3 was wrong by more than a factor of two.
+
+### 2026-12-02, 16:38 to 16:41 CST, `gemma-infer-v0`: size hints from base Gemma (one H200)
+
+- Balance read by the participant at 16:20 CST: 24.02 dollars used of 30, so 5.98 left. My tally had said about
+  4.90, so the afternoon cost about 1.10 less than I estimated.
+- Started by: Claude Code, on the participant's go (cap 0.60 dollars). Estimate before: 0.42 dollars.
+- 307 hint prompts, base model, one greedy answer of at most 40 tokens, batch 16, no sampled answers. Detached.
+- Wall time inside the function: 61.4 s (generation 23.4 s). The model loaded from a warm volume cache.
+- Cost: not read. Estimate: about 0.20 dollars. Estimated balance about 5.80 dollars.
+- Result: `scenespec/results/gemma_base_hints_v0.json`. Analysis in GEMMA_LOG.md.

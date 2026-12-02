@@ -29,8 +29,32 @@ Rules:
 - At the start the object stands on the table, clear of the target."""
 
 
-def build_prompt(text, contract):
-    """The user message for one task. `contract` has object, target and relation."""
+HINT_TEMPLATE = """A robot task says: "{text}"
+The object to move is: {object}
+
+How big is this object in real life? Answer with one short line and nothing else, in this form:
+about L x W x H cm
+where L, W and H are its typical length, width and height in centimetres."""
+HINT_LINE = "Size hint for the object, a first guess that may be wrong: {hint}"
+
+
+def build_hint_prompt(text, contract):
+    """The first-pass question: the base model says in plain words how big the object of this task sentence is. The
+    whole sentence is given, not the bare name, so "salt cellar" is read in context. No reference size is used."""
+    return HINT_TEMPLATE.format(text=text, object=contract["object"])
+
+
+def clean_hint(answer):
+    """The hint as it goes into the second prompt: the answer's first line, trimmed and cut to a short length."""
+    lines = [line.strip() for line in (answer or "").splitlines() if line.strip()]
+    return lines[0][:80] if lines else ""
+
+
+def build_prompt(text, contract, hint=None):
+    """The user message for one task. `contract` has object, target and relation. With `hint`, the two-pass prompt:
+    the same message with the first pass's size guess as one more line under the goal."""
+    if hint:
+        return build_prompt(text, contract).replace("\n\nAnswer with one JSON object", "\n" + HINT_LINE.format(hint=hint) + "\n\nAnswer with one JSON object", 1)
     return TEMPLATE.format(text=text, object=contract["object"], target=contract["target"], relation_words=RELATION_WORDS[contract["relation"]], version=SPEC_VERSION,
                            size_lo=SIZE_M[0], size_hi=SIZE_M[1], grip=GRIPPER_MAX_WIDTH_M, x_lo=X_M[0], x_hi=X_M[1], y_lo=Y_M[0], y_hi=Y_M[1],
                            yaw_lo=round(YAW_RAD[0], 2), yaw_hi=round(YAW_RAD[1], 2), half_lo=TARGET_HALF_M[0], half_hi=TARGET_HALF_M[1],

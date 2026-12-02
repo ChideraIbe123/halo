@@ -582,3 +582,17 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
     (Muse Glimmer), so such a turn trains whole. For Gemma the probe returns None and the labels are the same.
 - And in any case the training run uses the Halo inside the image, which is the pre-merge code (file hashes
   checked). The control the participant asked for was therefore not needed: rendering and counts are identical.
+
+## 2026-12-02. v3 goes forward; evening plan
+
+- v3 is the model carried forward.
+- Phone stays in training. A phone's size fails the microphone range, so it cannot help on the held-out name.
+- No more names. No GRPO and no test scoring tonight. The test set is scored once, at the end.
+- Scoring runs generate one greedy answer only. The sampled answer is off unless the participant asks for it
+  (`--samples` now defaults to 0 in `scenespec/cloud/gemma_infer.py`): it doubled the cost of the v3 scoring run.
+- Size-hint idea, check only: the base model, adapter off, says how big the object of the task sentence is; the
+  tuned model then gets the sentence plus that hint. No reference size is used at inference. The gate was met
+  (few-shot's object-size rate is 11.5 points above v3's on the 26 unseen names), so hints were generated and
+  measured. Nothing was trained. A v4 run needs a new go.
+- OpenRouter lists `google/gemma-4-26b-a4b-it`, but there is no OpenRouter key in this project and a hosted copy
+  may not be our pinned revision, so the hints were generated on Modal with the same weights the eval loads.

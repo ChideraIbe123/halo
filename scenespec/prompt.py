@@ -1,6 +1,8 @@
 """The prompt a model answers with a scene spec. One user turn; the same text is used for inference and training.
 Standard library only.
 """
+import json
+
 from scenespec.geometry import FIT_CLEARANCE_M, GRIPPER_MAX_WIDTH_M
 from scenespec.spec import SIZE_M, SPEC_VERSION, TARGET_HALF_M, TARGET_HEIGHT_M, X_M, Y_M, YAW_RAD
 
@@ -33,3 +35,26 @@ def build_prompt(text, contract):
                            size_lo=SIZE_M[0], size_hi=SIZE_M[1], grip=GRIPPER_MAX_WIDTH_M, x_lo=X_M[0], x_hi=X_M[1], y_lo=Y_M[0], y_hi=Y_M[1],
                            yaw_lo=round(YAW_RAD[0], 2), yaw_hi=round(YAW_RAD[1], 2), half_lo=TARGET_HALF_M[0], half_hi=TARGET_HALF_M[1],
                            height_lo=TARGET_HEIGHT_M[0], height_hi=TARGET_HEIGHT_M[1], clearance=FIT_CLEARANCE_M)
+
+
+CHECKER_RULES = f"""
+
+How the answer is checked:
+- Sizes must be realistic for this object and this target. Do not shrink the object or widen the target to make it fit.
+- "inside": for a round container, half the diagonal of the object's length and width must be at most half_m minus {FIT_CLEARANCE_M}; for a square one, the object's footprint must fit inside half_m minus {FIT_CLEARANCE_M} on both axes at its yaw.
+- A long thin object does not fit a cup or mug lying down. Stand it on end: make its long dimension the height, so its footprint is small.
+- "on top of": the object's narrower side must be no wider than the target.
+- The width (second number of size_m) must be at most {GRIPPER_MAX_WIDTH_M}.
+- At the start the object's footprint must be at least 0.02 clear of the target's: keep the two centres far apart, for example y = -0.2 for the object and y = 0.15 for the target.
+- shape is always "box". The kind is "container" for inside and "surface" for on top of."""
+
+
+def build_fewshot_messages(text, contract, examples):
+    """The chat for the few-shot baseline: the checker's rules spelled out, and verified training examples as earlier
+    turns. `examples` are rows of a *_verified.jsonl file."""
+    messages = []
+    for example in examples:
+        messages.append({"role": "user", "content": build_prompt(example["text"], example["contract"]) + CHECKER_RULES})
+        messages.append({"role": "assistant", "content": json.dumps(example["spec"])})
+    messages.append({"role": "user", "content": build_prompt(text, contract) + CHECKER_RULES})
+    return messages

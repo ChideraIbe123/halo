@@ -1,0 +1,53 @@
+[
+ {
+  "name": "dev_v0_s4_template",
+  "method": "template"
+ },
+ {
+  "name": "dev_v0_s4_train_lookup",
+  "method": "lookup",
+  "table": "scenespec/data/sft_v1_lookup.json"
+ },
+ {
+  "name": "dev_v0_s4_gemma_base_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/gemma_base_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_gemma_base_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/gemma_base_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_gemma_sft_v1_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/gemma_sft_v1_thinkoff_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_gemma_sft_v1_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/gemma_sft_v1_thinkoff_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_sol_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/teacher_gpt-6.2-sol_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_sol_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/teacher_gpt-6.2-sol_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_hybrid_base",
+  "method": "hybrid",
+  "table": "scenespec/data/sft_v1_lookup.json",
+  "outputs": "scenespec/results/gemma_base_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_hybrid_tuned",
+  "method": "hybrid",
+  "table": "scenespec/data/sft_v1_lookup.json",
+  "outputs": "scenespec/results/gemma_sft_v1_thinkoff_dev_v0_outputs.json"
+ }
+]

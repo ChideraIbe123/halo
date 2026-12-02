@@ -62,6 +62,67 @@ def against_reference(output, contract, sizes):
                 target_half_m=spec.target.half_m, target_half_reference=target["half_m"], target_height_m=spec.target.height_m, target_height_reference=target["height_m"])
 
 
+def score_tasks(tasks, method, sizes, table=None, generated=None, sim=None, controller=None):
+    """One result row per task for a method. Rows of unsupported tasks carry only the reason."""
+    results = []
+    for task in tasks:
+        contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
+        row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=parse(task["text"]).reason or unsupported_reason(contract, sizes),
+                   headline=is_headline(contract, sizes))
+        if row["unsupported"] is None:
+            if method == "hybrid":
+                # the lookup where the object name is in the training table, the model's one try otherwise
+                known = task["object_name"] in table["objects"]
+                candidates = [lookup_spec(task["text"], table)] if known else [generated[task["id"]]["greedy"]]
+                row["hybrid_source"] = "lookup" if known else "model"
+            elif method == "template":
+                candidates = [template_spec(task["text"])]
+            elif method == "lookup":
+                candidates = [lookup_spec(task["text"], table)]
+            else:
+                answer = generated[task["id"]]
+                candidates = [answer["greedy"]] if method == "greedy" else answer["sampled"]
+            # best of k: the first candidate that passes, else the first one, so its failure is what gets shown
+            reports = [check_output(c, contract, sizes, sim=sim, controller=controller) for c in candidates]
+            best = next((k for k, r in enumerate(reports) if r["passed"]), 0)
+            row["output"], row["tries"], row["tries_passed"] = candidates[best], len(candidates), sum(r["passed"] for r in reports)
+            row.update({k: reports[best][k] for k in ("stage1", "stage2", "stage3", "stage4", "passed", "reason", "checks")})
+            # stage 4 for "best of k" asks whether any try passes all four stages, not only the one shown
+            row["tries_passed_stage4"] = sum(r["stage4"] is True for r in reports)
+            row["stage4_any"] = None if controller is None else row["tries_passed_stage4"] > 0
+            row["stage4_checks"] = reports[best].get("stage4_checks")
+            row["detail"] = reports[best].get("detail", "")
+            row["causes"] = [] if row["passed"] else failure_causes(row)
+            row["against_reference"] = against_reference(candidates[best], contract, sizes)
+        results.append(row)
+    return results
+
+
+def summarize(results, method, stage3_note, stage4_ran):
+    """The summary of a method's rows: counts per stage, rates with intervals per bucket, failure causes."""
+    scored = [r for r in results if r["unsupported"] is None]
+    count = lambda key, rows: sum(r[key] is True for r in rows)      # noqa: E731
+    groups = collections.defaultdict(list)
+    for r in scored:
+        groups[r["group"]].append(r)
+    every = [("all", scored), *sorted(groups.items())]
+    rate = lambda key, rows: dict(passed=count(key, rows), scored=len(rows), percent=round(100 * count(key, rows) / len(rows), 1), interval95=wilson(count(key, rows), len(rows)))      # noqa: E731
+    summary = dict(method=method, tasks=len(results), unsupported=dict(collections.Counter(r["unsupported"] for r in results if r["unsupported"])), scored=len(scored),
+                   stage3_ran=any(r["stage3"] is not None for r in scored), stage3_note=stage3_note, **{k: count(k, scored) for k in ("stage1", "stage2", "stage3", "passed")},
+                   by_group={g: dict(scored=len(rows), stage2=count("stage2", rows), passed=count("passed", rows)) for g, rows in sorted(groups.items())},
+                   headline={g: dict(scored=sum(r["headline"] for r in rows), passed=sum(r["headline"] and r["passed"] is True for r in rows)) for g, rows in sorted(groups.items())},
+                   rates={g: rate("passed", rows) for g, rows in every},
+                   failure_causes={g: dict(collections.Counter(c for r in rows if not r["passed"] for c in r["causes"]).most_common()) for g, rows in every},
+                   stage2_checks={name: dict(collections.Counter(str(r["checks"].get(name)) for r in scored if name in r["checks"]))
+                                  for name in ("kind_matches_relation", "graspable_width", "object_fits_target", "not_in_goal_at_start", "object_size_plausible", "target_size_plausible")})
+    if stage4_ran:
+        # stage 4 is its own column: a task counts when some try passes all four stages (the one try, for one-try methods)
+        summary["stage4"] = dict(rates={g: rate("stage4_any", rows) for g, rows in every},
+                                 failed_checks=dict(collections.Counter(name for r in scored if r["stage4"] is False for name, ok in (r["stage4_checks"] or {}).items() if not ok).most_common()),
+                                 passed_stage3_but_not_stage4=sum(r["passed"] is True and r["stage4_any"] is False for r in scored))
+    return summary
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tasks", required=True)
@@ -72,10 +133,11 @@ def main():
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"))
     ap.add_argument("--bootstrap_mujoco", action="store_true",
                     help="fetch pinned MuJoCo wheels and the Menagerie models into a temp folder and run stage 3; on failure fall back to stages 1 and 2")
+    ap.add_argument("--stage4", action="store_true", help="also run the pick-and-place controller on every answer that passes stage 3, reported as its own column")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     sizes = json.loads(Path(args.sizes).read_text())
-    sim, stage3_note = None, "not requested"
+    sim, controller, stage3_note = None, None, "not requested"
     if args.bootstrap_mujoco and not args.menagerie:
         try:
             folder = tempfile.mkdtemp(prefix="scenespec_")
@@ -85,53 +147,20 @@ def main():
         except Exception as error:      # any failure here means "no simulator": say so and score stages 1 and 2
             stage3_note = f"bootstrap failed, stages 1 and 2 only: {type(error).__name__}: {error}"
             print(stage3_note, file=sys.stderr)
+    elif args.menagerie:
+        stage3_note = "local mujoco"
     if args.menagerie:
         simcheck = importlib.import_module("scenespec.simcheck")      # needs mujoco; stages 1 and 2 must run without it
         sim = lambda spec, relation: simcheck.check_sim(spec, relation, Path(args.menagerie))      # noqa: E731
+        if args.stage4:
+            stage4 = importlib.import_module("scenespec.controller")
+            controller = lambda spec, relation: stage4.check_controller(spec, relation, Path(args.menagerie))      # noqa: E731
     table = json.loads(Path(args.table).read_text()) if args.method in ("lookup", "hybrid") else None
     generated = json.loads(Path(args.outputs).read_text())["outputs"] if args.method in ("greedy", "best_of_k", "hybrid") else None
-    results = []
     with open(args.tasks) as f:
-        for line in f:
-            task = json.loads(line)
-            contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
-            row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=parse(task["text"]).reason or unsupported_reason(contract, sizes), headline=is_headline(contract, sizes))
-            if row["unsupported"] is None:
-                if args.method == "hybrid":
-                    # the lookup where the object name is in the training table, the model's one try otherwise
-                    known = task["object_name"] in table["objects"]
-                    candidates = [lookup_spec(task["text"], table)] if known else [generated[task["id"]]["greedy"]]
-                    row["hybrid_source"] = "lookup" if known else "model"
-                elif args.method == "template":
-                    candidates = [template_spec(task["text"])]
-                elif args.method == "lookup":
-                    candidates = [lookup_spec(task["text"], table)]
-                else:
-                    answer = generated[task["id"]]
-                    candidates = [answer["greedy"]] if args.method == "greedy" else answer["sampled"]
-                # best of k: the first candidate that passes, else the first one, so its failure is what gets shown
-                reports = [check_output(c, contract, sizes, sim=sim) for c in candidates]
-                best = next((k for k, r in enumerate(reports) if r["passed"]), 0)
-                row["output"], row["tries"], row["tries_passed"] = candidates[best], len(candidates), sum(r["passed"] for r in reports)
-                row.update({k: reports[best][k] for k in ("stage1", "stage2", "stage3", "passed", "reason", "checks")})
-                row["detail"] = reports[best].get("detail", "")
-                row["causes"] = [] if row["passed"] else failure_causes(row)
-                row["against_reference"] = against_reference(candidates[best], contract, sizes)
-            results.append(row)
-    scored = [r for r in results if r["unsupported"] is None]
-    count = lambda key, rows: sum(r[key] is True for r in rows)      # noqa: E731
-    groups = collections.defaultdict(list)
-    for r in scored:
-        groups[r["group"]].append(r)
-    summary = dict(method=args.method, tasks=len(results), unsupported=dict(collections.Counter(r["unsupported"] for r in results if r["unsupported"])), scored=len(scored),
-                   stage3_ran=sim is not None, stage3_note=stage3_note if sim is None or args.bootstrap_mujoco else "local mujoco", **{k: count(k, scored) for k in ("stage1", "stage2", "stage3", "passed")},
-                   by_group={g: dict(scored=len(rows), stage2=count("stage2", rows), passed=count("passed", rows)) for g, rows in sorted(groups.items())},
-                   headline={g: dict(scored=sum(r["headline"] for r in rows), passed=sum(r["headline"] and r["passed"] is True for r in rows)) for g, rows in sorted(groups.items())},
-                   rates={g: dict(passed=count("passed", rows), scored=len(rows), percent=round(100 * count("passed", rows) / len(rows), 1), interval95=wilson(count("passed", rows), len(rows)))
-                          for g, rows in [("all", scored), *sorted(groups.items())]},
-                   failure_causes={g: dict(collections.Counter(c for r in rows if not r["passed"] for c in r["causes"]).most_common()) for g, rows in [("all", scored), *sorted(groups.items())]},
-                   stage2_checks={name: dict(collections.Counter(str(r["checks"].get(name)) for r in scored if name in r["checks"]))
-                                  for name in ("kind_matches_relation", "graspable_width", "object_fits_target", "not_in_goal_at_start", "object_size_plausible", "target_size_plausible")})
+        tasks = [json.loads(line) for line in f]
+    results = score_tasks(tasks, args.method, sizes, table, generated, sim, controller)
+    summary = summarize(results, args.method, stage3_note, controller is not None)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(dict(summary=summary, results=results), indent=1) + "\n")
     print(json.dumps(summary, indent=1))
@@ -143,6 +172,7 @@ def main():
             if v:
                 print(f"     object {v['object_sorted_m']} vs reference {v['object_reference_low']} to {v['object_reference_high']}")
                 print(f"     target half {v['target_half_m']} vs {v['target_half_reference']}, height {v['target_height_m']} vs {v['target_height_reference']}")
+
 
 if __name__ == "__main__":
     main()

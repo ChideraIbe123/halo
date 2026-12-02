@@ -307,3 +307,20 @@ Short dated entries: the decision, the reason, what was considered and rejected.
 - Reason: the judges run one command on both models. Under the bare training-style prompt the base model
   prefixes every answer with the word "thought" and scores 0, which would make the comparison unfair to it. The
   tuned model scores the same under either prompt (74.2 and 73.1).
+
+## 2026-12-02. Reporting rules, stage 4, and what the few-shot baseline changes
+
+- Headline: tuned Gemma alone against base Gemma, same thinking-off prompt. Next to it, always: the few-shot base
+  Gemma, "lookup, else tuned Gemma" and "lookup, else base Gemma".
+- Stage 4 is reported as its own column and never alters the stage 1 to 3 numbers. For best-of-5 it asks whether
+  any of the five answers passes all four stages.
+- The few-shot baseline (rules spelled out, 5 verified examples, one of them a straw stood on end in a can) is
+  level with the tuned model. This is recorded as the main open problem; see GEMMA_LOG.md. No claim that
+  fine-tuning beats prompting is to be made from the current numbers.
+- No size reference was changed after the failure analysis. Any future change needs a real-world reason and an
+  entry here.
+- Backup: the adapter and the exact training set are in private HuggingFace repos, uploaded on the participant's
+  instruction. Nothing is public.
+- The frozen test set is still untouched.
+- Not done, and waiting for a decision: rebuilding the training set from answers that pass stage 4; changing the
+  size tolerance; cylinders and capsules.

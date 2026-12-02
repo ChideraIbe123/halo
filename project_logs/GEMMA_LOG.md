@@ -170,6 +170,108 @@ interval. Stage 3 ran on everything that passed stage 2 and all of it passed.
   seen 30 of 39, unseen object 38 of 62, unseen pair 43 of 55.
 - Result files: `scenespec/results/dev_v0_*.json`.
 
+### Few-shot baseline and stage 4 (2026-12-02): the result that matters most
+
+Same 182 dev tasks, references `sizes_v1_reviewed`. "Stages 1 to 3" is unchanged from the table above. "Stage 4"
+is its own column: the fixed controller must also complete the task. Percent, 95 percent Wilson interval.
+
+| Method | Stages 1 to 3, all | Stage 4, all | Stages 1 to 3, unseen object | Stage 4, unseen object |
+|---|---|---|---|---|
+| Template | 30.8 [24.5, 37.8] | 30.8 [24.5, 37.8] | 30.5 [21.6, 41.1] | 30.5 [21.6, 41.1] |
+| Training-set lookup | 64.8 [57.7, 71.4] | 59.3 [52.1, 66.2] | 30.5 [21.6, 41.1] | 30.5 [21.6, 41.1] |
+| Base Gemma, one try | 36.8 [30.1, 44.0] | 36.8 [30.1, 44.0] | 35.4 [25.9, 46.2] | 35.4 [25.9, 46.2] |
+| Base Gemma, best of 5 | 48.9 [41.7, 56.1] | 48.9 [41.7, 56.1] | 48.8 [38.3, 59.4] | 48.8 [38.3, 59.4] |
+| **Base Gemma, few-shot, one try** | **68.1 [61.0, 74.5]** | **66.5 [59.3, 72.9]** | **72.0 [61.4, 80.5]** | **69.5 [58.9, 78.4]** |
+| Base Gemma, few-shot, best of 5 | 80.8 [74.4, 85.8] | 80.2 [73.8, 85.4] | 86.6 [77.6, 92.3] | 86.6 [77.6, 92.3] |
+| **Tuned Gemma, one try** | **74.2 [67.4, 80.0]** | **66.5 [59.3, 72.9]** | **68.3 [57.6, 77.4]** | **68.3 [57.6, 77.4]** |
+| Tuned Gemma, best of 5 | 80.2 [73.8, 85.4] | 79.7 [73.2, 84.9] | 76.8 [66.6, 84.6] | 76.8 [66.6, 84.6] |
+| Lookup, else base Gemma | 67.0 [59.9, 73.4] | 61.5 [54.3, 68.3] | 35.4 [25.9, 46.2] | 35.4 [25.9, 46.2] |
+| Lookup, else few-shot base Gemma | 83.5 [77.4, 88.2] | 76.9 [70.3, 82.4] | 72.0 [61.4, 80.5] | 69.5 [58.9, 78.4] |
+| Lookup, else tuned Gemma | 81.9 [75.6, 86.8] | 76.4 [69.7, 82.0] | 68.3 [57.6, 77.4] | 68.3 [57.6, 77.4] |
+| Teacher (sol), one try | 73.6 [66.8, 79.5] | 68.7 [61.6, 75.0] | 74.4 [64.0, 82.6] | 72.0 [61.4, 80.5] |
+| Teacher (sol), best of 5 | 83.0 [76.8, 87.7] | 80.2 [73.8, 85.4] | 80.5 [70.6, 87.6] | 80.5 [70.6, 87.6] |
+
+- **Base Gemma with a good prompt matches the tuned model.** With the checker's rules spelled out and 5 verified
+  training examples (`scenespec/data/fewshot_v0.jsonl`, `scenespec/prompt.py: build_fewshot_messages`), base
+  Gemma's one try is 68.1 against the tuned model's 74.2 on stages 1 to 3 (intervals overlap), the same 66.5 at
+  stage 4, and ahead on unseen objects (72.0 against 68.3). Best of 5 is level (80.8 against 80.2), and ahead on
+  unseen objects (86.6 against 76.8).
+- The zero-shot gap (36.8 to 74.2) is real, but most of it is what a prompt can do. Fine-tuning's measured edge
+  over the few-shot prompt is 6 points overall on one try, inside the noise, and nothing on unseen objects.
+- What the tuned model does have: the short prompt (about 460 tokens against about 3,000) and fewer fit failures
+  (6 against 26 for few-shot). Few-shot still makes fit mistakes; tuned makes size mistakes.
+- Stage 4 changes results for the first time. It lowers every method that writes thin objects: the tuned model
+  loses 14 tasks (10 pens, 2 spoons, a candy, a spatula), the teacher 9, the lookup 10 (all pens). Base Gemma's
+  passing answers are chunkier and all pass.
+- The stage 4 failures are all "not lifted": the controller does not pick up a box about 12 mm thin or less
+  lying flat. A 15 mm marker is picked up. This is a limit of our fixed controller in simulation; it is not
+  evidence about a real gripper.
+- "One try" is greedy decoding (`do_sample=False`) for base and tuned Gemma. A seed does not enter it, so three
+  eval seeds give identical one-try numbers on the same hardware and batch size; the manifest should say so.
+  Seeds only matter for the sampled best-of-5 rows. For the OpenAI teacher "one try" is one sampled answer.
+- Base Gemma's 12 JSON-cause failures (zero-shot, one try) are not formatting. Ten write a shape the spec does
+  not allow (`"cylinder"` 8 times, `"lemon"`, `"strawberry"`); two write a surface where the task needs a
+  container. No answer from any model starts with a code fence (0 of 1,092 for each saved output file), so
+  nothing is stripped.
+- Few-shot run: 1 greedy + 5 samples, temperature 0.8, top_p 0.95, seed 0, batch 4, thinking off. Cost about
+  1.95 dollars over four attempts (MODAL_LOG.md).
+- Files: `scenespec/results/dev_v0_s4_*.json`.
+
+### Size failures, tuned model and teacher, one try (2026-12-02, from saved outputs)
+
+| | Tuned Gemma | Teacher (sol) |
+|---|---|---|
+| Tasks failing on size | 40 | 41 |
+| By bucket: unseen object / unseen pair / seen object | 21 / 10 / 9 | 16 / 11 / 14 |
+| Tasks with an object size wrong / a target size wrong | 18 / 25 | 16 / 31 |
+| Most common: target half-width too large | 21 | 23 |
+| Object's largest extent too small | 9 | 13 |
+| Object's middle extent too large | 8 | 2 |
+| Target height too large | 5 | 5 |
+| Within 10% of the allowed limit / 10 to 30% past / 30 to 100% past / more | 13 / 20 / 13 / 1 | 20 / 17 / 13 / 1 |
+
+- Ten names with the most failures, tuned model (written value, reviewed range): cup as target 18 (half-width
+  0.065 m, range 0.0275 to 0.0475); fork 9 (middle 0.038, range 0.02 to 0.03); case 5 (smallest 0.015, range 0.02
+  to 0.06; middle 0.015, range 0.04 to 0.09); container as target 3 (height 0.24, range 0.04 to 0.15); jar as
+  target 3 (half-width 0.135, range 0.025 to 0.05); cellar 2 (largest 0.04, range 0.05 to 0.14); block 2 (middle
+  0.07, range 0.025 to 0.05); tape 1; block as target 1; spoon 1.
+- Teacher: cup as target 18 (half-width 0.065 to 0.075); spoon 4 (largest 0.09, range 0.13 to 0.25); block 4;
+  cup 3; container as target 3; remote 2 (largest 0.08, range 0.13 to 0.24); case 2; tray 2; block as target 2;
+  marker 2 (largest 0.08, range 0.11 to 0.15).
+- Reading: the largest group, for both, is a cup written 13 to 15 cm wide so that things fit in it, and long
+  objects written shorter than they are. These are the models bending sizes to satisfy the fit rule, not
+  reference errors. The fork's 3.8 cm against a 3 cm limit is close. No reference was changed.
+- A checker point this exposed, not acted on: the 20 percent tolerance is applied on top of ranges that are
+  already ranges, on both the object and the target. A 9 cm "marker" lying flat in a 13.8 cm "mug" passes. The
+  training set has 172 marker-in-mug rows of that kind and one example in 1,610 of a long object stood on end.
+- Files: `scenespec/results/dev_v0_*_size_failures.json`, script `scenespec/analysis/size_failures.py`.
+
+### Stage 4 controller (2026-12-02)
+
+- `scenespec/controller.py`: scripted, open loop. A straight-line fingertip path solved with rl-gym's inverse
+  kinematics (`convert_pose_dataset.ik_trajectory`, copied unchanged), top-down grasp turned to the object's yaw,
+  grasp height and release height derived from the spec. It reads only the spec and the relation.
+- Hand-written scenes (`scenespec/data/controller_scenes_v0.json`, written before any tuning): 19 of 20 pass on
+  the first run, with no tuning afterwards. The failure is a 12 mm thin fork lying flat (not lifted). Two scenes
+  that cannot work (an object too big for its container; a marker held flat over a 7 cm cup) fail as they should.
+- Speed: about 0.3 s per episode on the Mac.
+- Teacher training answers: 7,349 pass stage 3 and 7,054 of those pass stage 4. 1,576 of 2,015 tasks have an
+  answer that passes all four stages (1,610 at stage 3). The training set `sft_v1` was built at stage 3 and has
+  not been rebuilt.
+- Time spent building it: about 1 hour of the 8-hour cap.
+
+### Backup of `gemma-sft-v1` (2026-12-02)
+
+- Adapter: private HuggingFace repo `Chidera123/scenespec-gemma4-26b-a4b-lora-v1`, commit
+  `9b593c07030b580e95bf859e73e3bb42e3cd380f` (adapter_config.json, adapter_model.safetensors, chat template,
+  tokenizer config, trainer state, training record).
+- Training set: private dataset repo `Chidera123/scenespec-sft-v1`, commit
+  `a50441630463ba220dbc0f3568d6e61416f8ae6f`. `sft_v1.jsonl` SHA-256
+  `6cc91d48ea912aa9d8e9cc5031206225d6f8eb4d4551f25fa0117d7c050d013c` (1,610 rows); `sft_v1_verified.jsonl` SHA-256
+  `4e704828b71e3aef73f0e7ca373c262e4409b77b6591bbfdfd37b476477a8ac7`.
+- Code commit at backup time `73c59c59`; training script `scenespec/cloud/gemma_sft.py`; seed 0; the full config is
+  in `scenespec/results/gemma_sft_v1_training_record.json` and above under "Training run `gemma-sft-v1`".
+
 ### Prompt style matters for the base model (2026-12-01)
 
 - Halo's SFT trains on a model turn that opens with `<|turn>model\\n` and then the answer. The chat template with

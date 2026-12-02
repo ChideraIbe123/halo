@@ -1,0 +1,25 @@
+{
+ "note": "Twenty hand-written scenes that a working controller should solve: realistic sizes, both relations, different object types, positions and yaws. Written by Claude on 2026-12-02 before the controller was tuned on them. size_m is length, width, height.",
+ "scenes": [
+  {"name": "toy in pot", "relation": "in", "size_m": [0.07, 0.04, 0.05], "xy_m": [0.52, -0.12], "yaw_rad": 0.5, "kind": "container", "footprint": "round", "half_m": 0.08, "height_m": 0.08, "target_xy_m": [0.50, 0.20]},
+  {"name": "marker in bowl", "relation": "in", "size_m": [0.13, 0.015, 0.015], "xy_m": [0.45, -0.15], "yaw_rad": 0.3, "kind": "container", "footprint": "round", "half_m": 0.09, "height_m": 0.06, "target_xy_m": [0.50, 0.20]},
+  {"name": "block in bowl", "relation": "in", "size_m": [0.04, 0.04, 0.04], "xy_m": [0.40, -0.20], "yaw_rad": 0.0, "kind": "container", "footprint": "round", "half_m": 0.075, "height_m": 0.06, "target_xy_m": [0.55, 0.15]},
+  {"name": "cup in box", "relation": "in", "size_m": [0.07, 0.07, 0.09], "xy_m": [0.55, -0.20], "yaw_rad": 0.0, "kind": "container", "footprint": "square", "half_m": 0.12, "height_m": 0.10, "target_xy_m": [0.45, 0.18]},
+  {"name": "bottle in basket", "relation": "in", "size_m": [0.065, 0.065, 0.20], "xy_m": [0.45, -0.22], "yaw_rad": 0.0, "kind": "container", "footprint": "square", "half_m": 0.12, "height_m": 0.10, "target_xy_m": [0.50, 0.15]},
+  {"name": "spoon in bowl", "relation": "in", "size_m": [0.15, 0.035, 0.015], "xy_m": [0.50, -0.18], "yaw_rad": -0.6, "kind": "container", "footprint": "round", "half_m": 0.10, "height_m": 0.07, "target_xy_m": [0.48, 0.18]},
+  {"name": "egg in bowl", "relation": "in", "size_m": [0.06, 0.045, 0.045], "xy_m": [0.60, -0.10], "yaw_rad": 1.0, "kind": "container", "footprint": "round", "half_m": 0.07, "height_m": 0.05, "target_xy_m": [0.45, 0.15]},
+  {"name": "screwdriver in box", "relation": "in", "size_m": [0.18, 0.03, 0.03], "xy_m": [0.42, -0.20], "yaw_rad": 0.8, "kind": "container", "footprint": "square", "half_m": 0.12, "height_m": 0.08, "target_xy_m": [0.52, 0.15]},
+  {"name": "can in pot", "relation": "in", "size_m": [0.066, 0.066, 0.12], "xy_m": [0.48, -0.15], "yaw_rad": 0.0, "kind": "container", "footprint": "round", "half_m": 0.10, "height_m": 0.10, "target_xy_m": [0.55, 0.20]},
+  {"name": "pen stood in mug", "relation": "in", "size_m": [0.012, 0.012, 0.14], "xy_m": [0.50, -0.15], "yaw_rad": 0.0, "kind": "container", "footprint": "round", "half_m": 0.045, "height_m": 0.10, "target_xy_m": [0.50, 0.15]},
+  {"name": "block on plate", "relation": "on", "size_m": [0.045, 0.045, 0.06], "xy_m": [0.50, -0.10], "yaw_rad": 0.0, "kind": "surface", "footprint": "round", "half_m": 0.09, "height_m": 0.016, "target_xy_m": [0.50, 0.22]},
+  {"name": "cup on tray", "relation": "on", "size_m": [0.07, 0.07, 0.09], "xy_m": [0.42, -0.18], "yaw_rad": 0.0, "kind": "surface", "footprint": "square", "half_m": 0.12, "height_m": 0.02, "target_xy_m": [0.52, 0.18]},
+  {"name": "can on plate", "relation": "on", "size_m": [0.066, 0.066, 0.12], "xy_m": [0.55, -0.15], "yaw_rad": 0.0, "kind": "surface", "footprint": "round", "half_m": 0.11, "height_m": 0.02, "target_xy_m": [0.45, 0.18]},
+  {"name": "fork on plate", "relation": "on", "size_m": [0.19, 0.025, 0.012], "xy_m": [0.45, -0.20], "yaw_rad": 0.4, "kind": "surface", "footprint": "round", "half_m": 0.12, "height_m": 0.02, "target_xy_m": [0.50, 0.16]},
+  {"name": "remote on book", "relation": "on", "size_m": [0.17, 0.045, 0.02], "xy_m": [0.50, -0.22], "yaw_rad": -0.4, "kind": "surface", "footprint": "square", "half_m": 0.09, "height_m": 0.03, "target_xy_m": [0.48, 0.15]},
+  {"name": "banana on plate", "relation": "on", "size_m": [0.17, 0.04, 0.035], "xy_m": [0.58, -0.12], "yaw_rad": 1.2, "kind": "surface", "footprint": "round", "half_m": 0.12, "height_m": 0.02, "target_xy_m": [0.45, 0.20]},
+  {"name": "duck on block", "relation": "on", "size_m": [0.07, 0.06, 0.06], "xy_m": [0.45, -0.15], "yaw_rad": 0.0, "kind": "surface", "footprint": "square", "half_m": 0.04, "height_m": 0.05, "target_xy_m": [0.52, 0.15]},
+  {"name": "marker on tray", "relation": "on", "size_m": [0.13, 0.015, 0.015], "xy_m": [0.40, -0.10], "yaw_rad": -1.0, "kind": "surface", "footprint": "square", "half_m": 0.14, "height_m": 0.03, "target_xy_m": [0.55, 0.20]},
+  {"name": "shaker on plate", "relation": "on", "size_m": [0.05, 0.05, 0.10], "xy_m": [0.52, -0.25], "yaw_rad": 0.0, "kind": "surface", "footprint": "round", "half_m": 0.10, "height_m": 0.02, "target_xy_m": [0.50, 0.12]},
+  {"name": "bottle on tray", "relation": "on", "size_m": [0.065, 0.065, 0.20], "xy_m": [0.48, -0.18], "yaw_rad": 0.0, "kind": "surface", "footprint": "square", "half_m": 0.12, "height_m": 0.03, "target_xy_m": [0.50, 0.20]}
+ ]
+}

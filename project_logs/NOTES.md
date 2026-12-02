@@ -376,3 +376,17 @@ Unverified or weak:
 - The references are reviewed estimates, not measurements, and the teacher's failures are almost all size.
 - One seed, one training run. Costs are estimates from wall time and token counts, not dashboard readings.
 - OpenAI spend so far: 28.43 dollars by token count (pilot 1.12, sample 2.24, dev 2.42, train 22.65).
+
+## 2026-12-02. Few-shot baseline, stage 4, backups
+
+- Few-shot base Gemma, one try: 68.1 percent on stages 1 to 3 and 66.5 at stage 4. Tuned Gemma: 74.2 and 66.5.
+  On unseen objects few-shot is ahead (72.0 against 68.3). Best of 5 is level. Full table in GEMMA_LOG.md.
+- Stage 4 exists and runs at about 0.3 s per episode. 19 of 20 hand-written scenes pass untuned. It cannot lift
+  boxes about 12 mm thin or less; that removes pens and similar from every method that writes them.
+- All saved dev answers and all 10,075 teacher training answers were rescored through stage 4 on Modal CPU in
+  about 5 minutes of wall time.
+- "lookup, else tuned" 81.9 percent (stage 4: 76.4); "lookup, else few-shot base" 83.5 (76.9); "lookup, else
+  base" 67.0 (61.5).
+- Adapter and training set backed up to private HuggingFace repos.
+- Unverified: costs are estimates. The controller's thin-object limit has not been investigated. One training
+  run, one seed, 11 unseen object names.

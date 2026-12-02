@@ -1,0 +1,116 @@
+{
+ "results": "scenespec/results/dev_v0_gemma_sft_v1_thinkoff_greedy.json",
+ "tasks_failing_on_size": 40,
+ "by_bucket": {
+  "unseen_object": 21,
+  "unseen_pair": 10,
+  "seen_object": 9
+ },
+ "tasks_by_side": {
+  "object": 18,
+  "target": 25
+ },
+ "dimensions": {
+  "target half-width too large": 21,
+  "object largest too small": 9,
+  "object middle too large": 8,
+  "target height too large": 5,
+  "object smallest too small": 1,
+  "object middle too small": 1,
+  "object largest too large": 1,
+  "object smallest too large": 1
+ },
+ "how_far": {
+  "within 10% of the allowed limit": 13,
+  "10 to 30% past it": 20,
+  "30 to 100% past it": 13,
+  "more than 100% past it": 1
+ },
+ "top_names": [
+  {
+   "name": "cup (target)",
+   "failures": 18,
+   "examples": [
+    "half-width 0.065 m, range 0.0275 to 0.0475 (too large, 14% past the limit) [0030]",
+    "half-width 0.065 m, range 0.0275 to 0.0475 (too large, 14% past the limit) [0036]",
+    "half-width 0.065 m, range 0.0275 to 0.0475 (too large, 14% past the limit) [0037]",
+    "half-width 0.1 m, range 0.0275 to 0.0475 (too large, 75% past the limit) [0039]"
+   ]
+  },
+  {
+   "name": "fork (object)",
+   "failures": 9,
+   "examples": [
+    "middle 0.038 m, range 0.02 to 0.03 (too large, 6% past the limit) [0004]",
+    "middle 0.038 m, range 0.02 to 0.03 (too large, 6% past the limit) [0005]",
+    "middle 0.038 m, range 0.02 to 0.03 (too large, 6% past the limit) [0010]",
+    "middle 0.038 m, range 0.02 to 0.03 (too large, 6% past the limit) [0019]"
+   ]
+  },
+  {
+   "name": "case (object)",
+   "failures": 5,
+   "examples": [
+    "smallest 0.015 m, range 0.02 to 0.06 (too small, 6% past the limit) [0043]",
+    "middle 0.015 m, range 0.04 to 0.09 (too small, 53% past the limit) [0043]",
+    "largest 0.07 m, range 0.13 to 0.23 (too small, 33% past the limit) [0043]",
+    "largest 0.06 m, range 0.13 to 0.23 (too small, 42% past the limit) [0067]"
+   ]
+  },
+  {
+   "name": "container (target)",
+   "failures": 3,
+   "examples": [
+    "height 0.24 m, range 0.04 to 0.15 (too large, 33% past the limit) [0146]",
+    "height 0.19 m, range 0.04 to 0.15 (too large, 6% past the limit) [0156]",
+    "height 0.24 m, range 0.04 to 0.15 (too large, 33% past the limit) [0181]"
+   ]
+  },
+  {
+   "name": "jar (target)",
+   "failures": 3,
+   "examples": [
+    "half-width 0.135 m, range 0.025 to 0.05 (too large, 125% past the limit) [0154]",
+    "height 0.25 m, range 0.07 to 0.18 (too large, 16% past the limit) [0154]",
+    "half-width 0.09 m, range 0.025 to 0.05 (too large, 50% past the limit) [0169]"
+   ]
+  },
+  {
+   "name": "cellar (object)",
+   "failures": 2,
+   "examples": [
+    "largest 0.04 m, range 0.05 to 0.14 (too small, 0% past the limit) [0022]",
+    "largest 0.04 m, range 0.05 to 0.14 (too small, 0% past the limit) [0058]"
+   ]
+  },
+  {
+   "name": "block (object)",
+   "failures": 2,
+   "examples": [
+    "middle 0.07 m, range 0.025 to 0.05 (too large, 17% past the limit) [0108]",
+    "largest 0.12 m, range 0.025 to 0.08 (too large, 25% past the limit) [0108]"
+   ]
+  },
+  {
+   "name": "tape (object)",
+   "failures": 1,
+   "examples": [
+    "smallest 0.07 m, range 0.012 to 0.05 (too large, 17% past the limit) [0122]"
+   ]
+  },
+  {
+   "name": "block (target)",
+   "failures": 1,
+   "examples": [
+    "half-width 0.06 m, range 0.0125 to 0.04 (too large, 25% past the limit) [0127]"
+   ]
+  },
+  {
+   "name": "spoon (object)",
+   "failures": 1,
+   "examples": [
+    "middle 0.06 m, range 0.025 to 0.046 (too large, 9% past the limit) [0153]"
+   ]
+  }
+ ]
+}

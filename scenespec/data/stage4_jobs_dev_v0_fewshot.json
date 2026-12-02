@@ -1,0 +1,18 @@
+[
+ {
+  "name": "dev_v0_s4_gemma_fewshot_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/gemma_base_fewshot_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_gemma_fewshot_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/gemma_base_fewshot_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_s4_hybrid_fewshot",
+  "method": "hybrid",
+  "table": "scenespec/data/sft_v1_lookup.json",
+  "outputs": "scenespec/results/gemma_base_fewshot_dev_v0_outputs.json"
+ }
+]

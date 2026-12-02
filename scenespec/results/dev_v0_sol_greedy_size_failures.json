@@ -1,0 +1,119 @@
+{
+ "results": "scenespec/results/dev_v0_sol_greedy.json",
+ "tasks_failing_on_size": 41,
+ "by_bucket": {
+  "unseen_object": 16,
+  "unseen_pair": 11,
+  "seen_object": 14
+ },
+ "tasks_by_side": {
+  "target": 31,
+  "object": 16
+ },
+ "dimensions": {
+  "target half-width too large": 23,
+  "object largest too small": 13,
+  "target height too large": 5,
+  "target height too small": 3,
+  "object middle too large": 2,
+  "object smallest too small": 2,
+  "object middle too small": 2,
+  "object largest too large": 1
+ },
+ "how_far": {
+  "10 to 30% past it": 17,
+  "30 to 100% past it": 13,
+  "within 10% of the allowed limit": 20,
+  "more than 100% past it": 1
+ },
+ "top_names": [
+  {
+   "name": "cup (target)",
+   "failures": 18,
+   "examples": [
+    "half-width 0.075 m, range 0.0275 to 0.0475 (too large, 32% past the limit) [0030]",
+    "half-width 0.065 m, range 0.0275 to 0.0475 (too large, 14% past the limit) [0036]",
+    "half-width 0.08 m, range 0.0275 to 0.0475 (too large, 40% past the limit) [0037]",
+    "half-width 0.076 m, range 0.0275 to 0.0475 (too large, 33% past the limit) [0039]"
+   ]
+  },
+  {
+   "name": "spoon (object)",
+   "failures": 4,
+   "examples": [
+    "largest 0.09 m, range 0.13 to 0.25 (too small, 13% past the limit) [0090]",
+    "largest 0.095 m, range 0.13 to 0.25 (too small, 9% past the limit) [0101]",
+    "middle 0.065 m, range 0.025 to 0.046 (too large, 18% past the limit) [0153]",
+    "largest 0.095 m, range 0.13 to 0.25 (too small, 9% past the limit) [0158]"
+   ]
+  },
+  {
+   "name": "block (object)",
+   "failures": 4,
+   "examples": [
+    "middle 0.07 m, range 0.025 to 0.05 (too large, 17% past the limit) [0108]",
+    "largest 0.1 m, range 0.025 to 0.08 (too large, 4% past the limit) [0108]",
+    "smallest 0.012 m, range 0.018 to 0.05 (too small, 17% past the limit) [0174]",
+    "middle 0.016 m, range 0.025 to 0.05 (too small, 20% past the limit) [0174]"
+   ]
+  },
+  {
+   "name": "cup (object)",
+   "failures": 3,
+   "examples": [
+    "smallest 0.044 m, range 0.055 to 0.095 (too small, 0% past the limit) [0112]",
+    "middle 0.044 m, range 0.06 to 0.095 (too small, 8% past the limit) [0112]",
+    "largest 0.05 m, range 0.065 to 0.13 (too small, 4% past the limit) [0112]"
+   ]
+  },
+  {
+   "name": "container (target)",
+   "failures": 3,
+   "examples": [
+    "height 0.22 m, range 0.04 to 0.15 (too large, 22% past the limit) [0146]",
+    "height 0.22 m, range 0.04 to 0.15 (too large, 22% past the limit) [0156]",
+    "height 0.25 m, range 0.04 to 0.15 (too large, 39% past the limit) [0181]"
+   ]
+  },
+  {
+   "name": "remote (object)",
+   "failures": 2,
+   "examples": [
+    "largest 0.08 m, range 0.13 to 0.24 (too small, 23% past the limit) [0051]",
+    "largest 0.075 m, range 0.13 to 0.24 (too small, 28% past the limit) [0055]"
+   ]
+  },
+  {
+   "name": "case (object)",
+   "failures": 2,
+   "examples": [
+    "largest 0.061 m, range 0.13 to 0.23 (too small, 41% past the limit) [0067]",
+    "largest 0.06 m, range 0.13 to 0.23 (too small, 42% past the limit) [0074]"
+   ]
+  },
+  {
+   "name": "tray (target)",
+   "failures": 2,
+   "examples": [
+    "height 0.015 m, range 0.02 to 0.06 (too small, 6% past the limit) [0111]",
+    "height 0.015 m, range 0.02 to 0.06 (too small, 6% past the limit) [0123]"
+   ]
+  },
+  {
+   "name": "block (target)",
+   "failures": 2,
+   "examples": [
+    "half-width 0.06 m, range 0.0125 to 0.04 (too large, 25% past the limit) [0127]",
+    "half-width 0.05 m, range 0.0125 to 0.04 (too large, 4% past the limit) [0136]"
+   ]
+  },
+  {
+   "name": "marker (object)",
+   "failures": 2,
+   "examples": [
+    "largest 0.08 m, range 0.11 to 0.15 (too small, 9% past the limit) [0145]",
+    "largest 0.075 m, range 0.11 to 0.15 (too small, 15% past the limit) [0172]"
+   ]
+  }
+ ]
+}

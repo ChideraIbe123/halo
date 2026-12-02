@@ -6,7 +6,7 @@ Track: modal. One entry per Modal run, failed and cancelled ones included. Works
 
 | Runs | GPU hours | CPU hours | Dollars spent |
 |---|---|---|---|
-| 15 | about 1.0 H200 (estimate from wall time) | about 1 core-hour (estimate) | about 4.70 (estimate, not read from the dashboard) |
+| 23 | about 1.45 H200 (estimate from wall time) | about 4 core-hours (estimate) | about 7.00 (estimate, not read from the dashboard) |
 
 Credit: 30 dollars available, 200 pending, possibly 200 more from a teammate (participant's figures, 2026-12-01).
 Workspace spend limit: 0, so jobs stop when credits run out.
@@ -143,3 +143,49 @@ none was read from the dashboard. Estimates given before each run were in the sa
 - Against the caps: training (pre-check plus run) about 1.05 of 3 dollars; scoring the tuned model (two prompt
   styles) plus the like-for-like base run about 2.10 of 3 dollars.
 - Problems: none failed. Batching 8 prompts made generation about five times faster than the pilot run.
+
+### 2026-12-02, 00:01 to 00:39 CST, `gemma-infer-v0`, few-shot baseline (four attempts)
+
+- Started by: Claude Code, on the participant's go (cap 3 dollars). Estimate given before: about 1 to 1.5 dollars.
+- Command: `modal run scenespec/cloud/gemma_infer.py --tasks scenespec/data/dev_v0.jsonl --fewshot
+  scenespec/data/fewshot_v0.jsonl [--batch-size 4] --out scenespec/results/gemma_base_fewshot_dev_v0_outputs.json`.
+- Purpose: inference. Base Gemma with the checker's rules and 5 verified training examples in the prompt, 182
+  dev tasks, 1 greedy + 5 samples. One H200.
+- Attempts:
+  1. 00:01, stopped by hand after about 2 minutes: the five examples did not include a long thin object stood on
+     end. Replaced one example and restarted. App `ap-SWHhnldspz1aiozzu9I9dL`.
+  2. 00:03 to 00:05, failed: CUDA out of memory at batch 8 (40 sampled sequences of about 3,000 prompt tokens;
+     122 GB allocated). Fix: batch 4.
+  3. 00:06 to 00:12, failed on our side: the Mac lost name resolution and the Modal client disconnected, which
+     stopped the run.
+  4. 00:22 to 00:39, succeeded: 980 s inside the function, generation 949 s, 132,178 new tokens, peak 105.0 GB
+     allocated.
+- Cost: not read. Estimate: about 1.95 dollars for the four attempts together (about 26 minutes of H200).
+- Result: `scenespec/results/gemma_base_fewshot_dev_v0_outputs.json`. Scores in GEMMA_LOG.md.
+
+### 2026-12-02, 00:01 CST, `hf-backup` (CPU)
+
+- Started by: Claude Code, on the participant's instruction to back up now. Estimate before: under one cent.
+- Command: `modal run scenespec/cloud/hf_backup.py --adapter /mnt/halo/checkpoints/gemma-sft-v1/checkpoint-1209
+  --model-repo scenespec-gemma4-26b-a4b-lora-v1 --dataset-repo scenespec-sft-v1 --data sft_v1.jsonl,sft_v1_verified.jsonl ...`.
+- Hardware: one CPU container, 2 cores. About 1.5 minutes.
+- Result: both repos created **private**. Model `Chidera123/scenespec-gemma4-26b-a4b-lora-v1` at commit
+  `9b593c07030b580e95bf859e73e3bb42e3cd380f`; dataset `Chidera123/scenespec-sft-v1` at commit
+  `a50441630463ba220dbc0f3568d6e61416f8ae6f`. Record: `scenespec/results/gemma_sft_v1_backup.json`.
+
+### 2026-12-02, 00:25 to 00:45 CST, `scenespec-check-cpu`, stage 4 rescoring (parallel CPU checks)
+
+- Started by: Claude Code, on the participant's go (cap 4 dollars). Estimate before: under 1 dollar.
+- Script: `scenespec/cloud/check_cpu.py`. Each container is the stock Halo image with the checkout copied in and
+  MuJoCo from the hash-pinned bootstrap; 2 CPU cores, up to 60 containers, chunks of 20 tasks. No model is called.
+- Three runs:
+  1. `main --tasks dev_v0.jsonl --jobs stage4_jobs_dev_v0.json`: 10 methods x 182 tasks (100 chunks), all four
+     stages. 84 s of wall time.
+  2. `verify --tasks train_v1.jsonl --outputs teacher_gpt-6.2-sol_train_v1_outputs.json`: 10,075 teacher answers
+     over 2,015 tasks (101 chunks). 128 s of wall time. 7,349 answers reach stage 4 and 7,054 pass it.
+  3. `main` again for the 3 few-shot jobs (30 chunks). About 1 minute.
+- Throughput: about 10,000 answers checked in about 2 minutes of wall time in run 2, so roughly 80 answers per
+  second across the containers.
+- Cost: not read. Estimate: well under 1 dollar for all three (a few CPU core-hours).
+- Results: `scenespec/results/dev_v0_s4_*.json`, `teacher_gpt-6.2-sol_train_v1_stage4.json`.
+- Problems: none. The client prints a harmless "asynchronous generator is already running" message on exit.

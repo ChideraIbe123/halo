@@ -70,7 +70,7 @@ def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature
     after_load = torch.cuda.max_memory_allocated()
     torch.manual_seed(seed)
     outputs, new_tokens = {}, 0
-    chat = lambda item: [{"role": "user", "content": item["prompt"]}]      # noqa: E731
+    chat = lambda item: item.get("messages") or [{"role": "user", "content": item["prompt"]}]      # noqa: E731
     for first in range(0, len(prompts), batch_size):
         batch = prompts[first: first + batch_size]
         if prompt_style == "training":
@@ -102,13 +102,16 @@ def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature
 
 
 @app.local_entrypoint()
-def main(tasks: str, out: str, samples: int = 5, max_new_tokens: int = 256, temperature: float = 0.8, seed: int = 0, batch_size: int = 8, adapter: str = "", prompt_style: str = "thinking_off", limit: int = 0):
+def main(tasks: str, out: str, samples: int = 5, max_new_tokens: int = 256, temperature: float = 0.8, seed: int = 0, batch_size: int = 8, adapter: str = "", prompt_style: str = "thinking_off", limit: int = 0, fewshot: str = ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from scenespec.prompt import build_prompt      # noqa: PLC0415 - the checkout is on the path only on the local side
+    from scenespec.prompt import build_fewshot_messages, build_prompt      # noqa: PLC0415 - the checkout is on the path only on the local side
 
     with open(tasks) as f:
         rows = [json.loads(line) for line in f]
     prompts = [dict(id=row["id"], prompt=build_prompt(row["text"], row["contract"])) for row in rows][: limit or None]
+    if fewshot:          # a JSONL of verified training examples to show before every task
+        examples = [json.loads(line) for line in Path(fewshot).read_text().splitlines() if line.strip()]
+        prompts = [dict(id=row["id"], messages=build_fewshot_messages(row["text"], row["contract"], examples)) for row in rows][: limit or None]
     # a deadline on our side as well: a container that cannot start is otherwise restarted for as long as we wait
     result = generate.spawn(prompts, samples, max_new_tokens, temperature, seed, batch_size, adapter, prompt_style).get(timeout=35 * 60)
     Path(out).parent.mkdir(parents=True, exist_ok=True)

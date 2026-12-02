@@ -67,8 +67,10 @@ def score_tasks(tasks, method, sizes, table=None, generated=None, sim=None, cont
     results = []
     for task in tasks:
         contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
-        row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=parse(task["text"]).reason or unsupported_reason(contract, sizes),
-                   headline=is_headline(contract, sizes))
+        override = sizes.get("task_overrides", {}).get(task["text"], {})      # single sentences the review settled by hand
+        row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"],
+                   unsupported=parse(task["text"]).reason or override.get("unsupported") or unsupported_reason(contract, sizes),
+                   headline=override.get("headline", is_headline(contract, sizes)))
         if row["unsupported"] is None:
             if method == "hybrid":
                 # the lookup where the object name is in the training table, the model's one try otherwise

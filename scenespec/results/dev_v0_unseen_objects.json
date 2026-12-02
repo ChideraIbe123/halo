@@ -1,0 +1,489 @@
+{
+ "passes": {
+  "toy": {
+   "tasks": 10,
+   "tuned_v2": 9,
+   "tuned_v1": 9,
+   "fewshot_earlier": 9,
+   "fewshot_strict": 8,
+   "teacher": 8,
+   "base": 5
+  },
+  "fork": {
+   "tasks": 10,
+   "tuned_v2": 3,
+   "tuned_v1": 0,
+   "fewshot_earlier": 5,
+   "fewshot_strict": 10,
+   "teacher": 4,
+   "base": 1
+  },
+  "carrot": {
+   "tasks": 8,
+   "tuned_v2": 1,
+   "tuned_v1": 4,
+   "fewshot_earlier": 3,
+   "fewshot_strict": 4,
+   "teacher": 6,
+   "base": 0
+  },
+  "chopstick": {
+   "tasks": 7,
+   "tuned_v2": 1,
+   "tuned_v1": 5,
+   "fewshot_earlier": 7,
+   "fewshot_strict": 7,
+   "teacher": 4,
+   "base": 0
+  },
+  "case": {
+   "tasks": 10,
+   "tuned_v2": 6,
+   "tuned_v1": 6,
+   "fewshot_earlier": 6,
+   "fewshot_strict": 6,
+   "teacher": 6,
+   "base": 2
+  },
+  "lemon": {
+   "tasks": 7,
+   "tuned_v2": 7,
+   "tuned_v1": 7,
+   "fewshot_earlier": 7,
+   "fewshot_strict": 4,
+   "teacher": 7,
+   "base": 2
+  },
+  "remote": {
+   "tasks": 10,
+   "tuned_v2": 10,
+   "tuned_v1": 6,
+   "fewshot_earlier": 7,
+   "fewshot_strict": 7,
+   "teacher": 7,
+   "base": 4
+  },
+  "cellar": {
+   "tasks": 10,
+   "tuned_v2": 2,
+   "tuned_v1": 2,
+   "fewshot_earlier": 8,
+   "fewshot_strict": 1,
+   "teacher": 8,
+   "base": 7
+  },
+  "strawberry": {
+   "tasks": 5,
+   "tuned_v2": 5,
+   "tuned_v1": 5,
+   "fewshot_earlier": 2,
+   "fewshot_strict": 1,
+   "teacher": 5,
+   "base": 4
+  },
+  "toothbrush": {
+   "tasks": 4,
+   "tuned_v2": 0,
+   "tuned_v1": 0,
+   "fewshot_earlier": 4,
+   "fewshot_strict": 4,
+   "teacher": 0,
+   "base": 0
+  },
+  "glass": {
+   "tasks": 1,
+   "tuned_v2": 0,
+   "tuned_v1": 0,
+   "fewshot_earlier": 0,
+   "fewshot_strict": 0,
+   "teacher": 0,
+   "base": 0
+  }
+ },
+ "totals": {
+  "tuned_v2": 44,
+  "tuned_v1": 44,
+  "fewshot_earlier": 58,
+  "fewshot_strict": 52,
+  "teacher": 55,
+  "base": 25
+ },
+ "failed_checks": {
+  "tuned_v2": {
+   "fork": {
+    "object size": 7,
+    "does not fit": 1
+   },
+   "toy": {
+    "object size": 1
+   },
+   "carrot": {
+    "object size": 7
+   },
+   "chopstick": {
+    "does not fit": 3,
+    "object size": 5
+   },
+   "cellar": {
+    "object size": 8
+   },
+   "case": {
+    "out of bounds": 2,
+    "object size": 2
+   },
+   "toothbrush": {
+    "object size": 4
+   },
+   "glass": {
+    "target size": 1
+   }
+  },
+  "tuned_v1": {
+   "fork": {
+    "object size": 10,
+    "target size": 5
+   },
+   "toy": {
+    "object size": 1
+   },
+   "carrot": {
+    "object size": 4
+   },
+   "remote": {
+    "overlap at start": 2,
+    "object size": 1,
+    "target size": 2
+   },
+   "cellar": {
+    "object size": 8
+   },
+   "case": {
+    "object size": 3,
+    "target size": 1,
+    "out of bounds": 1
+   },
+   "toothbrush": {
+    "does not fit": 4,
+    "object size": 4,
+    "target size": 2
+   },
+   "glass": {
+    "target size": 1
+   },
+   "chopstick": {
+    "target size": 2
+   }
+  },
+  "fewshot_earlier": {
+   "fork": {
+    "does not fit": 4,
+    "object size": 1
+   },
+   "toy": {
+    "target size": 1
+   },
+   "carrot": {
+    "target size": 3,
+    "does not fit": 2
+   },
+   "cellar": {
+    "does not fit": 2
+   },
+   "strawberry": {
+    "object size": 3,
+    "target size": 1
+   },
+   "remote": {
+    "overlap at start": 1,
+    "target size": 3,
+    "does not fit": 1
+   },
+   "case": {
+    "overlap at start": 1,
+    "object size": 4,
+    "target size": 1
+   },
+   "glass": {
+    "target size": 1
+   }
+  },
+  "fewshot_strict": {
+   "toy": {
+    "target size": 2
+   },
+   "carrot": {
+    "target size": 4
+   },
+   "lemon": {
+    "object size": 2,
+    "target size": 1
+   },
+   "cellar": {
+    "object size": 9,
+    "target size": 2
+   },
+   "strawberry": {
+    "object size": 4
+   },
+   "case": {
+    "object size": 4,
+    "target size": 1
+   },
+   "remote": {
+    "overlap at start": 1,
+    "target size": 2
+   },
+   "glass": {
+    "target size": 1
+   }
+  },
+  "teacher": {
+   "toy": {
+    "target size": 1,
+    "object size": 1
+   },
+   "fork": {
+    "overlap at start": 1,
+    "target size": 5,
+    "object size": 4
+   },
+   "carrot": {
+    "target size": 1,
+    "not valid JSON": 1
+   },
+   "chopstick": {
+    "overlap at start": 1,
+    "object size": 2,
+    "target size": 2
+   },
+   "cellar": {
+    "object size": 1,
+    "target size": 2
+   },
+   "case": {
+    "overlap at start": 2,
+    "target size": 2,
+    "object size": 3
+   },
+   "toothbrush": {
+    "object size": 3,
+    "target size": 4
+   },
+   "remote": {
+    "overlap at start": 1,
+    "object size": 2,
+    "target size": 2
+   },
+   "glass": {
+    "object size": 1
+   }
+  },
+  "base": {
+   "toy": {
+    "overlap at start": 4,
+    "object size": 3,
+    "target size": 1
+   },
+   "fork": {
+    "overlap at start": 2,
+    "does not fit": 8,
+    "target size": 2
+   },
+   "carrot": {
+    "target size": 5,
+    "does not fit": 3,
+    "overlap at start": 2
+   },
+   "chopstick": {
+    "does not fit": 7,
+    "object size": 1,
+    "target size": 1
+   },
+   "remote": {
+    "target size": 4,
+    "overlap at start": 2,
+    "wrong target kind": 1,
+    "does not fit": 2
+   },
+   "cellar": {
+    "does not fit": 2,
+    "target size": 1
+   },
+   "case": {
+    "overlap at start": 5,
+    "does not fit": 3,
+    "object size": 4,
+    "target size": 1,
+    "wrong target kind": 1
+   },
+   "lemon": {
+    "not valid JSON": 1,
+    "overlap at start": 1,
+    "object size": 4
+   },
+   "toothbrush": {
+    "does not fit": 4
+   },
+   "glass": {
+    "not valid JSON": 1
+   },
+   "strawberry": {
+    "not valid JSON": 1
+   }
+  }
+ },
+ "copied_size": {
+  "tuned_v2": {
+   "answers": 82,
+   "copied": 4,
+   "percent": 4.9,
+   "compared_with": "scenespec/data/sft_v2_verified.jsonl",
+   "pairs": {
+    "toy <- plush": 2,
+    "toy <- animal": 1,
+    "case <- doll": 1
+   },
+   "any_training_row": {
+    "copied": 30,
+    "percent": 36.6,
+    "pairs": {
+     "fork <- spoon": 6,
+     "remote <- brush": 4,
+     "strawberry <- block": 4,
+     "toy <- plush": 3,
+     "toy <- block": 3,
+     "cellar <- block": 3,
+     "toy <- bottle": 1,
+     "toy <- pepper": 1,
+     "toy <- animal": 1,
+     "lemon <- tomato": 1,
+     "remote <- spoon": 1,
+     "case <- doll": 1,
+     "glass <- cup": 1
+    }
+   }
+  },
+  "tuned_v1": {
+   "answers": 82,
+   "copied": 3,
+   "percent": 3.7,
+   "compared_with": "scenespec/data/sft_v1_verified.jsonl",
+   "pairs": {
+    "toy <- plush": 3
+   },
+   "any_training_row": {
+    "copied": 23,
+    "percent": 28.0,
+    "pairs": {
+     "toy <- plush": 5,
+     "cellar <- block": 4,
+     "toy <- block": 3,
+     "strawberry <- block": 3,
+     "fork <- spoon": 2,
+     "remote <- spoon": 2,
+     "toy <- bottle": 1,
+     "toy <- pepper": 1,
+     "remote <- brush": 1,
+     "glass <- jar": 1
+    }
+   }
+  },
+  "fewshot_earlier": {
+   "answers": 82,
+   "copied": 1,
+   "percent": 1.2,
+   "compared_with": "scenespec/data/sft_v2_verified.jsonl",
+   "pairs": {
+    "fork <- screwdriver": 1
+   },
+   "any_training_row": {
+    "copied": 27,
+    "percent": 32.9,
+    "pairs": {
+     "cellar <- block": 8,
+     "toy <- plush": 3,
+     "toy <- block": 3,
+     "case <- bottle": 3,
+     "fork <- screwdriver": 3,
+     "strawberry <- block": 2,
+     "toy <- bottle": 1,
+     "toy <- cup": 1,
+     "lemon <- block": 1,
+     "cellar <- pod": 1,
+     "glass <- plush": 1
+    }
+   }
+  },
+  "fewshot_strict": {
+   "answers": 82,
+   "copied": 8,
+   "percent": 9.8,
+   "compared_with": "scenespec/data/sft_v2_verified.jsonl",
+   "pairs": {
+    "cellar <- cube": 8
+   },
+   "any_training_row": {
+    "copied": 20,
+    "percent": 24.4,
+    "pairs": {
+     "cellar <- block": 9,
+     "toy <- block": 3,
+     "lemon <- block": 2,
+     "fork <- knife": 1,
+     "toy <- cup": 1,
+     "strawberry <- block": 1,
+     "case <- bottle": 1,
+     "glass <- plush": 1,
+     "carrot <- bar": 1
+    }
+   }
+  },
+  "teacher": {
+   "answers": 82,
+   "copied": 1,
+   "percent": 1.2,
+   "compared_with": "scenespec/data/sft_v2_verified.jsonl",
+   "pairs": {
+    "toy <- animal": 1
+   },
+   "any_training_row": {
+    "copied": 11,
+    "percent": 13.4,
+    "pairs": {
+     "toy <- plush": 2,
+     "toy <- block": 1,
+     "toy <- doll": 1,
+     "toy <- duck": 1,
+     "toy <- animal": 1,
+     "cellar <- cup": 1,
+     "cellar <- tomato": 1,
+     "strawberry <- block": 1,
+     "lemon <- shaker": 1,
+     "toothbrush <- marker": 1
+    }
+   }
+  },
+  "base": {
+   "answers": 82,
+   "copied": 0,
+   "percent": 0.0,
+   "compared_with": "scenespec/data/sft_v2_verified.jsonl",
+   "pairs": {},
+   "any_training_row": {
+    "copied": 24,
+    "percent": 29.3,
+    "pairs": {
+     "chopstick <- straw": 6,
+     "lemon <- block": 6,
+     "toy <- block": 3,
+     "cellar <- block": 3,
+     "strawberry <- block": 2,
+     "toy <- bottle": 1,
+     "carrot <- bottle": 1,
+     "remote <- brush": 1,
+     "case <- brush": 1
+    }
+   }
+  }
+ }
+}

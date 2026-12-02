@@ -21,6 +21,19 @@ REVIEWED_CHANGES_CM = {
     "bowl": dict(middle="10 to 30", largest="10 to 30", date="2026-12-02", reason="Large mixing and serving bowls are 28 to 30 cm across."),
     "spoon": dict(middle="2.5 to 6", date="2026-12-02", reason="The range already allows serving spoons up to 25 cm long, and their bowls are 5 to 6 cm wide."),
 }
+# Low-confidence test names the participant settled on 2026-12-02 from the test task sentences alone (inputs only,
+# before any test scoring). Sizes in cm: smallest, middle, largest, height. They replace the test CSV's corr_* values.
+TEST_SETTLED = {
+    "ring": dict(confidence="medium", meaning="toy stacking ring"),
+    "bread": dict(confidence="medium", meaning="plastic toy bread", smallest="1.2 to 6", middle="4 to 10", largest="6 to 16", height="1.2 to 6"),
+    "bulb": dict(confidence="high", meaning="garlic bulb", smallest="3 to 6.5", middle="3.5 to 7", largest="4 to 7.5", height="3 to 7.5"),
+    "nut": dict(confidence="medium", meaning="metal hex nut", smallest="0.5 to 2", middle="1 to 3.6", largest="1.1 to 4.2", height="0.5 to 2"),
+}
+# Single test sentences settled the same way. `headline: False` keeps a task scored but out of the headline number.
+TEST_TASK_OVERRIDES = {
+    "put the silver ring on the clear bowl": dict(headline=False, reason="a silver ring is not clearly a toy stacking ring; stays low confidence"),
+    "put the light green ring on the orange rod": dict(unsupported="target_not_container_or_surface", reason="a rod is not a container or a surface"),
+}
 HEADLINE_CONFIDENCE = ("high", "medium")
 
 
@@ -50,16 +63,21 @@ def add_test_review(path, objects, targets):
             name, _, role = row["name"].partition(" (")
             if name in objects and objects[name]["rule"] != "excluded" or name in targets:
                 raise ValueError(f"{name}: already in the main review")
-            common = dict(confidence=row["corr_confidence"], headline=row["corr_confidence"] in HEADLINE_CONFIDENCE, note=row["corr_note"], searched_as=row["searched_as"],
+            settled = TEST_SETTLED.get(name, {})
+            confidence = settled.get("confidence", row["corr_confidence"])
+            common = dict(confidence=confidence, headline=confidence in HEADLINE_CONFIDENCE, note=row["corr_note"], searched_as=row["searched_as"],
                           scraped_sources=row["source_sites"].split(), evidence=row["corr_evidence"], review="test_v0_blind")
+            if settled:
+                common["settled_from_task_sentences"] = settled
             if row["corr_gripper_rule"] == "excluded":
                 if role.startswith("object"):
                     objects[name] = dict(rule="excluded", low=[None] * 3, high=[None] * 3, **common)
                 continue
-            extents = [_range_m(row[f"corr_{k}_cm"]) for k in ("smallest", "middle", "largest")]
+            extents = [_range_m(settled.get(k, row[f"corr_{k}_cm"])) for k in ("smallest", "middle", "largest")]
             objects[name] = dict(rule=row["corr_gripper_rule"], low=[e[0] for e in extents], high=[e[1] for e in extents], **common)
-            half, height = target_ranges(*extents, _range_m(row["corr_height_cm"]))
+            half, height = target_ranges(*extents, _range_m(settled.get("height", row["corr_height_cm"])))
             targets[name] = dict(half_m=half, height_m=height, **common)
+    return TEST_TASK_OVERRIDES
 
 
 def main():
@@ -89,9 +107,8 @@ def main():
             if name in TARGET_OPENING_CM:
                 half = [round(v / 200, 5) for v in TARGET_OPENING_CM[name]]
             targets[name] = dict(half_m=half, height_m=height, **common)
-    if args.test_review:
-        add_test_review(args.test_review, objects, targets)
-    out = dict(name=Path(args.out).stem, units="metres",
+    overrides = add_test_review(args.test_review, objects, targets) if args.test_review else {}
+    out = dict(name=Path(args.out).stem, units="metres", task_overrides=overrides,
                provenance="Ranges reviewed by the participant with Claude's help from general knowledge of object sizes. Not measured. The scraped ranges and "
                           "source sites are kept beside them in sizes_v1_review.csv.",
                objects=objects, targets=targets)

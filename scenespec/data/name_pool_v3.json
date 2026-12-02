@@ -1,0 +1,1485 @@
+{
+ "name": "name_pool_v3",
+ "rule": "project_logs/DECISIONS.md, 2026-12-02, Rule for new training names",
+ "min_episodes": 2,
+ "counts": {
+  "pool": 157,
+  "from_train_labels": 74,
+  "from_other_droid_strings": 83,
+  "from_ycb_list": 0,
+  "from_lvis_frequent": 0
+ },
+ "dropped": {
+  "train labels: has a size reference already": 55,
+  "train labels: not one nameable thing": 48,
+  "train labels: dev, test or held-out object name": 13,
+  "train labels: plural or compound of the dev/test name 'apple'": 1,
+  "train labels: outside scope v0 (vague, deformable, fixture, not a thing, or plural)": 4,
+  "train labels: plural or compound of the dev/test name 'case'": 1,
+  "train labels: plural or compound of the dev/test name 'cup'": 1,
+  "train labels: plural or compound of the dev/test name 'corn'": 1,
+  "train labels: plural or compound of the dev/test name 'cellar'": 1,
+  "train labels: plural or compound of the dev/test name 'ring'": 1,
+  "other DROID strings: has a size reference already": 19,
+  "other DROID strings: outside scope v0 (vague, deformable, fixture, not a thing, or plural)": 216,
+  "other DROID strings: dev, test or held-out object name": 29,
+  "other DROID strings: plural or compound of the dev/test name 'cup'": 3,
+  "other DROID strings: rough parse: not an LVIS category word": 149,
+  "other DROID strings: not one nameable thing": 22,
+  "other DROID strings: plural or compound of the dev/test name 'block'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'bottle'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'bowl'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'toy'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'can'": 2,
+  "other DROID strings: plural or compound of the dev/test name 'spoon'": 2,
+  "other DROID strings: plural or compound of the dev/test name 'container'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'fruit'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'ring'": 2,
+  "other DROID strings: plural or compound of the dev/test name 'sweet'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'ball'": 2,
+  "other DROID strings: plural or compound of the dev/test name 'die'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'plate'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'chopstick'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'pen'": 2,
+  "other DROID strings: plural or compound of the dev/test name 'cube'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'book'": 2,
+  "other DROID strings: plural or compound of the dev/test name 'band'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'disc'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'marker'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'fork'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'stick'": 2,
+  "other DROID strings: plural or compound of the dev/test name 'tile'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'box'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'remote'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'sponge'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'lemon'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'bar'": 2,
+  "other DROID strings: plural or compound of the dev/test name 'pod'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'mat'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'nut'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'pencil'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'doll'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'mug'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'straw'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'scoop'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'tape'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'potato'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'bulb'": 1,
+  "other DROID strings: plural or compound of the dev/test name 'disk'": 1
+ },
+ "names": [
+  {
+   "name": "pouch",
+   "source": "train_labels",
+   "real_sentences": 8,
+   "other_droid_episodes": 12,
+   "in_lvis": true,
+   "example": "pick up the glasses pouch and drop it in the red basket",
+   "search_phrase": "pouch"
+  },
+  {
+   "name": "charger",
+   "source": "train_labels",
+   "real_sentences": 7,
+   "other_droid_episodes": 23,
+   "in_lvis": false,
+   "example": "pick up the cable charger and put it in the cable box",
+   "search_phrase": "charger"
+  },
+  {
+   "name": "sunglasses",
+   "source": "train_labels",
+   "real_sentences": 7,
+   "other_droid_episodes": 32,
+   "in_lvis": true,
+   "example": "put the sunglasses in the box",
+   "search_phrase": "sunglasses"
+  },
+  {
+   "name": "tube",
+   "source": "train_labels",
+   "real_sentences": 7,
+   "other_droid_episodes": 60,
+   "in_lvis": false,
+   "example": "pick the tube on the right side of the counter and put it in the basket",
+   "search_phrase": "tube"
+  },
+  {
+   "name": "key",
+   "source": "train_labels",
+   "real_sentences": 5,
+   "other_droid_episodes": 245,
+   "in_lvis": true,
+   "example": "pick up the allen key from the table and put it in the cup",
+   "search_phrase": "key"
+  },
+  {
+   "name": "teddy",
+   "source": "train_labels",
+   "real_sentences": 5,
+   "other_droid_episodes": 32,
+   "in_lvis": false,
+   "example": "pick up the white teddy and put it in the gray basket",
+   "search_phrase": "teddy bear"
+  },
+  {
+   "name": "toothpaste",
+   "source": "train_labels",
+   "real_sentences": 5,
+   "other_droid_episodes": 24,
+   "in_lvis": true,
+   "example": "pick the toothpaste and put it in the cup",
+   "search_phrase": "toothpaste"
+  },
+  {
+   "name": "torch",
+   "source": "train_labels",
+   "real_sentences": 5,
+   "other_droid_episodes": 18,
+   "in_lvis": true,
+   "example": "place a torch on the round tray",
+   "search_phrase": "torch"
+  },
+  {
+   "name": "teabag",
+   "source": "train_labels",
+   "real_sentences": 4,
+   "other_droid_episodes": 5,
+   "in_lvis": false,
+   "example": "pick up the teabag from the table and put it in the white mug",
+   "search_phrase": "teabag"
+  },
+  {
+   "name": "blade",
+   "source": "train_labels",
+   "real_sentences": 3,
+   "other_droid_episodes": 5,
+   "in_lvis": false,
+   "example": "put the blade in the food processor",
+   "search_phrase": "blade"
+  },
+  {
+   "name": "clip",
+   "source": "train_labels",
+   "real_sentences": 3,
+   "other_droid_episodes": 30,
+   "in_lvis": true,
+   "example": "lift the blue clip and put it in the green bowl",
+   "search_phrase": "clip"
+  },
+  {
+   "name": "crayon",
+   "source": "train_labels",
+   "real_sentences": 3,
+   "other_droid_episodes": 26,
+   "in_lvis": true,
+   "example": "place the crayon inside the clear cup",
+   "search_phrase": "crayon"
+  },
+  {
+   "name": "dice",
+   "source": "train_labels",
+   "real_sentences": 3,
+   "other_droid_episodes": 30,
+   "in_lvis": true,
+   "example": "pick up the red dice and put it in the blue cup",
+   "search_phrase": "dice"
+  },
+  {
+   "name": "maize",
+   "source": "train_labels",
+   "real_sentences": 3,
+   "other_droid_episodes": 25,
+   "in_lvis": true,
+   "example": "put the maize in the pot",
+   "search_phrase": "maize"
+  },
+  {
+   "name": "roller",
+   "source": "train_labels",
+   "real_sentences": 3,
+   "other_droid_episodes": 29,
+   "in_lvis": true,
+   "example": "pick up the lint roller and put it in the basket",
+   "search_phrase": "lint roller"
+  },
+  {
+   "name": "scooper",
+   "source": "train_labels",
+   "real_sentences": 3,
+   "other_droid_episodes": 12,
+   "in_lvis": false,
+   "example": "place the scooper in the bowl",
+   "search_phrase": "scooper"
+  },
+  {
+   "name": "stirrer",
+   "source": "train_labels",
+   "real_sentences": 3,
+   "other_droid_episodes": 18,
+   "in_lvis": true,
+   "example": "put one wooden stirrer in the coffee cup on the left",
+   "search_phrase": "stirrer"
+  },
+  {
+   "name": "brick",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 34,
+   "in_lvis": false,
+   "example": "pick up the charger brick from the table and put it on the adaptor",
+   "search_phrase": "lego brick"
+  },
+  {
+   "name": "burger",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "place one burger inside the black basket",
+   "search_phrase": "burger"
+  },
+  {
+   "name": "capsule",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 17,
+   "in_lvis": false,
+   "example": "put the coffee capsule in the big lunchbox",
+   "search_phrase": "coffee capsule"
+  },
+  {
+   "name": "chips",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 25,
+   "in_lvis": false,
+   "example": "put the chips in the green cup",
+   "search_phrase": "chips"
+  },
+  {
+   "name": "coin",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "pick the coin and put it in the pig saving box",
+   "search_phrase": "coin"
+  },
+  {
+   "name": "elastic",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 102,
+   "in_lvis": false,
+   "example": "place the elastic on the cup",
+   "search_phrase": "elastic"
+  },
+  {
+   "name": "eraser",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 108,
+   "in_lvis": true,
+   "example": "pick up the whiteboard eraser and put it on the whiteboard",
+   "search_phrase": "eraser"
+  },
+  {
+   "name": "flamingo",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 0,
+   "in_lvis": true,
+   "example": "put the flamingo in the orange bowl",
+   "search_phrase": "flamingo"
+  },
+  {
+   "name": "flashlight",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 6,
+   "in_lvis": true,
+   "example": "place one black flashlight on the tray on the right",
+   "search_phrase": "flashlight"
+  },
+  {
+   "name": "fleece",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 25,
+   "in_lvis": true,
+   "example": "place the fleece on the spray bottle",
+   "search_phrase": "fleece"
+  },
+  {
+   "name": "fry",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 3,
+   "in_lvis": false,
+   "example": "pick up the plush potato fry and put it in the fries pack",
+   "search_phrase": "fry"
+  },
+  {
+   "name": "funnel",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 0,
+   "in_lvis": true,
+   "example": "pick the funnel and put it on top of the cup on the counter",
+   "search_phrase": "funnel"
+  },
+  {
+   "name": "ruler",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the ruler in the box",
+   "search_phrase": "ruler"
+  },
+  {
+   "name": "stopper",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 6,
+   "in_lvis": false,
+   "example": "put the stopper into the sink drain",
+   "search_phrase": "stopper"
+  },
+  {
+   "name": "strainer",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 9,
+   "in_lvis": true,
+   "example": "place the strainer on the spoon on the right",
+   "search_phrase": "strainer"
+  },
+  {
+   "name": "tiger",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 0,
+   "in_lvis": true,
+   "example": "pick up the plush tiger and put it in the bowl",
+   "search_phrase": "plush tiger"
+  },
+  {
+   "name": "whisk",
+   "source": "train_labels",
+   "real_sentences": 2,
+   "other_droid_episodes": 20,
+   "in_lvis": false,
+   "example": "put the whisk inside the pot",
+   "search_phrase": "whisk"
+  },
+  {
+   "name": "adapter",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 3,
+   "in_lvis": false,
+   "example": "pick up the lightning av digital adapter and put it in the bowl",
+   "search_phrase": "av digital adapter"
+  },
+  {
+   "name": "avocado",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 1,
+   "in_lvis": true,
+   "example": "place the avocado in the white cup",
+   "search_phrase": "avocado"
+  },
+  {
+   "name": "battery",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 5,
+   "in_lvis": true,
+   "example": "put the battery in the alarm clock",
+   "search_phrase": "battery"
+  },
+  {
+   "name": "bean",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 7,
+   "in_lvis": true,
+   "example": "put the bean in the bowl",
+   "search_phrase": "bean"
+  },
+  {
+   "name": "bung",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 14,
+   "in_lvis": false,
+   "example": "put the rubber bung on the brown bottle",
+   "search_phrase": "bung"
+  },
+  {
+   "name": "candle",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": true,
+   "example": "pick up a candle from the table and put it in the bowl",
+   "search_phrase": "candle"
+  },
+  {
+   "name": "card",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 8,
+   "in_lvis": true,
+   "example": "put the orange card in the bowl",
+   "search_phrase": "card"
+  },
+  {
+   "name": "chain",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 3,
+   "in_lvis": false,
+   "example": "pick up the red key chain and put it in the brown bowl",
+   "search_phrase": "chain"
+  },
+  {
+   "name": "chocolate",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 4,
+   "in_lvis": true,
+   "example": "lift the snickers chocolate and put it in the bowl",
+   "search_phrase": "chocolate"
+  },
+  {
+   "name": "coke",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 3,
+   "in_lvis": false,
+   "example": "lift the coke and put it in the black bowl",
+   "search_phrase": "coke"
+  },
+  {
+   "name": "cookie",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 9,
+   "in_lvis": true,
+   "example": "put a cookie inside the styrofoam container",
+   "search_phrase": "cookie"
+  },
+  {
+   "name": "cutter",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 4,
+   "in_lvis": false,
+   "example": "pick up the heart shaped cookie cutter and put it in the clear lunch box",
+   "search_phrase": "cookie cutter"
+  },
+  {
+   "name": "dinosaur",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 1,
+   "in_lvis": false,
+   "example": "pick up the green dinosaur and put it in the silver pot",
+   "search_phrase": "dinosaur"
+  },
+  {
+   "name": "frother",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 3,
+   "in_lvis": false,
+   "example": "pick up the swinging frother and put it on the silver pot",
+   "search_phrase": "frother"
+  },
+  {
+   "name": "garlic",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 10,
+   "in_lvis": true,
+   "example": "pick up the garlic and place it in the bowl",
+   "search_phrase": "garlic"
+  },
+  {
+   "name": "hamburger",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": true,
+   "example": "put one hamburger inside the black basket",
+   "search_phrase": "hamburger"
+  },
+  {
+   "name": "highlighter",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 6,
+   "in_lvis": false,
+   "example": "put the highlighter inside the cup",
+   "search_phrase": "highlighter"
+  },
+  {
+   "name": "keyholder",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": false,
+   "example": "put the blue keyholder on the left bowl",
+   "search_phrase": "keyholder"
+  },
+  {
+   "name": "lego",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 20,
+   "in_lvis": true,
+   "example": "put the lego on the tool box",
+   "search_phrase": "lego"
+  },
+  {
+   "name": "liner",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": true,
+   "example": "put the cupcake liner in the blue bowl",
+   "search_phrase": "cupcake liner"
+  },
+  {
+   "name": "marshmallow",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 4,
+   "in_lvis": false,
+   "example": "pick up the marshmallow from the table and place it in the pack",
+   "search_phrase": "marshmallow"
+  },
+  {
+   "name": "measure",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "put the tape measure in the box",
+   "search_phrase": "tape measure"
+  },
+  {
+   "name": "mortar",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": false,
+   "example": "put the wooden mortar in the silver cup",
+   "search_phrase": "mortar"
+  },
+  {
+   "name": "nail",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": false,
+   "example": "put the silver nail inside the clear container on the right",
+   "search_phrase": "nail"
+  },
+  {
+   "name": "novel",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 2,
+   "in_lvis": false,
+   "example": "pick up the novel and place it on the bed frame",
+   "search_phrase": "novel"
+  },
+  {
+   "name": "opener",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 13,
+   "in_lvis": true,
+   "example": "put the can opener inside the container",
+   "search_phrase": "can opener"
+  },
+  {
+   "name": "pad",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 5,
+   "in_lvis": true,
+   "example": "put the white pad in the storage bin",
+   "search_phrase": "mouse pad"
+  },
+  {
+   "name": "pearl",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": false,
+   "example": "pick up the pearl from the table and put it in the white cup",
+   "search_phrase": "pearl"
+  },
+  {
+   "name": "pin",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 15,
+   "in_lvis": true,
+   "example": "put the rolling pin in the silver cup on the left",
+   "search_phrase": "rolling pin"
+  },
+  {
+   "name": "plaque",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the wooden plaque in the lunch pack",
+   "search_phrase": "plaque"
+  },
+  {
+   "name": "potholder",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 8,
+   "in_lvis": true,
+   "example": "put the grey potholder on the plastic jar",
+   "search_phrase": "potholder"
+  },
+  {
+   "name": "purse",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 10,
+   "in_lvis": true,
+   "example": "pick up the black purse and put it in the clear cup",
+   "search_phrase": "purse"
+  },
+  {
+   "name": "rod",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 37,
+   "in_lvis": true,
+   "example": "pick up the round wooden rod and put it on top of the rectangular wooden block",
+   "search_phrase": "rod"
+  },
+  {
+   "name": "scourer",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 1,
+   "in_lvis": false,
+   "example": "put the wire scourer in the pot",
+   "search_phrase": "wire scourer"
+  },
+  {
+   "name": "tag",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": true,
+   "example": "put the black tag in the storage box",
+   "search_phrase": "tag"
+  },
+  {
+   "name": "timer",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 0,
+   "in_lvis": true,
+   "example": "put the timer in the red cup",
+   "search_phrase": "timer"
+  },
+  {
+   "name": "token",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 14,
+   "in_lvis": false,
+   "example": "place the token inside the grid",
+   "search_phrase": "token"
+  },
+  {
+   "name": "tong",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 4,
+   "in_lvis": false,
+   "example": "put the tong into the bucket",
+   "search_phrase": "tong"
+  },
+  {
+   "name": "watermelon",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 12,
+   "in_lvis": true,
+   "example": "put the watermelon on the black tray",
+   "search_phrase": "watermelon"
+  },
+  {
+   "name": "zucchini",
+   "source": "train_labels",
+   "real_sentences": 1,
+   "other_droid_episodes": 12,
+   "in_lvis": true,
+   "example": "put the cut zucchini on the green plate",
+   "search_phrase": "zucchini"
+  },
+  {
+   "name": "button",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 1556,
+   "in_lvis": true,
+   "example": "put all the objects in the measuring cup into the red bowl and press the red button on the thing",
+   "search_phrase": "button"
+  },
+  {
+   "name": "knob",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 152,
+   "in_lvis": true,
+   "example": "turn the second blue knob from the right to the left",
+   "search_phrase": "knob"
+  },
+  {
+   "name": "shoe",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 82,
+   "in_lvis": true,
+   "example": "move the grey shoe to the left",
+   "search_phrase": "shoe"
+  },
+  {
+   "name": "tray",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 67,
+   "in_lvis": true,
+   "example": "move the wooden tray to the left",
+   "search_phrase": "tray"
+  },
+  {
+   "name": "mouse",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 62,
+   "in_lvis": true,
+   "example": "move the mouse to the right",
+   "search_phrase": "mouse"
+  },
+  {
+   "name": "sneaker",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 42,
+   "in_lvis": true,
+   "example": "pick up the left sneaker and put it on top of the right sneaker",
+   "search_phrase": "sneaker"
+  },
+  {
+   "name": "lamp",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 36,
+   "in_lvis": true,
+   "example": "pull the longer cord of the ceiling lamp",
+   "search_phrase": "lamp"
+  },
+  {
+   "name": "peach",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 30,
+   "in_lvis": true,
+   "example": "pick up the peach from the shelf and place it on top of the shelf",
+   "search_phrase": "peach"
+  },
+  {
+   "name": "peg",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 30,
+   "in_lvis": true,
+   "example": "hang the peg on the black stand",
+   "search_phrase": "peg"
+  },
+  {
+   "name": "file",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 24,
+   "in_lvis": true,
+   "example": "close the purple file",
+   "search_phrase": "file"
+  },
+  {
+   "name": "moose",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 23,
+   "in_lvis": true,
+   "example": "put the moose in the plastic bag",
+   "search_phrase": "moose"
+  },
+  {
+   "name": "clock",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 23,
+   "in_lvis": true,
+   "example": "move the black clock cable to the right side of the bed, pick up the digital clock and place it on the left side of the bed",
+   "search_phrase": "alarm clock"
+  },
+  {
+   "name": "soap",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 23,
+   "in_lvis": true,
+   "example": "remove the white bar of soap from the top of the container with the blue lid and place it on top of the green lid on the right",
+   "search_phrase": "bar of soap"
+  },
+  {
+   "name": "lock",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 21,
+   "in_lvis": true,
+   "example": "turn the lock in an anticlockwise direction",
+   "search_phrase": "lock"
+  },
+  {
+   "name": "wallet",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 20,
+   "in_lvis": true,
+   "example": "put the black wallet in the black bag",
+   "search_phrase": "wallet"
+  },
+  {
+   "name": "sweatshirt",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 20,
+   "in_lvis": true,
+   "example": "put the beige sweatshirt in the bag",
+   "search_phrase": "sweatshirt"
+  },
+  {
+   "name": "pole",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 15,
+   "in_lvis": true,
+   "example": "put the light green ring through the pole",
+   "search_phrase": "pole"
+  },
+  {
+   "name": "robe",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 13,
+   "in_lvis": true,
+   "example": "place the robe on the right end of the rail",
+   "search_phrase": "robe"
+  },
+  {
+   "name": "slipper",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 12,
+   "in_lvis": true,
+   "example": "move the right slipper to the right end of the topmost shelf",
+   "search_phrase": "slipper"
+  },
+  {
+   "name": "bucket",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 12,
+   "in_lvis": true,
+   "example": "turn the white bucket in a clockwise direction",
+   "search_phrase": "bucket"
+  },
+  {
+   "name": "vest",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 12,
+   "in_lvis": true,
+   "example": "pull the zipper of the black vest up",
+   "search_phrase": "vest"
+  },
+  {
+   "name": "light",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 11,
+   "in_lvis": true,
+   "example": "pick up the flash light and place it standing with the light facing downwards on the table",
+   "search_phrase": "light"
+  },
+  {
+   "name": "hood",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 10,
+   "in_lvis": true,
+   "example": "remove the black hood from the couch and put it on the chair",
+   "search_phrase": "hood"
+  },
+  {
+   "name": "detergent",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 9,
+   "in_lvis": true,
+   "example": "pour the detergent into the washing machine",
+   "search_phrase": "detergent"
+  },
+  {
+   "name": "board",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 9,
+   "in_lvis": true,
+   "example": "put the chopping board in the drawer",
+   "search_phrase": "board"
+  },
+  {
+   "name": "peeler",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 9,
+   "in_lvis": true,
+   "example": "remove the white potato peeler from the drawer and put it on the tabe",
+   "search_phrase": "potato peeler"
+  },
+  {
+   "name": "paddle",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 9,
+   "in_lvis": true,
+   "example": "put the paddle inside the open drawer then close the drawer",
+   "search_phrase": "paddle"
+  },
+  {
+   "name": "oil",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 8,
+   "in_lvis": true,
+   "example": "move the bottle of oil on the white plate to the left, put the garlic on the white plate in the silver pot",
+   "search_phrase": "bottle of oil"
+  },
+  {
+   "name": "teapot",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 8,
+   "in_lvis": true,
+   "example": "move the blue teapot from the right to the left cooker",
+   "search_phrase": "teapot"
+  },
+  {
+   "name": "eggplant",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 7,
+   "in_lvis": true,
+   "example": "move the eggplant to the right",
+   "search_phrase": "eggplant"
+  },
+  {
+   "name": "helmet",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 7,
+   "in_lvis": true,
+   "example": "move the white object from one arm of the couch to the other,put the remote on the left arm of the couch and then move the helmet to the corner",
+   "search_phrase": "helmet"
+  },
+  {
+   "name": "fan",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 7,
+   "in_lvis": true,
+   "example": "pull the longest chord of the ceiling fan",
+   "search_phrase": "ceiling fan"
+  },
+  {
+   "name": "pumpkin",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 6,
+   "in_lvis": true,
+   "example": "push the pumpkin to the left and place it on the dustpan",
+   "search_phrase": "pumpkin"
+  },
+  {
+   "name": "crate",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 6,
+   "in_lvis": true,
+   "example": "move the black crate to the left",
+   "search_phrase": "crate"
+  },
+  {
+   "name": "coat",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 5,
+   "in_lvis": true,
+   "example": "drop the coat onto the seat of the chair",
+   "search_phrase": "coat"
+  },
+  {
+   "name": "magazine",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 5,
+   "in_lvis": true,
+   "example": "pick the magazine up from the arm rest and place it in front of the monitor",
+   "search_phrase": "magazine"
+  },
+  {
+   "name": "hammer",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 5,
+   "in_lvis": true,
+   "example": "hang the hammer on the rightmost hanger",
+   "search_phrase": "hammer"
+  },
+  {
+   "name": "strap",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 5,
+   "in_lvis": true,
+   "example": "pick up the pink strap with chains and put it in the open drawer",
+   "search_phrase": "strap"
+  },
+  {
+   "name": "booklet",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 4,
+   "in_lvis": true,
+   "example": "put the alphabet booklet on the table",
+   "search_phrase": "alphabet booklet"
+  },
+  {
+   "name": "lighter",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 4,
+   "in_lvis": true,
+   "example": "move the lighter to the right",
+   "search_phrase": "lighter"
+  },
+  {
+   "name": "pizza",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 4,
+   "in_lvis": true,
+   "example": "move the slice of pizza closer to the right edge",
+   "search_phrase": "slice of pizza"
+  },
+  {
+   "name": "colander",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 4,
+   "in_lvis": true,
+   "example": "move the colander",
+   "search_phrase": "colander"
+  },
+  {
+   "name": "material",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 4,
+   "in_lvis": true,
+   "example": "move the purple material from the storage box and place it in the plastic bag",
+   "search_phrase": "material"
+  },
+  {
+   "name": "speaker",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 4,
+   "in_lvis": true,
+   "example": "put the speaker behind the iron",
+   "search_phrase": "speaker"
+  },
+  {
+   "name": "masher",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 4,
+   "in_lvis": true,
+   "example": "move the potato masher forward",
+   "search_phrase": "potato masher"
+  },
+  {
+   "name": "boot",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "put the right boot beside the left boot",
+   "search_phrase": "boot"
+  },
+  {
+   "name": "envelope",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "move the white envelope to the right",
+   "search_phrase": "envelope"
+  },
+  {
+   "name": "elephant",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "remove the toy elephant from the green bowl and put it on the table",
+   "search_phrase": "elephant"
+  },
+  {
+   "name": "saucer",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "pick the saucer up and place between the cups on the table",
+   "search_phrase": "saucer"
+  },
+  {
+   "name": "phone",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "move the tissue box to the right, then move the phone to the left",
+   "search_phrase": "phone"
+  },
+  {
+   "name": "gameboard",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "move the blue gameboard backwards then place one yellow chip inside the board",
+   "search_phrase": "gameboard"
+  },
+  {
+   "name": "scale",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "move the black scale to the right, press the button on the left side of the scale",
+   "search_phrase": "scale"
+  },
+  {
+   "name": "blender",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "pick the central piece of the blender and put it in the colourless cup",
+   "search_phrase": "blender"
+  },
+  {
+   "name": "magnet",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "remove the fridge magnet from the bottom shelf of the open overhead cabinet, put the magnet on the left side of the fridge, and then close the cabinet door",
+   "search_phrase": "magnet"
+  },
+  {
+   "name": "canister",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "open the white canister",
+   "search_phrase": "canister"
+  },
+  {
+   "name": "microphone",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "move the microphone forward",
+   "search_phrase": "microphone"
+  },
+  {
+   "name": "rabbit",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "pick the pink rabbit and move it to the left of the table",
+   "search_phrase": "rabbit"
+  },
+  {
+   "name": "syringe",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "remove the syringe from the drawer and then put it on the counter",
+   "search_phrase": "syringe"
+  },
+  {
+   "name": "screw",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 3,
+   "in_lvis": true,
+   "example": "take the screw from the wooden board and put it on the table",
+   "search_phrase": "screw"
+  },
+  {
+   "name": "gun",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the soldering gun on the table",
+   "search_phrase": "soldering gun"
+  },
+  {
+   "name": "comforter",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "pull the comforter over the right corner of the bed",
+   "search_phrase": "comforter"
+  },
+  {
+   "name": "notepad",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "remove the brown notepad from the box and put it on the right armrest",
+   "search_phrase": "notepad"
+  },
+  {
+   "name": "cone",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "remove the brown cone from the top of the stack",
+   "search_phrase": "cone"
+  },
+  {
+   "name": "wiper",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the window wiper to the left",
+   "search_phrase": "window wiper"
+  },
+  {
+   "name": "dustpan",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the dustpan forward",
+   "search_phrase": "dustpan"
+  },
+  {
+   "name": "milk",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "lift the milk from the plain paper, pour it in the cup and then put it back on the plain paper",
+   "search_phrase": "milk"
+  },
+  {
+   "name": "saucepan",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the silver saucepan to the back of the stovetop",
+   "search_phrase": "saucepan"
+  },
+  {
+   "name": "grater",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "remove the grater from the drawer",
+   "search_phrase": "grater"
+  },
+  {
+   "name": "cape",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the maroon cape on the table",
+   "search_phrase": "maroon cape"
+  },
+  {
+   "name": "honey",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the bottle of honey to the left",
+   "search_phrase": "bottle of honey"
+  },
+  {
+   "name": "man",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the orange toy man upright on the far right water bottle",
+   "search_phrase": "man"
+  },
+  {
+   "name": "piano",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "press a middle black key of the piano",
+   "search_phrase": "piano"
+  },
+  {
+   "name": "wrap",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the plastic wrap closer to the edge and put it in an upright position",
+   "search_phrase": "wrap"
+  },
+  {
+   "name": "slide",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the slide on the lower shelf onto the top shelf",
+   "search_phrase": "slide"
+  },
+  {
+   "name": "bracelet",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the orange block to the table, then place the yellow bracelet on it",
+   "search_phrase": "bracelet"
+  },
+  {
+   "name": "flowerpot",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the flowerpot to the front left of side of the table",
+   "search_phrase": "flowerpot"
+  },
+  {
+   "name": "onion",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the onion in the vegetable drawer",
+   "search_phrase": "onion"
+  },
+  {
+   "name": "base",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the black kettle electric base to the left",
+   "search_phrase": "kettle electric base"
+  },
+  {
+   "name": "floss",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "move the dental floss from the right to the left side of the counter",
+   "search_phrase": "dental floss"
+  },
+  {
+   "name": "grape",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the grape and the strawberry plush on the table",
+   "search_phrase": "grape"
+  },
+  {
+   "name": "chicken",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the chicken in the sink",
+   "search_phrase": "chicken"
+  },
+  {
+   "name": "dog",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "put the yellow toy dog on the table",
+   "search_phrase": "dog"
+  },
+  {
+   "name": "bandana",
+   "source": "other_droid_strings",
+   "real_sentences": 0,
+   "other_droid_episodes": 2,
+   "in_lvis": true,
+   "example": "remove the blue bandana from the basket and put it on the chair",
+   "search_phrase": "bandana"
+  }
+ ]
+}

@@ -408,3 +408,65 @@ Short dated entries: the decision, the reason, what was considered and rejected.
 - The dev reference file does not contain these names, so dev scores and training-task selection do not change.
 - Test results will be reported with and without the reviewer_only names (ring, bolt, bear, radish, teaspoon).
 - Only task sentences were read to count scorable tasks. No model has been run on the test set.
+
+## 2026-12-02. A range changes only on published evidence
+
+- Rule from the participant: a reference range changes only when a published size shows it is wrong, never
+  because a method fails on it. Toothbrush, egg, case and jar stay as they are.
+
+## 2026-12-02. Rule for new training names (logged before any search)
+
+The participant asked for a fixed rule, not names I write myself. The rule, as coded in
+`scenespec/tasks/build_name_pool.py`, output `scenespec/data/name_pool_v3.json`:
+
+1. Sources in order. First, object names of in-scope train-bucket labels that have no size reference, ranked by
+   label count. Second, object names from all other DROID task strings, found by a rough parse (a verb, an
+   article, a phrase, then a preposition; the phrase's last word is the name), ranked by episode count, at least
+   2 episodes, and kept only if the name is a category word of LVIS v1 (to filter parse debris). Third, only if
+   the first two give fewer than 150: YCB object names in list order, then LVIS "frequent" categories in id order.
+2. Dropped: any name with a size reference already; every object name of the dev and test sets and every held-out
+   object name of the split; any plural of one of those, or any name that ends with one (so "saltcellar" and
+   "pillowcase" go, and so does "pineapple", which ends with "apple"); names the parser already rules out
+   (vague, deformable, fixture, not a thing, plural); and a written list of words that are not one nameable
+   thing (shapes, categories, materials, colours, parse debris), `NOT_ONE_THING` in the script.
+3. The search phrase for a name is its most common DROID phrase with colour, size and material words removed.
+4. Result: 157 names, 74 from train labels and 83 from other DROID strings. That is over 150, so the YCB and LVIS
+   lists add no names. The LVIS list was fetched from the detectron2 repository and the YCB list from the YCB
+   benchmarks site; both are kept outside the repo, with their SHA-256 in NOTES.md.
+5. Known weakness, for the review: the second source still holds names that are not graspable things (button,
+   knob, sweatshirt, piano, man, dog). They are searched like the rest and the participant drops them in review.
+6. Sentences: real DROID sentences first; a name with fewer than 10 gets more by swapping it into real training
+   sentences, marked synthetic. Rows and training wait for a new go after the review.
+7. Held-out second dev set: 25 of the reviewed new names, drawn at random with a logged seed after the review,
+   at least 75 tasks, never in training in any form.
+8. v3 training file: about 60 rows per object name at most, keeping task and target variety; a new name with
+   fewer than 8 verified rows is dropped and logged; same LoRA settings as v2. No GRPO until v3 is scored.
+
+## 2026-12-02. Low-confidence test names settled from input sentences only
+
+- Settled by the participant from the test task sentences alone, before any test scoring. No test output exists.
+  Coded in `TEST_SETTLED` and `TEST_TASK_OVERRIDES` in `scenespec/sizes/freeze_review.py`; the reviewed CSV is
+  not edited. Sizes are smallest, middle, largest in cm.
+  - ring: toy stacking ring, medium confidence. Stays 1.5 to 3.5, 4 to 11, 4 to 11.
+  - "put the silver ring on the clear bowl" stays low confidence (out of the headline).
+  - "put the light green ring on the orange rod" is unsupported: a rod is not a container or a surface.
+  - bread: plastic toy bread, medium. 1.2 to 6, 4 to 10, 6 to 16.
+  - bulb: garlic bulb, high. 3 to 6.5, 3.5 to 7, 4 to 7.5.
+  - nut: metal hex nut, medium. 0.5 to 2, 1 to 3.6, 1.1 to 4.2.
+  - roll: paper towel roll, stays too wide for the gripper. keychain, broccoli and bear stay low.
+- Nut and stage 4, checked on the Mac with four hand-written scenes: 20 x 18 x 8 mm, 26 x 22 x 12 mm and
+  42 x 36 x 20 mm nuts are picked and placed; only the smallest (11 x 10 x 5 mm) is not lifted. Most of the range
+  works, so nut keeps its stage 4 verdict. This used no test task and no model output.
+- Counts after this (inputs only): 229 of 300 scorable (seen object 56, unseen object 89, unseen pair 84);
+  headline 194 (46, 71, 77); without reviewer_only names 215 scorable and 182 headline.
+
+## 2026-12-02. Test-set comparison against the better few-shot prompt
+
+- On the test set both few-shot prompts (earlier examples and strict examples) are scored, and the headline
+  compares the tuned model against the better of the two.
+
+## 2026-12-02. Eval command verified live
+
+- Run on one H200 in the stock Halo image with the Hub switched off and nothing installed. Base: 29.7 percent,
+  217 s. Tuned v2: 73.1 percent, 277 s. All 182 answers of each run are text-identical to the saved answers, so
+  no task changed. MuJoCo bootstrapped in 1.3 to 1.4 s; stages 1 to 3.

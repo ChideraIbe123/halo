@@ -1,0 +1,134 @@
+# Notes
+
+Running notes: what was run, what it showed, what is unverified.
+
+## 2026-12-01. Session setup
+
+- Repo root is `halo-private/` (branch `work`). The parent folder `~/Documents/Halo-Competition` is not a repo.
+- AGENTS.md checks, all passed: `origin` is `ChideraIbe123/halo-private` and PRIVATE; `halo` is
+  `whitecircle/halo`; `base_commit` is `e4048dd7cbbfbc71dacf58281fa0f9063675af9f` and an ancestor of both
+  `halo/competition` and HEAD; no rule files changed between `base_commit` and the `competition` tip.
+- Public fork `ChideraIbe123/halo`: `gh repo view` reports `isFork: true`, parent `whitecircle/halo`, PUBLIC,
+  created 2026-12-01T23:13Z, branches `main` and `competition`. An earlier automated read said it had no parent;
+  that was wrong. Not verified: that the halo-competition App is installed on the fork (the API refuses user
+  tokens). Check at github.com/settings/installations.
+- Session logs: Claude Code keeps them under `~/.claude/projects/`. `cleanupPeriodDays` is not set in
+  `~/.claude/settings.json`, so the default retention applies. To do before the logs age out: copy them into a
+  `trajectories/` folder outside the repo.
+
+## 2026-12-01. Task 1: what `build_model` needs, and the controller (read from code, nothing run)
+
+`rl-gym/src/rlgym/sim_replay.py:114`, `build_model(menagerie, table_top, obj_pos, obj_noun, dest_xy, relation,
+dest_noun, width=None, yaw=0.0, ..., half_h=None, length=None, dest_params=None, ...)`.
+
+- Required: `menagerie` (a `Path` to the Menagerie root), `table_top` (table height in metres, robot base at the
+  origin), `obj_pos` (only x and y are used; z is `table_top + half_h + 0.002`), `obj_noun`, `dest_xy` (or `None`),
+  `relation` (`"inside"`, `"on_top"`, ...), `dest_noun`.
+- Object size: `width` is the full extent across the fingers, clamped to a half-width between 0.001 and 0.04 m
+  (default 0.05 m wide). `half_h` overrides the noun's height. `length` is the full extent along the other axis.
+- Orientation: one `yaw` in radians about z.
+- **The object is always a box** of half-extents `[long_half, half_w, half_h]` (line 197). The capsule and
+  cylinder entries of `SHAPES` are used only for their height.
+- Target: a body `dest` fixed at `(x, y, table_top)`. A container when `relation == "inside"` or the noun is in
+  `CONTAINERS` and the relation is not `"on_top"`; its size comes from `dest_params = {dest_half, dest_height,
+  dest_round}` (default 0.07 / 0.06 / square, 6 mm walls). Otherwise a flat box of half-size 0.08 x 0.08 and
+  half-height 0.03 (0.008 for "plate").
+- Fixed by the function: Panda arm without hand plus Robotiq 2F-85, timestep 0.002, elliptic cone, impratio 10,
+  5 noslip iterations, table 1.2 x 1.6 m, object friction 1.5, mass from `mass_for(noun)`.
+- Returns a compiled `mujoco.MjModel`, or the `MjSpec` with `return_spec=True`. The docstring's "(model, names)"
+  is wrong.
+
+Controller:
+
+- `src/` only replays recorded joint trajectories (`PackEnv.step` takes 7 joint targets plus a gripper value).
+- A controller that plans from object and target positions exists in `rl-gym/tests/synthetic.py`: `waypoints`
+  (line 37) builds a straight-line fingertip path (approach, descend, close, lift, carry, lower, open, retreat) and
+  `record` (line 64) solves it with `convert_pose_dataset.ik_trajectory` at a fixed top-down orientation, asserts
+  under 1 mm of IK miss, and plays it open loop.
+- What it would take to use it on a fresh scene: move `waypoints` and the IK call into a library module; build
+  the scene from a spec without writing a pack directory and a dummy `demo.npz` (lines 93-102); derive
+  `grasp_height` and `place_height` from the spec (today the caller supplies them); turn the gripper to the
+  object's yaw (today it never turns); handle cylinders and capsules once the wrapper adds them. It stays open
+  loop: no retry and no collision-aware path.
+- `docs/RESULTS.md:2679-2683` says the block-to-plate synthetic scene passes all five stages. Not rerun here.
+
+Environment: `rl-gym/.venv-sim` is a `pip --target` folder (mujoco 3.17.0, no python, no numpy). It is used as
+`PYTHONPATH=src:.venv-sim` with `~/Documents/Kearney/argus-lite/.venv/bin/python` (3.12, numpy 2.5.4).
+
+`rl-gym/data/eval_outcomes.json` is the Nov 7 harness on real robot signals, not simulator output. Counted
+2026-12-01: 200 episodes, 152 `rigid_pick_place`, 90 of those with `stages_best == 5`, 62 without.
+
+## 2026-12-01. Task 2: object names, coverage, split `split_v0` (run locally, free)
+
+Command, from the repo root:
+
+    ~/Documents/Kearney/argus-lite/.venv/bin/python -m scenespec.tasks.build_split \
+      --droid_meta ~/Documents/Kearney/argus-lite/data/droid/meta/episodes \
+      --labelled_episodes scenespec/data/labelled_episodes.txt --out scenespec/data
+
+Outputs: `scenespec/data/droid_tasks_v0.jsonl` (one row per in-scope label) and `scenespec/data/split_v0.json`.
+
+Scope filter (`scenespec/tasks/parse.py`), over 48,536 distinct labels:
+
+| Outcome | Labels |
+|---|---|
+| in scope | 5,698 |
+| no pick-and-place form | 26,458 |
+| target phrase not simple | 3,554 |
+| object phrase not simple | 2,486 |
+| target is a fixture (drawer, sink, shelf, ...) | 2,226 |
+| target is a direction, not a thing | 2,187 |
+| deformable object | 1,948 |
+| vague object ("object", "item", ...) | 1,360 |
+| target is the table | 805 |
+| object equals target | 542 |
+| plural object | 473 |
+| deformable target | 334 |
+| vague target | 203 |
+| plural target | 140 |
+| object is not a thing | 122 |
+
+The 5,698 in-scope labels cover 10,543 episodes: 3,865 "in", 1,833 "on". 291 distinct object names.
+
+Coverage by the rl-gym noun table (`SHAPES`: block, cube, marker, pen, toy, plate, bottle, container, cup, can):
+
+| Measure | Covered | Total | Share |
+|---|---|---|---|
+| Distinct object names, exact match | 10 | 291 | 3% |
+| Labels, exact match | 2,546 | 5,698 | 45% |
+| Labels, substring match as rl-gym does it | 2,673 | 5,698 | 47% |
+| Episodes, exact match | 5,771 | 10,543 | 55% |
+
+Most common uncovered names (labels): lid 570, spoon 357, ball 116, fork 93, ring 90, plush 82, tape 79, bowl 79,
+straw 59, remote 43, spatula 43, knife 40, gluestick 39, book 38, wrench 36, screwdriver 34, mug 34, shaker 30,
+banana 29, box 28.
+
+Reading: a ten-noun lookup names a shape for about half the labels and nothing for 281 names. It does not
+already win on coverage. Whether its default box passes the checker is task 6.
+
+Split `split_v0` (labels / task groups):
+
+| Bucket | Labels | Groups | Distinct objects |
+|---|---|---|---|
+| train | 3,541 | 2,466 | 215 |
+| eval_unseen_object | 938 | 728 | 57 |
+| eval_seen | 393 | 237 | 68 |
+| eval_unseen_pair | 362 | 256 | 23 |
+| excluded_mentions_held_out | 330 | 254 | 66 |
+| eval_unseen_target | 134 | 111 | 39 |
+
+- 57 held-out object names. The largest: toy 450, fork 93, ring 90, remote 43, book 38, stick 24, case 19,
+  lemon 18, carrot 15, cellar 15. 26 held-out pairs, for example spoon+cup, pen+bowl, block+tray.
+- Checks, all clean: no held-out name in any training label, no held-out pair in training, both members of every
+  held-out pair appear in training, no task group in both training and eval, no label from the 200 labelled
+  episodes in training (10 of their labels are in scope).
+- 8 object names appear in `eval_seen` but not in training (glue-stick, keychain, nut, peach, peeler, raspberry,
+  teaspoon, trolley), because the labelled episodes were forced into `eval_seen`. To fix when the split is
+  revised: move them to `eval_unseen_object`.
+
+Parser accuracy: I read 100 random in-scope rows on an earlier pass of the parser. 2 had a wrong target
+("on the shelf above", "trash can" read as "can") and 3 had a coarse head noun ("glue stick" read as "stick").
+Those five patterns were then fixed; the fixed parser has not been re-sampled. Not measured: recall, meaning
+in-scope labels the parser rejects. Not hand-checked by the participant.
+
+Unverified: the DROID licence (believed CC BY 4.0) before any label text is published.

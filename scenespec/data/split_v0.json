@@ -1,0 +1,465 @@
+{
+ "name": "split_v0",
+ "source": "DROID episode metadata, `tasks` column",
+ "labels_distinct": 48536,
+ "labels_episodes": 74740,
+ "scope_filter": {
+  "no_pick_place_form": 26458,
+  "in_scope": 5698,
+  "target_phrase_not_simple": 3554,
+  "object_phrase_not_simple": 2486,
+  "target_is_fixture": 2226,
+  "target_not_a_thing": 2187,
+  "deformable_object": 1948,
+  "vague_object": 1360,
+  "target_is_table": 805,
+  "object_equals_target": 542,
+  "plural_object": 473,
+  "deformable_target": 334,
+  "vague_target": 203,
+  "plural_target": 140,
+  "object_not_a_thing": 122
+ },
+ "settings": {
+  "protected_targets": 15,
+  "held_out_object_share": 0.2,
+  "held_out_pair_share": 0.1,
+  "min_pair_texts": 3,
+  "eval_seen_share": 0.08,
+  "tiers": [
+   [
+    50,
+    "head"
+   ],
+   [
+    10,
+    "mid"
+   ],
+   [
+    0,
+    "tail"
+   ]
+  ]
+ },
+ "protected_targets": [
+  "basket",
+  "bin",
+  "block",
+  "bottle",
+  "bowl",
+  "box",
+  "container",
+  "cup",
+  "jar",
+  "mat",
+  "mug",
+  "pan",
+  "plate",
+  "pot",
+  "tray"
+ ],
+ "held_out_objects": {
+  "toy": 450,
+  "fork": 93,
+  "ring": 90,
+  "remote": 43,
+  "book": 38,
+  "stick": 24,
+  "case": 19,
+  "lemon": 18,
+  "carrot": 15,
+  "cellar": 15,
+  "toothbrush": 13,
+  "chopstick": 12,
+  "strawberry": 11,
+  "plum": 8,
+  "disc": 7,
+  "jersey": 6,
+  "cob": 6,
+  "bread": 5,
+  "bat": 4,
+  "vial": 4,
+  "cucumber": 3,
+  "donut": 3,
+  "mango": 3,
+  "mixer": 3,
+  "pliers": 3,
+  "controller": 3,
+  "stand": 2,
+  "dispenser": 2,
+  "tile": 2,
+  "snack": 2,
+  "glass": 2,
+  "plug": 2,
+  "bow": 2,
+  "die": 2,
+  "jug": 1,
+  "garment": 1,
+  "dongle": 1,
+  "stapler": 1,
+  "bulb": 1,
+  "tulip": 1,
+  "bolt": 1,
+  "syrup": 1,
+  "sink": 1,
+  "bandaid": 1,
+  "truck": 1,
+  "handle": 1,
+  "paket": 1,
+  "peg": 1,
+  "dish": 1,
+  "carton": 1,
+  "spanner": 1,
+  "saltshaker": 1,
+  "tin": 1,
+  "polish": 1,
+  "radish": 1,
+  "hoop": 1,
+  "watch": 1
+ },
+ "held_out_pairs": [
+  [
+   "block",
+   "tray"
+  ],
+  [
+   "bottle",
+   "plate"
+  ],
+  [
+   "box",
+   "container"
+  ],
+  [
+   "brush",
+   "bowl"
+  ],
+  [
+   "candy",
+   "cup"
+  ],
+  [
+   "container",
+   "tray"
+  ],
+  [
+   "cube",
+   "block"
+  ],
+  [
+   "cup",
+   "mug"
+  ],
+  [
+   "disk",
+   "base"
+  ],
+  [
+   "doll",
+   "plate"
+  ],
+  [
+   "egg",
+   "bowl"
+  ],
+  [
+   "fruit",
+   "crate"
+  ],
+  [
+   "lid",
+   "mug"
+  ],
+  [
+   "pen",
+   "bowl"
+  ],
+  [
+   "pencil",
+   "cup"
+  ],
+  [
+   "pod",
+   "cup"
+  ],
+  [
+   "sponge",
+   "pot"
+  ],
+  [
+   "spoon",
+   "bucket"
+  ],
+  [
+   "spoon",
+   "cup"
+  ],
+  [
+   "spoon",
+   "plate"
+  ],
+  [
+   "square",
+   "bowl"
+  ],
+  [
+   "tape",
+   "container"
+  ],
+  [
+   "tape",
+   "plate"
+  ],
+  [
+   "teabag",
+   "mug"
+  ],
+  [
+   "tool",
+   "box"
+  ],
+  [
+   "toothpaste",
+   "cup"
+  ]
+ ],
+ "buckets_texts": {
+  "train": 3541,
+  "eval_unseen_object": 938,
+  "eval_seen": 393,
+  "eval_unseen_pair": 362,
+  "excluded_mentions_held_out": 330,
+  "eval_unseen_target": 134
+ },
+ "buckets_groups": {
+  "train": 2466,
+  "eval_unseen_object": 728,
+  "eval_unseen_pair": 256,
+  "excluded_mentions_held_out": 254,
+  "eval_seen": 237,
+  "eval_unseen_target": 111
+ },
+ "buckets_distinct_objects": {
+  "eval_seen": 68,
+  "eval_unseen_object": 57,
+  "eval_unseen_pair": 23,
+  "eval_unseen_target": 39,
+  "excluded_mentions_held_out": 66,
+  "train": 215
+ },
+ "labelled_episode_texts_in_scope": 10,
+ "checks": {
+  "held_out_object_word_in_train": [],
+  "held_out_pair_in_train": [],
+  "unseen_pair_object_missing_from_train": [],
+  "unseen_pair_target_missing_from_train": [],
+  "eval_group_in_train": 0,
+  "labelled_episode_text_in_train": 0,
+  "eval_seen_object_missing_from_train": [
+   "glue-stick",
+   "keychain",
+   "nut",
+   "peach",
+   "peeler",
+   "raspberry",
+   "teaspoon",
+   "trolley"
+  ]
+ },
+ "coverage": {
+  "shape_keys": [
+   "block",
+   "cube",
+   "marker",
+   "pen",
+   "toy",
+   "plate",
+   "bottle",
+   "container",
+   "cup",
+   "can"
+  ],
+  "distinct_object_names": 291,
+  "names_covered_exact": 10,
+  "names_uncovered_exact": 281,
+  "texts": 5698,
+  "texts_covered_exact": 2546,
+  "texts_covered_substring_as_implemented": 2673,
+  "episodes": 10543,
+  "episodes_covered_exact": 5771,
+  "top_uncovered_by_texts": [
+   [
+    "lid",
+    570
+   ],
+   [
+    "spoon",
+    357
+   ],
+   [
+    "ball",
+    116
+   ],
+   [
+    "fork",
+    93
+   ],
+   [
+    "ring",
+    90
+   ],
+   [
+    "plush",
+    82
+   ],
+   [
+    "tape",
+    79
+   ],
+   [
+    "bowl",
+    79
+   ],
+   [
+    "straw",
+    59
+   ],
+   [
+    "remote",
+    43
+   ],
+   [
+    "spatula",
+    43
+   ],
+   [
+    "knife",
+    40
+   ],
+   [
+    "gluestick",
+    39
+   ],
+   [
+    "book",
+    38
+   ],
+   [
+    "wrench",
+    36
+   ],
+   [
+    "screwdriver",
+    34
+   ],
+   [
+    "mug",
+    34
+   ],
+   [
+    "shaker",
+    30
+   ],
+   [
+    "banana",
+    29
+   ],
+   [
+    "box",
+    28
+   ],
+   [
+    "brush",
+    26
+   ],
+   [
+    "pod",
+    25
+   ],
+   [
+    "orange",
+    25
+   ],
+   [
+    "chip",
+    25
+   ],
+   [
+    "pepper",
+    24
+   ],
+   [
+    "stick",
+    24
+   ],
+   [
+    "bar",
+    23
+   ],
+   [
+    "egg",
+    22
+   ],
+   [
+    "fruit",
+    22
+   ],
+   [
+    "cylinder",
+    22
+   ],
+   [
+    "scissors",
+    22
+   ],
+   [
+    "pencil",
+    21
+   ],
+   [
+    "doll",
+    20
+   ],
+   [
+    "case",
+    19
+   ],
+   [
+    "apple",
+    19
+   ],
+   [
+    "duck",
+    19
+   ],
+   [
+    "band",
+    18
+   ],
+   [
+    "car",
+    18
+   ],
+   [
+    "lemon",
+    18
+   ],
+   [
+    "jar",
+    18
+   ]
+  ],
+  "covered_counts": {
+   "marker": 543,
+   "block": 459,
+   "toy": 450,
+   "pen": 319,
+   "bottle": 305,
+   "cup": 215,
+   "can": 95,
+   "cube": 86,
+   "container": 44,
+   "plate": 30
+  }
+ }
+}

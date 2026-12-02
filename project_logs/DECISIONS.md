@@ -1,0 +1,89 @@
+# Decisions
+
+Short dated entries: the decision, the reason, what was considered and rejected.
+
+## 2026-12-01. Scene spec generator, not a repair agent
+
+- Decision: Gemma writes a full JSON scene spec from a task label. A trusted compiler and a staged checker do the
+  rest. We do not build a scene repair loop.
+- Earlier results that led here, confirmed in `rl-gym/docs/RESULTS.md` on 2026-12-01:
+  - Nov 12 repair agent: the rules proposer repaired 4 of 73 DROID scenes (lines 1460-1461), GPT-5 repaired 3 of
+    62 more (1465-1466), GPT-5 with vision repaired 0 and was stopped after 20 (1503-1505). The log's conclusion:
+    the bounded parameters were the limit, not the proposer.
+  - Correction to our notes: the agent had nine bounded parameters in about five families
+    (`rl-gym/src/rlgym/agentic_scene.py:45-49`), not five knobs.
+- Replay success is a weak signal: per our notes it passes 58 percent of really successful episodes and 49 percent
+  of really failed ones. Not rechecked against files yet. We do not treat a replay pass as ground truth and do not
+  claim a generated scene reconstructs the original recording.
+- Rule: numbers in our notes are unverified until rechecked against the files.
+
+## 2026-12-01. Track and model
+
+- `track: ft-gemma`, `partner_tracks: [modal, firecrawl]`, `extra.model: google/gemma-4-26B-A4B-it`.
+- Acknowledgment recorded for @ChideraIbe123. Commit `24014bad`.
+
+## 2026-12-01. Prompts come from DROID's task labels, not the argus-lite label files
+
+- Finding: `argus-lite/runs/droid_e5b/*.json` hold only `i, gold, votes, cost_usd`. No task text. Only 93 of
+  those 200 episodes have a task string in DROID's metadata.
+- Decision: read the `tasks` column of DROID's episode metadata (95,658 episodes, 74,740 non-empty strings,
+  48,536 distinct after normalising). The 200 labelled episodes are kept out of training.
+- Rejected: using only the 200 labelled episodes. Too few tasks to train on and split.
+
+## 2026-12-01. Hold out by object, not only by episode
+
+- Decision: a set of object names and a set of object+target pairs never appear in training. Results are always
+  reported separately for seen objects, unseen objects and unseen pairs.
+- How (`scenespec/tasks/build_split.py`, split `split_v0`):
+  - A held-out object name may not appear anywhere in a training label, in any role. Labels whose target is a
+    held-out name go to `eval_unseen_target`; labels that only mention one are excluded.
+  - Names are folded to a head noun first (last word, with a small spelling and two-word table), so "blue toy"
+    and "plush toy" are the same name.
+  - Held-out names are chosen by a fixed hash, 20 percent of each stratum (frequency tier x covered by the
+    rl-gym noun table). The 15 most common targets are not eligible, because holding one out removes every task
+    that uses it.
+  - Held-out pairs are 10 percent of pairs with at least 3 labels; both members still appear in training in
+    other pairs.
+  - Rewordings of the same task (same object phrase, relation, target phrase) always share a bucket.
+- Known weakness: `eval_seen` tasks can differ from a training task only by a colour word. The unseen buckets are
+  the ones that test generalisation.
+
+## 2026-12-01. No circularity in the plausibility rule
+
+- Rule: the size bounds the checker applies to an object must not be the values the model trained on for that
+  object.
+- How: Firecrawl sources are split into two disjoint pools by URL. The teacher pool may feed training targets.
+  The checker pool feeds bounds only. For held-out objects, bounds come only from sources the teacher never saw.
+  Every frozen value records its pool and its source URL.
+- Reason: otherwise the model could pass the plausibility check by memorising the checker's own numbers, and the
+  check would measure recall of the training set.
+
+## 2026-12-01. rl-gym code is copied in, Menagerie assets are fetched
+
+- Decision: copy the rl-gym source files the compiler needs into `scenespec/sim/` in one commit marked as
+  pre-existing code, to be disclosed in `notes`. The Menagerie robot models are not committed; a script fetches
+  them at commit `370c4396`.
+- Rejected: committing the assets (39 MB of the 100 MB the rules allow for changed files); importing from
+  `~/Documents/rl-gym` by path (Modal jobs and the judges could not run it).
+- Licence note: Menagerie Panda is Apache-2.0, Robotiq 2F-85 is BSD-2-Clause. rl-gym's `docs/LICENSE_AUDIT.md`
+  lists the Robotiq as Apache-2.0, which is wrong.
+
+## 2026-12-01. Real cylinder and capsule geoms in the wrapper
+
+- Finding: `build_model` always builds the object as a box (`rl-gym/src/rlgym/sim_replay.py:197`).
+- Decision: the spec's `shape` field must change the simulated geometry, so the wrapper adds cylinder and capsule
+  geoms. Planned in task 3, with a time estimate before any of it is written.
+- Rejected: a box-only spec. It makes the task too easy and the shape field dishonest.
+
+## 2026-12-01. Logs live in `project_logs/` at the repo root
+
+- The participant asked for this folder. CLAUDE.md's rule that markdown lives only in `agent-docs/`, `human-docs/`,
+  `skills/` and `competition/` is written for pull requests to `whitecircle/halo`, which competition work never
+  opens.
+
+## 2026-12-01. Official eval does not depend on MuJoCo
+
+- MuJoCo is in neither `pyproject.toml` nor `uv.lock`, and the judges' rerun installs nothing. We asked the
+  organizers and have no answer.
+- Decision until they answer: the official `eval_command` runs checker stages 1 and 2 in pure Python and numpy,
+  scored against references verified offline. MuJoCo results are reported separately in the writeup.

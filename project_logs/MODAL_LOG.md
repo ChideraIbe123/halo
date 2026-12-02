@@ -265,3 +265,16 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
 - Result: base 29.7 percent, tuned v2 73.1 percent; all 182 answers of each run identical to the earlier runs.
 - Cost: not read. Estimate: about 0.95 dollars, from the 0.96 the first pair cost by the participant's balance.
 - Running tally: 12.23 dollars read at 11:30 CST, minus about 0.95. Estimated balance about 11.28 dollars.
+
+### 2026-12-02, 15:24 to 15:38 CST, `gemma-infer-v0`: two proposers for the new training names (2 x H200)
+
+- Started by: Claude Code, on the participant's go (cap 2.50 dollars). Estimate before: 1.85 dollars.
+- Script: `scenespec/cloud/gemma_infer.py`, detached, results to the volume. 181 tasks with no teacher pass.
+  1. Few-shot base Gemma, strict examples, batch 4, 1 greedy and 3 sampled answers: 752.8 s in the function
+     (generation 716.6 s), peak 83.5 GB allocated.
+  2. Tuned v2 adapter, batch 8, 1 greedy and 5 sampled answers: 543.1 s (generation 509.3 s), peak 61.9 GB.
+- Result: few-shot gave 20 tasks a pass, tuned v2 gave 49. Checked on the Mac, not on Modal.
+- Cost: not read. Estimate: about 2.60 dollars, from 1,296 s of H200 at the rate the eval runs cost by the
+  participant's balance (0.96 dollars for 478 s). That is above my 1.85 estimate and probably just above the
+  2.50 cap: the tuned run took 543 s where I allowed about 300. The dashboard will say.
+- Running tally: about 11.28 dollars before this run, about 8.70 after. Estimates.

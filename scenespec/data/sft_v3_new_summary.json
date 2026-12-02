@@ -1,0 +1,77 @@
+{
+ "rows": 2738,
+ "tasks_with_rows": 967,
+ "tasks": 1090,
+ "rows_by_proposer": {
+  "teacher": 2398,
+  "teacher_reasked_with_rules": 209,
+  "gemma_tuned_v2": 93,
+  "gemma_base_fewshot": 38
+ },
+ "rows_per_task": {
+  "3": 859,
+  "1": 55,
+  "2": 53
+ },
+ "proposers": {
+  "teacher": {
+   "generated_with": [
+    "openai: gpt-6.2-sol"
+   ],
+   "tasks": 1090,
+   "answers": 8720,
+   "answers_passed": 5708,
+   "tasks_with_a_pass": 825
+  },
+  "teacher_reasked_with_rules": {
+   "generated_with": [
+    "openai: gpt-6.2-sol"
+   ],
+   "tasks": 265,
+   "answers": 2120,
+   "answers_passed": 421,
+   "tasks_with_a_pass": 84
+  },
+  "gemma_base_fewshot": {
+   "generated_with": [
+    "modal: google/gemma-4-26B-A4B-it"
+   ],
+   "tasks": 181,
+   "answers": 724,
+   "answers_passed": 64,
+   "tasks_with_a_pass": 20
+  },
+  "gemma_tuned_v2": {
+   "generated_with": [
+    "modal: google/gemma-4-26B-A4B-it with our gemma-sft-v2 adapter"
+   ],
+   "tasks": 181,
+   "answers": 1086,
+   "answers_passed": 158,
+   "tasks_with_a_pass": 49
+  }
+ },
+ "generated_with": [
+  "modal: google/gemma-4-26B-A4B-it",
+  "modal: google/gemma-4-26B-A4B-it with our gemma-sft-v2 adapter",
+  "openai: gpt-6.2-sol"
+ ],
+ "rows_by_object": {
+  "blackberry": 30,
+  "camera": 30,
+  "candle": 30,
+  "cherry": 30,
+  "corkscrew": 30,
+  "escargot": 30,
+  "fudge": 30,
+  "highlighter": 30,
+  "lollipop": 30,
+  "measure": 30,
+  "peeler": 30,
+  "peg": 30,
+  "scraper": 30,
+  "sharpener": 30,
+  "thermometer": 30
+ },
+ "stood_on_end_rows": 96
+}

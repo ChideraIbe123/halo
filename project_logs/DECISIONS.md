@@ -553,3 +553,16 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - Limit of that test: the eval command loads the model with transformers and peft from the image and uses no Halo
   training code, so it shows the merge did not disturb our eval path. It does not exercise the changed trainer.
   Training runs inside the organizers' image, whose tag did not change; v3 will be the first run after the merge.
+
+## 2026-12-02. Training set v3 built; training waits for a go
+
+- Rows for the new names follow the v2 recipe: teacher (8 answers per task), teacher re-asked with the rules for
+  every task with no pass, then few-shot base Gemma and tuned v2 (in place of tuned v1) on the tasks still
+  without a pass. Running the Gemma proposers after the re-ask, not beside it, kept the GPU work to 181 tasks.
+- `sft_v3` = the v2 rows plus the new rows, capped at 60 rows per object name with task and target variety kept,
+  each row labelled with the evidence level and confidence of its object's reference.
+- Dropped for fewer than 8 verified rows: clamp (6 rows).
+- The 15 held-out names have no training row; the builder stops if one does. The dev, test, pilot and second dev
+  sentences are checked not to be training sentences.
+- The teacher script saves nothing until it ends, and the Mac slept during the run, which stretched it to
+  103 minutes. Long local runs are now started under `caffeinate`.

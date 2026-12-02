@@ -466,6 +466,33 @@ whose median size is nearest to it, and the reference range. Script `scenespec/a
 on one H200, Hub off: base 29.7 percent (217 s), with the v2 adapter 73.1 percent (277 s). Each run's 182 answers
 are text-identical to the saved ones. Results: `scenespec/results/eval_dev_v0_*_seed0.json`.
 
+### Training set v3, built and not yet trained on (2026-12-02)
+
+New object names: 124 reviewed names (66 DROID, 56 LVIS, 2 YCB after "Sharpie" was left out); 15 DROID names
+held out as the second dev set; 109 for training, 10 tasks each (1,090 tasks: 53 real DROID sentences and 1,037
+swapped ones). Checker: strict, `sizes_v3_names_reviewed.json`, stages 1 to 4 on the Mac.
+
+| Proposer on the new tasks | Tasks asked | Answers | Answers passing all stages | Tasks with a pass | Rows kept |
+|---|---|---|---|---|---|
+| teacher | 1090 | 8720 | 5708 (65.5%) | 825 (75.7%) | 2398 |
+| teacher_reasked_with_rules | 265 | 2120 | 421 (19.9%) | 84 (31.7%) | 209 |
+| gemma_base_fewshot | 181 | 724 | 64 (8.8%) | 20 (11.0%) | 38 |
+| gemma_tuned_v2 | 181 | 1086 | 158 (14.5%) | 49 (27.1%) | 93 |
+
+- The teacher was asked 8 answers per task. Tasks with no pass (265) were re-asked with the rules and strict
+  examples, 8 answers. The 181 tasks still without a pass went to the two Gemma proposers: few-shot base Gemma
+  (4 answers) and tuned v2 (6 answers). 967 of the 1,090 tasks end with at least one row; 123 have none.
+- `scenespec/data/sft_v3.jsonl`: 4346 rows over 147 object names (39 from v2, 108 new), SHA-256 52271eb0...3b83.
+  Before the cap of 60 rows per name there were 7797; the cap cut 14 old names (marker from 960, block from 850,
+  pen from 481). Rows per new name: 9 to 30, median 26.
+- Dropped: clamp, with 6 verified rows (fewer than 8). No training name is left with no row.
+- 2585 of the rows come from swapped sentences. Rows by evidence of the object's reference: main review
+  1614, sources 971, one source 752, reviewer only 981, YCB published 28. Every row carries its level.
+- Second dev set `scenespec/data/dev2_v0.jsonl`: 15 names, 75 tasks, 16 real and 59 swapped. Without the 4
+  reviewer_only names: 11 names, 55 tasks. Not scored yet.
+- Models that wrote rows: `openai: gpt-6.2-sol`, `modal: google/gemma-4-26B-A4B-it`, and that model with our
+  `gemma-sft-v1` and `gemma-sft-v2` adapters.
+
 ### Training run `gemma-sft-v2` (2026-12-02)
 
 - Same Halo config and bare prompt as v1 (`scenespec/cloud/gemma_sft.py`), 2 epochs, batch 4, seed 0, one H200.

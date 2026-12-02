@@ -431,3 +431,6 @@ Unverified or weak:
 - Organizers' update of 2026-12-02: merge the `competition` branch at db5cca3f and update `base_commit` if the
   reference benchmarks are used. Checked, not done: the merge would be clean (19 commits, 192 files, no
   conflict); AGENTS.md changes only a Muse note. It waits for the participant's word because it edits the manifest.
+- OpenAI spend after the 11:30 reading of 43.42 dollars, by token count with cached input at a tenth: page readers
+  and LVIS filter about 3.45, teacher on the new tasks 18.34 (no cached input), re-ask 6.25 (87 percent of its
+  input was cached). Estimated total about 71.5 dollars. The dashboard is the truth.

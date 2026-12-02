@@ -36,3 +36,13 @@ The checker judges whether an object or target has a plausible real-life size ag
 `openai: gpt-6.2-sol`, by `google/gemma-4-26B-A4B-it` with a few-shot prompt, and by that model with our earlier
 adapter. `data/sft_v2_verified.jsonl` records which wrote each row (`proposer`) and which stages it was checked on
 (`checked_stages`): 1-4, or 1-3 for the 616 pen, pencil, straw and chopstick rows, which the controller stage cannot judge.
+
+## Training rows v3 (built, not yet trained on)
+
+`data/sft_v3.jsonl`: 4,346 rows over 147 object names, at most 60 rows per name. 108 names are new: object names
+from DROID task strings, LVIS categories and the YCB object table, each with a size range reviewed by the
+participant (`data/sizes_v3_names_reviewed.json`). 2,585 rows use sentences made by swapping a new name into a real
+DROID training sentence; `data/sft_v3_verified.jsonl` marks those `synthetic` and records, per row, the proposer,
+the stages it was checked on, and the evidence level of the object's size range (sources, one_source,
+reviewer_only, ycb_published). Written by `openai: gpt-6.2-sol` and by `google/gemma-4-26B-A4B-it` with a
+few-shot prompt or with our earlier adapters. Fifteen names are held out as a second dev set and have no row.

@@ -7,6 +7,7 @@ Copied unchanged on 2026-12-01:
   src/rlgym/source_droid.py    imported by sim_replay
   src/rlgym/robots.py          robot profile loader
   src/rlgym/container.py       container geometry
+  src/rlgym/convert_pose_dataset.py   inverse kinematics (ik_trajectory); copied 2026-12-02 for the stage 4 controller
   robots/droid_franka_robotiq.json
 
 The folder layout mirrors rl-gym so the files need no edits. Competition work does not modify these files; it

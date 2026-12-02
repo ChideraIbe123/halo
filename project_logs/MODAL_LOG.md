@@ -6,7 +6,7 @@ Track: modal. One entry per Modal run, failed and cancelled ones included. Works
 
 | Runs | GPU hours | CPU hours | Dollars spent |
 |---|---|---|---|
-| 3 | about 0.08 H200 (estimate from wall time) | about 0.6 core-hours (estimate) | about 0.45 (estimate, not read from the dashboard) |
+| 4 | about 0.12 H200 (estimate from wall time) | about 0.6 core-hours (estimate) | about 0.65 (estimate, not read from the dashboard) |
 
 Credit: 30 dollars available, 200 pending, possibly 200 more from a teammate (participant's figures, 2026-12-01).
 Workspace spend limit: 0, so jobs stop when credits run out.
@@ -59,3 +59,22 @@ Workspace spend limit: 0, so jobs stop when credits run out.
 - Result: `scenespec/results/gemma_base_pilot_v0_outputs.json`. Scores are in GEMMA_LOG.md.
 - Problems: none. The script ran on the first try. The client printed "Timed out waiting for final app logs" after
   the result had been written.
+
+### 2026-12-01, 21:37 to 21:39 CST, `gemma-sft-smoke-v0`, SFT smoke test
+
+- Started by: Claude Code, on the participant's go (hard cap 2.50 dollars; the function's timeout is 30 minutes).
+- Command: `modal run scenespec/cloud/gemma_sft_smoke.py --data scenespec/data/sft_smoke_v0.jsonl --out
+  scenespec/results/gemma_sft_smoke_v0.json`.
+- Purpose: training smoke test. Does Halo SFT with attention LoRA run for Gemma 4 26B-A4B on one H200, and what
+  does it cost in memory and time? Nothing was saved.
+- Hardware: one H200, one container. Image `public.ecr.aws/whitecircle/halo:hopper-1.3.0` with `whitehalo==1.3.0`.
+- Duration: 2 min 20 s of wall time. 112.9 s inside `wh.sft` (model load included). The 50 training steps took
+  26.3 s.
+- Throughput: 0.53 s per step on average over the 50 steps at batch 4; about 0.30 s per step once warm (3.3 steps
+  per second in the last 20 steps).
+- GPU memory: 55.9 GB peak used, read from `nvidia-smi` every 2 s.
+- Cost: not read from the dashboard. Estimate: about 0.20 dollars.
+- App: https://modal.com/apps/chideraibe123/main/ap-3HdNfLk4ZttmEe4lDL5QtD
+- Result: return code 0. `scenespec/results/gemma_sft_smoke_v0.json` and the full log
+  `scenespec/results/gemma_sft_smoke_v0.log.txt`.
+- Problems: none. It ran on the first try.

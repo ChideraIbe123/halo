@@ -98,6 +98,12 @@ the 5 mm minimum, 3 with no size reference), leaving 15.
 
 - Same prompt and schema as base Gemma, sampling at the model's defaults. "One try" is the first answer; "best of
   5" is five further independent answers, so the two rows use different answers.
+- Best of 5 scored below one try for sol (7 against 8). This is not a temperature effect: no temperature was
+  set for either row, both use the model's default sampling. The cause is that the rows use different answers.
+  "One try" is a sixth, separate answer, not one of the five. Task 06 (salt cellar in pot) passed on that one
+  answer and on 0 of the 5 others, so its one-try pass was a lucky draw. Task 11 passed on 3 of 5. The other
+  tasks passed on all 5 or none. A like-for-like comparison would take the first of the same five answers:
+  that gives 7 for one try and 7 for best of 5, so sampling adds almost nothing for this model.
 - Both teachers pass `object_fits_target` and `not_in_goal_at_start` on all 14. Their failures are all size
   plausibility. Astra more often shrinks the object or widens the mug to make things fit.
 - Cost: sol 0.26 dollars, astra 0.86 dollars for 120 calls each (from reported token usage at 2/10 and 8/40
@@ -107,16 +113,28 @@ the 5 mm minimum, 3 with no size reference), leaving 15.
 - With the lid task now unsupported, the earlier rows on 14 tasks are: template 3 (seen 2 of 6, unseen object 1
   of 5, unseen pair 0 of 3), base Gemma one try 2 (0, 2, 0), base Gemma best of 5: 3 (1, 2, 0).
 
-## SFT smoke test (drafted, not run)
+## SFT smoke test
 
-- `scenespec/cloud/gemma_sft_smoke.py`, Modal app `gemma-sft-smoke-v0`: `wh.InlineConfig` on one H200 with
-  `expert_parallel_size: 1`, `use_peft: true`, `lora_r: 64`, `lora_alpha: 128`, `lora_target_modules: [q_proj,
-  k_proj, v_proj, o_proj]`, `attn_implementation: sdpa`, `moe_balancing: none`, `assistant_message_template:
-  "<|turn>model\\n"`, `pad_token: <pad>`, `learning_rate: 1e-4`, batch 4, `max_length: 1024`, `packing: false`,
-  50 steps, `save_strategy: no`, `report_to: none`. Dataset: the 88 rows, written into the volume as a local
-  JSONL.
-- Untested: whether Halo's SFT accepts this key set for Gemma at EP=1 with LoRA, whether it fits in memory, and
-  whether a local JSONL path is accepted as `dataset`.
+### 2026-12-01, `gemma-sft-smoke-v0`: Halo SFT with attention LoRA on one H200 works
+
+- Script `scenespec/cloud/gemma_sft_smoke.py`, launched with `wh.sft(wh.InlineConfig(...))`. Halo 1.3.0 in the
+  image. Model `google/gemma-4-26B-A4B-it`.
+- Config (all keys accepted): `expert_parallel_size: 1`, `use_peft: true`, `lora_r: 64`, `lora_alpha: 128`,
+  `lora_target_modules: [q_proj, k_proj, v_proj, o_proj]`, `attn_implementation: sdpa`, `moe_balancing: none`,
+  `assistant_message_template: "<|turn>model\\n"`, `pad_token: <pad>`, `learning_rate: 1e-4`,
+  `per_device_train_batch_size: 4`, `gradient_accumulation_steps: 1`, `max_steps: 50`, `max_length: 1024`,
+  `packing: false`, `save_strategy: no`, `report_to: none`, `seed: 0`.
+- Dataset: `scenespec/data/sft_smoke_v0.jsonl`, 88 rows, written into the volume and passed as a local JSONL path.
+  Halo accepted it: 88 examples loaded, none dropped by the empty-prompt filter.
+- Trainable parameters: 45,957,120 (230 LoRA tensors).
+- Peak GPU memory: 55.9 GB used (`nvidia-smi`), of 150 GB.
+- Time: 26.3 s for 50 steps, 0.53 s per step on average, about 0.30 s per step once warm. 2.27 epochs over the
+  88 rows. 25,172 output tokens seen.
+- Loss: 1.315 at step 1, 0.659 at step 2, 0.249 at step 5, 0.167 at step 10, 0.105 at step 25, 0.088 at step 50.
+  Mean 0.17. The model is memorising 88 rows; this says the pipeline learns, not that the result is good.
+- Cost: about 0.20 dollars (estimate). Details in MODAL_LOG.md.
+- Not tested: saving and reloading the adapter, inference with the adapter, and whether the training prompt
+  bytes match the inference prompt (`enable_thinking=False` at inference, Halo's SFT template at training).
 
 ## Inference script
 

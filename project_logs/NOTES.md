@@ -312,3 +312,11 @@ scenespec/data/size_queries_v1.json --tasks scenespec/data/droid_tasks_v0.jsonl 
   Seen object 4 of 6, unseen object 1 of 5, unseen pair 0 of 3. This is the gap the participant expected: the
   lookup works on names it has seen and not on the others.
 - OpenAI spend: 0.26 + 0.86 + 2.24 = 3.36 dollars, from reported token usage, not from the dashboard.
+
+## 2026-12-01. SFT smoke test passed; test set frozen
+
+- Halo SFT with attention LoRA runs for Gemma 4 26B-A4B on one H200 at `expert_parallel_size: 1`. Halo accepted
+  the config and a local JSONL dataset. Peak 55.9 GB, about 0.30 s per step at batch 4 once warm. Details in
+  GEMMA_LOG.md and MODAL_LOG.md.
+- Go signal "the 26B model loads on one H200": met for inference (52.9 GB) and for LoRA training (55.9 GB).
+- `scenespec/data/test_v0.jsonl` frozen: 300 tasks. See DECISIONS.md.

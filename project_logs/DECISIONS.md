@@ -181,3 +181,16 @@ Short dated entries: the decision, the reason, what was considered and rejected.
 - The gripper rule is not applied to the full split until the participant returns `sizes_v1_review.csv`.
 - Order: teacher on the pilot, then about 200 training specs and a 50-step SFT smoke test, then cylinders,
   capsules and the stage 4 controller (unless a teammate takes those in parallel).
+
+## 2026-12-01. Held-out test set frozen; the pilot is the development set
+
+- `scenespec/data/test_v0.jsonl`: 300 tasks, frozen. 130 from the unseen-object bucket (38 object names), 90 from
+  the unseen-pair bucket, 80 from the seen-object eval bucket. One task per task group, at most 12 per object
+  name (6 for seen objects). The pilot and the 200-task training sample are excluded. No test label is in the
+  train bucket. SHA-256 of the file: `03c19164af0d2ce31ca5e574ec16163e51d34d5a57110aa038ef9731636658fe`.
+- Rule: the test set is never used for prompt tuning, teacher selection or reference fixes. The builder refuses
+  to overwrite the file. The 14 scored pilot tasks are the development set.
+- Consequence to handle: many test objects have fewer than 10 labels and so no size reference yet. Their
+  references must be scraped and reviewed without looking at any model's test outputs.
+- No more teacher data is generated until the size review is back. Then every saved output (template, lookup,
+  base Gemma, both teachers) is rescored against the corrected references with no new API calls.

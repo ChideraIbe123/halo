@@ -120,7 +120,8 @@ def main():
                 stats["failed"] += 1
             print("failed:", job["url"], str(error)[:200])
             return
-        cost = usage["prompt_tokens"] * args.usd_per_m_input / 1e6 + usage["completion_tokens"] * args.usd_per_m_output / 1e6
+        cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)          # billed at a tenth of the input price
+        cost = ((usage["prompt_tokens"] - cached) * args.usd_per_m_input + cached * args.usd_per_m_input / 10 + usage["completion_tokens"] * args.usd_per_m_output) / 1e6
         with lock:
             spent[0] += cost
             stats["asked"] += 1

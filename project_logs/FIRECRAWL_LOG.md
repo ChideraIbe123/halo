@@ -6,7 +6,7 @@ Track: firecrawl. One entry per scrape or search.
 
 | Calls | Credits used | Credits remaining |
 |---|---|---|
-| 202 | 2,048 | 8,952 (read from the API after the fourth run, 2026-12-01) |
+| 413 | 4,435 | 6,565 (read from the API after the name_pool_v3 run, 2026-12-02 11:35 CST) |
 
 ## Role
 

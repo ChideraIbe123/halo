@@ -470,3 +470,41 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - Run on one H200 in the stock Halo image with the Hub switched off and nothing installed. Base: 29.7 percent,
   217 s. Tuned v2: 73.1 percent, 277 s. All 182 answers of each run are text-identical to the saved answers, so
   no task changed. MuJoCo bootstrapped in 1.3 to 1.4 s; stages 1 to 3.
+
+## 2026-12-02. Changes to the widening after the first review file
+
+- Hold out 15 names, not 25, drawn with a logged seed from all DROID names that pass the participant's review.
+  Each is topped up to 5 tasks with swapped sentences. Real and synthetic tasks are reported apart, and results
+  with and without reviewer_only names.
+- Training takes every other name that passes the review, whatever its evidence level; the level stays on every row.
+- The 40 unsearched names stay in the review file; the participant fills or drops them. No more Firecrawl for them.
+- The copied-size rate is dropped. In its place: per unseen name, the written sizes next to the nearest training
+  name's sizes and the reference range (`scenespec/analysis/written_sizes.py`), for v2 now and v3 later.
+- OpenAI has no cap; an estimate is still given before each paid step and the spend after. Modal stays capped.
+- Cost accounting fault: my token tally counted cached input tokens at the full price. The dashboard read 43.42
+  dollars at 11:30 CST where my tally said about 64. The teacher and reader scripts now count cached tokens at a
+  tenth of the input price (an assumption until checked against the dashboard). The dashboard is the truth.
+
+## 2026-12-02. YCB names (training only)
+
+- Every row of Table II of arXiv:1502.03143, copied as printed into `scenespec/data/ycb_table2.json` (73 rows,
+  each size string checked to be in the PDF's text). A row's name is the last word of its object name, singular.
+- Kept for review if the name has no reference, is not in name_pool_v3 and survives the exclusion rule of the
+  name pool. Result: 8 names (turner, skillet, padlock, clamp, drill, marble, test, airplane). Review file:
+  `scenespec/data/sizes_names_v3_ycb_review.csv`, which also lists the 38 dropped names with the reason.
+
+## 2026-12-02. Rule for LVIS names (logged before the list is built; training only)
+
+1. Candidates: LVIS v1 categories whose `name` is a single word (no underscore, no bracketed sense).
+2. The exclusion rule of the name pool applies (has a reference; dev, test or held-out name, its plural or a
+   compound ending in it; parser classes; the not-one-thing list), and names already in name_pool_v3 or the YCB
+   file are dropped.
+3. `gpt-6.2-sol` is asked, with the LVIS definition of each name, whether a typical one is a single solid object
+   and what its smallest, middle and largest size is in cm. A name is kept only if sol says it is a single solid
+   object and the middle of its guessed middle-size range is at most 7.5 cm. Sol's sizes go into the review file as
+   a hint column marked as a guess. They are never a reference.
+4. Firecrawl, as the participant added: one plain search per kept name, in LVIS order of frequency class
+   (frequent, common, rare) then id; a second search only when the first gives no page with three sizes; cap
+   2,000 credits. Pages are read by the quote-checked reader. Quotes and source counts go in the review file.
+5. Review file: `scenespec/data/sizes_names_v3_lvis_review.csv`. If the reviewed file is in the repo before the
+   v3 rows are final, these names join v3; if not, they wait for v4.

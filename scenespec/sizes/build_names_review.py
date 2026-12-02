@@ -26,6 +26,11 @@ def main():
         ap.add_argument(f"--{name}", required=True)
     args = ap.parse_args()
     pool, ycb = json.loads(Path(args.pool).read_text())["names"], json.loads(Path(args.ycb).read_text())
+    ycb_rows = {}
+    for entry in ycb["table"]:          # a pool name that is a word of a YCB object name gets that row, as printed
+        for word in entry["object"].lower().replace(",", "").split():
+            for key in (word, word[:-1] if word.endswith("s") else word):
+                ycb_rows.setdefault(key, dict(object=entry["object"], dims_mm=entry["dims_mm"]))
     by_name, sources, partial = {}, [], {}
     for line in Path(args.readings).read_text().splitlines():
         row = json.loads(line)
@@ -54,7 +59,7 @@ def main():
             proposed = [f"{min(lows[k]):g} to {max(highs[k]):g}" for k in range(3)] if kept else ["", "", ""]
             median = " x ".join(f"{statistics.median((e[k][0] + e[k][1]) / 2 for e, _ in kept):g}" for k in range(3)) if kept else ""
             rule = "" if not kept else ("object_too_wide_for_gripper" if min(lows[1]) / 100 > GRIPPER_MAX_WIDTH_M else "supported")
-            row = ycb["rows"].get(name)
+            row = ycb_rows.get(name)
             writer.writerow([name, entry["search_phrase"], entry["source"], entry["real_sentences"], entry["other_droid_episodes"], sum(s[0] == name for s in sources), len(kept), *proposed, median, rule,
                              " ".join(by_name.get(name, {})), " || ".join(q for _, q in kept)[:600], len(partial.get(name, {})), " || ".join(partial.get(name, {}).values())[:400], f"{row['object']}: {row['dims_mm']}" if row else "", *[""] * len(CORRECTION_COLUMNS)])
     names = {e["name"] for e in pool}

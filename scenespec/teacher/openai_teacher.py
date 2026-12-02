@@ -50,6 +50,7 @@ def main():
     ap.add_argument("--max_tokens", type=int, default=4000, help="cap on reasoning plus answer tokens per call")
     ap.add_argument("--usd_per_m_input", type=float, required=True)
     ap.add_argument("--usd_per_m_output", type=float, required=True)
+    ap.add_argument("--usd_per_m_cached_input", type=float, help="price of input tokens the API served from its prompt cache; default one tenth of the input price")
     ap.add_argument("--max_dollars", type=float, required=True)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--fewshot", help="JSONL of verified examples: the checker's rules are spelled out and the examples shown before each task")
@@ -59,8 +60,11 @@ def main():
     with open(args.tasks) as f:
         tasks = [json.loads(line) for line in f]
     lock = threading.Lock()
-    spent = dict(input_tokens=0, output_tokens=0, reasoning_tokens=0, calls=0, skipped_for_cap=0, failed_calls=0, last_error="")
-    dollars = lambda: spent["input_tokens"] / 1e6 * args.usd_per_m_input + spent["output_tokens"] / 1e6 * args.usd_per_m_output      # noqa: E731
+    cached_price = args.usd_per_m_input / 10 if args.usd_per_m_cached_input is None else args.usd_per_m_cached_input
+    spent = dict(input_tokens=0, cached_input_tokens=0, output_tokens=0, reasoning_tokens=0, calls=0, skipped_for_cap=0, failed_calls=0, last_error="")
+    # a repeated prompt prefix is billed at the cached price; counting it at the full price overstated the re-ask run
+    dollars = lambda: ((spent["input_tokens"] - spent["cached_input_tokens"]) * args.usd_per_m_input + spent["cached_input_tokens"] * cached_price      # noqa: E731
+                       + spent["output_tokens"] * args.usd_per_m_output) / 1e6
 
     def one(prompt):
         with lock:
@@ -77,6 +81,7 @@ def main():
         with lock:
             spent["calls"] += 1
             spent["input_tokens"] += usage["prompt_tokens"]
+            spent["cached_input_tokens"] += (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
             spent["output_tokens"] += usage["completion_tokens"]
             spent["reasoning_tokens"] += (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
         return text
@@ -94,7 +99,7 @@ def main():
     answers[(first_id, 0)] = first
     outputs = {task["id"]: dict(greedy=answers[(task["id"], 0)] or "", sampled=[answers[(task["id"], k)] or "" for k in range(1, args.samples + 1)]) for task in tasks}
     result = dict(run=f"teacher-{args.model}", service="openai", model=args.model, samples=args.samples, max_tokens=args.max_tokens, sampling="model defaults", fewshot=args.fewshot or "",
-                  seconds=round(time.time() - start, 1), usd_per_m_input=args.usd_per_m_input, usd_per_m_output=args.usd_per_m_output, dollars=round(dollars(), 4), **spent, outputs=outputs)
+                  seconds=round(time.time() - start, 1), usd_per_m_input=args.usd_per_m_input, usd_per_m_output=args.usd_per_m_output, usd_per_m_cached_input=cached_price, dollars=round(dollars(), 4), **spent, outputs=outputs)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(result, indent=1) + "\n")
     print(json.dumps({k: v for k, v in result.items() if k != "outputs"}))

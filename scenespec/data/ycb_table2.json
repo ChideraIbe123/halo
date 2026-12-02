@@ -2,14 +2,451 @@
  "source": "Calli et al., Benchmarking in Manipulation Research: The YCB Object and Model Set and Benchmarking Protocols, arXiv:1502.03143, Table II (Object Set Items and Properties)",
  "url": "https://arxiv.org/abs/1502.03143",
  "unit_heading": "Dims. (mm)",
- "note": "Rows copied as printed, for pool names that are a word of a YCB object name. Not converted. A single number is a diameter or an edge.",
- "rows": {
-  "hammer": {"object": "Hammer", "mass": "688g", "dims_mm": "32 x 40 x 160"},
-  "peach": {"object": "Peach", "mass": "33g", "dims_mm": "59"},
-  "dice": {"object": "Dice", "mass": "5.2g", "dims_mm": "16.2"},
-  "nail": {"object": "Nails", "mass": "[2,2.7,4.8] g", "dims_mm": "[4x25, 3x53, 4x63]"},
-  "card": {"object": "Credit Card blank", "mass": "5.2g", "dims_mm": "54 x 85 x 1"},
-  "brick": {"object": "Foam Brick", "mass": "28g", "dims_mm": "50 x 75 x 50"},
-  "chain": {"object": "Chain", "mass": "100g", "dims_mm": "2 x 4 x 130"}
- }
+ "note": "All 73 rows copied as printed from the PDF's text layer. Not converted. A single number is a diameter or an edge; two numbers are a diameter and a length or height.",
+ "head_noun_exceptions": {
+  "Credit Card blank": "card",
+  "4x4 Wood block, long": "block",
+  "4x4 Wood block, short": "block",
+  "2x4 Wood block": "block"
+ },
+ "table": [
+  {
+   "id": "1",
+   "object": "Cereal Box",
+   "mass": "510g",
+   "dims_mm": "80 x 195 x 295"
+  },
+  {
+   "id": "2",
+   "object": "Cracker Box",
+   "mass": "453g",
+   "dims_mm": "60 x 160 x 230"
+  },
+  {
+   "id": "3",
+   "object": "Sugar Box",
+   "mass": "514g",
+   "dims_mm": "38 x 89 x 175"
+  },
+  {
+   "id": "4",
+   "object": "Pudding Box",
+   "mass": "187g",
+   "dims_mm": "35 x 110 x 89"
+  },
+  {
+   "id": "5",
+   "object": "Gelatin Box",
+   "mass": "97g",
+   "dims_mm": "28 x 85 x 73"
+  },
+  {
+   "id": "6",
+   "object": "Potted Meat Can",
+   "mass": "370g",
+   "dims_mm": "50 x 97 x 82"
+  },
+  {
+   "id": "7",
+   "object": "Master Chef Can",
+   "mass": "414g",
+   "dims_mm": "102 x 139"
+  },
+  {
+   "id": "8",
+   "object": "Tuna fish can",
+   "mass": "171g",
+   "dims_mm": "85 x 33"
+  },
+  {
+   "id": "9",
+   "object": "Chips Can",
+   "mass": "205g",
+   "dims_mm": "75 x 250"
+  },
+  {
+   "id": "10",
+   "object": "Mustard Bottle",
+   "mass": "431g",
+   "dims_mm": "50 x 85 x 175"
+  },
+  {
+   "id": "11",
+   "object": "Tomato Soup Can",
+   "mass": "349g",
+   "dims_mm": "66 x 101"
+  },
+  {
+   "id": "12",
+   "object": "Banana",
+   "mass": "66g",
+   "dims_mm": "36 x 190"
+  },
+  {
+   "id": "13",
+   "object": "Strawberry",
+   "mass": "18g",
+   "dims_mm": "43.8 x 55"
+  },
+  {
+   "id": "14",
+   "object": "Apple",
+   "mass": "68g",
+   "dims_mm": "75"
+  },
+  {
+   "id": "15",
+   "object": "Lemon",
+   "mass": "29g",
+   "dims_mm": "54 x 68"
+  },
+  {
+   "id": "16",
+   "object": "Peach",
+   "mass": "33g",
+   "dims_mm": "59"
+  },
+  {
+   "id": "17",
+   "object": "Pear",
+   "mass": "49g",
+   "dims_mm": "66.2 x 100"
+  },
+  {
+   "id": "18",
+   "object": "Orange",
+   "mass": "47g",
+   "dims_mm": "73"
+  },
+  {
+   "id": "19",
+   "object": "Plum",
+   "mass": "25g",
+   "dims_mm": "52"
+  },
+  {
+   "id": "20",
+   "object": "Windex Bottle",
+   "mass": "1022g",
+   "dims_mm": "80 x 105 x 270"
+  },
+  {
+   "id": "21",
+   "object": "Sponge",
+   "mass": "6.2g",
+   "dims_mm": "72 x 114 x 14"
+  },
+  {
+   "id": "22",
+   "object": "Pitcher Base",
+   "mass": "178g",
+   "dims_mm": "108 x 235"
+  },
+  {
+   "id": "23",
+   "object": "Pitcher Lid",
+   "mass": "66g",
+   "dims_mm": "123 x 48"
+  },
+  {
+   "id": "24",
+   "object": "Plate",
+   "mass": "279g",
+   "dims_mm": "258 x 24"
+  },
+  {
+   "id": "25",
+   "object": "Bowl",
+   "mass": "147g",
+   "dims_mm": "159 x 53"
+  },
+  {
+   "id": "26",
+   "object": "Fork",
+   "mass": "34g",
+   "dims_mm": "14 x 20 x 198"
+  },
+  {
+   "id": "27",
+   "object": "Spoon",
+   "mass": "30g",
+   "dims_mm": "14 x 20 x 195"
+  },
+  {
+   "id": "28",
+   "object": "Knife",
+   "mass": "31g",
+   "dims_mm": "14 x 20 x 215"
+  },
+  {
+   "id": "29",
+   "object": "Slotted Turner",
+   "mass": "105g",
+   "dims_mm": "25 x 35 x 410"
+  },
+  {
+   "id": "30",
+   "object": "Wine glass",
+   "mass": "133g",
+   "dims_mm": "89 x 137"
+  },
+  {
+   "id": "31",
+   "object": "Mug",
+   "mass": "118g",
+   "dims_mm": "80 x 82"
+  },
+  {
+   "id": "32",
+   "object": "Skillet",
+   "mass": "950g",
+   "dims_mm": "270 x 25 x 30"
+  },
+  {
+   "id": "33",
+   "object": "Skillet Lid",
+   "mass": "652g",
+   "dims_mm": "270 x 10 x 22"
+  },
+  {
+   "id": "34",
+   "object": "Scissors",
+   "mass": "82g",
+   "dims_mm": "87 x 200 x 14"
+  },
+  {
+   "id": "35",
+   "object": "Permanent Marker",
+   "mass": "10g",
+   "dims_mm": "11.5 x 137"
+  },
+  {
+   "id": "36",
+   "object": "S Erasable Marker",
+   "mass": "8.3g",
+   "dims_mm": "10.5 x 136"
+  },
+  {
+   "id": "37",
+   "object": "L Erasable Marker",
+   "mass": "16g",
+   "dims_mm": "19 x 119"
+  },
+  {
+   "id": "38",
+   "object": "Keys",
+   "mass": "6g",
+   "dims_mm": "23 x 43 x 2.2"
+  },
+  {
+   "id": "39",
+   "object": "Padlock",
+   "mass": "208g",
+   "dims_mm": "24 x 47 x 65"
+  },
+  {
+   "id": "40",
+   "object": "Hammer",
+   "mass": "688g",
+   "dims_mm": "32 x 40 x 160"
+  },
+  {
+   "id": "41",
+   "object": "Nails",
+   "mass": "[2,2.7,4.8] g",
+   "dims_mm": "[4x25, 3x53, 4x63]"
+  },
+  {
+   "id": "42",
+   "object": "Phillips Screwdriver",
+   "mass": "70g",
+   "dims_mm": "23 x 198"
+  },
+  {
+   "id": "43",
+   "object": "Flat Screwdriver",
+   "mass": "70g",
+   "dims_mm": "23 x 198"
+  },
+  {
+   "id": "44",
+   "object": "Adjustable Wrench",
+   "mass": "247g",
+   "dims_mm": "10 x 26 x 204"
+  },
+  {
+   "id": "45",
+   "object": "2x4 Wood block",
+   "mass": "414g",
+   "dims_mm": "38 x 90 x 300"
+  },
+  {
+   "id": "46",
+   "object": "4x4 Wood block, long",
+   "mass": "1720g",
+   "dims_mm": "90 x 90 x 410"
+  },
+  {
+   "id": "47",
+   "object": "4x4 Wood block, short",
+   "mass": "638",
+   "dims_mm": "90 x 90 x 152"
+  },
+  {
+   "id": "48",
+   "object": "XS Clamp",
+   "mass": "8.3g",
+   "dims_mm": "50 x 65 x 11"
+  },
+  {
+   "id": "49",
+   "object": "S Clamp",
+   "mass": "30g",
+   "dims_mm": "80 x 91 x 25"
+  },
+  {
+   "id": "50",
+   "object": "M Clamp",
+   "mass": "59g",
+   "dims_mm": "90 x 115 x 27"
+  },
+  {
+   "id": "51",
+   "object": "L Clamp",
+   "mass": "125g",
+   "dims_mm": "125 x 165 x 32"
+  },
+  {
+   "id": "52",
+   "object": "XL Clamp",
+   "mass": "202g",
+   "dims_mm": "165 x 213 x 37"
+  },
+  {
+   "id": "53",
+   "object": "Power Drill",
+   "mass": "895g",
+   "dims_mm": "35 x 46 x 184"
+  },
+  {
+   "id": "54",
+   "object": "Credit Card blank",
+   "mass": "5.2g",
+   "dims_mm": "54 x 85 x 1"
+  },
+  {
+   "id": "55",
+   "object": "Soft Ball",
+   "mass": "191g",
+   "dims_mm": "96"
+  },
+  {
+   "id": "56",
+   "object": "Tennis Ball",
+   "mass": "58g",
+   "dims_mm": "64.7"
+  },
+  {
+   "id": "57",
+   "object": "Racquetball",
+   "mass": "41g",
+   "dims_mm": "55.3"
+  },
+  {
+   "id": "58",
+   "object": "Golf Ball",
+   "mass": "46g",
+   "dims_mm": "42.7"
+  },
+  {
+   "id": "59",
+   "object": "S Marble",
+   "mass": "3.6g",
+   "dims_mm": "14"
+  },
+  {
+   "id": "60",
+   "object": "M Marble",
+   "mass": "5.3g",
+   "dims_mm": "16"
+  },
+  {
+   "id": "61",
+   "object": "L Marble",
+   "mass": "20g",
+   "dims_mm": "24.7"
+  },
+  {
+   "id": "62",
+   "object": "XL Marble",
+   "mass": "59g",
+   "dims_mm": "35.2"
+  },
+  {
+   "id": "63",
+   "object": "Cups",
+   "mass": "[13,14,17,19,21,26,28,31,35,38] g",
+   "dims_mm": "[55x60, 60x62, 65x64, 70x66, 75x68, 80x70, 85x72, 90x74, 95x76, 100x78]"
+  },
+  {
+   "id": "64",
+   "object": "Foam Brick",
+   "mass": "28g",
+   "dims_mm": "50 x 75 x 50"
+  },
+  {
+   "id": "65",
+   "object": "Dice",
+   "mass": "5.2g",
+   "dims_mm": "16.2"
+  },
+  {
+   "id": "66",
+   "object": "Washers",
+   "mass": "[0.1,0.7,1.1,3,5.3,19,48] g",
+   "dims_mm": "[6.4, 10, 13.3, 18.8, 25.4, 37.3, 51]"
+  },
+  {
+   "id": "67",
+   "object": "Rope",
+   "mass": "20g",
+   "dims_mm": "6.4 x 1440"
+  },
+  {
+   "id": "68",
+   "object": "Chain",
+   "mass": "100g",
+   "dims_mm": "2 x 4 x 130"
+  },
+  {
+   "id": "69",
+   "object": "Clear Box",
+   "mass": "302g",
+   "dims_mm": "292 x 429 x 149"
+  },
+  {
+   "id": "70",
+   "object": "Box Lid",
+   "mass": "159g",
+   "dims_mm": "292 x 429 x 20"
+  },
+  {
+   "id": "71",
+   "object": "Colored Wood Blocks",
+   "mass": "10.8g",
+   "dims_mm": "26"
+  },
+  {
+   "id": "72",
+   "object": "9-Peg-Hole Test",
+   "mass": "1435g",
+   "dims_mm": "1150 x 1200 x 1200"
+  },
+  {
+   "id": "73",
+   "object": "Toy Airplane",
+   "mass": "570g",
+   "dims_mm": "171 x 266 x 280"
+  }
+ ]
 }

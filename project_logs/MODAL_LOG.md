@@ -6,7 +6,7 @@ Track: modal. One entry per Modal run, failed and cancelled ones included. Works
 
 | Runs | GPU hours | CPU hours | Dollars spent |
 |---|---|---|---|
-| 54 | about 5.5 H200 (estimate from wall time) | about 10 core-hours (estimate) | 24.02 read from the dashboard at 16:20 CST on 2026-12-02; about 27.20 after the v4 run (estimate) |
+| 54 | about 4.9 H200 (estimate from time inside the functions) | about 10 core-hours (estimate) | 24.02 read from the dashboard at 16:20 CST on 2026-12-02; about 27.20 after the v4 run (estimate) |
 
 Credit: 30 dollars available, 200 pending, possibly 200 more from a teammate (participant's figures, 2026-12-01).
 Workspace spend limit: 0, so jobs stop when credits run out.

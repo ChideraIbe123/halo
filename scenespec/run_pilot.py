@@ -9,7 +9,11 @@ import collections
 import importlib
 import json
 import os
+import sys
+import tempfile
 from pathlib import Path
+
+from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
 
 from scenespec.checker import check_output
 from scenespec.geometry import Contract, unsupported_reason
@@ -42,10 +46,21 @@ def main():
     ap.add_argument("--table", help="size table for the lookup method")
     ap.add_argument("--outputs", help="model outputs from scenespec/cloud/gemma_infer.py, for the greedy and best_of_k methods")
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"))
+    ap.add_argument("--bootstrap_mujoco", action="store_true",
+                    help="fetch pinned MuJoCo wheels and the Menagerie models into a temp folder and run stage 3; on failure fall back to stages 1 and 2")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     sizes = json.loads(Path(args.sizes).read_text())
-    sim = None
+    sim, stage3_note = None, "not requested"
+    if args.bootstrap_mujoco and not args.menagerie:
+        try:
+            folder = tempfile.mkdtemp(prefix="scenespec_")
+            mujoco_report = bootstrap_mujoco(folder)
+            args.menagerie = bootstrap_menagerie(folder)["root"]
+            stage3_note = f"bootstrapped mujoco {mujoco_report['mujoco']} in {mujoco_report['seconds']} s"
+        except Exception as error:      # any failure here means "no simulator": say so and score stages 1 and 2
+            stage3_note = f"bootstrap failed, stages 1 and 2 only: {type(error).__name__}: {error}"
+            print(stage3_note, file=sys.stderr)
     if args.menagerie:
         simcheck = importlib.import_module("scenespec.simcheck")      # needs mujoco; stages 1 and 2 must run without it
         sim = lambda spec, relation: simcheck.check_sim(spec, relation, Path(args.menagerie))      # noqa: E731
@@ -78,7 +93,7 @@ def main():
     for r in scored:
         groups[r["group"]].append(r)
     summary = dict(method=args.method, tasks=len(results), unsupported=dict(collections.Counter(r["unsupported"] for r in results if r["unsupported"])), scored=len(scored),
-                   stage3_ran=sim is not None, **{k: count(k, scored) for k in ("stage1", "stage2", "stage3", "passed")},
+                   stage3_ran=sim is not None, stage3_note=stage3_note if sim is None or args.bootstrap_mujoco else "local mujoco", **{k: count(k, scored) for k in ("stage1", "stage2", "stage3", "passed")},
                    by_group={g: dict(scored=len(rows), stage2=count("stage2", rows), passed=count("passed", rows)) for g, rows in sorted(groups.items())},
                    stage2_checks={name: dict(collections.Counter(str(r["checks"].get(name)) for r in scored if name in r["checks"]))
                                   for name in ("kind_matches_relation", "graspable_width", "object_fits_target", "not_in_goal_at_start", "object_size_plausible", "target_size_plausible")})

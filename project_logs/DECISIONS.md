@@ -194,3 +194,25 @@ Short dated entries: the decision, the reason, what was considered and rejected.
   references must be scraped and reviewed without looking at any model's test outputs.
 - No more teacher data is generated until the size review is back. Then every saved output (template, lookup,
   base Gemma, both teachers) is rescored against the corrected references with no new API calls.
+
+## 2026-12-01. The full checker can run in the stock Halo image without installing anything
+
+- Tested on a Modal CPU container on `public.ecr.aws/whitecircle/halo:hopper-1.3.0` with nothing added
+  (Python 3.12.3, numpy 2.4.6, absl 2.4.0 and scipy 1.17.1 already present; no mujoco).
+- `scenespec/bootstrap.py` downloads pinned wheels from PyPI into a temp folder, checks each against the SHA-256
+  PyPI publishes, unpacks them and adds the folder to `sys.path`. It fetched mujoco 3.17.0 (cp312 manylinux,
+  26.7 MB), etils 1.15.0, glfw 2.11.0, PyOpenGL 3.1.10 and websockets 17.4. Nothing is installed into the
+  interpreter. `pyproject.toml` and `uv.lock` are unchanged.
+- It also downloads the 71 Menagerie files the scene needs (35.6 MB) from GitHub at commit `370c4396`. The list is
+  `scenespec/sim/menagerie_files.txt`.
+- Measured: wheels 1.8 s, Menagerie 2.1 s, stages 1 to 3 on one reference scene 0.28 s, all checks passed. No
+  import was missing after the bootstrap.
+- Decision: the scorer takes `--bootstrap_mujoco`. With the flag it bootstraps and runs stage 3; if the bootstrap
+  fails for any reason it says why on stderr, records it in the result (`stage3_note`), and scores stages 1 and
+  2. Without the flag nothing is downloaded. The stage 1 and 2 path stays the fallback.
+- Open questions, not settled by this test:
+  - Whether the judges' rerun allows downloads from PyPI and GitHub. The rules say "installs nothing" and "only
+    public models and data"; a wheel unpacked into a temp folder is arguably not an install, but that is our
+    reading, not a ruling. We still have no answer from the organizers.
+  - The judges' machine may differ from Modal's container (network access, glibc). The fallback covers that.
+  - The test ran on CPU without rendering. Stage 3 needs no rendering.

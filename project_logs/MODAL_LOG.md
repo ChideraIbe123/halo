@@ -6,7 +6,7 @@ Track: modal. One entry per Modal run, failed and cancelled ones included. Works
 
 | Runs | GPU hours | CPU hours | Dollars spent |
 |---|---|---|---|
-| 4 | about 0.12 H200 (estimate from wall time) | about 0.6 core-hours (estimate) | about 0.65 (estimate, not read from the dashboard) |
+| 6 | about 0.12 H200 (estimate from wall time) | about 1 core-hour (estimate) | about 0.70 (estimate, not read from the dashboard) |
 
 Credit: 30 dollars available, 200 pending, possibly 200 more from a teammate (participant's figures, 2026-12-01).
 Workspace spend limit: 0, so jobs stop when credits run out.
@@ -78,3 +78,26 @@ Workspace spend limit: 0, so jobs stop when credits run out.
 - Result: return code 0. `scenespec/results/gemma_sft_smoke_v0.json` and the full log
   `scenespec/results/gemma_sft_smoke_v0.log.txt`.
 - Problems: none. It ran on the first try.
+
+### 2026-12-01, 21:49 to 22:00 CST, `mujoco-bootstrap-check-v0`, first attempt (failed, stopped)
+
+- Started by: Claude Code. Command: `modal run scenespec/cloud/bootstrap_check.py`.
+- Purpose: checking. Can the full checker run in the stock Halo image with no install step?
+- Hardware: CPU container, 2 cores. No GPU.
+- Result: failed before any of our code ran. The script computed the repo path from `__file__` at import time,
+  which does not exist at that depth inside the container (`IndexError`). Modal restarted the container in a
+  loop for about 10 minutes until the run was stopped by hand.
+- Cost: not read. Estimate: a few cents of CPU.
+- App: `ap-krgukEojM6v95aKbwyxFB0`.
+- Fix: the path is now chosen with `modal.is_local()`.
+
+### 2026-12-01, 22:00 to 22:01 CST, `mujoco-bootstrap-check-v0`, second attempt
+
+- Started by: Claude Code. Same command.
+- Hardware: one CPU container, 2 cores, image `public.ecr.aws/whitecircle/halo:hopper-1.3.0` with nothing
+  installed. Our `scenespec/` folder is copied in, as a clean checkout would have it.
+- Duration: 16 s of wall time. MuJoCo bootstrap 1.8 s, Menagerie download 2.1 s, checker stages 1 to 3 on one
+  scene 0.28 s.
+- Cost: not read. Estimate: under one cent.
+- Result: works. `scenespec/results/mujoco_bootstrap_check_v0.json`. Details in DECISIONS.md.
+- Problems: none on this attempt.

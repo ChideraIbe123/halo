@@ -1,0 +1,37 @@
+{
+ "note": "Report only. The official size tolerance is 0. Percent passing stages 1 to 3.",
+ "tolerances": [
+  0.0,
+  0.05,
+  0.1,
+  0.15
+ ],
+ "methods": {
+  "dev_v0_strict3_gemma_sft_v3_greedy": {
+   "0.00": {
+    "all": 76.9,
+    "seen_object": 85.0,
+    "unseen_object": 61.0,
+    "unseen_pair": 93.3
+   },
+   "0.05": {
+    "all": 76.9,
+    "seen_object": 85.0,
+    "unseen_object": 61.0,
+    "unseen_pair": 93.3
+   },
+   "0.10": {
+    "all": 77.5,
+    "seen_object": 87.5,
+    "unseen_object": 61.0,
+    "unseen_pair": 93.3
+   },
+   "0.15": {
+    "all": 80.8,
+    "seen_object": 90.0,
+    "unseen_object": 65.9,
+    "unseen_pair": 95.0
+   }
+  }
+ }
+}

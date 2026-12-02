@@ -493,6 +493,85 @@ swapped ones). Checker: strict, `sizes_v3_names_reviewed.json`, stages 1 to 4 on
 - Models that wrote rows: `openai: gpt-6.2-sol`, `modal: google/gemma-4-26B-A4B-it`, and that model with our
   `gemma-sft-v1` and `gemma-sft-v2` adapters.
 
+### Tuned v3 (2026-12-02): dev set and second dev set
+
+Training set after the highlighter fix: 4,316 rows over 146 object names (39 from v2, 107 new), SHA-256
+5a9c2101...5eaa2. One try, stages 1 to 3, strict checker, 95 percent intervals. Scored on the Mac from saved answers.
+
+Dev set, 182 tasks (`sizes_v3_reviewed`):
+
+| Method | All | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|
+| Tuned v3 | 76.9 [70.3, 82.4] | 85.0 [70.9, 92.9] | 61.0 [50.2, 70.8] | 93.3 [84.1, 97.4] |
+| Tuned v2 | 73.1 [66.2, 79.0] | 90.0 [76.9, 96.0] | 53.7 [42.9, 64.0] | 88.3 [77.8, 94.2] |
+| Few-shot (earlier examples) | 65.9 [58.8, 72.4] | 70.0 [54.6, 81.9] | 70.7 [60.1, 79.5] | 56.7 [44.1, 68.4] |
+| Few-shot (strict examples) | 62.6 [55.4, 69.3] | 62.5 [47.0, 75.8] | 63.4 [52.6, 73.0] | 61.7 [49.0, 72.9] |
+| Teacher | 65.4 | 45.0 | 67.1 | 76.7 |
+| Base Gemma | 29.7 | 27.5 | 30.5 | 30.0 |
+
+With stage 4 (160 judged tasks): v3 78.1 overall and 66.7 on unseen objects; v2 73.1 and 57.3; few-shot
+(earlier) 65.6 and 68.0.
+
+- v3 against v2: +3.8 overall, +7.3 on unseen objects (50 against 44 of 82), +5.0 on unseen pairs, -5.0 on
+  seen objects (34 against 36 of 40). Every interval overlaps v2's.
+- On unseen objects the earlier few-shot prompt is still ahead: 70.7 against 61.0.
+
+Second dev set, 75 tasks over 15 held-out names (`sizes_v3_names_reviewed`), passes of tasks:
+
+| Method | All | Without reviewer_only names (55) | Real sentences (16) | Swapped sentences (59) |
+|---|---|---|---|---|
+| Tuned v3 | 50, 66.7 [55.4, 76.3] | 34, 61.8 [48.6, 73.5] | 9, 56.2 [33.2, 76.9] | 41, 69.5 [56.9, 79.7] |
+| Tuned v2 | 47, 62.7 [51.4, 72.7] | 34, 61.8 [48.6, 73.5] | 9, 56.2 [33.2, 76.9] | 38, 64.4 [51.7, 75.4] |
+| Few-shot (earlier examples) | 32, 42.7 [32.1, 53.9] | 25, 45.5 [33.0, 58.5] | 5, 31.2 [14.2, 55.6] | 27, 45.8 [33.7, 58.3] |
+
+- On these 15 names both tuned models are about 20 points ahead of the few-shot prompt, the reverse of the
+  11 names of the first dev set. v3 is 3 tasks ahead of v2; without the reviewer_only names they are level.
+- Per name (v3 / v2 / few-shot, of 5): avocado 3/3/3, battery 1/4/1, crayon 2/4/1, cutter 3/2/1, eggplant
+  3/2/2, eraser 5/4/5, lighter 4/3/0, marshmallow 4/4/4, microphone 4/4/3, milk 3/1/1, soap 3/4/5, syringe
+  5/5/3, teabag 2/0/1, toothpaste 5/5/1, zucchini 3/2/1.
+
+Unseen names of the first dev set, passes (v3 / v2 / few-shot earlier / few-shot strict / teacher):
+toy 8/9/9/8/8 of 10, fork 3/3/5/10/4, case 6/6/6/6/6, remote 9/10/7/7/7, cellar 4/2/8/1/8, carrot 8/1/3/4/6 of 8,
+chopstick 0/1/7/7/4 of 7, lemon 7/7/7/4/7, strawberry 5/5/2/1/5 of 5, toothbrush 0/0/4/4/0 of 4, glass 0/0/0/0/0.
+
+Written sizes on unseen objects, tuned v3 (`scenespec/results/dev_v0_written_sizes_sft_v3.json`):
+
+| Unseen name | Object size passes | Most common written size (m) | Nearest training name and its median size | Reference range (m) | Outside |
+|---|---|---|---|---|---|
+| toy | 9 of 10 | 0.06 x 0.07 x 0.12 (x3) | plush: 0.065 x 0.07 x 0.12 | 0.02 x 0.03 x 0.04 to 0.07 x 0.09 x 0.15 | none |
+| fork | 3 of 10 | 0.018 x 0.038 x 0.18 (x4) | spoon: 0.018 x 0.038 x 0.18 | 0.005 x 0.02 x 0.15 to 0.02 x 0.03 x 0.21 | middle |
+| case | 6 of 10 | 0.035 x 0.06 x 0.16 (x2) | opener: 0.035 x 0.055 x 0.165 | 0.02 x 0.04 x 0.13 to 0.06 x 0.09 x 0.23 | none |
+| remote | 10 of 10 | 0.018 x 0.04 x 0.16 (x2) | spoon: 0.018 x 0.038 x 0.18 | 0.009 x 0.035 x 0.13 to 0.03 x 0.055 x 0.24 | none |
+| cellar | 4 of 10 | 0.04 x 0.045 x 0.045 (x4) | apricot: 0.043 x 0.044 x 0.048 | 0.03 x 0.035 x 0.05 to 0.07 x 0.08 x 0.14 | largest |
+| carrot | 8 of 8 | 0.028 x 0.028 x 0.16 (x2) | screwdriver: 0.03 x 0.03 x 0.18 | 0.018 x 0.018 x 0.08 to 0.04 x 0.04 x 0.21 | none |
+| chopstick | 0 of 7 | 0.012 x 0.012 x 0.22 (x5) | asparagus: 0.014 x 0.014 x 0.19 | 0.005 x 0.005 x 0.18 to 0.008 x 0.008 x 0.27 | smallest, middle |
+| lemon | 7 of 7 | 0.05 x 0.055 x 0.07 (x2) | lime: 0.05 x 0.05 x 0.0635 | 0.045 x 0.045 x 0.055 to 0.065 x 0.065 x 0.09 | none |
+| strawberry | 5 of 5 | 0.025 x 0.026 x 0.038 (x2) | fudge: 0.025 x 0.03 x 0.035 | 0.02 x 0.025 x 0.03 to 0.04 x 0.045 x 0.055 | none |
+| toothbrush | 0 of 4 | 0.018 x 0.025 x 0.19 (x4) | spoon: 0.018 x 0.038 x 0.18 | 0.01 x 0.012 x 0.14 to 0.02 x 0.02 x 0.205 | middle |
+| glass | 1 of 1 | 0.065 x 0.065 x 0.1 (x1) | jar: 0.065 x 0.065 x 0.1 | 0.06 x 0.06 x 0.09 to 0.09 x 0.09 x 0.16 | none |
+
+- Carrot is fixed (8 of 8; it now writes 2.8 cm across). Fork, chopstick and toothbrush are not: fork is still the
+  spoon's size, chopstick is still 12 mm thick, toothbrush is wider than before.
+
+Sensitivity, v3, tolerance 0 / 5 / 10 / 15 percent (report only): all 76.9 / 76.9 / 77.5 / 80.8; seen object
+85.0 / 85.0 / 87.5 / 90.0; unseen object 61.0 / 61.0 / 61.0 / 65.9; unseen pair 93.3 / 93.3 / 93.3 / 95.0.
+v2 gained 22 points on unseen objects by 15 percent; v3 gains 5, so its remaining misses are not near misses.
+
+### Training run `gemma-sft-v3` (2026-12-02)
+
+- Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.
+  4,316 rows, 2,158 steps, 846.0 s, peak 56,018 MiB used.
+- The Halo code that ran is the image's, and the image holds the pre-merge versions of all six files the merge
+  changed (SHA-256 of each file in the image equals the file at e4048dd7). So v3 and v2 were trained by the same code.
+- Guard at the start of the run, against v2's log: 45,957,120 trainable parameters, "Excluded 108 of 223
+  lora_target_modules" (115 adapted), 230 PEFT tensors. All three equal. The run was not stopped.
+- Rendering check before the run (`scenespec/cloud/render_check.py`): the first 3 rows rendered by the image's
+  code and by the merged checkout's code give the same text, the same token ids and the same labels (586, 585 and
+  586 tokens; 127, 126 and 127 trained). Span bounds are the same; the new field `segment_closer` is None for Gemma.
+- Adapter: `/mnt/halo/checkpoints/gemma-sft-v3/checkpoint-2158`. Private backup: model
+  `Chidera123/scenespec-gemma4-26b-a4b-lora-v3` (commit e2f1ad12...), dataset `Chidera123/scenespec-sft-v3`
+  (commit 5a4c861c...).
+
 ### Training run `gemma-sft-v2` (2026-12-02)
 
 - Same Halo config and bare prompt as v1 (`scenespec/cloud/gemma_sft.py`), 2 epochs, batch 4, seed 0, one H200.

@@ -1,0 +1,334 @@
+{
+ "results": "scenespec/results/dev_v0_strict3_gemma_sft_v3_greedy.json",
+ "training_rows": "scenespec/data/sft_v3_verified.jsonl",
+ "names": {
+  "toy": {
+   "answers": 10,
+   "object_size_ok": 9,
+   "most_common_written_m": [
+    0.06,
+    0.07,
+    0.12
+   ],
+   "written_that_way": 3,
+   "nearest_training_name": "plush",
+   "nearest_training_median_m": [
+    0.065,
+    0.07,
+    0.12
+   ],
+   "log_distance": 0.08,
+   "in_training": false,
+   "reference_low_m": [
+    0.02,
+    0.03,
+    0.04
+   ],
+   "reference_high_m": [
+    0.07,
+    0.09,
+    0.15
+   ],
+   "outside": []
+  },
+  "fork": {
+   "answers": 10,
+   "object_size_ok": 3,
+   "most_common_written_m": [
+    0.018,
+    0.038,
+    0.18
+   ],
+   "written_that_way": 4,
+   "nearest_training_name": "spoon",
+   "nearest_training_median_m": [
+    0.018,
+    0.038,
+    0.18
+   ],
+   "log_distance": 0.0,
+   "in_training": false,
+   "reference_low_m": [
+    0.005,
+    0.02,
+    0.15
+   ],
+   "reference_high_m": [
+    0.02,
+    0.03,
+    0.21
+   ],
+   "outside": [
+    "middle"
+   ]
+  },
+  "case": {
+   "answers": 10,
+   "object_size_ok": 6,
+   "most_common_written_m": [
+    0.035,
+    0.06,
+    0.16
+   ],
+   "written_that_way": 2,
+   "nearest_training_name": "opener",
+   "nearest_training_median_m": [
+    0.035,
+    0.055,
+    0.165
+   ],
+   "log_distance": 0.092,
+   "in_training": false,
+   "reference_low_m": [
+    0.02,
+    0.04,
+    0.13
+   ],
+   "reference_high_m": [
+    0.06,
+    0.09,
+    0.23
+   ],
+   "outside": []
+  },
+  "remote": {
+   "answers": 10,
+   "object_size_ok": 10,
+   "most_common_written_m": [
+    0.018,
+    0.04,
+    0.16
+   ],
+   "written_that_way": 2,
+   "nearest_training_name": "spoon",
+   "nearest_training_median_m": [
+    0.018,
+    0.038,
+    0.18
+   ],
+   "log_distance": 0.128,
+   "in_training": false,
+   "reference_low_m": [
+    0.009,
+    0.035,
+    0.13
+   ],
+   "reference_high_m": [
+    0.03,
+    0.055,
+    0.24
+   ],
+   "outside": []
+  },
+  "cellar": {
+   "answers": 10,
+   "object_size_ok": 4,
+   "most_common_written_m": [
+    0.04,
+    0.045,
+    0.045
+   ],
+   "written_that_way": 4,
+   "nearest_training_name": "apricot",
+   "nearest_training_median_m": [
+    0.043,
+    0.044,
+    0.048
+   ],
+   "log_distance": 0.1,
+   "in_training": false,
+   "reference_low_m": [
+    0.03,
+    0.035,
+    0.05
+   ],
+   "reference_high_m": [
+    0.07,
+    0.08,
+    0.14
+   ],
+   "outside": [
+    "largest"
+   ]
+  },
+  "carrot": {
+   "answers": 8,
+   "object_size_ok": 8,
+   "most_common_written_m": [
+    0.028,
+    0.028,
+    0.16
+   ],
+   "written_that_way": 2,
+   "nearest_training_name": "screwdriver",
+   "nearest_training_median_m": [
+    0.03,
+    0.03,
+    0.18
+   ],
+   "log_distance": 0.153,
+   "in_training": false,
+   "reference_low_m": [
+    0.018,
+    0.018,
+    0.08
+   ],
+   "reference_high_m": [
+    0.04,
+    0.04,
+    0.21
+   ],
+   "outside": []
+  },
+  "chopstick": {
+   "answers": 7,
+   "object_size_ok": 0,
+   "most_common_written_m": [
+    0.012,
+    0.012,
+    0.22
+   ],
+   "written_that_way": 5,
+   "nearest_training_name": "asparagus",
+   "nearest_training_median_m": [
+    0.014,
+    0.014,
+    0.19
+   ],
+   "log_distance": 0.263,
+   "in_training": false,
+   "reference_low_m": [
+    0.005,
+    0.005,
+    0.18
+   ],
+   "reference_high_m": [
+    0.008,
+    0.008,
+    0.27
+   ],
+   "outside": [
+    "smallest",
+    "middle"
+   ]
+  },
+  "lemon": {
+   "answers": 7,
+   "object_size_ok": 7,
+   "most_common_written_m": [
+    0.05,
+    0.055,
+    0.07
+   ],
+   "written_that_way": 2,
+   "nearest_training_name": "lime",
+   "nearest_training_median_m": [
+    0.05,
+    0.05,
+    0.0635
+   ],
+   "log_distance": 0.136,
+   "in_training": false,
+   "reference_low_m": [
+    0.045,
+    0.045,
+    0.055
+   ],
+   "reference_high_m": [
+    0.065,
+    0.065,
+    0.09
+   ],
+   "outside": []
+  },
+  "strawberry": {
+   "answers": 5,
+   "object_size_ok": 5,
+   "most_common_written_m": [
+    0.025,
+    0.026,
+    0.038
+   ],
+   "written_that_way": 2,
+   "nearest_training_name": "fudge",
+   "nearest_training_median_m": [
+    0.025,
+    0.03,
+    0.035
+   ],
+   "log_distance": 0.165,
+   "in_training": false,
+   "reference_low_m": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "reference_high_m": [
+    0.04,
+    0.045,
+    0.055
+   ],
+   "outside": []
+  },
+  "toothbrush": {
+   "answers": 4,
+   "object_size_ok": 0,
+   "most_common_written_m": [
+    0.018,
+    0.025,
+    0.19
+   ],
+   "written_that_way": 4,
+   "nearest_training_name": "spoon",
+   "nearest_training_median_m": [
+    0.018,
+    0.038,
+    0.18
+   ],
+   "log_distance": 0.422,
+   "in_training": false,
+   "reference_low_m": [
+    0.01,
+    0.012,
+    0.14
+   ],
+   "reference_high_m": [
+    0.02,
+    0.02,
+    0.205
+   ],
+   "outside": [
+    "middle"
+   ]
+  },
+  "glass": {
+   "answers": 1,
+   "object_size_ok": 1,
+   "most_common_written_m": [
+    0.065,
+    0.065,
+    0.1
+   ],
+   "written_that_way": 1,
+   "nearest_training_name": "jar",
+   "nearest_training_median_m": [
+    0.065,
+    0.065,
+    0.1
+   ],
+   "log_distance": 0.0,
+   "in_training": false,
+   "reference_low_m": [
+    0.06,
+    0.06,
+    0.09
+   ],
+   "reference_high_m": [
+    0.09,
+    0.09,
+    0.16
+   ],
+   "outside": []
+  }
+ }
+}

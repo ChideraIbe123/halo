@@ -278,3 +278,20 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
   participant's balance (0.96 dollars for 478 s). That is above my 1.85 estimate and probably just above the
   2.50 cap: the tuned run took 543 s where I allowed about 300. The dashboard will say.
 - Running tally: about 11.28 dollars before this run, about 8.70 after. Estimates.
+
+### 2026-12-02, 15:40 to 16:20 CST: render check, training v3, scoring, backup
+
+- Balance read by the participant at 15:40 CST: 20.78 dollars used of 30, so 9.22 left.
+- All started by Claude Code on the participant's go. Costs below are estimates at 0.002 dollars per H200 second
+  in the function, the rate the eval runs cost by the participant's balance, plus container starts.
+  1. `scenespec-render-check` (CPU, 4 cores, about 2 minutes): estimate before under 0.05; estimate after 0.03.
+  2. `gemma-sft` v3 (one H200, detached, 45-minute timeout): estimate before 1.75, cap 2.20. 846.0 s in the
+     function. Estimate after: about 1.80.
+  3. `gemma-infer-v0`, tuned v3 on dev plus the second dev set (257 tasks, 1 greedy and 1 sampled answer):
+     estimate before 0.60, cap 1.10. 650.8 s (generation 607.6 s). Estimate after: about 1.35. That is over the
+     cap: I expected about 300 s and did not allow for the sampled answer doubling the generation.
+  4. `gemma-infer-v0`, tuned v2 on the second dev set (75 tasks): 204.0 s. Few-shot base Gemma, earlier
+     examples, on the second dev set: 310.2 s. Estimate before 0.95 together, cap 1.10. Estimate after: about 1.10.
+  5. `hf-backup` for v3 (CPU): about 0.01.
+- Estimated total about 4.30 dollars. Estimated balance about 4.90 dollars. The dashboard is the truth.
+- Problems: the scoring estimate in item 3 was wrong by more than a factor of two.

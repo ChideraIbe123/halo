@@ -434,3 +434,8 @@ Unverified or weak:
 - OpenAI spend after the 11:30 reading of 43.42 dollars, by token count with cached input at a tenth: page readers
   and LVIS filter about 3.45, teacher on the new tasks 18.34 (no cached input), re-ask 6.25 (87 percent of its
   input was cached). Estimated total about 71.5 dollars. The dashboard is the truth.
+- Observed, 2026-12-02 afternoon: v3 76.9 percent on the dev set (v2 73.1), 61.0 on unseen objects (v2 53.7,
+  few-shot 70.7), 85.0 on seen objects (v2 90.0). On the second dev set v3 66.7, v2 62.7, few-shot 42.7.
+- Unverified: one training run and one seed per version; every v3-against-v2 interval overlaps; the two dev sets
+  disagree about whether the prompt or the tuned model is better on unseen names; 59 of the 75 second-dev tasks
+  are swapped sentences.

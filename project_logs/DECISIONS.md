@@ -566,3 +566,19 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   sentences are checked not to be training sentences.
 - The teacher script saves nothing until it ends, and the Mac slept during the run, which stretched it to
   103 minutes. Long local runs are now started under `caffeinate`.
+
+## 2026-12-02. Before training v3: exclusion against held-out names, and the code checks
+
+- The exclusion rule was applied against the 15 held-out names over all 147 training names: it drops highlighter
+  (ends with the held-out name lighter) and nothing else. v3 has 146 names and 4,316 rows.
+- Not dropped, for the participant to judge: the held-out name microphone ends with the training name phone. The
+  rule runs the other way (a training name ending with a held-out name), so phone stays in training.
+- What the merge changed in the three areas, and whether our Gemma run goes through it:
+  - SFT script: the checkpoint probe is passed on as a pair, so the data setup can refuse image rows for model
+    families that cannot train on them. Our run is text only; same path, same result.
+  - LoRA target setup: a new check raises when a target is hidden under the context-parallel attention wrapper.
+    We do not use context parallelism; the list of adapted modules is built as before.
+  - Data rendering: a new probe finds a "segment closer" token for models whose turn is written in segments
+    (Muse Glimmer), so such a turn trains whole. For Gemma the probe returns None and the labels are the same.
+- And in any case the training run uses the Halo inside the image, which is the pre-merge code (file hashes
+  checked). The control the participant asked for was therefore not needed: rendering and counts are identical.

@@ -291,3 +291,24 @@ scenespec/data/size_queries_v1.json --tasks scenespec/data/droid_tasks_v0.jsonl 
   leaving 14 scored tasks (6 seen object, 5 unseen object, 3 unseen pair).
 - Rescored on 14: template 3, scraped-table lookup 3, base Gemma one try 2, base Gemma best of 5: 3.
 - Stage 3 has now run on base Gemma's passing outputs: 2 of 2 (one try) and 3 of 3 (best of 5) settle.
+
+## 2026-12-01. Teacher on the pilot, 200 training tasks, training-set lookup (OpenAI, 3.36 dollars in all)
+
+- Model choice: a web search on 2026-12-01 says `gpt-6.2-astra` is OpenAI's flagship (8 / 40 dollars per million
+  input / output tokens) and `gpt-6.2-sol` the cheaper model (2 / 10). Both are on the participant's key. Both
+  were run on the pilot.
+- Pilot, 14 scored tasks, stages 1 and 2: sol 8 on one try, astra 4. The cheaper model did better. On 14 tasks
+  that gap is suggestive, not proven. Sol is the teacher for now.
+- Go signal "teacher passes at least 12 of 20": not met as written (8 of 14 scored, 57 percent). The failures are
+  all size plausibility against references built from one or two sources each.
+- 200 training tasks (`scenespec/data/train_sample_v0.jsonl`): train-bucket labels whose object and target have a
+  hand-reviewed pilot reference, spread over 10 object names. Sol, 5 answers each, 1,000 calls, 2.24 dollars.
+- Verified through stages 1 to 3 (`python -m scenespec.build_training_set`): 380 of 1,000 answers pass; 88 of
+  200 tasks keep an answer. Every answer that passes stage 2 also passes stage 3.
+- Nothing was kept for pen and block, and one for bottle: pen and block answers fail the object size check
+  (block references are Lego-scale; the pen reference is narrow) and bottle rests on a single product. Mug
+  targets were never kept. The verified set is shaped by the references as much as by the teacher.
+- Training-set lookup on the pilot (median verified values per name, default box for unseen names): 5 of 14.
+  Seen object 4 of 6, unseen object 1 of 5, unseen pair 0 of 3. This is the gap the participant expected: the
+  lookup works on names it has seen and not on the others.
+- OpenAI spend: 0.26 + 0.86 + 2.24 = 3.36 dollars, from reported token usage, not from the dashboard.

@@ -86,6 +86,38 @@ the 5 mm minimum, 3 with no size reference), leaving 15.
 - The one stage 1 failure: `"shape": "sphere"` for the ball.
 - Sampling adds little: 2 tasks pass on all 5 samples, 1 on 1 of 5, 12 on none.
 
+### Teacher on the pilot, and the training-set lookup (2026-12-01, stages 1 and 2, 14 scored tasks)
+
+| Method | Stage 1 | Stage 2 | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|---|
+| `openai: gpt-6.2-sol`, one try | 14 | 8 | 2 of 6 | 4 of 5 | 2 of 3 |
+| `openai: gpt-6.2-sol`, best of 5 | 14 | 7 | 2 of 6 | 3 of 5 | 2 of 3 |
+| `openai: gpt-6.2-astra`, one try | 14 | 4 | 1 of 6 | 2 of 5 | 1 of 3 |
+| `openai: gpt-6.2-astra`, best of 5 | 14 | 5 | 1 of 6 | 3 of 5 | 1 of 3 |
+| Training-set lookup (`sft_smoke_v0_lookup.json`), stage 3 also run | 14 | 5 | 4 of 6 | 1 of 5 | 0 of 3 |
+
+- Same prompt and schema as base Gemma, sampling at the model's defaults. "One try" is the first answer; "best of
+  5" is five further independent answers, so the two rows use different answers.
+- Both teachers pass `object_fits_target` and `not_in_goal_at_start` on all 14. Their failures are all size
+  plausibility. Astra more often shrinks the object or widens the mug to make things fit.
+- Cost: sol 0.26 dollars, astra 0.86 dollars for 120 calls each (from reported token usage at 2/10 and 8/40
+  dollars per million tokens, prices read from a web search on 2026-12-01).
+- Results: `scenespec/results/pilot_v0_teacher_*.json`, `pilot_v0_train_lookup.json`. The scraped-table lookup
+  result was removed; the training-set lookup replaces it.
+- With the lid task now unsupported, the earlier rows on 14 tasks are: template 3 (seen 2 of 6, unseen object 1
+  of 5, unseen pair 0 of 3), base Gemma one try 2 (0, 2, 0), base Gemma best of 5: 3 (1, 2, 0).
+
+## SFT smoke test (drafted, not run)
+
+- `scenespec/cloud/gemma_sft_smoke.py`, Modal app `gemma-sft-smoke-v0`: `wh.InlineConfig` on one H200 with
+  `expert_parallel_size: 1`, `use_peft: true`, `lora_r: 64`, `lora_alpha: 128`, `lora_target_modules: [q_proj,
+  k_proj, v_proj, o_proj]`, `attn_implementation: sdpa`, `moe_balancing: none`, `assistant_message_template:
+  "<|turn>model\\n"`, `pad_token: <pad>`, `learning_rate: 1e-4`, batch 4, `max_length: 1024`, `packing: false`,
+  50 steps, `save_strategy: no`, `report_to: none`. Dataset: the 88 rows, written into the volume as a local
+  JSONL.
+- Untested: whether Halo's SFT accepts this key set for Gemma at EP=1 with LoRA, whether it fits in memory, and
+  whether a local JSONL path is accepted as `dataset`.
+
 ## Inference script
 
 - `scenespec/cloud/gemma_infer.py`, Modal app `gemma-base-pilot-v0`: base `google/gemma-4-26B-A4B-it` on one
@@ -103,4 +135,7 @@ None yet.
 
 ## Models that generated training data
 
-None yet. Recorded here as `service: model` when a teacher is used.
+- `openai: gpt-6.2-sol`. 200 training tasks (`train_sample_v0`), 5 answers each, no size hints, 2026-12-01.
+  88 tasks kept after checker stages 1 to 3 (380 of 1,000 answers passed). Cost 2.24 dollars.
+  Output: `scenespec/data/sft_smoke_v0.jsonl` (Halo SFT rows), `sft_smoke_v0_verified.jsonl`.
+  This is a smoke-test set, not the training set.

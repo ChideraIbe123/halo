@@ -5,20 +5,20 @@
  "labels_episodes": 74740,
  "scope_filter": {
   "no_pick_place_form": 26458,
-  "in_scope": 5698,
-  "target_phrase_not_simple": 3554,
-  "object_phrase_not_simple": 2486,
-  "target_is_fixture": 2226,
-  "target_not_a_thing": 2187,
-  "deformable_object": 1948,
-  "vague_object": 1360,
+  "in_scope": 5681,
+  "target_phrase_not_simple": 3608,
+  "object_phrase_not_simple": 2504,
+  "target_is_fixture": 2213,
+  "target_not_a_thing": 2166,
+  "deformable_object": 1939,
+  "vague_object": 1358,
   "target_is_table": 805,
   "object_equals_target": 542,
-  "plural_object": 473,
+  "plural_object": 469,
   "deformable_target": 334,
-  "vague_target": 203,
-  "plural_target": 140,
-  "object_not_a_thing": 122
+  "vague_target": 202,
+  "plural_target": 139,
+  "object_not_a_thing": 118
  },
  "settings": {
   "protected_targets": 15,
@@ -61,12 +61,12 @@
  "held_out_objects": {
   "toy": 450,
   "fork": 93,
-  "ring": 90,
-  "remote": 43,
-  "book": 38,
+  "ring": 88,
+  "remote": 41,
+  "book": 37,
   "stick": 24,
-  "case": 19,
   "lemon": 18,
+  "case": 18,
   "carrot": 15,
   "cellar": 15,
   "toothbrush": 13,
@@ -74,47 +74,46 @@
   "strawberry": 11,
   "plum": 8,
   "disc": 7,
-  "jersey": 6,
   "cob": 6,
+  "jersey": 6,
   "bread": 5,
-  "bat": 4,
   "vial": 4,
-  "cucumber": 3,
-  "donut": 3,
-  "mango": 3,
-  "mixer": 3,
+  "bat": 4,
   "pliers": 3,
+  "cucumber": 3,
   "controller": 3,
-  "stand": 2,
-  "dispenser": 2,
-  "tile": 2,
-  "snack": 2,
-  "glass": 2,
+  "mango": 3,
+  "donut": 3,
+  "mixer": 3,
   "plug": 2,
-  "bow": 2,
+  "dispenser": 2,
+  "snack": 2,
+  "tile": 2,
   "die": 2,
-  "jug": 1,
-  "garment": 1,
-  "dongle": 1,
-  "stapler": 1,
-  "bulb": 1,
-  "tulip": 1,
-  "bolt": 1,
-  "syrup": 1,
-  "sink": 1,
-  "bandaid": 1,
-  "truck": 1,
-  "handle": 1,
+  "stand": 2,
+  "glass": 2,
+  "bow": 2,
   "paket": 1,
-  "peg": 1,
-  "dish": 1,
+  "jug": 1,
+  "bolt": 1,
+  "garment": 1,
+  "stapler": 1,
+  "dongle": 1,
+  "tulip": 1,
+  "radish": 1,
+  "syrup": 1,
+  "tin": 1,
   "carton": 1,
   "spanner": 1,
-  "saltshaker": 1,
-  "tin": 1,
-  "polish": 1,
-  "radish": 1,
   "hoop": 1,
+  "polish": 1,
+  "bandaid": 1,
+  "handle": 1,
+  "truck": 1,
+  "peg": 1,
+  "saltshaker": 1,
+  "bulb": 1,
+  "dish": 1,
   "watch": 1
  },
  "held_out_pairs": [
@@ -225,27 +224,27 @@
  ],
  "buckets_texts": {
   "train": 3541,
-  "eval_unseen_object": 938,
-  "eval_seen": 393,
+  "eval_unseen_object": 931,
+  "eval_seen": 395,
   "eval_unseen_pair": 362,
-  "excluded_mentions_held_out": 330,
+  "excluded_mentions_held_out": 318,
   "eval_unseen_target": 134
  },
  "buckets_groups": {
-  "train": 2466,
-  "eval_unseen_object": 728,
+  "train": 2464,
+  "eval_unseen_object": 721,
   "eval_unseen_pair": 256,
-  "excluded_mentions_held_out": 254,
-  "eval_seen": 237,
+  "excluded_mentions_held_out": 242,
+  "eval_seen": 239,
   "eval_unseen_target": 111
  },
  "buckets_distinct_objects": {
   "eval_seen": 68,
-  "eval_unseen_object": 57,
+  "eval_unseen_object": 56,
   "eval_unseen_pair": 23,
   "eval_unseen_target": 39,
-  "excluded_mentions_held_out": 66,
-  "train": 215
+  "excluded_mentions_held_out": 64,
+  "train": 212
  },
  "labelled_episode_texts_in_scope": 10,
  "checks": {
@@ -279,14 +278,14 @@
    "cup",
    "can"
   ],
-  "distinct_object_names": 291,
+  "distinct_object_names": 287,
   "names_covered_exact": 10,
-  "names_uncovered_exact": 281,
-  "texts": 5698,
-  "texts_covered_exact": 2546,
-  "texts_covered_substring_as_implemented": 2673,
-  "episodes": 10543,
-  "episodes_covered_exact": 5771,
+  "names_uncovered_exact": 277,
+  "texts": 5681,
+  "texts_covered_exact": 2541,
+  "texts_covered_substring_as_implemented": 2667,
+  "episodes": 10525,
+  "episodes_covered_exact": 5765,
   "top_uncovered_by_texts": [
    [
     "lid",
@@ -294,7 +293,7 @@
    ],
    [
     "spoon",
-    357
+    356
    ],
    [
     "ball",
@@ -306,7 +305,7 @@
    ],
    [
     "ring",
-    90
+    88
    ],
    [
     "plush",
@@ -325,12 +324,12 @@
     59
    ],
    [
-    "remote",
+    "spatula",
     43
    ],
    [
-    "spatula",
-    43
+    "remote",
+    41
    ],
    [
     "knife",
@@ -342,7 +341,7 @@
    ],
    [
     "book",
-    38
+    37
    ],
    [
     "wrench",
@@ -377,12 +376,12 @@
     25
    ],
    [
-    "orange",
+    "chip",
     25
    ],
    [
-    "chip",
-    25
+    "orange",
+    24
    ],
    [
     "pepper",
@@ -421,16 +420,16 @@
     20
    ],
    [
-    "case",
-    19
-   ],
-   [
     "apple",
     19
    ],
    [
     "duck",
     19
+   ],
+   [
+    "case",
+    18
    ],
    [
     "band",
@@ -451,11 +450,11 @@
   ],
   "covered_counts": {
    "marker": 543,
-   "block": 459,
+   "block": 458,
    "toy": 450,
    "pen": 319,
-   "bottle": 305,
-   "cup": 215,
+   "bottle": 302,
+   "cup": 214,
    "can": 95,
    "cube": 86,
    "container": 44,

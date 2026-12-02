@@ -132,3 +132,31 @@ Those five patterns were then fixed; the fixed parser has not been re-sampled. N
 in-scope labels the parser rejects. Not hand-checked by the participant.
 
 Unverified: the DROID licence (believed CC BY 4.0) before any label text is published.
+
+## 2026-12-01. App install confirmed, session logs saved
+
+- The participant confirmed the halo-competition App is installed on both `ChideraIbe123/halo` and
+  `ChideraIbe123/halo-private`, under "Only select repositories".
+- Session logs copied to `~/Documents/Halo-Competition/trajectories/claude_projects_1201` (4.4 MB, outside the
+  repo). Only this project's sessions were copied, not the other 19 project folders under `~/.claude/projects`,
+  because the rules ask for the sessions used for this submission only. The session was still running, so this is
+  a snapshot. Copy again at the end, then scan for secrets before submitting.
+
+## 2026-12-01. Parser tightened, `split_v0` rebuilt, pilot picked
+
+Picking the pilot showed two wrong targets ("sofa arm", "table outside the crate"). The parser now rejects
+target phrases with words like "outside" and treats "arm" as a fixture. **These numbers replace the task 2
+tables above.**
+
+- In scope: 5,681 labels, 10,525 episodes, 287 distinct object names.
+- Coverage by the rl-gym noun table, exact match: 10 of 287 names, 2,541 of 5,681 labels, 5,765 of 10,525
+  episodes.
+- Buckets (labels / groups): train 3,541 / 2,464; eval_unseen_object 931 / 721; eval_seen 395 / 239;
+  eval_unseen_pair 362 / 256; excluded_mentions_held_out 318 / 242; eval_unseen_target 134 / 111.
+- 56 held-out object names, 26 held-out pairs. All leak checks clean. The same 8 names are still in `eval_seen`
+  without being in training.
+
+Pilot: `scenespec/data/pilot_v0.jsonl`, built by `python -m scenespec.tasks.build_pilot`. 20 labels, one per
+object name, each with a contract (object, target, relation): 8 unseen-object, 4 unseen-pair, 4 seen, 4 train.
+12 are "in", 8 are "on". Objects with fewer than 10 labels are not eligible. `hand_checked` is false on every
+row until the participant checks them.

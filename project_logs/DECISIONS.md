@@ -87,3 +87,17 @@ Short dated entries: the decision, the reason, what was considered and rejected.
   organizers and have no answer.
 - Decision until they answer: the official `eval_command` runs checker stages 1 and 2 in pure Python and numpy,
   scored against references verified offline. MuJoCo results are reported separately in the writeup.
+
+## 2026-12-01. Headline numbers are the unseen buckets
+
+- Unseen-object and unseen-pair results are the headline. Seen-object results are secondary, because a seen eval
+  task can differ from a training task by one colour word.
+
+## 2026-12-01. Test the template before adding cylinders and capsules
+
+- Order: spec v0, checker stages 1 to 3 with boxes, then the template on the 20 pilot tasks. Cylinders and
+  capsules come after.
+- Reason: if the template's default 3 cm box passes the plausibility rule for most objects, the task is too easy
+  and the plan changes. That has to be known before more is built.
+- The plausibility rule needs real sizes, so a small Firecrawl scrape for the pilot's objects comes first. It
+  waits for the participant's go.

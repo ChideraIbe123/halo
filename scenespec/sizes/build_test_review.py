@@ -18,12 +18,12 @@ CORRECTION_COLUMNS = ["corr_smallest_cm", "corr_middle_cm", "corr_largest_cm", "
 
 def extents_cm(found):
     """Sorted extents a page's extraction gives, or None when fewer than two sizes were stated. A diameter stands in
-    for the two horizontal extents it describes."""
+    for the two horizontal extents it describes, so a page that gives only a diameter has no three sizes."""
     stated = [found.get(k) for k in ("length_cm", "width_cm", "height_cm")]
     values = [float(v) for v in stated if isinstance(v, (int, float)) and v > 0]
     diameter = found.get("diameter_cm")
     if isinstance(diameter, (int, float)) and diameter > 0:
-        values += [float(diameter)] * (3 - len(values)) if len(values) < 3 else []
+        values += [float(diameter)] * min(2, 3 - len(values))      # the two extents across, never the third
     return sorted(values) if len(values) == 3 else None
 
 

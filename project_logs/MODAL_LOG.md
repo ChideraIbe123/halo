@@ -220,3 +220,17 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
 3 dollar cap.
 
 - Problems: none on Modal. Detached launches meant nothing depended on the Mac's connection.
+
+### 2026-12-02, 09:30 CST, `hf-backup` for v2 (CPU)
+
+- Started by: Claude Code, on the participant's instruction. Estimate before: under one cent.
+- Command: `modal run scenespec/cloud/hf_backup.py --adapter /mnt/halo/checkpoints/gemma-sft-v2/checkpoint-2534
+  --model-repo scenespec-gemma4-26b-a4b-lora-v2 --dataset-repo scenespec-sft-v2
+  --data sft_v2.jsonl,sft_v2_verified.jsonl,proposers_v2.json ...`.
+- Hardware: one CPU container, 2 cores. 2 minutes 40 seconds of wall time including the image start.
+- Result: both repos **private**. Model `Chidera123/scenespec-gemma4-26b-a4b-lora-v2` at commit
+  `887f1d21a2fbc6ec29e51f81bf520b1cff690f3d`; dataset `Chidera123/scenespec-sft-v2` at commit
+  `d66544d8d270869879e96ecfbc963774b75d39c3`, with the proposer and checked stages of every row.
+  Record: `scenespec/results/gemma_sft_v2_backup.json`.
+- Cost: not read. Estimate: under one cent.
+- The dev rescore of the same morning ran on the Mac, not on Modal: 18 jobs, about 5 minutes, no cost.

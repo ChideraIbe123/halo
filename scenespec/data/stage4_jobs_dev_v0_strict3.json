@@ -1,0 +1,95 @@
+[
+ {
+  "name": "dev_v0_strict3_template",
+  "method": "template"
+ },
+ {
+  "name": "dev_v0_strict3_train_lookup_v2",
+  "method": "lookup",
+  "table": "scenespec/data/sft_v2_lookup.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_base_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/gemma_base_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_base_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/gemma_base_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_fewshot_v0_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/gemma_base_fewshot_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_fewshot_v0_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/gemma_base_fewshot_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_fewshot_v1_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/gemma_base_fewshot_v1_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_fewshot_v1_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/gemma_base_fewshot_v1_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_sft_v1_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/gemma_sft_v1_thinkoff_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_sft_v1_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/gemma_sft_v1_thinkoff_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_sft_v2_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/gemma_sft_v2_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_gemma_sft_v2_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/gemma_sft_v2_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_sol_greedy",
+  "method": "greedy",
+  "outputs": "scenespec/results/teacher_gpt-6.2-sol_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_sol_best_of_k",
+  "method": "best_of_k",
+  "outputs": "scenespec/results/teacher_gpt-6.2-sol_dev_v0_outputs.json"
+ },
+ {
+  "name": "dev_v0_strict3_hybrid_base",
+  "method": "hybrid",
+  "outputs": "scenespec/results/gemma_base_dev_v0_outputs.json",
+  "table": "scenespec/data/sft_v2_lookup.json"
+ },
+ {
+  "name": "dev_v0_strict3_hybrid_fewshot_v1",
+  "method": "hybrid",
+  "outputs": "scenespec/results/gemma_base_fewshot_v1_dev_v0_outputs.json",
+  "table": "scenespec/data/sft_v2_lookup.json"
+ },
+ {
+  "name": "dev_v0_strict3_hybrid_sft_v1",
+  "method": "hybrid",
+  "outputs": "scenespec/results/gemma_sft_v1_thinkoff_dev_v0_outputs.json",
+  "table": "scenespec/data/sft_v2_lookup.json"
+ },
+ {
+  "name": "dev_v0_strict3_hybrid_sft_v2",
+  "method": "hybrid",
+  "outputs": "scenespec/results/gemma_sft_v2_dev_v0_outputs.json",
+  "table": "scenespec/data/sft_v2_lookup.json"
+ }
+]

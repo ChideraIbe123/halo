@@ -12,7 +12,7 @@ import modal
 
 APP_NAME = "scenespec-check-cpu"
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
-SIZES = "scenespec/data/sizes_v2_reviewed.json"
+SIZES = "scenespec/data/sizes_v3_reviewed.json"
 CHUNK = 20
 # the module is imported again inside the container, where the checkout sits at /checkout
 REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/checkout")

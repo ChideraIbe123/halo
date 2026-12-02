@@ -321,6 +321,75 @@ prompt; one try is greedy.
   bowl tips out).
 - Files: `scenespec/results/dev_v0_strict_*.json`; near misses in `dev_v0_strict_near_misses.json`.
 
+### Rescore with the bowl and spoon changes (2026-12-02, `sizes_v3_reviewed`): the current comparison
+
+References changed for every method: bowl up to 30 cm across, spoon up to 6 cm wide (DECISIONS.md). Rescored
+locally from saved answers, no model call, stages 1 to 4 with the local MuJoCo. 182 dev tasks, percent passing
+stages 1 to 3, 95 percent intervals. Stage 4 column: all four stages, over the 160 tasks with a verdict.
+Results: `scenespec/results/dev_v0_strict3_*.json`; job list `scenespec/data/stage4_jobs_dev_v0_strict3.json`.
+
+| Method | All | Seen object | Unseen object | Unseen pair | Stage 4, all | Stage 4, unseen object |
+|---|---|---|---|---|---|---|
+| Template | 20.9 [15.6, 27.4] | 37.5 | 25.6 [17.4, 36.0] | 3.3 | 23.8 | 28.0 |
+| Lookup (strict rows) | 65.4 [58.2, 71.9] | 95.0 | 30.5 [21.6, 41.1] | 93.3 | 65.0 | 33.3 |
+| Base Gemma | 29.7 [23.5, 36.7] | 27.5 | 30.5 [21.6, 41.1] | 30.0 | 33.1 | 33.3 |
+| Base Gemma, best of 5 | 37.9 [31.2, 45.1] | 32.5 | 39.0 [29.2, 49.8] | 40.0 | 43.1 | 42.7 |
+| Few-shot (earlier examples) | 65.9 [58.8, 72.4] | 70.0 | 70.7 [60.1, 79.5] | 56.7 | 65.6 | 68.0 |
+| Few-shot (earlier), best of 5 | 75.8 [69.1, 81.5] | 75.0 | 82.9 [73.4, 89.5] | 66.7 | 76.2 | 81.3 |
+| Few-shot (strict examples) | 62.6 [55.4, 69.3] | 62.5 | 63.4 [52.6, 73.0] | 61.7 | 56.2 | 57.3 |
+| Few-shot (strict), best of 5 | 68.7 [61.6, 75.0] | 67.5 | 70.7 [60.1, 79.5] | 66.7 | 63.8 | 66.7 |
+| Tuned v1 | 59.3 [52.1, 66.2] | 55.0 | 53.7 [42.9, 64.0] | 70.0 | 58.1 | 52.0 |
+| Tuned v1, best of 5 | 68.7 [61.6, 75.0] | 60.0 | 68.3 [57.6, 77.4] | 75.0 | 68.8 | 68.0 |
+| Tuned v2 | 73.1 [66.2, 79.0] | 90.0 | 53.7 [42.9, 64.0] | 88.3 | 73.1 | 57.3 |
+| Tuned v2, best of 5 | 84.6 [78.7, 89.1] | 97.5 | 73.2 [62.7, 81.6] | 91.7 | 85.0 | 76.0 |
+| Teacher sol | 65.4 [58.2, 71.9] | 45.0 | 67.1 [56.3, 76.3] | 76.7 | 65.6 | 68.0 |
+| Teacher sol, best of 5 | 71.4 [64.5, 77.5] | 55.0 | 73.2 [62.7, 81.6] | 80.0 | 71.9 | 73.3 |
+| Lookup, else base | 65.4 | 95.0 | 30.5 | 93.3 | 65.0 | 33.3 |
+| Lookup, else few-shot (strict) | 80.2 [73.8, 85.4] | 95.0 | 63.4 | 93.3 | 76.2 | 57.3 |
+| Lookup, else tuned v1 | 75.8 [69.1, 81.5] | 95.0 | 53.7 | 93.3 | 73.8 | 52.0 |
+| Lookup, else tuned v2 | 75.8 [69.1, 81.5] | 95.0 | 53.7 | 93.3 | 76.2 | 57.3 |
+
+- The two changes moved no method by more than 2.2 points: few-shot (earlier) 64.8 to 65.9, tuned v1 58.2 to
+  59.3, teacher 63.2 to 65.4, tuned v2 unchanged at 73.1 (best of 5: 84.1 to 84.6).
+- `sft_v2` was verified under the narrower ranges, so every row still passes. It was not rebuilt and v2 was not
+  retrained.
+
+### Why tuned v2 trails on unseen objects (2026-12-02, from saved outputs, one try)
+
+Passes per unseen object name, of the tasks with that name (script output; `sizes_v3_reviewed`, stages 1 to 3):
+
+| Name | Tasks | Tuned v2 | Few-shot (earlier) | Few-shot (strict) | Teacher | Base | v2's failure cause |
+|---|---|---|---|---|---|---|---|
+| toy | 10 | 9 | 8 | 8 | 8 | 5 | size 1 |
+| fork | 10 | 3 | 5 | 10 | 4 | 1 | size 7 |
+| case | 10 | 6 | 6 | 6 | 6 | 2 | size 2, out of bounds 2 |
+| remote | 10 | 10 | 7 | 7 | 7 | 4 | none |
+| cellar | 10 | 2 | 8 | 1 | 8 | 7 | size 8 |
+| carrot | 8 | 1 | 3 | 4 | 6 | 0 | size 7 |
+| chopstick | 7 | 1 | 7 | 7 | 1 | 0 | size 5, fit 3 |
+| lemon | 7 | 7 | 7 | 4 | 7 | 2 | none |
+| strawberry | 5 | 5 | 2 | 1 | 5 | 4 | none |
+| toothbrush | 4 | 0 | 4 | 4 | 0 | 0 | size 4 |
+| glass | 1 | 0 | 0 | 0 | 0 | 0 | target size 1 |
+
+(Counts above are from the run before the bowl and spoon change, which altered no v2 verdict on these tasks.)
+
+- The gap is concentrated. Five names (fork, cellar, carrot, chopstick, toothbrush) hold 32 of v2's 38 failures
+  on unseen objects. On toy, case, remote, lemon and strawberry v2 is level with or ahead of the prompt.
+- Almost every failure is the object's size, and v2 writes one fixed size per name:
+  - fork: 0.018 x 0.038 x 0.18. This is exactly the spoon size it trained on (27 training rows have these three
+    numbers; the median spoon row is 0.018 x 0.038 x 0.17). A fork's width range ends at 0.03. Few-shot wrote
+    0.01 x 0.03 x 0.18.
+  - cellar: 0.035 x 0.035 x 0.045, nearest the training block (median 0.035 x 0.04 x 0.04). The range needs the
+    largest extent to be at least 0.05. Few-shot wrote 0.05 x 0.05 x 0.05.
+  - carrot: 0.035 x 0.045 x 0.16 against a width limit of 0.04. Few-shot wrote 0.025 x 0.025 x 0.15.
+  - chopstick: 0.012 x 0.012 x 0.22, the thickness of a training pen (median 0.011 x 0.012). The limit is 0.008.
+    Few-shot wrote 0.006 x 0.006 x 0.22.
+  - toothbrush: 0.014 x 0.022 x 0.18 against a width limit of 0.02. Few-shot wrote 0.015 to 0.02 wide.
+- So yes: v2 reuses or blends sizes from similar training names, and misses by a few millimetres. The training
+  set has rows for only 39 object names, and 2,291 of its 5,065 rows are marker, block or pen.
+- Only 11 unseen names are in the dev set, so one name is worth 5 to 12 points of the unseen-object number.
+
 ### Training run `gemma-sft-v2` (2026-12-02)
 
 - Same Halo config and bare prompt as v1 (`scenespec/cloud/gemma_sft.py`), 2 epochs, batch 4, seed 0, one H200.

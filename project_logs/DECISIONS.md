@@ -368,3 +368,43 @@ Short dated entries: the decision, the reason, what was considered and rejected.
   `gemma-sft-v1` adapter on the same base model.
 - Offline GRPO with the stage reached as the reward comes after v2. Not started.
 - The frozen test set is still untouched.
+
+## 2026-12-02. Two reference ranges widened (`sizes_v3_reviewed`)
+
+- Decided by the participant, applied to every method, with the real-world reason:
+  - bowl: up to 30 cm across (was 26). Large mixing and serving bowls are 28 to 30. As a target its half-width
+    range is now 0.05 to 0.15 m.
+  - spoon: width up to 6 cm (was 4.6). The range already allows serving spoons up to 25 cm long, and their bowls
+    are 5 to 6 wide.
+- The changes are in `REVIEWED_CHANGES_CM` in `scenespec/sizes/freeze_review.py`; the reviewed CSV keeps the
+  earlier values. New reference file: `scenespec/data/sizes_v3_reviewed.json`. Nothing else differs from v2.
+- Toothbrush, egg, case and jar are not changed. Their written values were shown to the participant first.
+- Everything was rescored (GEMMA_LOG.md). The training set was not rebuilt.
+
+## 2026-12-02. Thin-object training rows stay, labelled
+
+- The 616 pen, pencil, straw and chopstick rows stay in `sft_v2`. `sft_v2_verified.jsonl` marks them
+  `checked_stages: "1-3"`; the other 4,449 rows are `"1-4"`. The training file `sft_v2.jsonl` is unchanged
+  (SHA-256 67fc93fb...3be7).
+
+## 2026-12-02. The single eval command
+
+- `python -m scenespec.eval --data <tasks.jsonl> --seed <n> --bootstrap_mujoco [--adapter <folder or Hub id>]`.
+  Without `--adapter` it scores base Gemma. One greedy answer per task, chat template with thinking off for both.
+- Metric printed as one JSON line: percent of supported tasks passing stages 1 to 3, with the per-bucket rates
+  and intervals. If the MuJoCo bootstrap fails it scores stages 1 and 2 and says so in the same line.
+- Greedy decoding does not depend on the seed, so three seeds give the same score. The seed is set and printed.
+- It refuses the frozen test file (by SHA-256) unless `--frozen_test_ok` is given. That flag has not been used.
+- Checked without a GPU: with `--answers` it scores saved answers and reproduces tuned v2 at 73.1 percent and
+  base at 29.7 (stages 1 and 2 only on the Mac, where the Linux wheels cannot load).
+- Not yet run on a GPU. `scenespec/cloud/eval_gpu.py` runs the exact command in the stock Halo image with the
+  Hub switched off; it waits for the participant's go.
+
+## 2026-12-02. Blind test review frozen, test set still not scored
+
+- The participant returned `sizes_test_v0_review.csv`, reviewed blind (no test output exists). Its `corr_*`
+  columns are frozen into `scenespec/data/sizes_v3_test_reviewed.json`: the dev reference plus 28 searched names,
+  each with its `evidence` mark (sources, one_source, reviewer_only). The 23 not-searched names stay excluded.
+- The dev reference file does not contain these names, so dev scores and training-task selection do not change.
+- Test results will be reported with and without the reviewer_only names (ring, bolt, bear, radish, teaspoon).
+- Only task sentences were read to count scorable tasks. No model has been run on the test set.

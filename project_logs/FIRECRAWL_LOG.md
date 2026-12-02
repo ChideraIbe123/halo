@@ -158,3 +158,16 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
   the wrong thing (a whole stacking toy for "ring", wholesale cases for corn). The review has to decide.
 - Blindness: built from the task list and the web only. No model has been run on the test set.
 - Downstream use: after review, checker bounds for the frozen test set.
+
+### 2026-12-02. Extraction faults found by the blind review, and the fix (no credits used)
+
+- Faults in the structured extraction of the test names, reported by the participant: millimetre tables read as
+  centimetres (bolt, nut); inches converted wrongly (potato); the plant or tree measured instead of the fruit or
+  vegetable; a diameter repeated into all three extents (coaster); the wrong item (ring, teaspoon, bear).
+- Fix, in code, before any further scrape: `scenespec/sizes/quoted.py`. The page reader must give a verbatim
+  quote for every number, say what item was measured and whether it is the item itself. The code checks the
+  quote is on the page, reads the unit from the quote (or a quoted table heading), does the conversion itself,
+  rejects plants, sets and other items, and treats a diameter as two extents only. Six tests cover the faults
+  (`scenespec/tests/test_quoted.py`).
+- The same diameter fault is fixed in `build_test_review.py`. That script was not rerun; the reviewed CSV stands.
+- No Firecrawl or OpenAI call was made. Balance unchanged: 8,952 credits.

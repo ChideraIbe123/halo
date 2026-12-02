@@ -404,3 +404,15 @@ Unverified or weak:
   OpenAI spend so far: about 62.5 dollars by token count, plus that unmeasured attempt.
 - Unverified: one training run per version and one seed; 11 unseen object names; references are reviewed
   estimates; costs are estimates.
+
+## 2026-12-02. Morning round: diagnosis, rescore, eval command, test review
+
+- Observed: v2's unseen-object gap sits in five names and is the object size copied or blended from a similar
+  training name (fork gets the spoon's exact size). Details in GEMMA_LOG.md.
+- Observed: the in-scope DROID labels have 200 object names in the train bucket. 55 have a size reference (40
+  supported). The other 145 names cover only 339 labels: 3 names have 10 or more labels, 18 have 5 or more, 79
+  have exactly one. Many are not single things (cylinder, fruit, tool, square, pack).
+- Observed: with the blind test review, 229 of the 300 test tasks are scorable: seen object 56 of 80, unseen
+  object 89 of 130, unseen pair 84 of 90. Without the reviewer_only names: 215 (54, 77, 84). Not scorable:
+  27 excluded by review, 25 too wide for the gripper, 15 with no target reference, 4 balls.
+- Unverified: the eval command has not run on a GPU; the widening plan is a proposal with estimated costs.

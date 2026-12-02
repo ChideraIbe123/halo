@@ -6,7 +6,7 @@ Track: modal. One entry per Modal run, failed and cancelled ones included. Works
 
 | Runs | GPU hours | CPU hours | Dollars spent |
 |---|---|---|---|
-| 54 | about 4.9 H200 (estimate from time inside the functions) | about 10 core-hours (estimate) | 24.02 read from the dashboard at 16:20 CST on 2026-12-02; about 27.20 after the v4 run (estimate) |
+| 55 | about 5.1 H200 (estimate from time inside the functions) | about 10 core-hours (estimate) | 26.57 read from the dashboard at 17:28 CST on 2026-12-02; about 28.05 after the sampling run (estimate) |
 
 Credit: 30 dollars available, 200 pending, possibly 200 more from a teammate (participant's figures, 2026-12-01).
 Workspace spend limit: 0, so jobs stop when credits run out.
@@ -320,3 +320,15 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
 - Estimated total about 2.97 dollars, under the 3.50 cap. Estimated balance about 2.80 dollars from the 5.98 read
   at 16:20 minus the 0.20 for the first hint run. The dashboard is the truth.
 - Problems: none. All runs detached, results collected from the volume.
+
+### 2026-12-02, about 17:35 to 17:48 CST, `gemma-infer-v0`: v3 with 5 sampled answers (one H200)
+
+- Balance read by the participant at 17:28 CST: 26.57 dollars used of 30, so 3.43 left. The v4 round therefore
+  cost about 2.55, less than my 2.97 estimate.
+- Started by: Claude Code, on the participant's go (cap 2.00 dollars). Estimate before: 1.55 dollars.
+- 257 tasks, v3 adapter, 1 greedy and 5 sampled answers, batch 8, detached, function timeout 900 s so the run
+  could not pass the cap (`--timeout-s`, new).
+- Wall time inside the function: 727.0 s (generation 691.6 s).
+- Cost: not read. Estimate: about 1.48 dollars. Estimated balance about 1.95 dollars.
+- Result: `scenespec/results/gemma_sft_v3_dev_v0_plus_dev2_samples5_outputs.json`. Filter, picks and scoring ran
+  on the Mac.

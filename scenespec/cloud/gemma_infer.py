@@ -111,7 +111,7 @@ def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature
 
 
 @app.local_entrypoint()
-def main(tasks: str, out: str, samples: int = 0, max_new_tokens: int = 256, temperature: float = 0.8, seed: int = 0, batch_size: int = 8, adapter: str = "", prompt_style: str = "thinking_off", limit: int = 0, fewshot: str = "", offset: int = 0, wait: bool = True, hint: bool = False, hints: str = "", hint_version: int = -1):
+def main(tasks: str, out: str, samples: int = 0, max_new_tokens: int = 256, temperature: float = 0.8, seed: int = 0, batch_size: int = 8, adapter: str = "", prompt_style: str = "thinking_off", limit: int = 0, fewshot: str = "", offset: int = 0, wait: bool = True, hint: bool = False, hints: str = "", hint_version: int = -1, timeout_s: int = 0):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt, clean_hint      # noqa: PLC0415 - the checkout is on the path only on the local side
 
@@ -124,7 +124,8 @@ def main(tasks: str, out: str, samples: int = 0, max_new_tokens: int = 256, temp
         examples = [json.loads(line) for line in Path(fewshot).read_text().splitlines() if line.strip()]
         prompts = [dict(id=row["id"], messages=build_fewshot_messages(row["text"], row["contract"], examples)) for row in rows][offset: (offset + limit) if limit else None]
     name = Path(out).stem
-    call = generate.spawn(prompts, samples, max_new_tokens, temperature, seed, batch_size, adapter, prompt_style, name)
+    # a run with a money cap gets a hard time limit: the container is stopped when it is reached
+    call = (generate.with_options(timeout=timeout_s) if timeout_s else generate).spawn(prompts, samples, max_new_tokens, temperature, seed, batch_size, adapter, prompt_style, name)
     if not wait:
         # launched with `modal run --detach`: the run goes on without this process; collect the result from the volume
         print(f"spawned {call.object_id}; collect with: modal volume get halo-runs results/{name}.json {out}")

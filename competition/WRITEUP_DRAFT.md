@@ -111,12 +111,20 @@ What the tables say:
 - **The size-tolerance question.** At a tolerance of 15 percent v2 gains 22 points on unseen objects and v3
   gains 5. The official tolerance stays zero.
 
-## Not yet run
+## Selecting among sampled answers
 
-A simulation on saved answers suggests a gain from sampling several answers, dropping those that fail the checks
-that need no reference size, and keeping the one whose object size is closest to the base model's hint. On v2's
-six saved answers per task it moves unseen objects from 53.7 to between 65.9 and 68.3. This has not been run as a
-real method.
+The model writes one greedy and five sampled answers. Answers that fail the checks needing no reference size are
+dropped, and the remaining answer whose object size is closest to a size guess from the base model is kept. The
+guess uses no reference size. Tuned v3, dev numbers:
+
+| Pick | Dev set, all | Dev set, unseen object | Second dev set | Pooled 26 unseen names |
+|---|---|---|---|---|
+| Greedy | 76.9 | 61.0 | 66.7 | 63.7 |
+| Drop failing answers only | 78.0 | 62.2 | 68.0 | 65.0 |
+| Closest to the size guess | 81.9 | 68.3 | 62.7 | 65.6 |
+| Any of the six passes (ceiling) | 85.7 | 74.4 | 72.0 | 73.2 |
+
+The pick helps on the first dev set and hurts on the second. It is not part of the method.
 
 ## Test results
 

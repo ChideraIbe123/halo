@@ -636,3 +636,16 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   The participant asked for the draft in SUBMISSION.md; this split is my reading of the rules and is theirs to undo.
 - Hugging Face Jobs: nothing is launched there until the upload bucket is known to be private. The idea stays
   private until submission.
+
+## 2026-12-02, evening. Sample, filter and pick: real run on v3
+
+- Run as the participant set it: 1 greedy and 5 sampled answers on both dev sets, estimate fixed beforehand as
+  the context hint alone, pick A on every task and pick B only on names outside training.
+- Result: a gain on the 182-task dev set and a loss on the second dev set; pooled over the 26 unseen names, 3 tasks
+  gained. The filter alone gains 3 tasks and loses none.
+- The eval command's default is unchanged. If this becomes the method, the manifest will say the score depends
+  on the seed.
+- The writeup split stays: SUBMISSION.md one page with no numbers, the tables in WRITEUP_DRAFT.md.
+- For tomorrow, once the credit lands, not launched: the same sample, filter and pick on the few-shot prompt, so
+  the comparison is fair. Estimated cost: the few-shot prompt runs at batch 4 and took 949 s of generation for
+  182 tasks with 6 answers, so 257 tasks need about 1,400 s, about 2.80 to 3.20 dollars.

@@ -741,6 +741,64 @@ Tuned v3, greedy plus one saved sample, the 157 pooled unseen tasks (`scenespec/
 - These are simulations. The three estimates were compared on the dev set itself, so the best of them is
   optimistic; a real run should fix the estimate beforehand.
 
+### Sample, filter and pick on tuned v3: the real run (2026-12-02)
+
+v3, 1 greedy and 5 sampled answers per task (temperature 0.8, top-p 0.95, seed 0, batch 8, the settings of the v2
+best-of-five run), 257 tasks. Estimate fixed beforehand: the context hint alone. Filter and picks on the Mac.
+Stages 1 to 3, 95 percent intervals. `scenespec/results/select_real_v3.json`, script `scenespec/analysis/select_real.py`.
+256 of the 257 greedy answers are identical to the earlier v3 run.
+
+Dev set, 182 tasks:
+
+| Pick | All | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|
+| Greedy | 76.9 [70.3, 82.4] | 85.0 [70.9, 92.9] | 61.0 [50.2, 70.8] | 93.3 [84.1, 97.4] |
+| Filter alone | 78.0 [71.5, 83.4] | 85.0 [70.9, 92.9] | 62.2 [51.4, 71.9] | 95.0 [86.3, 98.3] |
+| Pick A: closest to the hint, every task | 81.9 [75.6, 86.8] | 92.5 [80.1, 97.4] | 68.3 [57.6, 77.4] | 93.3 [84.1, 97.4] |
+| Pick B: hint only for names not in training | 80.8 [74.4, 85.8] | 85.0 [70.9, 92.9] | 68.3 [57.6, 77.4] | 95.0 [86.3, 98.3] |
+| Best of six (ceiling) | 85.7 [79.9, 90.1] | 92.5 [80.1, 97.4] | 74.4 [64.0, 82.6] | 96.7 [88.6, 99.1] |
+
+Second dev set, 75 tasks:
+
+| Pick | All | Without reviewer_only names | Real sentences | Swapped sentences |
+|---|---|---|---|---|
+| Greedy | 66.7 [55.4, 76.3] | 61.8 | 56.2 | 69.5 |
+| Filter alone | 68.0 [56.8, 77.5] | 63.6 | 56.2 | 71.2 |
+| Pick A: closest to the hint, every task | 62.7 [51.4, 72.7] | 58.2 | 43.8 | 67.8 |
+| Pick B: hint only for names not in training | 62.7 [51.4, 72.7] | 58.2 | 43.8 | 67.8 |
+| Best of six (ceiling) | 72.0 [61.0, 80.9] | 67.3 | 62.5 | 74.6 |
+
+Pooled 26 unseen names, 157 tasks:
+
+| Pick | Passes | Object size inside its range | All other checks pass |
+|---|---|---|---|
+| Greedy | 100, 63.7 [55.9, 70.8] | 72.6 | 87.9 |
+| Filter alone | 102, 65.0 [57.2, 72.0] | 72.6 | 89.2 |
+| Pick A: closest to the hint, every task | 103, 65.6 [57.9, 72.6] | 72.6 | 88.5 |
+| Pick B: hint only for names not in training | 103, 65.6 [57.9, 72.6] | 72.6 | 88.5 |
+| Best of six (ceiling) | 115, 73.2 [65.8, 79.6] | 79.6 | 90.4 |
+
+Changes against greedy, over all 257 tasks:
+
+| Pick | Picks that differ | Help | Hurt | Same verdict | Names helped | Names hurt |
+|---|---|---|---|---|---|---|
+| Filter alone | 6 | 3 | 0 | 3 | remote 1, pod 1, eggplant 1 | none |
+| Pick A: closest to the hint, every task | 136 | 14 | 8 | 114 | remote 1, cellar 4, chopstick 2, case 1, cube 1, spatula 1, bottle 2, crayon 1, eggplant 1 | fork 2, tape 1, avocado 1, lighter 1, toothpaste 2, zucchini 1 |
+| Pick B: hint only for names not in training | 91 | 11 | 7 | 73 | remote 1, cellar 4, chopstick 2, case 1, pod 1, crayon 1, eggplant 1 | fork 2, avocado 1, lighter 1, toothpaste 2, zucchini 1 |
+
+- On the dev set the pick helps: 76.9 to 81.9 (A) or 80.8 (B), unseen objects 61.0 to 68.3.
+- On the second dev set it hurts: 66.7 to 62.7 for both picks. Pooled over the 26 unseen names the gain is 3 tasks
+  (100 to 103), and the object-size rate does not move (72.6).
+- The pick changes many answers and few verdicts: of 136 changed picks under A, 14 help and 8 hurt.
+- The gain is concentrated in cellar (4) and chopstick (2); the losses are spread over fork, toothpaste, avocado,
+  lighter and zucchini, where the hint is outside the range or a sample near it fails another check.
+- Pick A's gain on seen objects (34 to 37) comes from cube, spatula and bottle; pick B gives it up by design.
+- The filter alone never hurts: 3 tasks gained, none lost.
+- The ceiling with six answers is 85.7 on the dev set and 72.0 on the second dev set, so a better selector has
+  5 to 9 points of room.
+- The simulation on v2 had promised 12 points on unseen objects; the real run on v3 gives 7 on that set and a
+  loss on the other. No tuning was done on these numbers.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

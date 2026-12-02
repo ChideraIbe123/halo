@@ -1,0 +1,1024 @@
+{
+ "note": "Sizes for object names with 10 or more labels and target names with 10 or more labels. Checker searches come first, in order of label count, then teacher searches, so a credit cap cuts the least common names' teacher searches first. Names with no real-world referent are skipped and listed.",
+ "phrases": {
+  "marker": "dry erase marker",
+  "lid": "cooking pot lid",
+  "block": "toy building block",
+  "toy": "small plastic toy figure",
+  "pen": "ballpoint pen",
+  "spoon": "tablespoon cutlery",
+  "bottle": "plastic water bottle 500ml",
+  "cup": "coffee cup",
+  "ball": "tennis ball",
+  "can": "soda can",
+  "ring": "toy stacking ring",
+  "cube": "wooden toy cube block",
+  "tape": "masking tape roll",
+  "bowl": "cereal bowl",
+  "fork": "dinner fork",
+  "plush": "small plush toy",
+  "straw": "drinking straw",
+  "book": "paperback book",
+  "remote": "tv remote control",
+  "spatula": "kitchen spatula",
+  "mug": "coffee mug",
+  "gluestick": "glue stick",
+  "plate": "dinner plate",
+  "screwdriver": "screwdriver",
+  "banana": "banana",
+  "shaker": "salt shaker",
+  "knife": "table knife",
+  "container": "plastic food storage container",
+  "box": "small cardboard box",
+  "chip": "poker chip",
+  "wrench": "combination wrench",
+  "bar": "candy bar",
+  "pepper": "bell pepper",
+  "egg": "chicken egg",
+  "brush": "dish brush",
+  "pod": "coffee pod k-cup",
+  "pencil": "pencil",
+  "doll": "small doll toy",
+  "scissors": "scissors",
+  "duck": "rubber duck",
+  "band": "rubber band",
+  "case": "eyeglasses case",
+  "orange": "orange fruit",
+  "apple": "apple fruit",
+  "car": "toy car",
+  "carrot": "carrot",
+  "cellar": "salt cellar shaker",
+  "animal": "small stuffed animal",
+  "hanger": "clothes hanger",
+  "ladle": "soup ladle",
+  "stick": "wooden craft stick",
+  "toothbrush": "toothbrush",
+  "jar": "glass jar",
+  "lemon": "lemon fruit",
+  "glasses": "eyeglasses",
+  "sweet": "wrapped hard candy",
+  "candy": "candy piece",
+  "chopstick": "chopstick",
+  "calculator": "pocket calculator",
+  "tongs": "kitchen tongs",
+  "tomato": "tomato",
+  "strawberry": "strawberry",
+  "pot": "cooking pot",
+  "glue": "glue bottle",
+  "tray": "serving tray",
+  "basket": "small storage basket",
+  "pan": "frying pan",
+  "bin": "small storage bin",
+  "crate": "small storage crate",
+  "mat": "placemat",
+  "dish": "small serving dish",
+  "board": "wooden cutting board",
+  "glass": "drinking glass",
+  "kettle": "electric kettle",
+  "lunchbox": "lunch box",
+  "jug": "glass jug pitcher",
+  "tin": "tin can container",
+  "bucket": "small bucket",
+  "teapot": "teapot"
+ },
+ "skipped_no_referent": {
+  "objects": [
+   "pack",
+   "fruit",
+   "cylinder",
+   "tool",
+   "square"
+  ],
+  "targets": [
+   "pack",
+   "gameboard",
+   "platform"
+  ]
+ },
+ "searches": [
+  {
+   "role": "names",
+   "name": "bowl",
+   "pool": "checker3",
+   "query": "cereal bowl product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "cup",
+   "pool": "checker3",
+   "query": "coffee cup product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "lid",
+   "pool": "checker3",
+   "query": "cooking pot lid product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "marker",
+   "pool": "checker3",
+   "query": "dry erase marker product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "block",
+   "pool": "checker3",
+   "query": "toy building block product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "box",
+   "pool": "checker",
+   "query": "small cardboard box typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "pot",
+   "pool": "checker3",
+   "query": "cooking pot product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "toy",
+   "pool": "checker3",
+   "query": "small plastic toy figure product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "bottle",
+   "pool": "checker3",
+   "query": "plastic water bottle 500ml product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "mug",
+   "pool": "checker3",
+   "query": "coffee mug product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "plate",
+   "pool": "checker3",
+   "query": "dinner plate product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "pen",
+   "pool": "checker3",
+   "query": "ballpoint pen product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "spoon",
+   "pool": "checker",
+   "query": "tablespoon cutlery typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "tray",
+   "pool": "checker3",
+   "query": "serving tray product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "container",
+   "pool": "checker",
+   "query": "plastic food storage container typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "can",
+   "pool": "checker3",
+   "query": "soda can product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "basket",
+   "pool": "checker3",
+   "query": "small storage basket product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "ball",
+   "pool": "checker3",
+   "query": "tennis ball product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "pan",
+   "pool": "checker",
+   "query": "frying pan typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "cube",
+   "pool": "checker",
+   "query": "wooden toy cube block typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "ring",
+   "pool": "checker",
+   "query": "toy stacking ring typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "tape",
+   "pool": "checker",
+   "query": "masking tape roll typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "fork",
+   "pool": "checker3",
+   "query": "dinner fork product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "plush",
+   "pool": "checker3",
+   "query": "small plush toy product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "jar",
+   "pool": "checker",
+   "query": "glass jar typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "bin",
+   "pool": "checker",
+   "query": "small storage bin typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "book",
+   "pool": "checker3",
+   "query": "paperback book product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "straw",
+   "pool": "checker3",
+   "query": "drinking straw product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "remote",
+   "pool": "checker3",
+   "query": "tv remote control product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "mat",
+   "pool": "checker",
+   "query": "placemat typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "crate",
+   "pool": "checker",
+   "query": "small storage crate typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "spatula",
+   "pool": "checker",
+   "query": "kitchen spatula typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "shaker",
+   "pool": "checker",
+   "query": "salt shaker typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "gluestick",
+   "pool": "checker",
+   "query": "glue stick typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "dish",
+   "pool": "checker",
+   "query": "small serving dish typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "case",
+   "pool": "checker3",
+   "query": "eyeglasses case product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "kettle",
+   "pool": "checker",
+   "query": "electric kettle typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "screwdriver",
+   "pool": "checker",
+   "query": "screwdriver typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "banana",
+   "pool": "checker",
+   "query": "banana typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "knife",
+   "pool": "checker",
+   "query": "table knife typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "chip",
+   "pool": "checker",
+   "query": "poker chip typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "wrench",
+   "pool": "checker",
+   "query": "combination wrench typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "bar",
+   "pool": "checker",
+   "query": "candy bar typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "glass",
+   "pool": "checker",
+   "query": "drinking glass typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "lunchbox",
+   "pool": "checker",
+   "query": "lunch box typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "pepper",
+   "pool": "checker",
+   "query": "bell pepper typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "board",
+   "pool": "checker",
+   "query": "wooden cutting board typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "egg",
+   "pool": "checker",
+   "query": "chicken egg typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "brush",
+   "pool": "checker",
+   "query": "dish brush typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "pod",
+   "pool": "checker",
+   "query": "coffee pod k-cup typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "pencil",
+   "pool": "checker",
+   "query": "pencil typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "doll",
+   "pool": "checker3",
+   "query": "small doll toy product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "scissors",
+   "pool": "checker",
+   "query": "scissors typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "duck",
+   "pool": "checker3",
+   "query": "rubber duck product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "band",
+   "pool": "checker",
+   "query": "rubber band typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "car",
+   "pool": "checker",
+   "query": "toy car typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "jug",
+   "pool": "checker",
+   "query": "glass jug pitcher typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "orange",
+   "pool": "checker",
+   "query": "orange fruit typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "apple",
+   "pool": "checker",
+   "query": "apple fruit typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "tin",
+   "pool": "checker",
+   "query": "tin can container typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "cellar",
+   "pool": "checker3",
+   "query": "salt cellar shaker product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "animal",
+   "pool": "checker",
+   "query": "small stuffed animal typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "carrot",
+   "pool": "checker",
+   "query": "carrot typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "hanger",
+   "pool": "checker",
+   "query": "clothes hanger typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "ladle",
+   "pool": "checker",
+   "query": "soup ladle typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "bucket",
+   "pool": "checker",
+   "query": "small bucket typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "stick",
+   "pool": "checker3",
+   "query": "wooden craft stick product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "toothbrush",
+   "pool": "checker3",
+   "query": "toothbrush product dimensions length width height inches",
+   "limit": 5
+  },
+  {
+   "role": "names",
+   "name": "lemon",
+   "pool": "checker",
+   "query": "lemon fruit typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "glasses",
+   "pool": "checker",
+   "query": "eyeglasses typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "calculator",
+   "pool": "checker",
+   "query": "pocket calculator typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "sweet",
+   "pool": "checker",
+   "query": "wrapped hard candy typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "candy",
+   "pool": "checker",
+   "query": "candy piece typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "chopstick",
+   "pool": "checker",
+   "query": "chopstick typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "tongs",
+   "pool": "checker",
+   "query": "kitchen tongs typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "tomato",
+   "pool": "checker",
+   "query": "tomato typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "strawberry",
+   "pool": "checker",
+   "query": "strawberry typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "glue",
+   "pool": "checker",
+   "query": "glue bottle typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "teapot",
+   "pool": "checker",
+   "query": "teapot typical size specifications mm",
+   "limit": 10
+  },
+  {
+   "role": "names",
+   "name": "box",
+   "pool": "teacher",
+   "query": "small cardboard box dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "spoon",
+   "pool": "teacher",
+   "query": "tablespoon cutlery dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "container",
+   "pool": "teacher",
+   "query": "plastic food storage container dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "pan",
+   "pool": "teacher",
+   "query": "frying pan dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "cube",
+   "pool": "teacher",
+   "query": "wooden toy cube block dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "ring",
+   "pool": "teacher",
+   "query": "toy stacking ring dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "tape",
+   "pool": "teacher",
+   "query": "masking tape roll dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "jar",
+   "pool": "teacher",
+   "query": "glass jar dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "bin",
+   "pool": "teacher",
+   "query": "small storage bin dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "mat",
+   "pool": "teacher",
+   "query": "placemat dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "crate",
+   "pool": "teacher",
+   "query": "small storage crate dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "spatula",
+   "pool": "teacher",
+   "query": "kitchen spatula dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "shaker",
+   "pool": "teacher",
+   "query": "salt shaker dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "gluestick",
+   "pool": "teacher",
+   "query": "glue stick dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "dish",
+   "pool": "teacher",
+   "query": "small serving dish dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "kettle",
+   "pool": "teacher",
+   "query": "electric kettle dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "screwdriver",
+   "pool": "teacher",
+   "query": "screwdriver dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "banana",
+   "pool": "teacher",
+   "query": "banana dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "knife",
+   "pool": "teacher",
+   "query": "table knife dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "chip",
+   "pool": "teacher",
+   "query": "poker chip dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "wrench",
+   "pool": "teacher",
+   "query": "combination wrench dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "bar",
+   "pool": "teacher",
+   "query": "candy bar dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "glass",
+   "pool": "teacher",
+   "query": "drinking glass dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "lunchbox",
+   "pool": "teacher",
+   "query": "lunch box dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "pepper",
+   "pool": "teacher",
+   "query": "bell pepper dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "board",
+   "pool": "teacher",
+   "query": "wooden cutting board dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "egg",
+   "pool": "teacher",
+   "query": "chicken egg dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "brush",
+   "pool": "teacher",
+   "query": "dish brush dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "pod",
+   "pool": "teacher",
+   "query": "coffee pod k-cup dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "pencil",
+   "pool": "teacher",
+   "query": "pencil dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "scissors",
+   "pool": "teacher",
+   "query": "scissors dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "band",
+   "pool": "teacher",
+   "query": "rubber band dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "car",
+   "pool": "teacher",
+   "query": "toy car dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "jug",
+   "pool": "teacher",
+   "query": "glass jug pitcher dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "orange",
+   "pool": "teacher",
+   "query": "orange fruit dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "apple",
+   "pool": "teacher",
+   "query": "apple fruit dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "tin",
+   "pool": "teacher",
+   "query": "tin can container dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "animal",
+   "pool": "teacher",
+   "query": "small stuffed animal dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "carrot",
+   "pool": "teacher",
+   "query": "carrot dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "hanger",
+   "pool": "teacher",
+   "query": "clothes hanger dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "ladle",
+   "pool": "teacher",
+   "query": "soup ladle dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "bucket",
+   "pool": "teacher",
+   "query": "small bucket dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "lemon",
+   "pool": "teacher",
+   "query": "lemon fruit dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "glasses",
+   "pool": "teacher",
+   "query": "eyeglasses dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "calculator",
+   "pool": "teacher",
+   "query": "pocket calculator dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "sweet",
+   "pool": "teacher",
+   "query": "wrapped hard candy dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "candy",
+   "pool": "teacher",
+   "query": "candy piece dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "chopstick",
+   "pool": "teacher",
+   "query": "chopstick dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "tongs",
+   "pool": "teacher",
+   "query": "kitchen tongs dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "tomato",
+   "pool": "teacher",
+   "query": "tomato dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "strawberry",
+   "pool": "teacher",
+   "query": "strawberry dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "glue",
+   "pool": "teacher",
+   "query": "glue bottle dimensions length width height cm",
+   "limit": 3
+  },
+  {
+   "role": "names",
+   "name": "teapot",
+   "pool": "teacher",
+   "query": "teapot dimensions length width height cm",
+   "limit": 3
+  }
+ ]
+}

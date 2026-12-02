@@ -14,10 +14,23 @@ from pathlib import Path
 from scenespec.checker import check_output
 from scenespec.geometry import Contract, unsupported_reason
 from scenespec.lookup import lookup_spec
+from scenespec.spec import SpecError, parse_spec
 from scenespec.template import template_spec
 
-METHODS = ("template", "lookup")
+METHODS = ("template", "lookup", "greedy", "best_of_k")
 HEADLINE = {"eval_unseen_object": "unseen_object", "eval_unseen_pair": "unseen_pair", "eval_seen": "seen_object", "train": "seen_object"}
+
+
+
+def against_reference(output, contract, sizes):
+    """The spec's sizes beside the reference ranges, for reading a failure: who is wrong, the method or the reference?"""
+    try:
+        spec = parse_spec(output)
+    except SpecError:
+        return None
+    ref, target = sizes["objects"][contract.object_name], sizes["targets"][contract.target_name]
+    return dict(object_sorted_m=sorted(spec.object.size_m), object_reference_low=ref["low"], object_reference_high=ref["high"],
+                target_half_m=spec.target.half_m, target_half_reference=target["half_m"], target_height_m=spec.target.height_m, target_height_reference=target["height_m"])
 
 
 def main():
@@ -26,6 +39,7 @@ def main():
     ap.add_argument("--sizes", required=True)
     ap.add_argument("--method", choices=METHODS, required=True)
     ap.add_argument("--table", help="size table for the lookup method")
+    ap.add_argument("--outputs", help="model outputs from scenespec/cloud/gemma_infer.py, for the greedy and best_of_k methods")
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"))
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -35,6 +49,7 @@ def main():
         simcheck = importlib.import_module("scenespec.simcheck")      # needs mujoco; stages 1 and 2 must run without it
         sim = lambda spec, relation: simcheck.check_sim(spec, relation, Path(args.menagerie))      # noqa: E731
     table = json.loads(Path(args.table).read_text()) if args.method == "lookup" else None
+    generated = json.loads(Path(args.outputs).read_text())["outputs"] if args.method in ("greedy", "best_of_k") else None
     results = []
     with open(args.tasks) as f:
         for line in f:
@@ -42,9 +57,19 @@ def main():
             contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
             row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=unsupported_reason(contract, sizes))
             if row["unsupported"] is None:
-                row["output"] = template_spec(task["text"]) if args.method == "template" else lookup_spec(task["text"], table)
-                report = check_output(row["output"], contract, sizes, sim=sim)
-                row.update({k: report[k] for k in ("stage1", "stage2", "stage3", "passed", "reason", "checks")})
+                if args.method == "template":
+                    candidates = [template_spec(task["text"])]
+                elif args.method == "lookup":
+                    candidates = [lookup_spec(task["text"], table)]
+                else:
+                    answer = generated[task["id"]]
+                    candidates = [answer["greedy"]] if args.method == "greedy" else answer["sampled"]
+                # best of k: the first candidate that passes, else the first one, so its failure is what gets shown
+                reports = [check_output(c, contract, sizes, sim=sim) for c in candidates]
+                best = next((k for k, r in enumerate(reports) if r["passed"]), 0)
+                row["output"], row["tries"], row["tries_passed"] = candidates[best], len(candidates), sum(r["passed"] for r in reports)
+                row.update({k: reports[best][k] for k in ("stage1", "stage2", "stage3", "passed", "reason", "checks")})
+                row["against_reference"] = against_reference(candidates[best], contract, sizes)
             results.append(row)
     scored = [r for r in results if r["unsupported"] is None]
     count = lambda key, rows: sum(r[key] is True for r in rows)      # noqa: E731
@@ -61,6 +86,12 @@ def main():
     print(json.dumps(summary, indent=1))
     for r in results:
         print(r["id"][-2:], r["group"], f"UNSUPPORTED {r['unsupported']}" if r["unsupported"] else ("PASS" if r["passed"] else f"FAIL {r['reason']}"), "|", r["text"])
+        if r["unsupported"] is None and not r["passed"]:
+            v = r["against_reference"]
+            print("     output:", r["output"][:300].replace("\n", " "))
+            if v:
+                print(f"     object {v['object_sorted_m']} vs reference {v['object_reference_low']} to {v['object_reference_high']}")
+                print(f"     target half {v['target_half_m']} vs {v['target_half_reference']}, height {v['target_height_m']} vs {v['target_height_reference']}")
 
 if __name__ == "__main__":
     main()

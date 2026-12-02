@@ -44,7 +44,15 @@ None yet.
 
 ## Training and inference runs
 
-None yet.
+### 2026-12-01, `gemma-base-pilot-v0`, inference
+
+- Model `google/gemma-4-26B-A4B-it`, revision `4d7ae4984b7db7de8f8457170b3f1a419ee76d52`, bf16, plain
+  `transformers` (`AutoModelForImageTextToText`, `attn_implementation="sdpa"`, `enable_thinking=False`).
+- Hardware: one H200 on Modal. The 26B model loads on one H200: 51.6 GB after load, 52.9 GB peak allocated.
+- Load time 38.6 s from the volume. Generation 244.7 s for 20 prompts x (1 greedy + 5 samples), 14,236 new
+  tokens. Prompts are about 430 to 440 tokens.
+- Sampling: temperature 0.8, top_p 0.95, 256 new tokens, seed 0. Dataset: `pilot_v0`. Prompt: `scenespec/prompt.py`.
+- Cost: about 0.40 dollars (estimate). Details in MODAL_LOG.md.
 
 ## Evals
 
@@ -64,17 +72,29 @@ the 5 mm minimum, 3 with no size reference), leaving 15.
 - Results: `scenespec/results/pilot_v0_template.json`, `scenespec/results/pilot_v0_lookup.json`.
 - The lookup's table has only 7 object names and several weak values, so this is a weak lookup, not evidence
   that lookups are weak. See NOTES.md.
-- Base Gemma one try, base Gemma best of k: not measured yet.
+- Base Gemma was scored on stages 1 and 2 only (stage 3 not run on its outputs yet):
 
-## Drafts, not run
+| Method | Scored | Stage 1 | Stage 2 | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|---|---|
+| Base Gemma, one try (greedy) | 15 | 14 | 2 | 0 of 7 | 2 of 5 | 0 of 3 |
+| Base Gemma, best of 5 samples | 15 | 14 | 3 | 1 of 7 | 2 of 5 | 0 of 3 |
+
+- Results: `scenespec/results/pilot_v0_gemma_base_greedy.json`, `pilot_v0_gemma_base_best_of_k.json`. Each failed
+  task records the model's sizes beside the reference range (`against_reference`).
+- Greedy stage 2 checks, of the 14 that parsed: object fits target 10, not in goal at start 12, object size
+  plausible 9, target size plausible 8.
+- The one stage 1 failure: `"shape": "sphere"` for the ball.
+- Sampling adds little: 2 tasks pass on all 5 samples, 1 on 1 of 5, 12 on none.
+
+## Inference script
 
 - `scenespec/cloud/gemma_infer.py`, Modal app `gemma-base-pilot-v0`: base `google/gemma-4-26B-A4B-it` on one
   H200, image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, plain `transformers` text generation in bf16 with
   `attn_implementation="sdpa"` and `enable_thinking=False`. One greedy answer plus 5 samples per task
   (temperature 0.8, top_p 0.95, 256 new tokens). Reports download, load and generation time, and peak GPU memory.
   A separate CPU function downloads the weights first.
-- Untested assumptions in that script: that `AutoModelForImageTextToText` loads this model for text-only use
-  in the image's transformers, and that the tokenizer's chat template accepts `enable_thinking`.
+- Both assumptions held on the first run: `AutoModelForImageTextToText` loads the model for text-only use, and
+  the chat template accepts `enable_thinking`.
 - Prompt: `scenespec/prompt.py`, one user turn that states the task, the contract, the JSON keys and the bounds.
 
 ## Failures and dead ends

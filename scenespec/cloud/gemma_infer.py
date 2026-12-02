@@ -1,6 +1,6 @@
 """Text-only inference with base Gemma 4 on one Modal H200: one greedy answer and k sampled answers per task.
 
-DRAFT, NOT RUN. Each run costs GPU money: ask the participant first and log it in project_logs/MODAL_LOG.md.
+Each run costs GPU money: ask the participant first and log it in project_logs/MODAL_LOG.md.
 
     modal run scenespec/cloud/gemma_infer.py::download          # CPU: fetch the weights into the volume once
     modal run scenespec/cloud/gemma_infer.py --tasks scenespec/data/pilot_v0.jsonl --out scenespec/results/gemma_base_pilot_v0_outputs.json
@@ -16,6 +16,7 @@ import modal
 
 RUN_NAME = "gemma-base-pilot-v0"
 MODEL = "google/gemma-4-26B-A4B-it"
+REVISION = "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 MOUNT = "/mnt/halo"
 
@@ -38,9 +39,9 @@ def download() -> dict:
     for sub in ("hf", "tmp"):
         (Path(MOUNT) / sub).mkdir(parents=True, exist_ok=True)
     start = time.time()
-    path = snapshot_download(MODEL)
+    path = snapshot_download(MODEL, revision=REVISION)
     volume.commit()
-    return dict(path=path, revision=Path(path).name, seconds=round(time.time() - start, 1))
+    return dict(path=path, revision=REVISION, seconds=round(time.time() - start, 1))
 
 
 @app.function(image=image, gpu="H200", volumes={MOUNT: volume}, secrets=secrets, timeout=40 * 60)
@@ -51,7 +52,7 @@ def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature
     from transformers import AutoModelForImageTextToText, AutoTokenizer      # noqa: PLC0415
 
     start = time.time()
-    path = snapshot_download(MODEL)
+    path = snapshot_download(MODEL, revision=REVISION)
     downloaded = time.time()
     tokenizer = AutoTokenizer.from_pretrained(path)
     model = AutoModelForImageTextToText.from_pretrained(path, dtype=torch.bfloat16, device_map={"": 0}, attn_implementation="sdpa")
@@ -71,7 +72,7 @@ def generate(prompts: list[dict], samples: int, max_new_tokens: int, temperature
         decode = lambda row: tokenizer.decode(row[width:], skip_special_tokens=True).strip()      # noqa: E731
         outputs[item["id"]] = dict(greedy=decode(greedy[0]), sampled=[decode(row) for row in sampled], prompt_tokens=int(width))
     done = time.time()
-    return dict(run=RUN_NAME, model=MODEL, revision=Path(path).name, gpu=torch.cuda.get_device_name(0), dtype="bfloat16", samples=samples, temperature=temperature,
+    return dict(run=RUN_NAME, model=MODEL, revision=REVISION, gpu=torch.cuda.get_device_name(0), dtype="bfloat16", samples=samples, temperature=temperature,
                 top_p=0.95, max_new_tokens=max_new_tokens, seed=seed, download_s=round(downloaded - start, 1), load_s=round(loaded - downloaded, 1),
                 generate_s=round(done - loaded, 1), total_s=round(done - start, 1), new_tokens=new_tokens,
                 gpu_bytes_after_load=int(after_load), gpu_peak_bytes_allocated=int(torch.cuda.max_memory_allocated()), gpu_peak_bytes_reserved=int(torch.cuda.max_memory_reserved()),

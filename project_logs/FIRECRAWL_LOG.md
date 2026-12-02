@@ -6,7 +6,7 @@ Track: firecrawl. One entry per scrape or search.
 
 | Calls | Credits used | Credits remaining |
 |---|---|---|
-| 68 | 446 | 10,554 (read from the API after the second run, 2026-12-01) |
+| 174 | 1,463 | 9,537 (read from the API after the third run, 2026-12-01) |
 
 ## Role
 
@@ -94,3 +94,45 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
   hedonist-style.com, glasses-case.cn. That removed the teacher values for block (partly) and duck.
 - Nothing usable in the teacher pool for: bottle as an object, lid, marker, pen, duck, basket, flask.
 - Downstream use: the lookup baseline (`scenespec/lookup.py`). Not used for training yet.
+
+### 2026-12-01, about 20:50 to 21:05 CST, `sizes_v1`
+
+- Started by: Claude Code, on the participant's go (hard cap 1,200 credits; the script was given 1,190).
+- Feature: the same search with page content. Command: `python -m scenespec.sizes.scrape --queries
+  scenespec/data/size_queries_v1.json --raw ../firecrawl_raw --max_credits 1190`.
+- Names: 79, being the object names with 10 or more labels and the target names with 10 or more labels. The
+  search phrase for each is in the queries file. Skipped for having no real-world referent: tool, pack, square,
+  cylinder, fruit (objects); pack, platform, gameboard (targets).
+- Searches run: 106.
+  - 53 checker searches for names not searched before, 10 results each ("<phrase> typical size specifications
+    mm"): 710 credits, 13.4 on average, from 9 to 44. Pages that are long documents cost more.
+  - 26 second checker searches for the pilot's names, 5 results each ("<phrase> product dimensions length width
+    height inches"): 162 credits, 6.2 on average.
+  - 27 teacher searches, 3 results each ("<phrase> dimensions length width height cm"): 145 credits.
+- Cost: 1,017 credits. Balance 10,554 to 9,537.
+- What came back: 741 results, 614 with page text. Raw responses are in `~/Documents/Halo-Competition/firecrawl_raw/`
+  (29 MB, outside the repo).
+- Problem: the run stopped on `HTTP 429 Too Many Requests` before 26 teacher searches for the least common
+  names (brush, pod, pencil, scissors, band, car, jug, orange, apple, tin, animal, carrot, hanger, ladle, bucket,
+  lemon, glasses, calculator, sweet, candy, chopstick, tongs, tomato, strawberry, glue, teapot). They have not
+  been retried. Every checker search ran.
+- Cleaning (`python -m scenespec.sizes.build_reference`): each page gives one reading (a written
+  "l x w x h" triple, else a diameter with a length, else an "a x b" pair, else a lone diameter or length). Each
+  web domain contributes one value per dimension. A domain's value more than 2.5 times above or below the median
+  across domains is dropped as an outlier. The range is the lowest to the highest value kept. National
+  storefronts of one retailer count as one domain.
+- Frozen output: `scenespec/data/sizes_v1.json` (78 names, with source URLs per name) and the review file
+  `scenespec/data/sizes_v1_review.csv`. One name searched gave nothing readable (teapot).
+- Confidence: 41 names are `ok` (3 or more domains, and at least 2 for each of the three dimensions). 37 are
+  `low_confidence`.
+- **Quality warning.** The reading is done by pattern matching and is wrong for many names. Examples: marker,
+  spoon and knife have a length in the "middle" column, so the gripper rule wrongly calls them too wide; candy,
+  pod, bar, apple and orange picked up packaging or unrelated sizes. `scenespec/data/sizes_v1_flags.json` lists
+  32 rows that look wrong to Claude from general knowledge, and the review file carries them in a `suspect`
+  column. The flags are pointers for the hand review, not corrections. `sizes_v1` is not used by any result yet.
+- Circularity rule on the teacher pool (`scenespec/data/sizes_teacher_v1.json`): of 84 teacher domains over 38
+  names, 40 were removed for also bounding the same name and 13 for bounding a held-out object. 13 names are left
+  with no teacher source (banana, basket, board, can, chip, container, cube, cup, duck, kettle, lid, mug, spoon).
+  25 names keep one or two; only one name keeps three. The rule was not relaxed.
+- Licence note: only numbers and source URLs are kept in the repo.
+- Downstream use: after the participant's review, checker bounds and the gripper rule for the full split.

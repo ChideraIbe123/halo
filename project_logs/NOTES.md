@@ -244,3 +244,40 @@ scenespec/data/sizes_teacher_pilot_v0.json ...`, same tasks and checker referenc
 - The template's start position moved from y = -0.12 to y = -0.20 so large targets do not overlap the object at
   the start. The template's pass count did not change.
 - Unverified: 15 scored tasks is a small sample, and the pilot is still not hand-checked.
+
+## 2026-12-01. Base Gemma on the pilot (one Modal H200, about 0.40 dollars by estimate)
+
+- The 26B model loads on one H200: 52.9 GB peak. Load 38.6 s, generation 244.7 s. Run details in MODAL_LOG.md
+  and GEMMA_LOG.md.
+- Stages 1 and 2 on the 15 scored pilot tasks: greedy 2 pass, best of 5 samples 3 pass. Stage 1: 14 of 15.
+- Base Gemma does not pass most of stage 2. Reading the failures against the references:
+  - Real geometry failures (4): a pen, marker or straw laid flat does not fit a bowl or mug; a coffee cup does
+    not fit a mug. Base Gemma never stands a long object on end.
+  - Start positions overlapping the target (2).
+  - Size failures where the reference is narrow and may be the one at fault: fork thickness 1 cm against a
+    single product's 0.5 cm; a 4 to 5 cm building block against Lego-scale sources; sauce bottle and lid against
+    one or two products; basket and pot sizes against few sources.
+- So 2 of 15 understates base Gemma. The pilot references came from one or two sources per name; the
+  three-source references are needed before this number means much.
+- The pilot's go signal "base Gemma passes at least 2 of 20 and fails at least 5" holds on these numbers.
+
+## 2026-12-01. Gripper rule on the full split with `sizes_v1` (draft references, machine-read)
+
+Command: `python -m scenespec.sizes.build_reference --raw ../firecrawl_raw --queries
+scenespec/data/size_queries_v1.json --tasks scenespec/data/droid_tasks_v0.jsonl --split scenespec/data/split_v0.json
+--flags scenespec/data/sizes_v1_flags.json --out scenespec/data`.
+
+| Object status | Names | Labels |
+|---|---|---|
+| supported | 52 | 3,234 |
+| too wide for the gripper | 21 | 1,045 |
+| no reference (not scraped, under 10 labels or no referent) | 203 | 604 |
+| total | 276 | 4,883 |
+
+- Of the 3,234 supported labels, 1,800 have an `ok` reference and 1,434 a `low_confidence` one.
+- These counts are not reliable yet. Rows that look misread would move 832 labels from too wide to supported
+  (marker 482, spoon 273, knife, bar, candy, car) and 74 from supported to too wide (bowl). The 472 "lid" labels
+  are undecided: the sources mix small stoppers with pot lids.
+- If those suspicions are right, supported labels are about 3,990 with small lids counted, or about 3,520 if lids
+  are pot lids. That is an estimate from Claude's flags, to be settled by the hand review.
+- The rule is not yet applied to the split file or the training set.

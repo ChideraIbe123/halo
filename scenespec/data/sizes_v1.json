@@ -1,0 +1,4861 @@
+{
+ "summary": {
+  "name": "sizes_v1",
+  "min_sources": 3,
+  "outlier_factor": 2.5,
+  "names_with_checker_reference": 78,
+  "confidence": {
+   "ok": 41,
+   "low_confidence": 37
+  },
+  "object_names_by_status": {
+   "supported": 52,
+   "object_too_wide_for_gripper": 21,
+   "no_reference": 203
+  },
+  "labels_by_object_status": {
+   "supported": 3234,
+   "object_too_wide_for_gripper": 1045,
+   "no_reference": 604
+  },
+  "supported_labels_by_confidence": {
+   "ok": 1800,
+   "low_confidence": 1434
+  },
+  "labels_whose_status_a_reviewer_suspects": {
+   "object_too_wide_for_gripper -> to supported": 832,
+   "supported -> to too wide": 74,
+   "supported -> undecided": 472,
+   "object_too_wide_for_gripper -> undecided": 19
+  },
+  "total_labels": 4883,
+  "teacher_names": 25,
+  "teacher_sources_after_circularity_rule": {
+   "ball": {
+    "teacher_domains": 3,
+    "removed_same_name": 2,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "banana": {
+    "teacher_domains": 1,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 0
+   },
+   "bar": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "basket": {
+    "teacher_domains": 3,
+    "removed_same_name": 3,
+    "removed_held_out": 0,
+    "left": 0
+   },
+   "block": {
+    "teacher_domains": 3,
+    "removed_same_name": 1,
+    "removed_held_out": 1,
+    "left": 1
+   },
+   "board": {
+    "teacher_domains": 1,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 0
+   },
+   "bottle": {
+    "teacher_domains": 6,
+    "removed_same_name": 3,
+    "removed_held_out": 0,
+    "left": 3
+   },
+   "bowl": {
+    "teacher_domains": 3,
+    "removed_same_name": 2,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "box": {
+    "teacher_domains": 3,
+    "removed_same_name": 2,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "can": {
+    "teacher_domains": 4,
+    "removed_same_name": 3,
+    "removed_held_out": 1,
+    "left": 0
+   },
+   "chip": {
+    "teacher_domains": 2,
+    "removed_same_name": 2,
+    "removed_held_out": 0,
+    "left": 0
+   },
+   "container": {
+    "teacher_domains": 3,
+    "removed_same_name": 1,
+    "removed_held_out": 2,
+    "left": 0
+   },
+   "cube": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 1,
+    "left": 0
+   },
+   "cup": {
+    "teacher_domains": 4,
+    "removed_same_name": 2,
+    "removed_held_out": 2,
+    "left": 0
+   },
+   "doll": {
+    "teacher_domains": 2,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "duck": {
+    "teacher_domains": 1,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 0
+   },
+   "flask": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "gluestick": {
+    "teacher_domains": 2,
+    "removed_same_name": 0,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "jar": {
+    "teacher_domains": 3,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 2
+   },
+   "kettle": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 1,
+    "left": 0
+   },
+   "knife": {
+    "teacher_domains": 2,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "lid": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 1,
+    "left": 0
+   },
+   "lunchbox": {
+    "teacher_domains": 2,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "marker": {
+    "teacher_domains": 3,
+    "removed_same_name": 2,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "mat": {
+    "teacher_domains": 3,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 2
+   },
+   "mug": {
+    "teacher_domains": 3,
+    "removed_same_name": 2,
+    "removed_held_out": 1,
+    "left": 0
+   },
+   "pepper": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "plate": {
+    "teacher_domains": 2,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "plush": {
+    "teacher_domains": 3,
+    "removed_same_name": 2,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "pot": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "screwdriver": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "shaker": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 0,
+    "left": 1
+   },
+   "spatula": {
+    "teacher_domains": 2,
+    "removed_same_name": 0,
+    "removed_held_out": 1,
+    "left": 1
+   },
+   "spoon": {
+    "teacher_domains": 2,
+    "removed_same_name": 2,
+    "removed_held_out": 0,
+    "left": 0
+   },
+   "straw": {
+    "teacher_domains": 3,
+    "removed_same_name": 1,
+    "removed_held_out": 0,
+    "left": 2
+   },
+   "tape": {
+    "teacher_domains": 3,
+    "removed_same_name": 1,
+    "removed_held_out": 1,
+    "left": 1
+   },
+   "tray": {
+    "teacher_domains": 2,
+    "removed_same_name": 0,
+    "removed_held_out": 1,
+    "left": 1
+   },
+   "wrench": {
+    "teacher_domains": 1,
+    "removed_same_name": 0,
+    "removed_held_out": 0,
+    "left": 1
+   }
+  }
+ },
+ "pool": "checker",
+ "units": "metres",
+ "names": {
+  "animal": {
+   "phrase": "small stuffed animal",
+   "queries": [
+    "small stuffed animal typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 6,
+   "extents": {
+    "b": {
+     "low": 0.025,
+     "high": 0.0575,
+     "sources": [
+      "kenwangtoys.com",
+      "plushtoys-factory.com",
+      "vograce.com"
+     ],
+     "dropped": [
+      "snackplushies.com"
+     ]
+    },
+    "c": {
+     "low": 0.2,
+     "high": 0.45,
+     "sources": [
+      "delsney.com",
+      "kenwangtoys.com",
+      "myheartteddy.com",
+      "plushtoys-factory.com",
+      "snackplushies.com",
+      "vograce.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.23,
+     "high": 0.365,
+     "sources": [
+      "delsney.com",
+      "kenwangtoys.com",
+      "vograce.com"
+     ],
+     "dropped": [
+      "plushtoys-factory.com"
+     ]
+    },
+    "a": {
+     "low": 0.025,
+     "high": 0.0575,
+     "sources": [
+      "kenwangtoys.com",
+      "plushtoys-factory.com",
+      "vograce.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "delsney.com": "https://delsney.com/custom-size-plush-manufacturer/plush-size-chart/",
+    "kenwangtoys.com": "https://kenwangtoys.com/plush-toy-size-selection-guide/",
+    "myheartteddy.com": "https://myheartteddy.com/small-stuffed-animals/",
+    "plushtoys-factory.com": "https://plushtoys-factory.com/how-to-read-plush-toy-spec-sheet/",
+    "snackplushies.com": "https://www.snackplushies.com/blogs/the-snack-scoop/stuffed-animal-size-guide-what-12-inches-really-looks-like-with-real-examples",
+    "vograce.com": "https://vograce.com/blogs/news/plush-size-guide"
+   }
+  },
+  "apple": {
+   "phrase": "apple fruit",
+   "queries": [
+    "apple fruit typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 3,
+   "extents": {
+    "b": {
+     "low": 0.0635,
+     "high": 0.0725,
+     "sources": [
+      "bctfpg.ca",
+      "origofresh.com"
+     ],
+     "dropped": [
+      "researchgate.net"
+     ]
+    },
+    "c": {
+     "low": 0.254,
+     "high": 0.254,
+     "sources": [
+      "bctfpg.ca"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.508,
+     "high": 0.508,
+     "sources": [
+      "britannica.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "bctfpg.ca": "https://www.bctfpg.ca/resources/reference/measurements-conversions/",
+    "britannica.com": "https://www.britannica.com/plant/apple-fruit-and-tree",
+    "origofresh.com": "https://origofresh.com/blog/apple-count-sizes-how-to-write-a-fruit-spec"
+   }
+  },
+  "ball": {
+   "phrase": "tennis ball",
+   "queries": [
+    "tennis ball dimensions length width height cm",
+    "tennis ball product dimensions length width height inches",
+    "tennis ball typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 6,
+   "extents": {
+    "h": {
+     "low": 0.032,
+     "high": 0.032,
+     "sources": [
+      "networldsports.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.032,
+     "high": 0.032,
+     "sources": [
+      "networldsports.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0521,
+     "high": 0.067,
+     "sources": [
+      "bashatennis.com",
+      "flexa.fit",
+      "networldsports.com",
+      "sportsmatik.com",
+      "wikipedia.org",
+      "youtube.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0521,
+     "high": 0.0521,
+     "sources": [
+      "networldsports.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "bashatennis.com": "https://bashatennis.com/how-big-is-a-tennis-ball/",
+    "flexa.fit": "https://flexa.fit/blogs/news/is-tennis-ball-bigger-than-lacrosse-ball",
+    "networldsports.com": "https://www.networldsports.com/buyers-guides/tennis-balls-guide",
+    "sportsmatik.com": "https://sportsmatik.com/sports-corner/sports-equipage-detail/tennis-ball",
+    "wikipedia.org": "https://en.wikipedia.org/wiki/Tennis_ball",
+    "youtube.com": "https://www.youtube.com/watch?v=EyNgcpLI4b0"
+   }
+  },
+  "banana": {
+   "phrase": "banana",
+   "queries": [
+    "banana dimensions length width height cm",
+    "banana typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 3,
+   "extents": {
+    "a": {
+     "low": 0.032,
+     "high": 0.032,
+     "sources": [
+      "bananatower.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.032,
+     "high": 0.0417,
+     "sources": [
+      "bananatower.com",
+      "researchgate.net"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.1178,
+     "high": 0.15,
+     "sources": [
+      "bananatower.com",
+      "researchgate.net",
+      "tropicalagro.com.tr"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "bananatower.com": "https://bananatower.com/banana/dimensions",
+    "researchgate.net": "https://www.researchgate.net/figure/Major-Dimensions-of-Banana-Fruit_fig1_291330381",
+    "tropicalagro.com.tr": "https://tropicalagro.com.tr/en/products/banana/"
+   }
+  },
+  "band": {
+   "phrase": "rubber band",
+   "queries": [
+    "rubber band typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 3,
+   "extents": {
+    "a": {
+     "low": 0.076,
+     "high": 0.076,
+     "sources": [
+      "bulkrubberbands.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0266,
+     "high": 0.0266,
+     "sources": [
+      "rubberbandking.com"
+     ],
+     "dropped": [
+      "bulkrubberbands.com",
+      "static1.squarespace.com"
+     ]
+    },
+    "c": {
+     "low": 0.075,
+     "high": 0.0826,
+     "sources": [
+      "bulkrubberbands.com",
+      "static1.squarespace.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "bulkrubberbands.com": "https://bulkrubberbands.com/blogs/the-stretch-report/rubber-band-size-chart-dimensions-in-inches-and-millimeters",
+    "rubberbandking.com": "https://www.rubberbandking.com/rubber-band-sizes-explained-numbers-inches-mm/",
+    "static1.squarespace.com": "https://static1.squarespace.com/static/63e2faddb2631c0a01e3282f/t/651f877402fa952b1f278051/1696565112059/Rubber+Band+Sizing+Chart_2017_FINAL.pdf"
+   }
+  },
+  "bar": {
+   "phrase": "candy bar",
+   "queries": [
+    "candy bar dimensions length width height cm",
+    "candy bar typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 2,
+   "extents": {
+    "h": {
+     "low": 0.6604,
+     "high": 0.6604,
+     "sources": [
+      "cbsnews.com",
+      "ktvq.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.6604,
+     "high": 0.6604,
+     "sources": [
+      "cbsnews.com",
+      "ktvq.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.6604,
+     "high": 0.6604,
+     "sources": [
+      "cbsnews.com",
+      "ktvq.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.6604,
+     "high": 0.6604,
+     "sources": [
+      "cbsnews.com",
+      "ktvq.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "cbsnews.com": "https://www.cbsnews.com/pittsburgh/news/worlds-largest-snickers-bar-is-the-size-of-43000-single-size-candy-bars-put-together/",
+    "ktvq.com": "https://www.ktvq.com/news/trending/worlds-largest-snickers-bar-is-the-size-of-43-000-single-size-candy-bars-put-together-originally-published-17-jan-20-03-37-et"
+   }
+  },
+  "basket": {
+   "phrase": "small storage basket",
+   "queries": [
+    "small storage basket dimensions length width height cm",
+    "small storage basket product dimensions length width height inches",
+    "small storage basket typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 6,
+   "extents": {
+    "a": {
+     "low": 0.1057,
+     "high": 0.22,
+     "sources": [
+      "amazon",
+      "homedepot.com",
+      "joybuy.de",
+      "thaihomeshop.com"
+     ],
+     "dropped": [
+      "answers.storewall.com"
+     ]
+    },
+    "b": {
+     "low": 0.173,
+     "high": 0.4191,
+     "sources": [
+      "amazon",
+      "answers.storewall.com",
+      "basketlady.com",
+      "homedepot.com",
+      "joybuy.de",
+      "thaihomeshop.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.22,
+     "high": 0.4191,
+     "sources": [
+      "amazon",
+      "answers.storewall.com",
+      "homedepot.com",
+      "joybuy.de",
+      "thaihomeshop.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.1057,
+     "high": 0.25,
+     "sources": [
+      "amazon",
+      "answers.storewall.com",
+      "homedepot.com",
+      "joybuy.de",
+      "thaihomeshop.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/clp/B085314WSW",
+    "answers.storewall.com": "https://answers.storewall.com/5827623/What-are-the-dimensions-of-the-basket-in-inches",
+    "basketlady.com": "https://www.basketlady.com/pages/measurement-guide",
+    "homedepot.com": "https://www.homedepot.com/p/HOUSEHOLD-ESSENTIALS-Gray-Small-Handwoven-Paper-Rope-Wicker-Decorative-Basket-with-Lid-HE1194/331502313",
+    "joybuy.de": "https://m.joybuy.de/blog/storage-basket-buying-guide/mYKmpBOk",
+    "thaihomeshop.com": "https://thaihomeshop.com/blogs/news/basket-sizes"
+   }
+  },
+  "bin": {
+   "phrase": "small storage bin",
+   "queries": [
+    "small storage bin dimensions length width height cm",
+    "small storage bin typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 1,
+   "extents": {
+    "a": {
+     "low": 0.1803,
+     "high": 0.1803,
+     "sources": [
+      "homedepot.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.2159,
+     "high": 0.2159,
+     "sources": [
+      "homedepot.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.3759,
+     "high": 0.3759,
+     "sources": [
+      "homedepot.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.1803,
+     "high": 0.1803,
+     "sources": [
+      "homedepot.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "homedepot.com": "https://www.homedepot.com/p/SKYSHALO-Plastic-Stackable-Storage-Bins-14-8-x-8-5-x-7-1-in-12-Pack-for-Garage-Small-Parts-Office-Black-and-Transparent-DDWLX12GZ14L7T773001V0-250917/338854982"
+   }
+  },
+  "block": {
+   "phrase": "toy building block",
+   "queries": [
+    "toy building block dimensions length width height cm",
+    "toy building block product dimensions length width height inches",
+    "toy building block typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "a": {
+     "low": 0.006,
+     "high": 0.0096,
+     "sources": [
+      "brickfact.com",
+      "latericius.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "amazon",
+      "joybuy.de"
+     ]
+    },
+    "b": {
+     "low": 0.013,
+     "high": 0.0381,
+     "sources": [
+      "brickfact.com",
+      "michaels.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "amazon",
+      "joybuy.de",
+      "latericius.com"
+     ]
+    },
+    "c": {
+     "low": 0.025,
+     "high": 0.0318,
+     "sources": [
+      "brickfact.com",
+      "grabcad.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "amazon",
+      "joybuy.de",
+      "latericius.com"
+     ]
+    },
+    "h": {
+     "low": 0.0072,
+     "high": 0.0096,
+     "sources": [
+      "brickfact.com",
+      "latericius.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "amazon",
+      "joybuy.de"
+     ]
+    }
+   },
+   "source_urls": {
+    "brickfact.com": "https://brickfact.com/blog/guidebooks/lego-brick-dimensions",
+    "grabcad.com": "https://grabcad.com/tutorials/lego-01-basic-dimensions-bricks-explained",
+    "latericius.com": "https://latericius.com/en/blogs/blog/brick-building-block-sizes",
+    "michaels.com": "https://www.michaels.com/product/100-pieces-diameter-15-interlocking-solid-plastic-building-blocks-set-early-stem-educational-toy-for-preschool-kids-boys-and-girls-promotes-fine-motor-skills-sensory-development-283699217447239726",
+    "wikipedia.org": "https://en.wikipedia.org/wiki/Building_blocks_(toy)"
+   }
+  },
+  "board": {
+   "phrase": "wooden cutting board",
+   "queries": [
+    "wooden cutting board dimensions length width height cm",
+    "wooden cutting board typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "a": {
+     "low": 0.022,
+     "high": 0.0444,
+     "sources": [
+      "bevelandbond.com",
+      "joybuy.de",
+      "thetrueboard.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.3,
+     "high": 0.4572,
+     "sources": [
+      "bevelandbond.com",
+      "cuttingboardcompany.com",
+      "joybuy.de",
+      "katom.com",
+      "thetrueboard.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.4318,
+     "high": 0.6096,
+     "sources": [
+      "bevelandbond.com",
+      "cuttingboardcompany.com",
+      "joybuy.de",
+      "katom.com",
+      "thetrueboard.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.022,
+     "high": 0.0444,
+     "sources": [
+      "bevelandbond.com",
+      "joybuy.de",
+      "thetrueboard.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "bevelandbond.com": "https://bevelandbond.com/blogs/blog/cutting-board-thickness-guide",
+    "cuttingboardcompany.com": "https://www.cuttingboardcompany.com/standard-size-boards/",
+    "joybuy.de": "https://www.joybuy.de/blog/wooden-cutting-board-buying-tips/YY41AjYd",
+    "katom.com": "https://www.katom.com/learning-center/cutting-board-sizes-chart-dimensions-guide.html",
+    "thetrueboard.com": "https://thetrueboard.com/blogs/guides/cutting-board-thickness"
+   }
+  },
+  "book": {
+   "phrase": "paperback book",
+   "queries": [
+    "paperback book dimensions length width height cm",
+    "paperback book product dimensions length width height inches",
+    "paperback book spine thickness mm by page count",
+    "paperback book typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 6,
+   "extents": {
+    "b": {
+     "low": 0.1397,
+     "high": 0.2667,
+     "sources": [
+      "blurb.com",
+      "bookprinttools.com",
+      "martadec.eu",
+      "quora.com",
+      "reedsy.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "kdpeasy.com"
+     ]
+    },
+    "c": {
+     "low": 0.2159,
+     "high": 0.32,
+     "sources": [
+      "blurb.com",
+      "bookprinttools.com",
+      "martadec.eu",
+      "quora.com",
+      "reedsy.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "kdpeasy.com"
+     ]
+    },
+    "h": {
+     "low": 0.2095,
+     "high": 0.32,
+     "sources": [
+      "bookprinttools.com",
+      "quora.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "kdpeasy.com"
+     ]
+    },
+    "a": {
+     "low": 0.2,
+     "high": 0.2535,
+     "sources": [
+      "bookprinttools.com",
+      "quora.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "kdpeasy.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "blurb.com": "https://www.blurb.com/book-dimensions",
+    "bookprinttools.com": "https://bookprinttools.com/calculators/book-spine-width-calculator/",
+    "martadec.eu": "https://martadec.eu/standard-book-sizes/",
+    "quora.com": "https://www.quora.com/How-do-publishers-decide-the-size-of-a-book-its-height-and-width",
+    "reedsy.com": "https://reedsy.com/studio/resources/standard-book-sizes/",
+    "wikipedia.org": "https://en.wikipedia.org/wiki/Book_size"
+   }
+  },
+  "bottle": {
+   "phrase": "plastic water bottle 500ml",
+   "queries": [
+    "plastic water bottle 500ml product dimensions length width height inches",
+    "sauce bottle dimensions length width height cm",
+    "sauce bottle typical size specifications mm",
+    "water bottle dimensions length width height cm",
+    "water bottle typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 7,
+   "extents": {
+    "h": {
+     "low": 0.1397,
+     "high": 0.2146,
+     "sources": [
+      "dimensions.com",
+      "dimensionsbase.com",
+      "drinkmorecustomwater.com",
+      "exactdimensionz.com",
+      "roetell.com",
+      "sizedimension.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0457,
+     "high": 0.1016,
+     "sources": [
+      "dimensions.com",
+      "dimensionsbase.com",
+      "drinkmorecustomwater.com",
+      "exactdimensionz.com",
+      "roetell.com",
+      "sizedimension.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0457,
+     "high": 0.1016,
+     "sources": [
+      "dimensions.com",
+      "dimensionsbase.com",
+      "drinkmorecustomwater.com",
+      "exactdimensionz.com",
+      "labelsagent.com",
+      "roetell.com",
+      "sizedimension.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0879,
+     "high": 0.2286,
+     "sources": [
+      "dimensions.com",
+      "dimensionsbase.com",
+      "drinkmorecustomwater.com",
+      "exactdimensionz.com",
+      "labelsagent.com",
+      "roetell.com",
+      "sizedimension.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "dimensions.com": "https://www.dimensions.com/element/water-bottle-single-use",
+    "dimensionsbase.com": "https://dimensionsbase.com/water-bottle-dimensions/",
+    "drinkmorecustomwater.com": "https://www.drinkmorecustomwater.com/water-bottle-sizes-dimensions-guide/",
+    "exactdimensionz.com": "https://exactdimensionz.com/water-bottle-dimensions/",
+    "labelsagent.com": "https://www.labelsagent.com/size-chart/",
+    "roetell.com": "https://www.roetell.com/the-ultimate-guide-to-hot-sauce-bottle-sizes-for-manufacturers-and-brands/",
+    "sizedimension.com": "https://sizedimension.com/water-bottle-dimensions/"
+   }
+  },
+  "bowl": {
+   "phrase": "cereal bowl",
+   "queries": [
+    "cereal bowl dimensions length width height cm",
+    "cereal bowl product dimensions length width height inches",
+    "cereal bowl typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "a": {
+     "low": 0.0381,
+     "high": 0.0889,
+     "sources": [
+      "amazon",
+      "designingidea.com",
+      "friendlybamboo.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0749,
+     "high": 0.3048,
+     "sources": [
+      "amazon",
+      "designingidea.com",
+      "friendlybamboo.com",
+      "katom.com",
+      "noritakechina.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.1397,
+     "high": 0.1681,
+     "sources": [
+      "amazon",
+      "designingidea.com",
+      "friendlybamboo.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.0381,
+     "high": 0.0889,
+     "sources": [
+      "amazon",
+      "designingidea.com",
+      "friendlybamboo.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/WANBY-Stainless-Steel-Bowls-Lightweight/dp/B0D2TLN7SN",
+    "designingidea.com": "https://designingidea.com/bowl-sizes/",
+    "friendlybamboo.com": "https://friendlybamboo.com/blog/standard-bowl-size-chart-average-bowl-sizes-in-oz-explained/",
+    "katom.com": "https://www.katom.com/learning-center/bowl-sizes.html",
+    "noritakechina.com": "https://noritakechina.com/bowl-soup-cereal-7-27-oz-set-of-4-8321"
+   }
+  },
+  "box": {
+   "phrase": "small cardboard box",
+   "queries": [
+    "small cardboard box dimensions length width height cm",
+    "small cardboard box typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 6,
+   "extents": {
+    "h": {
+     "low": 0.1016,
+     "high": 0.3,
+     "sources": [
+      "blueboxpackaging.com",
+      "collinbox.com",
+      "customboxeslab.com",
+      "ecobox.co.za",
+      "eliteboxprinting.com",
+      "packrift.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.1016,
+     "high": 0.3,
+     "sources": [
+      "blueboxpackaging.com",
+      "collinbox.com",
+      "customboxeslab.com",
+      "ecobox.co.za",
+      "eliteboxprinting.com",
+      "packrift.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.127,
+     "high": 0.4,
+     "sources": [
+      "blueboxpackaging.com",
+      "collinbox.com",
+      "customboxeslab.com",
+      "ecobox.co.za",
+      "eliteboxprinting.com",
+      "packrift.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.1524,
+     "high": 0.5,
+     "sources": [
+      "blueboxpackaging.com",
+      "collinbox.com",
+      "customboxeslab.com",
+      "ecobox.co.za",
+      "eliteboxprinting.com",
+      "packrift.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "blueboxpackaging.com": "https://www.blueboxpackaging.com/small-box-dimensions-chart-and-packaging-guide-2026/",
+    "collinbox.com": "https://www.collinbox.com/box-sizes-chart/",
+    "customboxeslab.com": "https://customboxeslab.com/small-box-dimensions/",
+    "ecobox.co.za": "https://ecobox.co.za/simple-guide-to-our-cardboard-box-sizes/",
+    "eliteboxprinting.com": "https://eliteboxprinting.com/blog/small-box-dimensions/",
+    "packrift.com": "https://packrift.com/pages/box-sizes-in-cm"
+   }
+  },
+  "brush": {
+   "phrase": "dish brush",
+   "queries": [
+    "dish brush typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "a": {
+     "low": 0.02,
+     "high": 0.032,
+     "sources": [
+      "altruan.com",
+      "cleaningbrushes.net",
+      "help.koh.com"
+     ],
+     "dropped": [
+      "jangro.net"
+     ]
+    },
+    "b": {
+     "low": 0.03,
+     "high": 0.033,
+     "sources": [
+      "altruan.com",
+      "cleaningbrushes.net",
+      "help.koh.com"
+     ],
+     "dropped": [
+      "jangro.net"
+     ]
+    },
+    "c": {
+     "low": 0.1205,
+     "high": 0.475,
+     "sources": [
+      "altruan.com",
+      "cleaningbrushes.net",
+      "help.koh.com",
+      "jangro.net"
+     ],
+     "dropped": [
+      "thomassci.com"
+     ]
+    },
+    "h": {
+     "low": 0.02,
+     "high": 0.0775,
+     "sources": [
+      "altruan.com",
+      "jangro.net"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "altruan.com": "https://altruan.com/products/medium-sized-brush-285-x-33-x-20-mm",
+    "cleaningbrushes.net": "https://cleaningbrushes.net/cleaning-brushes/applications/household-appliance/household-dish-teapot-kitchen-detail-cleaning/",
+    "help.koh.com": "https://help.koh.com/en-US/what-are-the-dish-brush-dimensions-4211052",
+    "jangro.net": "https://www.jangro.net/dish-brush-27cm-blue-hn080-b"
+   }
+  },
+  "bucket": {
+   "phrase": "small bucket",
+   "queries": [
+    "small bucket typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.254,
+     "high": 0.3683,
+     "sources": [
+      "micronova-mfg.com",
+      "pailhq.com",
+      "sizemarker.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.2104,
+     "high": 0.315,
+     "sources": [
+      "micronova-mfg.com",
+      "pailhq.com",
+      "sizemarker.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.241,
+     "high": 0.315,
+     "sources": [
+      "micronova-mfg.com",
+      "pailhq.com",
+      "sizemarker.com",
+      "zhaolumach.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.3683,
+     "high": 0.48,
+     "sources": [
+      "micronova-mfg.com",
+      "pailhq.com",
+      "sizemarker.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "micronova-mfg.com": "https://www.micronova-mfg.com/products/buckets-carts-and-wringers/slim-t-buckets/",
+    "pailhq.com": "https://pailhq.com/blog/5-gallon-bucket-dimensions-specifications",
+    "sizemarker.com": "https://www.sizemarker.com/blog/5-gallon-bucket-dimensions",
+    "zhaolumach.com": "https://zhaolumach.com/mini-excavator-bucket-size-guide/"
+   }
+  },
+  "calculator": {
+   "phrase": "pocket calculator",
+   "queries": [
+    "pocket calculator typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 7,
+   "extents": {
+    "a": {
+     "low": 0.0094,
+     "high": 0.0151,
+     "sources": [
+      "casio.com",
+      "collection.sciencemuseumgroup.org.uk",
+      "docs.rs-online.com",
+      "seetoffice.com",
+      "vintagecalculators.com",
+      "wikipedia.org"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0504,
+     "high": 0.0965,
+     "sources": [
+      "casio.com",
+      "collection.sciencemuseumgroup.org.uk",
+      "docs.rs-online.com",
+      "ebay",
+      "seetoffice.com",
+      "vintagecalculators.com",
+      "wikipedia.org"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.097,
+     "high": 0.16,
+     "sources": [
+      "casio.com",
+      "collection.sciencemuseumgroup.org.uk",
+      "docs.rs-online.com",
+      "ebay",
+      "seetoffice.com",
+      "vintagecalculators.com",
+      "wikipedia.org"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.0094,
+     "high": 0.0151,
+     "sources": [
+      "casio.com",
+      "docs.rs-online.com",
+      "seetoffice.com",
+      "vintagecalculators.com",
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "collection.sciencemuseumgroup.org.uk"
+     ]
+    }
+   },
+   "source_urls": {
+    "casio.com": "https://www.casio.com/us/basic-calculators/product.SL-100L/",
+    "collection.sciencemuseumgroup.org.uk": "https://collection.sciencemuseumgroup.org.uk/objects/co410049/electronic-pocket-calculator-by-casio-c-1987",
+    "docs.rs-online.com": "https://docs.rs-online.com/a4c7/0900766b8030aae8.pdf",
+    "ebay": "https://www.ebay.com/itm/800263613479?chn=ps&mkevt=1&mkcid=28&google_free_listing_action=view_item",
+    "seetoffice.com": "https://www.seetoffice.com/product/canon-handheld-pocket-calculator-8-digits-size-60x97x11-4mm/",
+    "vintagecalculators.com": "http://www.vintagecalculators.com/html/length_calculators.html",
+    "wikipedia.org": "https://en.wikipedia.org/wiki/HP-16C"
+   }
+  },
+  "can": {
+   "phrase": "soda can",
+   "queries": [
+    "soda can dimensions length width height cm",
+    "soda can product dimensions length width height inches",
+    "soda can typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 8,
+   "extents": {
+    "h": {
+     "low": 0.066,
+     "high": 0.1531,
+     "sources": [
+      "aluminum-can.com",
+      "berlinpackagingapac.com",
+      "cansdimension.com",
+      "dimensioncan.com",
+      "dimensions.com",
+      "framessize.com",
+      "inchesguide.com",
+      "masstechx.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0574,
+     "high": 0.127,
+     "sources": [
+      "aluminum-can.com",
+      "berlinpackagingapac.com",
+      "cansdimension.com",
+      "dimensioncan.com",
+      "dimensions.com",
+      "framessize.com",
+      "inchesguide.com",
+      "masstechx.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0574,
+     "high": 0.127,
+     "sources": [
+      "aluminum-can.com",
+      "berlinpackagingapac.com",
+      "cansdimension.com",
+      "dimensioncan.com",
+      "dimensions.com",
+      "framessize.com",
+      "inchesguide.com",
+      "masstechx.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0768,
+     "high": 0.1531,
+     "sources": [
+      "aluminum-can.com",
+      "berlinpackagingapac.com",
+      "cansdimension.com",
+      "dimensions.com",
+      "framessize.com",
+      "inchesguide.com",
+      "masstechx.com"
+     ],
+     "dropped": [
+      "dimensioncan.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "aluminum-can.com": "https://www.aluminum-can.com/knowledge/can-sizes.html",
+    "berlinpackagingapac.com": "https://berlinpackagingapac.com/soda-can-dimensions-12oz-standard-sizes-2026/",
+    "cansdimension.com": "https://cansdimension.com/beverage-can-dimensions/",
+    "dimensioncan.com": "https://dimensioncan.com/coke-can-dimensions/",
+    "dimensions.com": "https://www.dimensions.com/element/beverage-can-12-oz",
+    "framessize.com": "https://framessize.com/soda-can-dimensions/",
+    "inchesguide.com": "https://inchesguide.com/coke-can-size/",
+    "masstechx.com": "https://masstechx.com/blog/soda-can-size/"
+   }
+  },
+  "candy": {
+   "phrase": "candy piece",
+   "queries": [
+    "candy piece typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "b": {
+     "low": 0.0762,
+     "high": 0.2,
+     "sources": [
+      "bsflexpack.com",
+      "custompackaginglane.com",
+      "junmeitinbox.com",
+      "kontensan.com",
+      "packifycustomboxes.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0762,
+     "high": 0.2,
+     "sources": [
+      "bsflexpack.com",
+      "custompackaginglane.com",
+      "junmeitinbox.com",
+      "kontensan.com",
+      "packifycustomboxes.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0508,
+     "high": 0.1235,
+     "sources": [
+      "bsflexpack.com",
+      "custompackaginglane.com",
+      "junmeitinbox.com",
+      "kontensan.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.047,
+     "high": 0.07,
+     "sources": [
+      "custompackaginglane.com",
+      "junmeitinbox.com",
+      "kontensan.com"
+     ],
+     "dropped": [
+      "bsflexpack.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "bsflexpack.com": "https://www.bsflexpack.com/candy-bag-sizes/",
+    "custompackaginglane.com": "https://custompackaginglane.com/candy-box-sizes/",
+    "junmeitinbox.com": "https://www.junmeitinbox.com/by-application/candy-tin-boxes/",
+    "kontensan.com": "https://kontensan.com/en/product/1-5-liter-candy-gift-tin-box-cu/datasheet",
+    "packifycustomboxes.com": "https://packifycustomboxes.com/blog/candy-box-sizes/"
+   }
+  },
+  "car": {
+   "phrase": "toy car",
+   "queries": [
+    "toy car typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 6,
+   "extents": {
+    "c": {
+     "low": 0.1016,
+     "high": 0.14,
+     "sources": [
+      "anthonysdiecasts.com.au",
+      "autobarnmodel.com",
+      "awesomediecast.com",
+      "eurorc.com",
+      "shsztmodel.com"
+     ],
+     "dropped": [
+      "rcteam.com"
+     ]
+    },
+    "b": {
+     "low": 0.1016,
+     "high": 0.296,
+     "sources": [
+      "eurorc.com",
+      "rcteam.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.178,
+     "high": 0.178,
+     "sources": [
+      "rcteam.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.178,
+     "high": 0.178,
+     "sources": [
+      "rcteam.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "anthonysdiecasts.com.au": "https://anthonysdiecasts.com.au/pages/model-car-size-guide",
+    "autobarnmodel.com": "https://www.autobarnmodel.com/model-car-scale-chart/",
+    "awesomediecast.com": "https://awesomediecast.com/blogs/default-blog/diecast-scale-size-chart-real-world-dimensions-for-every-scale",
+    "eurorc.com": "https://www.eurorc.com/page/138/rc-car-body-size-guide",
+    "rcteam.com": "https://www.rcteam.com/en/blogs/the-rc-model-blog/what-size-scale-should-i-choose-for-my-rc-car",
+    "shsztmodel.com": "https://www.shsztmodel.com/insights/scale-model-sizes-explained/"
+   }
+  },
+  "carrot": {
+   "phrase": "carrot",
+   "queries": [
+    "carrot typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 1,
+   "extents": {
+    "h": {
+     "low": 0.1805,
+     "high": 0.1805,
+     "sources": [
+      "researchgate.net"
+     ],
+     "dropped": [
+      "palaplast.com"
+     ]
+    },
+    "a": {
+     "low": 0.0234,
+     "high": 0.0234,
+     "sources": [
+      "researchgate.net"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0234,
+     "high": 0.0234,
+     "sources": [
+      "researchgate.net"
+     ],
+     "dropped": [
+      "foodnet.ltd.uk"
+     ]
+    },
+    "c": {
+     "low": 0.08,
+     "high": 0.08,
+     "sources": [
+      "researchgate.net"
+     ],
+     "dropped": [
+      "foodnet.ltd.uk"
+     ]
+    }
+   },
+   "source_urls": {
+    "researchgate.net": "https://www.researchgate.net/figure/Details-of-carrot-plant_fig2_394014151"
+   }
+  },
+  "case": {
+   "phrase": "eyeglasses case",
+   "queries": [
+    "eyeglasses case dimensions length width height cm",
+    "eyeglasses case product dimensions length width height inches",
+    "eyeglasses case typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 7,
+   "extents": {
+    "a": {
+     "low": 0.0254,
+     "high": 0.0533,
+     "sources": [
+      "glasses-case.cn",
+      "hedonist-style.com",
+      "lens.com",
+      "seeeyewear.com",
+      "us.jins.com"
+     ],
+     "dropped": [
+      "clearly.ca"
+     ]
+    },
+    "b": {
+     "low": 0.0355,
+     "high": 0.14,
+     "sources": [
+      "aoolia.com",
+      "clearly.ca",
+      "glasses-case.cn",
+      "hedonist-style.com",
+      "lens.com",
+      "seeeyewear.com",
+      "us.jins.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.14,
+     "high": 0.1714,
+     "sources": [
+      "clearly.ca",
+      "glasses-case.cn",
+      "hedonist-style.com",
+      "lens.com",
+      "seeeyewear.com",
+      "us.jins.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.0254,
+     "high": 0.0533,
+     "sources": [
+      "glasses-case.cn",
+      "hedonist-style.com",
+      "lens.com",
+      "us.jins.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "aoolia.com": "https://www.aoolia.com/blog-best-glasses-case-guide",
+    "clearly.ca": "https://www.clearly.ca/thelook/glasses-measurements",
+    "glasses-case.cn": "https://en.glasses-case.cn/compact-eyeglass-case-guide-how-to-choose-a-slim-durable-case-for-your-glasses",
+    "hedonist-style.com": "https://hedonist-style.com/blogs/news/how-to-choose-an-eyeglass-case",
+    "lens.com": "https://www.lens.com/questions-answered/hardshell-eyewear-case-size/",
+    "seeeyewear.com": "https://www.seeeyewear.com/pages/frame-measurements",
+    "us.jins.com": "https://us.jins.com/blogs/library/guide-to-eyeglass-frame-measurements"
+   }
+  },
+  "cellar": {
+   "phrase": "salt cellar shaker",
+   "queries": [
+    "salt cellar shaker dimensions length width height cm",
+    "salt cellar shaker product dimensions length width height inches",
+    "salt cellar shaker typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 2,
+   "extents": {
+    "h": {
+     "low": 0.0698,
+     "high": 0.2286,
+     "sources": [
+      "dimensions.com",
+      "thehouseland.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0404,
+     "high": 0.0914,
+     "sources": [
+      "dimensions.com",
+      "thehouseland.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0404,
+     "high": 0.0914,
+     "sources": [
+      "dimensions.com",
+      "thehouseland.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0698,
+     "high": 0.2286,
+     "sources": [
+      "dimensions.com",
+      "thehouseland.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "dimensions.com": "https://www.dimensions.com/element/ikea-plats-salt-pepper-shakers",
+    "thehouseland.com": "https://thehouseland.com/blogs/kitchen/salt-cellar-vs-salt-shaker"
+   }
+  },
+  "chip": {
+   "phrase": "poker chip",
+   "queries": [
+    "poker chip dimensions length width height cm",
+    "poker chip typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 5,
+   "extents": {
+    "h": {
+     "low": 0.039,
+     "high": 0.039,
+     "sources": [
+      "pokerchipforum.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0391,
+     "high": 0.0391,
+     "sources": [
+      "pokerchipforum.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.039,
+     "high": 0.043,
+     "sources": [
+      "boardgamegeek.com",
+      "casino4you.com",
+      "poker.org",
+      "pokerchipforum.com",
+      "pulsepokerclub.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0686,
+     "high": 0.0686,
+     "sources": [
+      "pokerchipforum.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "boardgamegeek.com": "https://boardgamegeek.com/thread/3177788/size-and-weight-of-the-chips",
+    "casino4you.com": "https://casino4you.com/learn/poker-chips-guide-sizes-types-how-many-you-need/",
+    "poker.org": "https://www.poker.org/poker-chip-values/",
+    "pokerchipforum.com": "https://www.pokerchipforum.com/threads/poker-chip-size-variance.112702/",
+    "pulsepokerclub.com": "https://pulsepokerclub.com/blogs/pulse-journal/43mm-vs-39mm-poker-chips"
+   }
+  },
+  "chopstick": {
+   "phrase": "chopstick",
+   "queries": [
+    "chopstick typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 4,
+   "extents": {
+    "c": {
+     "low": 0.18,
+     "high": 0.25,
+     "sources": [
+      "everythingchopsticks.com",
+      "musubikiln.com",
+      "pubmed.ncbi.nlm.nih.gov",
+      "tilda.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "everythingchopsticks.com": "https://everythingchopsticks.com/Chopstick-Shapes-and-Styles.html",
+    "musubikiln.com": "https://musubikiln.com/blogs/journal/enhancing-mealtime-how-to-choose-the-best-chopsticks",
+    "pubmed.ncbi.nlm.nih.gov": "https://pubmed.ncbi.nlm.nih.gov/15676839/",
+    "tilda.com": "https://www.tilda.com/en-ie/blog/equipment-guide/a-guide-to-chopsticks/"
+   }
+  },
+  "container": {
+   "phrase": "plastic food storage container",
+   "queries": [
+    "plastic food storage container dimensions length width height cm",
+    "plastic food storage container typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 7,
+   "extents": {
+    "a": {
+     "low": 0.052,
+     "high": 0.1524,
+     "sources": [
+      "dgfoodbox.com",
+      "gizigo.id",
+      "katom.com",
+      "maibaopak.com",
+      "singaplastics.com"
+     ],
+     "dropped": [
+      "zhengjia-plastic.com"
+     ]
+    },
+    "b": {
+     "low": 0.1079,
+     "high": 0.236,
+     "sources": [
+      "dgfoodbox.com",
+      "gizigo.id",
+      "katom.com",
+      "maibaopak.com",
+      "manluenpack.com",
+      "singaplastics.com"
+     ],
+     "dropped": [
+      "zhengjia-plastic.com"
+     ]
+    },
+    "c": {
+     "low": 0.115,
+     "high": 0.508,
+     "sources": [
+      "dgfoodbox.com",
+      "gizigo.id",
+      "katom.com",
+      "maibaopak.com",
+      "manluenpack.com",
+      "singaplastics.com"
+     ],
+     "dropped": [
+      "zhengjia-plastic.com"
+     ]
+    },
+    "h": {
+     "low": 0.0444,
+     "high": 0.1065,
+     "sources": [
+      "dgfoodbox.com",
+      "gizigo.id",
+      "maibaopak.com",
+      "singaplastics.com",
+      "zhengjia-plastic.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "dgfoodbox.com": "https://dgfoodbox.com/takeaway-food-container-size-guide/",
+    "gizigo.id": "https://gizigo.id/en/food-container-size-charts-storage/",
+    "katom.com": "https://www.katom.com/learning-center/take-out-container-sizes.html",
+    "maibaopak.com": "https://www.maibaopak.com/news/food-container-sizes-explained-a-complete-guide-for-takeout-and-food-packaging/",
+    "manluenpack.com": "https://www.manluenpack.com/ko/news/deli-container-sizes/",
+    "singaplastics.com": "https://www.singaplastics.com/thin-wall-food-container.php",
+    "zhengjia-plastic.com": "https://www.zhengjia-plastic.com/news/rectangular-disposable-food-containers-size-selection-guide.html"
+   }
+  },
+  "crate": {
+   "phrase": "small storage crate",
+   "queries": [
+    "small storage crate dimensions length width height cm",
+    "small storage crate typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "b": {
+     "low": 0.127,
+     "high": 0.3,
+     "sources": [
+      "amazon",
+      "joybuy.de",
+      "manor-roadstorage.co.uk",
+      "pacificmobile.com"
+     ],
+     "dropped": [
+      "dryboxusa.com"
+     ]
+    },
+    "c": {
+     "low": 0.127,
+     "high": 0.42,
+     "sources": [
+      "amazon",
+      "dryboxusa.com",
+      "joybuy.de",
+      "manor-roadstorage.co.uk",
+      "pacificmobile.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.1219,
+     "high": 0.25,
+     "sources": [
+      "amazon",
+      "joybuy.de",
+      "manor-roadstorage.co.uk"
+     ],
+     "dropped": [
+      "dryboxusa.com"
+     ]
+    },
+    "h": {
+     "low": 0.1219,
+     "high": 0.25,
+     "sources": [
+      "amazon",
+      "dryboxusa.com",
+      "joybuy.de",
+      "manor-roadstorage.co.uk"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/clp/B07KL34MSH",
+    "dryboxusa.com": "https://dryboxusa.com/shipping-container-sizes/",
+    "joybuy.de": "https://www.joybuy.de/blog/plastic-storage-boxes-size-guide/f8UIXcTr",
+    "manor-roadstorage.co.uk": "https://manor-roadstorage.co.uk/self-storage-size-calculator/",
+    "pacificmobile.com": "https://pacificmobile.com/uncategorized/small-conex-box/"
+   }
+  },
+  "cube": {
+   "phrase": "wooden toy cube block",
+   "queries": [
+    "wooden toy cube block dimensions length width height cm",
+    "wooden toy cube block typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "a": {
+     "low": 0.02,
+     "high": 0.03,
+     "sources": [
+      "amazon",
+      "pandahall.com"
+     ],
+     "dropped": [
+      "lusomart.com",
+      "spielematerial.de"
+     ]
+    },
+    "b": {
+     "low": 0.008,
+     "high": 0.03,
+     "sources": [
+      "amazon",
+      "boardgamesmaker.com",
+      "pandahall.com",
+      "spielematerial.de"
+     ],
+     "dropped": [
+      "lusomart.com"
+     ]
+    },
+    "c": {
+     "low": 0.008,
+     "high": 0.03,
+     "sources": [
+      "amazon",
+      "boardgamesmaker.com",
+      "pandahall.com",
+      "spielematerial.de"
+     ],
+     "dropped": [
+      "lusomart.com"
+     ]
+    },
+    "h": {
+     "low": 0.008,
+     "high": 0.03,
+     "sources": [
+      "amazon",
+      "boardgamesmaker.com",
+      "pandahall.com",
+      "spielematerial.de"
+     ],
+     "dropped": [
+      "lusomart.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.in/bnf%C2%AEWood-Unfinished-Crafts-Multi-Purpose-Supplies/dp/B0F9KRDV9R",
+    "boardgamesmaker.com": "https://www.boardgamesmaker.com/print/wooden-cube-pawn-ball-red.html",
+    "pandahall.com": "https://www.pandahall.com/p-4460815-wood-cube-block-learning-education-toys-white.html",
+    "spielematerial.de": "https://spielematerial.de/en/products/wooden-cube-8-mm"
+   }
+  },
+  "cup": {
+   "phrase": "coffee cup",
+   "queries": [
+    "coffee cup dimensions length width height cm",
+    "coffee cup product dimensions length width height inches",
+    "coffee cup typical size specifications mm",
+    "drinking cup dimensions length width height cm",
+    "drinking cup typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 6,
+   "extents": {
+    "h": {
+     "low": 0.0706,
+     "high": 0.122,
+     "sources": [
+      "blog.ampli.fi",
+      "cupspak.com",
+      "hydepackage.com",
+      "ibexpackaging.com",
+      "papacko.com",
+      "quora.com"
+     ],
+     "dropped": [
+      "maibaopak.com"
+     ]
+    },
+    "a": {
+     "low": 0.0561,
+     "high": 0.095,
+     "sources": [
+      "blog.ampli.fi",
+      "cupspak.com",
+      "hydepackage.com",
+      "ibexpackaging.com",
+      "papacko.com",
+      "quora.com"
+     ],
+     "dropped": [
+      "maibaopak.com"
+     ]
+    },
+    "b": {
+     "low": 0.0561,
+     "high": 0.125,
+     "sources": [
+      "blog.ampli.fi",
+      "cupspak.com",
+      "hydepackage.com",
+      "ibexpackaging.com",
+      "papacko.com",
+      "quora.com"
+     ],
+     "dropped": [
+      "maibaopak.com"
+     ]
+    },
+    "c": {
+     "low": 0.0889,
+     "high": 0.151,
+     "sources": [
+      "blog.ampli.fi",
+      "cupspak.com",
+      "hydepackage.com",
+      "ibexpackaging.com",
+      "papacko.com",
+      "quora.com"
+     ],
+     "dropped": [
+      "maibaopak.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "blog.ampli.fi": "https://blog.ampli.fi/the-standard-coffee-mug-dimensions/",
+    "cupspak.com": "https://cupspak.com/blog/coffee-cup-sleeve-sizes/",
+    "hydepackage.com": "https://www.hydepackage.com/info-detail/paper-cup-sizes-guide-how-to-choose-the-right-size",
+    "ibexpackaging.com": "https://ibexpackaging.com/paper-cup-size-guide-complete-chart-in-ml-oz-inches-cm/",
+    "papacko.com": "https://papacko.com/paper-cup-sizes/",
+    "quora.com": "https://www.quora.com/What-are-the-most-common-sizes-height-and-diameter-of-coffee-mugs-in-the-US"
+   }
+  },
+  "dish": {
+   "phrase": "small serving dish",
+   "queries": [
+    "small serving dish dimensions length width height cm",
+    "small serving dish typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 4,
+   "extents": {
+    "b": {
+     "low": 0.176,
+     "high": 0.3048,
+     "sources": [
+      "forte.bunzl.com.au",
+      "hernest.com",
+      "katom.com",
+      "webstaurantstore.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.325,
+     "high": 0.325,
+     "sources": [
+      "webstaurantstore.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "forte.bunzl.com.au": "https://forte.bunzl.com.au/determining-the-ideal-plate-size-for-your-dinner/",
+    "hernest.com": "https://m.hernest.com/blog-detail/how-big-is-a-dinner-plate-b-108.html",
+    "katom.com": "https://www.katom.com/learning-center/bowl-sizes.html",
+    "webstaurantstore.com": "https://www.webstaurantstore.com/guide/556/food-pan-buying-guide.html"
+   }
+  },
+  "doll": {
+   "phrase": "small doll toy",
+   "queries": [
+    "fashion doll product dimensions height width depth inches",
+    "small doll toy dimensions length width height cm",
+    "small doll toy product dimensions length width height inches",
+    "small doll toy typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "h": {
+     "low": 0.15,
+     "high": 0.225,
+     "sources": [
+      "aizulhomey.com",
+      "katin-domik.shop"
+     ],
+     "dropped": [
+      "bluebirdpackaging.com",
+      "cincy-miniatures.org",
+      "shop.corolle.com"
+     ]
+    },
+    "a": {
+     "low": 0.0508,
+     "high": 0.117,
+     "sources": [
+      "aizulhomey.com",
+      "bluebirdpackaging.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.1016,
+     "high": 0.126,
+     "sources": [
+      "aizulhomey.com",
+      "bluebirdpackaging.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.186,
+     "high": 0.4445,
+     "sources": [
+      "aizulhomey.com",
+      "bluebirdpackaging.com",
+      "knitting-and.com",
+      "thedollboutique.co.nz"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "aizulhomey.com": "https://aizulhomey.com/pages/dollhouse-scale-size-guide",
+    "bluebirdpackaging.com": "https://bluebirdpackaging.com/barbie-doll-box/",
+    "katin-domik.shop": "https://katin-domik.shop/journal/what-scale-is-barbie-16-or-112-a-guide-to-barbie-doll-scales-and-sizes/",
+    "knitting-and.com": "https://knitting-and.com/crafts-and-needlework/knitting/tips/toys-and-doll-clothes/doll-sizes/",
+    "thedollboutique.co.nz": "https://thedollboutique.co.nz/size-chart/"
+   }
+  },
+  "duck": {
+   "phrase": "rubber duck",
+   "queries": [
+    "rubber duck dimensions length width height cm",
+    "rubber duck product dimensions length width height inches",
+    "rubber duck typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "h": {
+     "low": 0.0444,
+     "high": 0.127,
+     "sources": [
+      "amazon",
+      "goodmorninggloucester.com",
+      "ideastage.com",
+      "target.com"
+     ],
+     "dropped": [
+      "outdoors.wilcor.net",
+      "promotionalproductinc.com"
+     ]
+    },
+    "a": {
+     "low": 0.0444,
+     "high": 0.0762,
+     "sources": [
+      "amazon",
+      "goodmorninggloucester.com",
+      "ideastage.com",
+      "promotionalproductinc.com",
+      "target.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0464,
+     "high": 0.0762,
+     "sources": [
+      "amazon",
+      "goodmorninggloucester.com",
+      "ideastage.com",
+      "promotionalproductinc.com",
+      "target.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0508,
+     "high": 0.08,
+     "sources": [
+      "amazon",
+      "ideastage.com",
+      "promotionalproductinc.com",
+      "target.com"
+     ],
+     "dropped": [
+      "goodmorninggloucester.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/Cruise-Cruising-Rubber-inches-Carnival/dp/B0B7Z7TVY7",
+    "goodmorninggloucester.com": "https://goodmorninggloucester.com/2012/10/21/a-rubber-duck-unit-of-length/",
+    "ideastage.com": "https://www.ideastage.com/product/958500226",
+    "promotionalproductinc.com": "https://www.promotionalproductinc.com/yellow-rubber-duck--1",
+    "target.com": "https://www.target.com/p/playbees-rubber-ducks-in-bulk-100-pack-assortment-duckies-kids/-/A-94057944"
+   }
+  },
+  "egg": {
+   "phrase": "chicken egg",
+   "queries": [
+    "chicken egg dimensions length width height cm",
+    "chicken egg typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 1,
+   "extents": {
+    "h": {
+     "low": 0.0581,
+     "high": 0.0581,
+     "sources": [
+      "researchgate.net"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0446,
+     "high": 0.0446,
+     "sources": [
+      "researchgate.net"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0446,
+     "high": 0.0446,
+     "sources": [
+      "researchgate.net"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0581,
+     "high": 0.0581,
+     "sources": [
+      "researchgate.net"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "researchgate.net": "https://www.researchgate.net/figure/Diameter-mm-of-the-eggs_tbl3_329535207"
+   }
+  },
+  "flask": {
+   "phrase": null,
+   "queries": [
+    "thermos flask dimensions length width height cm",
+    "thermos flask typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 2,
+   "extents": {
+    "h": {
+     "low": 0.2745,
+     "high": 0.2745,
+     "sources": [
+      "swhs.home.xs4all.nl"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0835,
+     "high": 0.0835,
+     "sources": [
+      "swhs.home.xs4all.nl"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.045,
+     "high": 0.0835,
+     "sources": [
+      "consumeraffairs.gov.in",
+      "swhs.home.xs4all.nl"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.2745,
+     "high": 0.2745,
+     "sources": [
+      "swhs.home.xs4all.nl"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "consumeraffairs.gov.in": "https://consumeraffairs.gov.in/public/upload/admin/cmsfiles/consumer_products/Thermos_Flasks_consumer_products.pdf?utm_source=chatgpt.com",
+    "swhs.home.xs4all.nl": "https://swhs.home.xs4all.nl/reizen/tests/thermosflessen/index_en.html"
+   }
+  },
+  "fork": {
+   "phrase": "dinner fork",
+   "queries": [
+    "dinner fork dimensions length width cm",
+    "dinner fork product dimensions length width height inches",
+    "dinner fork product dimensions length width thickness mm",
+    "dinner fork typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 2,
+   "extents": {
+    "c": {
+     "low": 0.1905,
+     "high": 0.204,
+     "sources": [
+      "amazon",
+      "nishienterprise.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0246,
+     "high": 0.0246,
+     "sources": [
+      "amazon"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0246,
+     "high": 0.0246,
+     "sources": [
+      "amazon"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/-/es/TDAKVSBSB-3F3F3BEA/dp/B0H9QLHGVY",
+    "nishienterprise.com": "https://www.nishienterprise.com/blogs/learn-more-about-food/dinner-fork-vs-salad-fork-what-is-the-difference"
+   }
+  },
+  "glass": {
+   "phrase": "drinking glass",
+   "queries": [
+    "drinking glass dimensions length width height cm",
+    "drinking glass typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "h": {
+     "low": 0.11,
+     "high": 0.254,
+     "sources": [
+      "accio.com",
+      "amazon",
+      "garciadepou.com",
+      "joybuy.fr",
+      "wayfair.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0635,
+     "high": 0.1143,
+     "sources": [
+      "accio.com",
+      "amazon",
+      "garciadepou.com",
+      "wayfair.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0635,
+     "high": 0.1143,
+     "sources": [
+      "accio.com",
+      "amazon",
+      "garciadepou.com",
+      "wayfair.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.11,
+     "high": 0.254,
+     "sources": [
+      "accio.com",
+      "amazon",
+      "garciadepou.com",
+      "wayfair.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "accio.com": "https://www.accio.com/plp/drinking-glass-dimensions",
+    "amazon": "https://www.amazon.com/Graduated-Borosilicate-Measuring-Beginners-Measurements/dp/B0C5R7TSPJ",
+    "garciadepou.com": "https://www.garciadepou.com/en/how-big-is-a-glass",
+    "joybuy.fr": "https://m.joybuy.fr/blog/glass-drinking-glasses-size-guide/qn11Ut62",
+    "wayfair.com": "https://www.wayfair.com/sca/ideas-and-advice/guides/glassware-sizes-a-comprehensive-guide-T23771"
+   }
+  },
+  "glasses": {
+   "phrase": "eyeglasses",
+   "queries": [
+    "eyeglasses typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 8,
+   "extents": {
+    "a": {
+     "low": 0.0355,
+     "high": 0.0856,
+     "sources": [
+      "allaboutvision.com",
+      "eyebuydirect.com",
+      "seeeyewear.com",
+      "tailorsizeguide.com"
+     ],
+     "dropped": [
+      "clearly.ca"
+     ]
+    },
+    "b": {
+     "low": 0.0355,
+     "high": 0.14,
+     "sources": [
+      "allaboutvision.com",
+      "clearly.ca",
+      "eyebuydirect.com",
+      "seeeyewear.com",
+      "specfit.app",
+      "tailorsizeguide.com",
+      "warbyparker.com",
+      "woolet.co"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.135,
+     "high": 0.145,
+     "sources": [
+      "allaboutvision.com",
+      "clearly.ca",
+      "eyebuydirect.com",
+      "seeeyewear.com",
+      "tailorsizeguide.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.029,
+     "high": 0.029,
+     "sources": [
+      "tailorsizeguide.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "allaboutvision.com": "https://www.allaboutvision.com/eyewear/eyeglasses/styles/glasses-frame-size/",
+    "clearly.ca": "https://www.clearly.ca/thelook/glasses-measurements",
+    "eyebuydirect.com": "https://www.eyebuydirect.com/guides/frame-measurements",
+    "seeeyewear.com": "https://www.seeeyewear.com/pages/frame-measurements",
+    "specfit.app": "https://specfit.app/blog/glasses-size-chart/",
+    "tailorsizeguide.com": "https://www.tailorsizeguide.com/blog/eyeglasses-size-chart",
+    "warbyparker.com": "https://www.warbyparker.com/learn/eyeglass-frame-sizes-explained-simple-fit-guide-2",
+    "woolet.co": "https://woolet.co/en/blog/eyeglass-frame-size-chart"
+   }
+  },
+  "glue": {
+   "phrase": "glue bottle",
+   "queries": [
+    "glue bottle typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 3,
+   "extents": {
+    "b": {
+     "low": 0.0109,
+     "high": 0.0254,
+     "sources": [
+      "ellsworth.com",
+      "firstratetools.com"
+     ],
+     "dropped": [
+      "amazon",
+      "jiajianglue.com"
+     ]
+    },
+    "c": {
+     "low": 0.1016,
+     "high": 0.125,
+     "sources": [
+      "amazon",
+      "ellsworth.com",
+      "firstratetools.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/Dispenser-Solvent-Applicator-Dropper-Assortment/dp/B07YYFLMX8",
+    "ellsworth.com": "https://www.ellsworth.com/globalassets/literature-library/manufacturer/ellsworth-adhesives/ellsworth-adhesives-guide---adhesive-technical-guide.pdf",
+    "firstratetools.com": "https://firstratetools.com/hot-glue-stick-sizes/"
+   }
+  },
+  "gluestick": {
+   "phrase": "glue stick",
+   "queries": [
+    "glue stick dimensions length width height cm",
+    "glue stick typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 7,
+   "extents": {
+    "b": {
+     "low": 0.0109,
+     "high": 0.0254,
+     "sources": [
+      "devoteglue.com",
+      "firstratetools.com",
+      "gluegun.com",
+      "gluegunsdirect.com",
+      "hotmelt.com",
+      "joybuy.de"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.125,
+     "high": 0.3048,
+     "sources": [
+      "devoteglue.com",
+      "firstratetools.com",
+      "hotmelt.com",
+      "joybuy.de",
+      "surebonder.com"
+     ],
+     "dropped": [
+      "gluegun.com"
+     ]
+    },
+    "a": {
+     "low": 0.011,
+     "high": 0.011,
+     "sources": [
+      "joybuy.de"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "devoteglue.com": "https://devoteglue.com/hot-melt-glue-sticks-industrial-buyer-guide/",
+    "firstratetools.com": "https://firstratetools.com/hot-glue-stick-sizes/",
+    "gluegun.com": "https://www.gluegun.com/blogs/tips-tutorials/a-complete-guide-to-hot-glue-gun-stick-sizes",
+    "gluegunsdirect.com": "https://www.gluegunsdirect.com/service-and-advice/glue-stick-sizes/",
+    "hotmelt.com": "https://www.hotmelt.com/products/5-8-biodegradable-hot-melt-glue-sticks",
+    "joybuy.de": "https://www.joybuy.de/blog/hot-glue-sticks-buying-guide/8zVqfv1e",
+    "surebonder.com": "https://surebonder.com/blogs/surebonder-blog/how-to-choose-the-right-size-hot-glue-stick"
+   }
+  },
+  "hanger": {
+   "phrase": "clothes hanger",
+   "queries": [
+    "clothes hanger typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "h": {
+     "low": 0.1778,
+     "high": 0.6,
+     "sources": [
+      "allurekitchencabinet.com",
+      "andreajeancleaning.com",
+      "jenahalldesigns.com"
+     ],
+     "dropped": [
+      "hangerforge.com"
+     ]
+    },
+    "a": {
+     "low": 0.2413,
+     "high": 0.2604,
+     "sources": [
+      "andreajeancleaning.com",
+      "jenahalldesigns.com"
+     ],
+     "dropped": [
+      "hangerforge.com"
+     ]
+    },
+    "b": {
+     "low": 0.22,
+     "high": 0.4064,
+     "sources": [
+      "andreajeancleaning.com",
+      "hangerforge.com",
+      "jenahalldesigns.com",
+      "techzoostore.com"
+     ],
+     "dropped": [
+      "hangers.com"
+     ]
+    },
+    "c": {
+     "low": 0.22,
+     "high": 0.4064,
+     "sources": [
+      "andreajeancleaning.com",
+      "hangerforge.com",
+      "jenahalldesigns.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "allurekitchencabinet.com": "https://www.allurekitchencabinet.com/blog/wardrobe-hanging-space-dimensions",
+    "andreajeancleaning.com": "https://andreajeancleaning.com/clothes-hanger-size/",
+    "hangerforge.com": "https://hangerforge.com/blog/how-to-measure-custom-hanger-size/",
+    "jenahalldesigns.com": "https://jenahalldesigns.com/guidelines-making-closet-space-count/",
+    "techzoostore.com": "https://techzoostore.com/blogs/news/how-wide-is-a-clothes-hanger-standard-sizes-types-uses"
+   }
+  },
+  "jar": {
+   "phrase": "glass jar",
+   "queries": [
+    "glass jar dimensions length width height cm",
+    "glass jar typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 7,
+   "extents": {
+    "b": {
+     "low": 0.0508,
+     "high": 0.094,
+     "sources": [
+      "daxinglassbottles.com",
+      "forjars.co",
+      "masonjarlifestyle.com",
+      "mfgmerch.com",
+      "misapackaging.com",
+      "wetroyesmasonjars.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0856,
+     "high": 0.1486,
+     "sources": [
+      "forjars.co",
+      "mfgmerch.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.0635,
+     "high": 0.1753,
+     "sources": [
+      "mfgmerch.com",
+      "reihey.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0508,
+     "high": 0.0508,
+     "sources": [
+      "mfgmerch.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "daxinglassbottles.com": "https://www.daxinglassbottles.com/glass-jar-sizes/",
+    "forjars.co": "https://forjars.co/blogs/news/complete-mason-jar-sizes-chart",
+    "masonjarlifestyle.com": "https://masonjarlifestyle.com/blogs/all/size-matters-your-comprehensive-mason-jar-size-guide",
+    "mfgmerch.com": "https://mfgmerch.com/mason-jar-size-chart/",
+    "misapackaging.com": "https://misapackaging.com/jar-lid-size-chart-standard-sizes-explained-by-manufacturers/",
+    "reihey.com": "https://reihey.com/exploring-glass-jar-size-chart/",
+    "wetroyesmasonjars.com": "https://wetroyesmasonjars.com/the-ultimate-guide-to-mason-jar-sizes-thread-types-and-common-specifications/"
+   }
+  },
+  "jug": {
+   "phrase": "glass jug pitcher",
+   "queries": [
+    "glass jug pitcher typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 9,
+   "extents": {
+    "h": {
+     "low": 0.138,
+     "high": 0.3048,
+     "sources": [
+      "edenrestaurantsupply.com",
+      "glarivoglass.com",
+      "storline.com",
+      "studio-about.com",
+      "thecarycompany.com",
+      "vaza.gr"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.066,
+     "high": 0.2692,
+     "sources": [
+      "amazon",
+      "edenrestaurantsupply.com",
+      "kinto-usa.com",
+      "storline.com",
+      "studio-about.com",
+      "thecarycompany.com",
+      "vaza.gr",
+      "walmart"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.16,
+     "high": 0.3785,
+     "sources": [
+      "amazon",
+      "edenrestaurantsupply.com",
+      "kinto-usa.com",
+      "storline.com",
+      "studio-about.com",
+      "thecarycompany.com"
+     ],
+     "dropped": [
+      "vaza.gr"
+     ]
+    },
+    "a": {
+     "low": 0.0445,
+     "high": 0.1778,
+     "sources": [
+      "edenrestaurantsupply.com",
+      "storline.com",
+      "studio-about.com",
+      "thecarycompany.com",
+      "vaza.gr"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/SoulTimes-Thickened-Glass-Pitcher-Borosilicate/dp/B0GYGZ9JXR",
+    "edenrestaurantsupply.com": "https://edenrestaurantsupply.com/products/fp-13tnv",
+    "glarivoglass.com": "https://www.glarivoglass.com/blog/glass-pitchers-restaurants-capacity-lids-buying-checklist",
+    "kinto-usa.com": "https://kinto-usa.com/products/21677",
+    "storline.com": "https://storline.com/en/professional-table-jugs/202-fiesta-pitcher-pc-19-l-8412497162406.html",
+    "studio-about.com": "https://studio-about.com/products/pitcher-blue-milky-amber-1",
+    "thecarycompany.com": "https://www.thecarycompany.com/glass-jugs-30w1gg",
+    "vaza.gr": "https://www.vaza.gr/en/jug-164x250-glass-with-handle-html",
+    "walmart": "https://www.walmart.com/ip/Water-Jug-and-Cup-Set-Embossed-Glass-Pitcher-8-5-in-215-mm-Artistic-Water-Vessel-Set-Aesthetic-Carafe-for-Night-Stand-Clear/20879268577"
+   }
+  },
+  "kettle": {
+   "phrase": "electric kettle",
+   "queries": [
+    "electric kettle dimensions length width height cm",
+    "electric kettle typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 1,
+   "extents": {
+    "a": {
+     "low": 0.158,
+     "high": 0.158,
+     "sources": [
+      "bruhm.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.224,
+     "high": 0.224,
+     "sources": [
+      "bruhm.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.242,
+     "high": 0.242,
+     "sources": [
+      "bruhm.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.242,
+     "high": 0.242,
+     "sources": [
+      "bruhm.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "bruhm.com": "https://bruhm.com/api/products/spec-pdf?slug=1-5l-electric-kettle-2&country=international"
+   }
+  },
+  "knife": {
+   "phrase": "table knife",
+   "queries": [
+    "table knife dimensions length width height cm",
+    "table knife typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.046,
+     "high": 0.051,
+     "sources": [
+      "damaworks.com",
+      "kniveswow.com"
+     ],
+     "dropped": [
+      "stagsteelknives.com"
+     ]
+    },
+    "a": {
+     "low": 0.2413,
+     "high": 0.2413,
+     "sources": [
+      "stagsteelknives.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.254,
+     "high": 0.254,
+     "sources": [
+      "stagsteelknives.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.2159,
+     "high": 0.254,
+     "sources": [
+      "kitchuan.com",
+      "stagsteelknives.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "damaworks.com": "https://www.damaworks.com/post/what-size-billet-for-each-type-of-knife",
+    "kitchuan.com": "https://kitchuan.com/blogs/journal/flatware-size-guide",
+    "kniveswow.com": "https://kniveswow.com/guides/chef-knife-size-chart/",
+    "stagsteelknives.com": "https://www.stagsteelknives.com/blogs/blog-posts/chef-knife-size-guide"
+   }
+  },
+  "ladle": {
+   "phrase": "soup ladle",
+   "queries": [
+    "soup ladle typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 3,
+   "extents": {
+    "b": {
+     "low": 0.056,
+     "high": 0.075,
+     "sources": [
+      "globalkitchenjapan.com",
+      "intergastro.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.24,
+     "high": 0.24,
+     "sources": [
+      "globalkitchenjapan.com"
+     ],
+     "dropped": [
+      "edenrestaurantsupply.com",
+      "intergastro.com"
+     ]
+    },
+    "h": {
+     "low": 0.019,
+     "high": 0.019,
+     "sources": [
+      "homedepot.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "globalkitchenjapan.com": "https://www.globalkitchenjapan.com/products/ebematsu-stainless-steel-ladle-011298",
+    "homedepot.com": "https://www.homedepot.com/p/Esepony-13-7-in-x-3-66-in-304-Stainless-Steel-Soup-Ladle-and-Cooking-Spoon-for-Kitchen-Home-Cooking-and-Restaurant-1-Pack-XO950128/341233603",
+    "intergastro.com": "https://www.intergastro.com/kitchen/kitchen-tools/trowels/ladles/"
+   }
+  },
+  "lemon": {
+   "phrase": "lemon fruit",
+   "queries": [
+    "lemon fruit typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 2,
+   "extents": {
+    "a": {
+     "low": 0.0451,
+     "high": 0.11,
+     "sources": [
+      "researchgate.net",
+      "unece.org"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0451,
+     "high": 0.11,
+     "sources": [
+      "researchgate.net",
+      "unece.org"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0451,
+     "high": 0.11,
+     "sources": [
+      "researchgate.net",
+      "unece.org"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "researchgate.net": "https://www.researchgate.net/publication/357672252_Studies_on_Physical_and_Engineering_Properties_of_Lemon_Fruits",
+    "unece.org": "https://unece.org/fileadmin/DAM/trade/agr/meetings/ge.01/2017/GE1_FFV_CitrusFruit_INF710_Lemons.pdf"
+   }
+  },
+  "lid": {
+   "phrase": "cooking pot lid",
+   "queries": [
+    "cooking pot lid product dimensions length width height inches",
+    "thermos flask lid dimensions length width height cm",
+    "thermos flask lid typical size specifications mm",
+    "vacuum flask replacement lid stopper diameter height mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.05,
+     "high": 0.18,
+     "sources": [
+      "amazon",
+      "pfannenprofis.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.28,
+     "high": 0.28,
+     "sources": [
+      "pfannenprofis.com"
+     ],
+     "dropped": [
+      "amazon"
+     ]
+    },
+    "b": {
+     "low": 0.06,
+     "high": 0.0698,
+     "sources": [
+      "amazon",
+      "walmart"
+     ],
+     "dropped": [
+      "joybuy.de",
+      "pfannenprofis.com",
+      "sciencefirst.com.au"
+     ]
+    },
+    "c": {
+     "low": 0.2,
+     "high": 0.38,
+     "sources": [
+      "pfannenprofis.com",
+      "sciencefirst.com.au"
+     ],
+     "dropped": [
+      "amazon"
+     ]
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.ie/Replacement-Plastic-Stopper-Vacuum-Thermal/dp/B0H34FLMM7",
+    "pfannenprofis.com": "https://www.pfannenprofis.com/en/pages/masse-und-groessen",
+    "sciencefirst.com.au": "https://www.sciencefirst.com.au/rubber-stopper-guide/",
+    "walmart": "https://www.walmart.com/c/kp/thermos-lid-replacement?page=2&affinityOverride=default"
+   }
+  },
+  "lunchbox": {
+   "phrase": "lunch box",
+   "queries": [
+    "lunch box dimensions length width height cm",
+    "lunch box typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.038,
+     "high": 0.0762,
+     "sources": [
+      "amazon",
+      "greenlandind.com",
+      "mysteelmate.com"
+     ],
+     "dropped": [
+      "scholarsail.com"
+     ]
+    },
+    "a": {
+     "low": 0.053,
+     "high": 0.0895,
+     "sources": [
+      "amazon",
+      "greenlandind.com",
+      "mysteelmate.com",
+      "scholarsail.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.1275,
+     "high": 0.1905,
+     "sources": [
+      "amazon",
+      "greenlandind.com",
+      "mysteelmate.com",
+      "scholarsail.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.1833,
+     "high": 0.2306,
+     "sources": [
+      "amazon",
+      "greenlandind.com",
+      "mysteelmate.com",
+      "scholarsail.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/BLD-SNK120518-Plain-Metal-Snack/dp/B00HQ549PE",
+    "greenlandind.com": "https://www.greenlandind.com/blogs/back-to-nature/bagasse-lunch-boxes-with-lids-750ml-1000ml-1300ml",
+    "mysteelmate.com": "https://mysteelmate.com/blog/12-which-size-lunch-box-should-i-choose-complete-size-guide/",
+    "scholarsail.com": "https://scholarsail.com/blog/lunch-box-sizes"
+   }
+  },
+  "marker": {
+   "phrase": "dry erase marker",
+   "queries": [
+    "dry erase marker dimensions length width height cm",
+    "dry erase marker product dimensions length width height inches",
+    "dry erase marker typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "c": {
+     "low": 0.1389,
+     "high": 0.1938,
+     "sources": [
+      "amazon",
+      "lablind.com",
+      "ontimesupplies.com",
+      "target.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0254,
+     "high": 0.0351,
+     "sources": [
+      "amazon",
+      "lablind.com"
+     ],
+     "dropped": [
+      "ontimesupplies.com"
+     ]
+    },
+    "b": {
+     "low": 0.1389,
+     "high": 0.1811,
+     "sources": [
+      "amazon",
+      "ontimesupplies.com"
+     ],
+     "dropped": [
+      "chalkola.com",
+      "lablind.com"
+     ]
+    },
+    "h": {
+     "low": 0.1938,
+     "high": 0.1938,
+     "sources": [
+      "amazon"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/Crayola-Markers-Chisel-Assorted-12Count/dp/B07MWP8FL3",
+    "lablind.com": "https://www.lablind.com/skilcraft-and-reg-dry-erase-markers-broad-chisel-marker-point-erasable-blue-ink-dry-polyester-tip-writing-drawing-1-dozen--1",
+    "ontimesupplies.com": "https://www.ontimesupplies.com/answers/3985459/What-is-the-length-of-the-marker",
+    "target.com": "https://www.target.com/p/expo-4pk-dry-erase-markers-chisel-tip-black/-/A-14395396"
+   }
+  },
+  "mat": {
+   "phrase": "placemat",
+   "queries": [
+    "placemat dimensions length width height cm",
+    "placemat typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 9,
+   "extents": {
+    "b": {
+     "low": 0.254,
+     "high": 0.508,
+     "sources": [
+      "4over4.com",
+      "chairish.com",
+      "gistyarn.com",
+      "linenway.com",
+      "premiertablelinens-blog.com",
+      "rumiloo.com",
+      "sewing.org",
+      "uprinting.com",
+      "youtube.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.3048,
+     "high": 0.508,
+     "sources": [
+      "4over4.com",
+      "chairish.com",
+      "gistyarn.com",
+      "linenway.com",
+      "premiertablelinens-blog.com",
+      "rumiloo.com",
+      "sewing.org",
+      "uprinting.com",
+      "youtube.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.1524,
+     "high": 0.4064,
+     "sources": [
+      "chairish.com",
+      "gistyarn.com",
+      "premiertablelinens-blog.com",
+      "sewing.org",
+      "youtube.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.4064,
+     "high": 0.4572,
+     "sources": [
+      "sewing.org",
+      "uprinting.com",
+      "youtube.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "4over4.com": "https://www.4over4.com/guide/placemat-sizes-how-to-choose-the-right-dimensions",
+    "chairish.com": "https://www.chairish.com/blog/what-size-is-a-placemat/",
+    "gistyarn.com": "https://www.gistyarn.com/blogs/how-to-weave/standard-table-linen-dimensions",
+    "linenway.com": "https://linenway.com/blogs/news/placemat-size-guide-7-easy-rules-for-a-perfect-fit",
+    "premiertablelinens-blog.com": "https://premiertablelinens-blog.com/placemats-uses-guides-and-sizes-2016/",
+    "rumiloo.com": "https://rumiloo.com/pages/placemat-size-and-shape-guide",
+    "sewing.org": "https://www.sewing.org/files/guidelines/7_135_table_treatments_placemats_napkins_runners.pdf",
+    "uprinting.com": "https://www.uprinting.com/placemats.html",
+    "youtube.com": "https://www.youtube.com/watch?v=hMm6lzQ25_c&vl=en-US"
+   }
+  },
+  "mug": {
+   "phrase": "coffee mug",
+   "queries": [
+    "coffee mug dimensions length width height cm",
+    "coffee mug product dimensions length width height inches",
+    "coffee mug typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.0755,
+     "high": 0.1016,
+     "sources": [
+      "blog.ampli.fi",
+      "coffeifymug.com",
+      "erthahome.com",
+      "photousacorp.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0842,
+     "high": 0.095,
+     "sources": [
+      "blog.ampli.fi",
+      "coffeifymug.com",
+      "photousacorp.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0842,
+     "high": 0.101,
+     "sources": [
+      "blog.ampli.fi",
+      "coffeifymug.com",
+      "photousacorp.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.096,
+     "high": 0.1016,
+     "sources": [
+      "blog.ampli.fi",
+      "coffeifymug.com",
+      "photousacorp.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "blog.ampli.fi": "https://blog.ampli.fi/the-standard-coffee-mug-dimensions/",
+    "coffeifymug.com": "https://coffeifymug.com/blogs/news/standard-coffee-mug-dimensions-what-buyers-should-check-before-buying",
+    "erthahome.com": "https://erthahome.com/blogs/news/coffee-mug-size-guide",
+    "photousacorp.com": "https://photousacorp.com/blogs/news/coffee-mug-sizes-dimensions-chart-3-oz-to-20-oz"
+   }
+  },
+  "orange": {
+   "phrase": "orange fruit",
+   "queries": [
+    "orange fruit typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.4318,
+     "high": 0.4318,
+     "sources": [
+      "my.ucanr.edu"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.3937,
+     "high": 0.3937,
+     "sources": [
+      "my.ucanr.edu"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.046,
+     "high": 0.11,
+     "sources": [
+      "assets.publishing.service.gov.uk",
+      "dpi.nsw.gov.au",
+      "usfoods.com"
+     ],
+     "dropped": [
+      "my.ucanr.edu"
+     ]
+    },
+    "c": {
+     "low": 0.4318,
+     "high": 0.4318,
+     "sources": [
+      "my.ucanr.edu"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "assets.publishing.service.gov.uk": "https://assets.publishing.service.gov.uk/media/5e57f516d3bf7f06f8c3acca/marketing-standard-citrus-fruit.pdf",
+    "dpi.nsw.gov.au": "https://www.dpi.nsw.gov.au/__data/assets/pdf_file/0006/138831/Fruit-Size-Guide-PART-2.pdf",
+    "my.ucanr.edu": "https://my.ucanr.edu/repository/fileAccessPublic.cfm?fn=ca807p13-175900.pdf",
+    "usfoods.com": "https://www.usfoods.com/tools-tips-and-ideas/tools/resource-centers/produce-resources/citrus"
+   }
+  },
+  "pan": {
+   "phrase": "frying pan",
+   "queries": [
+    "frying pan dimensions length width height cm",
+    "frying pan typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.0526,
+     "high": 0.0975,
+     "sources": [
+      "madeincookware.com",
+      "riverlight.co.jp",
+      "wayfair.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0975,
+     "high": 0.2286,
+     "sources": [
+      "madeincookware.com",
+      "riverlight.co.jp"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.2286,
+     "high": 0.3048,
+     "sources": [
+      "katom.com",
+      "madeincookware.com",
+      "riverlight.co.jp"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.236,
+     "high": 0.4286,
+     "sources": [
+      "madeincookware.com",
+      "riverlight.co.jp"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "katom.com": "https://www.katom.com/learning-center/frying-pan-sizes.html",
+    "madeincookware.com": "https://madeincookware.com/blogs/frying-pan-sizes",
+    "riverlight.co.jp": "https://riverlight.co.jp/en/size.php",
+    "wayfair.com": "https://www.wayfair.com/sca/ideas-and-advice/guides/skillet-dimensions-a-comprehensive-guide-T23847"
+   }
+  },
+  "pen": {
+   "phrase": "ballpoint pen",
+   "queries": [
+    "ballpoint pen dimensions length width height cm",
+    "ballpoint pen overall length and barrel diameter in mm",
+    "ballpoint pen product dimensions length width height inches",
+    "ballpoint pen typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 6,
+   "extents": {
+    "b": {
+     "low": 0.0076,
+     "high": 0.0122,
+     "sources": [
+      "ideastage.com",
+      "marpple.com",
+      "vintagepens.com"
+     ],
+     "dropped": [
+      "target.com"
+     ]
+    },
+    "c": {
+     "low": 0.0984,
+     "high": 0.145,
+     "sources": [
+      "ideastage.com",
+      "marpple.com",
+      "target.com",
+      "therefillguide.com",
+      "truphaeinc.com",
+      "vintagepens.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0122,
+     "high": 0.0122,
+     "sources": [
+      "vintagepens.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "ideastage.com": "https://www.ideastage.com/product/798564064",
+    "marpple.com": "https://www.marpple.com/en/product/detail?bp_id=7971",
+    "target.com": "https://www.target.com/p/bic-cristal-xtra-smooth-ballpoint-pens-1-2mm-22ct-black/-/A-16753431",
+    "therefillguide.com": "https://www.therefillguide.com/ballpoint-refill-guide/",
+    "truphaeinc.com": "https://www.truphaeinc.com/blogs/guides/average-length-of-pen",
+    "vintagepens.com": "https://www.vintagepens.com/pen_measurements.shtml"
+   }
+  },
+  "pencil": {
+   "phrase": "pencil",
+   "queries": [
+    "pencil typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 2,
+   "extents": {
+    "a": {
+     "low": 0.0032,
+     "high": 0.0076,
+     "sources": [
+      "joybuy.de",
+      "lionpaper-istyle.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0032,
+     "high": 0.0076,
+     "sources": [
+      "joybuy.de",
+      "lionpaper-istyle.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0032,
+     "high": 0.0076,
+     "sources": [
+      "joybuy.de",
+      "lionpaper-istyle.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "joybuy.de": "https://www.joybuy.de/blog/mechanical-pencil-leads-buyers-guide/E8wZqZPJ",
+    "lionpaper-istyle.com": "https://www.lionpaper-istyle.com/post/standard-vs-jumbo-pencils-comparison-guide"
+   }
+  },
+  "pepper": {
+   "phrase": "bell pepper",
+   "queries": [
+    "bell pepper dimensions length width height cm",
+    "bell pepper typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 3,
+   "extents": {
+    "h": {
+     "low": 0.454,
+     "high": 0.454,
+     "sources": [
+      "cucurbitbreeding.wordpress.ncsu.edu"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0523,
+     "high": 0.07,
+     "sources": [
+      "cucurbitbreeding.wordpress.ncsu.edu",
+      "researchgate.net"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0344,
+     "high": 0.07,
+     "sources": [
+      "cenresinjournals.com",
+      "cucurbitbreeding.wordpress.ncsu.edu",
+      "researchgate.net"
+     ],
+     "dropped": [
+      "pmc.ncbi.nlm.nih.gov"
+     ]
+    },
+    "c": {
+     "low": 0.11,
+     "high": 0.1553,
+     "sources": [
+      "cucurbitbreeding.wordpress.ncsu.edu",
+      "researchgate.net"
+     ],
+     "dropped": [
+      "assets.publishing.service.gov.uk",
+      "pmc.ncbi.nlm.nih.gov",
+      "unece.org"
+     ]
+    }
+   },
+   "source_urls": {
+    "cenresinjournals.com": "https://www.cenresinjournals.com/wp-content/uploads/2020/03/Page-101-109-704Agric.pdf",
+    "cucurbitbreeding.wordpress.ncsu.edu": "https://cucurbitbreeding.wordpress.ncsu.edu/2016/06/03/pepper-m-z/",
+    "researchgate.net": "https://www.researchgate.net/publication/311522578_Physical-mechanical_Estimation_of_Pepper_Capsicum_annuum_L_Fruit_Varieties"
+   }
+  },
+  "plate": {
+   "phrase": "dinner plate",
+   "queries": [
+    "dinner plate dimensions length width height cm",
+    "dinner plate height depth mm product dimensions",
+    "dinner plate product dimensions length width height inches",
+    "dinner plate typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 8,
+   "extents": {
+    "a": {
+     "low": 0.0201,
+     "high": 0.035,
+     "sources": [
+      "chefsdeal.com",
+      "restaurantsupply.com",
+      "tablewarewholesaleuae.com"
+     ],
+     "dropped": [
+      "cbhoreca.com"
+     ]
+    },
+    "b": {
+     "low": 0.1175,
+     "high": 0.2921,
+     "sources": [
+      "cbhoreca.com",
+      "ceramicsbulk.com",
+      "chefsdeal.com",
+      "forte.bunzl.com.au",
+      "hernest.com",
+      "portmeirion.com",
+      "restaurantsupply.com"
+     ],
+     "dropped": [
+      "tablewarewholesaleuae.com"
+     ]
+    },
+    "c": {
+     "low": 0.1175,
+     "high": 0.5,
+     "sources": [
+      "cbhoreca.com",
+      "chefsdeal.com",
+      "restaurantsupply.com",
+      "tablewarewholesaleuae.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.0201,
+     "high": 0.0254,
+     "sources": [
+      "chefsdeal.com",
+      "restaurantsupply.com"
+     ],
+     "dropped": [
+      "tablewarewholesaleuae.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "cbhoreca.com": "https://cbhoreca.com/restaurant-plate-sizes/",
+    "ceramicsbulk.com": "https://ceramicsbulk.com/what-is-the-standard-dinner-plate-size/",
+    "chefsdeal.com": "https://www.chefsdeal.com/p/china-plates/libbey-803122141000401",
+    "forte.bunzl.com.au": "https://forte.bunzl.com.au/determining-the-ideal-plate-size-for-your-dinner/",
+    "hernest.com": "https://m.hernest.com/blog-detail/how-big-is-a-dinner-plate-b-108.html",
+    "portmeirion.com": "https://www.portmeirion.com/stories/post/plate-size-guide",
+    "restaurantsupply.com": "https://www.restaurantsupply.com/products/libbey-701127191000583-8-1-4-inch-round-plate-high-rim-stoneware",
+    "tablewarewholesaleuae.com": "https://tablewarewholesaleuae.com/blog/standard-dinner-plate-size"
+   }
+  },
+  "plush": {
+   "phrase": "small plush toy",
+   "queries": [
+    "small plush toy dimensions length width height cm",
+    "small plush toy product dimensions length width height inches",
+    "small plush toy typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "h": {
+     "low": 0.23,
+     "high": 0.5,
+     "sources": [
+      "dandelionvine.com",
+      "delsney.com",
+      "kenwangtoys.com",
+      "vograce.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0444,
+     "high": 0.0575,
+     "sources": [
+      "kenwangtoys.com",
+      "vograce.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0444,
+     "high": 0.0575,
+     "sources": [
+      "kenwangtoys.com",
+      "vograce.com"
+     ],
+     "dropped": [
+      "snackplushies.com"
+     ]
+    },
+    "c": {
+     "low": 0.23,
+     "high": 0.5,
+     "sources": [
+      "dandelionvine.com",
+      "delsney.com",
+      "kenwangtoys.com",
+      "snackplushies.com",
+      "vograce.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "dandelionvine.com": "https://dandelionvine.com/blogs/news/plushie-size-guide",
+    "delsney.com": "https://delsney.com/custom-size-plush-manufacturer/plush-size-chart/",
+    "kenwangtoys.com": "https://kenwangtoys.com/plush-toy-size-selection-guide/",
+    "snackplushies.com": "https://www.snackplushies.com/blogs/the-snack-scoop/stuffed-animal-size-guide-what-12-inches-really-looks-like-with-real-examples",
+    "vograce.com": "https://vograce.com/blogs/news/plush-size-guide"
+   }
+  },
+  "pod": {
+   "phrase": "coffee pod k-cup",
+   "queries": [
+    "coffee pod k-cup typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 3,
+   "extents": {
+    "h": {
+     "low": 0.1829,
+     "high": 0.1829,
+     "sources": [
+      "martdiscover.com"
+     ],
+     "dropped": [
+      "batsam.lu"
+     ]
+    },
+    "a": {
+     "low": 0.221,
+     "high": 0.221,
+     "sources": [
+      "martdiscover.com"
+     ],
+     "dropped": [
+      "batsam.lu"
+     ]
+    },
+    "b": {
+     "low": 0.0335,
+     "high": 0.051,
+     "sources": [
+      "afpakmachine.com",
+      "batsam.lu"
+     ],
+     "dropped": [
+      "martdiscover.com"
+     ]
+    },
+    "c": {
+     "low": 0.3264,
+     "high": 0.3264,
+     "sources": [
+      "martdiscover.com"
+     ],
+     "dropped": [
+      "batsam.lu"
+     ]
+    }
+   },
+   "source_urls": {
+    "afpakmachine.com": "https://afpakmachine.com/empty-k-cups/",
+    "batsam.lu": "https://batsam.lu/en/library/articles/coffee-capsule-dimensions-size-guide-and-what-you-should-know",
+    "martdiscover.com": "https://martdiscover.com/product/keurig-k-compact-single-serve-k-cup-pod-coffee-maker-black-packaging-may-vary/"
+   }
+  },
+  "pot": {
+   "phrase": "cooking pot",
+   "queries": [
+    "cooking pot dimensions length width height cm",
+    "cooking pot product dimensions length width height inches",
+    "cooking pot typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 2,
+   "extents": {
+    "h": {
+     "low": 0.06,
+     "high": 0.18,
+     "sources": [
+      "gourmetific.com",
+      "pfannenprofis.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.2016,
+     "high": 0.28,
+     "sources": [
+      "gourmetific.com",
+      "pfannenprofis.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.28,
+     "high": 0.3024,
+     "sources": [
+      "gourmetific.com",
+      "pfannenprofis.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.3024,
+     "high": 0.38,
+     "sources": [
+      "gourmetific.com",
+      "pfannenprofis.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "gourmetific.com": "https://gourmetific.com/pages/size-capacity-guide",
+    "pfannenprofis.com": "https://www.pfannenprofis.com/en/pages/masse-und-groessen"
+   }
+  },
+  "remote": {
+   "phrase": "tv remote control",
+   "queries": [
+    "tv remote control dimensions length width height cm",
+    "tv remote control product dimensions length width height inches",
+    "tv remote control product dimensions length width thickness mm",
+    "tv remote control typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "a": {
+     "low": 0.02,
+     "high": 0.027,
+     "sources": [
+      "amazon",
+      "newegg.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.02,
+     "high": 0.047,
+     "sources": [
+      "amazon",
+      "remotecontrolcn.com"
+     ],
+     "dropped": [
+      "newegg.com"
+     ]
+    },
+    "c": {
+     "low": 0.17,
+     "high": 0.301,
+     "sources": [
+      "amazon",
+      "newegg.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.02,
+     "high": 0.027,
+     "sources": [
+      "amazon",
+      "newegg.com",
+      "store.directsupply.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/Universal-Control-Consumption-Operation-Multifunction/dp/B0GLHKRSRD",
+    "newegg.com": "https://www.newegg.com/p/1W7-00T2-003C0",
+    "remotecontrolcn.com": "https://remotecontrolcn.com/what-is-the-battery-number-of-the-tv-remote-control/",
+    "store.directsupply.com": "https://store.directsupply.com/Product/Family/continu-us-universal-big-button-remote-12708"
+   }
+  },
+  "scissors": {
+   "phrase": "scissors",
+   "queries": [
+    "scissors typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 5,
+   "extents": {
+    "c": {
+     "low": 0.087,
+     "high": 0.165,
+     "sources": [
+      "barberscissors.com.au",
+      "casrai.org",
+      "finescience.com",
+      "salonscissors.com.au",
+      "surgical-instruments.bbraun.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0045,
+     "high": 0.0045,
+     "sources": [
+      "casrai.org"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0554,
+     "high": 0.0554,
+     "sources": [
+      "casrai.org"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.0045,
+     "high": 0.0045,
+     "sources": [
+      "casrai.org"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "barberscissors.com.au": "https://www.barberscissors.com.au/shear-selection/barber-scissor-size-guide/",
+    "casrai.org": "https://casrai.org/guides/bandage-scissors-sizes",
+    "finescience.com": "https://finescience.com/standard-surgical-scissors-sharp-sharp/14002-12",
+    "salonscissors.com.au": "https://www.salonscissors.com.au/pages/size-guide/",
+    "surgical-instruments.bbraun.com": "https://surgical-instruments.bbraun.com/en-01/p/BC316R/surgical-scissors-straight-standard-blunt-blunt-165-mm-6-1-2"
+   }
+  },
+  "screwdriver": {
+   "phrase": "screwdriver",
+   "queries": [
+    "screwdriver dimensions length width height cm",
+    "screwdriver typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 3,
+   "extents": {
+    "b": {
+     "low": 0.0012,
+     "high": 0.002,
+     "sources": [
+      "diy.stackexchange.com",
+      "garagejournal.com"
+     ],
+     "dropped": [
+      "wikipedia.org"
+     ]
+    },
+    "c": {
+     "low": 0.762,
+     "high": 0.762,
+     "sources": [
+      "wikipedia.org"
+     ],
+     "dropped": [
+      "powertooljoy.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "diy.stackexchange.com": "https://diy.stackexchange.com/questions/48347/how-is-a-phillips-screwdriver-size-determined",
+    "garagejournal.com": "https://www.garagejournal.com/forum/threads/european-screwdriver-sizes.451428/",
+    "wikipedia.org": "https://en.wikipedia.org/wiki/List_of_screw_drives"
+   }
+  },
+  "shaker": {
+   "phrase": "salt shaker",
+   "queries": [
+    "salt shaker dimensions length width height cm",
+    "salt shaker typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 6,
+   "extents": {
+    "a": {
+     "low": 0.0404,
+     "high": 0.0925,
+     "sources": [
+      "amazon",
+      "dimensions.com",
+      "drinkstuff.com",
+      "intergastro.com",
+      "westmark.de",
+      "windepotstore.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0404,
+     "high": 0.0925,
+     "sources": [
+      "amazon",
+      "dimensions.com",
+      "drinkstuff.com",
+      "intergastro.com",
+      "westmark.de",
+      "windepotstore.com"
+     ],
+     "dropped": [
+      "shinelongstore.com"
+     ]
+    },
+    "c": {
+     "low": 0.065,
+     "high": 0.25,
+     "sources": [
+      "amazon",
+      "dimensions.com",
+      "drinkstuff.com",
+      "intergastro.com",
+      "westmark.de",
+      "windepotstore.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.065,
+     "high": 0.1778,
+     "sources": [
+      "amazon",
+      "dimensions.com",
+      "drinkstuff.com",
+      "intergastro.com",
+      "westmark.de",
+      "windepotstore.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/Piece-TrueCraftware-Tower-Pepper-Shakers/dp/B01M1LLT28",
+    "dimensions.com": "https://www.dimensions.com/element/ikea-plats-salt-pepper-shakers",
+    "drinkstuff.com": "https://www.drinkstuff.com/p/22814/salt-amp-pepper-shaker-with-multi-hole-top",
+    "intergastro.com": "https://www.intergastro.com/salt-shaker-300-ml-aluminium-67-mm-h-113-mm-976996",
+    "westmark.de": "https://www.westmark.de/en-us/salt-and-pepper-shaker-paris-standard-63062270",
+    "windepotstore.com": "https://www.windepotstore.com/salt-and-pepper-shakers-and-mills/"
+   }
+  },
+  "spatula": {
+   "phrase": "kitchen spatula",
+   "queries": [
+    "kitchen spatula dimensions length width height cm",
+    "kitchen spatula typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "a": {
+     "low": 0.0428,
+     "high": 0.09,
+     "sources": [
+      "joybuy.de",
+      "store.forneyonline.com"
+     ],
+     "dropped": [
+      "burkle-inc.com"
+     ]
+    },
+    "b": {
+     "low": 0.04,
+     "high": 0.09,
+     "sources": [
+      "americastestkitchen.com",
+      "joybuy.de",
+      "tenartis.com"
+     ],
+     "dropped": [
+      "burkle-inc.com",
+      "store.forneyonline.com"
+     ]
+    },
+    "c": {
+     "low": 0.1429,
+     "high": 0.4,
+     "sources": [
+      "americastestkitchen.com",
+      "joybuy.de",
+      "store.forneyonline.com",
+      "tenartis.com"
+     ],
+     "dropped": [
+      "burkle-inc.com"
+     ]
+    },
+    "h": {
+     "low": 0.0428,
+     "high": 0.0428,
+     "sources": [
+      "store.forneyonline.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "americastestkitchen.com": "https://www.americastestkitchen.com/equipment-reviews/2047-nonstick-safe-spatulas",
+    "joybuy.de": "https://m.joybuy.de/blog/spatula-buying-guide/TvK0tUNh",
+    "store.forneyonline.com": "https://store.forneyonline.com/spatula-4inch",
+    "tenartis.com": "https://www.tenartis.com/en/159-472-Professional-Kitchen-Spatula.html"
+   }
+  },
+  "spoon": {
+   "phrase": "tablespoon cutlery",
+   "queries": [
+    "tablespoon cutlery dimensions length width height cm",
+    "tablespoon cutlery typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.2,
+     "high": 0.2,
+     "sources": [
+      "mbpak.com",
+      "panabam.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.1937,
+     "high": 0.1937,
+     "sources": [
+      "anchenggy.com"
+     ],
+     "dropped": [
+      "mbpak.com"
+     ]
+    },
+    "c": {
+     "low": 0.127,
+     "high": 0.1937,
+     "sources": [
+      "anchenggy.com",
+      "innaturepack.com"
+     ],
+     "dropped": [
+      "mbpak.com"
+     ]
+    },
+    "a": {
+     "low": 0.1778,
+     "high": 0.1778,
+     "sources": [
+      "anchenggy.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "anchenggy.com": "https://www.anchenggy.com/blog/different-types-of-spoons-and-their-sizes.html",
+    "innaturepack.com": "https://www.innaturepack.com/sizes-of-spoons-a-comprehensive-guide-to-types-and-measurements/",
+    "mbpak.com": "https://www.mbpak.com/blog/types-of-spoons-and-their-sizes-a-practical-guide-for-food-service-operations",
+    "panabam.com": "https://www.panabam.com/spoon-sizes-chart/"
+   }
+  },
+  "stick": {
+   "phrase": "wooden craft stick",
+   "queries": [
+    "wooden craft stick dimensions length width height cm",
+    "wooden craft stick product dimensions length width height inches",
+    "wooden craft stick typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 5,
+   "extents": {
+    "h": {
+     "low": 0.03,
+     "high": 0.03,
+     "sources": [
+      "hrblymy.com"
+     ],
+     "dropped": [
+      "amazon",
+      "chinawood.com",
+      "onceinabluemoon-gifts.com"
+     ]
+    },
+    "b": {
+     "low": 0.0051,
+     "high": 0.01,
+     "sources": [
+      "amazon",
+      "chinawood.com",
+      "hrblymy.com",
+      "jaxbin.com"
+     ],
+     "dropped": [
+      "onceinabluemoon-gifts.com"
+     ]
+    },
+    "c": {
+     "low": 0.1001,
+     "high": 0.2,
+     "sources": [
+      "amazon",
+      "chinawood.com",
+      "hrblymy.com",
+      "jaxbin.com",
+      "onceinabluemoon-gifts.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.002,
+     "high": 0.0051,
+     "sources": [
+      "amazon",
+      "chinawood.com",
+      "hrblymy.com"
+     ],
+     "dropped": [
+      "onceinabluemoon-gifts.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/clp/B07MHKMFY9",
+    "chinawood.com": "https://m.chinawood.com/blog/A-Guide-to-Different-Sizes-of-Wooden-Popsicle-Sticks-and-Their-Perfect-Pairings_b10266",
+    "hrblymy.com": "https://en.hrblymy.com/wooden-popsicle-sticks-uses-sizes-and-how-to-choose-the-right-ones-for-crafts",
+    "jaxbin.com": "https://jaxbin.com/what-sizes-of-wooden-ice-cream-sticks-are-available-for-crafts/",
+    "onceinabluemoon-gifts.com": "https://www.onceinabluemoon-gifts.com/Sticks-Small-Wooden-Craft-Sticks-1-6-X-0-4-Inch-For/761439"
+   }
+  },
+  "straw": {
+   "phrase": "drinking straw",
+   "queries": [
+    "drinking straw dimensions length width height cm",
+    "drinking straw product dimensions length width height inches",
+    "drinking straw typical size specifications mm",
+    "standard drinking straw length mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 5,
+   "extents": {
+    "h": {
+     "low": 0.2159,
+     "high": 0.2159,
+     "sources": [
+      "millionpack.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.007,
+     "high": 0.007,
+     "sources": [
+      "millionpack.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.007,
+     "high": 0.0107,
+     "sources": [
+      "anchenggy.com",
+      "drinkingstraws.glass",
+      "millionpack.com",
+      "vavpaper.com",
+      "webstaurantstore.com"
+     ],
+     "dropped": [
+      "goodstartpackaging.com"
+     ]
+    },
+    "c": {
+     "low": 0.127,
+     "high": 0.21,
+     "sources": [
+      "anchenggy.com",
+      "millionpack.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "anchenggy.com": "https://www.anchenggy.com/blog/straw-size.html",
+    "drinkingstraws.glass": "https://drinkingstraws.glass/faqs/",
+    "millionpack.com": "https://millionpack.com/a-guide-to-drinking-straw-sizes/",
+    "vavpaper.com": "https://www.vavpaper.com/paper-straw-diameter-guide-6mm-8mm-10mm-12mm/",
+    "webstaurantstore.com": "https://www.webstaurantstore.com/guide/594/types-of-drinking-straws.html"
+   }
+  },
+  "strawberry": {
+   "phrase": "strawberry",
+   "queries": [
+    "strawberry typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 4,
+   "extents": {
+    "a": {
+     "low": 0.02,
+     "high": 0.02,
+     "sources": [
+      "sciencedirect.com"
+     ],
+     "dropped": [
+      "journals.ashs.org"
+     ]
+    },
+    "b": {
+     "low": 0.01,
+     "high": 0.035,
+     "sources": [
+      "egyberries.com",
+      "journals.ashs.org",
+      "pmc.ncbi.nlm.nih.gov",
+      "sciencedirect.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0285,
+     "high": 0.05,
+     "sources": [
+      "journals.ashs.org",
+      "sciencedirect.com"
+     ],
+     "dropped": [
+      "egyberries.com"
+     ]
+    },
+    "h": {
+     "low": 0.001,
+     "high": 0.001,
+     "sources": [
+      "journals.ashs.org"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "egyberries.com": "https://www.egyberries.com/frozen-strawberry-specification-checklist.html",
+    "journals.ashs.org": "https://journals.ashs.org/downloadpdf/view/journals/jashs/117/6/article-p946.pdf?pdfJsInlineViewToken=159673386&amp;inlineView=true",
+    "pmc.ncbi.nlm.nih.gov": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11822137/",
+    "sciencedirect.com": "https://www.sciencedirect.com/science/article/abs/pii/S1537511017304956"
+   }
+  },
+  "sweet": {
+   "phrase": "wrapped hard candy",
+   "queries": [
+    "wrapped hard candy typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 6,
+   "extents": {
+    "b": {
+     "low": 0.0245,
+     "high": 0.1397,
+     "sources": [
+      "ams.usda.gov",
+      "bsflexpack.com",
+      "dazzlerusa.com",
+      "ebay",
+      "yltpacking.com"
+     ],
+     "dropped": [
+      "sortecno.com"
+     ]
+    },
+    "c": {
+     "low": 0.1008,
+     "high": 0.2154,
+     "sources": [
+      "bsflexpack.com",
+      "ebay",
+      "encyclopedia.com",
+      "yltpacking.com"
+     ],
+     "dropped": [
+      "ams.usda.gov",
+      "dazzlerusa.com"
+     ]
+    },
+    "a": {
+     "low": 0.0127,
+     "high": 0.0635,
+     "sources": [
+      "ams.usda.gov",
+      "bsflexpack.com",
+      "ebay"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.127,
+     "high": 0.127,
+     "sources": [
+      "ebay"
+     ],
+     "dropped": [
+      "ams.usda.gov",
+      "bsflexpack.com",
+      "encyclopedia.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "ams.usda.gov": "https://www.ams.usda.gov/sites/default/files/media/CID%20Candy%20and%20Chocolate%20Confections.pdf",
+    "bsflexpack.com": "https://www.bsflexpack.com/candy-bag-sizes/",
+    "dazzlerusa.com": "https://www.dazzlerusa.com/pages/capabilities",
+    "ebay": "https://www.ebay.com/itm/920130556746",
+    "encyclopedia.com": "https://www.encyclopedia.com/manufacturing/news-wires-white-papers-and-books/candy-cane",
+    "yltpacking.com": "https://yltpacking.com/candy-packaging-materials-compared/"
+   }
+  },
+  "tape": {
+   "phrase": "masking tape roll",
+   "queries": [
+    "masking tape roll dimensions length width height cm",
+    "masking tape roll typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 4,
+   "extents": {
+    "b": {
+     "low": 0.024,
+     "high": 0.055,
+     "sources": [
+      "amazon",
+      "aramsco.com",
+      "hillas.com",
+      "news.airless-discounter.de"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.05,
+     "high": 0.072,
+     "sources": [
+      "aramsco.com",
+      "hillas.com",
+      "news.airless-discounter.de"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/HAND-Multi-purpose-Masking-Tape-Assorted/dp/B00GUIS7L0",
+    "aramsco.com": "https://www.aramsco.com/shurtape-cp66-tan-masking-tape-3-x-60-yards-16-rolls-per-case.html",
+    "hillas.com": "https://www.hillas.com/Categories/Industrial-Masking-Tapes/",
+    "news.airless-discounter.de": "https://news.airless-discounter.de/masking-tapes-and-films-how-to-judge-quality-and-work-out-quantities/"
+   }
+  },
+  "tin": {
+   "phrase": "tin can container",
+   "queries": [
+    "tin can container typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 6,
+   "extents": {
+    "a": {
+     "low": 0.045,
+     "high": 0.1245,
+     "sources": [
+      "dimensioncan.com",
+      "hildering.com",
+      "tinmood.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.06,
+     "high": 0.1245,
+     "sources": [
+      "dimensioncan.com",
+      "dolypack.com",
+      "hildering.com",
+      "levapack.com",
+      "shopenasupply.com",
+      "tinmood.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.1031,
+     "high": 0.3956,
+     "sources": [
+      "dimensioncan.com",
+      "hildering.com",
+      "levapack.com",
+      "shopenasupply.com",
+      "tinmood.com"
+     ],
+     "dropped": [
+      "tinboxkaisi.com"
+     ]
+    },
+    "h": {
+     "low": 0.045,
+     "high": 0.198,
+     "sources": [
+      "dimensioncan.com",
+      "hildering.com",
+      "tinmood.com"
+     ],
+     "dropped": [
+      "tinboxkaisi.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "dimensioncan.com": "https://dimensioncan.com/coffee-can-dimensions/",
+    "dolypack.com": "https://dolypack.com/wholesale-tin-containers-guide/",
+    "hildering.com": "https://www.hildering.com/cms/en/tincan-packaging-and-drums/cylindrical-paint-cans",
+    "levapack.com": "https://www.levapack.com/complete-food-can-sizes-chart/",
+    "shopenasupply.com": "https://shopenasupply.com/pages/can-conversion-chart-size-info",
+    "tinmood.com": "https://tinmood.com/standard-tin-box-sizes-and-dimensions-b2b-sizing-guide/"
+   }
+  },
+  "tomato": {
+   "phrase": "tomato",
+   "queries": [
+    "tomato typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 2,
+   "extents": {
+    "a": {
+     "low": 0.047,
+     "high": 0.07,
+     "sources": [
+      "researchgate.net",
+      "tandg.global"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.047,
+     "high": 0.07,
+     "sources": [
+      "researchgate.net",
+      "tandg.global"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.047,
+     "high": 0.07,
+     "sources": [
+      "researchgate.net",
+      "tandg.global"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "researchgate.net": "https://www.researchgate.net/figure/Tomato-fruit-size-mass-and-diameter-adapted-from-UPOV-guidelines-2001-and-Costa-and_tbl4_269186723",
+    "tandg.global": "https://tandg.global/wp-content/uploads/2016/09/Tomatoes1.pdf"
+   }
+  },
+  "tongs": {
+   "phrase": "kitchen tongs",
+   "queries": [
+    "kitchen tongs typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 5,
+   "extents": {
+    "c": {
+     "low": 0.12,
+     "high": 0.307,
+     "sources": [
+      "amazon",
+      "chefequipment.com",
+      "homegarden.dhgate.com",
+      "joybuy.de",
+      "webstaurantstore.com"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.2413,
+     "high": 0.2413,
+     "sources": [
+      "chefequipment.com"
+     ],
+     "dropped": [
+      "joybuy.de"
+     ]
+    },
+    "b": {
+     "low": 0.019,
+     "high": 0.035,
+     "sources": [
+      "homegarden.dhgate.com",
+      "joybuy.de"
+     ],
+     "dropped": [
+      "chefequipment.com"
+     ]
+    }
+   },
+   "source_urls": {
+    "amazon": "https://us.amazon.com/Best-Sellers-Cooking-Tongs/zgbs/kitchen/289772",
+    "chefequipment.com": "https://chefequipment.com/collections/kitchen-tongs",
+    "homegarden.dhgate.com": "https://homegarden.dhgate.com/short-kitchen-tongs-how-to-pick-the-right-size-and-material-for-your-tasks/",
+    "joybuy.de": "https://www.joybuy.de/blog/kitchen-tongs-and-clamps/Hrvz3hXW",
+    "webstaurantstore.com": "https://www.webstaurantstore.com/guide/986/types-of-tongs.html"
+   }
+  },
+  "toothbrush": {
+   "phrase": "toothbrush",
+   "queries": [
+    "adult manual toothbrush overall length handle width thickness cm",
+    "toothbrush dimensions length width height cm",
+    "toothbrush product dimensions length width height inches",
+    "toothbrush typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "c": {
+     "low": 0.0105,
+     "high": 0.0254,
+     "sources": [
+      "cherryhilldentistryllc.com",
+      "dentist.com.tr",
+      "impactfactor.org",
+      "researchgate.net"
+     ],
+     "dropped": []
+    },
+    "a": {
+     "low": 0.0103,
+     "high": 0.012,
+     "sources": [
+      "dentist.com.tr",
+      "impactfactor.org"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.012,
+     "high": 0.0254,
+     "sources": [
+      "dentist.com.tr",
+      "impactfactor.org"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "cherryhilldentistryllc.com": "https://cherryhilldentistryllc.com/shapes-sizes-and-stiffness-how-to-choose-a-toothbrush-and-toothpaste-that-s-right-for-you/",
+    "dentist.com.tr": "https://www.dentist.com.tr/en/health-corner/oral-and-dental-health/how-should-a-toothbrush-be",
+    "impactfactor.org": "https://impactfactor.org/PDF/IJDDT/16/IJDDT,Vol16,Issue52s,Article112.pdf",
+    "researchgate.net": "https://www.researchgate.net/figure/Specifications-of-toothbrushes-used-according-to-manufacturers-information_tbl1_370842701"
+   }
+  },
+  "toy": {
+   "phrase": "small plastic toy figure",
+   "queries": [
+    "rubber duck bath toy dimensions length width height cm",
+    "rubber duck bath toy typical size specifications mm",
+    "small plastic toy figure product dimensions length width height inches"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "h": {
+     "low": 0.0489,
+     "high": 0.0635,
+     "sources": [
+      "amazon",
+      "ebay",
+      "target.com"
+     ],
+     "dropped": [
+      "etsy.com",
+      "figureland.co.uk",
+      "walmart"
+     ]
+    },
+    "a": {
+     "low": 0.0201,
+     "high": 0.0762,
+     "sources": [
+      "amazon",
+      "ebay",
+      "target.com",
+      "walmart"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0489,
+     "high": 0.1001,
+     "sources": [
+      "amazon",
+      "ebay",
+      "target.com",
+      "walmart"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.0546,
+     "high": 0.1501,
+     "sources": [
+      "amazon",
+      "ebay",
+      "target.com",
+      "walmart"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/tiny-people-figures/s?k=tiny+people+figures",
+    "ebay": "https://www.ebay.com/itm/227465844790",
+    "target.com": "https://www.target.com/p/syncfun-69pcs-small-animal-figures-assorted-mini-plastic-animal-toy-realistic-tiny-animals-for-sensory-bin-christmas-birthday-gifts-toddler-kids/-/A-91833560",
+    "walmart": "https://www.walmart.com/c/kp/toy-people"
+   }
+  },
+  "tray": {
+   "phrase": "serving tray",
+   "queries": [
+    "serving tray dimensions length width height cm",
+    "serving tray product dimensions length width height inches",
+    "serving tray typical size specifications mm"
+   ],
+   "confidence": "ok",
+   "n_sources": 4,
+   "extents": {
+    "a": {
+     "low": 0.0254,
+     "high": 0.0508,
+     "sources": [
+      "amazon",
+      "homedepot.com",
+      "joybuy.fr"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.3048,
+     "high": 0.4034,
+     "sources": [
+      "amazon",
+      "homedepot.com",
+      "joybuy.fr",
+      "nblinhua.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.32,
+     "high": 0.527,
+     "sources": [
+      "amazon",
+      "homedepot.com",
+      "joybuy.fr",
+      "nblinhua.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.0254,
+     "high": 0.06,
+     "sources": [
+      "amazon",
+      "homedepot.com",
+      "joybuy.fr",
+      "nblinhua.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "amazon": "https://www.amazon.com/Melamine-Serving-Tray-Shatter-Proof-Chip-Resistant/dp/B07J1QSZ3V",
+    "homedepot.com": "https://www.homedepot.com/p/Elama-Acacia-Wood-17-75-in-x-12-In-x-2-in-Rectangle-Serving-Tray-985122158M/336161789",
+    "joybuy.fr": "https://www.joybuy.fr/blog/serving-trays/SlsWMypL",
+    "nblinhua.com": "https://www.nblinhua.com/news/industry-news/food-tray-dimensions-standard-sizes-depth-tolerance-and-fit-explained.html"
+   }
+  },
+  "wrench": {
+   "phrase": "combination wrench",
+   "queries": [
+    "combination wrench dimensions length width height cm",
+    "combination wrench typical size specifications mm"
+   ],
+   "confidence": "low_confidence",
+   "n_sources": 1,
+   "extents": {
+    "a": {
+     "low": 0.0102,
+     "high": 0.0102,
+     "sources": [
+      "hartmannvariety.com"
+     ],
+     "dropped": []
+    },
+    "b": {
+     "low": 0.0533,
+     "high": 0.0533,
+     "sources": [
+      "hartmannvariety.com"
+     ],
+     "dropped": []
+    },
+    "c": {
+     "low": 0.287,
+     "high": 0.287,
+     "sources": [
+      "hartmannvariety.com"
+     ],
+     "dropped": []
+    },
+    "h": {
+     "low": 0.0102,
+     "high": 0.0102,
+     "sources": [
+      "hartmannvariety.com"
+     ],
+     "dropped": []
+    }
+   },
+   "source_urls": {
+    "hartmannvariety.com": "https://hartmannvariety.com/categories/automotive/wrenches/combination-wrenches/metric-sizes.html"
+   }
+  }
+ },
+ "object_status": {
+  "animal": "supported",
+  "apple": "supported",
+  "ball": "supported",
+  "banana": "supported",
+  "band": "supported",
+  "bar": "object_too_wide_for_gripper",
+  "basket": "object_too_wide_for_gripper",
+  "bin": "object_too_wide_for_gripper",
+  "block": "supported",
+  "book": "object_too_wide_for_gripper",
+  "bottle": "supported",
+  "bowl": "supported",
+  "box": "object_too_wide_for_gripper",
+  "brush": "supported",
+  "calculator": "supported",
+  "can": "supported",
+  "candy": "object_too_wide_for_gripper",
+  "car": "object_too_wide_for_gripper",
+  "carrot": "supported",
+  "case": "supported",
+  "cellar": "supported",
+  "chip": "supported",
+  "chopstick": "no_reference",
+  "container": "object_too_wide_for_gripper",
+  "cube": "supported",
+  "cup": "supported",
+  "dish": "object_too_wide_for_gripper",
+  "doll": "object_too_wide_for_gripper",
+  "duck": "supported",
+  "egg": "supported",
+  "flask": "supported",
+  "fork": "supported",
+  "glass": "supported",
+  "glasses": "supported",
+  "glue": "supported",
+  "gluestick": "supported",
+  "hanger": "object_too_wide_for_gripper",
+  "jar": "supported",
+  "jug": "supported",
+  "kettle": "object_too_wide_for_gripper",
+  "knife": "object_too_wide_for_gripper",
+  "ladle": "supported",
+  "lemon": "supported",
+  "lid": "supported",
+  "lunchbox": "object_too_wide_for_gripper",
+  "marker": "object_too_wide_for_gripper",
+  "mat": "object_too_wide_for_gripper",
+  "mug": "object_too_wide_for_gripper",
+  "orange": "supported",
+  "pan": "object_too_wide_for_gripper",
+  "pen": "supported",
+  "pencil": "supported",
+  "pepper": "supported",
+  "plate": "object_too_wide_for_gripper",
+  "plush": "supported",
+  "pod": "supported",
+  "pot": "object_too_wide_for_gripper",
+  "remote": "supported",
+  "scissors": "supported",
+  "screwdriver": "supported",
+  "shaker": "supported",
+  "spatula": "supported",
+  "spoon": "object_too_wide_for_gripper",
+  "stick": "supported",
+  "straw": "supported",
+  "strawberry": "supported",
+  "sweet": "supported",
+  "tape": "supported",
+  "tin": "supported",
+  "tomato": "supported",
+  "tongs": "supported",
+  "toothbrush": "supported",
+  "toy": "supported",
+  "wrench": "supported"
+ }
+}

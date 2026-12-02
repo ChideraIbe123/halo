@@ -156,3 +156,13 @@ Short dated entries: the decision, the reason, what was considered and rejected.
 - Base Gemma's 20 pilot outputs are scored on stages 1 and 2 before anything else is built. If base Gemma already
   passes most of stage 2, fine-tuning has little to add and the tasks must get harder.
 - The inference script is drafted and waits for the participant's go.
+
+## 2026-12-01. Checker pool quality rules
+
+- Each name needs at least three independent sources (web domains). The reference is a range, not a value.
+  Outliers are dropped. A name with fewer than three sources, or fewer than two for any of its three dimensions,
+  is `low_confidence` and is excluded from the headline number.
+- The participant reviews `scenespec/data/sizes_v1_review.csv` by hand. Their corrections become the reference.
+  Until then `sizes_v1` is a draft and no result depends on it.
+- The circularity rule stays as it is. Where it removes a name's teacher sources, that is reported, not relaxed.
+- Scope of the scrape: names with 10 or more labels, not all 276.

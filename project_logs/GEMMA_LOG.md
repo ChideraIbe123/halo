@@ -50,7 +50,7 @@ None yet.
   `transformers` (`AutoModelForImageTextToText`, `attn_implementation="sdpa"`, `enable_thinking=False`).
 - Hardware: one H200 on Modal. The 26B model loads on one H200: 51.6 GB after load, 52.9 GB peak allocated.
 - Load time 38.6 s from the volume. Generation 244.7 s for 20 prompts x (1 greedy + 5 samples), 14,236 new
-  tokens. Prompts are about 430 to 440 tokens.
+  tokens. Prompts are 455 to 461 tokens.
 - Sampling: temperature 0.8, top_p 0.95, 256 new tokens, seed 0. Dataset: `pilot_v0`. Prompt: `scenespec/prompt.py`.
 - Cost: about 0.40 dollars (estimate). Details in MODAL_LOG.md.
 

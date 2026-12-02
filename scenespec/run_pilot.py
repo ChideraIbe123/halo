@@ -16,7 +16,7 @@ from pathlib import Path
 from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
 
 from scenespec.checker import check_output
-from scenespec.geometry import Contract, unsupported_reason
+from scenespec.geometry import Contract, is_headline, unsupported_reason
 from scenespec.lookup import lookup_spec
 from scenespec.spec import SpecError, parse_spec
 from scenespec.tasks.parse import parse
@@ -71,7 +71,7 @@ def main():
         for line in f:
             task = json.loads(line)
             contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
-            row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=parse(task["text"]).reason or unsupported_reason(contract, sizes))
+            row = dict(id=task["id"], bucket=task["bucket"], group=HEADLINE[task["bucket"]], text=task["text"], unsupported=parse(task["text"]).reason or unsupported_reason(contract, sizes), headline=is_headline(contract, sizes))
             if row["unsupported"] is None:
                 if args.method == "template":
                     candidates = [template_spec(task["text"])]
@@ -95,6 +95,7 @@ def main():
     summary = dict(method=args.method, tasks=len(results), unsupported=dict(collections.Counter(r["unsupported"] for r in results if r["unsupported"])), scored=len(scored),
                    stage3_ran=sim is not None, stage3_note=stage3_note if sim is None or args.bootstrap_mujoco else "local mujoco", **{k: count(k, scored) for k in ("stage1", "stage2", "stage3", "passed")},
                    by_group={g: dict(scored=len(rows), stage2=count("stage2", rows), passed=count("passed", rows)) for g, rows in sorted(groups.items())},
+                   headline={g: dict(scored=sum(r["headline"] for r in rows), passed=sum(r["headline"] and r["passed"] is True for r in rows)) for g, rows in sorted(groups.items())},
                    stage2_checks={name: dict(collections.Counter(str(r["checks"].get(name)) for r in scored if name in r["checks"]))
                                   for name in ("kind_matches_relation", "graspable_width", "object_fits_target", "not_in_goal_at_start", "object_size_plausible", "target_size_plausible")})
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

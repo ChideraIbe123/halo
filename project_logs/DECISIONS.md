@@ -249,3 +249,39 @@ Short dated entries: the decision, the reason, what was considered and rejected.
 - Limits: 60 s per download. Total size 67 MB, so the bootstrap stays within seconds of the eval's few minutes.
 - Not decided: the repo name, and whether the mirror sits in the dataset repo or a separate one. Nothing is
   uploaded until the participant says so.
+
+## 2026-12-01. Reviewed size references replace the scraped ones
+
+- `scenespec/data/sizes_v1_review.csv` now holds the participant's review (the file they supplied replaced the
+  draft; the scraped columns are unchanged). The reference is the `corr_*` columns, frozen by
+  `python -m scenespec.sizes.freeze_review` into `scenespec/data/sizes_v1_reviewed.json`.
+- Provenance, to be stated wherever the references are described: the ranges were reviewed by the participant
+  with Claude's help from general knowledge of object sizes, with the scraped sources kept alongside. They are
+  not measured. The draft dataset card `scenespec/dataset_card.md` says the same.
+- Rules: `corr_gripper_rule` decides support (`excluded` means unsupported in v0; blank means target only).
+  `corr_confidence` low keeps a task out of the headline number; it is still scored.
+- 78 names: 54 supported as objects, 16 too wide for the gripper, 4 excluded (lid, chip, band, stick), 4 target
+  only. Confidence: 35 high, 26 medium, 17 low. The review marked the scraped reading usable for 29 names and
+  changed the gripper rule for 14.
+- Our own rule, not the participant's: how a name's ranges become a target's `half_m` and `height_m`. The height
+  range says which extents are horizontal. If it is nearer the largest extent, the thing stands tall and its
+  footprint is smallest x middle; otherwise middle x largest. `half_m` runs from half the smaller footprint
+  extent's low end to half the larger one's high end.
+- The pilot references `sizes_pilot_v0.json` and the machine-read `sizes_v1.json` are superseded and no longer
+  used for scoring.
+
+## 2026-12-01. What spec v0 cannot write, reported without loosening any reference
+
+- No supported task is strictly impossible at stage 2: for every task some spec inside the spec's bounds passes,
+  because each reference range overlaps the bounds. The search is a grid over sizes, poses and target sizes
+  (`scenespec/tasks/apply_references.py`). Stages 3 and 4 may still rule tasks out.
+- What is lost is the large or thin end of some ranges. A model must write the small end to pass:
+  - Targets whose real half-width goes past the 0.15 m cap (supported labels using them): box 312, pot 230,
+    tray 191, basket 68, pan 62, bin 36, mat 23, crate 23, dish 20, bucket 10, board 7.
+  - Objects whose real length goes past 0.30 m: spatula 33, ladle 14. Hanger (14 labels) is already out as too
+    wide for the gripper.
+  - Objects at the 5 mm minimum: fork 66, straw 46, chopstick 11. Whether the gripper can pick them is a stage 4
+    question.
+  - Ball, 89 supported labels: written as a cube, since v0 has no sphere.
+- These stay in scope and are listed as limitations. Decision for the participant: whether ball should wait for
+  a sphere shape.

@@ -320,3 +320,45 @@ scenespec/data/size_queries_v1.json --tasks scenespec/data/droid_tasks_v0.jsonl 
   GEMMA_LOG.md and MODAL_LOG.md.
 - Go signal "the 26B model loads on one H200": met for inference (52.9 GB) and for LoRA training (55.9 GB).
 - `scenespec/data/test_v0.jsonl` frozen: 300 tasks. See DECISIONS.md.
+
+## 2026-12-01. Rescore against the reviewed references, gripper rule on the full split (no API calls, free)
+
+Full split (`python -m scenespec.tasks.apply_references`, output `scenespec/data/tasks_v1.jsonl` and
+`tasks_v1_summary.json`), 4,411 in-scope labels:
+
+| Status | Labels |
+|---|---|
+| supported | 3,353 (2,758 headline) |
+| no object size reference | 593 |
+| object too wide for the gripper | 236 |
+| no target size reference | 174 |
+| object excluded by the review | 55 |
+
+- Train bucket: 2,093 supported (1,948 headline), 41 object names.
+- Frozen test set: 190 of 300 supported: unseen object 59 (43 headline), unseen pair 81 (74), seen object 50 (42).
+  65 test tasks lack an object reference (40 names) and 13 a target reference (11 names).
+- Eval-bucket labels outside the test set that are supported: 847 (489 unseen object, 214 unseen pair, 144 seen).
+
+Pilot, 16 scored tasks (4 unsupported: book too wide, stick excluded, platform has no reference, lid). Stage 3
+ran on everything that passed stage 2 and all of it passed, so one column:
+
+| Method | Passed of 16 | Seen object | Unseen object | Unseen pair | Headline only (of 12) |
+|---|---|---|---|---|---|
+| Template | 5 | 2 of 6 | 2 of 6 | 1 of 4 | 4 |
+| Training-set lookup | 11 | 6 of 6 | 2 of 6 | 3 of 4 | 9 |
+| Base Gemma, one try | 7 | 1 of 6 | 4 of 6 | 2 of 4 | 4 |
+| Base Gemma, best of 5 | 9 | 3 of 6 | 4 of 6 | 2 of 4 | 5 |
+| `gpt-6.2-sol`, one try | 12 | 4 of 6 | 5 of 6 | 3 of 4 | 8 |
+| `gpt-6.2-sol`, best of 5 | 13 | 4 of 6 | 5 of 6 | 4 of 4 | 9 |
+| `gpt-6.2-astra`, one try | 12 | 4 of 6 | 5 of 6 | 3 of 4 | 9 |
+| `gpt-6.2-astra`, best of 5 | 12 | 4 of 6 | 5 of 6 | 3 of 4 | 9 |
+
+- Results: `scenespec/results/pilot_v1refs_*.json`. Base Gemma stage 1: 15 of 16; all others 16.
+- The teachers are level with each other; sol stays the teacher because it costs a quarter as much.
+- Base Gemma moved from 2 to 7 on one try. The earlier score was held down by narrow references.
+- The training-set lookup is 6 of 6 on seen objects and 2 of 6 on unseen objects. It also passes 3 of 4 unseen
+  pairs, so a pair of known names is not hard for a lookup.
+- The margin fine-tuning has to show is on unseen objects, where base Gemma is at 4 of 6 and the teacher at 5 of
+  6. That is one task on a sample of six. The pilot is too small to say whether there is room.
+- The 200 training tasks re-verified against the reviewed references (`scenespec/data/sft_smoke_v1*`): 751 of
+  1,000 answers pass stages 1 to 3 and 163 of 200 tasks keep one. All ten object names now keep rows.

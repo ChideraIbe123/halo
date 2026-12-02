@@ -1,0 +1,568 @@
+{
+ "references": "sizes_v1_reviewed",
+ "labels": 4411,
+ "by_status": {
+  "supported": 3353,
+  "no_object_size_reference": 593,
+  "object_too_wide_for_gripper": 236,
+  "no_target_size_reference": 174,
+  "object_excluded_by_review": 55
+ },
+ "supported": 3353,
+ "supported_headline": 2758,
+ "by_bucket": {
+  "eval_seen": {
+   "labels": 267,
+   "supported": 194,
+   "headline": 176
+  },
+  "eval_unseen_object": {
+   "labels": 780,
+   "supported": 548,
+   "headline": 175
+  },
+  "eval_unseen_pair": {
+   "labels": 310,
+   "supported": 295,
+   "headline": 282
+  },
+  "eval_unseen_target": {
+   "labels": 100,
+   "supported": 74,
+   "headline": 46
+  },
+  "excluded_mentions_held_out": {
+   "labels": 191,
+   "supported": 149,
+   "headline": 131
+  },
+  "train": {
+   "labels": 2763,
+   "supported": 2093,
+   "headline": 1948
+  }
+ },
+ "test_set": {
+  "tasks": 300,
+  "by_status": {
+   "supported": 190,
+   "no_object_size_reference": 65,
+   "object_too_wide_for_gripper": 21,
+   "no_target_size_reference": 13,
+   "object_excluded_by_review": 11
+  },
+  "by_bucket": {
+   "eval_seen": {
+    "tasks": 80,
+    "supported": 50,
+    "headline": 42
+   },
+   "eval_unseen_object": {
+    "tasks": 130,
+    "supported": 59,
+    "headline": 43
+   },
+   "eval_unseen_pair": {
+    "tasks": 90,
+    "supported": 81,
+    "headline": 74
+   }
+  }
+ },
+ "impossible_in_spec": {
+  "labels": 0,
+  "by_blocker": {},
+  "by_object_target_relation": {}
+ },
+ "supported_object_names": 54,
+ "no_reference_object_labels": {
+  "ring": 86,
+  "cylinder": 18,
+  "fruit": 17,
+  "pack": 12,
+  "tool": 11,
+  "square": 10,
+  "pineapple": 8,
+  "package": 8,
+  "pouch": 8,
+  "corn": 7,
+  "tube": 7,
+  "disc": 7,
+  "charger": 7,
+  "bear": 7,
+  "teddy": 7
+ },
+ "no_reference_target_labels": {
+  "lid": 15,
+  "pack": 7,
+  "canister": 7,
+  "scale": 5,
+  "coffeemaker": 5,
+  "coaster": 5,
+  "sorter": 4,
+  "vase": 4,
+  "cylinder": 4,
+  "rod": 4,
+  "vessel": 4,
+  "pallet": 3,
+  "first": 3,
+  "organizer": 3,
+  "placemat": 3
+ },
+ "ranges_outside_spec_v0": {
+  "box": {
+   "object": [
+    "lengths up to 0.4 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.2 m exceed the 0.15 m maximum"
+   ]
+  },
+  "pot": {
+   "object": [
+    "lengths up to 0.4 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.2 m exceed the 0.15 m maximum"
+   ]
+  },
+  "basket": {
+   "object": [
+    "lengths up to 0.4 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.2 m exceed the 0.15 m maximum"
+   ]
+  },
+  "pan": {
+   "object": [
+    "lengths up to 0.5 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.25 m exceed the 0.15 m maximum"
+   ]
+  },
+  "fork": {
+   "object": [
+    "thickness from 0.005 m sits at or under the 0.005 m minimum"
+   ],
+   "target": [
+    "half-widths from 0.01 m are under the 0.03 m minimum"
+   ]
+  },
+  "bin": {
+   "object": [
+    "lengths up to 0.4 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.2 m exceed the 0.15 m maximum"
+   ]
+  },
+  "straw": {
+   "object": [
+    "thickness from 0.005 m sits at or under the 0.005 m minimum"
+   ],
+   "target": [
+    "half-widths from 0.0025 m are under the 0.03 m minimum"
+   ]
+  },
+  "mat": {
+   "object": [
+    "lengths up to 0.5 m exceed the 0.3 m maximum",
+    "thickness from 0.001 m sits at or under the 0.005 m minimum"
+   ],
+   "target": [
+    "half-widths up to 0.25 m exceed the 0.15 m maximum"
+   ]
+  },
+  "spatula": {
+   "object": [
+    "lengths up to 0.36 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.18 m exceed the 0.15 m maximum",
+    "half-widths from 0.02 m are under the 0.03 m minimum"
+   ]
+  },
+  "dish": {
+   "object": [
+    "lengths up to 0.33 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.165 m exceed the 0.15 m maximum"
+   ]
+  },
+  "knife": {
+   "object": [
+    "lengths up to 0.33 m exceed the 0.3 m maximum",
+    "thickness from 0.005 m sits at or under the 0.005 m minimum"
+   ],
+   "target": [
+    "half-widths up to 0.165 m exceed the 0.15 m maximum",
+    "half-widths from 0.0075 m are under the 0.03 m minimum"
+   ]
+  },
+  "wrench": {
+   "object": [
+    "thickness from 0.005 m sits at or under the 0.005 m minimum"
+   ],
+   "target": [
+    "half-widths from 0.01 m are under the 0.03 m minimum"
+   ]
+  },
+  "doll": {
+   "object": [
+    "lengths up to 0.32 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.16 m exceed the 0.15 m maximum",
+    "half-widths from 0.02 m are under the 0.03 m minimum"
+   ]
+  },
+  "hanger": {
+   "object": [
+    "every real length (0.36 to 0.46 m) is over the 0.3 m maximum",
+    "thickness from 0.004 m sits at or under the 0.005 m minimum"
+   ],
+   "target": [
+    "half-widths up to 0.23 m exceed the 0.15 m maximum"
+   ]
+  },
+  "ladle": {
+   "object": [
+    "lengths up to 0.36 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.18 m exceed the 0.15 m maximum"
+   ]
+  },
+  "chopstick": {
+   "object": [
+    "thickness from 0.005 m sits at or under the 0.005 m minimum"
+   ],
+   "target": [
+    "half-widths from 0.0025 m are under the 0.03 m minimum"
+   ]
+  },
+  "tongs": {
+   "object": [
+    "lengths up to 0.32 m exceed the 0.3 m maximum"
+   ],
+   "target": [
+    "half-widths up to 0.16 m exceed the 0.15 m maximum",
+    "half-widths from 0.0125 m are under the 0.03 m minimum"
+   ]
+  },
+  "cup": {
+   "target": [
+    "half-widths from 0.0275 m are under the 0.03 m minimum"
+   ]
+  },
+  "marker": {
+   "target": [
+    "half-widths from 0.005 m are under the 0.03 m minimum"
+   ]
+  },
+  "block": {
+   "target": [
+    "half-widths from 0.0125 m are under the 0.03 m minimum"
+   ]
+  },
+  "toy": {
+   "target": [
+    "half-widths from 0.015 m are under the 0.03 m minimum"
+   ]
+  },
+  "bottle": {
+   "target": [
+    "half-widths from 0.015 m are under the 0.03 m minimum"
+   ]
+  },
+  "pen": {
+   "target": [
+    "half-widths from 0.0035 m are under the 0.03 m minimum"
+   ]
+  },
+  "spoon": {
+   "target": [
+    "half-widths from 0.0125 m are under the 0.03 m minimum"
+   ]
+  },
+  "tray": {
+   "target": [
+    "half-widths up to 0.25 m exceed the 0.15 m maximum"
+   ]
+  },
+  "can": {
+   "target": [
+    "half-widths from 0.0175 m are under the 0.03 m minimum"
+   ]
+  },
+  "ball": {
+   "target": [
+    "half-widths from 0.0175 m are under the 0.03 m minimum"
+   ]
+  },
+  "cube": {
+   "target": [
+    "half-widths from 0.01 m are under the 0.03 m minimum"
+   ]
+  },
+  "tape": {
+   "target": [
+    "half-widths from 0.02 m are under the 0.03 m minimum"
+   ]
+  },
+  "jar": {
+   "target": [
+    "half-widths from 0.025 m are under the 0.03 m minimum"
+   ]
+  },
+  "remote": {
+   "target": [
+    "half-widths from 0.0175 m are under the 0.03 m minimum"
+   ]
+  },
+  "crate": {
+   "target": [
+    "half-widths up to 0.225 m exceed the 0.15 m maximum"
+   ]
+  },
+  "shaker": {
+   "target": [
+    "half-widths from 0.0175 m are under the 0.03 m minimum"
+   ]
+  },
+  "gluestick": {
+   "target": [
+    "half-widths from 0.007 m are under the 0.03 m minimum"
+   ]
+  },
+  "case": {
+   "target": [
+    "half-widths from 0.02 m are under the 0.03 m minimum"
+   ]
+  },
+  "banana": {
+   "target": [
+    "half-widths from 0.015 m are under the 0.03 m minimum"
+   ]
+  },
+  "screwdriver": {
+   "target": [
+    "half-widths from 0.01 m are under the 0.03 m minimum"
+   ]
+  },
+  "bar": {
+   "target": [
+    "half-widths from 0.0125 m are under the 0.03 m minimum"
+   ]
+  },
+  "board": {
+   "target": [
+    "half-widths up to 0.23 m exceed the 0.15 m maximum"
+   ]
+  },
+  "pepper": {
+   "target": [
+    "half-widths from 0.0175 m are under the 0.03 m minimum"
+   ]
+  },
+  "brush": {
+   "target": [
+    "half-widths from 0.0125 m are under the 0.03 m minimum"
+   ]
+  },
+  "egg": {
+   "target": [
+    "half-widths from 0.02 m are under the 0.03 m minimum"
+   ]
+  },
+  "pod": {
+   "target": [
+    "half-widths from 0.0165 m are under the 0.03 m minimum"
+   ]
+  },
+  "pencil": {
+   "target": [
+    "half-widths from 0.003 m are under the 0.03 m minimum"
+   ]
+  },
+  "car": {
+   "target": [
+    "half-widths from 0.014 m are under the 0.03 m minimum"
+   ]
+  },
+  "duck": {
+   "target": [
+    "half-widths from 0.02 m are under the 0.03 m minimum"
+   ]
+  },
+  "scissors": {
+   "target": [
+    "half-widths from 0.025 m are under the 0.03 m minimum"
+   ]
+  },
+  "orange": {
+   "target": [
+    "half-widths from 0.0275 m are under the 0.03 m minimum"
+   ]
+  },
+  "animal": {
+   "target": [
+    "half-widths from 0.015 m are under the 0.03 m minimum"
+   ]
+  },
+  "cellar": {
+   "target": [
+    "half-widths from 0.015 m are under the 0.03 m minimum"
+   ]
+  },
+  "carrot": {
+   "target": [
+    "half-widths from 0.009 m are under the 0.03 m minimum"
+   ]
+  },
+  "bucket": {
+   "target": [
+    "half-widths up to 0.16 m exceed the 0.15 m maximum"
+   ]
+  },
+  "glasses": {
+   "target": [
+    "half-widths from 0.02 m are under the 0.03 m minimum"
+   ]
+  },
+  "lemon": {
+   "target": [
+    "half-widths from 0.0225 m are under the 0.03 m minimum"
+   ]
+  },
+  "toothbrush": {
+   "target": [
+    "half-widths from 0.006 m are under the 0.03 m minimum"
+   ]
+  },
+  "calculator": {
+   "target": [
+    "half-widths from 0.0275 m are under the 0.03 m minimum"
+   ]
+  },
+  "candy": {
+   "target": [
+    "half-widths from 0.0075 m are under the 0.03 m minimum"
+   ]
+  },
+  "sweet": {
+   "target": [
+    "half-widths from 0.0075 m are under the 0.03 m minimum"
+   ]
+  },
+  "glue": {
+   "target": [
+    "half-widths from 0.0075 m are under the 0.03 m minimum"
+   ]
+  },
+  "strawberry": {
+   "target": [
+    "half-widths from 0.0125 m are under the 0.03 m minimum"
+   ]
+  },
+  "tomato": {
+   "target": [
+    "half-widths from 0.025 m are under the 0.03 m minimum"
+   ]
+  },
+  "flask": {
+   "target": [
+    "half-widths from 0.0125 m are under the 0.03 m minimum"
+   ]
+  }
+ },
+ "labels_using_a_range_outside_spec_v0": {
+  "object": {
+   "box": 0,
+   "pot": 0,
+   "basket": 0,
+   "pan": 0,
+   "fork": 66,
+   "bin": 0,
+   "straw": 46,
+   "mat": 0,
+   "spatula": 33,
+   "dish": 0,
+   "knife": 27,
+   "wrench": 22,
+   "doll": 18,
+   "hanger": 0,
+   "ladle": 14,
+   "chopstick": 11,
+   "tongs": 10
+  },
+  "target": {
+   "box": 312,
+   "pot": 230,
+   "basket": 68,
+   "pan": 62,
+   "fork": 1,
+   "bin": 36,
+   "straw": 0,
+   "mat": 23,
+   "spatula": 0,
+   "dish": 20,
+   "knife": 0,
+   "wrench": 0,
+   "doll": 0,
+   "hanger": 0,
+   "ladle": 0,
+   "chopstick": 0,
+   "tongs": 0,
+   "cup": 568,
+   "marker": 0,
+   "block": 37,
+   "toy": 4,
+   "bottle": 18,
+   "pen": 1,
+   "spoon": 1,
+   "tray": 191,
+   "can": 15,
+   "ball": 2,
+   "cube": 11,
+   "tape": 3,
+   "jar": 28,
+   "remote": 2,
+   "crate": 23,
+   "shaker": 1,
+   "gluestick": 0,
+   "case": 8,
+   "banana": 0,
+   "screwdriver": 0,
+   "bar": 0,
+   "board": 7,
+   "pepper": 0,
+   "brush": 0,
+   "egg": 0,
+   "pod": 0,
+   "pencil": 0,
+   "car": 1,
+   "duck": 0,
+   "scissors": 0,
+   "orange": 0,
+   "animal": 1,
+   "cellar": 0,
+   "carrot": 0,
+   "bucket": 10,
+   "glasses": 0,
+   "lemon": 0,
+   "toothbrush": 0,
+   "calculator": 1,
+   "candy": 0,
+   "sweet": 0,
+   "glue": 0,
+   "strawberry": 0,
+   "tomato": 0,
+   "flask": 2
+  }
+ },
+ "ball_labels_without_a_sphere_shape": 89
+}

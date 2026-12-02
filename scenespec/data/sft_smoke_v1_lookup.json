@@ -1,0 +1,133 @@
+{
+ "name": "sft_smoke_v1_lookup",
+ "note": "Per name, the median of the verified training specs. Object extents are sorted ascending.",
+ "objects": {
+  "ball": {
+   "size": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "specs": 20
+  },
+  "block": {
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "specs": 21
+  },
+  "bottle": {
+   "size": [
+    0.055,
+    0.055,
+    0.12
+   ],
+   "specs": 21
+  },
+  "can": {
+   "size": [
+    0.066,
+    0.066,
+    0.122
+   ],
+   "specs": 19
+  },
+  "cup": {
+   "size": [
+    0.07,
+    0.07,
+    0.085
+   ],
+   "specs": 20
+  },
+  "duck": {
+   "size": [
+    0.065,
+    0.07,
+    0.08
+   ],
+   "specs": 17
+  },
+  "marker": {
+   "size": [
+    0.016,
+    0.016,
+    0.105
+   ],
+   "specs": 13
+  },
+  "pen": {
+   "size": [
+    0.0115,
+    0.012,
+    0.105
+   ],
+   "specs": 8
+  },
+  "plush": {
+   "size": [
+    0.065,
+    0.07,
+    0.12
+   ],
+   "specs": 19
+  },
+  "straw": {
+   "size": [
+    0.006,
+    0.006,
+    0.2
+   ],
+   "specs": 5
+  }
+ },
+ "targets": {
+  "basket": {
+   "half_m": 0.11,
+   "height_m": 0.11,
+   "specs": 5
+  },
+  "bottle": {
+   "half_m": 0.035,
+   "height_m": 0.22,
+   "specs": 1
+  },
+  "bowl": {
+   "half_m": 0.1,
+   "height_m": 0.095,
+   "specs": 71
+  },
+  "cup": {
+   "half_m": 0.044,
+   "height_m": 0.0925,
+   "specs": 16
+  },
+  "flask": {
+   "half_m": 0.04,
+   "height_m": 0.19,
+   "specs": 1
+  },
+  "mug": {
+   "half_m": 0.062,
+   "height_m": 0.105,
+   "specs": 20
+  },
+  "plate": {
+   "half_m": 0.1175,
+   "height_m": 0.02,
+   "specs": 12
+  },
+  "pot": {
+   "half_m": 0.1,
+   "height_m": 0.12,
+   "specs": 25
+  },
+  "tray": {
+   "half_m": 0.13,
+   "height_m": 0.02,
+   "specs": 12
+  }
+ }
+}

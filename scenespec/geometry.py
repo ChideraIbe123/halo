@@ -37,18 +37,28 @@ def _has_values(*ranges):
 
 def unsupported_reason(contract, sizes):
     """Why a task cannot be scored against these size references, or None when it can. Such a task is reported as
-    unsupported; it is neither a pass nor a fail for any method."""
+    unsupported; it is neither a pass nor a fail for any method. A reviewed reference states its own gripper
+    rule; an unreviewed one is judged from its middle extent."""
     ref, target = sizes["objects"].get(contract.object_name), sizes["targets"].get(contract.target_name)
+    if ref is not None and ref.get("rule") == "excluded":
+        return "object_excluded_by_review"
     if ref is None or not _has_values(ref["low"], ref["high"]):
         return "no_object_size_reference"
     if target is None or not _has_values(target["half_m"], target["height_m"]):
         return "no_target_size_reference"
-    if ref["low"][1] is not None and ref["low"][1] > GRIPPER_MAX_WIDTH_M:
+    too_wide = ref["rule"] == "object_too_wide_for_gripper" if "rule" in ref else ref["low"][1] is not None and ref["low"][1] > GRIPPER_MAX_WIDTH_M
+    if too_wide:
         # lying at rest its two larger extents are horizontal, so a top-down grasp meets at least the middle one
         return "object_too_wide_for_gripper"
     if ref["high"][0] is not None and ref["high"][0] * (1 + SIZE_TOLERANCE) < SIZE_M[0]:
         return "object_thinner_than_spec_minimum"
     return None
+
+
+def is_headline(contract, sizes):
+    """False when the object's or the target's reference is low confidence: such a task is scored but kept out of
+    the headline number. References without a confidence mark count as headline."""
+    return all(sizes[role].get(name, {}).get("headline", True) for role, name in (("objects", contract.object_name), ("targets", contract.target_name)))
 
 
 def footprint_half_extents(spec):

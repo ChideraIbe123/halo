@@ -14,7 +14,7 @@ import statistics
 from pathlib import Path
 
 from scenespec.checker import check_output
-from scenespec.geometry import Contract
+from scenespec.geometry import Contract, unsupported_reason
 from scenespec.prompt import build_prompt
 from scenespec.simcheck import check_sim
 from scenespec.spec import dump_spec, parse_spec
@@ -37,6 +37,9 @@ def main():
         for line in f:
             task = json.loads(line)
             contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
+            if unsupported_reason(contract, sizes) is not None:
+                reasons[f"unsupported:{unsupported_reason(contract, sizes)}"] += 1
+                continue
             answer = teacher["outputs"][task["id"]]
             reports = [check_output(text, contract, sizes, sim=sim) for text in [answer["greedy"], *answer["sampled"]]]
             answers += len(reports)

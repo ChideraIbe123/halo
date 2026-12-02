@@ -113,6 +113,23 @@ the 5 mm minimum, 3 with no size reference), leaving 15.
 - With the lid task now unsupported, the earlier rows on 14 tasks are: template 3 (seen 2 of 6, unseen object 1
   of 5, unseen pair 0 of 3), base Gemma one try 2 (0, 2, 0), base Gemma best of 5: 3 (1, 2, 0).
 
+### Rescore against the reviewed references (2026-12-01, `sizes_v1_reviewed`, 16 scored pilot tasks, stages 1 to 3)
+
+| Method | Passed of 16 | Seen object | Unseen object | Unseen pair |
+|---|---|---|---|---|
+| Template | 5 | 2 of 6 | 2 of 6 | 1 of 4 |
+| Training-set lookup (`sft_smoke_v1_lookup.json`) | 11 | 6 of 6 | 2 of 6 | 3 of 4 |
+| Base Gemma, one try | 7 | 1 of 6 | 4 of 6 | 2 of 4 |
+| Base Gemma, best of 5 | 9 | 3 of 6 | 4 of 6 | 2 of 4 |
+| `openai: gpt-6.2-sol`, one try | 12 | 4 of 6 | 5 of 6 | 3 of 4 |
+| `openai: gpt-6.2-sol`, best of 5 | 13 | 4 of 6 | 5 of 6 | 4 of 4 |
+| `openai: gpt-6.2-astra`, one try | 12 | 4 of 6 | 5 of 6 | 3 of 4 |
+| `openai: gpt-6.2-astra`, best of 5 | 12 | 4 of 6 | 5 of 6 | 3 of 4 |
+
+- No new model calls: these are the saved outputs. These numbers supersede the tables above, which used the
+  pilot references. Files: `scenespec/results/pilot_v1refs_*.json`.
+- Teacher data re-verified: 163 of the 200 training tasks keep a spec (`scenespec/data/sft_smoke_v1.jsonl`).
+
 ## SFT smoke test
 
 ### 2026-12-01, `gemma-sft-smoke-v0`: Halo SFT with attention LoRA on one H200 works

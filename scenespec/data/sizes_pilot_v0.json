@@ -1,0 +1,421 @@
+{
+ "name": "sizes_pilot_v0",
+ "pool": "checker",
+ "units": "metres",
+ "note": "Size references for the pilot's names, reviewed by hand from Firecrawl search results of 2026-12-01 (checker-pool wording). Object extents are sorted ascending. null means no value was found for that dimension and it is not checked. Names with no usable value are listed under no_reference and fail the plausibility check. Page text is not redistributed; each entry lists the pages its numbers were read from.",
+ "objects": {
+  "ball": {
+   "low": [
+    0.0654,
+    0.0654,
+    0.0654
+   ],
+   "high": [
+    0.0686,
+    0.0686,
+    0.0686
+   ],
+   "sources": [
+    "https://www.dimensions.com/element/tennis-ball",
+    "https://bashatennis.com/how-big-is-a-tennis-ball/",
+    "https://en.wikipedia.org/wiki/Tennis_ball"
+   ],
+   "note": "tennis ball; the label only says \"ball\""
+  },
+  "block": {
+   "low": [
+    0.0078,
+    0.0078,
+    0.0096
+   ],
+   "high": [
+    0.0192,
+    0.032,
+    0.064
+   ],
+   "sources": [
+    "https://brickfact.com/blog/guidebooks/lego-brick-dimensions",
+    "https://latericius.com/en/blogs/blog/brick-building-block-sizes"
+   ],
+   "note": "1x1 Lego brick up to a 2x4 Duplo brick"
+  },
+  "book": {
+   "low": [
+    null,
+    0.108,
+    0.174
+   ],
+   "high": [
+    null,
+    0.152,
+    0.229
+   ],
+   "sources": [
+    "https://www.blurb.com/book-dimensions"
+   ],
+   "note": "mass-market to trade paperback; thickness not found"
+  },
+  "bottle": {
+   "low": [
+    0.046,
+    0.046,
+    0.168
+   ],
+   "high": [
+    0.046,
+    0.046,
+    0.168
+   ],
+   "sources": [
+    "https://www.roetell.com/the-ultimate-guide-to-hot-sauce-bottle-sizes-for-manufacturers-and-brands/"
+   ],
+   "note": "one value: a 5 oz hot sauce bottle"
+  },
+  "can": {
+   "low": [
+    0.053,
+    0.053,
+    0.115
+   ],
+   "high": [
+    0.0661,
+    0.0661,
+    0.156
+   ],
+   "sources": [
+    "https://www.aluminum-can.com/knowledge/can-sizes.html",
+    "https://dimensioncan.com/coke-can-dimensions/"
+   ],
+   "note": "slim, sleek and standard cans"
+  },
+  "case": {
+   "low": [
+    0.025,
+    0.06,
+    0.14
+   ],
+   "high": [
+    0.042,
+    0.079,
+    0.178
+   ],
+   "sources": [
+    "https://hedonist-style.com/blogs/news/how-to-choose-an-eyeglass-case",
+    "https://en.glasses-case.cn/compact-eyeglass-case-guide-how-to-choose-a-slim-durable-case-for-your-glasses"
+   ],
+   "note": ""
+  },
+  "cellar": {
+   "low": [
+    0.051,
+    0.051,
+    0.092
+   ],
+   "high": [
+    0.092,
+    0.105,
+    0.127
+   ],
+   "sources": [
+    "https://www.dimensions.com/element/ikea-plats-salt-pepper-shakers",
+    "https://thehouseland.com/blogs/kitchen/salt-cellar-vs-salt-shaker"
+   ],
+   "note": "spice shaker and an open salt cellar"
+  },
+  "cup": {
+   "low": [
+    0.073,
+    0.073,
+    0.078
+   ],
+   "high": [
+    0.09,
+    0.09,
+    0.094
+   ],
+   "sources": [
+    "https://cupspak.com/blog/coffee-cup-sleeve-sizes/"
+   ],
+   "note": "6 oz to 10 oz paper cups: rim diameter and height"
+  },
+  "duck": {
+   "low": [
+    0.041,
+    0.043,
+    0.046
+   ],
+   "high": [
+    0.076,
+    0.076,
+    0.102
+   ],
+   "sources": [
+    "https://www.ebay.com/itm/227465844790",
+    "https://www.amazon.com/MYLIFEUNIT-Yellow-Rubber-Ducks-Child/dp/B014URRS2G"
+   ],
+   "note": "product listings found by the \"rubber duck bath toy\" search"
+  },
+  "toy": {
+   "low": [
+    0.041,
+    0.043,
+    0.046
+   ],
+   "high": [
+    0.076,
+    0.076,
+    0.102
+   ],
+   "sources": [
+    "https://www.ebay.com/itm/227465844790",
+    "https://www.amazon.com/MYLIFEUNIT-Yellow-Rubber-Ducks-Child/dp/B014URRS2G"
+   ],
+   "note": "the pilot label is a rubber duck toy; \"toy\" in general has no single size"
+  },
+  "fork": {
+   "low": [
+    null,
+    null,
+    0.178
+   ],
+   "high": [
+    null,
+    null,
+    0.203
+   ],
+   "sources": [
+    "https://www.nishienterprise.com/blogs/learn-more-about-food/dinner-fork-vs-salad-fork-what-is-the-difference"
+   ],
+   "note": "length only"
+  },
+  "marker": {
+   "low": [
+    0.0165,
+    0.0165,
+    0.139
+   ],
+   "high": [
+    0.0165,
+    0.0165,
+    0.139
+   ],
+   "sources": [
+    "https://www.ontimesupplies.com/answers/3985459/What-is-the-length-of-the-marker"
+   ],
+   "note": "one product"
+  },
+  "plush": {
+   "low": [
+    null,
+    null,
+    0.075
+   ],
+   "high": [
+    null,
+    null,
+    0.15
+   ],
+   "sources": [
+    "https://vograce.com/blogs/news/plush-size-guide",
+    "https://delsney.com/custom-size-plush-manufacturer/plush-size-chart/"
+   ],
+   "note": "longest dimension only"
+  },
+  "remote": {
+   "low": [
+    null,
+    0.047,
+    0.19
+   ],
+   "high": [
+    null,
+    0.047,
+    0.19
+   ],
+   "sources": [
+    "https://www.ebay.com/itm/800254121589"
+   ],
+   "note": "one listing; thickness not found"
+  },
+  "stick": {
+   "low": [
+    0.002,
+    0.01,
+    0.093
+   ],
+   "high": [
+    0.002,
+    0.02,
+    0.15
+   ],
+   "sources": [
+    "https://jaxbin.com/what-sizes-of-wooden-ice-cream-sticks-are-available-for-crafts/",
+    "https://m.chinawood.com/blog/A-Guide-to-Different-Sizes-of-Wooden-Popsicle-Sticks-and-Their-Perfect-Pairings_b10266"
+   ],
+   "note": "craft sticks; the label only says \"stick\""
+  },
+  "straw": {
+   "low": [
+    0.003,
+    0.003,
+    null
+   ],
+   "high": [
+    0.013,
+    0.013,
+    null
+   ],
+   "sources": [
+    "https://www.webstaurantstore.com/guide/594/types-of-drinking-straws.html"
+   ],
+   "note": "diameter only"
+  }
+ },
+ "targets": {
+  "basket": {
+   "half_m": [
+    0.06,
+    0.126
+   ],
+   "height_m": [
+    0.1,
+    0.2
+   ],
+   "sources": [
+    "https://m.joybuy.de/blog/storage-basket-buying-guide/mYKmpBOk",
+    "https://thaihomeshop.com/blogs/news/basket-sizes"
+   ],
+   "note": "half = half of the shorter to half of the longer side"
+  },
+  "bottle": {
+   "half_m": [
+    0.032,
+    0.045
+   ],
+   "height_m": [
+    0.14,
+    0.25
+   ],
+   "sources": [
+    "https://dimensionsbase.com/water-bottle-dimensions/",
+    "https://sizedimension.com/water-bottle-dimensions/",
+    "https://exactdimensionz.com/water-bottle-dimensions/"
+   ],
+   "note": ""
+  },
+  "bowl": {
+   "half_m": [
+    0.05,
+    0.1
+   ],
+   "height_m": [
+    0.038,
+    0.1
+   ],
+   "sources": [
+    "https://www.katom.com/learning-center/bowl-sizes.html",
+    "https://friendlybamboo.com/blog/standard-bowl-size-chart-average-bowl-sizes-in-oz-explained/",
+    "https://designingidea.com/bowl-sizes/"
+   ],
+   "note": ""
+  },
+  "cup": {
+   "half_m": [
+    0.0365,
+    0.045
+   ],
+   "height_m": [
+    0.078,
+    0.094
+   ],
+   "sources": [
+    "https://cupspak.com/blog/paper-cup-sizes-chart/"
+   ],
+   "note": "radius from rim diameter"
+  },
+  "flask": {
+   "half_m": [
+    0.037,
+    0.05
+   ],
+   "height_m": [
+    0.35,
+    0.36
+   ],
+   "sources": [
+    "https://swhs.home.xs4all.nl/reizen/tests/thermosflessen/index_en.html"
+   ],
+   "note": "1 litre vacuum flasks"
+  },
+  "mug": {
+   "half_m": [
+    0.035,
+    0.041
+   ],
+   "height_m": [
+    0.06,
+    0.095
+   ],
+   "sources": [
+    "https://blog.ampli.fi/the-standard-coffee-mug-dimensions/",
+    "https://erthahome.com/blogs/news/coffee-mug-size-guide"
+   ],
+   "note": "inner radius derived: outer diameter 82 mm minus two 6 mm walls"
+  },
+  "plate": {
+   "half_m": [
+    0.075,
+    0.14
+   ],
+   "height_m": [
+    null,
+    null
+   ],
+   "sources": [
+    "https://m.hernest.com/blog-detail/how-big-is-a-dinner-plate-b-108.html",
+    "https://forte.bunzl.com.au/determining-the-ideal-plate-size-for-your-dinner/",
+    "https://www.portmeirion.com/stories/post/plate-size-guide"
+   ],
+   "note": "side plate to dinner plate; thickness not found"
+  },
+  "pot": {
+   "half_m": [
+    0.09,
+    0.1
+   ],
+   "height_m": [
+    0.06,
+    0.1
+   ],
+   "sources": [
+    "https://gourmetific.com/pages/size-capacity-guide"
+   ],
+   "note": "18 and 20 cm saucepans"
+  },
+  "tray": {
+   "half_m": [
+    0.065,
+    0.1375
+   ],
+   "height_m": [
+    0.02,
+    0.065
+   ],
+   "sources": [
+    "https://www.nblinhua.com/news/industry-news/food-tray-dimensions-standard-sizes-depth-tolerance-and-fit-explained.html"
+   ],
+   "note": "half = half of the shorter to half of the longer side"
+  }
+ },
+ "no_reference": {
+  "objects": {
+   "doll": "results were dollhouse scale tables, no size",
+   "lid": "results were about flask manufacturing, no lid size",
+   "pen": "results gave refill lengths, not pen sizes",
+   "toothbrush": "results gave brush head sizes only"
+  },
+  "targets": {
+   "platform": "not searched: the label's 'silver platform' names no real product"
+  }
+ }
+}

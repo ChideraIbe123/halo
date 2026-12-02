@@ -1,0 +1,66 @@
+"""Checker stage 2: geometry of a spec against its task contract and real-size references. Standard library only.
+
+Every check is reported by name: True, False, or None when the references have nothing for that name. A missing
+reference never counts as a pass.
+"""
+import math
+from dataclasses import dataclass
+
+GRIPPER_MAX_WIDTH_M = 0.075     # the Robotiq 2F-85 opens 0.085 m; the fingers need room on both sides
+FIT_CLEARANCE_M = 0.01          # an object inside a container does not graze its walls
+START_GAP_M = 0.02              # at the start the object's footprint is at least this far from the target's
+WALL_M = 0.006                  # container wall thickness the compiler builds
+SIZE_TOLERANCE = 0.2            # a size may be this far outside the range the sources gave
+TARGET_KIND = {"in": "container", "on": "surface"}
+
+
+@dataclass(frozen=True)
+class Contract:
+    """What the task fixes, outside the model's output. `object_name` / `target_name` key the size references."""
+    object: str
+    target: str
+    relation: str
+    object_name: str
+    target_name: str
+
+
+def footprint_half_extents(spec):
+    """Half extents along world x and y of the object's footprint at its yaw."""
+    lx, ly, _ = spec.object.size_m
+    c, s = abs(math.cos(spec.object.yaw_rad)), abs(math.sin(spec.object.yaw_rad))
+    return (lx * c + ly * s) / 2, (lx * s + ly * c) / 2
+
+
+def _in_range(value, low, high):
+    """Within the reference range widened by SIZE_TOLERANCE. A missing bound (None) is not checked."""
+    return (low is None or value >= low * (1 - SIZE_TOLERANCE)) and (high is None or value <= high * (1 + SIZE_TOLERANCE))
+
+
+def _has_values(*ranges):
+    return any(v is not None for r in ranges for v in r)
+
+
+def check_geometry(spec, contract, sizes):
+    """{check name: True | False | None} for stage 2. `sizes` is the frozen reference table:
+    {"objects": {name: {"low": [a, b, c], "high": [a, b, c]}}, "targets": {name: {"half_m": [lo, hi], "height_m": [lo, hi]}}}
+    with an object's extents sorted ascending."""
+    o, t = spec.object, spec.target
+    lx, ly, _ = o.size_m
+    ex, ey = footprint_half_extents(spec)
+    reach = math.hypot(lx, ly) / 2
+    outer = t.half_m + (WALL_M if t.kind == "container" else 0.0)
+    checks = {"kind_matches_relation": t.kind == TARGET_KIND[contract.relation], "graspable_width": ly <= GRIPPER_MAX_WIDTH_M}
+    if t.kind == "container":
+        inner = t.half_m - FIT_CLEARANCE_M
+        checks["object_fits_target"] = reach <= inner if t.footprint == "round" else (ex <= inner and ey <= inner)
+    else:
+        checks["object_fits_target"] = min(lx, ly) / 2 <= t.half_m      # the object's narrow side rests fully on the support
+    gap = math.dist(o.xy_m, t.xy_m) - reach - outer * (math.sqrt(2) if t.footprint == "square" else 1.0)
+    checks["not_in_goal_at_start"] = gap >= START_GAP_M
+    ref = sizes["objects"].get(contract.object_name)
+    checks["object_size_plausible"] = None if ref is None or not _has_values(ref["low"], ref["high"]) else all(
+        _in_range(v, lo, hi) for v, lo, hi in zip(sorted(o.size_m), ref["low"], ref["high"]))
+    ref = sizes["targets"].get(contract.target_name)
+    checks["target_size_plausible"] = None if ref is None or not _has_values(ref["half_m"], ref["height_m"]) else (
+        _in_range(t.half_m, *ref["half_m"]) and _in_range(t.height_m, *ref["height_m"]))
+    return checks

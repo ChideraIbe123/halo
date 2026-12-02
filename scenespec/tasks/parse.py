@@ -35,7 +35,7 @@ VAGUE = {"object", "item", "thing", "stuff", "contents", "something", "one", "pi
 DEFORMABLE = {"cloth", "towel", "rag", "napkin", "tissue", "paper", "serviette", "blanket", "clothes", "clothing", "shirt", "t-shirt", "sock", "glove", "pants", "trousers", "shorts", "jeans", "rope", "cable", "cord", "wire", "string", "bag", "sachet", "packet", "wrapper", "pillow", "cushion", "sheet", "scarf", "hat", "cap", "sweater", "jacket", "dress", "ribbon", "lace", "shoelace", "foil", "wipe", "duster", "handkerchief", "tablecloth", "washcloth", "dishcloth", "fabric", "curtain", "mask", "bib", "apron", "mitt", "mitten", "beanie", "hoodie", "top", "bra", "underwear", "belt", "tie", "plastic", "nylon", "polythene"}
 FIXTURE = {"arm", "drawer", "cabinet", "cupboard", "fridge", "refrigerator", "freezer", "microwave", "oven", "sink", "shelf", "rack", "dishwasher", "washer", "machine", "sofa", "couch", "bed", "chair", "floor", "stove", "toaster", "drainer", "hook", "railing", "rail", "wall", "door", "window", "windowsill", "stool", "bench", "ottoman", "carpet", "rug", "ground", "dryer", "burner", "hob", "cooker", "trash", "trashcan", "dustbin", "wardrobe", "closet", "locker", "hanger", "stand", "holder", "dispenser", "printer", "laptop", "keyboard", "tap", "faucet", "basin", "bathtub", "tub", "toilet", "seat", "armrest", "cushion", "pillow", "mattress", "nightstand", "dresser", "bookshelf", "compartment", "slot", "hole", "socket", "outlet", "airfryer", "fryer", "grill", "griddle", "island", "ledge", "sill", "step", "stair", "stairs", "podium", "stovetop", "dishrack", "maker", "backpack"}
 # Directions and arrangements a label uses after "in" / "on" that are not a thing to put something in or on.
-NOT_A_THING = {"left", "right", "upright", "position", "back", "forward", "forwards", "backward", "backwards", "sideways", "slightly", "front", "middle", "center", "centre", "side", "top", "bottom", "edge", "corner", "rest", "place", "spot", "way", "air", "stack", "tower", "pile", "row", "line", "opening", "order", "properly", "too", "directly", "bottom-down", "upside-down", "correctly", "carefully", "gently", "set", "table", "above", "below"}
+NOT_A_THING = {"left", "right", "upright", "position", "back", "forward", "forwards", "backward", "backwards", "sideways", "slightly", "front", "middle", "center", "centre", "side", "top", "bottom", "edge", "corner", "rest", "place", "spot", "way", "air", "stack", "tower", "pile", "row", "line", "opening", "order", "properly", "too", "directly", "bottom-down", "upside-down", "correctly", "carefully", "gently", "set", "above", "below"}
 TABLE = {"table", "counter", "countertop", "desk", "tabletop", "worktop", "surface"}
 
 
@@ -49,6 +49,7 @@ class Parsed:
     target: str = ""
     relation: str = ""
     form: str = ""
+    source: str = ""
 
 
 def normalize(text):
@@ -75,6 +76,15 @@ def _clean(phrase):
     return phrase.strip()
 
 
+def require_supported(text):
+    """The parsed label, or ValueError naming why scope v0 cannot express it. Nothing downstream may rewrite an
+    unsupported task into a supported one."""
+    parsed = parse(text)
+    if not parsed.ok:
+        raise ValueError(f"task is outside scope v0 ({parsed.reason}): {text!r}")
+    return parsed
+
+
 def parse(text):
     """Read one task label. `ok` is False with a `reason` when the label is outside scope v0."""
     t = normalize(text)
@@ -92,12 +102,16 @@ def parse(text):
         return Parsed(False, "target_phrase_not_simple")
     o, g = head_noun(obj), head_noun(tgt)
     rel = RELATION[m.group("rel")]
-    fields = dict(object_phrase=obj, object=o, target_phrase=tgt, target=g, relation=rel, form=form)
+    src = _clean(m.groupdict().get("src") or "")
+    fields = dict(object_phrase=obj, object=o, target_phrase=tgt, target=g, relation=rel, form=form, source=src)
+    if src and head_noun(src) not in TABLE | NOT_A_THING:
+        # the object starts in or on another thing; scope v0 starts every object on the table
+        return Parsed(False, "object_starts_on_or_in_something", **fields)
     if o in VAGUE:
         return Parsed(False, "vague_object", **fields)
     if g in VAGUE:
         return Parsed(False, "vague_target", **fields)
-    if o in NOT_A_THING:
+    if o in NOT_A_THING | TABLE:
         return Parsed(False, "object_not_a_thing", **fields)
     if is_plural(o):
         return Parsed(False, "plural_object", **fields)

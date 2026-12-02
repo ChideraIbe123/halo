@@ -180,6 +180,11 @@ def main():
             p = tasks[text]
             f.write(json.dumps(dict(text=text, object=p.object, object_phrase=p.object_phrase, target=p.target, target_phrase=p.target_phrase, relation=p.relation,
                                     form=p.form, episodes=labels[text][0], labelled=labels[text][1], bucket=bucket[text])) + "\n")
+    with open(out / "unsupported_v0.jsonl", "w") as f:
+        for text in sorted(parsed):
+            p = parsed[text]
+            if not p.ok and p.form:      # read as pick and place, but outside what scope v0 can express
+                f.write(json.dumps(dict(text=text, reason=p.reason, object=p.object_phrase, target=p.target_phrase, relation=p.relation, source=p.source, episodes=labels[text][0])) + "\n")
     (out / f"{SPLIT_NAME}.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps({k: summary[k] for k in ("scope_filter", "buckets_texts", "buckets_groups", "buckets_distinct_objects", "held_out_objects", "held_out_pairs", "checks", "coverage")}, indent=1))
 

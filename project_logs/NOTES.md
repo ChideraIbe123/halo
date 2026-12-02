@@ -160,3 +160,67 @@ Pilot: `scenespec/data/pilot_v0.jsonl`, built by `python -m scenespec.tasks.buil
 object name, each with a contract (object, target, relation): 8 unseen-object, 4 unseen-pair, 4 seen, 4 train.
 12 are "in", 8 are "on". Objects with fewer than 10 labels are not eligible. `hand_checked` is false on every
 row until the participant checks them.
+
+## 2026-12-01. Scope tightened again: objects that start in or on something
+
+**These numbers replace the earlier ones.** Command unchanged (`python -m scenespec.tasks.build_split`).
+
+- In scope: 4,883 labels, 9,664 episodes, 276 distinct object names. 4,496 labels are now refused as
+  `object_starts_on_or_in_something`.
+- Coverage by the rl-gym noun table, exact match: 10 of 276 names, 2,226 of 4,883 labels, 5,428 of 9,664
+  episodes.
+- Buckets (labels / groups): train 3,104 / 2,219; eval_unseen_object 780 / 623; eval_seen 331 / 214;
+  eval_unseen_pair 317 / 225; excluded_mentions_held_out 236 / 180; eval_unseen_target 115 / 104.
+- 54 held-out object names, 23 held-out pairs. All leak checks clean.
+- `scenespec/data/unsupported_v0.jsonl`: 11,083 labels read as pick and place but outside scope, with reasons.
+- Pilot rebuilt (`pilot_v0.jsonl`). The old task 02 (stick from one pot to another) is now unsupported and was
+  replaced by the sampler.
+
+## 2026-12-01. Checker stages 1 to 3 with boxes, and the stage 5 fixtures (run locally, free)
+
+Files: `scenespec/spec.py` (stage 1), `geometry.py` (stage 2), `compile.py` (compiler around `build_model`),
+`simcheck.py` (stage 3), `checker.py`, tests in `scenespec/tests/`.
+
+Command:
+
+    SCENESPEC_MENAGERIE=~/Documents/rl-gym/third_party/mujoco_menagerie PYTHONPATH=.:$HOME/Documents/rl-gym/.venv-sim \
+      ~/Documents/Kearney/argus-lite/.venv/bin/python -m pytest -q scenespec/tests
+
+Result: 37 passed with MuJoCo 3.17.0. Without MuJoCo: 31 passed, 6 skipped, so stages 1 and 2 import no mujoco.
+
+- Fixtures that fail as they should: huge target (stage 2), object already in the target (stages 2 and 3),
+  disabled collisions, hidden weld, zero gravity and a falling object (stage 3), 13 malformed outputs (stage 1).
+- The hidden-weld fixture caught a real hole: the first version of the guard compared a numpy integer with an
+  enum and let the weld through. Fixed; the guard now also follows welds declared through sites.
+- Stage 3 settles for 1.5 s with the arm held at a home pose. An honest box settles 2.1 mm (its spawn gap) and
+  does not slide.
+- Not built yet: stage 4 (the controller), cylinders and capsules, a measured reach region (the xy bounds are
+  still a guess).
+
+## 2026-12-01. Template baseline on the pilot (run locally, free)
+
+Command:
+
+    SCENESPEC_MENAGERIE=... PYTHONPATH=... python -m scenespec.run_pilot --tasks scenespec/data/pilot_v0.jsonl \
+      --sizes scenespec/data/sizes_pilot_v0.json --method template --out scenespec/results/pilot_v0_template.json
+
+The template (`scenespec/template.py`) uses rl-gym's ten nouns, a 6 cm default box, rl-gym's fixed 14 cm
+container and 16 cm support, and fixed positions.
+
+| Stage | Passed of 20 |
+|---|---|
+| 1, strict JSON and bounds | 20 |
+| 2, geometry and plausibility | 3 |
+| 3, compiles and settles (run on the 3) | 3 |
+
+- By bucket: unseen object 1 of 8, unseen pair 0 of 4, seen 2 of 4, train 0 of 4.
+- Stage 2 checks: object size plausible 7 yes, 9 no, 4 no reference. Target size plausible 7 yes, 12 no, 1 no
+  reference. Object fits target 18 yes, 2 no. The other checks passed for all 20.
+- The three passes: rubber duck toy in bowl, plushie on tray, ball on plate.
+- How many pilot tasks can pass stage 2 at all (a grid search over the reference ranges, not saved as a script):
+  14 can, 5 have no reference (toothbrush, pen, doll, lid, platform), 1 has a reference below the spec's 5 mm
+  minimum size (a 2 mm craft stick).
+- Reading: the default box does not pass the plausibility rule for most objects, so the template does not win
+  as it stands. A lookup table of real sizes would do much better at stage 2; that stronger baseline is not
+  built.
+- Unverified: the pilot is not hand-checked. Stage 4 has not run on anything.

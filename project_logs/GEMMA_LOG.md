@@ -52,7 +52,11 @@ None yet.
 
 ## Baselines
 
-Template, base Gemma one try, base Gemma best of k: none measured yet.
+- Template (rl-gym noun table, `scenespec/template.py`), pilot `pilot_v0`, sizes `sizes_pilot_v0`, checker stages
+  1 to 3, 2026-12-01: 3 of 20 pass. Stage 1: 20. Stage 2: 3. Stage 3: 3 of the 3 that reached it. Unseen object
+  1 of 8, unseen pair 0 of 4. 14 of the 20 tasks can pass stage 2 at all with today's references. Results in
+  `scenespec/results/pilot_v0_template.json`.
+- Base Gemma one try, base Gemma best of k: not measured yet.
 
 ## Failures and dead ends
 

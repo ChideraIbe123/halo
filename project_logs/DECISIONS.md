@@ -101,3 +101,38 @@ Short dated entries: the decision, the reason, what was considered and rejected.
   and the plan changes. That has to be known before more is built.
 - The plausibility rule needs real sizes, so a small Firecrawl scrape for the pilot's objects comes first. It
   waits for the participant's go.
+
+## 2026-12-01. Spec v0 approved, with two changes
+
+- `mass_kg` is not in the model's output. The compiler derives mass from volume at 400 kg per cubic metre,
+  clamped to 5 g to 500 g (`scenespec/compile.py`). The density is our constant, not a sourced value.
+- "On" keeps the solid-block reading for the pilot. First v1 item: a lid resting on an open rim.
+- Fields, units and bounds are in `scenespec/spec.py`.
+
+## 2026-12-01. Unsupported tasks are refused, never rewritten
+
+- A label whose object starts in or on another thing ("remove the stick from the pot ... put it in the pot on the
+  right") is outside scope v0, which starts every object on the table. The parser now rejects these with the
+  reason `object_starts_on_or_in_something`.
+- Every label read as pick and place but outside scope is listed with its reason in
+  `scenespec/data/unsupported_v0.jsonl`. `require_supported` raises for them, and the template baseline calls it.
+- Cost: in-scope labels fell from 5,681 to 4,883.
+
+## 2026-12-01. Gripper width against real sizes (proposal, waiting for the participant)
+
+- Conflict: the gripper closes on at most about 0.075 m, and the plausibility rule wants real sizes.
+- Estimate, by Claude from general knowledge, not measured (`scenespec/data/grasp_width_estimate_v0.json`): of
+  276 object names, 60 are clearly too wide (310 labels, 6 percent: bowl, book, plate, pot, ...), 58 span the
+  limit (2,113 labels, 43 percent: lid, toy, bottle, cup, ball, ...), 129 are graspable (2,390 labels), 29 are
+  parser noise (70 labels).
+- Proposed rule: keep a task only when the reference says a real instance can be grasped lying at rest, meaning
+  the low end of its middle dimension is at most 0.075 m. The smallest dimension is not enough: a plate is thin
+  but lies flat, so a top-down grasp meets its full diameter.
+- The pilot runs without this filter. The checker's `graspable_width` check applies to every spec either way.
+
+## 2026-12-01. Firecrawl key handling
+
+- The key is in `halo-private/.env` (gitignored, mode 600). The scraper calls the REST API directly, so the
+  dataset-building code is in the repo. The MCP server was not installed.
+- The key was pasted into the chat, so it is in the session log. It must be redacted from the trajectories
+  before they are submitted, and is best rotated after the competition.

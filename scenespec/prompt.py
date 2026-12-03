@@ -42,6 +42,9 @@ HINT_LINE = "Size hint for the object, a first guess that may be wrong: {hint}"
 # One adapter, two views: the last line of the prompt says whose answers the row was trained on.
 VIEWS = ("teacher", "self")
 VIEW_LINE = "view: {view}"
+# Advantage-conditioned training: passing answers carry the first line, failed ones the second with their first failed check.
+ADVANTAGE_POSITIVE = "Advantage: positive"
+ADVANTAGE_NEGATIVE = "Advantage: negative, {cause}"
 
 
 def build_hint_prompt(text, contract, version=None):
@@ -57,10 +60,12 @@ def clean_hint(answer):
     return lines[0][:80] if lines else ""
 
 
-def build_prompt(text, contract, hint=None, view=None):
+def build_prompt(text, contract, hint=None, view=None, last_line=None):
     """The user message for one task. `contract` has object, target and relation. With `hint`, the two-pass prompt:
     the same message with the first pass's size guess as one more line under the goal. With `view`, the same message
     with a last line naming the view."""
+    if last_line:          # for example "Advantage: positive", for an adapter trained with such a line
+        return build_prompt(text, contract, hint, view) + "\n\n" + last_line
     if view:
         return build_prompt(text, contract, hint) + "\n\n" + VIEW_LINE.format(view=view)
     if hint:

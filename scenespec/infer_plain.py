@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--batch_size", type=int, default=8)
     ap.add_argument("--max_new_tokens", type=int, default=256)
     ap.add_argument("--view", default="", help="add the line 'view: <name>' to the prompt, for an adapter trained with views")
+    ap.add_argument("--last_line", default="", help="one more line at the end of the prompt, for example 'Advantage: positive'")
     ap.add_argument("--thinking", action="store_true", help="render the chat template with thinking on; the answer is the text after the thought channel and the raw text is saved too")
     args = ap.parse_args()
     import torch      # noqa: PLC0415
@@ -59,7 +60,7 @@ def main():
     if args.hint:
         chats = [[{"role": "user", "content": build_hint_prompt(r["text"], r["contract"])}] for r in rows]
     else:
-        chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"], view=args.view or None)}] for r in rows]
+        chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"], view=args.view or None, last_line=args.last_line or None)}] for r in rows]
     path = snapshot_download(MODEL, revision=REVISION)
     tokenizer = AutoTokenizer.from_pretrained(path)
     tokenizer.padding_side = "left"
@@ -132,7 +133,7 @@ def main():
         outputs = run()
         out = Path(args.out) if scale is None else Path(args.out).with_name(f"{Path(args.out).stem}_scale{scale:g}.json")
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapter=args.adapter, adapter_scale=scale, saved_scale=args.saved_scale, lora_layers_scaled=len(layers), fewshot=args.fewshot, batch_size=args.batch_size, view=args.view, thinking=args.thinking,
+        out.write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapter=args.adapter, adapter_scale=scale, saved_scale=args.saved_scale, lora_layers_scaled=len(layers), fewshot=args.fewshot, batch_size=args.batch_size, view=args.view, last_line=args.last_line, thinking=args.thinking,
                                        decoding="greedy", samples=args.samples, temperature=args.temperature if args.samples else None, top_p=0.95 if args.samples else None, seed=args.seed, shard=args.shard,
                                        max_new_tokens=args.max_new_tokens, tasks=len(rows), load_s=round(loaded - start, 1), generate_s=round(time.time() - began, 1),
                                        gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1), outputs=outputs), indent=1) + "\n")

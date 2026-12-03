@@ -1,0 +1,38 @@
+{
+ "rows": 11108,
+ "rows_by_label": {
+  "positive": 7767,
+  "negative": 3341
+ },
+ "tasks": 2744,
+ "tasks_with_no_negative": 968,
+ "tasks_with_two_negatives": 1565,
+ "tasks_whose_two_negatives_have_different_causes": 622,
+ "negatives_by_cause": {
+  "target size": 1367,
+  "object size": 1314,
+  "fit": 294,
+  "grasp width": 153,
+  "overlap at start": 146,
+  "out of bounds": 62,
+  "wrong keys": 5
+ },
+ "negatives_by_source": {
+  "teacher": 1815,
+  "gemma_base_fewshot": 1526
+ },
+ "negatives_failing_one_size_check_only": {
+  "rows": 2162,
+  "within_10_percent": 511,
+  "within_20_percent": 1459
+ },
+ "candidate_answers": {
+  "distinct": 29942,
+  "gemma_base_fewshot_failed": 3489,
+  "gemma_base_fewshot_passed": 6927,
+  "teacher_failed": 6284,
+  "teacher_passed": 13242
+ },
+ "names_with_a_negative": 144,
+ "sha256": "4a4d4c102f140a4c0f47e1e60c2b181d1741d9df5cc06f60ffbe8f47cf82d842"
+}

@@ -7,7 +7,7 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 | Jobs | GPU hours | Dollars spent |
 |---|---|---|
-| 0 | 0 | 0 (credit read by the participant on 2026-12-02: 139.62 dollars; one unrelated a100-large job that day is not ours) |
+| 1 | 0.014 H200 (52 s) | about 0.07 (estimate: 52 s running at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
 
 ## Rules for this platform
 
@@ -29,10 +29,17 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
   the participant's balance readings, so the same run should cost about 30 percent less here, before image pull
   and model download time, which Modal's warm volume avoids.
 
-### 2026-12-02. Smoke test: prepared, NOT launched
+### 2026-12-02, 18:22 to 18:23 CST. Smoke test `smoke-h200` (one h200)
 
-- What: one h200 job on the Halo image that downloads base Gemma to the job's disk, loads it, writes one answer to
-  a private bucket. Timeout 12 minutes, so at most 1.00 dollar. Launcher: `scenespec/cloud/hf_job_smoke.py`
-  (prints the two commands; it never runs `hf`).
-- Why not launched: this machine is not logged in to Hugging Face (`hf auth whoami`: "Not logged in"), and the
-  token lives only in the Modal secret. Launching needs `hf auth login` with a token that has `job.write`.
+- Started by: Claude Code, on the participant's go (cap 1.00 dollar), after the participant gave a token. The
+  token is in the ignored `.env` file only and was passed to the job as a secret.
+- Job `Chidera123/6b10b637219d723235d55944`, flavor `h200`, image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`,
+  timeout 12 minutes. No local folder was uploaded. The job name and the prompt say nothing about the project.
+- What it did: downloaded base Gemma (pinned revision) to the job's own disk, loaded it in bf16, wrote one greedy
+  answer, saved a small report to the private bucket `Chidera123/runs-private` (created for this, private: true).
+- Timings: scheduling 6 s, running 52 s, 59 s in all. Inside the script: download 27.9 s, load 14.3 s, 43.9 s
+  total. GPU "NVIDIA H200", peak 51.7 GB allocated, torch 2.11.0+cu130. The answer was "ready".
+- Cost: not read. Estimate: about 0.07 dollars (52 s at 5.00 dollars an hour).
+- What this shows: the Halo image starts in seconds here, the gated model downloads in under half a minute, and
+  the eval's model-loading path works on this platform. Not yet tested here: the eval command itself, a mounted
+  checkout, the MuJoCo bootstrap, an adapter.

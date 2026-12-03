@@ -439,3 +439,6 @@ Unverified or weak:
 - Unverified: one training run and one seed per version; every v3-against-v2 interval overlaps; the two dev sets
   disagree about whether the prompt or the tuned model is better on unseen names; 59 of the 75 second-dev tasks
   are swapped sentences.
+- A Hugging Face token was given in the session on 2026-12-02. It is in `.env` only. The session log now holds
+  four secrets that must be removed before the trajectories are submitted: the Firecrawl key, the earlier
+  Hugging Face token, the OpenAI key and this token.

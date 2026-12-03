@@ -663,3 +663,13 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - No reference changes from here on, except by the published-evidence rule.
 - Hugging Face Jobs is cleared for use under the rules in `project_logs/HUGGINGFACE_LOG.md`. Modal is left alone
   for now.
+
+## 2026-12-02, late. Inference variants tested; nothing becomes the method yet
+
+- Rules the participant set for all of them: no reference sizes at inference, every rule fixed before scoring,
+  no tuning on the dev results, and nothing becomes the method without the participant's decision.
+- Tested: splice (few-shot size into v3's scene), consensus of v3's six candidates, v3 with the few-shot prompt in
+  front, and v3 at adapter strength 0.75 and 0.5. Results in GEMMA_LOG.md.
+- Consensus rule as fixed before scoring: among candidates passing the reference-free filter, the smallest mean of
+  the worst-case log ratio to the other passing candidates; ties to the earlier candidate.
+- A Hugging Face token was given by the participant and is kept in the ignored `.env` file only.

@@ -1,0 +1,79 @@
+"""One greedy answer per task from base Gemma or Gemma with a LoRA adapter, on this machine's GPU. Plain Python: it
+runs anywhere the Halo image runs (the Modal version is scenespec/cloud/gemma_infer.py).
+
+    python -m scenespec.infer_plain --tasks <tasks.jsonl> --out <outputs.json> [--adapter <folder or Hub id>] [--fewshot <examples.jsonl>] [--scales 1.0,0.75,0.5]
+
+With --scales the adapter's LoRA update is multiplied by each value in turn and one output file is written per
+value (<out stem>_scale<value>.json). Scale 1.0 is the trained adapter.
+"""
+import argparse
+import json
+import time
+from pathlib import Path
+
+from scenespec.prompt import build_fewshot_messages, build_prompt
+
+MODEL, REVISION = "google/gemma-4-26B-A4B-it", "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tasks", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--adapter", default="")
+    ap.add_argument("--fewshot", default="")
+    ap.add_argument("--scales", default="", help="comma-separated LoRA strengths; needs --adapter")
+    ap.add_argument("--batch_size", type=int, default=8)
+    ap.add_argument("--max_new_tokens", type=int, default=256)
+    args = ap.parse_args()
+    import torch      # noqa: PLC0415
+    from huggingface_hub import snapshot_download      # noqa: PLC0415
+    from transformers import AutoModelForImageTextToText, AutoTokenizer      # noqa: PLC0415
+
+    start = time.time()
+    rows = [json.loads(line) for line in Path(args.tasks).read_text().splitlines() if line.strip()]
+    examples = [json.loads(line) for line in Path(args.fewshot).read_text().splitlines() if line.strip()] if args.fewshot else None
+    chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"])}] for r in rows]
+    path = snapshot_download(MODEL, revision=REVISION)
+    tokenizer = AutoTokenizer.from_pretrained(path)
+    tokenizer.padding_side = "left"
+    model = AutoModelForImageTextToText.from_pretrained(path, dtype=torch.bfloat16, device_map={"": 0}, attn_implementation="sdpa")
+    layers = []
+    if args.adapter:
+        from peft import PeftModel      # noqa: PLC0415
+
+        model = PeftModel.from_pretrained(model, args.adapter)
+        layers = [(m, dict(m.scaling)) for m in model.modules() if isinstance(getattr(m, "scaling", None), dict) and m.scaling]
+    model.eval()
+    loaded = time.time()
+
+    def run():
+        outputs = {}
+        for first in range(0, len(rows), args.batch_size):
+            encoded = tokenizer.apply_chat_template(chats[first: first + args.batch_size], add_generation_prompt=True, enable_thinking=False, padding=True, return_tensors="pt",
+                                                    return_dict=True).to(model.device)
+            width = encoded["input_ids"].shape[1]
+            with torch.inference_mode():
+                greedy = model.generate(**encoded, max_new_tokens=args.max_new_tokens, do_sample=False)
+            for row, ids in zip(rows[first: first + args.batch_size], greedy):
+                outputs[row["id"]] = dict(greedy=tokenizer.decode(ids[width:], skip_special_tokens=True).strip(), sampled=[])
+        return outputs
+
+    scales = [float(v) for v in args.scales.split(",")] if args.scales else [None]
+    for scale in scales:
+        if scale is not None:
+            for module, original in layers:          # the LoRA update is added as scaling * B(A(x)): multiply the scaling
+                for name, value in original.items():
+                    module.scaling[name] = value * scale
+        began = time.time()
+        outputs = run()
+        out = Path(args.out) if scale is None else Path(args.out).with_name(f"{Path(args.out).stem}_scale{scale:g}.json")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapter=args.adapter, adapter_scale=scale, lora_layers_scaled=len(layers), fewshot=args.fewshot, batch_size=args.batch_size,
+                                       decoding="greedy", tasks=len(rows), load_s=round(loaded - start, 1), generate_s=round(time.time() - began, 1),
+                                       gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1), outputs=outputs), indent=1) + "\n")
+        print(json.dumps(dict(wrote=str(out), scale=scale, generate_s=round(time.time() - began, 1), lora_layers_scaled=len(layers))), flush=True)
+
+
+if __name__ == "__main__":
+    main()

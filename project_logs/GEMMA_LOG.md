@@ -827,6 +827,114 @@ none in the second dev set). Base Gemma was not run on the second dev set. `scen
   marker into a bowl, spectacle case into a box, wooden spoon onto a plate, marker into a coffee cup. All four
   pass every stage 4 check in the recorded run.
 
+### Inference variants on v3 (2026-12-02, evening): splice, consensus, few-shot prompt with the adapter, adapter strength
+
+No variant uses a reference size at inference. Every rule was fixed before scoring and nothing was rescored
+after a look at the results. One try, stages 1 to 3, strict checker, 95 percent intervals. Nothing here is the method.
+
+**Splice and consensus, CPU only** (`scenespec/analysis/variants.py`, `scenespec/results/variants_v3.json`).
+Splice: the few-shot prompt's object size put into v3's scene, rank for rank; if the spliced scene fails a
+reference-free check, v3's answer is kept. Consensus: of v3's six candidates that pass the reference-free filter,
+the one whose size is closest to the others.
+
+Dev set, 182 tasks:
+
+| Variant | All | Seen object | Unseen object | Unseen pair | Stage 4, judged tasks |
+|---|---|---|---|---|---|
+| v3 greedy | 76.9 [70.3, 82.4] | 85.0 [70.9, 92.9] | 61.0 [50.2, 70.8] | 93.3 [84.1, 97.4] | 78.1 |
+| Splice A: every task | 83.5 [77.4, 88.2] | 72.5 [57.2, 83.9] | 82.9 [73.4, 89.5] | 91.7 [81.9, 96.4] | 81.9 |
+| Splice B: names not in training | 86.8 [81.1, 91.0] | 85.0 [70.9, 92.9] | 82.9 [73.4, 89.5] | 93.3 [84.1, 97.4] | 85.6 |
+| Filter alone | 78.0 [71.5, 83.4] | 85.0 [70.9, 92.9] | 62.2 [51.4, 71.9] | 95.0 [86.3, 98.3] | 79.4 |
+| Consensus of the six | 79.1 [72.6, 84.4] | 85.0 [70.9, 92.9] | 65.9 [55.1, 75.2] | 93.3 [84.1, 97.4] | 80.0 |
+| Best of six (ceiling) | 85.7 [79.9, 90.1] | 92.5 [80.1, 97.4] | 74.4 [64.0, 82.6] | 96.7 [88.6, 99.1] | 86.9 |
+
+Second dev set, 75 tasks:
+
+| Variant | All | Without reviewer_only names | Real sentences | Swapped sentences | Stage 4 |
+|---|---|---|---|---|---|
+| v3 greedy | 66.7 [55.4, 76.3] | 61.8 | 56.2 | 69.5 | 65.3 |
+| Splice A: every task | 58.7 [47.4, 69.1] | 58.2 | 56.2 | 59.3 | 58.7 |
+| Splice B: names not in training | 58.7 [47.4, 69.1] | 58.2 | 56.2 | 59.3 | 58.7 |
+| Filter alone | 68.0 [56.8, 77.5] | 63.6 | 56.2 | 71.2 | 66.7 |
+| Consensus of the six | 64.0 [52.7, 73.9] | 60.0 | 50.0 | 67.8 | 62.7 |
+| Best of six (ceiling) | 72.0 [61.0, 80.9] | 67.3 | 62.5 | 74.6 | 72.0 |
+
+Pooled 26 unseen names, 157 tasks:
+
+| Variant | Passes | Object size inside its range | All other checks pass |
+|---|---|---|---|
+| v3 greedy | 100, 63.7 [55.9, 70.8] | 72.6 | 87.9 |
+| Splice A: every task | 112, 71.3 [63.8, 77.8] | 82.2 | 86.6 |
+| Splice B: names not in training | 112, 71.3 [63.8, 77.8] | 82.2 | 86.6 |
+| Filter alone | 102, 65.0 [57.2, 72.0] | 72.6 | 89.2 |
+| Consensus of the six | 102, 65.0 [57.2, 72.0] | 72.6 | 88.5 |
+| Best of six (ceiling) | 115, 73.2 [65.8, 79.6] | 79.6 | 90.4 |
+
+Against v3 greedy, all 257 tasks:
+
+| Variant | Answers that differ | Help | Hurt | Names helped | Names hurt |
+|---|---|---|---|---|---|
+| Splice A: every task | 212 | 25 | 19 | fork 6, chopstick 6, cellar 4, toothbrush 4, soap 2, toy 1, pod 1, crayon 1 | lighter 4, strawberry 3, crayon 2, cutter 2, spoon 1, doll 1, block 1, bar 1, scissors 1, cube 1, apple 1, zucchini 1 |
+| Splice B: names not in training | 134 | 24 | 12 | fork 6, chopstick 6, cellar 4, toothbrush 4, soap 2, toy 1, crayon 1 | lighter 4, strawberry 3, crayon 2, cutter 2, zucchini 1 |
+| Filter alone | 6 | 3 | 0 | remote 1, pod 1, eggplant 1 | none |
+| Consensus of the six | 89 | 6 | 4 | remote 1, cellar 1, fork 1, chopstick 1, crayon 1, eggplant 1 | crayon 1, lighter 1, toothpaste 1, zucchini 1 |
+
+- Splice notes: 4 few-shot answers had no readable size and 31 spliced scenes failed a reference-free
+  check; those tasks keep v3's answer.
+- Splice B is the largest effect seen so far on the first dev set: 76.9 to 86.8, unseen objects 61.0 to 82.9,
+  above the best-of-six ceiling. It fixes fork, chopstick, cellar and toothbrush (20 tasks).
+- On the second dev set it loses 6 tasks: 66.7 to 58.7. The few-shot prompt's sizes are worse than v3's there
+  (lighter, strawberry, crayon, cutter).
+- Pooled over the 26 names splice gains 12 tasks (100 to 112) and raises the object-size rate from 72.6 to 82.2.
+  The gain is real on the pool and lopsided by set, the same pattern as the few-shot prompt itself.
+- Consensus gains 4 tasks on the dev set and loses 2 on the second; pooled it is 2 tasks ahead.
+
+**v3 with the few-shot prompt in front** (Hugging Face Jobs, 257 tasks, batch 4; `scenespec/results/hf/a_fewshot_adapter.json`):
+
+| Variant | All | Seen object | Unseen object | Unseen pair | Stage 4, judged tasks |
+|---|---|---|---|---|---|
+| v3 greedy | 76.9 [70.3, 82.4] | 85.0 [70.9, 92.9] | 61.0 [50.2, 70.8] | 93.3 [84.1, 97.4] | 78.1 |
+| v3 with the few-shot prompt in front | 70.3 [63.3, 76.5] | 75.0 [59.8, 85.8] | 61.0 [50.2, 70.8] | 80.0 [68.2, 88.2] | 69.4 |
+
+| Variant | All | Without reviewer_only names | Real sentences | Swapped sentences | Stage 4 |
+|---|---|---|---|---|---|
+| v3 greedy | 66.7 [55.4, 76.3] | 61.8 | 56.2 | 69.5 | 65.3 |
+| v3 with the few-shot prompt in front | 61.3 [50.0, 71.5] | 60.0 | 43.8 | 66.1 | 61.3 |
+
+| Variant | Passes | Object size inside its range | All other checks pass |
+|---|---|---|---|
+| v3 greedy | 100, 63.7 [55.9, 70.8] | 72.6 | 87.9 |
+| v3 with the few-shot prompt in front | 96, 61.1 [53.3, 68.4] | 71.3 | 83.4 |
+
+| Variant | Answers that differ | Help | Hurt | Names helped | Names hurt |
+|---|---|---|---|---|---|
+| v3 with the few-shot prompt in front | 256 | 12 | 28 | chopstick 3, battery 2, toy 1, remote 1, cellar 1, bottle 1, crayon 1, eggplant 1, milk 1 | spoon 5, lighter 4, fork 3, cube 3, toothpaste 3, remote 2, pod 2, marker 2, strawberry 1, pencil 1, crayon 1, eggplant 1 |
+
+- Worse than v3 alone everywhere but dev unseen objects, where it is level. The adapter was trained on the bare
+  prompt; the longer prompt costs it 12 points on unseen pairs and 10 on seen objects, and the sizes do not come back.
+
+**Adapter strength, 157 unseen tasks** (Hugging Face Jobs, batch 8; `scenespec/results/hf/b_unseen_scale*.json`):
+
+| Variant | Dev unseen objects | Second dev set | Pooled passes | Object size inside its range | All other checks pass |
+|---|---|---|---|---|---|
+| v3 greedy (saved, Modal) | 50 of 82, 61.0 | 50 of 75, 66.7 | 100, 63.7 [55.9, 70.8] | 72.6 | 87.9 |
+| Strength 1.0 (Hugging Face) | 50 of 82, 61.0 | 50 of 75, 66.7 | 100, 63.7 [55.9, 70.8] | 72.0 | 88.5 |
+| Strength 0.75 | 52 of 82, 63.4 | 53 of 75, 70.7 | 105, 66.9 [59.2, 73.8] | 78.3 | 84.1 |
+| Strength 0.5 | 51 of 82, 62.2 | 44 of 75, 58.7 | 95, 60.5 [52.7, 67.8] | 83.4 | 70.7 |
+
+| Variant | Answers that differ | Help | Hurt | Names helped | Names hurt |
+|---|---|---|---|---|---|
+| Strength 1.0 (Hugging Face) | 15 | 1 | 1 | milk 1 | avocado 1 |
+| Strength 0.75 | 130 | 12 | 7 | chopstick 3, cellar 3, crayon 2, soap 2, toy 1, fork 1 | fork 3, remote 3, zucchini 1 |
+| Strength 0.5 | 157 | 10 | 15 | cellar 4, soap 2, toy 1, remote 1, glass 1, crayon 1 | toothpaste 4, fork 3, remote 3, syringe 2, avocado 1, teabag 1, zucchini 1 |
+
+- Strength 1.0 reproduces v3's score exactly (100 of 157). 142 of 157 answers are text-identical to the saved
+  Modal run; the other 15 differ because this file batches the tasks differently, with one verdict gained and one lost.
+- Strength 0.75 gains 5 tasks pooled, on both sets (dev 50 to 52, second dev 50 to 53): the object-size rate
+  rises from 72.6 to 78.3 while the other checks fall from 87.9 to 84.1. The interval overlaps v3's.
+- Strength 0.5 goes too far: sizes improve again (83.4) but the other checks fall to 70.7 and 5 tasks are lost.
+- Strength was measured on unseen tasks only. Its effect on seen objects and unseen pairs is not measured.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

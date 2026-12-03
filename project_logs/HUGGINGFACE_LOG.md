@@ -7,7 +7,7 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 | Jobs | GPU hours | Dollars spent |
 |---|---|---|
-| 1 | 0.014 H200 (52 s) | about 0.07 (estimate: 52 s running at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
+| 3 | 0.36 H200 (1,314 s) | about 1.83 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
 
 ## Rules for this platform
 
@@ -43,3 +43,19 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - What this shows: the Halo image starts in seconds here, the gated model downloads in under half a minute, and
   the eval's model-loading path works on this platform. Not yet tested here: the eval command itself, a mounted
   checkout, the MuJoCo bootstrap, an adapter.
+
+### 2026-12-02, 18:30 to 18:41 CST. Two inference jobs, `infer-a` and `infer-b` (one h200 each)
+
+- Started by: Claude Code, on the participant's go (cap 6.00 dollars together). Estimate before: 1.65 dollars.
+- Both: image `public.ecr.aws/whitecircle/halo:hopper-1.3.0`, flavor `h200`, token as a secret, outputs to the
+  private bucket `Chidera123/runs-private`. The checkout was staged without the frozen test set and without the
+  results folder and passed with `-v`; job names say nothing about the project. Script `scenespec/infer_plain.py`.
+  The adapter was read from the private Hub repo with the same token.
+- `infer-a`, job `6b10b81c2568543f63de3b69`, timeout 25 minutes: tuned v3 with the earlier-examples few-shot prompt
+  in front, one greedy answer on 257 tasks, batch 4. Running 659 s (generation 597.8 s), peak 62.5 GB.
+- `infer-b`, job `6b10b81d219d723235d55d18`, timeout 30 minutes: tuned v3 at adapter strength 1.0, 0.75 and 0.5, one
+  greedy answer on the 157 unseen tasks, batch 8, one model load. Running 603 s (generation 206.4, 167.8 and
+  166.1 s), peak 53.8 GB. 115 LoRA layers scaled.
+- Cost: not read. Estimate: 0.92 and 0.84 dollars, 1.76 together (running seconds at 5.00 dollars an hour).
+- Problems: none. Scheduling took 7 s; the 51.6 GB of weights downloaded at about 3 GB a second.
+- Results: `scenespec/results/hf/`. Scores in GEMMA_LOG.md.

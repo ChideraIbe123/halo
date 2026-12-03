@@ -1,0 +1,428 @@
+{
+ "rule": "dev_v0 tasks in order of the SHA-256 of \"gallery_v0:<task id>\", the first 8 of each bucket; the outcome plays no part",
+ "answers": {
+  "base": "hf/o_base.json",
+  "v3u": "hf/d_dev.json"
+ },
+ "passed_of_24": {
+  "base": 8,
+  "v3u": 19
+ },
+ "tiles_with_a_picture": 45,
+ "tasks": [
+  {
+   "id": "dev_v0_0178",
+   "bucket": "eval_seen",
+   "text": "put the apple on the white plate",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: starts in the goal",
+    "picture": "pictures/dev_v0_0178_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0178_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0168",
+   "bucket": "eval_seen",
+   "text": "put the screwdriver into the plastic box",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 1: unknown value",
+    "picture": null,
+    "no_scene": "the answer is not a valid spec (unknown value)"
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0168_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0166",
+   "bucket": "eval_seen",
+   "text": "put the marker on the box",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 1: unknown value",
+    "picture": null,
+    "no_scene": "the answer is not a valid spec (unknown value)"
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0166_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0149",
+   "bucket": "eval_seen",
+   "text": "put one small purple block in the green bowl",
+   "base": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0149_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0149_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0151",
+   "bucket": "eval_seen",
+   "text": "place the black pen inside the white mug",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit",
+    "picture": "pictures/dev_v0_0151_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0151_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0145",
+   "bucket": "eval_seen",
+   "text": "put the red marker in the mug",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit",
+    "picture": "pictures/dev_v0_0145_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0145_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0171",
+   "bucket": "eval_seen",
+   "text": "pick up the bottle and put it in the basket",
+   "base": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0171_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0171_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0144",
+   "bucket": "eval_seen",
+   "text": "put the marker inside the bowl",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit",
+    "picture": "pictures/dev_v0_0144_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0144_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0015",
+   "bucket": "eval_unseen_object",
+   "text": "pick up the black glasses case and put it in the blue box",
+   "base": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0015_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0015_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0056",
+   "bucket": "eval_unseen_object",
+   "text": "put the toothbrush into the green cup",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit",
+    "picture": "pictures/dev_v0_0056_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": false,
+    "verdict": "fails stage 2: object size",
+    "picture": "pictures/dev_v0_0056_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0063",
+   "bucket": "eval_unseen_object",
+   "text": "put the strawberry in the box",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 1: unknown value",
+    "picture": null,
+    "no_scene": "the answer is not a valid spec (unknown value)"
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0063_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0038",
+   "bucket": "eval_unseen_object",
+   "text": "put the lemon in the bowl",
+   "base": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0038_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0038_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0066",
+   "bucket": "eval_unseen_object",
+   "text": "pick the toothbrush and put it in the cup",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit",
+    "picture": "pictures/dev_v0_0066_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": false,
+    "verdict": "fails stage 2: object size",
+    "picture": "pictures/dev_v0_0066_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0068",
+   "bucket": "eval_unseen_object",
+   "text": "put the chopstick in the left cup",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit, target size",
+    "picture": "pictures/dev_v0_0068_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": false,
+    "verdict": "fails stage 2: object size",
+    "picture": "pictures/dev_v0_0068_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0076",
+   "bucket": "eval_unseen_object",
+   "text": "put the salt cellar in the silver bowl",
+   "base": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0076_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": false,
+    "verdict": "fails stage 2: object size",
+    "picture": "pictures/dev_v0_0076_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0018",
+   "bucket": "eval_unseen_object",
+   "text": "pick up the chopstick and put it in the transparent bowl",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit, object size",
+    "picture": "pictures/dev_v0_0018_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0018_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0104",
+   "bucket": "eval_unseen_pair",
+   "text": "put one spoon on the left plate",
+   "base": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0104_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0104_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0083",
+   "bucket": "eval_unseen_pair",
+   "text": "remove the mulberry pink block from the stack and drop it on the wooden tray",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: starts in the goal",
+    "picture": "pictures/dev_v0_0083_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0083_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0111",
+   "bucket": "eval_unseen_pair",
+   "text": "put the blue block onto the tray",
+   "base": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0111_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0111_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0112",
+   "bucket": "eval_unseen_pair",
+   "text": "put the light blue cup inside the orange mug",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit, object size, target size",
+    "picture": "pictures/dev_v0_0112_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit",
+    "picture": "pictures/dev_v0_0112_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0138",
+   "bucket": "eval_unseen_pair",
+   "text": "put the coffee pod in the cup",
+   "base": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0138_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0138_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0106",
+   "bucket": "eval_unseen_pair",
+   "text": "put the black spoon in the white bucket",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit, target size",
+    "picture": "pictures/dev_v0_0106_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0106_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0092",
+   "bucket": "eval_unseen_pair",
+   "text": "pick up the spoon and put it in the cup",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: object does not fit, target size",
+    "picture": "pictures/dev_v0_0092_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0092_v3u.jpg",
+    "no_scene": null
+   }
+  },
+  {
+   "id": "dev_v0_0088",
+   "bucket": "eval_unseen_pair",
+   "text": "put the white spoon on the white plate",
+   "base": {
+    "passed": false,
+    "verdict": "fails stage 2: starts in the goal",
+    "picture": "pictures/dev_v0_0088_base.jpg",
+    "no_scene": null
+   },
+   "v3u": {
+    "passed": true,
+    "verdict": "passes stages 1 to 3",
+    "picture": "pictures/dev_v0_0088_v3u.jpg",
+    "no_scene": null
+   }
+  }
+ ],
+ "clips": [
+  "clips/seen_object_dev_v0_0144.mp4",
+  "clips/unseen_object_dev_v0_0057.mp4",
+  "clips/unseen_pair_dev_v0_0098.mp4",
+  "clips/seen_object_dev_v0_0150.mp4"
+ ]
+}

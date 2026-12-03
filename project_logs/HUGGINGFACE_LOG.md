@@ -275,3 +275,11 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
   654 s, 0.91 dollars.
 - Cost: not read. Estimate for the four: 5.46 dollars. Problems: none.
 - Running total: all thirty-four jobs so far, about 72.5 dollars by my estimate. The billing page is the truth.
+
+### 2026-12-03, about 17:40 CST. `eval-ab` (one h200); one new private dataset repo
+
+- `eval-ab`, job `6b11ed5beac0109646acc170`: the eval command in its dev form from a fresh clone of the clean
+  branch. Estimate before: 0.60 dollars, timeout 15 minutes. Running 388 s, 0.54 dollars. Result 196 of 257.
+- Repo: `hf repos create Chidera123/gemma4-lora-main-files --type dataset --private`; `private: true` and 401
+  without a token checked before the upload and after it. 171 files, 291 MB.
+- Running total: all thirty-five jobs so far, about 73.0 dollars by my estimate. The billing page is the truth.

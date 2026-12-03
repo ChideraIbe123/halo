@@ -1695,3 +1695,19 @@ split, exact final number: base 88, v3u 87. 60 everyday requests written by the 
 reasoning, code, writing, format, refusals), graded blind by `gpt-6.2-sol` in a random order per pair: tuned
 better 10, same 31, tuned worse 19 (code 5, writing 6, refusals 6, reasoning 1, format 1). No answer of either
 model is a scene spec (0 of 360). Many open answers of both models end at the token limit.
+
+## 2026-12-03, evening. Clean submission branch (rehearsal) and the eval from a fresh clone
+
+- Branch `submission-rehearsal` on the private origin: one commit (0f98fb4a) on `base_commit`, holding the work
+  branch's tree at 6334b920 without the large files. 390 files changed against the base, 24.9 MB of files, 3.6 MB
+  packed; the largest are `scenespec/data/name_pool_v5_trimmed.json` (2.72 MB), `unsupported_v0.jsonl` (2.29),
+  `name_pool_v5.json` (2.04), `tasks_v1.jsonl` (1.28), `gen_tasks_v6.jsonl` (1.15). The work branch is unchanged.
+- Left out of git and uploaded to the private dataset repo `Chidera123/gemma4-lora-main-files` (171 files, 291
+  MB): every `sft_*.jsonl` training set and its `_verified` file (v8 and v9 included), every result file over
+  200 KB, `scenespec/media/`, and `MUJOCO_LOG.TXT`. `scenespec/large_files.json` pins each by SHA-256 and
+  `scenespec/large_files.py` downloads on demand; `train_plain.py` calls it for its data file. One download was
+  tested against the original bytes.
+- Fresh clone of that branch, job `eval-ab`: `python -m scenespec.eval --data scenespec/data/dev_v0_plus_dev2_v0.jsonl
+  --sizes scenespec/data/sizes_v3_names_reviewed.json --seed 0 --bootstrap_mujoco --adapter
+  Chidera123/gemma4-26b-a4b-lora-main` gives 196 of 257 (76.3 percent), MuJoCo from the mirror in 5.2 s. Running
+  388 s, about 0.54 dollars.

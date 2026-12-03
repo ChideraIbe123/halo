@@ -890,3 +890,17 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   No set was changed; the participant decides.
 - Manifest draft filled on the private branch with `final_review: false`; test numbers empty. The eval command
   cannot run at `base_commit`, where `scenespec/` does not exist.
+
+## 2026-12-03, afternoon. v7: the teacher's scenes with Gemma's own object sizes
+
+- Participant's idea: v6b showed that training on Gemma's own sizes helps sizes on unseen names (79.0 against
+  73.9 percent of the 157 unseen tasks), and its scenes were worse because the scenes were Gemma's too. v7 keeps
+  the scene of each v3u training row and changes only the object size.
+- Build, CPU only: for each v3u row, take the few-shot greedy answer for the same task from the v6 generation. If
+  its object size is inside the reference range, put it into the row in place of the row's object size, keeping
+  the row's orientation (largest to largest, and so on). Run stages 1 to 3 on the new row; keep it if it passes,
+  otherwise keep the original row. The five few-shot example tasks keep their original rows.
+- **Rule, logged before any v7 score exists: v7 replaces v3u as the official model only if the mean of its two
+  seeds beats 196 on the pooled 257 by 8 or more (mean of 204 or more) and is not below 51 on the second dev set.
+  Otherwise v3u stays.**
+- Two training runs with different seeds, the v3u settings; scored on dev and dev2 exactly as v3u was.

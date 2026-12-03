@@ -7,7 +7,7 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 | Jobs | GPU hours | Dollars spent |
 |---|---|---|
-| 5 | 0.94 H200 (3,372 s) | about 4.69 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
+| 6 | 1.09 H200 (3,917 s) | about 5.45 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
 
 ## Rules for this platform
 
@@ -85,3 +85,19 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - Problems: none. A liger_kernel import warning appears in the log and did not stop the run.
 - Outputs in the private bucket: `runs/d_train.json`, `runs/d_train.log`, `runs/d_dev.json`, `adapters/run-d/`.
 - This is the first Halo training run on this platform: the same script path as on Modal works here unchanged.
+
+### 2026-12-02, 19:57 to 20:07 CST. `infer-e`: estimates for the labeling rule (one h200)
+
+- Started by: Claude Code, on the participant's go (cap 1.00 dollar). Estimate before: 0.74 dollars.
+- Job `6b10cc982568543f63de6131`, timeout 12 minutes. One task for each of the 146 training names: base Gemma with
+  the earlier-examples few-shot prompt (batch 4), then tuned v2 read from its private Hub repo (batch 8).
+- Running 545 s. Cost: not read. Estimate: about 0.76 dollars.
+- Results: `scenespec/results/hf/e_fewshot.json`, `e_v2.json`.
+
+### 2026-12-02, about 20:00 CST. Private Hub backup of v3u, with a visibility mistake
+
+- The v3u adapter (from the private bucket) and its training data were uploaded with the local `hf` CLI to
+  `Chidera123/scenespec-gemma4-26b-a4b-lora-v3u` and `Chidera123/scenespec-sft-v3u`. No compute cost.
+- The create command failed and the upload created both repos public. They were public for about 15 seconds
+  (01:59:59 to about 02:00:12 UTC, 2026-12-03) before being set private. Verified after: `private: true`, 401
+  without a token, 0 downloads. Details in DECISIONS.md.

@@ -446,3 +446,6 @@ Unverified or weak:
   Estimated total about 75.4 dollars. The dashboard is the truth.
 - WordNet 3.1 (`wn3.1.dict.tar.gz` from wordnetcode.princeton.edu) and the Open Images boxable class list are kept
   outside the repo in `~/Documents/Halo-Competition/external_lists/`.
+- OpenAI, later on the night of 2026-12-02, by token count: pool trim 0.28, teacher estimates for the pool 2.39.
+  Estimated total about 78.1 dollars.
+- The THINGS concept file and the OpenSubtitles frequency list are kept outside the repo in `external_lists/`.

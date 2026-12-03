@@ -1,0 +1,153 @@
+{
+ "all_146_names": {
+  "median": {
+   "names": 146,
+   "labeled": 146,
+   "coverage_percent": 100.0,
+   "inside": 129,
+   "inside_percent": 88.4,
+   "names_outside": [
+    "atomizer",
+    "beeper",
+    "bobbin",
+    "brick",
+    "chocolate",
+    "clip",
+    "floss",
+    "freshener",
+    "hamburger",
+    "inhaler",
+    "lock",
+    "measure",
+    "nutcracker",
+    "popsicle",
+    "tachometer",
+    "timer",
+    "tongs"
+   ]
+  },
+  "agree_25": {
+   "names": 146,
+   "labeled": 54,
+   "coverage_percent": 37.0,
+   "inside": 53,
+   "inside_percent": 98.1,
+   "names_outside": [
+    "bar"
+   ]
+  },
+  "agree_50": {
+   "names": 146,
+   "labeled": 103,
+   "coverage_percent": 70.5,
+   "inside": 97,
+   "inside_percent": 94.2,
+   "names_outside": [
+    "asparagus",
+    "atomizer",
+    "beeper",
+    "bobbin",
+    "clip",
+    "hamburger"
+   ]
+  },
+  "single_estimates_inside_percent": {
+   "teacher": 89.7,
+   "fewshot": 82.1,
+   "hint": 69.2,
+   "v2": 87.5
+  }
+ },
+ "107_new_names_v2_never_trained_on": {
+  "median": {
+   "names": 107,
+   "labeled": 107,
+   "coverage_percent": 100.0,
+   "inside": 91,
+   "inside_percent": 85.0,
+   "names_outside": [
+    "atomizer",
+    "beeper",
+    "bobbin",
+    "brick",
+    "chocolate",
+    "clip",
+    "floss",
+    "freshener",
+    "hamburger",
+    "inhaler",
+    "lock",
+    "measure",
+    "nutcracker",
+    "popsicle",
+    "tachometer",
+    "timer"
+   ]
+  },
+  "agree_25": {
+   "names": 107,
+   "labeled": 31,
+   "coverage_percent": 29.0,
+   "inside": 31,
+   "inside_percent": 100.0,
+   "names_outside": []
+  },
+  "agree_50": {
+   "names": 107,
+   "labeled": 75,
+   "coverage_percent": 70.1,
+   "inside": 69,
+   "inside_percent": 92.0,
+   "names_outside": [
+    "asparagus",
+    "atomizer",
+    "beeper",
+    "bobbin",
+    "clip",
+    "hamburger"
+   ]
+  },
+  "single_estimates_inside_percent": {
+   "teacher": 91.6,
+   "fewshot": 78.3,
+   "hint": 65.4,
+   "v2": 82.9
+  }
+ },
+ "39_old_names_v2_trained_on": {
+  "median": {
+   "names": 39,
+   "labeled": 39,
+   "coverage_percent": 100.0,
+   "inside": 38,
+   "inside_percent": 97.4,
+   "names_outside": [
+    "tongs"
+   ]
+  },
+  "agree_25": {
+   "names": 39,
+   "labeled": 23,
+   "coverage_percent": 59.0,
+   "inside": 22,
+   "inside_percent": 95.7,
+   "names_outside": [
+    "bar"
+   ]
+  },
+  "agree_50": {
+   "names": 39,
+   "labeled": 28,
+   "coverage_percent": 71.8,
+   "inside": 28,
+   "inside_percent": 100.0,
+   "names_outside": []
+  },
+  "single_estimates_inside_percent": {
+   "teacher": 84.2,
+   "fewshot": 92.3,
+   "hint": 79.5,
+   "v2": 100.0
+  }
+ }
+}

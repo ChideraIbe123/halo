@@ -710,3 +710,50 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   File `scenespec/data/name_pool_v5.json`. Nothing further is launched.
 - Row balance for v5: the run with no cap on the old names is level or ahead of v3 in every bucket, so the old
   names' rows should be kept in full.
+
+## 2026-12-02, night. v3u is the model going forward
+
+- v3u = v3's data with every old-name row kept (7,767 rows), same settings. Under the end-game rule it replaces
+  v3: 196 against 190 on the pooled 257 dev tasks, one try, stages 1 to 3. v5 keeps the old names' rows in full.
+- Backup: private Hub repos `Chidera123/scenespec-gemma4-26b-a4b-lora-v3u` (commit d3378a10...) and
+  `Chidera123/scenespec-sft-v3u` (commit 84d36983...).
+- A mistake in that backup: `hf repo create --private` is not a command of this CLI version and failed, and
+  `hf upload` then created both repos with the default visibility, public. They were public from 01:59:59 UTC to
+  about 02:00:12 UTC on 2026-12-03, roughly 15 seconds, then set private through the API. Both now answer 401
+  without a token and show 0 downloads. What was exposed in that window: the v3u adapter, the 7,767 training rows
+  and the training record. From now on a repo is created private first and its visibility checked before any upload.
+
+## 2026-12-02, night. Labeling rule frozen
+
+- Criterion set by the participant: among rules that label at least 70 percent of names, the highest share of
+  labels inside the reviewed range; on a tie, more coverage.
+- Measured on one task for each of the 146 training names, four estimates: teacher, few-shot prompt (earlier
+  examples), context hint, tuned v2. `scenespec/results/labeler_rule_choice_v0.json`.
+
+| Rule | Names labeled | Labels inside the reviewed range |
+|---|---|---|
+| Median of the four | 146 of 146 (100.0%) | 129 (88.4%) |
+| 3 of 4 within 25% | 54 of 146 (37.0%) | 53 (98.1%) |
+| 3 of 4 within 50% | 103 of 146 (70.5%) | 97 (94.2%) |
+
+- Chosen and frozen: **at least 3 of the 4 estimates agree pairwise within 50 percent on every sorted extent; the
+  label is the per-extent median of the largest agreeing group.** "Within 25 percent" labels 37.0 percent of names
+  and is below the floor. The median labels every name and is inside on 88.4 percent.
+- On the 107 new names alone, which v2 never trained on, the order is the same: agree-50 labels 70.1 percent with
+  92.0 percent inside; the median 85.0 percent inside.
+- The range of an accepted label: the participant fixed plus or minus 25 percent for the median rule only. For the
+  agreement rule I use the same, label plus or minus 25 percent on each extent. This is my choice and is open to change.
+- For a pooled name with three sentences: each source's estimate for the name is the per-extent median of its
+  readable answers over the three sentences; the rule is then applied to the four per-name estimates.
+- Auto-labeled ranges are kept apart from reviewed ranges, in their own file, and marked `auto_label`.
+
+## 2026-12-02, night. Pool trimmed and extended
+
+- Added the THINGS concept list (1,854 concepts, `concepts-metadata_things.tsv` from the THINGS project on OSF).
+- A name is kept only if it passes the earlier sol filter, the frequency floor (among the 50,000 most frequent
+  words of the OpenSubtitles 2018 English list, hermitdave/FrequencyWords `en_50k.txt`), and the second sol
+  question (an everyday household, kitchen, office, food, toy or tool item a person might ask a robot to pick up,
+  and not a weapon). Same exclusion rule as before. Script `scenespec/tasks/trim_name_pool_v5.py`.
+- Result: 6434 candidates; 970 pass the first filter; 466 also pass the floor; 372 pass all three
+  (wordnet 294, droid 39, things 19, lvis 16, open_images 4). 119 of the 372 are THINGS concepts.
+  File `scenespec/data/name_pool_v5_trimmed.json`.

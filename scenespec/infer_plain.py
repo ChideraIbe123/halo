@@ -11,7 +11,7 @@ import json
 import time
 from pathlib import Path
 
-from scenespec.prompt import build_fewshot_messages, build_prompt
+from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt
 
 MODEL, REVISION = "google/gemma-4-26B-A4B-it", "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
 
@@ -26,6 +26,7 @@ def main():
     ap.add_argument("--saved_scale", type=float, default=0.0, help="write a copy of the adapter with its LoRA update scaled by this value (lora_alpha multiplied) and load that copy")
     ap.add_argument("--saved_adapter_dir", default="", help="where the scaled copy is written")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--hint", action="store_true", help="ask the size-hint question instead of asking for a scene spec")
     ap.add_argument("--batch_size", type=int, default=8)
     ap.add_argument("--max_new_tokens", type=int, default=256)
     args = ap.parse_args()
@@ -37,7 +38,10 @@ def main():
     rows = [json.loads(line) for line in Path(args.tasks).read_text().splitlines() if line.strip()]
     rows = rows[: args.limit] if args.limit else rows
     examples = [json.loads(line) for line in Path(args.fewshot).read_text().splitlines() if line.strip()] if args.fewshot else None
-    chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"])}] for r in rows]
+    if args.hint:
+        chats = [[{"role": "user", "content": build_hint_prompt(r["text"], r["contract"])}] for r in rows]
+    else:
+        chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"])}] for r in rows]
     path = snapshot_download(MODEL, revision=REVISION)
     tokenizer = AutoTokenizer.from_pretrained(path)
     tokenizer.padding_side = "left"

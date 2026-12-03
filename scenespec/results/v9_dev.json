@@ -1,0 +1,1160 @@
+{
+ "v9_seed0": {
+  "dev": {
+   "all": {
+    "passed": 138,
+    "of": 182,
+    "percent": 75.8,
+    "interval95": [
+     69.1,
+     81.5
+    ]
+   },
+   "seen_object": {
+    "passed": 32,
+    "of": 40,
+    "percent": 80.0,
+    "interval95": [
+     65.2,
+     89.5
+    ]
+   },
+   "unseen_object": {
+    "passed": 50,
+    "of": 82,
+    "percent": 61.0,
+    "interval95": [
+     50.2,
+     70.8
+    ]
+   },
+   "unseen_pair": {
+    "passed": 56,
+    "of": 60,
+    "percent": 93.3,
+    "interval95": [
+     84.1,
+     97.4
+    ]
+   }
+  },
+  "dev2": {
+   "all": {
+    "passed": 51,
+    "of": 75,
+    "percent": 68.0,
+    "interval95": [
+     56.8,
+     77.5
+    ]
+   },
+   "without_reviewer_only": {
+    "passed": 35,
+    "of": 55,
+    "percent": 63.6,
+    "interval95": [
+     50.4,
+     75.1
+    ]
+   },
+   "real": {
+    "passed": 10,
+    "of": 16,
+    "percent": 62.5,
+    "interval95": [
+     38.6,
+     81.5
+    ]
+   },
+   "synthetic": {
+    "passed": 41,
+    "of": 59,
+    "percent": 69.5,
+    "interval95": [
+     56.9,
+     79.7
+    ]
+   }
+  },
+  "pooled_unseen": {
+   "passes": {
+    "passed": 101,
+    "of": 157,
+    "percent": 64.3,
+    "interval95": [
+     56.6,
+     71.4
+    ]
+   },
+   "object_size_in_range": 75.8,
+   "all_other_checks_pass": 87.9,
+   "counts": {
+    "tasks": 157,
+    "size_in_range": 119,
+    "other_checks_pass": 138
+   }
+  },
+  "stage4": {
+   "dev": {
+    "passed": 122,
+    "of": 160,
+    "percent": 76.2,
+    "interval95": [
+     69.1,
+     82.2
+    ]
+   },
+   "dev2": {
+    "passed": 48,
+    "of": 75,
+    "percent": 64.0,
+    "interval95": [
+     52.7,
+     73.9
+    ]
+   }
+  },
+  "against_greedy": {
+   "answers_that_differ": 248,
+   "help": 4,
+   "hurt": 11,
+   "same_verdict": 233,
+   "help_names": {
+    "cellar": 2,
+    "tape": 1,
+    "crayon": 1
+   },
+   "hurt_names": {
+    "chopstick": 3,
+    "spoon": 2,
+    "bottle": 2,
+    "cellar": 1,
+    "pod": 1,
+    "cube": 1,
+    "milk": 1
+   }
+  },
+  "pooled_257": {
+   "passed": 189,
+   "of": 257
+  }
+ },
+ "v9_seed1": {
+  "dev": {
+   "all": {
+    "passed": 150,
+    "of": 182,
+    "percent": 82.4,
+    "interval95": [
+     76.2,
+     87.3
+    ]
+   },
+   "seen_object": {
+    "passed": 35,
+    "of": 40,
+    "percent": 87.5,
+    "interval95": [
+     73.9,
+     94.5
+    ]
+   },
+   "unseen_object": {
+    "passed": 60,
+    "of": 82,
+    "percent": 73.2,
+    "interval95": [
+     62.7,
+     81.6
+    ]
+   },
+   "unseen_pair": {
+    "passed": 55,
+    "of": 60,
+    "percent": 91.7,
+    "interval95": [
+     81.9,
+     96.4
+    ]
+   }
+  },
+  "dev2": {
+   "all": {
+    "passed": 48,
+    "of": 75,
+    "percent": 64.0,
+    "interval95": [
+     52.7,
+     73.9
+    ]
+   },
+   "without_reviewer_only": {
+    "passed": 34,
+    "of": 55,
+    "percent": 61.8,
+    "interval95": [
+     48.6,
+     73.5
+    ]
+   },
+   "real": {
+    "passed": 11,
+    "of": 16,
+    "percent": 68.8,
+    "interval95": [
+     44.4,
+     85.8
+    ]
+   },
+   "synthetic": {
+    "passed": 37,
+    "of": 59,
+    "percent": 62.7,
+    "interval95": [
+     50.0,
+     73.9
+    ]
+   }
+  },
+  "pooled_unseen": {
+   "passes": {
+    "passed": 108,
+    "of": 157,
+    "percent": 68.8,
+    "interval95": [
+     61.2,
+     75.5
+    ]
+   },
+   "object_size_in_range": 77.1,
+   "all_other_checks_pass": 86.0,
+   "counts": {
+    "tasks": 157,
+    "size_in_range": 121,
+    "other_checks_pass": 135
+   }
+  },
+  "stage4": {
+   "dev": {
+    "passed": 131,
+    "of": 160,
+    "percent": 81.9,
+    "interval95": [
+     75.2,
+     87.1
+    ]
+   },
+   "dev2": {
+    "passed": 45,
+    "of": 75,
+    "percent": 60.0,
+    "interval95": [
+     48.7,
+     70.3
+    ]
+   }
+  },
+  "against_greedy": {
+   "answers_that_differ": 202,
+   "help": 16,
+   "hurt": 14,
+   "same_verdict": 172,
+   "help_names": {
+    "cellar": 6,
+    "toothbrush": 4,
+    "chopstick": 2,
+    "fork": 1,
+    "bottle": 1,
+    "crayon": 1,
+    "zucchini": 1
+   },
+   "hurt_names": {
+    "lighter": 3,
+    "carrot": 2,
+    "chopstick": 2,
+    "cellar": 1,
+    "pod": 1,
+    "cube": 1,
+    "spoon": 1,
+    "bottle": 1,
+    "soap": 1,
+    "teabag": 1
+   }
+  },
+  "pooled_257": {
+   "passed": 198,
+   "of": 257
+  }
+ },
+ "v9_seed0_negative": {
+  "dev": {
+   "all": {
+    "passed": 102,
+    "of": 182,
+    "percent": 56.0,
+    "interval95": [
+     48.8,
+     63.1
+    ]
+   },
+   "seen_object": {
+    "passed": 12,
+    "of": 40,
+    "percent": 30.0,
+    "interval95": [
+     18.1,
+     45.4
+    ]
+   },
+   "unseen_object": {
+    "passed": 57,
+    "of": 82,
+    "percent": 69.5,
+    "interval95": [
+     58.9,
+     78.4
+    ]
+   },
+   "unseen_pair": {
+    "passed": 33,
+    "of": 60,
+    "percent": 55.0,
+    "interval95": [
+     42.5,
+     66.9
+    ]
+   }
+  },
+  "dev2": {
+   "all": {
+    "passed": 37,
+    "of": 75,
+    "percent": 49.3,
+    "interval95": [
+     38.3,
+     60.4
+    ]
+   },
+   "without_reviewer_only": {
+    "passed": 28,
+    "of": 55,
+    "percent": 50.9,
+    "interval95": [
+     38.1,
+     63.6
+    ]
+   },
+   "real": {
+    "passed": 3,
+    "of": 16,
+    "percent": 18.8,
+    "interval95": [
+     6.6,
+     43.0
+    ]
+   },
+   "synthetic": {
+    "passed": 34,
+    "of": 59,
+    "percent": 57.6,
+    "interval95": [
+     44.9,
+     69.4
+    ]
+   }
+  },
+  "pooled_unseen": {
+   "passes": {
+    "passed": 94,
+    "of": 157,
+    "percent": 59.9,
+    "interval95": [
+     52.1,
+     67.2
+    ]
+   },
+   "object_size_in_range": 70.7,
+   "all_other_checks_pass": 76.4,
+   "counts": {
+    "tasks": 157,
+    "size_in_range": 111,
+    "other_checks_pass": 120
+   }
+  },
+  "stage4": {
+   "dev": {
+    "passed": 89,
+    "of": 160,
+    "percent": 55.6,
+    "interval95": [
+     47.9,
+     63.1
+    ]
+   },
+   "dev2": {
+    "passed": 36,
+    "of": 75,
+    "percent": 48.0,
+    "interval95": [
+     37.1,
+     59.1
+    ]
+   }
+  },
+  "against_greedy": {
+   "answers_that_differ": 257,
+   "help": 16,
+   "hurt": 73,
+   "same_verdict": 168,
+   "help_names": {
+    "fork": 6,
+    "battery": 3,
+    "toothbrush": 2,
+    "bottle": 2,
+    "toy": 1,
+    "glass": 1,
+    "eggplant": 1
+   },
+   "hurt_names": {
+    "marker": 10,
+    "tape": 8,
+    "spoon": 8,
+    "toothpaste": 5,
+    "pencil": 4,
+    "cube": 4,
+    "pod": 3,
+    "bottle": 3,
+    "microphone": 3,
+    "syringe": 3,
+    "remote": 2,
+    "spatula": 2,
+    "block": 2,
+    "carrot": 1,
+    "lemon": 1,
+    "chopstick": 1,
+    "candy": 1,
+    "pen": 1,
+    "bar": 1,
+    "scissors": 1,
+    "apple": 1,
+    "knife": 1,
+    "crayon": 1,
+    "eggplant": 1,
+    "eraser": 1,
+    "lighter": 1,
+    "milk": 1,
+    "soap": 1,
+    "zucchini": 1
+   }
+  },
+  "pooled_257": {
+   "passed": 139,
+   "of": 257
+  }
+ },
+ "v3u": {
+  "dev": {
+   "all": {
+    "passed": 145,
+    "of": 182,
+    "percent": 79.7,
+    "interval95": [
+     73.2,
+     84.9
+    ]
+   },
+   "seen_object": {
+    "passed": 36,
+    "of": 40,
+    "percent": 90.0,
+    "interval95": [
+     76.9,
+     96.0
+    ]
+   },
+   "unseen_object": {
+    "passed": 52,
+    "of": 82,
+    "percent": 63.4,
+    "interval95": [
+     52.6,
+     73.0
+    ]
+   },
+   "unseen_pair": {
+    "passed": 57,
+    "of": 60,
+    "percent": 95.0,
+    "interval95": [
+     86.3,
+     98.3
+    ]
+   }
+  },
+  "dev2": {
+   "all": {
+    "passed": 51,
+    "of": 75,
+    "percent": 68.0,
+    "interval95": [
+     56.8,
+     77.5
+    ]
+   },
+   "without_reviewer_only": {
+    "passed": 34,
+    "of": 55,
+    "percent": 61.8,
+    "interval95": [
+     48.6,
+     73.5
+    ]
+   },
+   "real": {
+    "passed": 9,
+    "of": 16,
+    "percent": 56.2,
+    "interval95": [
+     33.2,
+     76.9
+    ]
+   },
+   "synthetic": {
+    "passed": 42,
+    "of": 59,
+    "percent": 71.2,
+    "interval95": [
+     58.6,
+     81.2
+    ]
+   }
+  },
+  "pooled_unseen": {
+   "passes": {
+    "passed": 103,
+    "of": 157,
+    "percent": 65.6,
+    "interval95": [
+     57.9,
+     72.6
+    ]
+   },
+   "object_size_in_range": 73.9,
+   "all_other_checks_pass": 88.5,
+   "counts": {
+    "tasks": 157,
+    "size_in_range": 116,
+    "other_checks_pass": 139
+   }
+  },
+  "stage4": {
+   "dev": {
+    "passed": 126,
+    "of": 160,
+    "percent": 78.8,
+    "interval95": [
+     71.8,
+     84.4
+    ]
+   },
+   "dev2": {
+    "passed": 51,
+    "of": 75,
+    "percent": 68.0,
+    "interval95": [
+     56.8,
+     77.5
+    ]
+   }
+  },
+  "pooled_257": {
+   "passed": 196,
+   "of": 257
+  }
+ },
+ "unseen_names": {
+  "avocado": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 3,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 3,
+    "size_in_range": 3
+   },
+   "v9_seed0_negative": {
+    "passed": 3,
+    "size_in_range": 5
+   },
+   "v3u": {
+    "passed": 3,
+    "size_in_range": 3
+   }
+  },
+  "battery": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 1,
+    "size_in_range": 1
+   },
+   "v9_seed1": {
+    "passed": 1,
+    "size_in_range": 1
+   },
+   "v9_seed0_negative": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v3u": {
+    "passed": 1,
+    "size_in_range": 1
+   }
+  },
+  "carrot": {
+   "tasks": 8,
+   "v9_seed0": {
+    "passed": 7,
+    "size_in_range": 7
+   },
+   "v9_seed1": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 6,
+    "size_in_range": 8
+   },
+   "v3u": {
+    "passed": 7,
+    "size_in_range": 7
+   }
+  },
+  "case": {
+   "tasks": 10,
+   "v9_seed0": {
+    "passed": 6,
+    "size_in_range": 7
+   },
+   "v9_seed1": {
+    "passed": 6,
+    "size_in_range": 6
+   },
+   "v9_seed0_negative": {
+    "passed": 6,
+    "size_in_range": 6
+   },
+   "v3u": {
+    "passed": 6,
+    "size_in_range": 6
+   }
+  },
+  "cellar": {
+   "tasks": 10,
+   "v9_seed0": {
+    "passed": 2,
+    "size_in_range": 3
+   },
+   "v9_seed1": {
+    "passed": 6,
+    "size_in_range": 6
+   },
+   "v9_seed0_negative": {
+    "passed": 1,
+    "size_in_range": 1
+   },
+   "v3u": {
+    "passed": 1,
+    "size_in_range": 1
+   }
+  },
+  "chopstick": {
+   "tasks": 7,
+   "v9_seed0": {
+    "passed": 1,
+    "size_in_range": 2
+   },
+   "v9_seed1": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v9_seed0_negative": {
+    "passed": 3,
+    "size_in_range": 3
+   },
+   "v3u": {
+    "passed": 4,
+    "size_in_range": 5
+   }
+  },
+  "crayon": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 4,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 4,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 2,
+    "size_in_range": 5
+   },
+   "v3u": {
+    "passed": 3,
+    "size_in_range": 4
+   }
+  },
+  "cutter": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 3,
+    "size_in_range": 4
+   },
+   "v9_seed1": {
+    "passed": 3,
+    "size_in_range": 4
+   },
+   "v9_seed0_negative": {
+    "passed": 3,
+    "size_in_range": 3
+   },
+   "v3u": {
+    "passed": 3,
+    "size_in_range": 4
+   }
+  },
+  "eggplant": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 2,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 2,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 2,
+    "size_in_range": 2
+   },
+   "v3u": {
+    "passed": 2,
+    "size_in_range": 5
+   }
+  },
+  "eraser": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 4,
+    "size_in_range": 5
+   },
+   "v3u": {
+    "passed": 5,
+    "size_in_range": 5
+   }
+  },
+  "fork": {
+   "tasks": 10,
+   "v9_seed0": {
+    "passed": 3,
+    "size_in_range": 3
+   },
+   "v9_seed1": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v9_seed0_negative": {
+    "passed": 9,
+    "size_in_range": 10
+   },
+   "v3u": {
+    "passed": 3,
+    "size_in_range": 3
+   }
+  },
+  "glass": {
+   "tasks": 1,
+   "v9_seed0": {
+    "passed": 0,
+    "size_in_range": 1
+   },
+   "v9_seed1": {
+    "passed": 0,
+    "size_in_range": 1
+   },
+   "v9_seed0_negative": {
+    "passed": 1,
+    "size_in_range": 1
+   },
+   "v3u": {
+    "passed": 0,
+    "size_in_range": 1
+   }
+  },
+  "lemon": {
+   "tasks": 7,
+   "v9_seed0": {
+    "passed": 7,
+    "size_in_range": 7
+   },
+   "v9_seed1": {
+    "passed": 7,
+    "size_in_range": 7
+   },
+   "v9_seed0_negative": {
+    "passed": 6,
+    "size_in_range": 6
+   },
+   "v3u": {
+    "passed": 7,
+    "size_in_range": 7
+   }
+  },
+  "lighter": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 4,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 1,
+    "size_in_range": 1
+   },
+   "v9_seed0_negative": {
+    "passed": 3,
+    "size_in_range": 4
+   },
+   "v3u": {
+    "passed": 4,
+    "size_in_range": 4
+   }
+  },
+  "marshmallow": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v9_seed1": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v9_seed0_negative": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v3u": {
+    "passed": 4,
+    "size_in_range": 4
+   }
+  },
+  "microphone": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v9_seed1": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v9_seed0_negative": {
+    "passed": 1,
+    "size_in_range": 1
+   },
+   "v3u": {
+    "passed": 4,
+    "size_in_range": 4
+   }
+  },
+  "milk": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 3,
+    "size_in_range": 4
+   },
+   "v9_seed1": {
+    "passed": 4,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 3,
+    "size_in_range": 4
+   },
+   "v3u": {
+    "passed": 4,
+    "size_in_range": 5
+   }
+  },
+  "remote": {
+   "tasks": 10,
+   "v9_seed0": {
+    "passed": 10,
+    "size_in_range": 10
+   },
+   "v9_seed1": {
+    "passed": 10,
+    "size_in_range": 10
+   },
+   "v9_seed0_negative": {
+    "passed": 8,
+    "size_in_range": 8
+   },
+   "v3u": {
+    "passed": 10,
+    "size_in_range": 10
+   }
+  },
+  "soap": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v9_seed1": {
+    "passed": 3,
+    "size_in_range": 4
+   },
+   "v9_seed0_negative": {
+    "passed": 3,
+    "size_in_range": 4
+   },
+   "v3u": {
+    "passed": 4,
+    "size_in_range": 4
+   }
+  },
+  "strawberry": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v3u": {
+    "passed": 5,
+    "size_in_range": 5
+   }
+  },
+  "syringe": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 2,
+    "size_in_range": 4
+   },
+   "v3u": {
+    "passed": 5,
+    "size_in_range": 5
+   }
+  },
+  "teabag": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 2,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 1,
+    "size_in_range": 4
+   },
+   "v9_seed0_negative": {
+    "passed": 2,
+    "size_in_range": 5
+   },
+   "v3u": {
+    "passed": 2,
+    "size_in_range": 5
+   }
+  },
+  "toothbrush": {
+   "tasks": 4,
+   "v9_seed0": {
+    "passed": 0,
+    "size_in_range": 0
+   },
+   "v9_seed1": {
+    "passed": 4,
+    "size_in_range": 4
+   },
+   "v9_seed0_negative": {
+    "passed": 2,
+    "size_in_range": 2
+   },
+   "v3u": {
+    "passed": 0,
+    "size_in_range": 0
+   }
+  },
+  "toothpaste": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed1": {
+    "passed": 5,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 0,
+    "size_in_range": 0
+   },
+   "v3u": {
+    "passed": 5,
+    "size_in_range": 5
+   }
+  },
+  "toy": {
+   "tasks": 10,
+   "v9_seed0": {
+    "passed": 9,
+    "size_in_range": 9
+   },
+   "v9_seed1": {
+    "passed": 9,
+    "size_in_range": 9
+   },
+   "v9_seed0_negative": {
+    "passed": 10,
+    "size_in_range": 10
+   },
+   "v3u": {
+    "passed": 9,
+    "size_in_range": 9
+   }
+  },
+  "zucchini": {
+   "tasks": 5,
+   "v9_seed0": {
+    "passed": 2,
+    "size_in_range": 4
+   },
+   "v9_seed1": {
+    "passed": 3,
+    "size_in_range": 5
+   },
+   "v9_seed0_negative": {
+    "passed": 1,
+    "size_in_range": 1
+   },
+   "v3u": {
+    "passed": 2,
+    "size_in_range": 4
+   }
+  }
+ },
+ "tolerance_report_only": {
+  "note": "Report only. The official size tolerance is 0. Object and target ranges are widened by the tolerance on both sides; stages 1 to 3.",
+  "models": {
+   "v3u": {
+    "0.00": {
+     "scored": 257,
+     "passed_257": 196,
+     "unseen_tasks": 157,
+     "unseen_passed": 103,
+     "unseen_size_in_range": 116,
+     "unseen_size_misses": 41
+    },
+    "0.10": {
+     "scored": 257,
+     "passed_257": 209,
+     "unseen_tasks": 157,
+     "unseen_passed": 116,
+     "unseen_size_in_range": 128,
+     "unseen_size_misses": 29
+    },
+    "0.20": {
+     "scored": 257,
+     "passed_257": 219,
+     "unseen_tasks": 157,
+     "unseen_passed": 125,
+     "unseen_size_in_range": 138,
+     "unseen_size_misses": 19
+    }
+   },
+   "v9_seed0": {
+    "0.00": {
+     "scored": 257,
+     "passed_257": 189,
+     "unseen_tasks": 157,
+     "unseen_passed": 101,
+     "unseen_size_in_range": 119,
+     "unseen_size_misses": 38
+    },
+    "0.10": {
+     "scored": 257,
+     "passed_257": 198,
+     "unseen_tasks": 157,
+     "unseen_passed": 108,
+     "unseen_size_in_range": 126,
+     "unseen_size_misses": 31
+    },
+    "0.20": {
+     "scored": 257,
+     "passed_257": 212,
+     "unseen_tasks": 157,
+     "unseen_passed": 120,
+     "unseen_size_in_range": 134,
+     "unseen_size_misses": 23
+    }
+   },
+   "v9_seed1": {
+    "0.00": {
+     "scored": 257,
+     "passed_257": 198,
+     "unseen_tasks": 157,
+     "unseen_passed": 108,
+     "unseen_size_in_range": 121,
+     "unseen_size_misses": 36
+    },
+    "0.10": {
+     "scored": 257,
+     "passed_257": 202,
+     "unseen_tasks": 157,
+     "unseen_passed": 112,
+     "unseen_size_in_range": 125,
+     "unseen_size_misses": 32
+    },
+    "0.20": {
+     "scored": 257,
+     "passed_257": 217,
+     "unseen_tasks": 157,
+     "unseen_passed": 126,
+     "unseen_size_in_range": 137,
+     "unseen_size_misses": 20
+    }
+   }
+  }
+ },
+ "models": {
+  "v3u": "scenespec/results/hf/d_dev.json",
+  "v9_seed0": "scenespec/results/hf/v_dev_pos.json",
+  "v9_seed1": "scenespec/results/hf/w_dev_pos.json",
+  "v9_seed0_negative": "scenespec/results/hf/v_dev_neg.json"
+ }
+}

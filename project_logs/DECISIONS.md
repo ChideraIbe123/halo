@@ -958,3 +958,6 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - **Rule, logged before any v9 score exists: v9 becomes the official model only if the mean of its two seeds
   beats 196 on the pooled 257 by 8 or more (204 or more) and is not below 51 on the second dev set.**
 - Hugging Face cap 12 dollars; no OpenAI calls.
+- Outcome (GEMMA_LOG.md): v9 passes 189 and 198 of the pooled 257 (mean 193.5) and 51 and 48 on the second dev
+  set. With the negative line seed 0 falls to 139, so the label is read. The rule is not met; **v3u stays.**
+  Guided decoding was not built.

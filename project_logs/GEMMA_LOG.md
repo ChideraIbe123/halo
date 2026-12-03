@@ -1586,3 +1586,42 @@ for those); the other 140 were still thinking at 1,536. On the 17 finished tasks
 13, the same count as with thinking off. With the thinking answer used where it finished and the thinking-off
 answer elsewhere, size in range on the 157 is unchanged (132 by the checker) and the three-way vote is unchanged
 at 214. The run does not answer the question: it needs about three times the token budget.
+
+## 2026-12-03, late afternoon. Tuned v9: advantage-conditioned training, two seeds
+
+Data `sft_v9` (`scenespec/build_training_set_v9.py`, summary `scenespec/data/sft_v9_summary.json`), CPU only,
+SHA-256 4a4d4c102f14. 11,108 rows: the 7,767 v3u rows with a last prompt line "Advantage: positive", and 3,341
+failed answers with "Advantage: negative, <first failed check>". The two data files are not in git (20 MB and
+7 MB); the script rebuilds them.
+
+- Candidates: every saved answer of the teacher (four output files) and of base Gemma with a few-shot prompt
+  (the v6 generation and the earlier few-shot runs) for the 2,744 v3u tasks, parsable JSON, rescored on stages 1
+  to 3 against the references the rows were filtered with. 29,942 distinct answers: teacher 13,242 pass and 6,284
+  fail; Gemma 6,927 pass and 3,489 fail.
+- Chosen: at most 2 per task, the nearest miss first, then the nearest with a different first failed check, else
+  the next nearest. Nearness: inside the bounds first, fewer failed checks first, then how far the worst extent
+  lies beyond its range edge (0.5 for a check that is not a size check).
+- Negatives by first failed check: target size 1,367, object size 1,314, fit 294, grasp width 153, overlap at
+  start 146, out of bounds 62, wrong keys 5. By source: teacher 1,815, base Gemma few-shot 1,526.
+- 2,162 negatives fail one size check only; 511 of them are within 10 percent of the range edge and 1,459 within
+  20 percent.
+- Tasks with no negative: 968 of 2,744. With two: 1,565, of which 622 have two different causes. 144 of 146
+  names have a negative.
+
+Training: jobs `train-v` (seed 0, 1,792.0 s) and `train-w` (seed 1, 1,916.7 s), the v3u settings, 2 epochs, the
+usual start-of-run counts. Scored with "Advantage: positive" as the last prompt line, one greedy answer on the 257
+dev tasks, stages 1 to 3 (`scenespec/results/v9_dev.json`).
+
+| Model | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| v9 seed 0, positive | 138 | 32 | 50 | 56 | 51 | 189 | 119 | 138 |
+| v9 seed 1, positive | 150 | 35 | 60 | 55 | 48 | 198 | 121 | 135 |
+| v9 seed 0, "negative, object size" | 102 | 12 | 57 | 33 | 37 | 139 | 111 | 120 |
+
+Size misses on the 157 unseen tasks at tolerance 0 / 10 / 20 percent (report only): v3u 41 / 29 / 19; v9 seed 0
+38 / 31 / 23; v9 seed 1 36 / 32 / 20.
+
+- Sanity check: with the negative line the pass count falls from 189 to 139, so the model reads the line.
+- Rule (logged first): mean of the two seeds 193.5 on the pooled 257, needed 204; second dev 51 and 48, mean
+  49.5, needed 51. **v9 does not become the official model.**

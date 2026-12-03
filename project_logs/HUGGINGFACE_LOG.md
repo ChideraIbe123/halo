@@ -248,3 +248,15 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
   mujoco_menagerie` (71 files with the Panda and Robotiq LICENSE files), `bootstrap/licenses` (the licence files
   inside each wheel; PyOpenGL's wheel has none, its METADATA is kept) and `bootstrap/NOTICE.md`.
 - Running total: all twenty-eight jobs so far, about 60.3 dollars by my estimate. The billing page is the truth.
+
+### 2026-12-03, 14:45 to 15:27 CST. `train-v`, `train-w`: v9 with seeds 0 and 1 (one h200 each)
+
+- Started by: Claude Code, on the participant's go (cap 12 dollars). Estimates before: 3.95 and 3.50 dollars.
+  Timeout 65 minutes each.
+- Jobs `6b11d4da9a452457e1862a59` and `6b11d4dbeac0109646aca7e7`: `sft_v9`, 11,108 rows, the v3u settings, 2
+  epochs (1,792.0 and 1,916.7 s), then one greedy answer on the 257 dev tasks with "Advantage: positive"; seed 0
+  once more with "Advantage: negative, object size". Running 2,464 and 2,354 s.
+- Cost: not read. Estimate: 3.42 and 3.27 dollars, 6.69 together.
+- Problems: none. Outputs in the private bucket: `runs/{v,w}_train.json`, `_train.log`, `v_dev_pos.json`,
+  `v_dev_neg.json`, `w_dev_pos.json`, `adapters/run-v`, `adapters/run-w`.
+- Running total: all thirty jobs so far, about 67.0 dollars by my estimate. The billing page is the truth.

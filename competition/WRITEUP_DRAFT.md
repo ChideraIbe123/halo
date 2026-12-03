@@ -282,6 +282,32 @@ a size for 72 names (49 percent), and 32 of those 72 medians lie inside the revi
 (44 percent), for 422 Firecrawl credits. Pages often describe another sense of the word or a larger variant. No
 fourth voter has been scored.
 
+## v9: advantage-conditioned training
+
+The v3u rows as positives, each prompt ending with "Advantage: positive", plus 3,341 failed answers of the teacher
+and of the few-shot prompt as negatives, each ending with "Advantage: negative" and its first failed check; near
+misses at the range edge were picked first. The model is asked with the positive line. The rule, logged first:
+mean of two seeds at 204 or more on the pooled 257 and second dev not below 51.
+
+| Model | Dev all | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|
+| v3u | 145 | 51 | 196 | 116 | 139 |
+| v9 seed 0 | 138 | 51 | 189 | 119 | 138 |
+| v9 seed 1 | 150 | 48 | 198 | 121 | 135 |
+| v9 seed 0, asked with "negative, object size" | 102 | 37 | 139 | 111 | 120 |
+
+It did not meet the rule (mean 193.5). The model does read the label: asked for a negative answer it passes 50
+fewer tasks. Sizes on unseen names moved by 3 to 5 tasks, inside the seed spread. Guided decoding was not tried.
+
+## Related work
+
+- Physical Intelligence, "pi-star-0.6: a VLA That Learns From Experience", arXiv:2511.14759. Its training recipe
+  labels each example as good or bad by an advantage estimate, puts that label into the model's input as text, and
+  asks for the good label at answer time; it also describes guided decoding that pushes the good-label prediction
+  away from the bad-label one. Our v9 experiment borrows the labeling: the checker plays the critic, passing
+  answers carry "Advantage: positive", and failed answers carry "Advantage: negative" with their first failed
+  check.
+
 ## Test results
 
 Empty. The test set is scored once, at the end.

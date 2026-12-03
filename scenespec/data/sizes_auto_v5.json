@@ -1,8 +1,8 @@
 {
  "name": "sizes_auto_v5",
  "units": "metres",
- "rule": "at least 3 of 4 estimates agree within 50 percent on every sorted extent; label = per-extent median of the agreeing group; range = label plus or minus 25 percent",
- "provenance": "Auto-labeled from model estimates. NOT reviewed by a person and NOT a reference for scoring.",
+ "rule": "label: 3 of 4 estimates within 50 percent (95 hand-kept names) or the teacher plus every source agreeing with it within 50 percent (25 hand-added names), per-extent median; range: label plus or minus 25 percent, or plus or minus 3 mm where larger, clipped to 5 mm and 30 cm",
+ "provenance": "Auto-labeled from model estimates, then every name checked by hand by the participant (2026-12-02). For filtering training rows only. NOT a reference for scoring dev, dev2 or test.",
  "objects": {
   "aerosol": {
    "rule": "supported",
@@ -21,12 +21,13 @@
     0.0475,
     0.15
    ],
+   "phrase": "aerosol can",
+   "sentence_phrase": "aerosol can",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "aerosol",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "anchovy": {
    "rule": "supported",
@@ -45,84 +46,13 @@
     0.018,
     0.1
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "anchovy",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "anjou": {
-   "rule": "supported",
-   "low": [
-    0.0525,
-    0.0525,
-    0.06
-   ],
-   "high": [
-    0.0875,
-    0.0875,
-    0.1
-   ],
-   "label": [
-    0.07,
-    0.07,
-    0.08
-   ],
+   "sentence_phrase": "anchovy",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "anjou",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "assistant": {
-   "rule": "supported",
-   "low": [
-    0.01238,
-    0.04875,
-    0.08437
-   ],
-   "high": [
-    0.02063,
-    0.08125,
-    0.14062
-   ],
-   "label": [
-    0.0165,
-    0.065,
-    0.1125
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "personal digital assistant",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "attachment": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.02625,
-    0.045
-   ],
-   "high": [
-    0.03125,
-    0.04375,
-    0.075
-   ],
-   "label": [
-    0.025,
-    0.035,
-    0.06
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "attachment",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "baba": {
    "rule": "supported",
@@ -141,12 +71,13 @@
     0.05,
     0.055
    ],
+   "phrase": "rum baba",
+   "sentence_phrase": "rum baba",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "baba",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "baklava": {
    "rule": "supported",
@@ -165,23 +96,24 @@
     0.045,
     0.05
    ],
+   "phrase": "piece of baklava",
+   "sentence_phrase": "baklava",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "baklava",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "ballpoint": {
    "rule": "supported",
    "low": [
-    0.00825,
-    0.00825,
+    0.008,
+    0.008,
     0.10688
    ],
    "high": [
-    0.01375,
-    0.01375,
+    0.014,
+    0.014,
     0.17813
    ],
    "label": [
@@ -189,12 +121,13 @@
     0.011,
     0.1425
    ],
+   "phrase": "ballpoint pen",
+   "sentence_phrase": "ballpoint pen",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "ballpoint",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "balm": {
    "rule": "supported",
@@ -213,22 +146,23 @@
     0.018,
     0.065
    ],
+   "phrase": "lip balm",
+   "sentence_phrase": "lip balm",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "lip balm",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "bangle": {
    "rule": "supported",
    "low": [
-    0.0075,
+    0.007,
     0.05063,
     0.05063
    ],
    "high": [
-    0.0125,
+    0.013,
     0.08438,
     0.08438
    ],
@@ -237,84 +171,13 @@
     0.0675,
     0.0675
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "bangle",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "bartlett": {
-   "rule": "supported",
-   "low": [
-    0.0525,
-    0.0525,
-    0.0525
-   ],
-   "high": [
-    0.0875,
-    0.0875,
-    0.0875
-   ],
-   "label": [
-    0.07,
-    0.07,
-    0.07
-   ],
+   "sentence_phrase": "bangle",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "bartlett",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "baton": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.0225,
-    0.21
-   ],
-   "high": [
-    0.0375,
-    0.0375,
-    0.35
-   ],
-   "label": [
-    0.03,
-    0.03,
-    0.28
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "baton",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "beater": {
-   "rule": "supported",
-   "low": [
-    0.03375,
-    0.03375,
-    0.12
-   ],
-   "high": [
-    0.05625,
-    0.05625,
-    0.2
-   ],
-   "label": [
-    0.045,
-    0.045,
-    0.16
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "beater",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "beet": {
    "rule": "supported",
@@ -333,12 +196,13 @@
     0.059,
     0.0685
    ],
+   "phrase": "beet",
+   "sentence_phrase": "beet",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "beet",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "beetroot": {
    "rule": "supported",
@@ -357,108 +221,13 @@
     0.0625,
     0.0705
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "beetroot",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "berry": {
-   "rule": "supported",
-   "low": [
-    0.01125,
-    0.01162,
-    0.01238
-   ],
-   "high": [
-    0.01875,
-    0.01937,
-    0.02063
-   ],
-   "label": [
-    0.015,
-    0.0155,
-    0.0165
-   ],
+   "sentence_phrase": "beetroot",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "berry",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "biscuit": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.0375,
-    0.045
-   ],
-   "high": [
-    0.0125,
-    0.0625,
-    0.075
-   ],
-   "label": [
-    0.01,
-    0.05,
-    0.06
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "biscuit",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "bleu": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.03,
-    0.045
-   ],
-   "high": [
-    0.0375,
-    0.05,
-    0.075
-   ],
-   "label": [
-    0.03,
-    0.04,
-    0.06
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "bleu",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "bling": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.0225,
-    0.0225
-   ],
-   "high": [
-    0.0125,
-    0.0375,
-    0.0375
-   ],
-   "label": [
-    0.01,
-    0.03,
-    0.03
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "bling",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "bonbon": {
    "rule": "supported",
@@ -477,12 +246,13 @@
     0.0265,
     0.029
    ],
+   "phrase": "bonbon",
+   "sentence_phrase": "bonbon",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "bonbon",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "bratwurst": {
    "rule": "supported",
@@ -501,36 +271,13 @@
     0.0335,
     0.15
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "bratwurst",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "bream": {
-   "rule": "supported",
-   "low": [
-    0.0375,
-    0.0525,
-    0.1875
-   ],
-   "high": [
-    0.0625,
-    0.0875,
-    0.3125
-   ],
-   "label": [
-    0.05,
-    0.07,
-    0.25
-   ],
+   "sentence_phrase": "bratwurst",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "bream",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "breathalyzer": {
    "rule": "supported",
@@ -549,12 +296,13 @@
     0.045,
     0.105
    ],
+   "phrase": "breathalyzer",
+   "sentence_phrase": "breathalyzer",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "breathalyzer",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "briar": {
    "rule": "supported",
@@ -573,46 +321,23 @@
     0.045,
     0.12
    ],
+   "phrase": "briar pipe",
+   "sentence_phrase": "briar pipe",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "briar",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "brioche": {
-   "rule": "supported",
-   "low": [
-    0.04312,
-    0.06187,
-    0.075
-   ],
-   "high": [
-    0.07187,
-    0.10313,
-    0.125
-   ],
-   "label": [
-    0.0575,
-    0.0825,
-    0.1
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "brioche",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "brooch": {
    "rule": "supported",
    "low": [
-    0.0075,
+    0.007,
     0.02625,
     0.036
    ],
    "high": [
-    0.0125,
+    0.013,
     0.04375,
     0.06
    ],
@@ -621,142 +346,23 @@
     0.035,
     0.048
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "brooch",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "bugle": {
-   "rule": "supported",
-   "low": [
-    0.0525,
-    0.0525,
-    0.1875
-   ],
-   "high": [
-    0.0875,
-    0.0875,
-    0.3125
-   ],
-   "label": [
-    0.07,
-    0.07,
-    0.25
-   ],
+   "sentence_phrase": "brooch",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "bugle",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "bumper": {
-   "rule": "supported",
-   "low": [
-    0.03,
-    0.0375,
-    0.09
-   ],
-   "high": [
-    0.05,
-    0.0625,
-    0.15
-   ],
-   "label": [
-    0.04,
-    0.05,
-    0.12
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "bumper",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "butterscotch": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.015,
-    0.015
-   ],
-   "high": [
-    0.025,
-    0.025,
-    0.025
-   ],
-   "label": [
-    0.02,
-    0.02,
-    0.02
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "butterscotch",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "caramel": {
-   "rule": "supported",
-   "low": [
-    0.01425,
-    0.02063,
-    0.0225
-   ],
-   "high": [
-    0.02375,
-    0.03438,
-    0.0375
-   ],
-   "label": [
-    0.019,
-    0.0275,
-    0.03
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "caramel",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "catfish": {
-   "rule": "supported",
-   "low": [
-    0.03375,
-    0.04125,
-    0.1875
-   ],
-   "high": [
-    0.05625,
-    0.06875,
-    0.3125
-   ],
-   "label": [
-    0.045,
-    0.055,
-    0.25
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "catfish",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "cellphone": {
    "rule": "supported",
    "low": [
-    0.006,
+    0.005,
     0.054,
     0.1125
    ],
    "high": [
-    0.01,
+    0.011,
     0.09,
     0.1875
    ],
@@ -765,12 +371,13 @@
     0.072,
     0.15
    ],
+   "phrase": "cellphone",
+   "sentence_phrase": "cellphone",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "cellphone",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "chalk": {
    "rule": "supported",
@@ -789,36 +396,13 @@
     0.0125,
     0.08
    ],
+   "phrase": "piece of chalk",
+   "sentence_phrase": "chalk",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "chalk",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "cheddar": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.03,
-    0.0375
-   ],
-   "high": [
-    0.03125,
-    0.05,
-    0.0625
-   ],
-   "label": [
-    0.025,
-    0.04,
-    0.05
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "cheddar",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "chili": {
    "rule": "supported",
@@ -837,12 +421,13 @@
     0.0235,
     0.09
    ],
+   "phrase": "chili pepper",
+   "sentence_phrase": "chili pepper",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "chili",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "chisel": {
    "rule": "supported",
@@ -861,12 +446,13 @@
     0.03,
     0.2
    ],
+   "phrase": "chisel",
+   "sentence_phrase": "chisel",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "chisel",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "chorizo": {
    "rule": "supported",
@@ -885,12 +471,13 @@
     0.04,
     0.16
    ],
+   "phrase": "chorizo",
+   "sentence_phrase": "chorizo",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "chorizo",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "cigar": {
    "rule": "supported",
@@ -909,108 +496,13 @@
     0.019,
     0.15
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "cigar",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "circuit": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.0375,
-    0.0375
-   ],
-   "high": [
-    0.0125,
-    0.0625,
-    0.0625
-   ],
-   "label": [
-    0.01,
-    0.05,
-    0.05
-   ],
+   "sentence_phrase": "cigar",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "circuit",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "citrus": {
-   "rule": "supported",
-   "low": [
-    0.04875,
-    0.05063,
-    0.0525
-   ],
-   "high": [
-    0.08125,
-    0.08438,
-    0.0875
-   ],
-   "label": [
-    0.065,
-    0.0675,
-    0.07
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "citrus",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "clockwork": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.02625,
-    0.0375
-   ],
-   "high": [
-    0.03125,
-    0.04375,
-    0.0625
-   ],
-   "label": [
-    0.025,
-    0.035,
-    0.05
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "clockwork",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "clove": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.0075,
-    0.01125
-   ],
-   "high": [
-    0.0125,
-    0.0125,
-    0.01875
-   ],
-   "label": [
-    0.01,
-    0.01,
-    0.015
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "clove",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "compact": {
    "rule": "supported",
@@ -1029,36 +521,13 @@
     0.0625,
     0.07
    ],
+   "phrase": "makeup compact",
+   "sentence_phrase": "makeup compact",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "compact",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "control": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.045,
-    0.09
-   ],
-   "high": [
-    0.03125,
-    0.075,
-    0.15
-   ],
-   "label": [
-    0.025,
-    0.06,
-    0.12
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "control",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "cork": {
    "rule": "supported",
@@ -1077,36 +546,13 @@
     0.024,
     0.045
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "cork",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "cramp": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.03,
-    0.09
-   ],
-   "high": [
-    0.03125,
-    0.05,
-    0.15
-   ],
-   "label": [
-    0.025,
-    0.04,
-    0.12
-   ],
+   "sentence_phrase": "cork",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "cramp",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "cranberry": {
    "rule": "supported",
@@ -1125,12 +571,13 @@
     0.014,
     0.015
    ],
+   "phrase": "cranberry",
+   "sentence_phrase": "cranberry",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "cranberry",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "crayfish": {
    "rule": "supported",
@@ -1149,60 +596,13 @@
     0.05,
     0.12
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "crayfish",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "crucible": {
-   "rule": "supported",
-   "low": [
-    0.045,
-    0.045,
-    0.0525
-   ],
-   "high": [
-    0.075,
-    0.075,
-    0.0875
-   ],
-   "label": [
-    0.06,
-    0.06,
-    0.07
-   ],
+   "sentence_phrase": "crayfish",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "crucible",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "dainty": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.02438,
-    0.03
-   ],
-   "high": [
-    0.025,
-    0.04063,
-    0.05
-   ],
-   "label": [
-    0.02,
-    0.0325,
-    0.04
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "dainty",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "date": {
    "rule": "supported",
@@ -1221,12 +621,13 @@
     0.024,
     0.045
    ],
+   "phrase": "date",
+   "sentence_phrase": "date",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "date",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "deodorant": {
    "rule": "supported",
@@ -1245,142 +646,23 @@
     0.045,
     0.1
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "deodorant",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "dial": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.03,
-    0.03
-   ],
-   "high": [
-    0.0125,
-    0.05,
-    0.05
-   ],
-   "label": [
-    0.01,
-    0.04,
-    0.04
-   ],
+   "sentence_phrase": "deodorant",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "dial",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "dibble": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.0225,
-    0.0375
-   ],
-   "high": [
-    0.0375,
-    0.0375,
-    0.0625
-   ],
-   "label": [
-    0.03,
-    0.03,
-    0.05
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "dibble",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "dildo": {
-   "rule": "supported",
-   "low": [
-    0.02625,
-    0.02625,
-    0.1125
-   ],
-   "high": [
-    0.04375,
-    0.04375,
-    0.1875
-   ],
-   "label": [
-    0.035,
-    0.035,
-    0.15
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "dildo",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "dimmer": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.0375,
-    0.045
-   ],
-   "high": [
-    0.025,
-    0.0625,
-    0.075
-   ],
-   "label": [
-    0.02,
-    0.05,
-    0.06
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "dimmer",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "divinity": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.03,
-    0.03
-   ],
-   "high": [
-    0.0375,
-    0.05,
-    0.05
-   ],
-   "label": [
-    0.03,
-    0.04,
-    0.04
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "divinity",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "domino": {
    "rule": "supported",
    "low": [
-    0.0075,
+    0.007,
     0.01875,
     0.0375
    ],
    "high": [
-    0.0125,
+    0.013,
     0.03125,
     0.0625
    ],
@@ -1389,84 +671,13 @@
     0.025,
     0.05
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "domino",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "douche": {
-   "rule": "supported",
-   "low": [
-    0.04125,
-    0.04312,
-    0.11625
-   ],
-   "high": [
-    0.06875,
-    0.07187,
-    0.19375
-   ],
-   "label": [
-    0.055,
-    0.0575,
-    0.155
-   ],
+   "sentence_phrase": "domino",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "douche",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "doughboy": {
-   "rule": "supported",
-   "low": [
-    0.0375,
-    0.0525,
-    0.075
-   ],
-   "high": [
-    0.0625,
-    0.0875,
-    0.125
-   ],
-   "label": [
-    0.05,
-    0.07,
-    0.1
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "doughboy",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "dreidel": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.0225,
-    0.0225
-   ],
-   "high": [
-    0.0375,
-    0.0375,
-    0.0375
-   ],
-   "label": [
-    0.03,
-    0.03,
-    0.03
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "dreidel",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "ducky": {
    "rule": "supported",
@@ -1485,60 +696,13 @@
     0.06,
     0.069
    ],
+   "phrase": "rubber ducky",
+   "sentence_phrase": "rubber ducky",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "ducky",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "eggshell": {
-   "rule": "supported",
-   "low": [
-    0.02625,
-    0.03075,
-    0.03938
-   ],
-   "high": [
-    0.04375,
-    0.05125,
-    0.06563
-   ],
-   "label": [
-    0.035,
-    0.041,
-    0.0525
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "eggshell",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "emblem": {
-   "rule": "supported",
-   "low": [
-    0.006,
-    0.03375,
-    0.04125
-   ],
-   "high": [
-    0.01,
-    0.05625,
-    0.06875
-   ],
-   "label": [
-    0.008,
-    0.045,
-    0.055
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "emblem",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "enchilada": {
    "rule": "supported",
@@ -1557,12 +721,13 @@
     0.055,
     0.145
    ],
+   "phrase": "enchilada",
+   "sentence_phrase": "enchilada",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "enchilada",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "falafel": {
    "rule": "supported",
@@ -1581,12 +746,13 @@
     0.04,
     0.0425
    ],
+   "phrase": "falafel",
+   "sentence_phrase": "falafel",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "falafel",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "fig": {
    "rule": "supported",
@@ -1605,84 +771,13 @@
     0.039,
     0.0475
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "fig",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "finder": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.045,
-    0.0675
-   ],
-   "high": [
-    0.025,
-    0.075,
-    0.1125
-   ],
-   "label": [
-    0.02,
-    0.06,
-    0.09
-   ],
+   "sentence_phrase": "fig",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "finder",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "flare": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.0225,
-    0.105
-   ],
-   "high": [
-    0.0375,
-    0.0375,
-    0.175
-   ],
-   "label": [
-    0.03,
-    0.03,
-    0.14
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "flare",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "flasher": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.0225,
-    0.0375
-   ],
-   "high": [
-    0.03125,
-    0.0375,
-    0.0625
-   ],
-   "label": [
-    0.025,
-    0.03,
-    0.05
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "flasher",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "fob": {
    "rule": "supported",
@@ -1701,36 +796,13 @@
     0.03,
     0.05
    ],
+   "phrase": "key fob",
+   "sentence_phrase": "key fob",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "fob",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "foot": {
-   "rule": "supported",
-   "low": [
-    0.0525,
-    0.06,
-    0.18
-   ],
-   "high": [
-    0.0875,
-    0.1,
-    0.3
-   ],
-   "label": [
-    0.07,
-    0.08,
-    0.24
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "foot",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "four": {
    "rule": "supported",
@@ -1749,12 +821,13 @@
     0.032,
     0.035
    ],
+   "phrase": "petit four",
+   "sentence_phrase": "petit four",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "petit four",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "frank": {
    "rule": "supported",
@@ -1773,12 +846,13 @@
     0.028,
     0.14
    ],
+   "phrase": "frankfurter",
+   "sentence_phrase": "frankfurter",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "frank",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "fritter": {
    "rule": "supported",
@@ -1797,84 +871,13 @@
     0.0675,
     0.08
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "fritter",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "fuse": {
-   "rule": "supported",
-   "low": [
-    0.01125,
-    0.01125,
-    0.03375
-   ],
-   "high": [
-    0.01875,
-    0.01875,
-    0.05625
-   ],
-   "label": [
-    0.015,
-    0.015,
-    0.045
-   ],
+   "sentence_phrase": "fritter",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "fuse",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "garnish": {
-   "rule": "supported",
-   "low": [
-    0.009,
-    0.01875,
-    0.03
-   ],
-   "high": [
-    0.015,
-    0.03125,
-    0.05
-   ],
-   "label": [
-    0.012,
-    0.025,
-    0.04
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "garnish",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "glassware": {
-   "rule": "supported",
-   "low": [
-    0.0525,
-    0.0525,
-    0.07875
-   ],
-   "high": [
-    0.0875,
-    0.0875,
-    0.13125
-   ],
-   "label": [
-    0.07,
-    0.07,
-    0.105
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "glassware",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "gnocchi": {
    "rule": "supported",
@@ -1893,12 +896,13 @@
     0.02,
     0.03
    ],
+   "phrase": "piece of gnocchi",
+   "sentence_phrase": "gnocchi",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "gnocchi",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "gooseberry": {
    "rule": "supported",
@@ -1917,36 +921,13 @@
     0.015,
     0.015
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "gooseberry",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "gouge": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.024,
-    0.135
-   ],
-   "high": [
-    0.03125,
-    0.04,
-    0.225
-   ],
-   "label": [
-    0.025,
-    0.032,
-    0.18
-   ],
+   "sentence_phrase": "gooseberry",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "gouge",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "guava": {
    "rule": "supported",
@@ -1965,60 +946,13 @@
     0.0625,
     0.0725
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "guava",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "gumbo": {
-   "rule": "supported",
-   "low": [
-    0.04125,
-    0.0525,
-    0.0675
-   ],
-   "high": [
-    0.06875,
-    0.0875,
-    0.1125
-   ],
-   "label": [
-    0.055,
-    0.07,
-    0.09
-   ],
+   "sentence_phrase": "guava",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "gumbo",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "handset": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.0525,
-    0.1125
-   ],
-   "high": [
-    0.0125,
-    0.0875,
-    0.1875
-   ],
-   "label": [
-    0.01,
-    0.07,
-    0.15
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "handset",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "harmonica": {
    "rule": "supported",
@@ -2037,60 +971,13 @@
     0.0325,
     0.1025
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "harmonica",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "hotdog": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.0225,
-    0.1125
-   ],
-   "high": [
-    0.0375,
-    0.0375,
-    0.1875
-   ],
-   "label": [
-    0.03,
-    0.03,
-    0.15
-   ],
+   "sentence_phrase": "harmonica",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "hotdog",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "huckleberry": {
-   "rule": "supported",
-   "low": [
-    0.009,
-    0.00975,
-    0.0105
-   ],
-   "high": [
-    0.015,
-    0.01625,
-    0.0175
-   ],
-   "label": [
-    0.012,
-    0.013,
-    0.014
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "huckleberry",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "ice": {
    "rule": "supported",
@@ -2109,60 +996,13 @@
     0.03,
     0.03
    ],
+   "phrase": "ice cube",
+   "sentence_phrase": "ice cube",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "ice",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "illumination": {
-   "rule": "supported",
-   "low": [
-    0.0375,
-    0.045,
-    0.075
-   ],
-   "high": [
-    0.0625,
-    0.075,
-    0.125
-   ],
-   "label": [
-    0.05,
-    0.06,
-    0.1
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "source of illumination",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "insert": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.02625,
-    0.03375
-   ],
-   "high": [
-    0.025,
-    0.04375,
-    0.05625
-   ],
-   "label": [
-    0.02,
-    0.035,
-    0.045
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "insert",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "jalapeno": {
    "rule": "supported",
@@ -2181,60 +1021,13 @@
     0.025,
     0.075
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "jalapeno",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "jonathan": {
-   "rule": "supported",
-   "low": [
-    0.03938,
-    0.04313,
-    0.045
-   ],
-   "high": [
-    0.06563,
-    0.07188,
-    0.075
-   ],
-   "label": [
-    0.0525,
-    0.0575,
-    0.06
-   ],
+   "sentence_phrase": "jalapeno",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "jonathan",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "jumble": {
-   "rule": "supported",
-   "low": [
-    0.03375,
-    0.0375,
-    0.04125
-   ],
-   "high": [
-    0.05625,
-    0.0625,
-    0.06875
-   ],
-   "label": [
-    0.045,
-    0.05,
-    0.055
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "jumble",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "kaleidoscope": {
    "rule": "supported",
@@ -2253,12 +1046,13 @@
     0.035,
     0.15
    ],
+   "phrase": "kaleidoscope",
+   "sentence_phrase": "kaleidoscope",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "kaleidoscope",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "kazoo": {
    "rule": "supported",
@@ -2277,12 +1071,13 @@
     0.025,
     0.1
    ],
+   "phrase": "kazoo",
+   "sentence_phrase": "kazoo",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "kazoo",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "kebab": {
    "rule": "supported",
@@ -2301,12 +1096,13 @@
     0.04,
     0.16
    ],
+   "phrase": "kebab",
+   "sentence_phrase": "kebab",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "kebab",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "kiev": {
    "rule": "supported",
@@ -2325,12 +1121,13 @@
     0.0675,
     0.09
    ],
+   "phrase": "chicken kiev",
+   "sentence_phrase": "chicken kiev",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "chicken kiev",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "kiwi": {
    "rule": "supported",
@@ -2349,12 +1146,13 @@
     0.05,
     0.07
    ],
+   "phrase": "kiwi",
+   "sentence_phrase": "kiwi",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "kiwi",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "knight": {
    "rule": "supported",
@@ -2373,36 +1171,13 @@
     0.0355,
     0.0535
    ],
+   "phrase": "chess knight",
+   "sentence_phrase": "chess knight",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "knight",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "laser": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.0225,
-    0.105
-   ],
-   "high": [
-    0.0375,
-    0.0375,
-    0.175
-   ],
-   "label": [
-    0.03,
-    0.03,
-    0.14
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "laser",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "leek": {
    "rule": "supported",
@@ -2421,60 +1196,13 @@
     0.0475,
     0.235
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "leek",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "lever": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.0225,
-    0.1125
-   ],
-   "high": [
-    0.03125,
-    0.0375,
-    0.1875
-   ],
-   "label": [
-    0.025,
-    0.03,
-    0.15
-   ],
+   "sentence_phrase": "leek",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "lever",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "licorice": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.009,
-    0.09
-   ],
-   "high": [
-    0.0125,
-    0.015,
-    0.15
-   ],
-   "label": [
-    0.01,
-    0.012,
-    0.12
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "licorice",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "lolly": {
    "rule": "supported",
@@ -2493,12 +1221,13 @@
     0.0375,
     0.12
    ],
+   "phrase": "ice lolly",
+   "sentence_phrase": "ice lolly",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "ice lolly",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "lure": {
    "rule": "supported",
@@ -2517,12 +1246,13 @@
     0.03,
     0.085
    ],
+   "phrase": "fishing lure",
+   "sentence_phrase": "fishing lure",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "fisherman's lure",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "macadamia": {
    "rule": "supported",
@@ -2541,12 +1271,13 @@
     0.02,
     0.021
    ],
+   "phrase": "macadamia nut",
+   "sentence_phrase": "macadamia nut",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "macadamia",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "macaroon": {
    "rule": "supported",
@@ -2565,12 +1296,13 @@
     0.045,
     0.045
    ],
+   "phrase": "macaroon",
+   "sentence_phrase": "macaroon",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "macaroon",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "mackerel": {
    "rule": "supported",
@@ -2582,19 +1314,20 @@
    "high": [
     0.04688,
     0.06563,
-    0.3125
+    0.3
    ],
    "label": [
     0.0375,
     0.0525,
     0.25
    ],
+   "phrase": "mackerel",
+   "sentence_phrase": "mackerel",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "mackerel",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "mandarin": {
    "rule": "supported",
@@ -2613,22 +1346,23 @@
     0.066,
     0.0675
    ],
+   "phrase": "mandarin",
+   "sentence_phrase": "mandarin",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "mandarin",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "medal": {
    "rule": "supported",
    "low": [
-    0.00375,
+    0.005,
     0.0375,
     0.0375
    ],
    "high": [
-    0.00625,
+    0.008,
     0.0625,
     0.0625
    ],
@@ -2637,70 +1371,23 @@
     0.05,
     0.05
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "medal",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "mic": {
-   "rule": "supported",
-   "low": [
-    0.0375,
-    0.0375,
-    0.12187
-   ],
-   "high": [
-    0.0625,
-    0.0625,
-    0.20312
-   ],
-   "label": [
-    0.05,
-    0.05,
-    0.1625
-   ],
+   "sentence_phrase": "medal",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "mic",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "miniature": {
-   "rule": "supported",
-   "low": [
-    0.02025,
-    0.024,
-    0.03375
-   ],
-   "high": [
-    0.03375,
-    0.04,
-    0.05625
-   ],
-   "label": [
-    0.027,
-    0.032,
-    0.045
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "miniature",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "monocle": {
    "rule": "supported",
    "low": [
-    0.0075,
+    0.007,
     0.03375,
     0.0375
    ],
    "high": [
-    0.0125,
+    0.013,
     0.05625,
     0.0625
    ],
@@ -2709,12 +1396,13 @@
     0.045,
     0.05
    ],
+   "phrase": "monocle",
+   "sentence_phrase": "monocle",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "monocle",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "morello": {
    "rule": "supported",
@@ -2733,132 +1421,13 @@
     0.017,
     0.0185
    ],
+   "phrase": "morello cherry",
+   "sentence_phrase": "morello cherry",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "morello",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "mount": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.04125,
-    0.06375
-   ],
-   "high": [
-    0.0375,
-    0.06875,
-    0.10625
-   ],
-   "label": [
-    0.03,
-    0.055,
-    0.085
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "mount",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "mousetrap": {
-   "rule": "supported",
-   "low": [
-    0.03,
-    0.045,
-    0.0825
-   ],
-   "high": [
-    0.05,
-    0.075,
-    0.1375
-   ],
-   "label": [
-    0.04,
-    0.06,
-    0.11
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "mousetrap",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "mousse": {
-   "rule": "supported",
-   "low": [
-    0.0375,
-    0.045,
-    0.045
-   ],
-   "high": [
-    0.0625,
-    0.075,
-    0.075
-   ],
-   "label": [
-    0.05,
-    0.06,
-    0.06
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "mousse",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "mozzarella": {
-   "rule": "supported",
-   "low": [
-    0.03,
-    0.0375,
-    0.0375
-   ],
-   "high": [
-    0.05,
-    0.0625,
-    0.0625
-   ],
-   "label": [
-    0.04,
-    0.05,
-    0.05
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "mozzarella",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "mulberry": {
-   "rule": "supported",
-   "low": [
-    0.01125,
-    0.01125,
-    0.01125
-   ],
-   "high": [
-    0.01875,
-    0.01875,
-    0.01875
-   ],
-   "label": [
-    0.015,
-    0.015,
-    0.015
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "mulberry",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "mussel": {
    "rule": "supported",
@@ -2877,60 +1446,13 @@
     0.04,
     0.06
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "mussel",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "nougat": {
-   "rule": "supported",
-   "low": [
-    0.0135,
-    0.01875,
-    0.03375
-   ],
-   "high": [
-    0.0225,
-    0.03125,
-    0.05625
-   ],
-   "label": [
-    0.018,
-    0.025,
-    0.045
-   ],
+   "sentence_phrase": "mussel",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "nougat",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "nozzle": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.0225,
-    0.0375
-   ],
-   "high": [
-    0.0375,
-    0.0375,
-    0.0625
-   ],
-   "label": [
-    0.03,
-    0.03,
-    0.05
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "nozzle",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "okra": {
    "rule": "supported",
@@ -2949,12 +1471,13 @@
     0.025,
     0.09
    ],
+   "phrase": "okra",
+   "sentence_phrase": "okra",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "okra",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "olive": {
    "rule": "supported",
@@ -2973,12 +1496,13 @@
     0.019,
     0.022
    ],
+   "phrase": "olive",
+   "sentence_phrase": "olive",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "olive",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "oreo": {
    "rule": "supported",
@@ -2997,12 +1521,13 @@
     0.045,
     0.045
    ],
+   "phrase": "oreo",
+   "sentence_phrase": "oreo",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "oreo",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "parsnip": {
    "rule": "supported",
@@ -3021,36 +1546,13 @@
     0.0475,
     0.175
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "parsnip",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "passkey": {
-   "rule": "supported",
-   "low": [
-    0.00375,
-    0.015,
-    0.04125
-   ],
-   "high": [
-    0.00625,
-    0.025,
-    0.06875
-   ],
-   "label": [
-    0.005,
-    0.02,
-    0.055
-   ],
+   "sentence_phrase": "parsnip",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "passkey",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "pawn": {
    "rule": "supported",
@@ -3069,70 +1571,48 @@
     0.025,
     0.045
    ],
+   "phrase": "chess pawn",
+   "sentence_phrase": "chess pawn",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "pawn",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "pea": {
    "rule": "supported",
    "low": [
-    0.00525,
-    0.006,
-    0.006
+    0.005,
+    0.005,
+    0.005
    ],
    "high": [
-    0.00875,
     0.01,
-    0.01
+    0.011,
+    0.011
    ],
    "label": [
     0.007,
     0.008,
     0.008
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "pea",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "pedal": {
-   "rule": "supported",
-   "low": [
-    0.01875,
-    0.045,
-    0.0825
-   ],
-   "high": [
-    0.03125,
-    0.075,
-    0.1375
-   ],
-   "label": [
-    0.025,
-    0.06,
-    0.11
-   ],
+   "sentence_phrase": "pea",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "pedal",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "pepperoni": {
    "rule": "supported",
    "low": [
-    0.00375,
+    0.005,
     0.02813,
     0.02813
    ],
    "high": [
-    0.00625,
+    0.008,
     0.04688,
     0.04688
    ],
@@ -3141,70 +1621,23 @@
     0.0375,
     0.0375
    ],
+   "phrase": "slice of pepperoni",
+   "sentence_phrase": "pepperoni",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "pepperoni",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "pincer": {
-   "rule": "supported",
-   "low": [
-    0.01688,
-    0.0375,
-    0.12375
-   ],
-   "high": [
-    0.02812,
-    0.0625,
-    0.20625
-   ],
-   "label": [
-    0.0225,
-    0.05,
-    0.165
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "pincer",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "pippin": {
-   "rule": "supported",
-   "low": [
-    0.045,
-    0.04875,
-    0.0525
-   ],
-   "high": [
-    0.075,
-    0.08125,
-    0.0875
-   ],
-   "label": [
-    0.06,
-    0.065,
-    0.07
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "pippin",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "pistachio": {
    "rule": "supported",
    "low": [
-    0.0075,
+    0.007,
     0.009,
     0.015
    ],
    "high": [
-    0.0125,
+    0.013,
     0.015,
     0.025
    ],
@@ -3213,12 +1646,13 @@
     0.012,
     0.02
    ],
+   "phrase": "pistachio",
+   "sentence_phrase": "pistachio",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "pistachio",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "plantain": {
    "rule": "supported",
@@ -3237,108 +1671,13 @@
     0.0475,
     0.205
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "plantain",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "pollack": {
-   "rule": "supported",
-   "low": [
-    0.03,
-    0.0375,
-    0.1875
-   ],
-   "high": [
-    0.05,
-    0.0625,
-    0.3125
-   ],
-   "label": [
-    0.04,
-    0.05,
-    0.25
-   ],
+   "sentence_phrase": "plantain",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "pollack",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "probe": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.015,
-    0.1125
-   ],
-   "high": [
-    0.025,
-    0.025,
-    0.1875
-   ],
-   "label": [
-    0.02,
-    0.02,
-    0.15
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "probe",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "prod": {
-   "rule": "supported",
-   "low": [
-    0.0165,
-    0.0165,
-    0.15
-   ],
-   "high": [
-    0.0275,
-    0.0275,
-    0.25
-   ],
-   "label": [
-    0.022,
-    0.022,
-    0.2
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "prod",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "pull": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.01875,
-    0.03375
-   ],
-   "high": [
-    0.025,
-    0.03125,
-    0.05625
-   ],
-   "label": [
-    0.02,
-    0.025,
-    0.045
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "pull",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "queen": {
    "rule": "supported",
@@ -3357,12 +1696,13 @@
     0.04,
     0.09
    ],
+   "phrase": "chess queen",
+   "sentence_phrase": "chess queen",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "queen",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "quince": {
    "rule": "supported",
@@ -3381,12 +1721,13 @@
     0.0665,
     0.079
    ],
+   "phrase": "quince",
+   "sentence_phrase": "quince",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "quince",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "rattle": {
    "rule": "supported",
@@ -3405,156 +1746,13 @@
     0.05,
     0.12
    ],
+   "phrase": "baby rattle",
+   "sentence_phrase": "baby rattle",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "rattle",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "ravioli": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.03,
-    0.03
-   ],
-   "high": [
-    0.025,
-    0.05,
-    0.05
-   ],
-   "label": [
-    0.02,
-    0.04,
-    0.04
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "ravioli",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "reset": {
-   "rule": "supported",
-   "low": [
-    0.012,
-    0.0225,
-    0.0225
-   ],
-   "high": [
-    0.02,
-    0.0375,
-    0.0375
-   ],
-   "label": [
-    0.016,
-    0.03,
-    0.03
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "reset",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "retractor": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.0225,
-    0.12
-   ],
-   "high": [
-    0.025,
-    0.0375,
-    0.2
-   ],
-   "label": [
-    0.02,
-    0.03,
-    0.16
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "retractor",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "rhubarb": {
-   "rule": "supported",
-   "low": [
-    0.03,
-    0.03375,
-    0.1875
-   ],
-   "high": [
-    0.05,
-    0.05625,
-    0.3125
-   ],
-   "label": [
-    0.04,
-    0.045,
-    0.25
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "rhubarb",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "rib": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.03375,
-    0.1125
-   ],
-   "high": [
-    0.0375,
-    0.05625,
-    0.1875
-   ],
-   "label": [
-    0.03,
-    0.045,
-    0.15
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "rib",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "rind": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.045,
-    0.06
-   ],
-   "high": [
-    0.025,
-    0.075,
-    0.1
-   ],
-   "label": [
-    0.02,
-    0.06,
-    0.08
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "orange rind",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "rock": {
    "rule": "supported",
@@ -3573,12 +1771,13 @@
     0.045,
     0.06
    ],
+   "phrase": "rock",
+   "sentence_phrase": "rock",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "rock",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "sardine": {
    "rule": "supported",
@@ -3597,12 +1796,13 @@
     0.03,
     0.1
    ],
+   "phrase": "sardine",
+   "sentence_phrase": "sardine",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "sardine",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "satsuma": {
    "rule": "supported",
@@ -3621,12 +1821,13 @@
     0.0575,
     0.06
    ],
+   "phrase": "satsuma",
+   "sentence_phrase": "satsuma",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "satsuma",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "scone": {
    "rule": "supported",
@@ -3645,36 +1846,13 @@
     0.0625,
     0.0725
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "scone",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "scope": {
-   "rule": "supported",
-   "low": [
-    0.0375,
-    0.0375,
-    0.1425
-   ],
-   "high": [
-    0.0625,
-    0.0625,
-    0.2375
-   ],
-   "label": [
-    0.05,
-    0.05,
-    0.19
-   ],
+   "sentence_phrase": "scone",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "scope",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "servo": {
    "rule": "supported",
@@ -3693,12 +1871,13 @@
     0.04,
     0.045
    ],
+   "phrase": "servo motor",
+   "sentence_phrase": "servo motor",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "servo",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "shaver": {
    "rule": "supported",
@@ -3717,60 +1896,13 @@
     0.055,
     0.15
    ],
+   "phrase": "electric shaver",
+   "sentence_phrase": "electric shaver",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "shaver",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "sheath": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.03375,
-    0.135
-   ],
-   "high": [
-    0.025,
-    0.05625,
-    0.225
-   ],
-   "label": [
-    0.02,
-    0.045,
-    0.18
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "sheath",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "shooter": {
-   "rule": "supported",
-   "low": [
-    0.0225,
-    0.0225,
-    0.09
-   ],
-   "high": [
-    0.0375,
-    0.0375,
-    0.15
-   ],
-   "label": [
-    0.03,
-    0.03,
-    0.12
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "pea shooter",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "shortcake": {
    "rule": "supported",
@@ -3789,36 +1921,13 @@
     0.07,
     0.08
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "shortcake",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "shunt": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.015,
-    0.0375
-   ],
-   "high": [
-    0.025,
-    0.025,
-    0.0625
-   ],
-   "label": [
-    0.02,
-    0.02,
-    0.05
-   ],
+   "sentence_phrase": "shortcake",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "shunt",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "sinker": {
    "rule": "supported",
@@ -3837,12 +1946,13 @@
     0.02,
     0.032
    ],
+   "phrase": "fishing sinker",
+   "sentence_phrase": "fishing sinker",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "sinker",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "smith": {
    "rule": "supported",
@@ -3861,84 +1971,13 @@
     0.0705,
     0.0745
    ],
+   "phrase": "granny smith apple",
+   "sentence_phrase": "granny smith apple",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "granny smith",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "soldier": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.0225,
-    0.04125
-   ],
-   "high": [
-    0.025,
-    0.0375,
-    0.06875
-   ],
-   "label": [
-    0.02,
-    0.03,
-    0.055
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "toy soldier",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "spike": {
-   "rule": "supported",
-   "low": [
-    0.009,
-    0.009,
-    0.06
-   ],
-   "high": [
-    0.015,
-    0.015,
-    0.1
-   ],
-   "label": [
-    0.012,
-    0.012,
-    0.08
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "spike",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "spork": {
-   "rule": "supported",
-   "low": [
-    0.01125,
-    0.0225,
-    0.1125
-   ],
-   "high": [
-    0.01875,
-    0.0375,
-    0.1875
-   ],
-   "label": [
-    0.015,
-    0.03,
-    0.15
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "spork",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "stamp": {
    "rule": "supported",
@@ -3957,36 +1996,13 @@
     0.04,
     0.0525
    ],
+   "phrase": "rubber stamp",
+   "sentence_phrase": "rubber stamp",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "stamp",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "stem": {
-   "rule": "supported",
-   "low": [
-    0.006,
-    0.006,
-    0.09
-   ],
-   "high": [
-    0.01,
-    0.01,
-    0.15
-   ],
-   "label": [
-    0.008,
-    0.008,
-    0.12
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "stem",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "stone": {
    "rule": "supported",
@@ -4005,108 +2021,13 @@
     0.045,
     0.06
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "stone",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "stripper": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.03563,
-    0.12375
-   ],
-   "high": [
-    0.025,
-    0.05937,
-    0.20625
-   ],
-   "label": [
-    0.02,
-    0.0475,
-    0.165
-   ],
+   "sentence_phrase": "stone",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "wire stripper",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "stump": {
-   "rule": "supported",
-   "low": [
-    0.045,
-    0.045,
-    0.04875
-   ],
-   "high": [
-    0.075,
-    0.075,
-    0.08125
-   ],
-   "label": [
-    0.06,
-    0.06,
-    0.065
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "stump",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "sugarcane": {
-   "rule": "supported",
-   "low": [
-    0.02625,
-    0.02625,
-    0.135
-   ],
-   "high": [
-    0.04375,
-    0.04375,
-    0.225
-   ],
-   "label": [
-    0.035,
-    0.035,
-    0.18
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "sugarcane",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "sultana": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.0075,
-    0.0075
-   ],
-   "high": [
-    0.0125,
-    0.0125,
-    0.0125
-   ],
-   "label": [
-    0.01,
-    0.01,
-    0.01
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "sultana",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "tamale": {
    "rule": "supported",
@@ -4125,12 +2046,13 @@
     0.05,
     0.11
    ],
+   "phrase": "tamale",
+   "sentence_phrase": "tamale",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "tamale",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "tangerine": {
    "rule": "supported",
@@ -4149,60 +2071,13 @@
     0.06,
     0.0625
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "tangerine",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "teeth": {
-   "rule": "supported",
-   "low": [
-    0.03,
-    0.0375,
-    0.045
-   ],
-   "high": [
-    0.05,
-    0.0625,
-    0.075
-   ],
-   "label": [
-    0.04,
-    0.05,
-    0.06
-   ],
+   "sentence_phrase": "tangerine",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "false teeth",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "tiramisu": {
-   "rule": "supported",
-   "low": [
-    0.0375,
-    0.0525,
-    0.0675
-   ],
-   "high": [
-    0.0625,
-    0.0875,
-    0.1125
-   ],
-   "label": [
-    0.05,
-    0.07,
-    0.09
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "tiramisu",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "ton": {
    "rule": "supported",
@@ -4221,12 +2096,13 @@
     0.05,
     0.0525
    ],
+   "phrase": "wonton",
+   "sentence_phrase": "wonton",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "won ton",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "tortellini": {
    "rule": "supported",
@@ -4245,36 +2121,13 @@
     0.03,
     0.032
    ],
+   "phrase": "piece of tortellini",
+   "sentence_phrase": "tortellini",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "tortellini",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "transformer": {
-   "rule": "supported",
-   "low": [
-    0.0375,
-    0.0375,
-    0.04875
-   ],
-   "high": [
-    0.0625,
-    0.0625,
-    0.08125
-   ],
-   "label": [
-    0.05,
-    0.05,
-    0.065
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "transformer",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "truffle": {
    "rule": "supported",
@@ -4293,12 +2146,13 @@
     0.035,
     0.04
    ],
+   "phrase": "truffle",
+   "sentence_phrase": "truffle",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "truffle",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "turnip": {
    "rule": "supported",
@@ -4317,23 +2171,24 @@
     0.065,
     0.07
    ],
+   "phrase": "turnip",
+   "sentence_phrase": "turnip",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "turnip",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "tweezers": {
    "rule": "supported",
    "low": [
-    0.00675,
-    0.00825,
+    0.006,
+    0.008,
     0.09375
    ],
    "high": [
-    0.01125,
-    0.01375,
+    0.012,
+    0.014,
     0.15625
    ],
    "label": [
@@ -4341,12 +2196,13 @@
     0.011,
     0.125
    ],
+   "phrase": "tweezers",
+   "sentence_phrase": "tweezers",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "tweezers",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "twinkie": {
    "rule": "supported",
@@ -4365,132 +2221,13 @@
     0.045,
     0.095
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "twinkie",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "upset": {
-   "rule": "supported",
-   "low": [
-    0.03563,
-    0.0375,
-    0.04313
-   ],
-   "high": [
-    0.05937,
-    0.0625,
-    0.07188
-   ],
-   "label": [
-    0.0475,
-    0.05,
-    0.0575
-   ],
+   "sentence_phrase": "twinkie",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "upset",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "usb": {
-   "rule": "supported",
-   "low": [
-    0.0075,
-    0.01425,
-    0.03375
-   ],
-   "high": [
-    0.0125,
-    0.02375,
-    0.05625
-   ],
-   "label": [
-    0.01,
-    0.019,
-    0.045
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "usb",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "venison": {
-   "rule": "supported",
-   "low": [
-    0.02625,
-    0.04875,
-    0.09
-   ],
-   "high": [
-    0.04375,
-    0.08125,
-    0.15
-   ],
-   "label": [
-    0.035,
-    0.065,
-    0.12
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "venison",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "vibrator": {
-   "rule": "supported",
-   "low": [
-    0.03,
-    0.03,
-    0.09938
-   ],
-   "high": [
-    0.05,
-    0.05,
-    0.16563
-   ],
-   "label": [
-    0.04,
-    0.04,
-    0.1325
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "vibrator",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
-  },
-  "wafer": {
-   "rule": "supported",
-   "low": [
-    0.00375,
-    0.06,
-    0.06
-   ],
-   "high": [
-    0.00625,
-    0.1,
-    0.1
-   ],
-   "label": [
-    0.005,
-    0.08,
-    0.08
-   ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
-   "phrase": "wafer",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "walkie-talkie": {
    "rule": "supported",
@@ -4509,36 +2246,13 @@
     0.055,
     0.14
    ],
-   "confidence": "auto",
-   "headline": false,
-   "evidence": "auto_label",
    "phrase": "walkie-talkie",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
-  },
-  "wasabi": {
-   "rule": "supported",
-   "low": [
-    0.015,
-    0.01875,
-    0.0225
-   ],
-   "high": [
-    0.025,
-    0.03125,
-    0.0375
-   ],
-   "label": [
-    0.02,
-    0.025,
-    0.03
-   ],
+   "sentence_phrase": "walkie-talkie",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "wasabi",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
   "whiting": {
    "rule": "supported",
@@ -4550,43 +2264,620 @@
    "high": [
     0.04375,
     0.06875,
-    0.3125
+    0.3
    ],
    "label": [
     0.035,
     0.055,
     0.25
    ],
+   "phrase": "whiting",
+   "sentence_phrase": "whiting",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "whiting",
-   "sources_agreeing": 3,
-   "review": "none: auto-labeled"
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   },
-  "windfall": {
+  "buckle": {
    "rule": "supported",
    "low": [
-    0.04312,
-    0.05063,
-    0.0555
+    0.009,
+    0.02625,
+    0.0375
    ],
    "high": [
-    0.07187,
-    0.08438,
-    0.0925
+    0.015,
+    0.04375,
+    0.0625
    ],
    "label": [
-    0.0575,
-    0.0675,
-    0.074
+    0.012,
+    0.035,
+    0.05
    ],
+   "phrase": "belt buckle",
+   "sentence_phrase": "belt buckle",
    "confidence": "auto",
    "headline": false,
    "evidence": "auto_label",
-   "phrase": "windfall",
-   "sources_agreeing": 4,
-   "review": "none: auto-labeled"
+   "label_rule": "teacher and agreeing sources: teacher+fewshot+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "cashew": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.01087,
+    0.02063
+   ],
+   "high": [
+    0.012,
+    0.01812,
+    0.03438
+   ],
+   "label": [
+    0.009,
+    0.0145,
+    0.0275
+   ],
+   "phrase": "cashew",
+   "sentence_phrase": "cashew",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "checker": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.024,
+    0.024
+   ],
+   "high": [
+    0.0105,
+    0.04,
+    0.04
+   ],
+   "label": [
+    0.0075,
+    0.032,
+    0.032
+   ],
+   "phrase": "checkers piece",
+   "sentence_phrase": "checker",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "chipotle": {
+   "rule": "supported",
+   "low": [
+    0.01688,
+    0.02138,
+    0.03938
+   ],
+   "high": [
+    0.02812,
+    0.03563,
+    0.06563
+   ],
+   "label": [
+    0.0225,
+    0.0285,
+    0.0525
+   ],
+   "phrase": "chipotle pepper",
+   "sentence_phrase": "chipotle pepper",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "delight": {
+   "rule": "supported",
+   "low": [
+    0.01575,
+    0.02063,
+    0.02063
+   ],
+   "high": [
+    0.02625,
+    0.03438,
+    0.03438
+   ],
+   "label": [
+    0.021,
+    0.0275,
+    0.0275
+   ],
+   "phrase": "piece of turkish delight",
+   "sentence_phrase": "turkish delight",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "dumpling": {
+   "rule": "supported",
+   "low": [
+    0.02438,
+    0.03,
+    0.04875
+   ],
+   "high": [
+    0.04063,
+    0.05,
+    0.08125
+   ],
+   "label": [
+    0.0325,
+    0.04,
+    0.065
+   ],
+   "phrase": "dumpling",
+   "sentence_phrase": "dumpling",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "level": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03375,
+    0.1725
+   ],
+   "high": [
+    0.025,
+    0.05625,
+    0.2875
+   ],
+   "label": [
+    0.02,
+    0.045,
+    0.23
+   ],
+   "phrase": "torpedo level",
+   "sentence_phrase": "torpedo level",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "locket": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.0225,
+    0.03
+   ],
+   "high": [
+    0.013,
+    0.0375,
+    0.05
+   ],
+   "label": [
+    0.01,
+    0.03,
+    0.04
+   ],
+   "phrase": "locket",
+   "sentence_phrase": "locket",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "mignon": {
+   "rule": "supported",
+   "low": [
+    0.02813,
+    0.04125,
+    0.05063
+   ],
+   "high": [
+    0.04688,
+    0.06875,
+    0.08438
+   ],
+   "label": [
+    0.0375,
+    0.055,
+    0.0675
+   ],
+   "phrase": "filet mignon",
+   "sentence_phrase": "filet mignon",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "nacho": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.03656,
+    0.04312
+   ],
+   "high": [
+    0.00875,
+    0.06094,
+    0.07187
+   ],
+   "label": [
+    0.00575,
+    0.04875,
+    0.0575
+   ],
+   "phrase": "nacho chip",
+   "sentence_phrase": "nacho chip",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "nutmeg": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.01425,
+    0.01875
+   ],
+   "high": [
+    0.0225,
+    0.02375,
+    0.03125
+   ],
+   "label": [
+    0.018,
+    0.019,
+    0.025
+   ],
+   "phrase": "nutmeg",
+   "sentence_phrase": "nutmeg",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "pebble": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.02138,
+    0.03
+   ],
+   "high": [
+    0.02375,
+    0.03563,
+    0.05
+   ],
+   "label": [
+    0.019,
+    0.0285,
+    0.04
+   ],
+   "phrase": "pebble",
+   "sentence_phrase": "pebble",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "peppermint": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.01875,
+    0.01875
+   ],
+   "high": [
+    0.01,
+    0.03125,
+    0.03125
+   ],
+   "label": [
+    0.007,
+    0.025,
+    0.025
+   ],
+   "phrase": "peppermint candy",
+   "sentence_phrase": "peppermint candy",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "pill": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.005,
+    0.01125
+   ],
+   "high": [
+    0.0085,
+    0.0105,
+    0.01875
+   ],
+   "label": [
+    0.0055,
+    0.0075,
+    0.015
+   ],
+   "phrase": "pill",
+   "sentence_phrase": "pill",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "prism": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.03,
+    0.045
+   ],
+   "high": [
+    0.04375,
+    0.05,
+    0.075
+   ],
+   "label": [
+    0.035,
+    0.04,
+    0.06
+   ],
+   "phrase": "prism",
+   "sentence_phrase": "prism",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "raisin": {
+   "rule": "supported",
+   "low": [
+    0.0055,
+    0.0065,
+    0.009
+   ],
+   "high": [
+    0.0115,
+    0.0125,
+    0.015
+   ],
+   "label": [
+    0.0085,
+    0.0095,
+    0.012
+   ],
+   "phrase": "raisin",
+   "sentence_phrase": "raisin",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "ratchet": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03188,
+    0.1425
+   ],
+   "high": [
+    0.0375,
+    0.05313,
+    0.2375
+   ],
+   "label": [
+    0.03,
+    0.0425,
+    0.19
+   ],
+   "phrase": "ratchet wrench",
+   "sentence_phrase": "ratchet wrench",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "razor": {
+   "rule": "supported",
+   "low": [
+    0.0165,
+    0.0315,
+    0.105
+   ],
+   "high": [
+    0.0275,
+    0.0525,
+    0.175
+   ],
+   "label": [
+    0.022,
+    0.042,
+    0.14
+   ],
+   "phrase": "razor",
+   "sentence_phrase": "razor",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "retainer": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.03375,
+    0.04875
+   ],
+   "high": [
+    0.0225,
+    0.05625,
+    0.08125
+   ],
+   "label": [
+    0.018,
+    0.045,
+    0.065
+   ],
+   "phrase": "retainer",
+   "sentence_phrase": "retainer",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "rook": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.02625,
+    0.03188
+   ],
+   "high": [
+    0.04375,
+    0.04375,
+    0.05312
+   ],
+   "label": [
+    0.035,
+    0.035,
+    0.0425
+   ],
+   "phrase": "chess rook",
+   "sentence_phrase": "chess rook",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "scalpel": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.009,
+    0.10781
+   ],
+   "high": [
+    0.0085,
+    0.015,
+    0.17969
+   ],
+   "label": [
+    0.0055,
+    0.012,
+    0.14375
+   ],
+   "phrase": "scalpel",
+   "sentence_phrase": "scalpel",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "tack": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.007,
+    0.00975
+   ],
+   "high": [
+    0.013,
+    0.013,
+    0.01625
+   ],
+   "label": [
+    0.01,
+    0.01,
+    0.013
+   ],
+   "phrase": "thumbtack",
+   "sentence_phrase": "thumbtack",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "taffy": {
+   "rule": "supported",
+   "low": [
+    0.01238,
+    0.01763,
+    0.03188
+   ],
+   "high": [
+    0.02063,
+    0.02937,
+    0.05312
+   ],
+   "label": [
+    0.0165,
+    0.0235,
+    0.0425
+   ],
+   "phrase": "piece of taffy",
+   "sentence_phrase": "taffy",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "yo-yo": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.04387,
+    0.04387
+   ],
+   "high": [
+    0.04375,
+    0.07312,
+    0.07312
+   ],
+   "label": [
+    0.035,
+    0.0585,
+    0.0585
+   ],
+   "phrase": "yo-yo",
+   "sentence_phrase": "yo-yo",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
   }
  }
 }

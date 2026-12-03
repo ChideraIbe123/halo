@@ -1,0 +1,217 @@
+name,phrase,sentence_phrase,decision,reason,label_rule,teacher_cm,fewshot_cm,hint_cm,v3u_cm,label_cm,range_low_cm,range_high_cm
+aerosol,aerosol can,aerosol can,keep,hand check: label stays,3 of 4 within 50 percent,5 x 5 x 15,5 x 5 x 18,4 x 4 x 15,4.5 x 4.5 x 14,4.75 x 4.75 x 15,3.563 x 3.563 x 11.25,5.937 x 5.937 x 18.75
+anchovy,anchovy,anchovy,keep,hand check: label stays,3 of 4 within 50 percent,1.2 x 1.8 x 10,1 x 2 x 10,1 x 1 x 5,1.2 x 1.8 x 8,1.2 x 1.8 x 10,0.9 x 1.35 x 7.5,1.5 x 2.25 x 12.5
+anjou,anjou,,drop,variety name that reads as another word,,7.2 x 7.3 x 9.5,7 x 7 x 8,5 x 5 x 6,6 x 6.5 x 7.2,7 x 7 x 8,,
+assistant,personal digital assistant,,drop,"not one holdable object, or the word mostly means something else",,1.8 x 7 x 12,1.5 x 7 x 12,2 x 6 x 10,1.5 x 6 x 10.5,1.65 x 6.5 x 11.25,,
+attachment,attachment,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 3.5 x 6.5,4 x 5 x 5,2 x 3 x 5,3 x 4 x 6,2.5 x 3.5 x 6,,
+baba,rum baba,rum baba,keep,hand check: label stays,3 of 4 within 50 percent,5.25 x 5.75 x 6,4 x 4 x 4,5 x 5 x 5,4 x 5 x 6,4.5 x 5 x 5.5,3.375 x 3.75 x 4.125,5.625 x 6.25 x 6.875
+baklava,piece of baklava,baklava,keep,hand check: label stays,3 of 4 within 50 percent,3 x 4 x 5,4 x 6 x 8,3 x 5 x 5,3 x 4.5 x 5.5,3 x 4.5 x 5,2.25 x 3.375 x 3.75,3.75 x 5.625 x 6.25
+ballpoint,ballpoint pen,ballpoint pen,keep,hand check: label stays,3 of 4 within 50 percent,1.2 x 1.2 x 14.5,1 x 1 x 14,1 x 1 x 14,1.2 x 1.2 x 14.5,1.1 x 1.1 x 14.25,0.8 x 0.8 x 10.69,1.4 x 1.4 x 17.81
+balm,lip balm,lip balm,keep,hand check: label stays,3 of 4 within 50 percent,1.8 x 1.8 x 6.7,2 x 2 x 6.5,1.5 x 1.5 x 6.5,1.5 x 2.5 x 7,1.8 x 1.8 x 6.5,1.35 x 1.35 x 4.875,2.25 x 2.25 x 8.125
+bangle,bangle,bangle,keep,hand check: label stays,3 of 4 within 50 percent,0.8 x 7.2 x 7.2,1 x 7 x 7,1 x 6 x 6,1.2 x 6.5 x 6.5,1 x 6.75 x 6.75,0.7 x 5.063 x 5.063,1.3 x 8.438 x 8.438
+bartlett,bartlett,,drop,variety name that reads as another word,,7 x 7.2 x 10.5,7 x 7 x 7,6 x 6 x 6,6 x 6.5 x 7,7 x 7 x 7,,
+baton,baton,,drop,two common senses with different sizes,,2.5 x 2.5 x 28,3 x 3 x 30,2 x 2 x 15,3 x 3 x 20,3 x 3 x 28,,
+beater,beater,,drop,two common senses with different sizes,,4.5 x 4.5 x 19,4 x 5 x 25,5 x 5 x 15,4.5 x 4.5 x 16,4.5 x 4.5 x 16,,
+beet,beet,beet,keep,hand check: label stays,3 of 4 within 50 percent,6.5 x 6.8 x 7.7,5 x 5 x 6,5 x 5 x 6,6 x 7 x 9,5.5 x 5.9 x 6.85,4.125 x 4.425 x 5.138,6.875 x 7.375 x 8.563
+beetroot,beetroot,beetroot,keep,hand check: label stays,3 of 4 within 50 percent,6.1 x 6.6 x 7.1,6 x 6 x 6,6 x 6 x 7,6 x 6.5 x 9,6 x 6.25 x 7.05,4.5 x 4.688 x 5.288,7.5 x 7.812 x 8.813
+berry,berry,,drop,"dish, class name or loose food with no fixed piece size",,1.5 x 1.6 x 1.8,1.5 x 1.5 x 1.5,1.5 x 1.5 x 1.5,1.8 x 1.9 x 2.2,1.5 x 1.55 x 1.65,,
+biscuit,biscuit,,drop,two common senses with different sizes,,0.9 x 4 x 6.2,1.5 x 6 x 6,1 x 5 x 5,1.2 x 5.5 x 6,1 x 5 x 6,,
+bleu,bleu,,drop,"dish, class name or loose food with no fixed piece size",,2.5 x 4 x 6,5 x 5 x 5,3 x 3 x 5,3 x 4 x 6,3 x 4 x 6,,
+bling,bling,,drop,"not one holdable object, or the word mostly means something else",,1 x 3.25 x 4.5,1 x 3 x 3,1 x 3 x 3,1.5 x 4.5 x 5.5,1 x 3 x 3,,
+bonbon,bonbon,bonbon,keep,hand check: label stays,3 of 4 within 50 percent,2.45 x 2.8 x 3.2,2 x 3 x 3,2.5 x 2.5 x 2.5,1.8 x 2 x 2.8,2.225 x 2.65 x 2.9,1.669 x 1.988 x 2.175,2.781 x 3.313 x 3.625
+bratwurst,bratwurst,bratwurst,keep,hand check: label stays,3 of 4 within 50 percent,3.2 x 3.2 x 15,3.5 x 3.5 x 15,3 x 3 x 15,3.5 x 3.5 x 15,3.35 x 3.35 x 15,2.513 x 2.513 x 11.25,4.188 x 4.188 x 18.75
+bream,bream,,drop,label does not match the real object,,4 x 7 x 24,5 x 7 x 25,5 x 10 x 30,5 x 6.5 x 16,5 x 7 x 25,,
+breathalyzer,breathalyzer,breathalyzer,keep,hand check: label stays,3 of 4 within 50 percent,2.5 x 4.5 x 10.5,4 x 5 x 12,3 x 5 x 12,3 x 4.5 x 10.5,3 x 4.5 x 10.5,2.25 x 3.375 x 7.875,3.75 x 5.625 x 13.12
+briar,briar pipe,briar pipe,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 4.5 x 12,5 x 5 x 8,2 x 2 x 5,3.5 x 4.5 x 12,3.5 x 4.5 x 12,2.625 x 3.375 x 9,4.375 x 5.625 x 15
+brioche,brioche bun,,drop_held_out,hand check: label stays; then held-out check: a brioche bun is bread (test),3 of 4 within 50 percent,5.5 x 7 x 9,6.5 x 9.5 x 12,6 x 10 x 10,5.5 x 7 x 10,5.75 x 8.25 x 10,,
+brooch,brooch,brooch,keep,hand check: label stays,3 of 4 within 50 percent,0.9 x 3 x 4.8,1 x 4 x 4,1 x 2 x 3,1.2 x 3.5 x 5,1 x 3.5 x 4.8,0.7 x 2.625 x 3.6,1.3 x 4.375 x 6
+buckle,belt buckle,belt buckle,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot+tuned,1.2 x 3.5 x 5.5,1 x 3 x 4,1 x 2 x 3,1.8 x 4 x 5,1.2 x 3.5 x 5,0.9 x 2.625 x 3.75,1.5 x 4.375 x 6.25
+bugle,bugle,,drop,label does not match the real object,,7 x 7 x 25,7 x 7 x 25,5 x 5 x 15,7 x 7 x 23,7 x 7 x 25,,
+bumper,bumper,,drop,"not one holdable object, or the word mostly means something else",,3 x 5 x 12,4 x 5 x 8,2 x 3 x 5,4 x 4.5 x 12,4 x 5 x 12,,
+butterscotch,butterscotch,,drop,"dish, class name or loose food with no fixed piece size",,1.2 x 2 x 2.5,2 x 2 x 2,2 x 2 x 2,1.5 x 2 x 3,2 x 2 x 2,,
+caramel,caramel,,drop,"dish, class name or loose food with no fixed piece size",,1.5 x 2 x 2.5,2 x 3 x 3,2 x 3 x 3,1.8 x 2.5 x 3.5,1.9 x 2.75 x 3,,
+cashew,cashew,cashew,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot,0.8 x 1.4 x 2.5,1 x 1.5 x 3,1 x 1 x 1.5,1.8 x 2.5 x 3.5,0.9 x 1.45 x 2.75,0.6 x 1.087 x 2.063,1.2 x 1.812 x 3.438
+catfish,catfish,,drop,label does not match the real object,,4 x 5.5 x 15,4 x 6 x 25,5 x 5 x 25,4.5 x 5.5 x 18,4.5 x 5.5 x 25,,
+cellphone,cellphone,cellphone,keep,hand check: label stays,3 of 4 within 50 percent,0.8 x 7.2 x 15,0.8 x 7.5 x 16,0.8 x 7 x 15,0.8 x 7.2 x 15,0.8 x 7.2 x 15,0.5 x 5.4 x 11.25,1.1 x 9 x 18.75
+chalk,piece of chalk,chalk,keep,hand check: label stays,3 of 4 within 50 percent,1 x 1 x 8,1.5 x 1.5 x 8,1 x 1 x 8,1.5 x 1.5 x 8,1.25 x 1.25 x 8,0.938 x 0.938 x 6,1.562 x 1.562 x 10
+checker,checkers piece,checker,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot,0.75 x 3.2 x 3.2,0.75 x 3.2 x 3.2,1.5 x 3.5 x 3.5,1.27 x 3.175 x 3.175,0.75 x 3.2 x 3.2,0.5 x 2.4 x 2.4,1.05 x 4 x 4
+cheddar,cheddar,,drop,"dish, class name or loose food with no fixed piece size",,2.5 x 5.5 x 9,3 x 4 x 5,2 x 5 x 5,2.5 x 4 x 5,2.5 x 4 x 5,,
+chili,chili pepper,chili pepper,keep,hand check: label stays,3 of 4 within 50 percent,2 x 2.2 x 10,2 x 2 x 8,3 x 3 x 10,2.2 x 2.5 x 8,2.1 x 2.35 x 9,1.575 x 1.763 x 6.75,2.625 x 2.937 x 11.25
+chipotle,chipotle pepper,chipotle pepper,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,2 x 2.5 x 6,3 x 5 x 5,5 x 10 x 10,2.5 x 3.2 x 4.5,2.25 x 2.85 x 5.25,1.688 x 2.138 x 3.938,2.812 x 3.563 x 6.563
+chisel,chisel,chisel,keep,hand check: label stays,3 of 4 within 50 percent,2.8 x 3 x 22,2 x 3 x 20,2 x 3 x 15,1.5 x 3 x 18,2 x 3 x 20,1.5 x 2.25 x 15,2.5 x 3.75 x 25
+chorizo,chorizo,chorizo,keep,hand check: label stays,3 of 4 within 50 percent,4 x 4 x 16,4 x 4 x 12,3 x 3 x 10,3.5 x 3.5 x 16,4 x 4 x 16,3 x 3 x 12,5 x 5 x 20
+cigar,cigar,cigar,keep,hand check: label stays,3 of 4 within 50 percent,1.9 x 1.9 x 15,2 x 2 x 15,1 x 1 x 9,1.9 x 1.9 x 14,1.9 x 1.9 x 15,1.425 x 1.425 x 11.25,2.375 x 2.375 x 18.75
+circuit,circuit,,drop,"not one holdable object, or the word mostly means something else",,1.2 x 3 x 5,1 x 5 x 5,1 x 5 x 5,1.2 x 3.5 x 5,1 x 5 x 5,,
+citrus,citrus,,drop,"dish, class name or loose food with no fixed piece size",,5.7 x 6.2 x 7.4,7 x 7 x 7,7 x 7 x 7,6 x 6.5 x 7,6.5 x 6.75 x 7,,
+clockwork,clockwork,,drop,"not one holdable object, or the word mostly means something else",,2.3 x 3.5 x 4.5,3 x 5 x 5,5 x 5 x 8,2.5 x 3.5 x 5.5,2.5 x 3.5 x 5,,
+clove,clove,,drop,label does not match the real object,,1.5 x 1.8 x 3.2,1 x 1 x 1.5,1 x 1 x 1.5,1.2 x 1.2 x 2.2,1 x 1 x 1.5,,
+compact,makeup compact,makeup compact,keep,hand check: label stays,3 of 4 within 50 percent,1.8 x 7 x 7,2.5 x 7 x 7,2 x 5 x 7.5,1.8 x 5.5 x 7,1.9 x 6.25 x 7,1.425 x 4.688 x 5.25,2.375 x 7.812 x 8.75
+control,control,,drop,same as or too close to a held-out name,,2.2 x 4.5 x 17,3 x 7 x 12,2 x 5 x 10,2.5 x 6 x 12,2.5 x 6 x 12,,
+cork,cork,cork,keep,hand check: label stays,3 of 4 within 50 percent,2.4 x 2.4 x 4.45,2.5 x 2.5 x 4.5,1.5 x 1.5 x 4.5,2.4 x 2.4 x 4.5,2.4 x 2.4 x 4.5,1.8 x 1.8 x 3.375,3 x 3 x 5.625
+cramp,cramp,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 4.5 x 8.5,3 x 4 x 12,1 x 2 x 5,2.5 x 4 x 12,2.5 x 4 x 12,,
+cranberry,cranberry,cranberry,keep,hand check: label stays,3 of 4 within 50 percent,1.4 x 1.4 x 1.7,1.5 x 1.5 x 1.5,1 x 1 x 1,1.2 x 1.3 x 1.4,1.4 x 1.4 x 1.5,1.05 x 1.05 x 1.125,1.75 x 1.75 x 1.875
+crayfish,crayfish,crayfish,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 6.5 x 13,4 x 5 x 12,2 x 2 x 5,3.5 x 4.75 x 9.75,3.5 x 5 x 12,2.625 x 3.75 x 9,4.375 x 6.25 x 15
+crucible,crucible,,drop,label does not match the real object,,4 x 4.5 x 4.5,5 x 6 x 6,6 x 8 x 8,6 x 6 x 7,6 x 6 x 7,,
+dainty,dainty,,drop,"not one holdable object, or the word mostly means something else",,2 x 3 x 4,2 x 4 x 4,3 x 3 x 3,2 x 3.5 x 4.5,2 x 3.25 x 4,,
+date,date,date,keep,hand check: label stays,3 of 4 within 50 percent,2.1 x 2.4 x 4.5,1.5 x 2 x 3,1.5 x 1.5 x 2.5,1.8 x 2.8 x 4.5,1.8 x 2.4 x 4.5,1.35 x 1.8 x 3.375,2.25 x 3 x 5.625
+delight,piece of turkish delight,turkish delight,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+hint,2.2 x 2.5 x 2.5,4 x 4 x 4,2 x 3 x 3,3 x 3.5 x 4.5,2.1 x 2.75 x 2.75,1.575 x 2.063 x 2.063,2.625 x 3.438 x 3.438
+deodorant,deodorant,deodorant,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 6 x 11.5,4.5 x 4.5 x 10,4 x 4 x 10,4.5 x 4.5 x 10,4.25 x 4.5 x 10,3.188 x 3.375 x 7.5,5.312 x 5.625 x 12.5
+dial,dial,,drop,"not one holdable object, or the word mostly means something else",,1.8 x 5 x 5,1 x 4 x 4,1 x 3 x 3,1.2 x 4.5 x 4.5,1 x 4 x 4,,
+dibble,dibble,,drop,label does not match the real object,,3.2 x 3.2 x 17,3 x 3 x 5,3 x 3 x 5,3.5 x 3.5 x 6.5,3 x 3 x 5,,
+dildo,dildo,,drop,not suitable for a public household set,,3 x 3 x 8.5,3.5 x 4 x 18,3 x 3 x 15,3.5 x 3.5 x 14,3.5 x 3.5 x 15,,
+dimmer,dimmer,,drop,"not one holdable object, or the word mostly means something else",,4 x 7 x 11.5,2 x 6 x 6,2 x 5 x 5,2.5 x 4.5 x 6,2 x 5 x 6,,
+divinity,divinity,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 3.5 x 4,5 x 5 x 5,3 x 4 x 4,3.5 x 4.5 x 6,3 x 4 x 4,,
+domino,domino,domino,keep,hand check: label stays,3 of 4 within 50 percent,1 x 2.5 x 5,1 x 2.5 x 5,1 x 2.5 x 5,0.9 x 2 x 4.5,1 x 2.5 x 5,0.7 x 1.875 x 3.75,1.3 x 3.125 x 6.25
+douche,douche,,drop,not suitable for a public household set,,6.5 x 6.5 x 16,6 x 6 x 15,5 x 5 x 15,4.5 x 5.5 x 16,5.5 x 5.75 x 15.5,,
+doughboy,doughboy,,drop,"not one holdable object, or the word mostly means something else",,4.5 x 6 x 12,5 x 8 x 10,5 x 5 x 10,5.5 x 7 x 8.5,5 x 7 x 10,,
+dreidel,dreidel,,drop,label does not match the real object,,2.6 x 2.8 x 4.8,3 x 3 x 3,3 x 3 x 3,3 x 3.5 x 3.5,3 x 3 x 3,,
+ducky,rubber ducky,rubber ducky,keep,hand check: label stays,3 of 4 within 50 percent,6 x 7 x 7.8,5 x 5 x 6,4 x 5 x 6,6 x 7 x 8,5.5 x 6 x 6.9,4.125 x 4.5 x 5.175,6.875 x 7.5 x 8.625
+dumpling,dumpling,dumpling,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,3 x 3.5 x 6.5,3 x 4 x 4,3 x 4 x 4,3.5 x 4.5 x 6.5,3.25 x 4 x 6.5,2.438 x 3 x 4.875,4.063 x 5 x 8.125
+eggshell,eggshell,,drop,"not one holdable object, or the word mostly means something else",,3 x 4.2 x 4.5,4 x 4 x 5.5,3 x 4 x 5,4 x 4.2 x 5.5,3.5 x 4.1 x 5.25,,
+emblem,emblem,,drop,"not one holdable object, or the word mostly means something else",,0.8 x 4.5 x 6.5,1 x 5 x 5,0.5 x 2 x 2,0.8 x 4.5 x 5.5,0.8 x 4.5 x 5.5,,
+enchilada,enchilada,enchilada,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 5.5 x 14.5,4 x 5 x 15,3 x 8 x 12,4 x 5.5 x 14,4 x 5.5 x 14.5,3 x 4.125 x 10.88,5 x 6.875 x 18.12
+falafel,falafel,falafel,keep,hand check: label stays,3 of 4 within 50 percent,3.2 x 4.2 x 4.5,4 x 4 x 4,3 x 3 x 3,3.5 x 4 x 4.5,3.35 x 4 x 4.25,2.513 x 3 x 3.188,4.188 x 5 x 5.312
+fig,fig,fig,keep,hand check: label stays,3 of 4 within 50 percent,4.2 x 4.5 x 5.5,4 x 4 x 5,3 x 3 x 4,3.5 x 3.8 x 4.5,3.75 x 3.9 x 4.75,2.813 x 2.925 x 3.563,4.688 x 4.875 x 5.937
+finder,finder,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 5 x 10,2 x 6 x 9,2 x 6 x 9,1.5 x 4 x 6,2 x 6 x 9,,
+flare,flare,,drop,label does not match the real object,,2.05 x 2.05 x 9,3 x 3 x 15,3 x 3 x 10,2.5 x 2.5 x 14,3 x 3 x 14,,
+flasher,flasher,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 4 x 6.5,2 x 3 x 5,3 x 3 x 5,4 x 4.5 x 6.5,2.5 x 3 x 5,,
+fob,key fob,key fob,keep,hand check: label stays,3 of 4 within 50 percent,1.4 x 3.3 x 6,1.5 x 3 x 5,1 x 3 x 5,1.8 x 3.5 x 4.5,1.4 x 3 x 5,1.05 x 2.25 x 3.75,1.75 x 3.75 x 6.25
+foot,foot,,drop,"not one holdable object, or the word mostly means something else",,6.5 x 7 x 18,7 x 8 x 25,3 x 4 x 10,7 x 9 x 24,7 x 8 x 24,,
+four,petit four,petit four,keep,hand check: label stays,3 of 4 within 50 percent,2.5 x 3.2 x 3.2,4 x 4 x 4,3 x 4 x 4,2.5 x 3 x 3.5,2.5 x 3.2 x 3.5,1.875 x 2.4 x 2.625,3.125 x 4 x 4.375
+frank,frankfurter,frankfurter,keep,hand check: label stays,3 of 4 within 50 percent,2.3 x 2.3 x 13.5,3 x 3 x 15,5 x 5 x 15,2.8 x 2.8 x 14,2.8 x 2.8 x 14,2.1 x 2.1 x 10.5,3.5 x 3.5 x 17.5
+fritter,fritter,fritter,keep,hand check: label stays,3 of 4 within 50 percent,2.5 x 6.5 x 8,2 x 7 x 8,3 x 8 x 8,2.5 x 5.5 x 6.5,2.5 x 6.75 x 8,1.875 x 5.063 x 6,3.125 x 8.438 x 10
+fuse,fuse,,drop,label does not match the real object,,0.64 x 0.64 x 3.2,1.5 x 1.5 x 5,1.5 x 1.5 x 4,1.8 x 1.8 x 4.5,1.5 x 1.5 x 4.5,,
+garnish,garnish,,drop,"not one holdable object, or the word mostly means something else",,1.2 x 2.5 x 4,1 x 3 x 3,1 x 2 x 2,1.5 x 2.5 x 4,1.2 x 2.5 x 4,,
+glassware,glassware,,drop,same as or too close to a held-out name,,7 x 7 x 10.5,6 x 8 x 12,10 x 10 x 15,7 x 7 x 10,7 x 7 x 10.5,,
+gnocchi,piece of gnocchi,gnocchi,keep,hand check: label stays,3 of 4 within 50 percent,1.8 x 2.2 x 3.2,2 x 2 x 3,2 x 2 x 3,1.8 x 2 x 3,1.9 x 2 x 3,1.425 x 1.5 x 2.25,2.375 x 2.5 x 3.75
+gooseberry,gooseberry,gooseberry,keep,hand check: label stays,3 of 4 within 50 percent,1.9 x 1.9 x 2.2,1.5 x 1.5 x 1.5,1.5 x 1.5 x 1.5,2.2 x 2.3 x 2.5,1.5 x 1.5 x 1.5,1.125 x 1.125 x 1.125,1.875 x 1.875 x 1.875
+gouge,gouge,,drop,"not one holdable object, or the word mostly means something else",,3 x 3.2 x 22,2.5 x 2.5 x 18,2 x 2 x 15,2.5 x 3.5 x 18,2.5 x 3.2 x 18,,
+guava,guava,guava,keep,hand check: label stays,3 of 4 within 50 percent,6.3 x 6.5 x 8.5,6 x 6 x 7,6 x 6 x 7,5.5 x 6.5 x 7.5,6 x 6.25 x 7.25,4.5 x 4.688 x 5.438,7.5 x 7.812 x 9.063
+gumbo,gumbo,,drop,"dish, class name or loose food with no fixed piece size",,7 x 7 x 9,5 x 9 x 9,10 x 15 x 15,5.5 x 7 x 12,5.5 x 7 x 9,,
+handset,handset,,drop,two common senses with different sizes,,3.5 x 5 x 18,1 x 7 x 16,1 x 7 x 15,1.5 x 6.5 x 14,1 x 7 x 15,,
+harmonica,harmonica,harmonica,keep,hand check: label stays,3 of 4 within 50 percent,2 x 2.8 x 10.5,2 x 3 x 10,1.5 x 4 x 10,1.8 x 3.5 x 10.5,1.9 x 3.25 x 10.25,1.425 x 2.438 x 7.687,2.375 x 4.063 x 12.81
+hotdog,hotdog,,drop,two common senses with different sizes,,4.5 x 5.5 x 15,3 x 3 x 15,3 x 3 x 15,2.8 x 2.8 x 14.5,3 x 3 x 15,,
+huckleberry,huckleberry,,drop,label does not match the real object,,0.8 x 0.9 x 0.9,1 x 1 x 1,1.5 x 1.5 x 1.5,1.2 x 1.3 x 1.4,1.2 x 1.3 x 1.4,,
+ice,ice cube,ice cube,keep,hand check: label stays,3 of 4 within 50 percent,2.8 x 3 x 3,3 x 3 x 3,3 x 3 x 3,2.5 x 3 x 3.5,2.9 x 3 x 3,2.175 x 2.25 x 2.25,3.625 x 3.75 x 3.75
+illumination,source of illumination,,drop,"not one holdable object, or the word mostly means something else",,3.5 x 3.8 x 10,4 x 6 x 8,5 x 5 x 10,6 x 6 x 12,5 x 6 x 10,,
+insert,insert,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 3.5 x 4.5,2 x 5 x 5,1 x 3 x 3,2 x 3.5 x 3.5,2 x 3.5 x 4.5,,
+jalapeno,jalapeno,jalapeno,keep,hand check: label stays,3 of 4 within 50 percent,2.3 x 2.5 x 7.5,3 x 3 x 7,2 x 2 x 4,2.5 x 2.5 x 9,2.5 x 2.5 x 7.5,1.875 x 1.875 x 5.625,3.125 x 3.125 x 9.375
+jonathan,jonathan,,drop,variety name that reads as another word,,6.7 x 7 x 7.5,5 x 5 x 5,5 x 5 x 5,5.5 x 6.5 x 7,5.25 x 5.75 x 6,,
+jumble,jumble,,drop,"not one holdable object, or the word mostly means something else",,4 x 4.5 x 6,5 x 5 x 5,5 x 5 x 5,4 x 5 x 6.25,4.5 x 5 x 5.5,,
+kaleidoscope,kaleidoscope,kaleidoscope,keep,hand check: label stays,3 of 4 within 50 percent,3.2 x 3.2 x 9,3.5 x 3.5 x 22,4 x 4 x 15,3 x 3 x 15,3.5 x 3.5 x 15,2.625 x 2.625 x 11.25,4.375 x 4.375 x 18.75
+kazoo,kazoo,kazoo,keep,hand check: label stays,3 of 4 within 50 percent,2.3 x 2.5 x 12,3 x 3 x 10,2 x 2 x 10,2.5 x 3.5 x 9.5,2.3 x 2.5 x 10,1.725 x 1.875 x 7.5,2.875 x 3.125 x 12.5
+kebab,kebab,kebab,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 4 x 22,4 x 4 x 15,4 x 4 x 12,4.5 x 4.5 x 16,4 x 4 x 16,3 x 3 x 12,5 x 5 x 20
+kiev,chicken kiev,chicken kiev,keep,hand check: label stays,3 of 4 within 50 percent,4 x 6.5 x 10.5,6 x 7 x 8,5 x 7 x 10,6 x 6.5 x 7.5,5.5 x 6.75 x 9,4.125 x 5.063 x 6.75,6.875 x 8.438 x 11.25
+kiwi,kiwi,kiwi,keep,hand check: label stays,3 of 4 within 50 percent,5 x 5 x 7,5 x 5 x 5,6 x 6 x 7,4.5 x 4.5 x 7,5 x 5 x 7,3.75 x 3.75 x 5.25,6.25 x 6.25 x 8.75
+knight,chess knight,chess knight,keep,hand check: label stays,3 of 4 within 50 percent,3 x 3.55 x 5.35,3 x 4 x 7,2 x 3 x 5,3 x 4.5 x 8.5,3 x 3.55 x 5.35,2.25 x 2.663 x 4.013,3.75 x 4.438 x 6.688
+laser,laser,,drop,label does not match the real object,,1.8 x 1.8 x 13,3 x 3 x 14,3 x 3 x 15,2.5 x 3.5 x 13,3 x 3 x 14,,
+leek,leek,leek,keep,hand check: label stays,3 of 4 within 50 percent,4 x 4.5 x 26,4 x 4 x 25,5 x 5 x 20,4.5 x 5.5 x 22,4.25 x 4.75 x 23.5,3.188 x 3.563 x 17.62,5.312 x 5.937 x 29.38
+level,torpedo level,torpedo level,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot+tuned,2 x 4.5 x 23,3 x 4 x 25,2 x 5 x 15,1.8 x 4.5 x 18,2 x 4.5 x 23,1.5 x 3.375 x 17.25,2.5 x 5.625 x 28.75
+lever,lever,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 3.5 x 18,3 x 3 x 15,1 x 1 x 5,2 x 2.5 x 14,2.5 x 3 x 15,,
+licorice,licorice,,drop,"dish, class name or loose food with no fixed piece size",,1 x 1.2 x 12,1.5 x 1.5 x 12,1 x 1 x 10,1.8 x 2.5 x 12,1 x 1.2 x 12,,
+locket,locket,locket,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,0.8 x 2.5 x 3.5,1 x 4 x 4,0.5 x 3 x 3,1.2 x 3.5 x 4.5,1 x 3 x 4,0.7 x 2.25 x 3,1.3 x 3.75 x 5
+lolly,ice lolly,ice lolly,keep,hand check: label stays,3 of 4 within 50 percent,2 x 4.5 x 13,2 x 3 x 12,2 x 3 x 12,2.5 x 4.5 x 12,2 x 3.75 x 12,1.5 x 2.812 x 9,2.5 x 4.688 x 15
+lure,fishing lure,fishing lure,keep,hand check: label stays,3 of 4 within 50 percent,2 x 2.5 x 8.5,2 x 3 x 6,1 x 1 x 5,2.5 x 3.5 x 8.5,2 x 3 x 8.5,1.5 x 2.25 x 6.375,2.5 x 3.75 x 10.62
+macadamia,macadamia nut,macadamia nut,keep,hand check: label stays,3 of 4 within 50 percent,1.9 x 2 x 2.2,2 x 2 x 2,2 x 2 x 2,2.5 x 2.8 x 3,2 x 2 x 2.1,1.5 x 1.5 x 1.575,2.5 x 2.5 x 2.625
+macaroon,macaroon,macaroon,keep,hand check: label stays,3 of 4 within 50 percent,2.5 x 4.5 x 4.5,2.5 x 4.5 x 4.5,2.5 x 4.5 x 4.5,2.5 x 4.5 x 4.5,2.5 x 4.5 x 4.5,1.875 x 3.375 x 3.375,3.125 x 5.625 x 5.625
+mackerel,mackerel,mackerel,keep,hand check: label stays,3 of 4 within 50 percent,4 x 6 x 25,4 x 5 x 25,3 x 5 x 25,3.5 x 5.5 x 22,3.75 x 5.25 x 25,2.813 x 3.938 x 18.75,4.688 x 6.563 x 30
+mandarin,mandarin,mandarin,keep,hand check: label stays,3 of 4 within 50 percent,5.1 x 6.2 x 6.5,7 x 7 x 7,7 x 7 x 7,5 x 6.2 x 6.5,6.05 x 6.6 x 6.75,4.537 x 4.95 x 5.063,7.562 x 8.25 x 8.438
+match,matchstick,,drop_held_out,hand check: added; teacher plus at least one agreeing source; then held-out check: compound of the held-out name stick,teacher and agreeing sources: teacher+fewshot,0.5 x 0.5 x 4.5,0.5 x 0.5 x 5,0.2 x 0.4 x 4.5,0.8 x 1.2 x 4,0.5 x 0.5 x 4.75,,
+medal,medal,medal,keep,hand check: label stays,3 of 4 within 50 percent,0.5 x 5.5 x 5.5,0.5 x 5 x 5,0.5 x 5 x 5,0.8 x 6.5 x 6.5,0.5 x 5 x 5,0.5 x 3.75 x 3.75,0.8 x 6.25 x 6.25
+mic,mic,,drop,same as or too close to a held-out name,,5 x 5 x 18,5 x 5 x 16.5,5 x 5 x 15,4.5 x 4.5 x 16,5 x 5 x 16.25,,
+mignon,filet mignon,filet mignon,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,4 x 6 x 7,2 x 5 x 5,2 x 10 x 15,3.5 x 5 x 6.5,3.75 x 5.5 x 6.75,2.813 x 4.125 x 5.063,4.688 x 6.875 x 8.438
+miniature,miniature,,drop,"not one holdable object, or the word mostly means something else",,2.7 x 3.2 x 4.5,4 x 5 x 6,3 x 3 x 5,2.5 x 3.5 x 4.5,2.7 x 3.2 x 4.5,,
+monocle,monocle,monocle,keep,hand check: label stays,3 of 4 within 50 percent,0.8 x 4.3 x 4.5,0.5 x 5 x 5,1 x 5 x 5,1.2 x 4.5 x 5,1 x 4.5 x 5,0.7 x 3.375 x 3.75,1.3 x 5.625 x 6.25
+morello,morello cherry,morello cherry,keep,hand check: label stays,3 of 4 within 50 percent,2 x 2.1 x 2.2,1.5 x 1.5 x 1.5,1.5 x 1.5 x 1.5,1.8 x 1.9 x 2.2,1.65 x 1.7 x 1.85,1.238 x 1.275 x 1.387,2.063 x 2.125 x 2.312
+mount,mount,,drop,"not one holdable object, or the word mostly means something else",,3.5 x 5.5 x 8.5,3 x 5 x 8,3 x 3 x 5,2.5 x 5.5 x 9,3 x 5.5 x 8.5,,
+mousetrap,mousetrap,,drop,label does not match the real object,,1.9 x 4.65 x 10,4 x 6 x 11,5 x 6 x 11,3.5 x 5.5 x 11,4 x 6 x 11,,
+mousse,mousse,,drop,"dish, class name or loose food with no fixed piece size",,5 x 6 x 6,5 x 6 x 6,5 x 8 x 8,5 x 5.5 x 6,5 x 6 x 6,,
+mozzarella,mozzarella,,drop,"dish, class name or loose food with no fixed piece size",,5.5 x 6.5 x 7,4 x 4 x 4,3 x 5 x 5,4 x 5 x 6,4 x 5 x 5,,
+mulberry,mulberry,,drop,label does not match the real object,,1.2 x 1.3 x 2.5,1.5 x 1.5 x 1.5,1.5 x 1.5 x 1.5,1.5 x 1.6 x 2.2,1.5 x 1.5 x 1.5,,
+mussel,mussel,mussel,keep,hand check: label stays,3 of 4 within 50 percent,2.3 x 3.3 x 6.5,3 x 4 x 6,3 x 4 x 6,3.5 x 4.5 x 7,3 x 4 x 6,2.25 x 3 x 4.5,3.75 x 5 x 7.5
+nacho,nacho chip,nacho chip,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+hint,0.65 x 4.75 x 5.5,1 x 5 x 6,0.5 x 5 x 6,1.2 x 3.5 x 5.5,0.575 x 4.875 x 5.75,0.5 x 3.656 x 4.312,0.875 x 6.094 x 7.187
+nougat,nougat,,drop,"dish, class name or loose food with no fixed piece size",,1.5 x 2.5 x 4.5,2 x 3 x 5,1 x 2 x 3,1.8 x 2.5 x 4,1.8 x 2.5 x 4.5,,
+nozzle,nozzle,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 2.5 x 6.5,3 x 3 x 5,3 x 3 x 5,4 x 4 x 9,3 x 3 x 5,,
+nutmeg,nutmeg,nutmeg,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,1.6 x 1.8 x 2.5,2.5 x 2.5 x 2.5,1.5 x 1.5 x 1.5,2 x 2 x 2.5,1.8 x 1.9 x 2.5,1.35 x 1.425 x 1.875,2.25 x 2.375 x 3.125
+okra,okra,okra,keep,hand check: label stays,3 of 4 within 50 percent,1.8 x 1.8 x 9,2.5 x 2.5 x 10,3 x 3 x 10,2.5 x 2.5 x 9,2.5 x 2.5 x 9,1.875 x 1.875 x 6.75,3.125 x 3.125 x 11.25
+olive,olive,olive,keep,hand check: label stays,3 of 4 within 50 percent,1.6 x 1.7 x 2.5,2 x 2 x 2,1.5 x 1.5 x 1.5,1.8 x 1.9 x 2.2,1.8 x 1.9 x 2.2,1.35 x 1.425 x 1.65,2.25 x 2.375 x 2.75
+oreo,oreo,oreo,keep,hand check: label stays,3 of 4 within 50 percent,1.2 x 4.5 x 4.5,0.9 x 4.5 x 4.5,1.2 x 4.5 x 4.5,1.8 x 4.5 x 4.5,1.2 x 4.5 x 4.5,0.9 x 3.375 x 3.375,1.5 x 5.625 x 5.625
+parsnip,parsnip,parsnip,keep,hand check: label stays,3 of 4 within 50 percent,5 x 5.5 x 19,4 x 4 x 20,4 x 4 x 15,4.5 x 5.5 x 16,4.25 x 4.75 x 17.5,3.188 x 3.563 x 13.12,5.312 x 5.937 x 21.88
+passkey,passkey,,drop,"not one holdable object, or the word mostly means something else",,0.7 x 2.3 x 5.5,0.5 x 2 x 5,0.5 x 2 x 6,0.8 x 1.8 x 6.5,0.5 x 2 x 5.5,,
+pawn,chess pawn,chess pawn,keep,hand check: label stays,3 of 4 within 50 percent,2.8 x 2.8 x 4.5,4 x 4 x 7,2 x 2 x 3,2.5 x 2.5 x 4.5,2.5 x 2.5 x 4.5,1.875 x 1.875 x 3.375,3.125 x 3.125 x 5.625
+pea,pea,pea,keep,hand check: label stays,3 of 4 within 50 percent,0.8 x 0.8 x 0.8,0.7 x 0.7 x 0.7,0.5 x 0.5 x 0.5,0.7 x 0.8 x 0.9,0.7 x 0.8 x 0.8,0.5 x 0.5 x 0.5,1 x 1.1 x 1.1
+pebble,pebble,pebble,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,1.6 x 2.5 x 3.5,1 x 1.5 x 2,1 x 2 x 2,2.2 x 3.2 x 4.5,1.9 x 2.85 x 4,1.425 x 2.138 x 3,2.375 x 3.563 x 5
+pedal,pedal,,drop,"not one holdable object, or the word mostly means something else",,2.5 x 7 x 11,4 x 6 x 12,3 x 5 x 10,2.5 x 6 x 12,2.5 x 6 x 11,,
+peppermint,peppermint candy,peppermint candy,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,0.8 x 2.2 x 2.2,0.5 x 2.5 x 2.5,1 x 1 x 2,0.6 x 2.8 x 2.8,0.7 x 2.5 x 2.5,0.5 x 1.875 x 1.875,1 x 3.125 x 3.125
+pepperoni,slice of pepperoni,pepperoni,keep,hand check: label stays,3 of 4 within 50 percent,0.5 x 4 x 4,0.5 x 4 x 4,0.5 x 3 x 3,0.5 x 3.5 x 3.5,0.5 x 3.75 x 3.75,0.5 x 2.813 x 2.813,0.8 x 4.688 x 4.688
+pill,pill,pill,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,0.6 x 0.8 x 1.8,0.6 x 0.6 x 1,0.3 x 0.6 x 0.6,0.5 x 0.7 x 1.2,0.55 x 0.75 x 1.5,0.5 x 0.5 x 1.125,0.85 x 1.05 x 1.875
+pincer,pincers,,drop_held_out,hand check: label stays; then held-out check: pincers are a kind of pliers (test),3 of 4 within 50 percent,2 x 5 x 18,3 x 4 x 12,2 x 5 x 15,2.5 x 5 x 18,2.25 x 5 x 16.5,,
+pippin,pippin,,drop,variety name that reads as another word,,6.5 x 7 x 7.2,5 x 5 x 5,4 x 4 x 4,6 x 6.5 x 7,6 x 6.5 x 7,,
+pistachio,pistachio,pistachio,keep,hand check: label stays,3 of 4 within 50 percent,1 x 1.2 x 2,1 x 1 x 1.5,0.8 x 1 x 1.2,1.1 x 1.4 x 2.2,1 x 1.2 x 2,0.7 x 0.9 x 1.5,1.3 x 1.5 x 2.5
+plantain,plantain,plantain,keep,hand check: label stays,3 of 4 within 50 percent,4.5 x 5.5 x 21,4 x 4 x 22,4 x 4 x 20,3.5 x 5.5 x 19,4 x 4.75 x 20.5,3 x 3.563 x 15.38,5 x 5.937 x 25.62
+pollack,pollack,,drop,label does not match the real object,,4 x 6 x 26,4 x 5 x 25,4 x 5 x 25,3.5 x 6.5 x 16,4 x 5 x 25,,
+prism,prism,prism,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot+tuned,3.5 x 4 x 6,5 x 5 x 5,3 x 3 x 3,3 x 4 x 6,3.5 x 4 x 6,2.625 x 3 x 4.5,4.375 x 5 x 7.5
+probe,probe,,drop,"not one holdable object, or the word mostly means something else",,1.2 x 1.2 x 12,2 x 2 x 15,2 x 2 x 15,2.2 x 2.2 x 14,2 x 2 x 15,,
+prod,prod,,drop,"not one holdable object, or the word mostly means something else",,2.65 x 2.85 x 23,2 x 2 x 20,3 x 3 x 5,2.2 x 2.2 x 16,2.2 x 2.2 x 20,,
+pull,pull,,drop,"not one holdable object, or the word mostly means something else",,1.8 x 2.8 x 10,2 x 2 x 4,2 x 3 x 5,1.8 x 2.5 x 4.5,2 x 2.5 x 4.5,,
+queen,chess queen,chess queen,keep,hand check: label stays,3 of 4 within 50 percent,3.8 x 3.8 x 8.5,4 x 4 x 9,3 x 3 x 5,3.8 x 4.5 x 9.5,3.8 x 4 x 9,2.85 x 3 x 6.75,4.75 x 5 x 11.25
+quince,quince,quince,keep,hand check: label stays,3 of 4 within 50 percent,7.2 x 7.85 x 8.5,6.5 x 6.5 x 8,6 x 6 x 7,6.2 x 6.8 x 7.8,6.35 x 6.65 x 7.9,4.763 x 4.988 x 5.925,7.938 x 8.313 x 9.875
+raisin,raisin,raisin,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot,0.7 x 0.9 x 1.4,1 x 1 x 1,0.8 x 0.8 x 0.8,1.2 x 1.4 x 1.8,0.85 x 0.95 x 1.2,0.55 x 0.65 x 0.9,1.15 x 1.25 x 1.5
+ratchet,ratchet wrench,ratchet wrench,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+tuned,2.5 x 3.5 x 20,4 x 5 x 15,2 x 2 x 5,3.5 x 5 x 18,3 x 4.25 x 19,2.25 x 3.188 x 14.25,3.75 x 5.313 x 23.75
+rattle,baby rattle,baby rattle,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 5 x 12,6 x 6 x 12,5 x 5 x 15,5 x 5.5 x 12,5 x 5 x 12,3.75 x 3.75 x 9,6.25 x 6.25 x 15
+ravioli,ravioli,,drop,label does not match the real object,,1.2 x 4.5 x 4.5,1.5 x 4 x 4,2 x 4 x 4,2 x 3.5 x 4.5,2 x 4 x 4,,
+razor,razor,razor,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+hint+tuned,2.2 x 4.2 x 13.5,2.5 x 4 x 9,3 x 4 x 15,1.8 x 4.5 x 14,2.2 x 4.2 x 14,1.65 x 3.15 x 10.5,2.75 x 5.25 x 17.5
+reset,reset,,drop,"not one holdable object, or the word mostly means something else",,1.6 x 2.4 x 3,1 x 5 x 5,2 x 3 x 3,1.5 x 3.5 x 4.5,1.6 x 3 x 3,,
+retainer,retainer,retainer,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+hint+tuned,1.8 x 5 x 6.5,1 x 5 x 6,2 x 4 x 6,1.2 x 4.5 x 6.5,1.8 x 4.5 x 6.5,1.35 x 3.375 x 4.875,2.25 x 5.625 x 8.125
+retractor,retractor,,drop,"not one holdable object, or the word mostly means something else",,2.2 x 2.8 x 16,2 x 3 x 15,5 x 5 x 10,2 x 3.5 x 16,2 x 3 x 16,,
+rhubarb,rhubarb,,drop,label does not match the real object,,1.9 x 2.6 x 24,4 x 4 x 25,5 x 5 x 30,4 x 4.5 x 22,4 x 4.5 x 25,,
+rib,rib,,drop,"not one holdable object, or the word mostly means something else",,2.8 x 4.5 x 15,3 x 4 x 15,4 x 6 x 12,4.5 x 6.5 x 14,3 x 4.5 x 15,,
+rind,orange rind,,drop,"dish, class name or loose food with no fixed piece size",,2 x 4.5 x 8,2 x 6 x 8,2 x 6 x 8,2.5 x 6.5 x 7.5,2 x 6 x 8,,
+rock,rock,rock,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 4.5 x 6.5,4 x 4 x 5,2 x 3 x 3,3.5 x 4.5 x 6,3.5 x 4.5 x 6,2.625 x 3.375 x 4.5,4.375 x 5.625 x 7.5
+rook,chess rook,chess rook,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+hint,3 x 3 x 4.5,5 x 5 x 5,4 x 4 x 4,5 x 5 x 8,3.5 x 3.5 x 4.25,2.625 x 2.625 x 3.188,4.375 x 4.375 x 5.312
+sardine,sardine,sardine,keep,hand check: label stays,3 of 4 within 50 percent,2.2 x 3 x 13,2 x 3 x 10,2 x 2 x 10,2.2 x 3.5 x 10.5,2 x 3 x 10,1.5 x 2.25 x 7.5,2.5 x 3.75 x 12.5
+satsuma,satsuma,satsuma,keep,hand check: label stays,3 of 4 within 50 percent,5 x 6.1 x 6.5,6 x 6 x 6,5 x 5 x 5,4.8 x 5.5 x 6,5 x 5.75 x 6,3.75 x 4.312 x 4.5,6.25 x 7.187 x 7.5
+scalpel,scalpel,scalpel,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+hint,0.6 x 1.4 x 14.75,1.5 x 2 x 15,0.5 x 1 x 14,1.2 x 2.2 x 14,0.55 x 1.2 x 14.37,0.5 x 0.9 x 10.78,0.85 x 1.5 x 17.97
+scone,scone,scone,keep,hand check: label stays,3 of 4 within 50 percent,4 x 6.5 x 8,5 x 7 x 8,4 x 6 x 6,4.5 x 5.5 x 6.5,4.25 x 6.25 x 7.25,3.188 x 4.688 x 5.438,5.312 x 7.812 x 9.063
+scope,scope,,drop,"not one holdable object, or the word mostly means something else",,5 x 5 x 19,5 x 5 x 25,3 x 3 x 15,4.5 x 4.5 x 18,5 x 5 x 19,,
+servo,servo motor,servo motor,keep,hand check: label stays,3 of 4 within 50 percent,2 x 4 x 5.5,2 x 4 x 4,2 x 2 x 4,2.5 x 3.8 x 4.5,2 x 4 x 4.5,1.5 x 3 x 3.375,2.5 x 5 x 5.625
+shaver,electric shaver,electric shaver,keep,hand check: label stays,3 of 4 within 50 percent,4.5 x 5.5 x 16,4 x 5 x 7,4 x 4 x 15,4.5 x 5.5 x 14,4.5 x 5.5 x 15,3.375 x 4.125 x 11.25,5.625 x 6.875 x 18.75
+sheath,sheath,,drop,"not one holdable object, or the word mostly means something else",,1.8 x 4.5 x 18,3 x 4 x 25,2 x 3 x 15,2.5 x 4.5 x 18,2 x 4.5 x 18,,
+shooter,pea shooter,,drop,label does not match the real object,,1.2 x 1.2 x 12,3 x 3 x 15,3 x 3 x 10,3.5 x 3.5 x 12,3 x 3 x 12,,
+shortcake,shortcake,shortcake,keep,hand check: label stays,3 of 4 within 50 percent,5.5 x 6 x 8,6 x 7.5 x 9.5,5 x 8 x 8,5.75 x 6.5 x 7,5.625 x 7 x 8,4.219 x 5.25 x 6,7.031 x 8.75 x 10
+shunt,shunt,,drop,"not one holdable object, or the word mostly means something else",,1.5 x 2.5 x 6,2 x 2 x 5,2 x 2 x 5,1.2 x 1.2 x 5,2 x 2 x 5,,
+sinker,fishing sinker,fishing sinker,keep,hand check: label stays,3 of 4 within 50 percent,1.5 x 1.8 x 3.2,1.5 x 2 x 3,1 x 2 x 2,1.8 x 2.5 x 4,1.5 x 2 x 3.2,1.125 x 1.5 x 2.4,1.875 x 2.5 x 4
+smith,granny smith apple,granny smith apple,keep,hand check: label stays,3 of 4 within 50 percent,6.9 x 7.2 x 7.5,7 x 7 x 8,7 x 7 x 7,6.9 x 7.1 x 7.4,6.95 x 7.05 x 7.45,5.213 x 5.288 x 5.587,8.688 x 8.813 x 9.312
+soldier,toy soldier,,drop,same as or too close to a held-out name,,2.5 x 3.5 x 5.5,2 x 3 x 5,2 x 2 x 5,2 x 2.5 x 5.5,2 x 3 x 5.5,,
+spike,spike,,drop,"not one holdable object, or the word mostly means something else",,1.2 x 1.2 x 8,1.5 x 1.5 x 12,1 x 1 x 5,1.2 x 1.2 x 8,1.2 x 1.2 x 8,,
+spork,spork,,drop,same as or too close to a held-out name,,1.5 x 3.5 x 16,1.5 x 3 x 15,1 x 3 x 15,1.8 x 3.5 x 16,1.5 x 3 x 15,,
+stamp,rubber stamp,rubber stamp,keep,hand check: label stays,3 of 4 within 50 percent,3 x 4 x 5,3.5 x 4 x 5.5,1 x 3 x 4,3 x 3.5 x 5.25,3 x 4 x 5.25,2.25 x 3 x 3.938,3.75 x 5 x 6.563
+stem,stem,,drop,"not one holdable object, or the word mostly means something else",,0.8 x 0.8 x 12,0.8 x 0.8 x 12,1 x 1 x 5,1.2 x 1.2 x 9,0.8 x 0.8 x 12,,
+stone,stone,stone,keep,hand check: label stays,3 of 4 within 50 percent,2.5 x 4.5 x 6,3 x 4 x 5,2 x 2 x 3,3 x 4.5 x 6,3 x 4.5 x 6,2.25 x 3.375 x 4.5,3.75 x 5.625 x 7.5
+stripper,wire stripper,,drop_held_out,"hand check: label stays; then held-out check: a wire stripper is a pliers-type tool and often a wire cutter (test pliers, dev2 cutter)",3 of 4 within 50 percent,2 x 6 x 17,2 x 4 x 16,2 x 4 x 15,2.5 x 5.5 x 18,2 x 4.75 x 16.5,,
+stump,stump,,drop,"not one holdable object, or the word mostly means something else",,6 x 7 x 7.5,6 x 6 x 6,4 x 4 x 5,4.5 x 5.5 x 6.5,6 x 6 x 6.5,,
+sugarcane,sugarcane,,drop,"dish, class name or loose food with no fixed piece size",,2.8 x 2.8 x 18,4 x 4 x 25,3 x 3 x 30,3.5 x 3.5 x 18,3.5 x 3.5 x 18,,
+sultana,sultana,,drop,label does not match the real object,,0.7 x 0.9 x 1.4,1 x 1 x 1,1 x 1 x 1,1.75 x 1.8 x 2.2,1 x 1 x 1,,
+tack,thumbtack,thumbtack,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot,1 x 1 x 1.1,1 x 1 x 1.5,0.1 x 0.1 x 2,1.2 x 1.2 x 1.8,1 x 1 x 1.3,0.7 x 0.7 x 0.975,1.3 x 1.3 x 1.625
+taffy,piece of taffy,taffy,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot+tuned,1.65 x 2.35 x 4.25,1.5 x 3.5 x 5,3 x 3 x 10,1.8 x 2.2 x 3.5,1.65 x 2.35 x 4.25,1.238 x 1.763 x 3.188,2.063 x 2.937 x 5.312
+tamale,tamale,tamale,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 4.5 x 12,5 x 5 x 12,5 x 5 x 10,5 x 5.5 x 8,5 x 5 x 11,3.75 x 3.75 x 8.25,6.25 x 6.25 x 13.75
+tangerine,tangerine,tangerine,keep,hand check: label stays,3 of 4 within 50 percent,5 x 6 x 6.5,7 x 7 x 7,6 x 6 x 6,5.5 x 6 x 6,5.75 x 6 x 6.25,4.312 x 4.5 x 4.688,7.187 x 7.5 x 7.812
+teeth,false teeth,,drop,label does not match the real object,,2.5 x 5 x 6.5,4 x 5 x 6,4 x 5 x 6,3.5 x 4.5 x 6,4 x 5 x 6,,
+tiramisu,tiramisu,,drop,"dish, class name or loose food with no fixed piece size",,4.5 x 6.5 x 9,6 x 7 x 8,5 x 10 x 10,5 x 7 x 12,5 x 7 x 9,,
+ton,wonton,wonton,keep,hand check: label stays,3 of 4 within 50 percent,3 x 4.5 x 5.5,2 x 5 x 5,2 x 5 x 5,2.5 x 5.5 x 6,2.25 x 5 x 5.25,1.688 x 3.75 x 3.938,2.812 x 6.25 x 6.563
+tortellini,piece of tortellini,tortellini,keep,hand check: label stays,3 of 4 within 50 percent,1.8 x 2.6 x 3.2,2 x 3 x 3,1 x 3 x 3,2.5 x 3 x 3.5,2 x 3 x 3.2,1.5 x 2.25 x 2.4,2.5 x 3.75 x 4
+transformer,transformer,,drop,two common senses with different sizes,,4 x 5 x 6.5,5 x 5 x 6,4 x 5 x 12,5.5 x 6.5 x 7,5 x 5 x 6.5,,
+truffle,truffle,truffle,keep,hand check: label stays,3 of 4 within 50 percent,3 x 3.5 x 4,3 x 3 x 3,1.5 x 1.5 x 1.5,3.2 x 3.8 x 4.5,3 x 3.5 x 4,2.25 x 2.625 x 3,3.75 x 4.375 x 5
+turnip,turnip,turnip,keep,hand check: label stays,3 of 4 within 50 percent,6 x 6.5 x 7,7 x 7 x 7,5 x 5 x 6,6 x 6.5 x 7,6 x 6.5 x 7,4.5 x 4.875 x 5.25,7.5 x 8.125 x 8.75
+tweezers,tweezers,tweezers,keep,hand check: label stays,3 of 4 within 50 percent,0.8 x 1.2 x 11.5,1 x 1 x 12,1 x 1 x 14,0.8 x 1.2 x 13,0.9 x 1.1 x 12.5,0.6 x 0.8 x 9.375,1.2 x 1.4 x 15.62
+twinkie,twinkie,twinkie,keep,hand check: label stays,3 of 4 within 50 percent,3 x 4 x 10,5 x 5 x 13,4 x 5 x 9,4.5 x 4.5 x 9.5,4 x 4.5 x 9.5,3 x 3.375 x 7.125,5 x 5.625 x 11.88
+upset,upset,,drop,"not one holdable object, or the word mostly means something else",,4 x 5 x 6.5,5 x 5 x 5,5 x 5 x 5,4.5 x 5.5 x 7,4.75 x 5 x 5.75,,
+usb,usb drive,,drop_held_out,hand check: label stays; then held-out check: a usb drive is the same small usb device as a dongle (test),3 of 4 within 50 percent,0.9 x 1.9 x 5.8,1 x 1.5 x 4.5,0.5 x 1.5 x 5,1.2 x 2 x 4.5,1 x 1.9 x 4.5,,
+venison,venison,,drop,"dish, class name or loose food with no fixed piece size",,3 x 6.5 x 12,4 x 6 x 12,5 x 10 x 15,3.5 x 6.5 x 14,3.5 x 6.5 x 12,,
+vibrator,vibrator,,drop,not suitable for a public household set,,3.2 x 3.2 x 15,4.5 x 4.5 x 13.5,4 x 4 x 12,4 x 4 x 13,4 x 4 x 13.25,,
+wafer,wafer,,drop,two common senses with different sizes,,0.8 x 3 x 9,0.5 x 8 x 8,0.5 x 10 x 10,0.5 x 7 x 7,0.5 x 8 x 8,,
+walkie-talkie,walkie-talkie,walkie-talkie,keep,hand check: label stays,3 of 4 within 50 percent,3.5 x 5.5 x 16.5,3 x 6 x 12,3 x 5 x 10,3.5 x 4.5 x 14,3.5 x 5.5 x 14,2.625 x 4.125 x 10.5,4.375 x 6.875 x 17.5
+wasabi,wasabi,,drop,"dish, class name or loose food with no fixed piece size",,1.5 x 2 x 2.5,2 x 3 x 3,3 x 3 x 3,2 x 2.5 x 3,2 x 2.5 x 3,,
+whiting,whiting,whiting,keep,hand check: label stays,3 of 4 within 50 percent,4 x 5.5 x 25,3 x 5 x 25,4 x 8 x 25,3.5 x 6 x 22,3.5 x 5.5 x 25,2.625 x 4.125 x 18.75,4.375 x 6.875 x 30
+windfall,windfall,,drop,variety name that reads as another word,,6.5 x 7 x 7.8,5 x 6 x 8,6 x 7 x 7,5.5 x 6.5 x 7,5.75 x 6.75 x 7.4,,
+yo-yo,yo-yo,yo-yo,add,hand check: added; teacher plus at least one agreeing source,teacher and agreeing sources: teacher+fewshot,4 x 5.7 x 5.7,3 x 6 x 6,2 x 6 x 6,1.8 x 6 x 6,3.5 x 5.85 x 5.85,2.625 x 4.387 x 4.387,4.375 x 7.312 x 7.312

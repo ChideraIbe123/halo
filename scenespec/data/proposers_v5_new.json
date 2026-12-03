@@ -1,0 +1,6 @@
+[
+ {"name": "teacher", "generated_with": ["openai: gpt-6.2-sol"], "outputs": ["scenespec/results/teacher_gpt-6.2-sol_train_v5_new_outputs.json"], "verified": "scenespec/results/auto_teacher_train_v5_new_stage4.json"},
+ {"name": "teacher_reasked_with_rules", "generated_with": ["openai: gpt-6.2-sol"], "outputs": ["scenespec/results/teacher_gpt-6.2-sol_fewshot_v1_train_v5_new_reask_outputs.json"], "verified": "scenespec/results/auto_teacher_reask_train_v5_new_stage4.json"},
+ {"name": "gemma_base_fewshot", "generated_with": ["huggingface jobs: google/gemma-4-26B-A4B-it"], "outputs": ["scenespec/results/hf/h_fewshot.json"], "verified": "scenespec/results/auto_gemma_fewshot_train_v5_new_stage4.json"},
+ {"name": "gemma_tuned_v3u", "generated_with": ["huggingface jobs: google/gemma-4-26B-A4B-it with our v3u adapter"], "outputs": ["scenespec/results/hf/h_v3u.json"], "verified": "scenespec/results/auto_gemma_v3u_train_v5_new_stage4.json"}
+]

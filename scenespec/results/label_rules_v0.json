@@ -1,0 +1,173 @@
+{
+ "training_146_names": {
+  "three_of_four": {
+   "names": 146,
+   "labeled": 103,
+   "coverage_percent": 70.5,
+   "inside": 97,
+   "inside_percent": 94.2,
+   "names_outside": [
+    "asparagus",
+    "atomizer",
+    "beeper",
+    "bobbin",
+    "clip",
+    "hamburger"
+   ]
+  },
+  "three_of_four_with_teacher": {
+   "names": 146,
+   "labeled": 92,
+   "coverage_percent": 63.0,
+   "inside": 91,
+   "inside_percent": 98.9,
+   "names_outside": [
+    "beeper"
+   ]
+  },
+  "teacher_plus_one": {
+   "names": 146,
+   "labeled": 127,
+   "coverage_percent": 87.0,
+   "inside": 119,
+   "inside_percent": 93.7,
+   "names_outside": [
+    "beeper",
+    "brick",
+    "freshener",
+    "glue",
+    "inhaler",
+    "nutcracker",
+    "rabbit",
+    "scourer"
+   ]
+  },
+  "teacher_alone": {
+   "names": 146,
+   "labeled": 145,
+   "coverage_percent": 99.3,
+   "inside": 130,
+   "inside_percent": 89.7,
+   "names_outside": [
+    "brick",
+    "brush",
+    "burrito",
+    "flamingo",
+    "freshener",
+    "fudge",
+    "glue",
+    "pencil",
+    "rabbit",
+    "rod",
+    "straw",
+    "tongs",
+    "tube",
+    "whisk",
+    "wrench"
+   ]
+  }
+ },
+ "training_107_new_names_tuned_never_saw": {
+  "three_of_four": {
+   "names": 107,
+   "labeled": 75,
+   "coverage_percent": 70.1,
+   "inside": 69,
+   "inside_percent": 92.0,
+   "names_outside": [
+    "asparagus",
+    "atomizer",
+    "beeper",
+    "bobbin",
+    "clip",
+    "hamburger"
+   ]
+  },
+  "three_of_four_with_teacher": {
+   "names": 107,
+   "labeled": 66,
+   "coverage_percent": 61.7,
+   "inside": 65,
+   "inside_percent": 98.5,
+   "names_outside": [
+    "beeper"
+   ]
+  },
+  "teacher_plus_one": {
+   "names": 107,
+   "labeled": 94,
+   "coverage_percent": 87.9,
+   "inside": 87,
+   "inside_percent": 92.6,
+   "names_outside": [
+    "beeper",
+    "brick",
+    "freshener",
+    "inhaler",
+    "nutcracker",
+    "rabbit",
+    "scourer"
+   ]
+  },
+  "teacher_alone": {
+   "names": 107,
+   "labeled": 107,
+   "coverage_percent": 100.0,
+   "inside": 98,
+   "inside_percent": 91.6,
+   "names_outside": [
+    "brick",
+    "burrito",
+    "flamingo",
+    "freshener",
+    "fudge",
+    "rabbit",
+    "rod",
+    "tube",
+    "whisk"
+   ]
+  }
+ },
+ "unseen_26_names": {
+  "note": "per name, each source's estimate is its median over the name's tasks; tuned is v3, which never trained on these names",
+  "three_of_four": {
+   "names": 26,
+   "labeled": 24,
+   "coverage_percent": 92.3,
+   "inside": 24,
+   "inside_percent": 100.0,
+   "names_outside": []
+  },
+  "three_of_four_with_teacher": {
+   "names": 26,
+   "labeled": 21,
+   "coverage_percent": 80.8,
+   "inside": 21,
+   "inside_percent": 100.0,
+   "names_outside": []
+  },
+  "teacher_plus_one": {
+   "names": 26,
+   "labeled": 24,
+   "coverage_percent": 92.3,
+   "inside": 22,
+   "inside_percent": 91.7,
+   "names_outside": [
+    "fork",
+    "glass"
+   ]
+  },
+  "teacher_alone": {
+   "names": 26,
+   "labeled": 26,
+   "coverage_percent": 100.0,
+   "inside": 23,
+   "inside_percent": 88.5,
+   "names_outside": [
+    "glass",
+    "toothbrush",
+    "toothpaste"
+   ]
+  }
+ }
+}

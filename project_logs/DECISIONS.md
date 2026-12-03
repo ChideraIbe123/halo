@@ -757,3 +757,60 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - Result: 6434 candidates; 970 pass the first filter; 466 also pass the floor; 372 pass all three
   (wordnet 294, droid 39, things 19, lvis 16, open_images 4). 119 of the 372 are THINGS concepts.
   File `scenespec/data/name_pool_v5_trimmed.json`.
+
+## 2026-12-02, late night. Hand review of the v5 auto-labels, and the v5 training set
+
+- The participant went through all 191 auto-labels by hand against the four estimates: 95 stay, 96 go, and 25
+  names with no label are added. All 216 decisions with their reasons are in
+  `scenespec/data/sizes_auto_v5_review.csv`; the lists as given are in `scenespec/sizes/review_auto_v5.py`.
+- Label of an added name: per-extent median of the teacher and every source that agrees with the teacher within
+  50 percent on every extent. 23 of the 25 match the participant's expected label within 2 mm. Two differ:
+  nacho (mine 0.575 x 4.875 x 5.75 cm, from teacher and hint; expected 0.7 x 5 x 6) and razor (mine
+  2.2 x 4.2 x 14, from teacher, hint and v3u; expected 2.35 x 4.1 x 13.75). The file holds the computed labels.
+- Range of a label (participant): plus or minus 25 percent, or plus or minus 3 mm where that is larger, clipped
+  to the checker limits of 5 mm and 30 cm.
+- Phrases: where the participant wrote "name as phrase", the phrase goes into every task sentence. The task
+  parser cannot read a phrase with "of" or the head word "piece", so these sentences use the shorter wording:
+  baklava, chalk, gnocchi, pepperoni, tortellini, taffy, "turkish delight", and "checker". My fallback, reported.
+- Held-out check (participant): drop a name if any word of its phrase is an unseen object name of dev, dev2 or
+  test or its plural, or if it is the same object under another word. The test names were read for this check
+  only. I also kept the standing compound rule of the v3 pool (a word ending in a held-out name). Dropped, 5:
+  matchstick (compound of stick), brioche bun (bread), pincers (a kind of pliers), wire stripper (a pliers-type
+  tool, often a wire cutter), usb drive (the same small device as a dongle). The last four are my judgement.
+  115 names remain.
+- The auto ranges filter training rows only. They are in `sizes_auto_v5.json` and `sizes_auto_v5_filter.json`
+  (the same object ranges with the reviewed target ranges) and are never a reference for dev, dev2 or test.
+- Rows (participant): 10 swapped sentences per name, 8 teacher answers per task, a re-ask with the checker's
+  rules where no answer passes, then the few-shot prompt and v3u on tasks still without a pass. A row is kept
+  when it passes stages 1 to 3 with the auto range as the object's size reference; whether it also passed
+  stage 4 is recorded on the row. At most 3 rows per task and 60 per name. No minimum number of rows per name.
+- v5 data: every v3u row plus the new rows. Same settings as v3u.
+
+## 2026-12-02, late night. Label rule for the second pool (v6)
+
+- Free check on saved answers, `scenespec/analysis/label_rules.py`, result `scenespec/results/label_rules_v0.json`.
+  Per name, each source's estimate is its median over the name's tasks.
+
+| Rule | 146 training names: labeled | inside | 26 held-out unseen names: labeled | inside |
+|---|---|---|---|---|
+| 3 of 4 within 50% (current) | 103 (70.5%) | 97 (94.2%) | 24 (92.3%) | 24 (100.0%) |
+| 3 of 4 with the teacher in the group | 92 (63.0%) | 91 (98.9%) | 21 (80.8%) | 21 (100.0%) |
+| Teacher plus at least one other source | 127 (87.0%) | 119 (93.7%) | 24 (92.3%) | 22 (91.7%) |
+| Teacher alone, for comparison | 145 (99.3%) | 130 (89.7%) | 26 (100.0%) | 23 (88.5%) |
+
+- The participant's rule: use "teacher plus at least one other source" if it is at 90 percent or more inside on
+  the 26 held-out names, otherwise "3 of 4 with the teacher in the group". It is at 91.7 percent (22 of 24; fork
+  and glass are outside), so **the v6 rule is the teacher plus at least one other source within 50 percent; the
+  label is the per-extent median of the teacher and the sources that agree with it.** The margin is one name.
+- Candidates (participant): names that passed the first filter of the v5 pool and were cut by the frequency
+  floor, and two-word names from THINGS, LVIS and Open Images whose last word is not a training name (v3u names
+  and the 115 v5 names). Every source gets the name with its definition: the task's "Object to move" line reads
+  "<phrase> (<definition>)". Open Images has no definitions; WordNet's first noun sense of the phrase is used and
+  the phrase is dropped when WordNet lacks it.
+- Sense question to the teacher, with the definition (participant's wording): "Could a person say pick up the X
+  and mean one solid object that fits in one hand?", false for a part fixed to something bigger, a substance or
+  loose food, a dish, a class of things, a word that mostly means something else, a weapon or an adult item.
+- Held-out check as for v5. Same-object drops by my judgement, 15: nicad, grissino, crescent roll, zwieback,
+  gherkin, cocozelle, damson, greengage, plumcot, autoinjector, pencil box, phonograph record, tessera, tessella,
+  edible corn. The list with reasons is in `scenespec/tasks/build_label_tasks_v6.py`.
+- No rows are made from this pool until the participant has reviewed the list.

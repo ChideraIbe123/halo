@@ -24,6 +24,7 @@ def main():
     ap.add_argument("--proposers", required=True, help='JSON list of {"name", "generated_with", "outputs": [files], "verified": file}, in order of preference')
     ap.add_argument("--never_train", nargs="*", default=[])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--stages", choices=("all", "1-3"), default="all", help="'1-3' keeps an answer that passes stages 1 to 3 whatever stage 4 says, and records stage 4 on the row")
     args = ap.parse_args()
     forbidden = {json.loads(line)["text"] for file in args.never_train for line in Path(file).read_text().splitlines() if line.strip()}
     tasks = {json.loads(line)["id"]: json.loads(line) for line in Path(args.tasks).read_text().splitlines() if line.strip()}
@@ -31,7 +32,7 @@ def main():
         raise SystemExit("a training task is in a never-train file")
     proposers = json.loads(Path(args.proposers).read_text())
     passing = collections.defaultdict(dict)        # task id -> {proposer: [distinct canonical specs]}
-    stats = {}
+    stats, stage4 = {}, {}
     for proposer in proposers:
         generated = {}
         for file in proposer["outputs"]:
@@ -42,13 +43,15 @@ def main():
             texts = [generated[row["id"]]["greedy"], *generated[row["id"]]["sampled"]]
             for text, verdict in zip(texts, row["answers"]):
                 answers += 1
-                if verdict["stage4"] is True or (verdict["stage4_unsupported"] and verdict["passed"]):
+                through4 = verdict["stage4"] is True or (verdict["stage4_unsupported"] and verdict["passed"])
+                if through4 or (args.stages == "1-3" and verdict["passed"]):
                     passed += 1
                     tasks_with_pass.add(row["id"])
                     spec = dump_spec(parse_spec(text))
                     kept = passing[row["id"]].setdefault(proposer["name"], [])
                     if spec not in kept:
                         kept.append(spec)
+                        stage4[(row["id"], spec)] = verdict["stage4"]
         stats[proposer["name"]] = dict(generated_with=proposer["generated_with"], tasks=len({r["id"] for r in json.loads(Path(proposer["verified"]).read_text())}), answers=answers,
                                        answers_passed=passed, tasks_with_a_pass=len(tasks_with_pass))
     rows = []
@@ -60,7 +63,7 @@ def main():
                 if k < len(specs) and specs[k] not in seen and len(chosen) < MAX_PER_TASK:
                     seen.add(specs[k])
                     chosen.append((proposer["name"], specs[k]))
-        rows.extend(dict(task=tasks[task_id], proposer=name, spec=json.loads(spec)) for name, spec in chosen)
+        rows.extend(dict(task=tasks[task_id], proposer=name, spec=json.loads(spec), stage4=stage4[(task_id, spec)]) for name, spec in chosen)
     stem = Path(args.out)
     with open(f"{stem}.jsonl", "w") as f:
         for row in rows:
@@ -68,7 +71,8 @@ def main():
     with open(f"{stem}_verified.jsonl", "w") as f:
         for row in rows:
             f.write(json.dumps(dict(id=row["task"]["id"], text=row["task"]["text"], contract=row["task"]["contract"], object_name=row["task"]["object_name"], target_name=row["task"]["target_name"],
-                                    proposer=row["proposer"], spec=row["spec"])) + "\n")
+                                    proposer=row["proposer"], spec=row["spec"],
+                                    **({"stage4": row["stage4"]} if args.stages == "1-3" else {}))) + "\n")
     objects, targets = collections.defaultdict(list), collections.defaultdict(list)
     for row in rows:
         objects[row["task"]["object_name"]].append(sorted(row["spec"]["object"]["size_m"]))

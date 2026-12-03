@@ -1,0 +1,6678 @@
+{
+ "name": "name_pool_v6",
+ "rule": "see scenespec/tasks/build_name_pool_v6.py",
+ "sense_question": "For each named thing below, with its definition, answer one question about the thing in that sense:\nCould a person say \"pick up the X\" and mean one solid object that fits in one hand?\n\nThe answer must be false for: a part fixed to something bigger; a substance or loose food; a dish; a class of things rather than one kind of thing; a word that mostly means something else; a weapon or ammunition; an adult item.\n\nAnswer with one JSON object: {{\"items\": [{{\"name\": \"...\", \"one_hand_object\": true or false}}]}}\nwith one entry per name, in the same order.\n\n{names}",
+ "filter_model": "openai: gpt-6.2-sol",
+ "counts": {
+  "candidates": 830,
+  "by_part": {
+   "a": 496,
+   "b": 334
+  },
+  "by_source": {
+   "lvis": 129,
+   "wordnet": 489,
+   "things": 177,
+   "open_images": 35
+  },
+  "dropped": {
+   "b: the task parser cannot read it": 118,
+   "b: seen already": 95,
+   "b: last word is a training name": 94,
+   "b: no definition": 53,
+   "b: a word of the phrase is the held-out": 35,
+   "b: a word of the phrase ends in the held-out": 12,
+   "a: no definition": 8
+  },
+  "answered": 830,
+  "yes": 407,
+  "no": 423,
+  "usd": 0.26,
+  "yes_by_part": {
+   "a": 304,
+   "b": 103
+  }
+ },
+ "names": [
+  {
+   "name": "cleat",
+   "phrase": "cleat",
+   "source": "lvis",
+   "definition": "a fastener (usually with two projecting horns) around which a rope can be secured",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "absorber",
+   "phrase": "shock absorber",
+   "source": "wordnet",
+   "definition": "a mechanical damper",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "accelerometer",
+   "phrase": "accelerometer",
+   "source": "wordnet",
+   "definition": "an instrument for measuring the acceleration of aircraft or rockets",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "acerola",
+   "phrase": "acerola",
+   "source": "wordnet",
+   "definition": "acid red or yellow cherry-like fruit of a tropical American shrub very rich in vitamin C",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "ackee",
+   "phrase": "ackee",
+   "source": "wordnet",
+   "definition": "red pear-shaped tropical fruit with poisonous seeds",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "actuator",
+   "phrase": "actuator",
+   "source": "wordnet",
+   "definition": "a mechanism that puts something into automatic action",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "adornment",
+   "phrase": "adornment",
+   "source": "wordnet",
+   "definition": "a decoration of color or interest that is added to relieve plainness",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "aglet",
+   "phrase": "aglet",
+   "source": "wordnet",
+   "definition": "metal or plastic sheath over the end of a shoelace or ribbon",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "aigrette",
+   "phrase": "aigrette",
+   "source": "wordnet",
+   "definition": "a long plume (especially one of egret feathers) worn on a hat or a piece of jewelry in the shape of a plume",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "alewife",
+   "phrase": "alewife",
+   "source": "wordnet",
+   "definition": "flesh of shad-like fish abundant along the Atlantic coast or in coastal streams",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "algometer",
+   "phrase": "algometer",
+   "source": "wordnet",
+   "definition": "device for measuring pain caused by pressure",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "alpenstock",
+   "phrase": "alpenstock",
+   "source": "wordnet",
+   "definition": "a stout staff with a metal point",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "amarelle",
+   "phrase": "amarelle",
+   "source": "wordnet",
+   "definition": "pale red sour cherry with colorless or nearly colorless juice",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "anode",
+   "phrase": "anode",
+   "source": "wordnet",
+   "definition": "a positively charged electrode by which electrons leave an electrical device",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "applicator",
+   "phrase": "applicator",
+   "source": "wordnet",
+   "definition": "a device for applying a substance",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "armature",
+   "phrase": "armature",
+   "source": "wordnet",
+   "definition": "coil in which voltage is induced by motion through a magnetic field",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "armilla",
+   "phrase": "armilla",
+   "source": "wordnet",
+   "definition": "(archeology) a bracelet worn around the wrist or arm",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "arthroscope",
+   "phrase": "arthroscope",
+   "source": "wordnet",
+   "definition": "a type of endoscope that is inserted into a joint for visual examination",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "aspergill",
+   "phrase": "aspergill",
+   "source": "wordnet",
+   "definition": "a short-handled device with a globe containing a sponge",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "assegai",
+   "phrase": "assegai",
+   "source": "wordnet",
+   "definition": "the slender spear of the Bantu-speaking people of Africa",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "attenuator",
+   "phrase": "attenuator",
+   "source": "wordnet",
+   "definition": "an electrical device for attenuating the strength of an electrical signal",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "audiocassette",
+   "phrase": "audiocassette",
+   "source": "wordnet",
+   "definition": "a cassette for audiotape",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "autoinjector",
+   "phrase": "autoinjector",
+   "source": "wordnet",
+   "definition": "a hypodermic syringe to use in injecting yourself with a liquid",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "awl",
+   "phrase": "awl",
+   "source": "wordnet",
+   "definition": "a pointed tool for marking surfaces or for punching small holes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "backscratcher",
+   "phrase": "backscratcher",
+   "source": "wordnet",
+   "definition": "a long-handled scratcher for scratching your back",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "banderilla",
+   "phrase": "banderilla",
+   "source": "wordnet",
+   "definition": "a decorated dart that is implanted in the neck or shoulders of the bull during a bull fight",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "barley-sugar",
+   "phrase": "barley-sugar",
+   "source": "wordnet",
+   "definition": "a brittle transparent candy made by melting and cooling cane sugar",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "bastinado",
+   "phrase": "bastinado",
+   "source": "wordnet",
+   "definition": "a cudgel used to give someone a beating on the soles of the feet",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "bilberry",
+   "phrase": "bilberry",
+   "source": "wordnet",
+   "definition": "blue-black berries similar to American blueberries",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "biltong",
+   "phrase": "biltong",
+   "source": "wordnet",
+   "definition": "meat that is salted and cut into strips and dried in the sun",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "biochip",
+   "phrase": "biochip",
+   "source": "wordnet",
+   "definition": "a microchip that uses tiny strands of DNA to latch onto and quickly recognize thousands of genes at a time",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "biprism",
+   "phrase": "biprism",
+   "source": "wordnet",
+   "definition": "an optical device for obtaining interference fringes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "birdcall",
+   "phrase": "birdcall",
+   "source": "wordnet",
+   "definition": "a device for imitating a birdcall",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "bitewing",
+   "phrase": "bitewing",
+   "source": "wordnet",
+   "definition": "a dental X-ray film that can be held in place by the teeth during radiography",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "blackheart",
+   "phrase": "blackheart",
+   "source": "wordnet",
+   "definition": "heart cherry with dark flesh and skin cherry",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "blintz",
+   "phrase": "blintz",
+   "source": "wordnet",
+   "definition": "(Judaism) thin pancake folded around a filling and fried or baked",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "bloater",
+   "phrase": "bloater",
+   "source": "wordnet",
+   "definition": "large fatty herring lightly salted and briefly smoked",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "blowgun",
+   "phrase": "blowgun",
+   "source": "wordnet",
+   "definition": "a tube through which darts can be shot by blowing",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "blowtube",
+   "phrase": "blowtube",
+   "source": "wordnet",
+   "definition": "a tube that directs air or gas into a flame to concentrate heat",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "bluefin",
+   "phrase": "bluefin",
+   "source": "wordnet",
+   "definition": "flesh of very large tuna",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "bluefish",
+   "phrase": "bluefish",
+   "source": "wordnet",
+   "definition": "fatty bluish flesh of bluefish",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "bluepoint",
+   "phrase": "bluepoint",
+   "source": "wordnet",
+   "definition": "oysters originally from Long Island Sound but now from anywhere along the northeastern seacoast",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "bodkin",
+   "phrase": "bodkin",
+   "source": "wordnet",
+   "definition": "a blunt needle for threading ribbon through loops",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "bosc",
+   "phrase": "bosc",
+   "source": "wordnet",
+   "definition": "greenish-yellow pear",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "bottlecap",
+   "phrase": "bottlecap",
+   "source": "wordnet",
+   "definition": "a cap that seals a bottle",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "boutonniere",
+   "phrase": "boutonniere",
+   "source": "wordnet",
+   "definition": "a flower that is worn in a buttonhole",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "boysenberry",
+   "phrase": "boysenberry",
+   "source": "wordnet",
+   "definition": "large raspberry-flavored fruit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "bradawl",
+   "phrase": "bradawl",
+   "source": "wordnet",
+   "definition": "an awl for making small holes for brads or small screws",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "brandysnap",
+   "phrase": "brandysnap",
+   "source": "wordnet",
+   "definition": "a gingersnap flavored with brandy",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "bridoon",
+   "phrase": "bridoon",
+   "source": "wordnet",
+   "definition": "a bit resembling a snaffle bit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "briquette",
+   "phrase": "briquette",
+   "source": "wordnet",
+   "definition": "a block made from charcoal or coal dust and burned as fuel",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "brochette",
+   "phrase": "brochette",
+   "source": "wordnet",
+   "definition": "a small spit or skewer",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "bulla",
+   "phrase": "bulla",
+   "source": "wordnet",
+   "definition": "the round leaden seal affixed to a papal bull",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "bullnose",
+   "phrase": "bullnose",
+   "source": "wordnet",
+   "definition": "a small carpenter's plane with the cutting edge near the front",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "burette",
+   "phrase": "burette",
+   "source": "wordnet",
+   "definition": "measuring instrument consisting of a graduated glass tube with a tap at the bottom",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "burin",
+   "phrase": "burin",
+   "source": "wordnet",
+   "definition": "a chisel of tempered steel with a sharp point",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "bushing",
+   "phrase": "bushing",
+   "source": "wordnet",
+   "definition": "a cylindrical metal lining used to reduce friction",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "buttonhook",
+   "phrase": "buttonhook",
+   "source": "wordnet",
+   "definition": "a hook for pulling a button through a buttonhole",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cachet",
+   "phrase": "cachet",
+   "source": "wordnet",
+   "definition": "a seal on a letter",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "cachou",
+   "phrase": "cachou",
+   "source": "wordnet",
+   "definition": "a scented lozenge used to sweeten the breath (e.g. to conceal the odor of tobacco)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "caliper",
+   "phrase": "caliper",
+   "source": "wordnet",
+   "definition": "an instrument for measuring the distance between two points (often used in the plural)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "calk",
+   "phrase": "calk",
+   "source": "wordnet",
+   "definition": "a metal cleat on the bottom front of a horseshoe to prevent slipping",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "camshaft",
+   "phrase": "camshaft",
+   "source": "wordnet",
+   "definition": "an engine shaft with cams attached to it",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "canape",
+   "phrase": "canape",
+   "source": "wordnet",
+   "definition": "an appetizer consisting usually of a thin slice of bread or toast spread with caviar or cheese or other savory food",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "candlepin",
+   "phrase": "candlepin",
+   "source": "wordnet",
+   "definition": "a bowling pin that is thin by comparison with a tenpin",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "candlesnuffer",
+   "phrase": "candlesnuffer",
+   "source": "wordnet",
+   "definition": "an implement with a small cup at the end of a handle",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "canistel",
+   "phrase": "canistel",
+   "source": "wordnet",
+   "definition": "ovoid orange-yellow mealy sweet fruit of Florida and West Indies",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cannelloni",
+   "phrase": "cannelloni",
+   "source": "wordnet",
+   "definition": "tubular pasta filled with meat or cheese",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "cannikin",
+   "phrase": "cannikin",
+   "source": "wordnet",
+   "definition": "a small can",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cannula",
+   "phrase": "cannula",
+   "source": "wordnet",
+   "definition": "a small flexible tube inserted into a body cavity for draining off fluid or introducing medication",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "capillary",
+   "phrase": "capillary",
+   "source": "wordnet",
+   "definition": "a tube of small internal diameter",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "capulin",
+   "phrase": "capulin",
+   "source": "wordnet",
+   "definition": "Mexican black cherry",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "carabiner",
+   "phrase": "carabiner",
+   "source": "wordnet",
+   "definition": "an oblong metal ring with a spring clip",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "carambola",
+   "phrase": "carambola",
+   "source": "wordnet",
+   "definition": "deeply ridged yellow-brown tropical fruit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cardoon",
+   "phrase": "cardoon",
+   "source": "wordnet",
+   "definition": "only parts eaten are roots and especially stalks (blanched and used as celery)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "catawba",
+   "phrase": "catawba",
+   "source": "wordnet",
+   "definition": "slipskin grape",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cathode",
+   "phrase": "cathode",
+   "source": "wordnet",
+   "definition": "the positively charged terminal of a voltaic cell or storage battery that supplies current",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "catling",
+   "phrase": "catling",
+   "source": "wordnet",
+   "definition": "a long double-edged knife used for amputations",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cautery",
+   "phrase": "cautery",
+   "source": "wordnet",
+   "definition": "an instrument or substance used to destroy tissue for medical reasons (eg removal of a wart) by burning it with a hot iron or an electric current or a caustic or by freezing it",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ceriman",
+   "phrase": "ceriman",
+   "source": "wordnet",
+   "definition": "tropical cylindrical fruit resembling a pinecone with pineapple-banana flavor",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "chanter",
+   "phrase": "chanter",
+   "source": "wordnet",
+   "definition": "reed pipe with finger holes on which the melody is played",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "chessman",
+   "phrase": "chessman",
+   "source": "wordnet",
+   "definition": "any of 16 white and 16 black pieces used in playing the game of chess",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "chipolata",
+   "phrase": "chipolata",
+   "source": "wordnet",
+   "definition": "a small thin sausage",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "chive",
+   "phrase": "garlic chive",
+   "source": "wordnet",
+   "definition": "large flat leaves used as chive is used",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "choc",
+   "phrase": "choc",
+   "source": "wordnet",
+   "definition": "colloquial British abbreviation",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "choc-ice",
+   "phrase": "choc-ice",
+   "source": "wordnet",
+   "definition": "colloquial British abbreviation for chocolate ice cream",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "chronograph",
+   "phrase": "chronograph",
+   "source": "wordnet",
+   "definition": "an accurate timer for recording time",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "citrange",
+   "phrase": "citrange",
+   "source": "wordnet",
+   "definition": "more aromatic and acid tasting than oranges",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "clinometer",
+   "phrase": "clinometer",
+   "source": "wordnet",
+   "definition": "an instrument used by surveyors in order to measure an angle of inclination or elevation",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "clip-on",
+   "phrase": "clip-on",
+   "source": "wordnet",
+   "definition": "a device (as an earring, sunglasses, microphone etc.) that is attached by clips",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "cocozelle",
+   "phrase": "cocozelle",
+   "source": "wordnet",
+   "definition": "squash resembling zucchini",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "collet",
+   "phrase": "collet",
+   "source": "wordnet",
+   "definition": "a cone-shaped chuck used for holding cylindrical pieces in a lathe",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "collimator",
+   "phrase": "collimator",
+   "source": "wordnet",
+   "definition": "optical device consisting of a tube containing a convex achromatic lens at one end and a slit at the other with the slit at the focus of the lens",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "comfit",
+   "phrase": "comfit",
+   "source": "wordnet",
+   "definition": "candy containing a fruit or nut",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "commutator",
+   "phrase": "commutator",
+   "source": "wordnet",
+   "definition": "switch for reversing the direction of an electric current",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "corer",
+   "phrase": "corer",
+   "source": "wordnet",
+   "definition": "a device for removing the core from apples",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cotter",
+   "phrase": "cotter",
+   "source": "wordnet",
+   "definition": "fastener consisting of a wedge or pin inserted through a slot to hold two other pieces together",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "counterbore",
+   "phrase": "counterbore",
+   "source": "wordnet",
+   "definition": "a bit for enlarging the upper part of a hole",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "crampon",
+   "phrase": "crampon",
+   "source": "wordnet",
+   "definition": "an iron spike attached to the shoe to prevent slipping on ice when walking or climbing",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "cringle",
+   "phrase": "cringle",
+   "source": "wordnet",
+   "definition": "fastener consisting of a metal ring for lining a small hole to permit the attachment of cords or lines",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "croaker",
+   "phrase": "croaker",
+   "source": "wordnet",
+   "definition": "the lean flesh of a saltwater fish caught along Atlantic coast of southern U.S.",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "crookneck",
+   "phrase": "crookneck",
+   "source": "wordnet",
+   "definition": "yellow squash with a thin curved neck and somewhat warty skin",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "croquette",
+   "phrase": "croquette",
+   "source": "wordnet",
+   "definition": "minced cooked meats (or vegetables) in thick white sauce",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "crotchet",
+   "phrase": "crotchet",
+   "source": "wordnet",
+   "definition": "a small tool or hooklike implement",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "cruet",
+   "phrase": "cruet",
+   "source": "wordnet",
+   "definition": "bottle that holds wine or oil or vinegar for the table",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cruller",
+   "phrase": "cruller",
+   "source": "wordnet",
+   "definition": "small friedcake formed into twisted strips and fried",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cryometer",
+   "phrase": "cryometer",
+   "source": "wordnet",
+   "definition": "a thermometer designed to measure low temperatures",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cudgel",
+   "phrase": "cudgel",
+   "source": "wordnet",
+   "definition": "a club that is used as a weapon",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "culdoscope",
+   "phrase": "culdoscope",
+   "source": "wordnet",
+   "definition": "a specialized endoscope for visually examining a woman's pelvic organs",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "curette",
+   "phrase": "curette",
+   "source": "wordnet",
+   "definition": "a surgical instrument shaped like a scoop to remove tissue from a bodily cavity",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "curler",
+   "phrase": "curler",
+   "source": "wordnet",
+   "definition": "a mechanical device consisting of a cylindrical tube around which the hair is wound to curl it",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "currant",
+   "phrase": "currant",
+   "source": "wordnet",
+   "definition": "any of several tart red or black berries used primarily for jellies and jams",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cyclostyle",
+   "phrase": "cyclostyle",
+   "source": "wordnet",
+   "definition": "a writing implement with a small toothed wheel that cuts small holes in a stencil",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "damson",
+   "phrase": "damson",
+   "source": "wordnet",
+   "definition": "dark purple plum of the damson tree",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dash-pot",
+   "phrase": "dash-pot",
+   "source": "wordnet",
+   "definition": "a mechanical damper",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "demitasse",
+   "phrase": "demitasse",
+   "source": "wordnet",
+   "definition": "small coffee cup",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "demulen",
+   "phrase": "demulen",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "densimeter",
+   "phrase": "densimeter",
+   "source": "wordnet",
+   "definition": "a measuring instrument for determining density or specific gravity",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "denture",
+   "phrase": "denture",
+   "source": "wordnet",
+   "definition": "a dental appliance that artificially replaces missing teeth",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "depressor",
+   "phrase": "depressor",
+   "source": "wordnet",
+   "definition": "a device used by physician to press a part down or aside",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dewberry",
+   "phrase": "dewberry",
+   "source": "wordnet",
+   "definition": "blackberry-like fruits of any of several trailing blackberry bushes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dialyzer",
+   "phrase": "dialyzer",
+   "source": "wordnet",
+   "definition": "a medical instrument for separating substances in solution by unequal diffusion through semipermeable membranes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dictaphone",
+   "phrase": "dictaphone",
+   "source": "wordnet",
+   "definition": "a tape recorder that records and reproduces dictation",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dilator",
+   "phrase": "dilator",
+   "source": "wordnet",
+   "definition": "a surgical instrument that is used to dilate or distend an opening or an organ",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "diode",
+   "phrase": "diode",
+   "source": "wordnet",
+   "definition": "a semiconductor that consists of a p-n junction",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dipole",
+   "phrase": "dipole",
+   "source": "wordnet",
+   "definition": "an aerial half a wavelength long consisting of two rods connected to a transmission line at the center",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "distaff",
+   "phrase": "distaff",
+   "source": "wordnet",
+   "definition": "the staff on which wool or flax is wound before spinning",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "divider",
+   "phrase": "divider",
+   "source": "wordnet",
+   "definition": "a drafting instrument resembling a compass that is used for dividing lines into equal segments or for transferring measurements",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dogtooth",
+   "phrase": "dogtooth",
+   "source": "wordnet",
+   "definition": "a carved pyramidal ornament",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "doorstop",
+   "phrase": "doorstop",
+   "source": "wordnet",
+   "definition": "a stop that keeps open doors from moving",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dosemeter",
+   "phrase": "dosemeter",
+   "source": "wordnet",
+   "definition": "a measuring instrument for measuring doses of ionizing radiation (X-rays or radioactivity)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "doubler",
+   "phrase": "doubler",
+   "source": "wordnet",
+   "definition": "an electronic device that doubles the voltage or the frequency of an input signal",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dowel",
+   "phrase": "dowel",
+   "source": "wordnet",
+   "definition": "a fastener that is inserted into holes in two adjacent pieces and holds them together",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dragee",
+   "phrase": "dragee",
+   "source": "wordnet",
+   "definition": "sugar-coated nut or fruit piece",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "dudeen",
+   "phrase": "dudeen",
+   "source": "wordnet",
+   "definition": "a clay pipe with a short stem",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "dumdum",
+   "phrase": "dumdum",
+   "source": "wordnet",
+   "definition": "a soft-nosed small-arms bullet that expands when it hits a target and causes a gaping wound",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "elderberry",
+   "phrase": "elderberry",
+   "source": "wordnet",
+   "definition": "berrylike fruit of an elder used for e.g. wines and jellies",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "electrolytic",
+   "phrase": "electrolytic",
+   "source": "wordnet",
+   "definition": "a fixed capacitor consisting of two electrodes separated by an electrolyte",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "electromagnet",
+   "phrase": "electromagnet",
+   "source": "wordnet",
+   "definition": "a temporary magnet made by coiling wire around an iron core",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "embellishment",
+   "phrase": "embellishment",
+   "source": "wordnet",
+   "definition": "a superfluous ornament",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "endive",
+   "phrase": "belgian endive",
+   "source": "wordnet",
+   "definition": "young broad-leaved endive plant deprived of light to form a narrow whitish head",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "energizer",
+   "phrase": "energizer",
+   "source": "wordnet",
+   "definition": "a device that supplies electrical energy",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "enovid",
+   "phrase": "enovid",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing mestranol and norethynodrel",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "eolith",
+   "phrase": "eolith",
+   "source": "wordnet",
+   "definition": "a crude stone artifact (as a chipped flint)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "escapement",
+   "phrase": "escapement",
+   "source": "wordnet",
+   "definition": "mechanical device that regulates movement",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "esophagoscope",
+   "phrase": "esophagoscope",
+   "source": "wordnet",
+   "definition": "an optical instrument for examining the inside of the esophagus",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "eudiometer",
+   "phrase": "eudiometer",
+   "source": "wordnet",
+   "definition": "measuring instrument consisting of a graduated glass tube for measuring volume changes in chemical reactions between gases",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "eyepiece",
+   "phrase": "eyepiece",
+   "source": "wordnet",
+   "definition": "combination of lenses at the viewing end of optical instruments",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "farfalle",
+   "phrase": "farfalle",
+   "source": "wordnet",
+   "definition": "pasta shaped with scalloped edges and pinched in the middle, suggestive of a bow tie",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "fastener",
+   "phrase": "fastener",
+   "source": "wordnet",
+   "definition": "restraint that attaches to something or holds something in place",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "fastnacht",
+   "phrase": "fastnacht",
+   "source": "wordnet",
+   "definition": "doughnut traditionally eaten on Shrove Tuesday",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "fedelline",
+   "phrase": "fedelline",
+   "source": "wordnet",
+   "definition": "extremely fine pasta thinner than vermicelli",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "feijoa",
+   "phrase": "feijoa",
+   "source": "wordnet",
+   "definition": "dark-green kiwi-sized tropical fruit with white flesh",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "ferrule",
+   "phrase": "ferrule",
+   "source": "wordnet",
+   "definition": "a metal cap or band placed on a wooden pole to prevent splitting",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ferule",
+   "phrase": "ferule",
+   "source": "wordnet",
+   "definition": "a switch (a stick or cane or flat paddle) used to punish children",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "fettuccine",
+   "phrase": "fettuccine",
+   "source": "wordnet",
+   "definition": "pasta in flat strips wider than linguine",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "filature",
+   "phrase": "filature",
+   "source": "wordnet",
+   "definition": "a bobbin used in spinning silk into thread",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "filigree",
+   "phrase": "filigree",
+   "source": "wordnet",
+   "definition": "delicate and intricate ornamentation (usually in gold or silver or other fine twisted wire)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "fingerboard",
+   "phrase": "fingerboard",
+   "source": "wordnet",
+   "definition": "a narrow strip of wood on the neck of some stringed instruments (violin or cello or guitar etc) where the strings are held against the wood with the fingers",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "fipple",
+   "phrase": "fipple",
+   "source": "wordnet",
+   "definition": "a wooden plug forming a flue pipe (as the mouthpiece of a recorder)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "fishhook",
+   "phrase": "fishhook",
+   "source": "wordnet",
+   "definition": "a sharp barbed hook for catching fish",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "five-spot",
+   "phrase": "five-spot",
+   "source": "wordnet",
+   "definition": "a playing card or a domino or a die whose upward face shows five pips",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "flageolet",
+   "phrase": "flageolet",
+   "source": "wordnet",
+   "definition": "a French bean variety with light-colored seeds",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "flatware",
+   "phrase": "flatware",
+   "source": "wordnet",
+   "definition": "tableware that is relatively flat and fashioned as a single piece",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "flintlock",
+   "phrase": "flintlock",
+   "source": "wordnet",
+   "definition": "an obsolete gunlock that has flint embedded in the hammer",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "folderal",
+   "phrase": "folderal",
+   "source": "wordnet",
+   "definition": "ornamental objects of no great value",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "fondant",
+   "phrase": "fondant",
+   "source": "wordnet",
+   "definition": "candy made of a thick creamy sugar paste",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "four-spot",
+   "phrase": "four-spot",
+   "source": "wordnet",
+   "definition": "a playing card or domino or die whose upward face shows four pips",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "free-reed",
+   "phrase": "free-reed",
+   "source": "wordnet",
+   "definition": "a reed that does not fit closely over the aperture",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "freestone",
+   "phrase": "freestone",
+   "source": "wordnet",
+   "definition": "fruit (especially peach) whose flesh does not adhere to the pit",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "friedcake",
+   "phrase": "friedcake",
+   "source": "wordnet",
+   "definition": "small cake in the form of a ring or twist or ball or strip fried in deep fat",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "frijole",
+   "phrase": "frijole",
+   "source": "wordnet",
+   "definition": "Mexican bean",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "frontlet",
+   "phrase": "frontlet",
+   "source": "wordnet",
+   "definition": "an adornment worn on the forehead",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "fusee",
+   "phrase": "fusee",
+   "source": "wordnet",
+   "definition": "a colored flare used as a warning signal by trucks and trains",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "garambulla",
+   "phrase": "garambulla",
+   "source": "wordnet",
+   "definition": "small berrylike fruit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "genip",
+   "phrase": "genip",
+   "source": "wordnet",
+   "definition": "round one-inch Caribbean fruit with green leathery skin and sweet juicy translucent pulp",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "genipap",
+   "phrase": "genipap",
+   "source": "wordnet",
+   "definition": "a succulent orange-sized tropical fruit with a thick rind",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "gherkin",
+   "phrase": "gherkin",
+   "source": "wordnet",
+   "definition": "small prickly cucumber",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "giblet",
+   "phrase": "giblet",
+   "source": "wordnet",
+   "definition": "edible viscera of a fowl",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "gingersnap",
+   "phrase": "gingersnap",
+   "source": "wordnet",
+   "definition": "a crisp round cookie flavored with ginger",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "gobbet",
+   "phrase": "gobbet",
+   "source": "wordnet",
+   "definition": "a lump or chunk of raw meat",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "granadilla",
+   "phrase": "granadilla",
+   "source": "wordnet",
+   "definition": "the egg-shaped edible fruit of tropical American vines related to passionflowers",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "graver",
+   "phrase": "graver",
+   "source": "wordnet",
+   "definition": "a tool used by an engraver",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "greengage",
+   "phrase": "greengage",
+   "source": "wordnet",
+   "definition": "sweet green or greenish-yellow variety of plum",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "grissino",
+   "phrase": "grissino",
+   "source": "wordnet",
+   "definition": "a long slender crusty breadstick",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "gruyere",
+   "phrase": "gruyere",
+   "source": "wordnet",
+   "definition": "Swiss cheese with small holes",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "gumdrop",
+   "phrase": "gumdrop",
+   "source": "wordnet",
+   "definition": "a jellied candy coated with sugar crystals",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "gunlock",
+   "phrase": "gunlock",
+   "source": "wordnet",
+   "definition": "the action that ignites the charge in a firearm",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "gunsight",
+   "phrase": "gunsight",
+   "source": "wordnet",
+   "definition": "a sight used for aiming a gun",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "handspike",
+   "phrase": "handspike",
+   "source": "wordnet",
+   "definition": "a metal bar (or length of pipe) used as a lever",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "handstamp",
+   "phrase": "handstamp",
+   "source": "wordnet",
+   "definition": "a stamp (usually made of rubber) for imprinting a mark or design by hand",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "hardbake",
+   "phrase": "hardbake",
+   "source": "wordnet",
+   "definition": "a British sweet made with molasses and butter and almonds",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "hardtack",
+   "phrase": "hardtack",
+   "source": "wordnet",
+   "definition": "very hard unsalted biscuit or bread",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "hasp",
+   "phrase": "hasp",
+   "source": "wordnet",
+   "definition": "a fastener for a door or lid",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "hatpin",
+   "phrase": "hatpin",
+   "source": "wordnet",
+   "definition": "a long sturdy pin used by women to secure a hat to their hair",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "heaver",
+   "phrase": "heaver",
+   "source": "wordnet",
+   "definition": "a bar used as a lever (as in twisting rope)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "hemostat",
+   "phrase": "hemostat",
+   "source": "wordnet",
+   "definition": "a surgical instrument that stops bleeding by clamping the blood vessel",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "hobnail",
+   "phrase": "hobnail",
+   "source": "wordnet",
+   "definition": "a short nail with a thick head",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "horehound",
+   "phrase": "horehound",
+   "source": "wordnet",
+   "definition": "a candy that is flavored with an extract of the horehound plant",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "hornpipe",
+   "phrase": "hornpipe",
+   "source": "wordnet",
+   "definition": "an ancient (now obsolete) single-reed woodwind",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "horsewhip",
+   "phrase": "horsewhip",
+   "source": "wordnet",
+   "definition": "a whip for controlling horses",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "huitre",
+   "phrase": "huitre",
+   "source": "wordnet",
+   "definition": "edible body of any of numerous oysters",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "hydrometer",
+   "phrase": "hydrometer",
+   "source": "wordnet",
+   "definition": "a measuring instrument for determining the specific gravity of a liquid or solid",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "hygrometer",
+   "phrase": "hygrometer",
+   "source": "wordnet",
+   "definition": "measuring instrument for measuring the relative humidity of the atmosphere",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "icepick",
+   "phrase": "icepick",
+   "source": "wordnet",
+   "definition": "pick consisting of a steel rod with a sharp point",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "inductor",
+   "phrase": "inductor",
+   "source": "wordnet",
+   "definition": "an electrical device (typically a conducting coil) that introduces inductance into a circuit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "inkwell",
+   "phrase": "inkwell",
+   "source": "wordnet",
+   "definition": "a small well holding writing ink into which a pen can be dipped",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "instillator",
+   "phrase": "instillator",
+   "source": "wordnet",
+   "definition": "medical apparatus that puts a liquid into a cavity drop by drop",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "intaglio",
+   "phrase": "intaglio",
+   "source": "wordnet",
+   "definition": "glyptic art consisting of a sunken or depressed engraving or carving on a stone or gem (as opposed to cameo)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "interrupter",
+   "phrase": "interrupter",
+   "source": "wordnet",
+   "definition": "a device for automatically interrupting an electric current",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "jaboticaba",
+   "phrase": "jaboticaba",
+   "source": "wordnet",
+   "definition": "tough-skinned purple grapelike tropical fruit grown in Brazil",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "jampot",
+   "phrase": "jampot",
+   "source": "wordnet",
+   "definition": "a jar for holding jellies or preserves",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "jawbreaker",
+   "phrase": "jawbreaker",
+   "source": "wordnet",
+   "definition": "a large round hard candy",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "jujube",
+   "phrase": "jujube",
+   "source": "wordnet",
+   "definition": "dark red plumlike fruit of Old World buckthorn trees",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "kabob",
+   "phrase": "kabob",
+   "source": "wordnet",
+   "definition": "cubes of meat marinated and cooked on a skewer usually with vegetables",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ketembilla",
+   "phrase": "ketembilla",
+   "source": "wordnet",
+   "definition": "maroon-purple gooseberry-like fruit of India having tart-sweet purple pulp used especially for preserves",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "khukuri",
+   "phrase": "khukuri",
+   "source": "wordnet",
+   "definition": "a curved steel knife with a razor-sharp edge used in combat by the Gurkhas",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "kirpan",
+   "phrase": "kirpan",
+   "source": "wordnet",
+   "definition": "a ceremonial four-inch curved dagger that Sikh men and women are obliged to wear at all times",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "kishke",
+   "phrase": "kishke",
+   "source": "wordnet",
+   "definition": "(Judaism) roasted fowl intestines with a seasoned filling of matzo meal and suet",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "knackwurst",
+   "phrase": "knackwurst",
+   "source": "wordnet",
+   "definition": "short thick highly seasoned sausage",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "knickknack",
+   "phrase": "knickknack",
+   "source": "wordnet",
+   "definition": "a small inexpensive mass-produced article",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "knobble",
+   "phrase": "knobble",
+   "source": "wordnet",
+   "definition": "a small knob",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "knobkerrie",
+   "phrase": "knobkerrie",
+   "source": "wordnet",
+   "definition": "a short wooden club with a heavy knob on one end",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "kumquat",
+   "phrase": "kumquat",
+   "source": "wordnet",
+   "definition": "small oval citrus fruit with thin sweet rind and very acid pulp",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "ladyfinger",
+   "phrase": "ladyfinger",
+   "source": "wordnet",
+   "definition": "small finger-shaped sponge cake",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "lamella",
+   "phrase": "lamella",
+   "source": "wordnet",
+   "definition": "thin plate",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "lancet",
+   "phrase": "lancet",
+   "source": "wordnet",
+   "definition": "a surgical knife with a pointed double-edged blade",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "lanseh",
+   "phrase": "lanseh",
+   "source": "wordnet",
+   "definition": "East Indian tart yellow berrylike fruit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "laparoscope",
+   "phrase": "laparoscope",
+   "source": "wordnet",
+   "definition": "a slender endoscope inserted through an incision in the abdominal wall in order to examine the abdominal organs or to perform minor surgery",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "latchkey",
+   "phrase": "latchkey",
+   "source": "wordnet",
+   "definition": "key for raising or drawing back a latch or opening an outside door",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "lath",
+   "phrase": "lath",
+   "source": "wordnet",
+   "definition": "a narrow thin strip of wood used as backing for plaster or to make latticework",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "lathi",
+   "phrase": "lathi",
+   "source": "wordnet",
+   "definition": "club consisting of a heavy stick (often bamboo) bound with iron",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "lavaliere",
+   "phrase": "lavaliere",
+   "source": "wordnet",
+   "definition": "jeweled pendant worn on a chain around the neck",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "liederkranz",
+   "phrase": "liederkranz",
+   "source": "wordnet",
+   "definition": "a soft cheese with a strong odor and flavor",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "limburger",
+   "phrase": "limburger",
+   "source": "wordnet",
+   "definition": "a soft white cheese with a very strong pungent odor and flavor",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "limiter",
+   "phrase": "limiter",
+   "source": "wordnet",
+   "definition": "(electronics) a nonlinear electronic circuit whose output is limited in amplitude",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "lingonberry",
+   "phrase": "lingonberry",
+   "source": "wordnet",
+   "definition": "tart red berries similar to American cranberries but smaller",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "linguica",
+   "phrase": "linguica",
+   "source": "wordnet",
+   "definition": "a highly seasoned Portuguese pork sausage flavored with garlic and onions",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "linguine",
+   "phrase": "linguine",
+   "source": "wordnet",
+   "definition": "pasta in long slender flat strips",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "linstock",
+   "phrase": "linstock",
+   "source": "wordnet",
+   "definition": "a stick about a meter long with a point on one end (to stick in the ground) and a forked head on the other end (to hold a lighted match)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "litchi",
+   "phrase": "litchi",
+   "source": "wordnet",
+   "definition": "Chinese fruit having a thin brittle shell enclosing a sweet jellylike pulp and a single seed",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "lodestone",
+   "phrase": "lodestone",
+   "source": "wordnet",
+   "definition": "a permanent magnet consisting of magnetite that possess polarity and has the power to attract as well as to be attracted magnetically",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "loestrin",
+   "phrase": "loestrin",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing estradiol and norethindrone",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "loganberry",
+   "phrase": "loganberry",
+   "source": "wordnet",
+   "definition": "large red variety of the dewberry",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "longanberry",
+   "phrase": "longanberry",
+   "source": "wordnet",
+   "definition": "Asian fruit similar to litchi",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "loquat",
+   "phrase": "loquat",
+   "source": "wordnet",
+   "definition": "yellow olive-sized semitropical fruit with a large free stone and relatively little flesh",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "loupe",
+   "phrase": "loupe",
+   "source": "wordnet",
+   "definition": "small magnifying glass (usually set in an eyepiece) used by jewelers and horologists",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "lozenge",
+   "phrase": "lozenge",
+   "source": "wordnet",
+   "definition": "a small aromatic or medicated candy",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "lutefisk",
+   "phrase": "lutefisk",
+   "source": "wordnet",
+   "definition": "dried cod soaked in a lye solution before boiling to give it a gelatinous consistency",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "macoun",
+   "phrase": "macoun",
+   "source": "wordnet",
+   "definition": "similar to McIntosh",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "magnifier",
+   "phrase": "magnifier",
+   "source": "wordnet",
+   "definition": "a scientific instrument that magnifies an image",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "makeweight",
+   "phrase": "makeweight",
+   "source": "wordnet",
+   "definition": "a weight added to the scale to reach a required weight",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "mangosteen",
+   "phrase": "mangosteen",
+   "source": "wordnet",
+   "definition": "two- to three-inch tropical fruit with juicy flesh suggestive of both peaches and pineapples",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "manicotti",
+   "phrase": "manicotti",
+   "source": "wordnet",
+   "definition": "large pasta tubes stuffed with chopped meat or mild cheese and baked in tomato sauce",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "maraschino",
+   "phrase": "maraschino",
+   "source": "wordnet",
+   "definition": "cherry preserved in true or imitation maraschino liqueur",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "marlinespike",
+   "phrase": "marlinespike",
+   "source": "wordnet",
+   "definition": "a pointed iron hand tool that is used to separate strands of a rope or cable (as in splicing)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "mcintosh",
+   "phrase": "mcintosh",
+   "source": "wordnet",
+   "definition": "early-ripening apple popular in the northeastern United States",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "medlar",
+   "phrase": "medlar",
+   "source": "wordnet",
+   "definition": "crabapple-like fruit used for preserves",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "meerschaum",
+   "phrase": "meerschaum",
+   "source": "wordnet",
+   "definition": "a pipe having a bowl made of meerschaum",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "microdot",
+   "phrase": "microdot",
+   "source": "wordnet",
+   "definition": "photograph reduced to the size of a dot (usually for purposes of security)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "micrometer",
+   "phrase": "micrometer",
+   "source": "wordnet",
+   "definition": "caliper for measuring small distances",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "micronor",
+   "phrase": "micronor",
+   "source": "wordnet",
+   "definition": "trade name for and oral contraceptive containing the progestin compound norethindrone",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "microprocessor",
+   "phrase": "microprocessor",
+   "source": "wordnet",
+   "definition": "integrated circuit semiconductor chip that performs the bulk of the processing and controls the parts of a system",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "milliammeter",
+   "phrase": "milliammeter",
+   "source": "wordnet",
+   "definition": "a sensitive ammeter graduated in milliamperes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "modicon",
+   "phrase": "modicon",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing estradiol and norethindrone",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "mombin",
+   "phrase": "mombin",
+   "source": "wordnet",
+   "definition": "purplish tropical fruit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "monkey-wrench",
+   "phrase": "monkey-wrench",
+   "source": "wordnet",
+   "definition": "adjustable wrench that has one fixed and one adjustable jaw",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "mostaccioli",
+   "phrase": "mostaccioli",
+   "source": "wordnet",
+   "definition": "pasta somewhat resembling little moustaches",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "multiplexer",
+   "phrase": "multiplexer",
+   "source": "wordnet",
+   "definition": "a device that can interleave two or more activities",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "multiplier",
+   "phrase": "electron multiplier",
+   "source": "wordnet",
+   "definition": "a vacuum tube that amplifies a flow of electrons",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "multivitamin",
+   "phrase": "multivitamin",
+   "source": "wordnet",
+   "definition": "a pill or tablet containing several vitamins",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "muscadine",
+   "phrase": "muscadine",
+   "source": "wordnet",
+   "definition": "dull-purple grape of southern United States",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "nailhead",
+   "phrase": "nailhead",
+   "source": "wordnet",
+   "definition": "something resembling the head of a nail that is used as an ornamental device",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "nectarine",
+   "phrase": "nectarine",
+   "source": "wordnet",
+   "definition": "a variety or mutation of the peach that has a smooth skin",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "neolith",
+   "phrase": "neolith",
+   "source": "wordnet",
+   "definition": "a stone tool from the Neolithic Age",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "nicad",
+   "phrase": "nicad",
+   "source": "wordnet",
+   "definition": "a rechargeable battery with a nickel cathode and a cadmium anode",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "night-light",
+   "phrase": "night-light",
+   "source": "wordnet",
+   "definition": "light (as a candle or small bulb) that burns in a bedroom at night (as for children or invalids)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "noisemaker",
+   "phrase": "noisemaker",
+   "source": "wordnet",
+   "definition": "a device (such as a clapper or bell or horn) used to make a loud noise at a celebration",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "nonpareil",
+   "phrase": "nonpareil",
+   "source": "wordnet",
+   "definition": "a flat disk of chocolate covered with beads of colored sugar",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "nor-q-d",
+   "phrase": "nor-q-d",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing norethindrone",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "norinyl",
+   "phrase": "norinyl",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing norethindrone and mestranol",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "norlestrin",
+   "phrase": "norlestrin",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing estradiol and norethindrone",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "nosepiece",
+   "phrase": "nosepiece",
+   "source": "wordnet",
+   "definition": "armor plate that protects the nose",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "oatcake",
+   "phrase": "oatcake",
+   "source": "wordnet",
+   "definition": "thin flat unleavened cake of baked oatmeal",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "obturator",
+   "phrase": "obturator",
+   "source": "wordnet",
+   "definition": "a prosthesis used to close an opening (as to close an opening of the hard palate in cases of cleft palate)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "ocarina",
+   "phrase": "ocarina",
+   "source": "wordnet",
+   "definition": "egg-shaped terra cotta wind instrument with a mouthpiece and finger holes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "oilstone",
+   "phrase": "oilstone",
+   "source": "wordnet",
+   "definition": "a whetstone for use with oil",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "one-spot",
+   "phrase": "one-spot",
+   "source": "wordnet",
+   "definition": "a domino or die whose upward face shows one pip",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ophthalmoscope",
+   "phrase": "ophthalmoscope",
+   "source": "wordnet",
+   "definition": "medical instrument for examining the retina of the eye",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "orthoscope",
+   "phrase": "orthoscope",
+   "source": "wordnet",
+   "definition": "an ophthalmoscope with a layer of water to neutralize the refraction of the cornea",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "otoscope",
+   "phrase": "otoscope",
+   "source": "wordnet",
+   "definition": "medical instrument consisting of a magnifying lens and light",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "ovocon",
+   "phrase": "ovocon",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing estradiol and norethindrone",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ovral",
+   "phrase": "ovral",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing estradiol and norgestrel",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ovrette",
+   "phrase": "ovrette",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing norgestrel",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ovulen",
+   "phrase": "ovulen",
+   "source": "wordnet",
+   "definition": "trade name for an oral contraceptive containing mestranol and a progestin compound",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "paleolith",
+   "phrase": "paleolith",
+   "source": "wordnet",
+   "definition": "a stone tool from the Paleolithic age",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "paramagnet",
+   "phrase": "paramagnet",
+   "source": "wordnet",
+   "definition": "magnet made of a substance whose magnetization is proportional to the strength of the magnetic field applied to it",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "parang",
+   "phrase": "parang",
+   "source": "wordnet",
+   "definition": "a stout straight knife used in Malaysia and Indonesia",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "parer",
+   "phrase": "parer",
+   "source": "wordnet",
+   "definition": "a small sharp knife used in paring fruits or vegetables",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pawl",
+   "phrase": "pawl",
+   "source": "wordnet",
+   "definition": "a hinged catch that fits into a notch of a ratchet to move a wheel forward or prevent it from moving backward",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pearmain",
+   "phrase": "pearmain",
+   "source": "wordnet",
+   "definition": "any of several varieties of apples with red skins",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pedometer",
+   "phrase": "pedometer",
+   "source": "wordnet",
+   "definition": "measuring instrument for recording the number of steps taken in walking",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "penlight",
+   "phrase": "penlight",
+   "source": "wordnet",
+   "definition": "a small flashlight resembling a fountain pen",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "penne",
+   "phrase": "penne",
+   "source": "wordnet",
+   "definition": "pasta in short tubes with diagonally cut ends",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pennywhistle",
+   "phrase": "pennywhistle",
+   "source": "wordnet",
+   "definition": "an inexpensive fipple flute",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pentode",
+   "phrase": "pentode",
+   "source": "wordnet",
+   "definition": "a thermionic tube having five electrodes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "penuche",
+   "phrase": "penuche",
+   "source": "wordnet",
+   "definition": "fudge made with brown sugar and butter and milk and nuts",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "petcock",
+   "phrase": "petcock",
+   "source": "wordnet",
+   "definition": "regulator consisting of a small cock or faucet or valve for letting out air or releasing compression or draining",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "phial",
+   "phrase": "phial",
+   "source": "wordnet",
+   "definition": "a small bottle that contains a drug (especially a sealed sterile container for injection by needle)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "photocathode",
+   "phrase": "photocathode",
+   "source": "wordnet",
+   "definition": "a cathode that emits electrons when illuminated",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pickerel",
+   "phrase": "pickerel",
+   "source": "wordnet",
+   "definition": "flesh of young or small pike",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pieplant",
+   "phrase": "pieplant",
+   "source": "wordnet",
+   "definition": "long pinkish sour leafstalks usually eaten cooked and sweetened",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "piezometer",
+   "phrase": "piezometer",
+   "source": "wordnet",
+   "definition": "a measuring instrument for measuring high pressures",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pikestaff",
+   "phrase": "pikestaff",
+   "source": "wordnet",
+   "definition": "the staff of a pike",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pince-nez",
+   "phrase": "pince-nez",
+   "source": "wordnet",
+   "definition": "spectacles clipped to the nose by a spring",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pincushion",
+   "phrase": "pincushion",
+   "source": "wordnet",
+   "definition": "a small stiff cushion into which pins are stuck ready for use",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pinger",
+   "phrase": "pinger",
+   "source": "wordnet",
+   "definition": "a pulse generator used for echo sounding in sonar",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pinion",
+   "phrase": "pinion",
+   "source": "wordnet",
+   "definition": "a gear with a small number of teeth designed to mesh with a larger wheel or rack",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pintle",
+   "phrase": "pintle",
+   "source": "wordnet",
+   "definition": "a pin or bolt forming the pivot of a hinge",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pipet",
+   "phrase": "pipet",
+   "source": "wordnet",
+   "definition": "measuring instrument consisting of a graduated glass tube used to measure or transfer precise volumes of a liquid by drawing the liquid up into the tube",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pirogi",
+   "phrase": "pirogi",
+   "source": "wordnet",
+   "definition": "small fruit or meat turnover baked or fried",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "piton",
+   "phrase": "piton",
+   "source": "wordnet",
+   "definition": "a metal spike with a hole for a rope",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "plaice",
+   "phrase": "plaice",
+   "source": "wordnet",
+   "definition": "flesh of large European flatfish",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "planchet",
+   "phrase": "planchet",
+   "source": "wordnet",
+   "definition": "a flat metal disk ready for stamping as a coin",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pleximeter",
+   "phrase": "pleximeter",
+   "source": "wordnet",
+   "definition": "a small thin metal plate held against the body and struck with a plexor in percussive examinations",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "plexor",
+   "phrase": "plexor",
+   "source": "wordnet",
+   "definition": "(medicine) a small hammer with a rubber head used in percussive examinations of the chest and in testing reflexes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "plumcot",
+   "phrase": "plumcot",
+   "source": "wordnet",
+   "definition": "hybrid between plum and apricot",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pocketcomb",
+   "phrase": "pocketcomb",
+   "source": "wordnet",
+   "definition": "a small comb suitable for carrying in a pocket",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pompano",
+   "phrase": "pompano",
+   "source": "wordnet",
+   "definition": "flesh of pompano",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pompon",
+   "phrase": "pompon",
+   "source": "wordnet",
+   "definition": "decoration consisting of a ball of tufted wool or silk",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "poniard",
+   "phrase": "poniard",
+   "source": "wordnet",
+   "definition": "a dagger with a slender blade",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "pothook",
+   "phrase": "pothook",
+   "source": "wordnet",
+   "definition": "an S-shaped hook to suspend a pot over a fire",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "powderpuff",
+   "phrase": "powderpuff",
+   "source": "wordnet",
+   "definition": "a soft spherical object made from fluffy fibers",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "praline",
+   "phrase": "praline",
+   "source": "wordnet",
+   "definition": "cookie-sized candy made of brown sugar and butter and pecans",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pricket",
+   "phrase": "pricket",
+   "source": "wordnet",
+   "definition": "a sharp metal spike to hold a candle",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "proctoscope",
+   "phrase": "proctoscope",
+   "source": "wordnet",
+   "definition": "an endoscope for examining the rectum",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "profiterole",
+   "phrase": "profiterole",
+   "source": "wordnet",
+   "definition": "a small hollow pastry that is typically filled with cream and covered with chocolate",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "protractor",
+   "phrase": "protractor",
+   "source": "wordnet",
+   "definition": "drafting instrument used to draw or measure angles",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "psychrometer",
+   "phrase": "psychrometer",
+   "source": "wordnet",
+   "definition": "a hygrometer consisting of a dry-bulb thermometer and a wet-bulb thermometer",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pulasan",
+   "phrase": "pulasan",
+   "source": "wordnet",
+   "definition": "fruit of an East Indian tree similar to the rambutan but sweeter",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pyrometer",
+   "phrase": "pyrometer",
+   "source": "wordnet",
+   "definition": "a thermometer designed to measure high temperatures",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "pyx",
+   "phrase": "pyx",
+   "source": "wordnet",
+   "definition": "any receptacle in which wafers for the Eucharist are kept",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "quandong",
+   "phrase": "quandong",
+   "source": "wordnet",
+   "definition": "red Australian fruit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "quarterstaff",
+   "phrase": "quarterstaff",
+   "source": "wordnet",
+   "definition": "a long stout staff used as a weapon",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "radiotelephone",
+   "phrase": "radiotelephone",
+   "source": "wordnet",
+   "definition": "a telephone that communicates by radio waves rather than along cables",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "rambutan",
+   "phrase": "rambutan",
+   "source": "wordnet",
+   "definition": "pleasantly acid bright red oval Malayan fruit covered with soft spines",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "rangefinder",
+   "phrase": "rangefinder",
+   "source": "wordnet",
+   "definition": "a measuring instrument (acoustic or optical or electronic) for finding the distance of an object",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "rattan",
+   "phrase": "rattan",
+   "source": "wordnet",
+   "definition": "a switch made from the stems of the rattan palms",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ravehook",
+   "phrase": "ravehook",
+   "source": "wordnet",
+   "definition": "a hooked hand tool used to prepare the seams of a boat for oakum",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "rectifier",
+   "phrase": "rectifier",
+   "source": "wordnet",
+   "definition": "electrical device that transforms alternating into direct current",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "refractometer",
+   "phrase": "refractometer",
+   "source": "wordnet",
+   "definition": "measuring instrument for measuring the refractive index of a substance",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "resistor",
+   "phrase": "resistor",
+   "source": "wordnet",
+   "definition": "an electrical device that resists the flow of electrical current",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "resonator",
+   "phrase": "resonator",
+   "source": "wordnet",
+   "definition": "any system that resonates",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "rheostat",
+   "phrase": "rheostat",
+   "source": "wordnet",
+   "definition": "resistor for regulating current",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "rhinoscope",
+   "phrase": "rhinoscope",
+   "source": "wordnet",
+   "definition": "medical instrument consisting of a mirror mounted at an angle on a rod",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "rhum",
+   "phrase": "baba au rhum",
+   "source": "wordnet",
+   "definition": "a baba soaked in rum",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "ribier",
+   "phrase": "ribier",
+   "source": "wordnet",
+   "definition": "dark reddish-purple table grape of California",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "rigatoni",
+   "phrase": "rigatoni",
+   "source": "wordnet",
+   "definition": "tubular pasta in short ribbed pieces",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "rigger",
+   "phrase": "rigger",
+   "source": "wordnet",
+   "definition": "a long slender pointed sable brush used by artists",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "ringlet",
+   "phrase": "ringlet",
+   "source": "wordnet",
+   "definition": "a small ring",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "rissole",
+   "phrase": "rissole",
+   "source": "wordnet",
+   "definition": "minced cooked meat or fish coated in egg and breadcrumbs and fried in deep fat",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "roll-on",
+   "phrase": "roll-on",
+   "source": "wordnet",
+   "definition": "a dispenser of a liquid cosmetic (such as a deodorant) having a revolving ball as an applicator",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "roquefort",
+   "phrase": "roquefort",
+   "source": "wordnet",
+   "definition": "French blue cheese",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "roulade",
+   "phrase": "roulade",
+   "source": "wordnet",
+   "definition": "a dish consisting of a slice of meat that is rolled around a filling and cooked",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "rowel",
+   "phrase": "rowel",
+   "source": "wordnet",
+   "definition": "a small spiked wheel at the end of a spur",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "rugulah",
+   "phrase": "rugulah",
+   "source": "wordnet",
+   "definition": "pastry made with a cream cheese dough and different fillings (as raisins and walnuts and cinnamon or chocolate and walnut and apricot preserves)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "rundle",
+   "phrase": "rundle",
+   "source": "wordnet",
+   "definition": "one of the crosspieces that form the steps of a ladder",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "rushlight",
+   "phrase": "rushlight",
+   "source": "wordnet",
+   "definition": "a tallow candle with a rush stem as the wick",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "salinometer",
+   "phrase": "salinometer",
+   "source": "wordnet",
+   "definition": "a hydrometer that determines the concentration of salt solutions by measuring their density",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "salsify",
+   "phrase": "salsify",
+   "source": "wordnet",
+   "definition": "either of two long roots eaten cooked",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "saltine",
+   "phrase": "saltine",
+   "source": "wordnet",
+   "definition": "a cracker sprinkled with salt before baking",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "samosa",
+   "phrase": "samosa",
+   "source": "wordnet",
+   "definition": "small turnover of Indian origin filled with vegetables or meat and fried and served hot",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "sapodilla",
+   "phrase": "sapodilla",
+   "source": "wordnet",
+   "definition": "tropical fruit with a rough brownish skin and very sweet brownish pulp",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "sapsago",
+   "phrase": "sapsago",
+   "source": "wordnet",
+   "definition": "a hard green Swiss cheese made with skim-milk curd and flavored with clover",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "saskatoon",
+   "phrase": "saskatoon",
+   "source": "wordnet",
+   "definition": "edible purple or red berries",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "saveloy",
+   "phrase": "saveloy",
+   "source": "wordnet",
+   "definition": "a ready-cooked and highly seasoned pork sausage",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "scauper",
+   "phrase": "scauper",
+   "source": "wordnet",
+   "definition": "a graver used to scoop out broad areas when engraving wood or metal",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "schrod",
+   "phrase": "schrod",
+   "source": "wordnet",
+   "definition": "flesh of young Atlantic cod weighing up to 2 pounds",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "sclerometer",
+   "phrase": "sclerometer",
+   "source": "wordnet",
+   "definition": "a measuring instrument that measures the hardness of materials by penetrating them with a stylus that has a diamond point",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "scorzonera",
+   "phrase": "scorzonera",
+   "source": "wordnet",
+   "definition": "long black salsify",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "screwtop",
+   "phrase": "screwtop",
+   "source": "wordnet",
+   "definition": "the top of a container that must be screwed off and on",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "scriber",
+   "phrase": "scriber",
+   "source": "wordnet",
+   "definition": "a sharp-pointed awl for marking wood or metal to be cut",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "scrimshaw",
+   "phrase": "scrimshaw",
+   "source": "wordnet",
+   "definition": "a carving (or engraving) on whalebone, whale ivory, walrus tusk, etc., usually by American whalers",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "scuppernong",
+   "phrase": "scuppernong",
+   "source": "wordnet",
+   "definition": "amber-green muscadine grape of southeastern United States",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "seckel",
+   "phrase": "seckel",
+   "source": "wordnet",
+   "definition": "small yellowish- to reddish-brown pear",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "seedless",
+   "phrase": "thompson seedless",
+   "source": "wordnet",
+   "definition": "seedless green table grape of California",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "selector",
+   "phrase": "selector",
+   "source": "wordnet",
+   "definition": "a switch that is used to select among alternatives",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "sequin",
+   "phrase": "sequin",
+   "source": "wordnet",
+   "definition": "adornment consisting of a small piece of shiny material used to decorate clothing",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "setscrew",
+   "phrase": "setscrew",
+   "source": "wordnet",
+   "definition": "a screw (often without a head) that fits into the boss or hub of a wheel or cam etc. and prevents motion of the part relative to the shaft on which it is mounted",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "shallot",
+   "phrase": "shallot",
+   "source": "wordnet",
+   "definition": "small mild-flavored onion-like or garlic-like clustered bulbs used for seasoning",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "shillelagh",
+   "phrase": "shillelagh",
+   "source": "wordnet",
+   "definition": "a cudgel made of hardwood (usually oak or blackthorn)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "shoehorn",
+   "phrase": "shoehorn",
+   "source": "wordnet",
+   "definition": "a device used for easing the foot into a shoe",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "shuttlecock",
+   "phrase": "shuttlecock",
+   "source": "wordnet",
+   "definition": "badminton equipment consisting of a ball of cork or rubber with a crown of feathers",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "signet",
+   "phrase": "signet",
+   "source": "wordnet",
+   "definition": "a seal (especially one used to mark documents officially)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "six-spot",
+   "phrase": "six-spot",
+   "source": "wordnet",
+   "definition": "a playing card or domino or die whose upward face shows six pips",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "sketcher",
+   "phrase": "sketcher",
+   "source": "wordnet",
+   "definition": "an implement for sketching",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "slat",
+   "phrase": "slat",
+   "source": "wordnet",
+   "definition": "a thin strip (wood or metal)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "sloe",
+   "phrase": "sloe",
+   "source": "wordnet",
+   "definition": "small sour dark purple fruit of especially the Allegheny plum bush",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "snaffle",
+   "phrase": "snaffle",
+   "source": "wordnet",
+   "definition": "a simple jointed bit for a horse",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "snuffer",
+   "phrase": "snuffer",
+   "source": "wordnet",
+   "definition": "a cone-shaped implement with a handle",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "solenoid",
+   "phrase": "solenoid",
+   "source": "wordnet",
+   "definition": "a coil of wire around an iron core",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "sorb",
+   "phrase": "sorb",
+   "source": "wordnet",
+   "definition": "acid gritty-textured fruit",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "sourdine",
+   "phrase": "sourdine",
+   "source": "wordnet",
+   "definition": "a mute for a violin",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "souvlaki",
+   "phrase": "souvlaki",
+   "source": "wordnet",
+   "definition": "made of lamb",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "spaghettini",
+   "phrase": "spaghettini",
+   "source": "wordnet",
+   "definition": "thin spaghetti",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "sparerib",
+   "phrase": "sparerib",
+   "source": "wordnet",
+   "definition": "a cut of pork ribs with much of the meat trimmed off",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "spectroscope",
+   "phrase": "spectroscope",
+   "source": "wordnet",
+   "definition": "an optical instrument for spectrographic analysis",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "speculum",
+   "phrase": "speculum",
+   "source": "wordnet",
+   "definition": "a medical instrument for dilating a bodily passage or cavity in order to examine the interior",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "spherometer",
+   "phrase": "spherometer",
+   "source": "wordnet",
+   "definition": "a measuring instrument for measuring the curvature of a surface",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "spicemill",
+   "phrase": "spicemill",
+   "source": "wordnet",
+   "definition": "a mill for grinding spices",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "spline",
+   "phrase": "spline",
+   "source": "wordnet",
+   "definition": "a flexible strip (wood or rubber) used in drawing curved lines",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "split-pea",
+   "phrase": "split-pea",
+   "source": "wordnet",
+   "definition": "dried hulled pea",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "spokeshave",
+   "phrase": "spokeshave",
+   "source": "wordnet",
+   "definition": "a small plane that has a handle on each side of its blade",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "sprig",
+   "phrase": "sprig",
+   "source": "wordnet",
+   "definition": "an ornament that resembles a spray of leaves or flowers",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "sprit",
+   "phrase": "sprit",
+   "source": "wordnet",
+   "definition": "a light spar that crosses a fore-and-aft sail diagonally",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "squeaker",
+   "phrase": "squeaker",
+   "source": "wordnet",
+   "definition": "any artifact that makes a squeaking sound when used",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "stair-rod",
+   "phrase": "stair-rod",
+   "source": "wordnet",
+   "definition": "a rod that holds a stair-carpet in the angle between two steps",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "stem-winder",
+   "phrase": "stem-winder",
+   "source": "wordnet",
+   "definition": "a watch that is wound by turning a knob at the stem",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "stepper",
+   "phrase": "stepper",
+   "source": "wordnet",
+   "definition": "a motor (especially an electric motor) that moves or rotates in small discrete steps",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "stickpin",
+   "phrase": "stickpin",
+   "source": "wordnet",
+   "definition": "a decorative pin that is worn in a necktie",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "stob",
+   "phrase": "stob",
+   "source": "wordnet",
+   "definition": "a short straight stick of wood",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "stopcock",
+   "phrase": "stopcock",
+   "source": "wordnet",
+   "definition": "faucet consisting of a rotating device for regulating flow of a liquid",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "straightedge",
+   "phrase": "straightedge",
+   "source": "wordnet",
+   "definition": "hand tool consisting of a flat rigid rectangular bar (metal or wood) that can be used to draw straight lines (or test their straightness)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "straightener",
+   "phrase": "straightener",
+   "source": "wordnet",
+   "definition": "a device for straightening",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "strengthener",
+   "phrase": "strengthener",
+   "source": "wordnet",
+   "definition": "a device designed to provide additional strength",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "streusel",
+   "phrase": "streusel",
+   "source": "wordnet",
+   "definition": "pastry with a topping of streusel",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "strickle",
+   "phrase": "strickle",
+   "source": "wordnet",
+   "definition": "a tool or rod used to level off grain or other granular material that is heaped in a measure",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "sugarberry",
+   "phrase": "sugarberry",
+   "source": "wordnet",
+   "definition": "small edible dark purple to black berry with large pits",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "supplejack",
+   "phrase": "supplejack",
+   "source": "wordnet",
+   "definition": "walking stick made from the wood of an American tropical vine",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "suppressor",
+   "phrase": "suppressor",
+   "source": "wordnet",
+   "definition": "an electrical device for suppressing unwanted currents",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "sweetmeat",
+   "phrase": "sweetmeat",
+   "source": "wordnet",
+   "definition": "a sweetened delicacy (as a preserve or pastry)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "synchroflash",
+   "phrase": "synchroflash",
+   "source": "wordnet",
+   "definition": "a device used in photography to synchronize the peak of a flash with the opening of the camera shutter",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "synchroscope",
+   "phrase": "synchroscope",
+   "source": "wordnet",
+   "definition": "an instrument that indicates whether two periodic motions are synchronous (especially an instrument that enables a pilot to synchronize the propellers of a plane that has two or more engines)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "take-up",
+   "phrase": "take-up",
+   "source": "wordnet",
+   "definition": "any of various devices for reducing slack (as in a sewing machine) or taking up motion (as in a loom)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "tamal",
+   "phrase": "tamal",
+   "source": "wordnet",
+   "definition": "dough stuffed with a meat mixture and sometimes wrapped in corn husks and steamed",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "tamp",
+   "phrase": "tamp",
+   "source": "wordnet",
+   "definition": "a tool for tamping (e.g., for tamping tobacco into a pipe bowl or a charge into a drill hole etc.)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "tampax",
+   "phrase": "tampax",
+   "source": "wordnet",
+   "definition": "tampon used to absorb menstrual flow",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tampion",
+   "phrase": "tampion",
+   "source": "wordnet",
+   "definition": "plug for the muzzle of a gun to keep out dust and moisture",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tappet",
+   "phrase": "tappet",
+   "source": "wordnet",
+   "definition": "a lever that is moved in order to tap something else",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "tare",
+   "phrase": "tare",
+   "source": "wordnet",
+   "definition": "(chemical analysis) a counterweight used in chemical analysis",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "tartlet",
+   "phrase": "tartlet",
+   "source": "wordnet",
+   "definition": "a small tart usually used as a canape",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "taw",
+   "phrase": "taw",
+   "source": "wordnet",
+   "definition": "a large marble used for shooting in the game of marbles",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tea-strainer",
+   "phrase": "tea-strainer",
+   "source": "wordnet",
+   "definition": "a device to keep back tea leaves when pouring a cup of tea",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "teacake",
+   "phrase": "teacake",
+   "source": "wordnet",
+   "definition": "any of various small cakes or cookies often served with tea",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "telethermometer",
+   "phrase": "telethermometer",
+   "source": "wordnet",
+   "definition": "a thermometer that registers the temperature at some distant point",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tenterhook",
+   "phrase": "tenterhook",
+   "source": "wordnet",
+   "definition": "one of a series of hooks used to hold cloth on a tenter",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "tessella",
+   "phrase": "tessella",
+   "source": "wordnet",
+   "definition": "a small tessera",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tessera",
+   "phrase": "tessera",
+   "source": "wordnet",
+   "definition": "a small square tile of stone or glass used in making mosaics",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tetrode",
+   "phrase": "tetrode",
+   "source": "wordnet",
+   "definition": "a thermionic tube having four electrodes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "thermistor",
+   "phrase": "thermistor",
+   "source": "wordnet",
+   "definition": "a semiconductor device made of materials whose resistance varies as a function of temperature",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "thermocouple",
+   "phrase": "thermocouple",
+   "source": "wordnet",
+   "definition": "a kind of thermometer consisting of two wires of different metals that are joined at both ends",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "thermohydrometer",
+   "phrase": "thermohydrometer",
+   "source": "wordnet",
+   "definition": "a hydrometer that includes a thermometer",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "thermopile",
+   "phrase": "thermopile",
+   "source": "wordnet",
+   "definition": "a kind of thermometer for measuring heat radiation",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "thumbscrew",
+   "phrase": "thumbscrew",
+   "source": "wordnet",
+   "definition": "instrument of torture that crushes the thumb",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "timbale",
+   "phrase": "timbale",
+   "source": "wordnet",
+   "definition": "individual serving of minced e.g. meat or fish in a rich creamy sauce baked in a small pastry mold or timbale shell",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "time-switch",
+   "phrase": "time-switch",
+   "source": "wordnet",
+   "definition": "a switch set to operate at a desired time",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tintack",
+   "phrase": "tintack",
+   "source": "wordnet",
+   "definition": "tack or small nail of tinned iron",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "toecap",
+   "phrase": "toecap",
+   "source": "wordnet",
+   "definition": "a protective leather or steel cover for the toe of a boot or shoe, reinforcing or decorating it",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "toggle",
+   "phrase": "toggle",
+   "source": "wordnet",
+   "definition": "a fastener consisting of a peg or pin or crosspiece that is inserted into an eye at the end of a rope or a chain or a cable in order to fasten it to something (as another rope or chain or cable)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "toiletry",
+   "phrase": "toiletry",
+   "source": "wordnet",
+   "definition": "artifacts used in making your toilet (washing and taking care of your body)",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "tomatillo",
+   "phrase": "tomatillo",
+   "source": "wordnet",
+   "definition": "small edible yellow to purple tomato-like fruit enclosed in a bladderlike husk",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tonometer",
+   "phrase": "tonometer",
+   "source": "wordnet",
+   "definition": "measuring instrument for measuring tension or pressure (especially for measuring intraocular pressure in testing for glaucoma)",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "transducer",
+   "phrase": "transducer",
+   "source": "wordnet",
+   "definition": "an electrical device that converts one form of energy into another",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "treenail",
+   "phrase": "treenail",
+   "source": "wordnet",
+   "definition": "a wooden peg that is used to fasten timbers in shipbuilding",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "trepan",
+   "phrase": "trepan",
+   "source": "wordnet",
+   "definition": "a drill for cutting circular holes around a center",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "triode",
+   "phrase": "triode",
+   "source": "wordnet",
+   "definition": "a thermionic vacuum tube having three electrodes",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "tripper",
+   "phrase": "tripper",
+   "source": "wordnet",
+   "definition": "a catch mechanism that acts as a switch",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "trundle",
+   "phrase": "trundle",
+   "source": "wordnet",
+   "definition": "small wheel or roller",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "turnbuckle",
+   "phrase": "turnbuckle",
+   "source": "wordnet",
+   "definition": "an oblong metal coupling with a swivel at one end and an internal thread at the other into which a threaded rod can be screwed in order to form a unit that can be adjusted for length or tension",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "turnspit",
+   "phrase": "turnspit",
+   "source": "wordnet",
+   "definition": "a roasting spit that can be turned",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "tweeter",
+   "phrase": "tweeter",
+   "source": "wordnet",
+   "definition": "a loudspeaker that reproduces higher audio frequency sounds",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "velveeta",
+   "phrase": "velveeta",
+   "source": "wordnet",
+   "definition": "trademark: soft processed American cheese",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "venturi",
+   "phrase": "venturi",
+   "source": "wordnet",
+   "definition": "a tube with a constriction",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "vermicelli",
+   "phrase": "vermicelli",
+   "source": "wordnet",
+   "definition": "pasta in strings thinner than spaghetti",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "vol-au-vent",
+   "phrase": "vol-au-vent",
+   "source": "wordnet",
+   "definition": "puff paste shell filled with a savory meat mixture usually with a sauce",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "waveguide",
+   "phrase": "waveguide",
+   "source": "wordnet",
+   "definition": "a hollow metal conductor that provides a path to guide microwaves",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "weeder",
+   "phrase": "weeder",
+   "source": "wordnet",
+   "definition": "a hand tool for removing weeds",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "wheatflake",
+   "phrase": "wheatflake",
+   "source": "wordnet",
+   "definition": "crisp flake made from wheat",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "whetstone",
+   "phrase": "whetstone",
+   "source": "wordnet",
+   "definition": "a flat stone for sharpening edged tools or knives",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "whizbang",
+   "phrase": "whizbang",
+   "source": "wordnet",
+   "definition": "a small high-velocity shell",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "wiffle",
+   "phrase": "wiffle",
+   "source": "wordnet",
+   "definition": "(trademark) a hollow plastic ball with cutouts",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "winesap",
+   "phrase": "winesap",
+   "source": "wordnet",
+   "definition": "crisp apple with dark red skin",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "woodscrew",
+   "phrase": "woodscrew",
+   "source": "wordnet",
+   "definition": "a metal screw that tapers to a point so that it can be driven into wood with a screwdriver",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "woodwind",
+   "phrase": "woodwind",
+   "source": "wordnet",
+   "definition": "any wind instrument other than the brass instruments",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "workpiece",
+   "phrase": "workpiece",
+   "source": "wordnet",
+   "definition": "work consisting of a piece of metal being machined",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "yataghan",
+   "phrase": "yataghan",
+   "source": "wordnet",
+   "definition": "a long Turkish knife with a curved blade having a single edge",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "zarf",
+   "phrase": "zarf",
+   "source": "wordnet",
+   "definition": "an ornamental metal cup-shaped holder for a hot coffee cup",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "zill",
+   "phrase": "zill",
+   "source": "wordnet",
+   "definition": "one of a pair of small metallic cymbals worn on the thumb and middle finger",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "ziti",
+   "phrase": "ziti",
+   "source": "wordnet",
+   "definition": "medium-sized tubular pasta in short pieces",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "zwieback",
+   "phrase": "zwieback",
+   "source": "wordnet",
+   "definition": "slice of sweet raised bread baked again until it is brown and hard and crisp",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "cornhusk",
+   "phrase": "cornhusk",
+   "source": "things",
+   "definition": "the husk of an ear of corn",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "eyedropper",
+   "phrase": "eyedropper",
+   "source": "things",
+   "definition": "pipet consisting of a small tube with a vacuum bulb at one end for drawing liquid in and releasing it a drop at a time",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "headlamp",
+   "phrase": "headlamp",
+   "source": "things",
+   "definition": "a light source affixed to the head for outdoor activities at night or in dark conditions",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "paperclip",
+   "phrase": "paperclip",
+   "source": "things",
+   "definition": "a wire or plastic clip for holding sheets of paper together",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "scallion",
+   "phrase": "scallion",
+   "source": "things",
+   "definition": "a young onion before the bulb has enlarged; eaten in salads",
+   "part": "a",
+   "one_hand_object": true
+  },
+  {
+   "name": "viewfinder",
+   "phrase": "viewfinder",
+   "source": "things",
+   "definition": "optical device that helps a user to find the target of interest",
+   "part": "a",
+   "one_hand_object": false
+  },
+  {
+   "name": "air conditioner",
+   "phrase": "air conditioner",
+   "source": "things",
+   "definition": "a system that keeps air cool and dry",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "air mattress",
+   "phrase": "air mattress",
+   "source": "things",
+   "definition": "a mattress that can be stored flat and inflated for use",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "air pump",
+   "phrase": "air pump",
+   "source": "things",
+   "definition": "a pump that moves air in or out of something",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "aircraft carrier",
+   "phrase": "aircraft carrier",
+   "source": "things",
+   "definition": "a large warship that carries planes and has a long flat deck for takeoffs and landings",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "apple tree",
+   "phrase": "apple tree",
+   "source": "things",
+   "definition": "any tree of the genus Malus especially those bearing firm rounded edible fruits",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "balance beam",
+   "phrase": "balance beam",
+   "source": "things",
+   "definition": "a gymnastic apparatus used by women gymnasts",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ballot box",
+   "phrase": "ballot box",
+   "source": "things",
+   "definition": "a box where voters deposit their ballots",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "banana peel",
+   "phrase": "banana peel",
+   "source": "things",
+   "definition": "the skin of a banana (especially when it is stripped off and discarded)",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "banana split",
+   "phrase": "banana split",
+   "source": "things",
+   "definition": "a banana split lengthwise and topped with scoops of ice cream and sauces and nuts and whipped cream",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "baseball bat",
+   "phrase": "baseball bat",
+   "source": "things",
+   "definition": "an implement used in baseball by the batter",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "birthday cake",
+   "phrase": "birthday cake",
+   "source": "things",
+   "definition": "decorated cake served at a birthday party",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "board game",
+   "phrase": "board game",
+   "source": "things",
+   "definition": "a game played on a specially designed board",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bok choy",
+   "phrase": "bok choy",
+   "source": "things",
+   "definition": "Asiatic plant grown for its cluster of edible white stalks with dark green leaves",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "bubble wrap",
+   "phrase": "bubble wrap",
+   "source": "things",
+   "definition": "plastic packaging material in sheets containing numerous small air cushions designed to protect fragile goods",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bulletproof vest",
+   "phrase": "bulletproof vest",
+   "source": "things",
+   "definition": "a vest capable of resisting the impact of a bullet",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cake mix",
+   "phrase": "cake mix",
+   "source": "things",
+   "definition": "a commercial mix for making a cake",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "camera lens",
+   "phrase": "camera lens",
+   "source": "things",
+   "definition": "a lens that focuses the image in a camera",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "candy cane",
+   "phrase": "candy cane",
+   "source": "things",
+   "definition": "a hard candy in the shape of a rod (usually with stripes)",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "car door",
+   "phrase": "car door",
+   "source": "things",
+   "definition": "the door of a car",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "car seat",
+   "phrase": "car seat",
+   "source": "things",
+   "definition": "a seat in a car",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cash machine",
+   "phrase": "cash machine",
+   "source": "things",
+   "definition": "an unattended machine (outside some banks) that dispenses money when a personal coded card is used",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cash register",
+   "phrase": "cash register",
+   "source": "things",
+   "definition": "a cashbox with an adding machine to register transactions; used in shops to add up the bill",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cd player",
+   "phrase": "cd player",
+   "source": "things",
+   "definition": "a stand-alone piece of electronic equipment that either has its own display or attaches to a television set",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "christmas card",
+   "phrase": "christmas card",
+   "source": "things",
+   "definition": "a card expressing a Christmas greeting",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "christmas tree",
+   "phrase": "christmas tree",
+   "source": "things",
+   "definition": "an ornamented evergreen used as a Christmas decoration",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cigarette butt",
+   "phrase": "cigarette butt",
+   "source": "things",
+   "definition": "small part of a cigarette that is left after smoking",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "cigarette holder",
+   "phrase": "cigarette holder",
+   "source": "things",
+   "definition": "a tube that holds a cigarette while it is being smoked",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "coat rack",
+   "phrase": "coat rack",
+   "source": "things",
+   "definition": "a rack with hooks for temporarily holding coats and hats",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "coffee bean",
+   "phrase": "coffee bean",
+   "source": "things",
+   "definition": "a seed of the coffee tree; ground to make coffee",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "coffee filter",
+   "phrase": "coffee filter",
+   "source": "things",
+   "definition": "filter (usually of paper) that passes the coffee and retains the coffee grounds",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "coffee pot",
+   "phrase": "coffee pot",
+   "source": "things",
+   "definition": "tall pot in which coffee is brewed",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "computer screen",
+   "phrase": "computer screen",
+   "source": "things",
+   "definition": "a screen used to display the output of a computer to the user",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "contact lens",
+   "phrase": "contact lens",
+   "source": "things",
+   "definition": "a thin curved glass or plastic lens designed to fit over the cornea in order to correct vision or to deliver medication",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "cordon bleu",
+   "phrase": "cordon bleu",
+   "source": "things",
+   "definition": "a dish consisting of an escalope of veal or chicken rolled, filled with cheese and ham, and then fried in breadcrumbs",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cream cheese",
+   "phrase": "cream cheese",
+   "source": "things",
+   "definition": "soft unripened cheese made of sweet milk and cream",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "credit card",
+   "phrase": "credit card",
+   "source": "things",
+   "definition": "a card (usually plastic) that assures a seller that the person using it has a satisfactory credit rating and that the issuer will see to it that the seller receives payment for the merchandise deliver",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "creme brulee",
+   "phrase": "creme brulee",
+   "source": "things",
+   "definition": "custard sprinkled with sugar and broiled",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cruise ship",
+   "phrase": "cruise ship",
+   "source": "things",
+   "definition": "a passenger ship used commercially for pleasure cruises",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "curling iron",
+   "phrase": "curling iron",
+   "source": "things",
+   "definition": "a cylindrical metal home appliance that heats a lock of hair that has been curled around it",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "cutting board",
+   "phrase": "cutting board",
+   "source": "things",
+   "definition": "a wooden board where meats or vegetables can be cut",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "dirt bike",
+   "phrase": "dirt bike",
+   "source": "things",
+   "definition": "a lightweight motorcycle equipped with rugged tires and suspension; an off-road motorcycle designed for riding cross country or over unpaved ground",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "dishwashing liquid",
+   "phrase": "dishwashing liquid",
+   "source": "things",
+   "definition": "a low-sudsing detergent designed for use in dishwashers",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "diving board",
+   "phrase": "diving board",
+   "source": "things",
+   "definition": "a springboard from which swimmers can dive",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "egg roll",
+   "phrase": "egg roll",
+   "source": "things",
+   "definition": "minced vegetables and meat wrapped in a pancake and fried",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "electric chair",
+   "phrase": "electric chair",
+   "source": "things",
+   "definition": "an instrument of execution by electrocution; resembles an ordinary seat for one person",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "exhaust pipe",
+   "phrase": "exhaust pipe",
+   "source": "things",
+   "definition": "a pipe through which burned gases travel from the exhaust manifold to the muffler",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "eye patch",
+   "phrase": "eye patch",
+   "source": "things",
+   "definition": "a protective cloth covering for an injured eye",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "fast food",
+   "phrase": "fast food",
+   "source": "things",
+   "definition": "inexpensive food (hamburgers or chicken or milkshakes) prepared and served quickly",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ferris wheel",
+   "phrase": "ferris wheel",
+   "source": "things",
+   "definition": "a vertical rotating mechanism consisting of a large wheel with suspended seats that remain upright as the wheel rotates; provides a ride at an amusement park",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "filing cabinet",
+   "phrase": "filing cabinet",
+   "source": "things",
+   "definition": "office furniture consisting of a container for keeping papers in order",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "fire alarm",
+   "phrase": "fire alarm",
+   "source": "things",
+   "definition": "a device that makes a loud sound to warn people when there is a fire",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "fire hydrant",
+   "phrase": "fire hydrant",
+   "source": "things",
+   "definition": "an upright hydrant for drawing water to use in fighting a fire",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "fire pit",
+   "phrase": "fire pit",
+   "source": "things",
+   "definition": "dug into the ground or a freestanding metal vessel, in which a contained outdoor fire is made",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "first-aid kit",
+   "phrase": "first-aid kit",
+   "source": "things",
+   "definition": "kit consisting of a set of bandages and medicines for giving first aid",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "fishing pole",
+   "phrase": "fishing pole",
+   "source": "things",
+   "definition": "a rod of wood or steel or fiberglass that is used in fishing to extend the fishing line",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "food processor",
+   "phrase": "food processor",
+   "source": "things",
+   "definition": "a kitchen appliance with interchangeable blades; used for shredding or blending or chopping or slicing food",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "football helmet",
+   "phrase": "football helmet",
+   "source": "things",
+   "definition": "a padded helmet with a face mask to protect the head of football players",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "french horn",
+   "phrase": "french horn",
+   "source": "things",
+   "definition": "a brass musical instrument consisting of a conical tube that is coiled into a spiral and played by means of valves",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "fur coat",
+   "phrase": "fur coat",
+   "source": "things",
+   "definition": "a coat made of fur",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "garbage truck",
+   "phrase": "garbage truck",
+   "source": "things",
+   "definition": "a truck for collecting domestic refuse",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "golf cart",
+   "phrase": "golf cart",
+   "source": "things",
+   "definition": "a small motor vehicle in which golfers can ride between shots",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "golf club",
+   "phrase": "golf club",
+   "source": "things",
+   "definition": "golf equipment used by a golfer to hit a golf ball",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "guinea pig",
+   "phrase": "guinea pig",
+   "source": "things",
+   "definition": "stout-bodied nearly tailless domesticated cavy; often kept as a pet and widely used in research",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "hard disk",
+   "phrase": "hard disk",
+   "source": "things",
+   "definition": "a rigid magnetic disk mounted permanently in a drive unit",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "home plate",
+   "phrase": "home plate",
+   "source": "things",
+   "definition": "(baseball) base consisting of a rubber slab where the batter stands; it must be touched by a base runner in order to score",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "hot tub",
+   "phrase": "hot tub",
+   "source": "things",
+   "definition": "a very large tub (large enough for more than one bather) filled with hot water",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "hot-air balloon",
+   "phrase": "hot-air balloon",
+   "source": "things",
+   "definition": "balloon for travel through the air in a basket suspended below a large bag of heated air",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ice cream",
+   "phrase": "ice cream",
+   "source": "things",
+   "definition": "frozen dessert containing cream and sugar and flavoring",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ice pack",
+   "phrase": "ice pack",
+   "source": "things",
+   "definition": "a waterproof bag filled with ice: applied to the body (especially the head) to cool or reduce swelling",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "ironing board",
+   "phrase": "ironing board",
+   "source": "things",
+   "definition": "narrow padded board on collapsible supports; used for ironing clothes",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "jelly bean",
+   "phrase": "jelly bean",
+   "source": "things",
+   "definition": "sugar-glazed jellied candy",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "jigsaw puzzle",
+   "phrase": "jigsaw puzzle",
+   "source": "things",
+   "definition": "a puzzle that requires you to reassemble a picture that has been mounted on a stiff base and cut into interlocking pieces",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "knitting needle",
+   "phrase": "knitting needle",
+   "source": "things",
+   "definition": "needle consisting of a slender rod with pointed ends; usually used in pairs",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "lab coat",
+   "phrase": "lab coat",
+   "source": "things",
+   "definition": "a light coat worn to protect clothing from substances used while working in a laboratory",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "lamb chop",
+   "phrase": "lamb chop",
+   "source": "things",
+   "definition": "chop cut from a lamb",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "laser pointer",
+   "phrase": "laser pointer",
+   "source": "things",
+   "definition": "a pen-shaped pointing device that contains a small diode laser that emits an intense beam of light, used to direct attention during presentations",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "laundry basket",
+   "phrase": "laundry basket",
+   "source": "things",
+   "definition": "a hamper that holds dirty clothes to be washed or wet clothes to be dried",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "license plate",
+   "phrase": "license plate",
+   "source": "things",
+   "definition": "a plate mounted on the front and back of car and bearing the car's registration number",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "light switch",
+   "phrase": "light switch",
+   "source": "things",
+   "definition": "switch, most commonly used to operate electric lights, permanently connected equipment, or electrical outlets",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "lightning bug",
+   "phrase": "lightning bug",
+   "source": "things",
+   "definition": "nocturnal beetle common in warm regions having luminescent abdominal organs",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "lip gloss",
+   "phrase": "lip gloss",
+   "source": "things",
+   "definition": "a cosmetic applied to the lips to provide a glossy finish, often tinted",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "machine gun",
+   "phrase": "machine gun",
+   "source": "things",
+   "definition": "a rapidly firing automatic gun (often mounted)",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "mashed potato",
+   "phrase": "mashed potato",
+   "source": "things",
+   "definition": "potato that has been peeled and boiled and then mashed",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "meat grinder",
+   "phrase": "meat grinder",
+   "source": "things",
+   "definition": "a mill for grinding meat",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "metal detector",
+   "phrase": "metal detector",
+   "source": "things",
+   "definition": "detector that gives a signal when it detects the presence of metal; used to detect the presence of stray bits of metal in food products or to find buried metal",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "mosquito net",
+   "phrase": "mosquito net",
+   "source": "things",
+   "definition": "a fine net or screen (especially around beds) to protect against mosquitos",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "music box",
+   "phrase": "music box",
+   "source": "things",
+   "definition": "produces music by means of pins on a revolving cylinder that strike the tuned teeth of a comb-like metal plate",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "nail file",
+   "phrase": "nail file",
+   "source": "things",
+   "definition": "a small flat file for shaping the nails",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "nail polish",
+   "phrase": "nail polish",
+   "source": "things",
+   "definition": "a cosmetic lacquer that dries quickly and that is applied to the nails to color them or make them shiny",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "orange rind",
+   "phrase": "orange rind",
+   "source": "things",
+   "definition": "the rind of an orange",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "palm tree",
+   "phrase": "palm tree",
+   "source": "things",
+   "definition": "any plant of the family Palmae having an unbranched trunk crowned by large pinnate or palmate leaves",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "paper plate",
+   "phrase": "paper plate",
+   "source": "things",
+   "definition": "a disposable plate made of cardboard",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "parking meter",
+   "phrase": "parking meter",
+   "source": "things",
+   "definition": "a coin-operated timer located next to a parking space; depositing money into it entitles you to park your car there for a specified length of time",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "peanut butter",
+   "phrase": "peanut butter",
+   "source": "things",
+   "definition": "a spread made from ground peanuts",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "pepper mill",
+   "phrase": "pepper mill",
+   "source": "things",
+   "definition": "a mill for grinding pepper",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "pet food",
+   "phrase": "pet food",
+   "source": "things",
+   "definition": "food prepared for animal pets",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "phone booth",
+   "phrase": "phone booth",
+   "source": "things",
+   "definition": "booth for using a telephone",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "photo booth",
+   "phrase": "photo booth",
+   "source": "things",
+   "definition": "a vending machine or modern kiosk that contains an automated, usually coin-operated, camera and film processor",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "piggy bank",
+   "phrase": "piggy bank",
+   "source": "things",
+   "definition": "a child's coin bank (often shaped like a pig)",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "pine needle",
+   "phrase": "pine needle",
+   "source": "things",
+   "definition": "the leaf of a conifer",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "pine tree",
+   "phrase": "pine tree",
+   "source": "things",
+   "definition": "a coniferous tree",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "place mat",
+   "phrase": "place mat",
+   "source": "things",
+   "definition": "a mat serving as table linen for an individual place setting",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "plaster cast",
+   "phrase": "plaster cast",
+   "source": "things",
+   "definition": "bandage consisting of a firm covering (often made of plaster of Paris) that immobilizes broken bones while they heal",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "plastic film",
+   "phrase": "plastic film",
+   "source": "things",
+   "definition": "a thin sheet of (usually plastic and usually transparent) material used to wrap or cover things",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "playing card",
+   "phrase": "playing card",
+   "source": "things",
+   "definition": "one of a pack of cards that are used to play card games",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "pocket watch",
+   "phrase": "pocket watch",
+   "source": "things",
+   "definition": "a watch that is carried in a small watch pocket",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "polar bear",
+   "phrase": "polar bear",
+   "source": "things",
+   "definition": "white bear of Arctic regions",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "rain gauge",
+   "phrase": "rain gauge",
+   "source": "things",
+   "definition": "gauge consisting of an instrument to measure the quantity of precipitation",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "razor blade",
+   "phrase": "razor blade",
+   "source": "things",
+   "definition": "a blade that has very sharp edge",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "ready meal",
+   "phrase": "ready meal",
+   "source": "things",
+   "definition": "a prepared prepackaged meal that only requires heating before it is ready to eat, also known as TV dinner",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "rearview mirror",
+   "phrase": "rearview mirror",
+   "source": "things",
+   "definition": "car mirror that reflects the view out of the rear window",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "record player",
+   "phrase": "record player",
+   "source": "things",
+   "definition": "machine in which rotating records cause a stylus to vibrate and the vibrations are amplified acoustically or electronically",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "red carpet",
+   "phrase": "red carpet",
+   "source": "things",
+   "definition": "a strip of red carpeting laid down for dignitaries to walk on",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "revolving door",
+   "phrase": "revolving door",
+   "source": "things",
+   "definition": "a door consisting of four orthogonal partitions that rotate about a central pivot; a door designed to equalize the air pressure in tall buildings",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "road sign",
+   "phrase": "road sign",
+   "source": "things",
+   "definition": "a sign visible from the street",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "rocking chair",
+   "phrase": "rocking chair",
+   "source": "things",
+   "definition": "a chair mounted on rockers",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "rocking horse",
+   "phrase": "rocking horse",
+   "source": "things",
+   "definition": "a child's plaything consisting of an imitation horse mounted on rockers; the child straddles it and pretends to ride",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "roller coaster",
+   "phrase": "roller coaster",
+   "source": "things",
+   "definition": "elevated railway in an amusement park (usually with sharp curves and steep inclines)",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "rolling pin",
+   "phrase": "rolling pin",
+   "source": "things",
+   "definition": "utensil consisting of a cylinder (usually of wood) with a handle at each end; used to roll out dough",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "roof rack",
+   "phrase": "roof rack",
+   "source": "things",
+   "definition": "carrier for holding luggage above the seats of a train or on top of a car",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "roulette wheel",
+   "phrase": "roulette wheel",
+   "source": "things",
+   "definition": "game equipment consisting of a wheel with slots that is used for gambling; the wheel rotates horizontally and players bet on which slot the roulette ball will stop in",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "rubber band",
+   "phrase": "rubber band",
+   "source": "things",
+   "definition": "a narrow band of elastic rubber used to hold things (such as papers) together",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "safety pin",
+   "phrase": "safety pin",
+   "source": "things",
+   "definition": "a pin in the form of a clasp; has a guard so the point of the pin will not stick the user",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "school bus",
+   "phrase": "school bus",
+   "source": "things",
+   "definition": "a bus used to transport children to or from school",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "sea urchin",
+   "phrase": "sea urchin",
+   "source": "things",
+   "definition": "shallow-water echinoderms having soft bodies enclosed in thin spiny globular shells",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "sewing kit",
+   "phrase": "sewing kit",
+   "source": "things",
+   "definition": "a kit of articles used in sewing",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "sewing machine",
+   "phrase": "sewing machine",
+   "source": "things",
+   "definition": "a textile machine used as a home appliance for sewing",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "shaving cream",
+   "phrase": "shaving cream",
+   "source": "things",
+   "definition": "toiletry consisting of a preparation of soap and fatty acids that forms a rich lather for softening the beard before shaving",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "shoe polish",
+   "phrase": "shoe polish",
+   "source": "things",
+   "definition": "a substance used to produce a shiny protective surface on footwear",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "shopping basket",
+   "phrase": "shopping basket",
+   "source": "things",
+   "definition": "a handbasket used to carry goods while shopping",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "shopping cart",
+   "phrase": "shopping cart",
+   "source": "things",
+   "definition": "a handcart that holds groceries or other goods while shopping",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "sim card",
+   "phrase": "sim card",
+   "source": "things",
+   "definition": "a smart card inside a mobile phone, carrying an identification number unique to the owner, storing personal data, and preventing operation if removed",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "ski lift",
+   "phrase": "ski lift",
+   "source": "things",
+   "definition": "a powered conveyance that carries skiers up a hill",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ski pole",
+   "phrase": "ski pole",
+   "source": "things",
+   "definition": "a pole with metal points used as an aid in skiing",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "slot machine",
+   "phrase": "slot machine",
+   "source": "things",
+   "definition": "a machine that is operated by the insertion of a coin in a slot",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "smoke alarm",
+   "phrase": "smoke alarm",
+   "source": "things",
+   "definition": "an alarm that is tripped off by fire or smoke",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "soda fountain",
+   "phrase": "soda fountain",
+   "source": "things",
+   "definition": "an apparatus for dispensing soda water",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "sofa bed",
+   "phrase": "sofa bed",
+   "source": "things",
+   "definition": "a sofa that can be converted into a bed",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "solar panel",
+   "phrase": "solar panel",
+   "source": "things",
+   "definition": "electrical device consisting of a large array of connected solar cells",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "soy sauce",
+   "phrase": "soy sauce",
+   "source": "things",
+   "definition": "thin sauce made of fermented soy beans",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "space shuttle",
+   "phrase": "space shuttle",
+   "source": "things",
+   "definition": "a reusable spacecraft with wings for a controlled descent through the Earth's atmosphere",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "spark plug",
+   "phrase": "spark plug",
+   "source": "things",
+   "definition": "electrical device that fits into the cylinder head of an internal-combustion engine and ignites the gas by means of an electric spark",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "spider web",
+   "phrase": "spider web",
+   "source": "things",
+   "definition": "a web spun by spiders to trap insect prey",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "squirt gun",
+   "phrase": "squirt gun",
+   "source": "things",
+   "definition": "plaything consisting of a toy pistol that squirts water",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "staple gun",
+   "phrase": "staple gun",
+   "source": "things",
+   "definition": "a hand-held machine for driving staples home",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "star fruit",
+   "phrase": "star fruit",
+   "source": "things",
+   "definition": "deeply ridged yellow-brown tropical fruit; used raw as a vegetable or in salad or when fully ripe as a dessert",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "station wagon",
+   "phrase": "station wagon",
+   "source": "things",
+   "definition": "a car that has a long body and rear door with space behind rear seat",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "step stool",
+   "phrase": "step stool",
+   "source": "things",
+   "definition": "a stool that has one or two steps that fold under the seat",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "sweet potato",
+   "phrase": "sweet potato",
+   "source": "things",
+   "definition": "the edible tuberous root of the sweet potato vine which is grown widely in warm regions of the United States",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "swimming pool",
+   "phrase": "swimming pool",
+   "source": "things",
+   "definition": "pool that provides a facility for swimming",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "tape recorder",
+   "phrase": "tape recorder",
+   "source": "things",
+   "definition": "a magnetic recorder using magnetic tape",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "telephone pole",
+   "phrase": "telephone pole",
+   "source": "things",
+   "definition": "tall pole supporting telephone wires",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "toaster oven",
+   "phrase": "toaster oven",
+   "source": "things",
+   "definition": "kitchen appliance consisting of a small electric oven for toasting or warming food",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "tomato sauce",
+   "phrase": "tomato sauce",
+   "source": "things",
+   "definition": "sauce made with a puree of tomatoes (or strained tomatoes) with savory vegetables and other seasonings; can be used on pasta",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "totem pole",
+   "phrase": "totem pole",
+   "source": "things",
+   "definition": "a tribal emblem consisting of a pillar carved and painted with totemic figures; erected by Indian tribes of the northwest Pacific coast",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "towel rack",
+   "phrase": "towel rack",
+   "source": "things",
+   "definition": "a rack consisting of one or more bars on which towels can be hung",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "traffic light",
+   "phrase": "traffic light",
+   "source": "things",
+   "definition": "a visual signal to control the flow of traffic at intersections",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "tree trunk",
+   "phrase": "tree trunk",
+   "source": "things",
+   "definition": "the main stem of a tree; usually covered with bark; the bole is usually the part that is commercially useful for lumber",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "vending machine",
+   "phrase": "vending machine",
+   "source": "things",
+   "definition": "a slot machine for selling goods",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "waffle iron",
+   "phrase": "waffle iron",
+   "source": "things",
+   "definition": "a kitchen appliance for baking waffles; the appliance usually consists of two indented metal pans hinged together so that they create a pattern on the waffle",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "washing machine",
+   "phrase": "washing machine",
+   "source": "things",
+   "definition": "a home appliance for washing clothes and linens automatically",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "water cooler",
+   "phrase": "water cooler",
+   "source": "things",
+   "definition": "a device for cooling and dispensing drinking water",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "water filter",
+   "phrase": "water filter",
+   "source": "things",
+   "definition": "a filter to remove impurities from the water supply",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "water fountain",
+   "phrase": "water fountain",
+   "source": "things",
+   "definition": "a public fountain to provide a jet of drinking water",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "water heater",
+   "phrase": "water heater",
+   "source": "things",
+   "definition": "a heater and storage tank to supply heated water",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "weather vane",
+   "phrase": "weather vane",
+   "source": "things",
+   "definition": "mechanical device attached to an elevated structure; rotates freely to show the direction of the wind",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "wedding cake",
+   "phrase": "wedding cake",
+   "source": "things",
+   "definition": "a rich cake with two or more tiers and covered with frosting and decorations; served at a wedding reception",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "whipped cream",
+   "phrase": "whipped cream",
+   "source": "things",
+   "definition": "cream that has been beaten until light and fluffy",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "windshield wiper",
+   "phrase": "windshield wiper",
+   "source": "things",
+   "definition": "a mechanical device that cleans the windshield",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "wine cooler",
+   "phrase": "wine cooler",
+   "source": "things",
+   "definition": "a bucket of ice used to chill a bottle of wine",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "wooden leg",
+   "phrase": "wooden leg",
+   "source": "things",
+   "definition": "a prosthesis that replaces a missing leg",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "baby buggy",
+   "phrase": "baby buggy",
+   "source": "lvis",
+   "definition": "a small vehicle with four wheels in which a baby or child is pushed around",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "basketball backboard",
+   "phrase": "basketball backboard",
+   "source": "lvis",
+   "definition": "a raised vertical board with basket attached; used to play basketball",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ballet skirt",
+   "phrase": "ballet skirt",
+   "source": "lvis",
+   "definition": "very short skirt worn by ballerinas",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "band aid",
+   "phrase": "band aid",
+   "source": "lvis",
+   "definition": "trade name for an adhesive bandage to cover small cuts or blisters",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "baseball base",
+   "phrase": "baseball base",
+   "source": "lvis",
+   "definition": "a place that the runner must touch before scoring",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bass horn",
+   "phrase": "bass horn",
+   "source": "lvis",
+   "definition": "the lowest brass wind instrument",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bath mat",
+   "phrase": "bath mat",
+   "source": "lvis",
+   "definition": "a heavy towel or mat to stand on while drying yourself after a bath",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "bean curd",
+   "phrase": "bean curd",
+   "source": "lvis",
+   "definition": "cheeselike food made of curdled soybean milk",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "birthday card",
+   "phrase": "birthday card",
+   "source": "lvis",
+   "definition": "a card expressing a birthday greeting",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "pirate flag",
+   "phrase": "pirate flag",
+   "source": "lvis",
+   "definition": "a flag usually bearing a white skull and crossbones on a black background",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "black sheep",
+   "phrase": "black sheep",
+   "source": "lvis",
+   "definition": "sheep with a black coat",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bobby pin",
+   "phrase": "bobby pin",
+   "source": "lvis",
+   "definition": "a flat wire hairpin used to hold bobbed hair in place",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "brass plaque",
+   "phrase": "brass plaque",
+   "source": "lvis",
+   "definition": "a memorial made of brass",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "bridal gown",
+   "phrase": "bridal gown",
+   "source": "lvis",
+   "definition": "a gown worn by the bride at a wedding",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bubble gum",
+   "phrase": "bubble gum",
+   "source": "lvis",
+   "definition": "a kind of chewing gum that can be blown into bubbles",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "horse buggy",
+   "phrase": "horse buggy",
+   "source": "lvis",
+   "definition": "a small lightweight carriage; drawn by a single horse",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bullet train",
+   "phrase": "bullet train",
+   "source": "lvis",
+   "definition": "a high-speed passenger train",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bunk bed",
+   "phrase": "bunk bed",
+   "source": "lvis",
+   "definition": "beds built one above the other",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "business card",
+   "phrase": "business card",
+   "source": "lvis",
+   "definition": "a card on which are printed the person's name and business affiliation",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "candle holder",
+   "phrase": "candle holder",
+   "source": "lvis",
+   "definition": "a holder with sockets for candles",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "walking cane",
+   "phrase": "walking cane",
+   "source": "lvis",
+   "definition": "a stick that people can lean on to help them walk",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "identity card",
+   "phrase": "identity card",
+   "source": "lvis",
+   "definition": "a card certifying the identity of the bearer",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "cargo ship",
+   "phrase": "cargo ship",
+   "source": "lvis",
+   "definition": "a ship designed to carry cargo",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "horse carriage",
+   "phrase": "horse carriage",
+   "source": "lvis",
+   "definition": "a vehicle with wheels drawn by one or more horses",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cellular telephone",
+   "phrase": "cellular telephone",
+   "source": "lvis",
+   "definition": "a hand-held mobile telephone",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "chain mail",
+   "phrase": "chain mail",
+   "source": "lvis",
+   "definition": "(Middle Ages) flexible armor made of interlinked metal rings",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "chaise longue",
+   "phrase": "chaise longue",
+   "source": "lvis",
+   "definition": "a long chair; for reclining",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "poker chip",
+   "phrase": "poker chip",
+   "source": "lvis",
+   "definition": "a small disk-shaped counter used to represent money when gambling",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "chocolate cake",
+   "phrase": "chocolate cake",
+   "source": "lvis",
+   "definition": "cake containing chocolate",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "chocolate mousse",
+   "phrase": "chocolate mousse",
+   "source": "lvis",
+   "definition": "dessert mousse made with chocolate",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "chopping board",
+   "phrase": "chopping board",
+   "source": "lvis",
+   "definition": "a wooden board where meats or vegetables can be cut",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "cigar box",
+   "phrase": "cigar box",
+   "source": "lvis",
+   "definition": "a box for holding cigars",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "cleansing agent",
+   "phrase": "cleansing agent",
+   "source": "lvis",
+   "definition": "a preparation used in cleaning something",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "clothes hamper",
+   "phrase": "clothes hamper",
+   "source": "lvis",
+   "definition": "a hamper that holds dirty clothes to be washed or wet clothes to be dried",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "coat hanger",
+   "phrase": "coat hanger",
+   "source": "lvis",
+   "definition": "a hanger that is shaped like a person's shoulders",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "coffee maker",
+   "phrase": "coffee maker",
+   "source": "lvis",
+   "definition": "a kitchen appliance for brewing coffee automatically",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "computer keyboard",
+   "phrase": "computer keyboard",
+   "source": "lvis",
+   "definition": "a keyboard that is a data input device for computers",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cooking utensil",
+   "phrase": "cooking utensil",
+   "source": "lvis",
+   "definition": "a kitchen utensil made of material that does not melt easily; used for cooking",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "edible corn",
+   "phrase": "edible corn",
+   "source": "lvis",
+   "definition": "ears or kernels of corn that can be prepared and served for human food (only mark individual ears or kernels)",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "cream pitcher",
+   "phrase": "cream pitcher",
+   "source": "lvis",
+   "definition": "a small pitcher for serving cream",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "crescent roll",
+   "phrase": "crescent roll",
+   "source": "lvis",
+   "definition": "very rich flaky crescent-shaped roll",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "crock pot",
+   "phrase": "crock pot",
+   "source": "lvis",
+   "definition": "an earthen jar (made of baked clay) or a modern electric crockpot",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "police cruiser",
+   "phrase": "police cruiser",
+   "source": "lvis",
+   "definition": "a car in which policemen cruise the streets",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "hair curler",
+   "phrase": "hair curler",
+   "source": "lvis",
+   "definition": "a cylindrical tube around which the hair is wound to curl it",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "deck chair",
+   "phrase": "deck chair",
+   "source": "lvis",
+   "definition": "a folding chair for use outdoors; a wooden frame supports a length of canvas",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "dishwasher detergent",
+   "phrase": "dishwasher detergent",
+   "source": "lvis",
+   "definition": "dishsoap or dish detergent designed for use in dishwashers",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "dog collar",
+   "phrase": "dog collar",
+   "source": "lvis",
+   "definition": "a collar for a dog",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "domestic ass",
+   "phrase": "domestic ass",
+   "source": "lvis",
+   "definition": "domestic beast of burden descended from the African wild ass; patient but stubborn",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "dress suit",
+   "phrase": "dress suit",
+   "source": "lvis",
+   "definition": "formalwear consisting of full evening dress for men",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "egg yolk",
+   "phrase": "egg yolk",
+   "source": "lvis",
+   "definition": "the yellow spherical part of an egg",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "fighter jet",
+   "phrase": "fighter jet",
+   "source": "lvis",
+   "definition": "a high-speed military or naval airplane designed to destroy enemy targets",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "file cabinet",
+   "phrase": "file cabinet",
+   "source": "lvis",
+   "definition": "office furniture consisting of a container for keeping papers in order",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "fire engine",
+   "phrase": "fire engine",
+   "source": "lvis",
+   "definition": "large trucks that carry firefighters and equipment to the site of a fire",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "fire extinguisher",
+   "phrase": "fire extinguisher",
+   "source": "lvis",
+   "definition": "a manually operated device for extinguishing small fires",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "fire hose",
+   "phrase": "fire hose",
+   "source": "lvis",
+   "definition": "a large hose that carries water from a fire hydrant to the site of the fire",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "flower arrangement",
+   "phrase": "flower arrangement",
+   "source": "lvis",
+   "definition": "a decorative arrangement of flowers",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "folding chair",
+   "phrase": "folding chair",
+   "source": "lvis",
+   "definition": "a chair that can be folded flat for storage",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "french toast",
+   "phrase": "french toast",
+   "source": "lvis",
+   "definition": "bread slice dipped in egg and milk and fried",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "fruit juice",
+   "phrase": "fruit juice",
+   "source": "lvis",
+   "definition": "drink produced by squeezing or crushing fruit",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "frying pan",
+   "phrase": "frying pan",
+   "source": "lvis",
+   "definition": "a pan used for frying foods",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "garden hose",
+   "phrase": "garden hose",
+   "source": "lvis",
+   "definition": "a hose used for watering a lawn or garden",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "giant panda",
+   "phrase": "giant panda",
+   "source": "lvis",
+   "definition": "large black-and-white herbivorous mammal of bamboo forests of China and Tibet",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "gift wrap",
+   "phrase": "gift wrap",
+   "source": "lvis",
+   "definition": "attractive wrapping paper suitable for wrapping gifts",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "gravy boat",
+   "phrase": "gravy boat",
+   "source": "lvis",
+   "definition": "a dish (often boat-shaped) for serving gravy or sauce",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "green bean",
+   "phrase": "green bean",
+   "source": "lvis",
+   "definition": "a common bean plant cultivated for its slender green edible pods",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "hair dryer",
+   "phrase": "hair dryer",
+   "source": "lvis",
+   "definition": "a hand-held electric blower that can blow warm air onto the hair",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "fume hood",
+   "phrase": "fume hood",
+   "source": "lvis",
+   "definition": "metal covering leading to a vent that exhausts smoke or fumes",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "hot sauce",
+   "phrase": "hot sauce",
+   "source": "lvis",
+   "definition": "a pungent peppery sauce",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ice maker",
+   "phrase": "ice maker",
+   "source": "lvis",
+   "definition": "an appliance included in some electric refrigerators for making ice cubes",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ice skate",
+   "phrase": "ice skate",
+   "source": "lvis",
+   "definition": "skate consisting of a boot with a steel blade fitted to the sole",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "jet plane",
+   "phrase": "jet plane",
+   "source": "lvis",
+   "definition": "an airplane powered by one or more jet engines",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "kitchen sink",
+   "phrase": "kitchen sink",
+   "source": "lvis",
+   "definition": "a sink in a kitchen",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "kiwi fruit",
+   "phrase": "kiwi fruit",
+   "source": "lvis",
+   "definition": "fuzzy brown egg-shaped fruit with slightly tart green flesh",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "knee pad",
+   "phrase": "knee pad",
+   "source": "lvis",
+   "definition": "protective garment consisting of a pad worn by football or baseball or hockey players",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "laptop computer",
+   "phrase": "laptop computer",
+   "source": "lvis",
+   "definition": "a portable computer small enough to use in your lap",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "lawn mower",
+   "phrase": "lawn mower",
+   "source": "lvis",
+   "definition": "garden tool for mowing grass on lawns",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "life buoy",
+   "phrase": "life buoy",
+   "source": "lvis",
+   "definition": "a ring-shaped life preserver used to prevent drowning (NOT a life-jacket or vest)",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "mail slot",
+   "phrase": "mail slot",
+   "source": "lvis",
+   "definition": "a slot (usually in a door) through which mail can be delivered",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "microwave oven",
+   "phrase": "microwave oven",
+   "source": "lvis",
+   "definition": "kitchen appliance that cooks food by passing an electromagnetic wave through it",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "motor scooter",
+   "phrase": "motor scooter",
+   "source": "lvis",
+   "definition": "a wheeled vehicle with small wheels and a low-powered engine",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "motor vehicle",
+   "phrase": "motor vehicle",
+   "source": "lvis",
+   "definition": "a self-propelled wheeled vehicle that does not run on rails",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "music stool",
+   "phrase": "music stool",
+   "source": "lvis",
+   "definition": "a stool for piano players; usually adjustable in height",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "musical instrument",
+   "phrase": "musical instrument",
+   "source": "lvis",
+   "definition": "any of various devices or contrivances that can be used to produce musical tones or sounds",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "oil lamp",
+   "phrase": "oil lamp",
+   "source": "lvis",
+   "definition": "a lamp that burns oil (as kerosine) for light",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "orange juice",
+   "phrase": "orange juice",
+   "source": "lvis",
+   "definition": "bottled or freshly squeezed juice of oranges",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "passenger ship",
+   "phrase": "passenger ship",
+   "source": "lvis",
+   "definition": "a ship built to carry passengers",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "pencil box",
+   "phrase": "pencil box",
+   "source": "lvis",
+   "definition": "a box for holding pencils",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "phonograph record",
+   "phrase": "phonograph record",
+   "source": "lvis",
+   "definition": "sound recording consisting of a typically black disk with a continuous groove",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "pickup truck",
+   "phrase": "pickup truck",
+   "source": "lvis",
+   "definition": "a light truck with an open body and low sides and a tailboard",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "tobacco pipe",
+   "phrase": "tobacco pipe",
+   "source": "lvis",
+   "definition": "a tube with a small bowl at one end; used for smoking tobacco",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "power shovel",
+   "phrase": "power shovel",
+   "source": "lvis",
+   "definition": "a machine for excavating",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "radio receiver",
+   "phrase": "radio receiver",
+   "source": "lvis",
+   "definition": "an electronic receiver that detects and demodulates and amplifies transmitted radio signals",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "river boat",
+   "phrase": "river boat",
+   "source": "lvis",
+   "definition": "a boat used on rivers or to ply a river",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "road map",
+   "phrase": "road map",
+   "source": "lvis",
+   "definition": "(NOT A ROAD) a MAP showing roads (for automobile travel)",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "roller skate",
+   "phrase": "roller skate",
+   "source": "lvis",
+   "definition": "a shoe with pairs of rollers (small hard wheels) fixed to the sole",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "root beer",
+   "phrase": "root beer",
+   "source": "lvis",
+   "definition": "carbonated drink containing extracts of roots and herbs",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "salad plate",
+   "phrase": "salad plate",
+   "source": "lvis",
+   "definition": "a plate or bowl for individual servings of salad",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "shower head",
+   "phrase": "shower head",
+   "source": "lvis",
+   "definition": "a plumbing fixture that sprays water over you",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "ski boot",
+   "phrase": "ski boot",
+   "source": "lvis",
+   "definition": "a stiff boot that is fastened to a ski with a ski binding",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "ski parka",
+   "phrase": "ski parka",
+   "source": "lvis",
+   "definition": "a parka to be worn while skiing",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "solar array",
+   "phrase": "solar array",
+   "source": "lvis",
+   "definition": "electrical device consisting of a large array of connected solar cells",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "sour cream",
+   "phrase": "sour cream",
+   "source": "lvis",
+   "definition": "soured light cream",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "spice rack",
+   "phrase": "spice rack",
+   "source": "lvis",
+   "definition": "a rack for displaying containers filled with spices",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "stop sign",
+   "phrase": "stop sign",
+   "source": "lvis",
+   "definition": "a traffic sign to notify drivers that they must come to a complete stop",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "brake light",
+   "phrase": "brake light",
+   "source": "lvis",
+   "definition": "a red light on the rear of a motor vehicle that signals when the brakes are applied",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "street sign",
+   "phrase": "street sign",
+   "source": "lvis",
+   "definition": "a sign visible from the street",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "tabasco sauce",
+   "phrase": "tabasco sauce",
+   "source": "lvis",
+   "definition": "very spicy sauce (trade name Tabasco) made from fully-aged red peppers",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "table lamp",
+   "phrase": "table lamp",
+   "source": "lvis",
+   "definition": "a lamp that sits on a table",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "army tank",
+   "phrase": "army tank",
+   "source": "lvis",
+   "definition": "an enclosed armored military vehicle; has a cannon and moves on caterpillar treads",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "telephone booth",
+   "phrase": "telephone booth",
+   "source": "lvis",
+   "definition": "booth for using a telephone",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "telephoto lens",
+   "phrase": "telephoto lens",
+   "source": "lvis",
+   "definition": "a camera lens that magnifies the image",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "tennis racket",
+   "phrase": "tennis racket",
+   "source": "lvis",
+   "definition": "a racket used to play tennis",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "tow truck",
+   "phrase": "tow truck",
+   "source": "lvis",
+   "definition": "a truck equipped to hoist and pull wrecked cars (or to remove cars from no-parking zones)",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "trailer truck",
+   "phrase": "trailer truck",
+   "source": "lvis",
+   "definition": "a truck consisting of a tractor and trailer together",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "trench coat",
+   "phrase": "trench coat",
+   "source": "lvis",
+   "definition": "a military style raincoat; belted with deep pockets",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "vacuum cleaner",
+   "phrase": "vacuum cleaner",
+   "source": "lvis",
+   "definition": "an electrical home appliance that cleans by suction",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "wagon wheel",
+   "phrase": "wagon wheel",
+   "source": "lvis",
+   "definition": "a wheel of a wagon",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "wall socket",
+   "phrase": "wall socket",
+   "source": "lvis",
+   "definition": "receptacle providing a place in a wiring system where current can be taken to run electrical devices",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "automatic washer",
+   "phrase": "automatic washer",
+   "source": "lvis",
+   "definition": "a home appliance for washing clothes and linens automatically",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "water faucet",
+   "phrase": "water faucet",
+   "source": "lvis",
+   "definition": "a faucet for drawing water from a pipe or cask",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "water jug",
+   "phrase": "water jug",
+   "source": "lvis",
+   "definition": "a jug that holds water",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "water gun",
+   "phrase": "water gun",
+   "source": "lvis",
+   "definition": "plaything consisting of a toy pistol that squirts water",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "water scooter",
+   "phrase": "water scooter",
+   "source": "lvis",
+   "definition": "a motorboat resembling a motor scooter (NOT A SURFBOARD OR WATER SKI)",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "water ski",
+   "phrase": "water ski",
+   "source": "lvis",
+   "definition": "broad ski for skimming over water towed by a speedboat (DO NOT MARK WATER)",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "wet suit",
+   "phrase": "wet suit",
+   "source": "lvis",
+   "definition": "a close-fitting garment made of a permeable material; worn in cold water to retain body heat",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "wind chime",
+   "phrase": "wind chime",
+   "source": "lvis",
+   "definition": "a decorative arrangement of pieces of metal or glass or pottery that hang together loosely so the wind can cause them to tinkle",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "window box",
+   "phrase": "window box",
+   "source": "lvis",
+   "definition": "a container for growing plants on a windowsill",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "wine bucket",
+   "phrase": "wine bucket",
+   "source": "lvis",
+   "definition": "a bucket of ice used to chill a bottle of wine",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "sea turtle",
+   "phrase": "sea turtle",
+   "source": "open_images",
+   "definition": "any of various large turtles with limbs modified into flippers",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "cassette deck",
+   "phrase": "cassette deck",
+   "source": "open_images",
+   "definition": "a tape deck for playing and recording cassette tapes",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "home appliance",
+   "phrase": "home appliance",
+   "source": "open_images",
+   "definition": "an appliance that does a particular job in the home",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "bicycle wheel",
+   "phrase": "bicycle wheel",
+   "source": "open_images",
+   "definition": "the wheel of a bicycle",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "brown bear",
+   "phrase": "brown bear",
+   "source": "open_images",
+   "definition": "large ferocious bear of Eurasia",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "blue jay",
+   "phrase": "blue jay",
+   "source": "open_images",
+   "definition": "common jay of eastern North America",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "office building",
+   "phrase": "office building",
+   "source": "open_images",
+   "definition": "a building containing offices where work is done",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "computer monitor",
+   "phrase": "computer monitor",
+   "source": "open_images",
+   "definition": "a device that displays signals on a computer screen",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "studio couch",
+   "phrase": "studio couch",
+   "source": "open_images",
+   "definition": "convertible consisting of an upholstered couch that can be converted into a double bed",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "dairy product",
+   "phrase": "dairy product",
+   "source": "open_images",
+   "definition": "milk and butter and cheese",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "winter melon",
+   "phrase": "winter melon",
+   "source": "open_images",
+   "definition": "the fruit of the winter melon vine",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "harbor seal",
+   "phrase": "harbor seal",
+   "source": "open_images",
+   "definition": "small spotted seal of coastal waters of the northern hemisphere",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "human body",
+   "phrase": "human body",
+   "source": "open_images",
+   "definition": "alternative names for the body of a human being",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "plumbing fixture",
+   "phrase": "plumbing fixture",
+   "source": "open_images",
+   "definition": "a fixture for the distribution and use of water in a building",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "personal care",
+   "phrase": "personal care",
+   "source": "open_images",
+   "definition": "care for someone who is disabled or is otherwise unable to care for themselves",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "tree house",
+   "phrase": "tree house",
+   "source": "open_images",
+   "definition": "a playhouse built in the branches of a tree",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "gas stove",
+   "phrase": "gas stove",
+   "source": "open_images",
+   "definition": "a range with gas rings and an oven for cooking with gas",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "face powder",
+   "phrase": "face powder",
+   "source": "open_images",
+   "definition": "cosmetic powder for the face",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "window blind",
+   "phrase": "window blind",
+   "source": "open_images",
+   "definition": "a blind for privacy or to keep out light",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "human foot",
+   "phrase": "human foot",
+   "source": "open_images",
+   "definition": "the part of the leg of a human being below the ankle joint",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "kitchen utensil",
+   "phrase": "kitchen utensil",
+   "source": "open_images",
+   "definition": "a utensil used in preparing food",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "human head",
+   "phrase": "human head",
+   "source": "open_images",
+   "definition": "the head of a human being",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "hair spray",
+   "phrase": "hair spray",
+   "source": "open_images",
+   "definition": "toiletry consisting of a commercial preparation that is sprayed on the hair to hold it in place",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "sports equipment",
+   "phrase": "sports equipment",
+   "source": "open_images",
+   "definition": "equipment needed to participate in a particular sport",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "red panda",
+   "phrase": "red panda",
+   "source": "open_images",
+   "definition": "reddish-brown Old World raccoon-like carnivore",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "submarine sandwich",
+   "phrase": "submarine sandwich",
+   "source": "open_images",
+   "definition": "a large sandwich made of a long crusty roll split lengthwise and filled with meats and cheese (and tomato and onion and lettuce and condiments)",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "picture frame",
+   "phrase": "picture frame",
+   "source": "open_images",
+   "definition": "a framework in which a picture is mounted",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "bowling equipment",
+   "phrase": "bowling equipment",
+   "source": "open_images",
+   "definition": "equipment used in bowling",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "auto part",
+   "phrase": "auto part",
+   "source": "open_images",
+   "definition": "a component of an automobile",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "convenience store",
+   "phrase": "convenience store",
+   "source": "open_images",
+   "definition": "a store selling a limited variety of food and pharmaceutical items",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "human face",
+   "phrase": "human face",
+   "source": "open_images",
+   "definition": "the front of the human head from the forehead to the chin and ear to ear",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "common sunflower",
+   "phrase": "common sunflower",
+   "source": "open_images",
+   "definition": "annual sunflower grown for silage and for its seeds which are a source of oil",
+   "part": "b",
+   "one_hand_object": true
+  },
+  {
+   "name": "sea lion",
+   "phrase": "sea lion",
+   "source": "open_images",
+   "definition": "any of several large eared seals of the northern Pacific related to fur seals but lacking their valuable coat",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "pressure cooker",
+   "phrase": "pressure cooker",
+   "source": "open_images",
+   "definition": "autoclave for cooking at temperatures above the boiling point of water",
+   "part": "b",
+   "one_hand_object": false
+  },
+  {
+   "name": "kitchen appliance",
+   "phrase": "kitchen appliance",
+   "source": "open_images",
+   "definition": "a home appliance used in preparing food",
+   "part": "b",
+   "one_hand_object": false
+  }
+ ]
+}

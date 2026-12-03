@@ -12,10 +12,9 @@ Before a real launch (each point is from the Halo doc, or is marked as not check
   Enterprise plan with compute billing on. It costs money: run `hf jobs hardware` for the h200 price and ask the
   participant first.
 - Needs a PRIVATE bucket for the model cache and the result: `hf buckets create halo-runs --private`.
-- The checkout is passed with `-v <staged folder>:/checkout:ro`; the doc says `hf jobs run` uploads such a folder to
-  a bucket. NOT CHECKED: whether that upload bucket is private. The staged folder holds the project code and the
-  dev data, which are private until submission day, so check that before the first real launch. The frozen test
-  set and the results folder are never staged.
+- The checkout is passed with `-v <staged folder>:/checkout:ro`. The Hugging Face docs say such a folder is synced
+  to the account's private jobs-artifacts bucket (the participant's reading, 2026-12-02). The frozen test set and
+  the results folder are never staged. Keep the project idea out of the job name.
 - The base model is gated: the job gets HF_TOKEN as a secret, and the same token reads a private adapter repo.
 - The job runs the Halo image's Python; the eval command uses none of Halo's training code.
 """

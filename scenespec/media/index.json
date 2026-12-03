@@ -1,0 +1,187 @@
+{
+ "rule": "see scenespec/analysis/media.py",
+ "pictures": [
+  {
+   "file": "pictures/01_seen_object_dev_v0_0144.png",
+   "id": "dev_v0_0144",
+   "group": "seen_object",
+   "text": "put the marker inside the bowl",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": false,
+   "base_reason": "stage2:object_fits_target"
+  },
+  {
+   "file": "pictures/02_seen_object_dev_v0_0150.png",
+   "id": "dev_v0_0150",
+   "group": "seen_object",
+   "text": "place the black marker inside the coffee cup",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": false,
+   "base_reason": "stage2:object_fits_target"
+  },
+  {
+   "file": "pictures/03_seen_object_dev_v0_0174.png",
+   "id": "dev_v0_0174",
+   "group": "seen_object",
+   "text": "take the yellow building block from the counter and put it in the bowl",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": true,
+   "base_reason": ""
+  },
+  {
+   "file": "pictures/04_seen_object_dev_v0_0164.png",
+   "id": "dev_v0_0164",
+   "group": "seen_object",
+   "text": "put the red marker in the clear bowl on the right",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": false,
+   "base_reason": "stage2:object_fits_target"
+  },
+  {
+   "file": "pictures/05_unseen_object_dev_v0_0057.png",
+   "id": "dev_v0_0057",
+   "group": "unseen_object",
+   "text": "put the spectacle case in the box",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": false,
+   "base_reason": "stage2:not_in_goal_at_start"
+  },
+  {
+   "file": "pictures/06_unseen_object_dev_v0_0009.png",
+   "id": "dev_v0_0009",
+   "group": "unseen_object",
+   "text": "put a plush toy in the black pot",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": false,
+   "base_reason": "stage2:not_in_goal_at_start,object_size_plausible"
+  },
+  {
+   "file": "pictures/07_unseen_object_dev_v0_0022.png",
+   "id": "dev_v0_0022",
+   "group": "unseen_object",
+   "text": "put the salt cellar in the red cup",
+   "v3_passed": false,
+   "v3_stage4": null,
+   "base_passed": false,
+   "base_reason": "stage2:object_fits_target"
+  },
+  {
+   "file": "pictures/08_unseen_object_dev_v0_0021.png",
+   "id": "dev_v0_0021",
+   "group": "unseen_object",
+   "text": "pick up the black remote and put it on the gray oven mat",
+   "v3_passed": false,
+   "v3_stage4": null,
+   "base_passed": false,
+   "base_reason": "stage2:target_size_plausible"
+  },
+  {
+   "file": "pictures/09_unseen_pair_dev_v0_0129.png",
+   "id": "dev_v0_0129",
+   "group": "unseen_pair",
+   "text": "pick up the black pen and put it in the bowl",
+   "v3_passed": true,
+   "v3_stage4": null,
+   "base_passed": false,
+   "base_reason": "stage2:object_fits_target"
+  },
+  {
+   "file": "pictures/10_unseen_pair_dev_v0_0098.png",
+   "id": "dev_v0_0098",
+   "group": "unseen_pair",
+   "text": "put the wooden spoon on the pink plate",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": false,
+   "base_reason": "stage2:not_in_goal_at_start"
+  },
+  {
+   "file": "pictures/11_unseen_pair_dev_v0_0087.png",
+   "id": "dev_v0_0087",
+   "group": "unseen_pair",
+   "text": "pick up the seal tape and put it on the plate",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": true,
+   "base_reason": ""
+  },
+  {
+   "file": "pictures/12_unseen_pair_dev_v0_0116.png",
+   "id": "dev_v0_0116",
+   "group": "unseen_pair",
+   "text": "pick up a light green block and place it in the wooden tray",
+   "v3_passed": true,
+   "v3_stage4": true,
+   "base_passed": false,
+   "base_reason": "stage2:target_size_plausible"
+  }
+ ],
+ "clips": [
+  {
+   "file": "clips/seen_object_dev_v0_0144.mp4",
+   "id": "dev_v0_0144",
+   "group": "seen_object",
+   "text": "put the marker inside the bowl",
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "frames": 217
+  },
+  {
+   "file": "clips/unseen_object_dev_v0_0057.mp4",
+   "id": "dev_v0_0057",
+   "group": "unseen_object",
+   "text": "put the spectacle case in the box",
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "frames": 217
+  },
+  {
+   "file": "clips/unseen_pair_dev_v0_0098.mp4",
+   "id": "dev_v0_0098",
+   "group": "unseen_pair",
+   "text": "put the wooden spoon on the pink plate",
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "frames": 217
+  },
+  {
+   "file": "clips/seen_object_dev_v0_0150.mp4",
+   "id": "dev_v0_0150",
+   "group": "seen_object",
+   "text": "place the black marker inside the coffee cup",
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "frames": 217
+  }
+ ]
+}

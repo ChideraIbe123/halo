@@ -63,8 +63,9 @@ def plan(spec, relation):
     return np.array(positions), np.array(grip), dict(lifted=marks[5], carried=marks[6], end=marks[11])
 
 
-def run_controller(model, spec, relation):
-    """Stage 4 on a compiled model: {check name: bool} and the measurements behind them."""
+def run_controller(model, spec, relation, on_frame=None):
+    """Stage 4 on a compiled model: {check name: bool} and the measurements behind them. `on_frame(model, data)` is
+    called once per control frame, for recording a clip; it must not change the simulation."""
     profile = dict(load(), home_q=list(HOME_Q))
     positions, grip, marks = plan(spec, relation)
     # fingers down, closing across the object's width. The gripper is symmetric, so the grasp half a turn round is
@@ -96,6 +97,8 @@ def run_controller(model, spec, relation):
             gripper = float(np.clip(gripper, 0.0, GRIPPER_CLOSED))
             data.ctrl[7] = gripper
             mujoco.mj_step(model, data)
+        if on_frame is not None:
+            on_frame(model, data)
         if start_z is None:
             start_z = float(data.xpos[obj][2])
         if t in marks.values():

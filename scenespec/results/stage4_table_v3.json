@@ -1,0 +1,99 @@
+{
+ "dev|Tuned v3": {
+  "tasks": 182,
+  "judged": 160,
+  "pass_1_3": 125,
+  "completes": 125,
+  "percent": 78.1,
+  "interval95": [
+   71.1,
+   83.8
+  ],
+  "passed_1_3_but_arm_fails": 0,
+  "failed_checks": {}
+ },
+ "dev|Tuned v2": {
+  "tasks": 182,
+  "judged": 160,
+  "pass_1_3": 117,
+  "completes": 117,
+  "percent": 73.1,
+  "interval95": [
+   65.8,
+   79.4
+  ],
+  "passed_1_3_but_arm_fails": 0,
+  "failed_checks": {}
+ },
+ "dev|Few-shot (earlier examples)": {
+  "tasks": 182,
+  "judged": 160,
+  "pass_1_3": 105,
+  "completes": 105,
+  "percent": 65.6,
+  "interval95": [
+   58.0,
+   72.5
+  ],
+  "passed_1_3_but_arm_fails": 0,
+  "failed_checks": {}
+ },
+ "dev|Base Gemma": {
+  "tasks": 182,
+  "judged": 160,
+  "pass_1_3": 54,
+  "completes": 53,
+  "percent": 33.1,
+  "interval95": [
+   26.3,
+   40.7
+  ],
+  "passed_1_3_but_arm_fails": 1,
+  "failed_checks": {
+   "goal_reached": 1
+  }
+ },
+ "dev2|Tuned v3": {
+  "tasks": 75,
+  "judged": 75,
+  "pass_1_3": 50,
+  "completes": 49,
+  "percent": 65.3,
+  "interval95": [
+   54.1,
+   75.1
+  ],
+  "passed_1_3_but_arm_fails": 1,
+  "failed_checks": {
+   "object_lifted": 1,
+   "object_carried": 1,
+   "goal_reached": 1
+  }
+ },
+ "dev2|Tuned v2": {
+  "tasks": 75,
+  "judged": 75,
+  "pass_1_3": 47,
+  "completes": 47,
+  "percent": 62.7,
+  "interval95": [
+   51.4,
+   72.7
+  ],
+  "passed_1_3_but_arm_fails": 0,
+  "failed_checks": {}
+ },
+ "dev2|Few-shot (earlier examples)": {
+  "tasks": 75,
+  "judged": 75,
+  "pass_1_3": 32,
+  "completes": 32,
+  "percent": 42.7,
+  "interval95": [
+   32.1,
+   53.9
+  ],
+  "passed_1_3_but_arm_fails": 0,
+  "failed_checks": {}
+ }
+}

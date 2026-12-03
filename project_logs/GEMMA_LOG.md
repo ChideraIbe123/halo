@@ -799,6 +799,34 @@ Changes against greedy, over all 257 tasks:
 - The simulation on v2 had promised 12 points on unseen objects; the real run on v3 gives 7 on that set and a
   loss on the other. No tuning was done on these numbers.
 
+### Stage 4 table: does the scripted arm complete the task? (2026-12-02, from saved answers)
+
+One try. "Judged" leaves out pen, pencil, straw and chopstick tasks, which get no stage 4 verdict (22 dev tasks;
+none in the second dev set). Base Gemma was not run on the second dev set. `scenespec/results/stage4_table_v3.json`.
+
+| Set | Method | Judged tasks | Pass stages 1 to 3 | Arm completes the task | Pass 1 to 3 but the arm fails |
+|---|---|---|---|---|---|
+| dev | Tuned v3 | 160 | 125 | 125, 78.1 [71.1, 83.8] | 0 |
+| dev | Tuned v2 | 160 | 117 | 117, 73.1 [65.8, 79.4] | 0 |
+| dev | Few-shot (earlier examples) | 160 | 105 | 105, 65.6 [58.0, 72.5] | 0 |
+| dev | Base Gemma | 160 | 54 | 53, 33.1 [26.3, 40.7] | 1 |
+| dev2 | Tuned v3 | 75 | 50 | 49, 65.3 [54.1, 75.1] | 1 |
+| dev2 | Tuned v2 | 75 | 47 | 47, 62.7 [51.4, 72.7] | 0 |
+| dev2 | Few-shot (earlier examples) | 75 | 32 | 32, 42.7 [32.1, 53.9] | 0 |
+
+- Stage 4 adds almost nothing as a filter: of the answers that pass stages 1 to 3, the arm fails on 1 for base
+  Gemma (the object misses the goal) and 1 for v3 on the second dev set (the object is not lifted).
+- So the stage 4 rate equals the stage 1 to 3 rate on the judged tasks, give or take one task.
+
+### Pictures and clips (2026-12-02, made on the Mac)
+
+- `scenespec/media/pictures/`: 12 dev tasks, v3's compiled scene beside base Gemma's, with each answer's verdict.
+  Fixed rule: tasks in order of the SHA-256 of "media_v0:<task id>", the first 4 of each bucket for which both
+  answers are valid specs. Script `scenespec/analysis/media.py`; list in `scenespec/media/index.json`.
+- `scenespec/media/clips/`: 4 clips of about 11 seconds of the scripted arm completing the task in v3's scene:
+  marker into a bowl, spectacle case into a box, wooden spoon onto a plate, marker into a coffee cup. All four
+  pass every stage 4 check in the recorded run.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

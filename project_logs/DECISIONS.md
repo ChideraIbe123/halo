@@ -649,3 +649,17 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - For tomorrow, once the credit lands, not launched: the same sample, filter and pick on the few-shot prompt, so
   the comparison is fair. Estimated cost: the few-shot prompt runs at batch 4 and took 949 s of generation for
   182 tasks with 6 answers, so 257 tasks need about 1,400 s, about 2.80 to 3.20 dollars.
+
+## 2026-12-02. End-game rules
+
+- The pick among sampled answers is not the method. v3 with one greedy answer stays the method and the eval
+  command's default stays as it is. The few-shot sample, filter and pick run is skipped.
+- The final model is chosen on the two dev sets pooled: 257 tasks, one try, stages 1 to 3. On a tie, the simpler
+  method wins.
+- The test set is scored once, at the end, for: base Gemma, both few-shot prompts, tuned v2, the final model, the
+  teacher, the lookup, and the lookup hybrids.
+- The headline is the headline tasks (no low-confidence reference). The unseen-object bucket is reported with
+  and without reviewer_only names.
+- No reference changes from here on, except by the published-evidence rule.
+- Hugging Face Jobs is cleared for use under the rules in `project_logs/HUGGINGFACE_LOG.md`. Modal is left alone
+  for now.

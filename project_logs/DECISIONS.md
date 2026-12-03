@@ -835,3 +835,27 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   Nothing is adopted. The two v5 seeds differ by 11 tasks on the first dev set and 7 on the second, so no
   difference between tuned versions seen so far is outside one run's noise.
 - Still in force: the test set is unscored; no change to the dev, dev2 or test references; origin only.
+
+## 2026-12-03, morning. v6 not adopted; seed noise; v3u is the tuned-alone model; wrapper rule restated
+
+- Participant: v6a and v6b are not adopted. Both adapters are kept; v6b is used as a voter in the test below.
+- Participant: seed noise, for the record. Two runs of the v5 recipe (seeds 0 and 1) differ by 11 tasks on the
+  first dev set (150 and 139 of 182), 7 on the second (48 and 55 of 75) and 4 on the pooled 257 (198 and 194). No
+  gap between tuned versions seen so far is outside chance.
+- Participant: v3u, v5 and the second v5 seed are tied. By the tie rule the simpler one stays: **v3u is the
+  tuned-alone model.**
+- Participant: the three differences of the v6 generation run (5 example tasks left out, no saved few-shot
+  answers reused, batch 8 and temperature 0.7) are accepted.
+- **Wrapper adoption rule, restated today because one seed moves the second dev set by 7 tasks. Logged before
+  any wrapper below was scored.** A wrapper becomes the method if it (1) beats v3u on the first dev set's unseen
+  objects, (2) is not below v3u on the second dev set, and (3) is ahead of v3u on the pooled 257 by 8 tasks or
+  more. This replaces the earlier rule (beat the model on all three). When the participant wrote it they had
+  seen object-size-in-range counts for the three-way vote on the 157 unseen tasks (their count: few-shot 133,
+  v3u 118, v6b 125, median of the three 138) and no pass counts.
+- Test to run, offline, saved answers only, no GPU and no paid call: a three-way vote on the object size
+  (few-shot prompt, v3u, v6b; per-extent median of the sorted sizes; geometric mean of two when one does not
+  parse; the single one when only one parses), put into an answer largest extent to that answer's largest axis.
+  A: v3u's answer with the voted size. B: A, then a check that uses no size reference (stage 1, stage 2 without
+  the two size-plausibility checks, stage 3); on failure v6b's answer with the voted size, then the few-shot
+  answer with the voted size, first that passes, else the plain v3u answer. C: B, voting only when the object
+  name is not a training name. D: B with v5 in place of v3u.

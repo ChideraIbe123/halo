@@ -111,20 +111,22 @@ What the tables say:
 - **The size-tolerance question.** At a tolerance of 15 percent v2 gains 22 points on unseen objects and v3
   gains 5. The official tolerance stays zero.
 
-## Selecting among sampled answers
+## Inference wrappers that were tested and not adopted
 
-The model writes one greedy and five sampled answers. Answers that fail the checks needing no reference size are
-dropped, and the remaining answer whose object size is closest to a size guess from the base model is kept. The
-guess uses no reference size. Tuned v3, dev numbers:
+None of these uses a reference size at inference. The rule for adopting one was fixed first: it had to beat v3
+on the first dev set's unseen objects, on the second dev set, and on all 257 dev tasks. None did.
 
-| Pick | Dev set, all | Dev set, unseen object | Second dev set | Pooled 26 unseen names |
-|---|---|---|---|---|
-| Greedy | 76.9 | 61.0 | 66.7 | 63.7 |
-| Drop failing answers only | 78.0 | 62.2 | 68.0 | 65.0 |
-| Closest to the size guess | 81.9 | 68.3 | 62.7 | 65.6 |
-| Any of the six passes (ceiling) | 85.7 | 74.4 | 72.0 | 73.2 |
+| Variant | Dev set, unseen object | Second dev set | All 257 dev tasks |
+|---|---|---|---|
+| Tuned v3, one greedy answer | 61.0 | 66.7 | 190 |
+| Pick among six sampled answers by closeness to a size guess from the base model | 68.3 | 62.7 | 196 |
+| Few-shot prompt's object size put into v3's scene, for names not in training | 82.9 | 58.7 | 202 |
+| Median of v3's size, the few-shot size and the base model's guess, put into v3's scene | 86.6 | 66.7 | 211 |
+| Adapter at 0.75 strength | 63.4 | 70.7 | 186 |
 
-The pick helps on the first dev set and hurts on the second. It is not part of the method.
+The median version helps a great deal on the first dev set and ties on the second. Lowering the adapter's strength
+helps on unseen names and costs more on the rest. The tuned model and the prompt are right about different
+objects' sizes, and no fixed rule we tried picks the right one on both sets.
 
 ## Test results
 

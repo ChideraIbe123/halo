@@ -683,3 +683,10 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - If strength 0.75 wins, the released adapter would be v3 with its LoRA update scaled by 0.75, saved as an
   adapter, so the method stays one pass. A saved, scaled adapter must reproduce the strength 0.75 answers.
 - One last free test is allowed, the median splice. After it, no more inference variants.
+
+## 2026-12-02, late. Outcome of the inference variants
+
+- By the adoption rule, no variant is a candidate. Median splice: beats v3 on the first dev set's unseen objects and
+  on the pooled 257, ties on the second dev set. Strength 0.75: beats v3 on both unseen sets, loses on the pooled
+  257. Splice B and hint splice lose on the second dev set. Consensus and the hint pick lose on the second dev set.
+- v3 as trained, one greedy answer, stays the method. No more inference variants.

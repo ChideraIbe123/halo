@@ -935,6 +935,75 @@ Against v3 greedy, all 257 tasks:
 - Strength 0.5 goes too far: sizes improve again (83.4) but the other checks fall to 70.7 and 5 tasks are lost.
 - Strength was measured on unseen tasks only. Its effect on seen objects and unseen pairs is not measured.
 
+### Last inference variants (2026-12-02, late): median splice, hint splice, strength 0.75 on all 257
+
+Adoption rule, written before these tests: a wrapper or strength setting is a candidate only if it beats v3 on the
+unseen objects of the first dev set, on the second dev set, and on the pooled 257 tasks. Passes, percent, intervals.
+
+**Median splice and hint splice, CPU only** (`scenespec/analysis/median_splice.py`, `scenespec/results/median_splice_v3.json`).
+For names not in training: the per-extent median of v3's size, the few-shot size and the context hint, spliced
+into v3's scene; fallback to v3 if a reference-free check fails or an estimate is missing.
+
+| Variant | Dev, all | Seen object | Unseen object | Unseen pair | Second dev, all | Second dev without reviewer_only | Pooled unseen (157) | Size in range | Other checks pass | Stage 4 dev / second dev |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v3 greedy | 140, 76.9 [70.3, 82.4] | 34, 85.0 | 50, 61.0 [50.2, 70.8] | 56, 93.3 | 50, 66.7 [55.4, 76.3] | 61.8 | 100, 63.7 [55.9, 70.8] | 72.6 | 87.9 | 78.1 / 65.3 |
+| Median splice | 161, 88.5 [83.0, 92.3] | 34, 85.0 | 71, 86.6 [77.6, 92.3] | 56, 93.3 | 50, 66.7 [55.4, 76.3] | 61.8 | 121, 77.1 [69.9, 83.0] | 87.9 | 86.6 | 87.5 / 65.3 |
+| Hint splice | 151, 83.0 [76.8, 87.7] | 34, 85.0 | 61, 74.4 [64.0, 82.6] | 56, 93.3 | 44, 58.7 [47.4, 69.1] | 63.6 | 105, 66.9 [59.2, 73.8] | 75.8 | 87.3 | 81.9 / 54.7 |
+
+- Median splice: 107 answers differ, 25 help, 4 hurt. Helped: fork 7, chopstick 6, cellar 4, toothbrush 4, soap 2, toy 1, crayon 1. Hurt: cutter 2, strawberry 1, zucchini 1.
+- Hint splice: 130 answers differ, 28 help, 23 hurt. Helped: fork 7, chopstick 5, toothbrush 4, battery 3, cellar 2, crayon 2, soap 2, toy 1, remote 1, eggplant 1. Hurt: toothpaste 5, carrot 4, lighter 4, toy 2, lemon 2, milk 2, strawberry 1, cutter 1, syringe 1, zucchini 1.
+- Notes: 3 tasks had a missing estimate; 14 median splices and 23 hint splices failed a reference-free check and kept v3's answer.
+- Median splice against the rule: first dev set unseen objects 71 against 50, yes; second dev set 50 against 50,
+  a tie, so no; pooled 257: 211 against 190, yes. It does not meet the rule. It is the only variant that never
+  loses a set: +21 tasks on the first dev set and level on the second (3 helped, 3 hurt there).
+- Hint splice loses 6 tasks on the second dev set and does not meet the rule.
+
+**Strength 0.75 on all 257 tasks** (unseen tasks from the earlier job, the 100 seen-object and unseen-pair tasks
+from job `infer-c`; `scenespec/results/strength075_v3.json`):
+
+| Variant | Dev, all | Seen object | Unseen object | Unseen pair | Second dev, all | Second dev without reviewer_only | Pooled unseen (157) | Size in range | Other checks pass | Stage 4 dev / second dev |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v3 as trained | 140, 76.9 [70.3, 82.4] | 34, 85.0 | 50, 61.0 [50.2, 70.8] | 56, 93.3 | 50, 66.7 [55.4, 76.3] | 61.8 | 100, 63.7 [55.9, 70.8] | 72.6 | 87.9 | 78.1 / 65.3 |
+| v3 at strength 0.75 | 133, 73.1 [66.2, 79.0] | 33, 82.5 | 52, 63.4 [52.6, 73.0] | 48, 80.0 | 53, 70.7 [59.6, 79.8] | 67.3 | 105, 66.9 [59.2, 73.8] | 78.3 | 84.1 | 75.0 / 70.7 |
+
+- 212 answers differ, 15 help, 19 hurt. Helped: chopstick 3, cellar 3, bottle 2, crayon 2, soap 2, toy 1, fork 1, spatula 1. Hurt: spoon 5, pencil 4, fork 3, remote 3, tape 1, spatula 1, pen 1, zucchini 1.
+- Pooled 257: 186 against 190. Strength 0.75 gains on unseen objects in both sets (52 against 50, 53 against 50)
+  and loses 8 unseen-pair tasks and 1 seen-object task, mostly spoon and pencil. It does not meet the rule.
+- A saved adapter with `lora_alpha` multiplied by 0.75 gives answers identical to the run-time strength 0.75 on
+  all 40 tasks checked, so a scaled adapter could be released as a one-pass method if it had won.
+
+**Outcome: v3 as trained stays. No more inference variants.**
+
+### Where each source gets the object size right: second dev set, by name (2026-12-02)
+
+Tasks of 5 whose object size is inside its range: what v3 wrote, what the few-shot prompt wrote, and the base
+model's context hint. From saved answers.
+
+| Name | Evidence of the range | v3 | Few-shot | Hint | Hint example |
+|---|---|---|---|---|---|
+| avocado | sources | 3 | 4 | 5 | about 7 x 5 x 5 cm |
+| battery | one_source | 1 | 1 | 4 | about 6.5 x 1.7 x 1.7 cm |
+| crayon | sources | 2 | 2 | 5 | about 9 x 0.8 x 0.8 cm |
+| cutter | sources | 4 | 4 | 0 | about 8 x 7 x 1 cm |
+| eggplant | sources | 5 | 5 | 5 | about 15 x 5 x 5 cm |
+| eraser | sources | 5 | 5 | 5 | about 5 x 2 x 1 cm |
+| lighter | reviewer_only | 5 | 0 | 0 | about 8 x 2 x 1 cm |
+| marshmallow | sources | 4 | 5 | 5 | about 3 x 3 x 3 cm |
+| microphone | reviewer_only | 4 | 4 | 5 | about 15 x 4 x 4 cm |
+| milk | reviewer_only | 5 | 4 | 1 | about 10 x 6 x 15 cm |
+| soap | sources | 3 | 5 | 5 | about 9 x 6 x 3 cm |
+| syringe | reviewer_only | 5 | 5 | 4 | about 10 x 1 x 1 cm |
+| teabag | sources | 5 | 5 | 5 | about 6 x 5 x 1 cm |
+| toothpaste | one_source | 5 | 5 | 0 | about 15 x 3 x 3 cm |
+| zucchini | sources | 5 | 4 | 4 | about 5 x 5 x 2 cm |
+| **All 75** | | **61** | **58** | **53** | |
+
+- On this set v3 writes the size inside the range slightly more often than the prompt and the hint (61, 58, 53 of 75).
+- Each source has names only it gets right: v3 alone on lighter; the hint alone on battery and crayon; the hint
+  alone wrong on cutter and toothpaste. The few-shot prompt never wins a name alone here.
+- On the first dev set the picture is the reverse (v3 44 of 82, few-shot 68, hint 63): v3's misses there are
+  fork, chopstick, toothbrush and cellar, which the other two get right.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

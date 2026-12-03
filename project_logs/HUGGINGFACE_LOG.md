@@ -7,7 +7,7 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 | Jobs | GPU hours | Dollars spent |
 |---|---|---|
-| 3 | 0.36 H200 (1,314 s) | about 1.83 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
+| 4 | 0.45 H200 (1,610 s) | about 2.24 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
 
 ## Rules for this platform
 
@@ -59,3 +59,15 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - Cost: not read. Estimate: 0.92 and 0.84 dollars, 1.76 together (running seconds at 5.00 dollars an hour).
 - Problems: none. Scheduling took 7 s; the 51.6 GB of weights downloaded at about 3 GB a second.
 - Results: `scenespec/results/hf/`. Scores in GEMMA_LOG.md.
+
+### 2026-12-02, 18:54 to 19:00 CST. `infer-c`: strength 0.75 on the other 100 dev tasks, and the saved-adapter check
+
+- Started by: Claude Code, on the participant's go (cap 0.50 dollars). Estimate: 0.30 dollars; I launched it
+  before stating the estimate and stated it straight after.
+- Job `6b10bdd7219d723235d56a92`, flavor `h200`, timeout 6 minutes so it could not pass the cap. Same image, secret,
+  staging and bucket as the earlier jobs.
+- Two steps in one job: (1) tuned v3 at run-time strength 0.75 on the 100 seen-object and unseen-pair dev tasks,
+  generation 147.9 s; (2) a copy of the adapter saved with `lora_alpha` multiplied by 0.75
+  (`adapters/v3_scale075` in the private bucket), loaded from disk and run on the first 40 unseen tasks, 57.9 s.
+- Running 296 s. Cost: not read. Estimate: about 0.41 dollars.
+- Result: the saved adapter's 40 answers are identical to the run-time strength 0.75 answers. Scores in GEMMA_LOG.md.

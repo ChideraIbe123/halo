@@ -1437,3 +1437,26 @@ None yet.
   one scene written by hand (a marker stood in a mug).
 - `sft_v1` (1,610 rows, trains `gemma-sft-v1`): `openai: gpt-6.2-sol` alone, no size hints.
 - The 200-task sample of 2026-12-01 (`sft_smoke_v0`, `sft_smoke_v1`), same model, used only for the smoke test.
+
+## 2026-12-03, morning. Offline three-way size vote on saved answers (no GPU, no paid call)
+
+`python -m scenespec.analysis.size_vote --out scenespec/results/size_vote_v0.json`, local CPU, about 4 minutes.
+Saved greedy answers only: few-shot from the 65.9 run and the dev2 few-shot run, v3u from `hf/d_dev.json`, v6b from
+`hf/m_dev.json`, v5 from `hf/i_dev.json`. Real checker, stages 1 to 3, tolerance 0, references
+`sizes_v3_names_reviewed.json`. No reference size is used to build any version. Rules and the adoption rule were
+logged in DECISIONS.md (commit b74347cb) before this ran. All three voters had a readable size on all 257 tasks.
+
+| Version | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | 157 unseen: other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| A: v3u with voted size | 151 | 30 | 66 | 55 | 49 | 200 | 136 | 132 |
+| B: A, check, chain | 159 | 33 | 69 | 57 | 52 | 211 | 135 | 139 |
+| C: B on non-training names only | 162 | 36 | 69 | 57 | 52 | 214 | 135 | 139 |
+| D: B with v5 as main | 161 | 34 | 70 | 57 | 52 | 213 | 135 | 140 |
+| v5 | 150 | 36 | 57 | 57 | 48 | 198 | 116 | 141 |
+
+Counts are tasks passed, of 182 / 40 / 82 / 60 / 75 / 257. Chain in B: voted size in v3u's answer 231 tasks, in
+v6b's 8, in the few-shot answer 8, plain v3u 10. C: 100 tasks have a training name and keep plain v3u; 139 / 4 / 6
+/ 8 for the rest. Against v3u, B helps 20 tasks and hurts 5; 12 of the 20 are two names (cellar 8, toothbrush 4).
+Adoption rule: A fails (second dev 49 against 51, pooled +4). B (+15), C (+18) and D (+17) meet it; on the second
+dev set each is ahead by one task, which is inside one seed's noise. Nothing is adopted; the participant decides.

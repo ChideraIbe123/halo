@@ -859,3 +859,6 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   the two size-plausibility checks, stage 3); on failure v6b's answer with the voted size, then the few-shot
   answer with the voted size, first that passes, else the plain v3u answer. C: B, voting only when the object
   name is not a training name. D: B with v5 in place of v3u.
+- Outcome of the vote test (GEMMA_LOG.md, `results/size_vote_v0.json`): pooled 257 is v3u 196, A 200, B 211,
+  C 214, D 213. A does not meet the rule; B, C and D do. Second dev set: v3u 51, B, C and D 52. Not adopted yet:
+  the participant decides. An eval command that runs it would need a live GPU check, which has not been run.

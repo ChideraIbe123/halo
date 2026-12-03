@@ -7,7 +7,7 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 | Jobs | GPU hours | Dollars spent |
 |---|---|---|
-| 6 | 1.09 H200 (3,917 s) | about 5.45 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
+| 8 | 2.04 H200 (7,361 s) | about 10.22 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
 
 ## Rules for this platform
 
@@ -101,3 +101,14 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - The create command failed and the upload created both repos public. They were public for about 15 seconds
   (01:59:59 to about 02:00:12 UTC, 2026-12-03) before being set private. Verified after: `private: true`, 401
   without a token, 0 downloads. Details in DECISIONS.md.
+
+### 2026-12-02, 20:10 to 20:45 CST. `infer-f1` and `infer-f2`: estimates for the pooled names (one h200 each)
+
+- Started by: Claude Code, on the participant's go (cap 12.00 dollars for this step). Estimate before: 3.20 and 2.10 dollars.
+- 1,116 tasks: three swapped sentences for each of the 372 pooled names. Same image, secret, staging and bucket.
+- `infer-f1`, job `6b10ceea219d723235d589e2`, timeout 50 minutes: base Gemma with the earlier-examples few-shot
+  prompt, one greedy answer, batch 4. Running 2,099 s (generation 2,042.6 s).
+- `infer-f2`, job `6b10ceea219d723235d589e4`, timeout 35 minutes: the context hint from base Gemma (generation
+  79.4 s), then v3u read from the private bucket, one greedy answer (1,176.7 s). Running 1,345 s.
+- Cost: not read. Estimate: 2.92 and 1.87 dollars, 4.78 together.
+- Results: `scenespec/results/hf/f_fewshot.json`, `f_hint.json`, `f_v3u.json`.

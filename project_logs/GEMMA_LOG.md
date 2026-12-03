@@ -1077,6 +1077,40 @@ One greedy answer on the 257 dev tasks. This is the first Halo training run on H
 - Stage 4: 78.8 on the dev set and 68.0 on the second (v3: 78.1 and 65.3).
 - Adapter: `adapters/run-d` in the private bucket `Chidera123/runs-private`. Not yet backed up to a Hub repo.
 
+### Labeling rule chosen on the training names (2026-12-02, night)
+
+One task for each of the 146 training names; estimates from the teacher, the few-shot prompt (earlier examples),
+the context hint and tuned v2. `scenespec/results/labeler_rule_choice_v0.json`.
+
+| Rule | All 146 names: labeled | inside the range | 107 new names (v2 never trained on them): labeled | inside the range |
+|---|---|---|---|---|
+| Median of the four | 146 (100%) | 129 (88.4%) | 107 (100%) | 91 (85.0%) |
+| 3 of 4 within 25% | 54 (37.0%) | 53 (98.1%) | 31 (29.0%) | 31 (100%) |
+| 3 of 4 within 50% | 103 (70.5%) | 97 (94.2%) | 75 (70.1%) | 69 (92.0%) |
+
+Single estimates inside the range, all 146 names: teacher 89.7, tuned v2 87.5, few-shot 82.1, hint 69.2 percent.
+On the 107 new names: teacher 91.6, v2 82.9, few-shot 78.3, hint 65.4.
+
+- Chosen by the participant's criterion (at least 70 percent of names labeled, then the highest share inside):
+  3 of 4 within 50 percent. Frozen in DECISIONS.md before it was applied to the pool.
+- A caution: on the new names the teacher alone (91.6) is as accurate as the chosen rule (92.0), and it labels
+  every name. The teacher's answers also produced many of the training rows these ranges were reviewed against,
+  so its rate here may flatter it; on the 26 unseen names it was 82.7 against 94.1 for the rule.
+
+### Auto-labels for the trimmed pool (2026-12-02, night): 191 of 372 names
+
+Three swapped sentences per name (1,116 tasks), four estimates each: teacher (one answer), few-shot prompt, context
+hint, and v3u's own answer. Per name, each source's estimate is the median over its three sentences; then the frozen
+rule. `scenespec/data/sizes_auto_v5.json` (ranges, marked auto_label), `sizes_auto_v5_estimates.json` (all four
+estimates for every name), `sizes_auto_v5_sample50.csv` (50 random labels for a check by hand).
+
+- 191 of 372 names get a label (51.3 percent). Among THINGS concepts 68 of 119; among the others 123 of 253.
+- How many of the four sources agree within 50 percent, per name: all four 62; three 129; two 150; none 31.
+- By source of the name: WordNet 151 of 294, DROID 14 of 39, THINGS 13 of 19, LVIS 11 of 16, Open Images 2 of 4.
+- The rule labels fewer pooled names (51 percent) than training names (70 percent): the pool's words are rarer
+  and more often ambiguous, and the sources disagree more.
+- Not checked by a person. The sample of 50 is for the participant to check before any row is made.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

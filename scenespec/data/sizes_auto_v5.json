@@ -1,0 +1,4592 @@
+{
+ "name": "sizes_auto_v5",
+ "units": "metres",
+ "rule": "at least 3 of 4 estimates agree within 50 percent on every sorted extent; label = per-extent median of the agreeing group; range = label plus or minus 25 percent",
+ "provenance": "Auto-labeled from model estimates. NOT reviewed by a person and NOT a reference for scoring.",
+ "objects": {
+  "aerosol": {
+   "rule": "supported",
+   "low": [
+    0.03563,
+    0.03563,
+    0.1125
+   ],
+   "high": [
+    0.05937,
+    0.05937,
+    0.1875
+   ],
+   "label": [
+    0.0475,
+    0.0475,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "aerosol",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "anchovy": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.0135,
+    0.075
+   ],
+   "high": [
+    0.015,
+    0.0225,
+    0.125
+   ],
+   "label": [
+    0.012,
+    0.018,
+    0.1
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "anchovy",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "anjou": {
+   "rule": "supported",
+   "low": [
+    0.0525,
+    0.0525,
+    0.06
+   ],
+   "high": [
+    0.0875,
+    0.0875,
+    0.1
+   ],
+   "label": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "anjou",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "assistant": {
+   "rule": "supported",
+   "low": [
+    0.01238,
+    0.04875,
+    0.08437
+   ],
+   "high": [
+    0.02063,
+    0.08125,
+    0.14062
+   ],
+   "label": [
+    0.0165,
+    0.065,
+    0.1125
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "personal digital assistant",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "attachment": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.02625,
+    0.045
+   ],
+   "high": [
+    0.03125,
+    0.04375,
+    0.075
+   ],
+   "label": [
+    0.025,
+    0.035,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "attachment",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "baba": {
+   "rule": "supported",
+   "low": [
+    0.03375,
+    0.0375,
+    0.04125
+   ],
+   "high": [
+    0.05625,
+    0.0625,
+    0.06875
+   ],
+   "label": [
+    0.045,
+    0.05,
+    0.055
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "baba",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "baklava": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03375,
+    0.0375
+   ],
+   "high": [
+    0.0375,
+    0.05625,
+    0.0625
+   ],
+   "label": [
+    0.03,
+    0.045,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "baklava",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "ballpoint": {
+   "rule": "supported",
+   "low": [
+    0.00825,
+    0.00825,
+    0.10688
+   ],
+   "high": [
+    0.01375,
+    0.01375,
+    0.17813
+   ],
+   "label": [
+    0.011,
+    0.011,
+    0.1425
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "ballpoint",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "balm": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.0135,
+    0.04875
+   ],
+   "high": [
+    0.0225,
+    0.0225,
+    0.08125
+   ],
+   "label": [
+    0.018,
+    0.018,
+    0.065
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "lip balm",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "bangle": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.05063,
+    0.05063
+   ],
+   "high": [
+    0.0125,
+    0.08438,
+    0.08438
+   ],
+   "label": [
+    0.01,
+    0.0675,
+    0.0675
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bangle",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "bartlett": {
+   "rule": "supported",
+   "low": [
+    0.0525,
+    0.0525,
+    0.0525
+   ],
+   "high": [
+    0.0875,
+    0.0875,
+    0.0875
+   ],
+   "label": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bartlett",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "baton": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.0225,
+    0.21
+   ],
+   "high": [
+    0.0375,
+    0.0375,
+    0.35
+   ],
+   "label": [
+    0.03,
+    0.03,
+    0.28
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "baton",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "beater": {
+   "rule": "supported",
+   "low": [
+    0.03375,
+    0.03375,
+    0.12
+   ],
+   "high": [
+    0.05625,
+    0.05625,
+    0.2
+   ],
+   "label": [
+    0.045,
+    0.045,
+    0.16
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "beater",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "beet": {
+   "rule": "supported",
+   "low": [
+    0.04125,
+    0.04425,
+    0.05138
+   ],
+   "high": [
+    0.06875,
+    0.07375,
+    0.08563
+   ],
+   "label": [
+    0.055,
+    0.059,
+    0.0685
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "beet",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "beetroot": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.04688,
+    0.05288
+   ],
+   "high": [
+    0.075,
+    0.07812,
+    0.08813
+   ],
+   "label": [
+    0.06,
+    0.0625,
+    0.0705
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "beetroot",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "berry": {
+   "rule": "supported",
+   "low": [
+    0.01125,
+    0.01162,
+    0.01238
+   ],
+   "high": [
+    0.01875,
+    0.01937,
+    0.02063
+   ],
+   "label": [
+    0.015,
+    0.0155,
+    0.0165
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "berry",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "biscuit": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.0375,
+    0.045
+   ],
+   "high": [
+    0.0125,
+    0.0625,
+    0.075
+   ],
+   "label": [
+    0.01,
+    0.05,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "biscuit",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "bleu": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03,
+    0.045
+   ],
+   "high": [
+    0.0375,
+    0.05,
+    0.075
+   ],
+   "label": [
+    0.03,
+    0.04,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bleu",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "bling": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.0225,
+    0.0225
+   ],
+   "high": [
+    0.0125,
+    0.0375,
+    0.0375
+   ],
+   "label": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bling",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "bonbon": {
+   "rule": "supported",
+   "low": [
+    0.01669,
+    0.01988,
+    0.02175
+   ],
+   "high": [
+    0.02781,
+    0.03313,
+    0.03625
+   ],
+   "label": [
+    0.02225,
+    0.0265,
+    0.029
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bonbon",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "bratwurst": {
+   "rule": "supported",
+   "low": [
+    0.02513,
+    0.02513,
+    0.1125
+   ],
+   "high": [
+    0.04188,
+    0.04188,
+    0.1875
+   ],
+   "label": [
+    0.0335,
+    0.0335,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bratwurst",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "bream": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0525,
+    0.1875
+   ],
+   "high": [
+    0.0625,
+    0.0875,
+    0.3125
+   ],
+   "label": [
+    0.05,
+    0.07,
+    0.25
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bream",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "breathalyzer": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03375,
+    0.07875
+   ],
+   "high": [
+    0.0375,
+    0.05625,
+    0.13125
+   ],
+   "label": [
+    0.03,
+    0.045,
+    0.105
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "breathalyzer",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "briar": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.03375,
+    0.09
+   ],
+   "high": [
+    0.04375,
+    0.05625,
+    0.15
+   ],
+   "label": [
+    0.035,
+    0.045,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "briar",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "brioche": {
+   "rule": "supported",
+   "low": [
+    0.04312,
+    0.06187,
+    0.075
+   ],
+   "high": [
+    0.07187,
+    0.10313,
+    0.125
+   ],
+   "label": [
+    0.0575,
+    0.0825,
+    0.1
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "brioche",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "brooch": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.02625,
+    0.036
+   ],
+   "high": [
+    0.0125,
+    0.04375,
+    0.06
+   ],
+   "label": [
+    0.01,
+    0.035,
+    0.048
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "brooch",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "bugle": {
+   "rule": "supported",
+   "low": [
+    0.0525,
+    0.0525,
+    0.1875
+   ],
+   "high": [
+    0.0875,
+    0.0875,
+    0.3125
+   ],
+   "label": [
+    0.07,
+    0.07,
+    0.25
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bugle",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "bumper": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.0375,
+    0.09
+   ],
+   "high": [
+    0.05,
+    0.0625,
+    0.15
+   ],
+   "label": [
+    0.04,
+    0.05,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "bumper",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "butterscotch": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "label": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "butterscotch",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "caramel": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.02063,
+    0.0225
+   ],
+   "high": [
+    0.02375,
+    0.03438,
+    0.0375
+   ],
+   "label": [
+    0.019,
+    0.0275,
+    0.03
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "caramel",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "catfish": {
+   "rule": "supported",
+   "low": [
+    0.03375,
+    0.04125,
+    0.1875
+   ],
+   "high": [
+    0.05625,
+    0.06875,
+    0.3125
+   ],
+   "label": [
+    0.045,
+    0.055,
+    0.25
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "catfish",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "cellphone": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.054,
+    0.1125
+   ],
+   "high": [
+    0.01,
+    0.09,
+    0.1875
+   ],
+   "label": [
+    0.008,
+    0.072,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "cellphone",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "chalk": {
+   "rule": "supported",
+   "low": [
+    0.00938,
+    0.00938,
+    0.06
+   ],
+   "high": [
+    0.01562,
+    0.01562,
+    0.1
+   ],
+   "label": [
+    0.0125,
+    0.0125,
+    0.08
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "chalk",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "cheddar": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.03,
+    0.0375
+   ],
+   "high": [
+    0.03125,
+    0.05,
+    0.0625
+   ],
+   "label": [
+    0.025,
+    0.04,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "cheddar",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "chili": {
+   "rule": "supported",
+   "low": [
+    0.01575,
+    0.01763,
+    0.0675
+   ],
+   "high": [
+    0.02625,
+    0.02937,
+    0.1125
+   ],
+   "label": [
+    0.021,
+    0.0235,
+    0.09
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "chili",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "chisel": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.15
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.25
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.2
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "chisel",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "chorizo": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.12
+   ],
+   "high": [
+    0.05,
+    0.05,
+    0.2
+   ],
+   "label": [
+    0.04,
+    0.04,
+    0.16
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "chorizo",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "cigar": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.01425,
+    0.1125
+   ],
+   "high": [
+    0.02375,
+    0.02375,
+    0.1875
+   ],
+   "label": [
+    0.019,
+    0.019,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "cigar",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "circuit": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.0375,
+    0.0375
+   ],
+   "high": [
+    0.0125,
+    0.0625,
+    0.0625
+   ],
+   "label": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "circuit",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "citrus": {
+   "rule": "supported",
+   "low": [
+    0.04875,
+    0.05063,
+    0.0525
+   ],
+   "high": [
+    0.08125,
+    0.08438,
+    0.0875
+   ],
+   "label": [
+    0.065,
+    0.0675,
+    0.07
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "citrus",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "clockwork": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.02625,
+    0.0375
+   ],
+   "high": [
+    0.03125,
+    0.04375,
+    0.0625
+   ],
+   "label": [
+    0.025,
+    0.035,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "clockwork",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "clove": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.0075,
+    0.01125
+   ],
+   "high": [
+    0.0125,
+    0.0125,
+    0.01875
+   ],
+   "label": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "clove",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "compact": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.04688,
+    0.0525
+   ],
+   "high": [
+    0.02375,
+    0.07812,
+    0.0875
+   ],
+   "label": [
+    0.019,
+    0.0625,
+    0.07
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "compact",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "control": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.045,
+    0.09
+   ],
+   "high": [
+    0.03125,
+    0.075,
+    0.15
+   ],
+   "label": [
+    0.025,
+    0.06,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "control",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "cork": {
+   "rule": "supported",
+   "low": [
+    0.018,
+    0.018,
+    0.03375
+   ],
+   "high": [
+    0.03,
+    0.03,
+    0.05625
+   ],
+   "label": [
+    0.024,
+    0.024,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "cork",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "cramp": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.03,
+    0.09
+   ],
+   "high": [
+    0.03125,
+    0.05,
+    0.15
+   ],
+   "label": [
+    0.025,
+    0.04,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "cramp",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "cranberry": {
+   "rule": "supported",
+   "low": [
+    0.0105,
+    0.0105,
+    0.01125
+   ],
+   "high": [
+    0.0175,
+    0.0175,
+    0.01875
+   ],
+   "label": [
+    0.014,
+    0.014,
+    0.015
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "cranberry",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "crayfish": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.0375,
+    0.09
+   ],
+   "high": [
+    0.04375,
+    0.0625,
+    0.15
+   ],
+   "label": [
+    0.035,
+    0.05,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "crayfish",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "crucible": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.045,
+    0.0525
+   ],
+   "high": [
+    0.075,
+    0.075,
+    0.0875
+   ],
+   "label": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "crucible",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "dainty": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.02438,
+    0.03
+   ],
+   "high": [
+    0.025,
+    0.04063,
+    0.05
+   ],
+   "label": [
+    0.02,
+    0.0325,
+    0.04
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "dainty",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "date": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.018,
+    0.03375
+   ],
+   "high": [
+    0.0225,
+    0.03,
+    0.05625
+   ],
+   "label": [
+    0.018,
+    0.024,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "date",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "deodorant": {
+   "rule": "supported",
+   "low": [
+    0.03188,
+    0.03375,
+    0.075
+   ],
+   "high": [
+    0.05312,
+    0.05625,
+    0.125
+   ],
+   "label": [
+    0.0425,
+    0.045,
+    0.1
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "deodorant",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "dial": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.03,
+    0.03
+   ],
+   "high": [
+    0.0125,
+    0.05,
+    0.05
+   ],
+   "label": [
+    0.01,
+    0.04,
+    0.04
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "dial",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "dibble": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.0225,
+    0.0375
+   ],
+   "high": [
+    0.0375,
+    0.0375,
+    0.0625
+   ],
+   "label": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "dibble",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "dildo": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.02625,
+    0.1125
+   ],
+   "high": [
+    0.04375,
+    0.04375,
+    0.1875
+   ],
+   "label": [
+    0.035,
+    0.035,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "dildo",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "dimmer": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0375,
+    0.045
+   ],
+   "high": [
+    0.025,
+    0.0625,
+    0.075
+   ],
+   "label": [
+    0.02,
+    0.05,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "dimmer",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "divinity": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03,
+    0.03
+   ],
+   "high": [
+    0.0375,
+    0.05,
+    0.05
+   ],
+   "label": [
+    0.03,
+    0.04,
+    0.04
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "divinity",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "domino": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.01875,
+    0.0375
+   ],
+   "high": [
+    0.0125,
+    0.03125,
+    0.0625
+   ],
+   "label": [
+    0.01,
+    0.025,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "domino",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "douche": {
+   "rule": "supported",
+   "low": [
+    0.04125,
+    0.04312,
+    0.11625
+   ],
+   "high": [
+    0.06875,
+    0.07187,
+    0.19375
+   ],
+   "label": [
+    0.055,
+    0.0575,
+    0.155
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "douche",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "doughboy": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0525,
+    0.075
+   ],
+   "high": [
+    0.0625,
+    0.0875,
+    0.125
+   ],
+   "label": [
+    0.05,
+    0.07,
+    0.1
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "doughboy",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "dreidel": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.0225,
+    0.0225
+   ],
+   "high": [
+    0.0375,
+    0.0375,
+    0.0375
+   ],
+   "label": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "dreidel",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "ducky": {
+   "rule": "supported",
+   "low": [
+    0.04125,
+    0.045,
+    0.05175
+   ],
+   "high": [
+    0.06875,
+    0.075,
+    0.08625
+   ],
+   "label": [
+    0.055,
+    0.06,
+    0.069
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "ducky",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "eggshell": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.03075,
+    0.03938
+   ],
+   "high": [
+    0.04375,
+    0.05125,
+    0.06563
+   ],
+   "label": [
+    0.035,
+    0.041,
+    0.0525
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "eggshell",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "emblem": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.03375,
+    0.04125
+   ],
+   "high": [
+    0.01,
+    0.05625,
+    0.06875
+   ],
+   "label": [
+    0.008,
+    0.045,
+    0.055
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "emblem",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "enchilada": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.04125,
+    0.10875
+   ],
+   "high": [
+    0.05,
+    0.06875,
+    0.18125
+   ],
+   "label": [
+    0.04,
+    0.055,
+    0.145
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "enchilada",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "falafel": {
+   "rule": "supported",
+   "low": [
+    0.02513,
+    0.03,
+    0.03188
+   ],
+   "high": [
+    0.04188,
+    0.05,
+    0.05312
+   ],
+   "label": [
+    0.0335,
+    0.04,
+    0.0425
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "falafel",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "fig": {
+   "rule": "supported",
+   "low": [
+    0.02813,
+    0.02925,
+    0.03563
+   ],
+   "high": [
+    0.04688,
+    0.04875,
+    0.05937
+   ],
+   "label": [
+    0.0375,
+    0.039,
+    0.0475
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "fig",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "finder": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.045,
+    0.0675
+   ],
+   "high": [
+    0.025,
+    0.075,
+    0.1125
+   ],
+   "label": [
+    0.02,
+    0.06,
+    0.09
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "finder",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "flare": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.0225,
+    0.105
+   ],
+   "high": [
+    0.0375,
+    0.0375,
+    0.175
+   ],
+   "label": [
+    0.03,
+    0.03,
+    0.14
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "flare",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "flasher": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.0225,
+    0.0375
+   ],
+   "high": [
+    0.03125,
+    0.0375,
+    0.0625
+   ],
+   "label": [
+    0.025,
+    0.03,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "flasher",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "fob": {
+   "rule": "supported",
+   "low": [
+    0.0105,
+    0.0225,
+    0.0375
+   ],
+   "high": [
+    0.0175,
+    0.0375,
+    0.0625
+   ],
+   "label": [
+    0.014,
+    0.03,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "fob",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "foot": {
+   "rule": "supported",
+   "low": [
+    0.0525,
+    0.06,
+    0.18
+   ],
+   "high": [
+    0.0875,
+    0.1,
+    0.3
+   ],
+   "label": [
+    0.07,
+    0.08,
+    0.24
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "foot",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "four": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.024,
+    0.02625
+   ],
+   "high": [
+    0.03125,
+    0.04,
+    0.04375
+   ],
+   "label": [
+    0.025,
+    0.032,
+    0.035
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "petit four",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "frank": {
+   "rule": "supported",
+   "low": [
+    0.021,
+    0.021,
+    0.105
+   ],
+   "high": [
+    0.035,
+    0.035,
+    0.175
+   ],
+   "label": [
+    0.028,
+    0.028,
+    0.14
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "frank",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "fritter": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.05063,
+    0.06
+   ],
+   "high": [
+    0.03125,
+    0.08438,
+    0.1
+   ],
+   "label": [
+    0.025,
+    0.0675,
+    0.08
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "fritter",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "fuse": {
+   "rule": "supported",
+   "low": [
+    0.01125,
+    0.01125,
+    0.03375
+   ],
+   "high": [
+    0.01875,
+    0.01875,
+    0.05625
+   ],
+   "label": [
+    0.015,
+    0.015,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "fuse",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "garnish": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.01875,
+    0.03
+   ],
+   "high": [
+    0.015,
+    0.03125,
+    0.05
+   ],
+   "label": [
+    0.012,
+    0.025,
+    0.04
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "garnish",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "glassware": {
+   "rule": "supported",
+   "low": [
+    0.0525,
+    0.0525,
+    0.07875
+   ],
+   "high": [
+    0.0875,
+    0.0875,
+    0.13125
+   ],
+   "label": [
+    0.07,
+    0.07,
+    0.105
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "glassware",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "gnocchi": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.015,
+    0.0225
+   ],
+   "high": [
+    0.02375,
+    0.025,
+    0.0375
+   ],
+   "label": [
+    0.019,
+    0.02,
+    0.03
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "gnocchi",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "gooseberry": {
+   "rule": "supported",
+   "low": [
+    0.01125,
+    0.01125,
+    0.01125
+   ],
+   "high": [
+    0.01875,
+    0.01875,
+    0.01875
+   ],
+   "label": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "gooseberry",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "gouge": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.024,
+    0.135
+   ],
+   "high": [
+    0.03125,
+    0.04,
+    0.225
+   ],
+   "label": [
+    0.025,
+    0.032,
+    0.18
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "gouge",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "guava": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.04688,
+    0.05438
+   ],
+   "high": [
+    0.075,
+    0.07812,
+    0.09063
+   ],
+   "label": [
+    0.06,
+    0.0625,
+    0.0725
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "guava",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "gumbo": {
+   "rule": "supported",
+   "low": [
+    0.04125,
+    0.0525,
+    0.0675
+   ],
+   "high": [
+    0.06875,
+    0.0875,
+    0.1125
+   ],
+   "label": [
+    0.055,
+    0.07,
+    0.09
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "gumbo",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "handset": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.0525,
+    0.1125
+   ],
+   "high": [
+    0.0125,
+    0.0875,
+    0.1875
+   ],
+   "label": [
+    0.01,
+    0.07,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "handset",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "harmonica": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.02438,
+    0.07687
+   ],
+   "high": [
+    0.02375,
+    0.04063,
+    0.12813
+   ],
+   "label": [
+    0.019,
+    0.0325,
+    0.1025
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "harmonica",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "hotdog": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.0225,
+    0.1125
+   ],
+   "high": [
+    0.0375,
+    0.0375,
+    0.1875
+   ],
+   "label": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "hotdog",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "huckleberry": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.00975,
+    0.0105
+   ],
+   "high": [
+    0.015,
+    0.01625,
+    0.0175
+   ],
+   "label": [
+    0.012,
+    0.013,
+    0.014
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "huckleberry",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "ice": {
+   "rule": "supported",
+   "low": [
+    0.02175,
+    0.0225,
+    0.0225
+   ],
+   "high": [
+    0.03625,
+    0.0375,
+    0.0375
+   ],
+   "label": [
+    0.029,
+    0.03,
+    0.03
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "ice",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "illumination": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.045,
+    0.075
+   ],
+   "high": [
+    0.0625,
+    0.075,
+    0.125
+   ],
+   "label": [
+    0.05,
+    0.06,
+    0.1
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "source of illumination",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "insert": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.02625,
+    0.03375
+   ],
+   "high": [
+    0.025,
+    0.04375,
+    0.05625
+   ],
+   "label": [
+    0.02,
+    0.035,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "insert",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "jalapeno": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.01875,
+    0.05625
+   ],
+   "high": [
+    0.03125,
+    0.03125,
+    0.09375
+   ],
+   "label": [
+    0.025,
+    0.025,
+    0.075
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "jalapeno",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "jonathan": {
+   "rule": "supported",
+   "low": [
+    0.03938,
+    0.04313,
+    0.045
+   ],
+   "high": [
+    0.06563,
+    0.07188,
+    0.075
+   ],
+   "label": [
+    0.0525,
+    0.0575,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "jonathan",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "jumble": {
+   "rule": "supported",
+   "low": [
+    0.03375,
+    0.0375,
+    0.04125
+   ],
+   "high": [
+    0.05625,
+    0.0625,
+    0.06875
+   ],
+   "label": [
+    0.045,
+    0.05,
+    0.055
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "jumble",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "kaleidoscope": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.02625,
+    0.1125
+   ],
+   "high": [
+    0.04375,
+    0.04375,
+    0.1875
+   ],
+   "label": [
+    0.035,
+    0.035,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "kaleidoscope",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "kazoo": {
+   "rule": "supported",
+   "low": [
+    0.01725,
+    0.01875,
+    0.075
+   ],
+   "high": [
+    0.02875,
+    0.03125,
+    0.125
+   ],
+   "label": [
+    0.023,
+    0.025,
+    0.1
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "kazoo",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "kebab": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.12
+   ],
+   "high": [
+    0.05,
+    0.05,
+    0.2
+   ],
+   "label": [
+    0.04,
+    0.04,
+    0.16
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "kebab",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "kiev": {
+   "rule": "supported",
+   "low": [
+    0.04125,
+    0.05063,
+    0.0675
+   ],
+   "high": [
+    0.06875,
+    0.08438,
+    0.1125
+   ],
+   "label": [
+    0.055,
+    0.0675,
+    0.09
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "chicken kiev",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "kiwi": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.0525
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.0875
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.07
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "kiwi",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "knight": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.02663,
+    0.04013
+   ],
+   "high": [
+    0.0375,
+    0.04438,
+    0.06688
+   ],
+   "label": [
+    0.03,
+    0.0355,
+    0.0535
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "knight",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "laser": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.0225,
+    0.105
+   ],
+   "high": [
+    0.0375,
+    0.0375,
+    0.175
+   ],
+   "label": [
+    0.03,
+    0.03,
+    0.14
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "laser",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "leek": {
+   "rule": "supported",
+   "low": [
+    0.03188,
+    0.03563,
+    0.17625
+   ],
+   "high": [
+    0.05312,
+    0.05937,
+    0.29375
+   ],
+   "label": [
+    0.0425,
+    0.0475,
+    0.235
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "leek",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "lever": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.0225,
+    0.1125
+   ],
+   "high": [
+    0.03125,
+    0.0375,
+    0.1875
+   ],
+   "label": [
+    0.025,
+    0.03,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "lever",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "licorice": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.009,
+    0.09
+   ],
+   "high": [
+    0.0125,
+    0.015,
+    0.15
+   ],
+   "label": [
+    0.01,
+    0.012,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "licorice",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "lolly": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.02812,
+    0.09
+   ],
+   "high": [
+    0.025,
+    0.04688,
+    0.15
+   ],
+   "label": [
+    0.02,
+    0.0375,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "ice lolly",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "lure": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.06375
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.10625
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.085
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "fisherman's lure",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "macadamia": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.015,
+    0.01575
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.02625
+   ],
+   "label": [
+    0.02,
+    0.02,
+    0.021
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "macadamia",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "macaroon": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.03375,
+    0.03375
+   ],
+   "high": [
+    0.03125,
+    0.05625,
+    0.05625
+   ],
+   "label": [
+    0.025,
+    0.045,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "macaroon",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "mackerel": {
+   "rule": "supported",
+   "low": [
+    0.02813,
+    0.03938,
+    0.1875
+   ],
+   "high": [
+    0.04688,
+    0.06563,
+    0.3125
+   ],
+   "label": [
+    0.0375,
+    0.0525,
+    0.25
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mackerel",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "mandarin": {
+   "rule": "supported",
+   "low": [
+    0.04537,
+    0.0495,
+    0.05063
+   ],
+   "high": [
+    0.07562,
+    0.0825,
+    0.08438
+   ],
+   "label": [
+    0.0605,
+    0.066,
+    0.0675
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mandarin",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "medal": {
+   "rule": "supported",
+   "low": [
+    0.00375,
+    0.0375,
+    0.0375
+   ],
+   "high": [
+    0.00625,
+    0.0625,
+    0.0625
+   ],
+   "label": [
+    0.005,
+    0.05,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "medal",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "mic": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.12187
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.20312
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.1625
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mic",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "miniature": {
+   "rule": "supported",
+   "low": [
+    0.02025,
+    0.024,
+    0.03375
+   ],
+   "high": [
+    0.03375,
+    0.04,
+    0.05625
+   ],
+   "label": [
+    0.027,
+    0.032,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "miniature",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "monocle": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.03375,
+    0.0375
+   ],
+   "high": [
+    0.0125,
+    0.05625,
+    0.0625
+   ],
+   "label": [
+    0.01,
+    0.045,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "monocle",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "morello": {
+   "rule": "supported",
+   "low": [
+    0.01238,
+    0.01275,
+    0.01387
+   ],
+   "high": [
+    0.02063,
+    0.02125,
+    0.02312
+   ],
+   "label": [
+    0.0165,
+    0.017,
+    0.0185
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "morello",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "mount": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.04125,
+    0.06375
+   ],
+   "high": [
+    0.0375,
+    0.06875,
+    0.10625
+   ],
+   "label": [
+    0.03,
+    0.055,
+    0.085
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mount",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "mousetrap": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.045,
+    0.0825
+   ],
+   "high": [
+    0.05,
+    0.075,
+    0.1375
+   ],
+   "label": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mousetrap",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "mousse": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.045,
+    0.045
+   ],
+   "high": [
+    0.0625,
+    0.075,
+    0.075
+   ],
+   "label": [
+    0.05,
+    0.06,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mousse",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "mozzarella": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.0375,
+    0.0375
+   ],
+   "high": [
+    0.05,
+    0.0625,
+    0.0625
+   ],
+   "label": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mozzarella",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "mulberry": {
+   "rule": "supported",
+   "low": [
+    0.01125,
+    0.01125,
+    0.01125
+   ],
+   "high": [
+    0.01875,
+    0.01875,
+    0.01875
+   ],
+   "label": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mulberry",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "mussel": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03,
+    0.045
+   ],
+   "high": [
+    0.0375,
+    0.05,
+    0.075
+   ],
+   "label": [
+    0.03,
+    0.04,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "mussel",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "nougat": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.01875,
+    0.03375
+   ],
+   "high": [
+    0.0225,
+    0.03125,
+    0.05625
+   ],
+   "label": [
+    0.018,
+    0.025,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "nougat",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "nozzle": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.0225,
+    0.0375
+   ],
+   "high": [
+    0.0375,
+    0.0375,
+    0.0625
+   ],
+   "label": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "nozzle",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "okra": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.01875,
+    0.0675
+   ],
+   "high": [
+    0.03125,
+    0.03125,
+    0.1125
+   ],
+   "label": [
+    0.025,
+    0.025,
+    0.09
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "okra",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "olive": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.01425,
+    0.0165
+   ],
+   "high": [
+    0.0225,
+    0.02375,
+    0.0275
+   ],
+   "label": [
+    0.018,
+    0.019,
+    0.022
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "olive",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "oreo": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.03375,
+    0.03375
+   ],
+   "high": [
+    0.015,
+    0.05625,
+    0.05625
+   ],
+   "label": [
+    0.012,
+    0.045,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "oreo",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "parsnip": {
+   "rule": "supported",
+   "low": [
+    0.03188,
+    0.03563,
+    0.13125
+   ],
+   "high": [
+    0.05312,
+    0.05937,
+    0.21875
+   ],
+   "label": [
+    0.0425,
+    0.0475,
+    0.175
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "parsnip",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "passkey": {
+   "rule": "supported",
+   "low": [
+    0.00375,
+    0.015,
+    0.04125
+   ],
+   "high": [
+    0.00625,
+    0.025,
+    0.06875
+   ],
+   "label": [
+    0.005,
+    0.02,
+    0.055
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "passkey",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "pawn": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.01875,
+    0.03375
+   ],
+   "high": [
+    0.03125,
+    0.03125,
+    0.05625
+   ],
+   "label": [
+    0.025,
+    0.025,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pawn",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "pea": {
+   "rule": "supported",
+   "low": [
+    0.00525,
+    0.006,
+    0.006
+   ],
+   "high": [
+    0.00875,
+    0.01,
+    0.01
+   ],
+   "label": [
+    0.007,
+    0.008,
+    0.008
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pea",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "pedal": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.045,
+    0.0825
+   ],
+   "high": [
+    0.03125,
+    0.075,
+    0.1375
+   ],
+   "label": [
+    0.025,
+    0.06,
+    0.11
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pedal",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "pepperoni": {
+   "rule": "supported",
+   "low": [
+    0.00375,
+    0.02813,
+    0.02813
+   ],
+   "high": [
+    0.00625,
+    0.04688,
+    0.04688
+   ],
+   "label": [
+    0.005,
+    0.0375,
+    0.0375
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pepperoni",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "pincer": {
+   "rule": "supported",
+   "low": [
+    0.01688,
+    0.0375,
+    0.12375
+   ],
+   "high": [
+    0.02812,
+    0.0625,
+    0.20625
+   ],
+   "label": [
+    0.0225,
+    0.05,
+    0.165
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pincer",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "pippin": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.04875,
+    0.0525
+   ],
+   "high": [
+    0.075,
+    0.08125,
+    0.0875
+   ],
+   "label": [
+    0.06,
+    0.065,
+    0.07
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pippin",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "pistachio": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.009,
+    0.015
+   ],
+   "high": [
+    0.0125,
+    0.015,
+    0.025
+   ],
+   "label": [
+    0.01,
+    0.012,
+    0.02
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pistachio",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "plantain": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03563,
+    0.15375
+   ],
+   "high": [
+    0.05,
+    0.05937,
+    0.25625
+   ],
+   "label": [
+    0.04,
+    0.0475,
+    0.205
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "plantain",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "pollack": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.0375,
+    0.1875
+   ],
+   "high": [
+    0.05,
+    0.0625,
+    0.3125
+   ],
+   "label": [
+    0.04,
+    0.05,
+    0.25
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pollack",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "probe": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.015,
+    0.1125
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.1875
+   ],
+   "label": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "probe",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "prod": {
+   "rule": "supported",
+   "low": [
+    0.0165,
+    0.0165,
+    0.15
+   ],
+   "high": [
+    0.0275,
+    0.0275,
+    0.25
+   ],
+   "label": [
+    0.022,
+    0.022,
+    0.2
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "prod",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "pull": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.01875,
+    0.03375
+   ],
+   "high": [
+    0.025,
+    0.03125,
+    0.05625
+   ],
+   "label": [
+    0.02,
+    0.025,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pull",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "queen": {
+   "rule": "supported",
+   "low": [
+    0.0285,
+    0.03,
+    0.0675
+   ],
+   "high": [
+    0.0475,
+    0.05,
+    0.1125
+   ],
+   "label": [
+    0.038,
+    0.04,
+    0.09
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "queen",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "quince": {
+   "rule": "supported",
+   "low": [
+    0.04763,
+    0.04988,
+    0.05925
+   ],
+   "high": [
+    0.07938,
+    0.08313,
+    0.09875
+   ],
+   "label": [
+    0.0635,
+    0.0665,
+    0.079
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "quince",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "rattle": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.09
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.15
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "rattle",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "ravioli": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03,
+    0.03
+   ],
+   "high": [
+    0.025,
+    0.05,
+    0.05
+   ],
+   "label": [
+    0.02,
+    0.04,
+    0.04
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "ravioli",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "reset": {
+   "rule": "supported",
+   "low": [
+    0.012,
+    0.0225,
+    0.0225
+   ],
+   "high": [
+    0.02,
+    0.0375,
+    0.0375
+   ],
+   "label": [
+    0.016,
+    0.03,
+    0.03
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "reset",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "retractor": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.12
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.2
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.16
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "retractor",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "rhubarb": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03375,
+    0.1875
+   ],
+   "high": [
+    0.05,
+    0.05625,
+    0.3125
+   ],
+   "label": [
+    0.04,
+    0.045,
+    0.25
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "rhubarb",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "rib": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03375,
+    0.1125
+   ],
+   "high": [
+    0.0375,
+    0.05625,
+    0.1875
+   ],
+   "label": [
+    0.03,
+    0.045,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "rib",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "rind": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.045,
+    0.06
+   ],
+   "high": [
+    0.025,
+    0.075,
+    0.1
+   ],
+   "label": [
+    0.02,
+    0.06,
+    0.08
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "orange rind",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "rock": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.03375,
+    0.045
+   ],
+   "high": [
+    0.04375,
+    0.05625,
+    0.075
+   ],
+   "label": [
+    0.035,
+    0.045,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "rock",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "sardine": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.075
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.125
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.1
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "sardine",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "satsuma": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.04312,
+    0.045
+   ],
+   "high": [
+    0.0625,
+    0.07187,
+    0.075
+   ],
+   "label": [
+    0.05,
+    0.0575,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "satsuma",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "scone": {
+   "rule": "supported",
+   "low": [
+    0.03188,
+    0.04688,
+    0.05438
+   ],
+   "high": [
+    0.05312,
+    0.07812,
+    0.09063
+   ],
+   "label": [
+    0.0425,
+    0.0625,
+    0.0725
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "scone",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "scope": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.1425
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.2375
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.19
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "scope",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "servo": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03,
+    0.03375
+   ],
+   "high": [
+    0.025,
+    0.05,
+    0.05625
+   ],
+   "label": [
+    0.02,
+    0.04,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "servo",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "shaver": {
+   "rule": "supported",
+   "low": [
+    0.03375,
+    0.04125,
+    0.1125
+   ],
+   "high": [
+    0.05625,
+    0.06875,
+    0.1875
+   ],
+   "label": [
+    0.045,
+    0.055,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "shaver",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "sheath": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03375,
+    0.135
+   ],
+   "high": [
+    0.025,
+    0.05625,
+    0.225
+   ],
+   "label": [
+    0.02,
+    0.045,
+    0.18
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "sheath",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "shooter": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.0225,
+    0.09
+   ],
+   "high": [
+    0.0375,
+    0.0375,
+    0.15
+   ],
+   "label": [
+    0.03,
+    0.03,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "pea shooter",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "shortcake": {
+   "rule": "supported",
+   "low": [
+    0.04219,
+    0.0525,
+    0.06
+   ],
+   "high": [
+    0.07031,
+    0.0875,
+    0.1
+   ],
+   "label": [
+    0.05625,
+    0.07,
+    0.08
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "shortcake",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "shunt": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.015,
+    0.0375
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.0625
+   ],
+   "label": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "shunt",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "sinker": {
+   "rule": "supported",
+   "low": [
+    0.01125,
+    0.015,
+    0.024
+   ],
+   "high": [
+    0.01875,
+    0.025,
+    0.04
+   ],
+   "label": [
+    0.015,
+    0.02,
+    0.032
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "sinker",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "smith": {
+   "rule": "supported",
+   "low": [
+    0.05213,
+    0.05288,
+    0.05587
+   ],
+   "high": [
+    0.08688,
+    0.08813,
+    0.09312
+   ],
+   "label": [
+    0.0695,
+    0.0705,
+    0.0745
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "granny smith",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "soldier": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.04125
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.06875
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.055
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "toy soldier",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "spike": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.009,
+    0.06
+   ],
+   "high": [
+    0.015,
+    0.015,
+    0.1
+   ],
+   "label": [
+    0.012,
+    0.012,
+    0.08
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "spike",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "spork": {
+   "rule": "supported",
+   "low": [
+    0.01125,
+    0.0225,
+    0.1125
+   ],
+   "high": [
+    0.01875,
+    0.0375,
+    0.1875
+   ],
+   "label": [
+    0.015,
+    0.03,
+    0.15
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "spork",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "stamp": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03,
+    0.03938
+   ],
+   "high": [
+    0.0375,
+    0.05,
+    0.06563
+   ],
+   "label": [
+    0.03,
+    0.04,
+    0.0525
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "stamp",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "stem": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.006,
+    0.09
+   ],
+   "high": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "label": [
+    0.008,
+    0.008,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "stem",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "stone": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03375,
+    0.045
+   ],
+   "high": [
+    0.0375,
+    0.05625,
+    0.075
+   ],
+   "label": [
+    0.03,
+    0.045,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "stone",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "stripper": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03563,
+    0.12375
+   ],
+   "high": [
+    0.025,
+    0.05937,
+    0.20625
+   ],
+   "label": [
+    0.02,
+    0.0475,
+    0.165
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "wire stripper",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "stump": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.045,
+    0.04875
+   ],
+   "high": [
+    0.075,
+    0.075,
+    0.08125
+   ],
+   "label": [
+    0.06,
+    0.06,
+    0.065
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "stump",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "sugarcane": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.02625,
+    0.135
+   ],
+   "high": [
+    0.04375,
+    0.04375,
+    0.225
+   ],
+   "label": [
+    0.035,
+    0.035,
+    0.18
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "sugarcane",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "sultana": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.0075,
+    0.0075
+   ],
+   "high": [
+    0.0125,
+    0.0125,
+    0.0125
+   ],
+   "label": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "sultana",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "tamale": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.0825
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.1375
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.11
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "tamale",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "tangerine": {
+   "rule": "supported",
+   "low": [
+    0.04312,
+    0.045,
+    0.04688
+   ],
+   "high": [
+    0.07187,
+    0.075,
+    0.07812
+   ],
+   "label": [
+    0.0575,
+    0.06,
+    0.0625
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "tangerine",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "teeth": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.0375,
+    0.045
+   ],
+   "high": [
+    0.05,
+    0.0625,
+    0.075
+   ],
+   "label": [
+    0.04,
+    0.05,
+    0.06
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "false teeth",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "tiramisu": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0525,
+    0.0675
+   ],
+   "high": [
+    0.0625,
+    0.0875,
+    0.1125
+   ],
+   "label": [
+    0.05,
+    0.07,
+    0.09
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "tiramisu",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "ton": {
+   "rule": "supported",
+   "low": [
+    0.01688,
+    0.0375,
+    0.03938
+   ],
+   "high": [
+    0.02812,
+    0.0625,
+    0.06563
+   ],
+   "label": [
+    0.0225,
+    0.05,
+    0.0525
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "won ton",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "tortellini": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.024
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.04
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.032
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "tortellini",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "transformer": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.04875
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.08125
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.065
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "transformer",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "truffle": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.02625,
+    0.03
+   ],
+   "high": [
+    0.0375,
+    0.04375,
+    0.05
+   ],
+   "label": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "truffle",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "turnip": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.04875,
+    0.0525
+   ],
+   "high": [
+    0.075,
+    0.08125,
+    0.0875
+   ],
+   "label": [
+    0.06,
+    0.065,
+    0.07
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "turnip",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "tweezers": {
+   "rule": "supported",
+   "low": [
+    0.00675,
+    0.00825,
+    0.09375
+   ],
+   "high": [
+    0.01125,
+    0.01375,
+    0.15625
+   ],
+   "label": [
+    0.009,
+    0.011,
+    0.125
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "tweezers",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "twinkie": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03375,
+    0.07125
+   ],
+   "high": [
+    0.05,
+    0.05625,
+    0.11875
+   ],
+   "label": [
+    0.04,
+    0.045,
+    0.095
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "twinkie",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "upset": {
+   "rule": "supported",
+   "low": [
+    0.03563,
+    0.0375,
+    0.04313
+   ],
+   "high": [
+    0.05937,
+    0.0625,
+    0.07188
+   ],
+   "label": [
+    0.0475,
+    0.05,
+    0.0575
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "upset",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "usb": {
+   "rule": "supported",
+   "low": [
+    0.0075,
+    0.01425,
+    0.03375
+   ],
+   "high": [
+    0.0125,
+    0.02375,
+    0.05625
+   ],
+   "label": [
+    0.01,
+    0.019,
+    0.045
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "usb",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "venison": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.04875,
+    0.09
+   ],
+   "high": [
+    0.04375,
+    0.08125,
+    0.15
+   ],
+   "label": [
+    0.035,
+    0.065,
+    0.12
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "venison",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "vibrator": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.09938
+   ],
+   "high": [
+    0.05,
+    0.05,
+    0.16563
+   ],
+   "label": [
+    0.04,
+    0.04,
+    0.1325
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "vibrator",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  },
+  "wafer": {
+   "rule": "supported",
+   "low": [
+    0.00375,
+    0.06,
+    0.06
+   ],
+   "high": [
+    0.00625,
+    0.1,
+    0.1
+   ],
+   "label": [
+    0.005,
+    0.08,
+    0.08
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "wafer",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "walkie-talkie": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.04125,
+    0.105
+   ],
+   "high": [
+    0.04375,
+    0.06875,
+    0.175
+   ],
+   "label": [
+    0.035,
+    0.055,
+    0.14
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "walkie-talkie",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "wasabi": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.01875,
+    0.0225
+   ],
+   "high": [
+    0.025,
+    0.03125,
+    0.0375
+   ],
+   "label": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "wasabi",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "whiting": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.04125,
+    0.1875
+   ],
+   "high": [
+    0.04375,
+    0.06875,
+    0.3125
+   ],
+   "label": [
+    0.035,
+    0.055,
+    0.25
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "whiting",
+   "sources_agreeing": 3,
+   "review": "none: auto-labeled"
+  },
+  "windfall": {
+   "rule": "supported",
+   "low": [
+    0.04312,
+    0.05063,
+    0.0555
+   ],
+   "high": [
+    0.07187,
+    0.08438,
+    0.0925
+   ],
+   "label": [
+    0.0575,
+    0.0675,
+    0.074
+   ],
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "phrase": "windfall",
+   "sources_agreeing": 4,
+   "review": "none: auto-labeled"
+  }
+ }
+}

@@ -1,0 +1,11906 @@
+[
+ {
+  "name": "aerosol",
+  "phrase": "aerosol",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.18
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.15
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.14
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0475,
+   0.0475,
+   0.15
+  ]
+ },
+ {
+  "name": "aid",
+  "phrase": "hearing aid",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.017,
+    0.0365,
+    0.0675
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.025
+   ],
+   "hint": [
+    0.005,
+    0.015,
+    0.025
+   ],
+   "tuned": [
+    0.016,
+    0.028,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "anchovy",
+  "phrase": "anchovy",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.018,
+    0.1
+   ],
+   "fewshot": [
+    0.01,
+    0.02,
+    0.1
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.018,
+    0.08
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.012,
+   0.018,
+   0.1
+  ]
+ },
+ {
+  "name": "anjou",
+  "phrase": "anjou",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.072,
+    0.073,
+    0.095
+   ],
+   "fewshot": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "tuned": [
+    0.06,
+    0.065,
+    0.072
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.07,
+   0.07,
+   0.08
+  ]
+ },
+ {
+  "name": "assistant",
+  "phrase": "personal digital assistant",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.07,
+    0.12
+   ],
+   "fewshot": [
+    0.015,
+    0.07,
+    0.12
+   ],
+   "hint": [
+    0.02,
+    0.06,
+    0.1
+   ],
+   "tuned": [
+    0.015,
+    0.06,
+    0.105
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0165,
+   0.065,
+   0.11249999999999999
+  ]
+ },
+ {
+  "name": "attachment",
+  "phrase": "attachment",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.065
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.03,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.035,
+   0.06
+  ]
+ },
+ {
+  "name": "baba",
+  "phrase": "baba",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.052500000000000005,
+    0.057499999999999996,
+    0.06
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.05,
+    0.06
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.045,
+   0.05,
+   0.055
+  ]
+ },
+ {
+  "name": "badge",
+  "phrase": "badge",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.054,
+    0.085
+   ],
+   "fewshot": [
+    0.005,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.002,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.008,
+    0.04,
+    0.055
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "baklava",
+  "phrase": "baklava",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "fewshot": [
+    0.04,
+    0.06,
+    0.08
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.03,
+    0.045,
+    0.055
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.045,
+   0.05
+  ]
+ },
+ {
+  "name": "ballpoint",
+  "phrase": "ballpoint",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.012,
+    0.145
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.14
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.14
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.145
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.011,
+   0.011,
+   0.14250000000000002
+  ]
+ },
+ {
+  "name": "balm",
+  "phrase": "lip balm",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.018,
+    0.067
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.065
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.065
+   ],
+   "tuned": [
+    0.015,
+    0.025,
+    0.07
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.018,
+   0.018,
+   0.065
+  ]
+ },
+ {
+  "name": "banger",
+  "phrase": "banger",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.028,
+    0.028,
+    0.065
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.06,
+    0.06,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.035,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "bangle",
+  "phrase": "bangle",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.072,
+    0.072
+   ],
+   "fewshot": [
+    0.01,
+    0.07,
+    0.07
+   ],
+   "hint": [
+    0.01,
+    0.06,
+    0.06
+   ],
+   "tuned": [
+    0.012,
+    0.065,
+    0.065
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.01,
+   0.0675,
+   0.0675
+  ]
+ },
+ {
+  "name": "barley",
+  "phrase": "barley",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.005,
+    0.009
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.012,
+    0.03,
+    0.05
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "bartlett",
+  "phrase": "bartlett",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.07,
+    0.072,
+    0.105
+   ],
+   "fewshot": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "hint": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "tuned": [
+    0.06,
+    0.065,
+    0.07
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.07,
+   0.07,
+   0.07
+  ]
+ },
+ {
+  "name": "baton",
+  "phrase": "baton",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.025,
+    0.28
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.3
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "tuned": [
+    0.03,
+    0.03,
+    0.2
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.03,
+   0.28
+  ]
+ },
+ {
+  "name": "beater",
+  "phrase": "beater",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.045,
+    0.19
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.16
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.045,
+   0.045,
+   0.16
+  ]
+ },
+ {
+  "name": "beet",
+  "phrase": "beet",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.065,
+    0.068,
+    0.077
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "tuned": [
+    0.06,
+    0.07,
+    0.09
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.055,
+   0.059000000000000004,
+   0.0685
+  ]
+ },
+ {
+  "name": "beetroot",
+  "phrase": "beetroot",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.061,
+    0.066,
+    0.071
+   ],
+   "fewshot": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "tuned": [
+    0.06,
+    0.065,
+    0.09
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.06,
+   0.0625,
+   0.07050000000000001
+  ]
+ },
+ {
+  "name": "berry",
+  "phrase": "berry",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.016,
+    0.018
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.018,
+    0.019,
+    0.022
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.015,
+   0.0155,
+   0.0165
+  ]
+ },
+ {
+  "name": "bijou",
+  "phrase": "bijou",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.025,
+    0.035
+   ],
+   "fewshot": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.012,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "biscuit",
+  "phrase": "biscuit",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.04,
+    0.062
+   ],
+   "fewshot": [
+    0.015,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.055,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.05,
+   0.06
+  ]
+ },
+ {
+  "name": "bit",
+  "phrase": "bit",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.00635,
+    0.007350000000000001,
+    0.037500000000000006
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.025
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.018,
+    0.02,
+    0.065
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "blank",
+  "phrase": "blank",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.03,
+    0.05
+   ],
+   "fewshot": [
+    0.005,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.08
+   ],
+   "tuned": [
+    0.02,
+    0.06,
+    0.06
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "bleu",
+  "phrase": "bleu",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.04,
+    0.06
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.03,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.04,
+   0.06
+  ]
+ },
+ {
+  "name": "bling",
+  "phrase": "bling",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.0325,
+    0.045
+   ],
+   "fewshot": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.015,
+    0.045,
+    0.055
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.03,
+   0.03
+  ]
+ },
+ {
+  "name": "bonbon",
+  "phrase": "bonbon",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.0245,
+    0.028,
+    0.032
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "tuned": [
+    0.018,
+    0.02,
+    0.028
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.02225,
+   0.026500000000000003,
+   0.028999999999999998
+  ]
+ },
+ {
+  "name": "brad",
+  "phrase": "brad",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.005,
+    0.025
+   ],
+   "fewshot": [
+    0.005,
+    0.005,
+    0.03
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.025
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "bratwurst",
+  "phrase": "bratwurst",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.032,
+    0.032,
+    0.15
+   ],
+   "fewshot": [
+    0.035,
+    0.035,
+    0.15
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "tuned": [
+    0.035,
+    0.035,
+    0.15
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0335,
+   0.0335,
+   0.15
+  ]
+ },
+ {
+  "name": "breaker",
+  "phrase": "circuit breaker",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.065,
+    0.08
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.07
+   ],
+   "hint": [
+    0.02,
+    0.04,
+    0.06
+   ],
+   "tuned": [
+    0.035,
+    0.065,
+    0.075
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "bream",
+  "phrase": "bream",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.07,
+    0.24
+   ],
+   "fewshot": [
+    0.05,
+    0.07,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.3
+   ],
+   "tuned": [
+    0.05,
+    0.065,
+    0.16
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.05,
+   0.07,
+   0.25
+  ]
+ },
+ {
+  "name": "breathalyzer",
+  "phrase": "breathalyzer",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.045,
+    0.105
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.12
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.12
+   ],
+   "tuned": [
+    0.03,
+    0.045,
+    0.105
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.045,
+   0.105
+  ]
+ },
+ {
+  "name": "briar",
+  "phrase": "briar",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.045,
+    0.12
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.045,
+   0.12
+  ]
+ },
+ {
+  "name": "brioche",
+  "phrase": "brioche",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.055,
+    0.07,
+    0.09
+   ],
+   "fewshot": [
+    0.065,
+    0.095,
+    0.12
+   ],
+   "hint": [
+    0.06,
+    0.1,
+    0.1
+   ],
+   "tuned": [
+    0.055,
+    0.07,
+    0.1
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.057499999999999996,
+   0.0825,
+   0.1
+  ]
+ },
+ {
+  "name": "brooch",
+  "phrase": "brooch",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.03,
+    0.048
+   ],
+   "fewshot": [
+    0.01,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.012,
+    0.035,
+    0.05
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.035,
+   0.048
+  ]
+ },
+ {
+  "name": "buckle",
+  "phrase": "buckle",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.035,
+    0.055
+   ],
+   "fewshot": [
+    0.01,
+    0.03,
+    0.04
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.018,
+    0.04,
+    0.05
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "buff",
+  "phrase": "buff",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.045,
+    0.065
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.015,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "bugle",
+  "phrase": "bugle",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.07,
+    0.07,
+    0.25
+   ],
+   "fewshot": [
+    0.07,
+    0.07,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.07,
+    0.07,
+    0.23
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.07,
+   0.07,
+   0.25
+  ]
+ },
+ {
+  "name": "bumper",
+  "phrase": "bumper",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.05,
+    0.12
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.05,
+   0.12
+  ]
+ },
+ {
+  "name": "bur",
+  "phrase": "bur",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.008,
+    0.025
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.015,
+    0.018,
+    0.025
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "butter",
+  "phrase": "butter",
+  "source": "lvis",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.032,
+    0.032,
+    0.12
+   ],
+   "fewshot": [
+    0.04,
+    0.07,
+    0.12
+   ],
+   "hint": [
+    0.05,
+    0.06,
+    0.1
+   ],
+   "tuned": [
+    0.03,
+    0.05,
+    0.09
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "butterscotch",
+  "phrase": "butterscotch",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.02,
+    0.025
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.015,
+    0.02,
+    0.03
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.02,
+   0.02
+  ]
+ },
+ {
+  "name": "buzzer",
+  "phrase": "buzzer",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.03,
+    0.03
+   ],
+   "fewshot": [
+    0.03,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.015,
+    0.03,
+    0.03
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "cam",
+  "phrase": "cam",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018500000000000003,
+    0.0375,
+    0.0525
+   ],
+   "fewshot": [
+    0.045,
+    0.045,
+    0.045
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "cameo",
+  "phrase": "cameo",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.03,
+    0.04
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.012,
+    0.045,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "capacitor",
+  "phrase": "capacitor",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.016,
+    0.016,
+    0.025
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.01
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.025
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "caper",
+  "phrase": "caper",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.007,
+    0.009
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.01,
+    0.011,
+    0.012
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "caramel",
+  "phrase": "caramel",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.02,
+    0.025
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.018,
+    0.025,
+    0.035
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.019,
+   0.0275,
+   0.03
+  ]
+ },
+ {
+  "name": "cashew",
+  "phrase": "cashew",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.014,
+    0.025
+   ],
+   "fewshot": [
+    0.01,
+    0.015,
+    0.03
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "tuned": [
+    0.018,
+    0.025,
+    0.035
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "caster",
+  "phrase": "caster",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.055,
+    0.06
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.03,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "catch",
+  "phrase": "catch",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.02,
+    0.045
+   ],
+   "fewshot": [
+    0.02,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.03,
+    0.045,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "catfish",
+  "phrase": "catfish",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.055,
+    0.15
+   ],
+   "fewshot": [
+    0.04,
+    0.06,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.25
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.18
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.045,
+   0.055,
+   0.25
+  ]
+ },
+ {
+  "name": "cell",
+  "phrase": "cell",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.0145,
+    0.0145,
+    0.0505
+   ],
+   "fewshot": [
+    0.008,
+    0.07,
+    0.15
+   ],
+   "hint": [
+    0.008,
+    0.03,
+    0.06
+   ],
+   "tuned": [
+    0.008,
+    0.07,
+    0.14
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "cellphone",
+  "phrase": "cellphone",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.072,
+    0.15
+   ],
+   "fewshot": [
+    0.008,
+    0.075,
+    0.16
+   ],
+   "hint": [
+    0.008,
+    0.07,
+    0.15
+   ],
+   "tuned": [
+    0.008,
+    0.072,
+    0.15
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.008,
+   0.072,
+   0.15
+  ]
+ },
+ {
+  "name": "chalk",
+  "phrase": "chalk",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.01,
+    0.08
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.08
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.08
+   ],
+   "tuned": [
+    0.015,
+    0.015,
+    0.08
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0125,
+   0.0125,
+   0.08
+  ]
+ },
+ {
+  "name": "checker",
+  "phrase": "checker",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.0075,
+    0.032,
+    0.032
+   ],
+   "fewshot": [
+    0.0075,
+    0.032,
+    0.032
+   ],
+   "hint": [
+    0.015,
+    0.035,
+    0.035
+   ],
+   "tuned": [
+    0.0127,
+    0.03175,
+    0.03175
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "cheddar",
+  "phrase": "cheddar",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.055,
+    0.09
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.05
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.04,
+   0.05
+  ]
+ },
+ {
+  "name": "chili",
+  "phrase": "chili",
+  "source": "lvis",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.022,
+    0.1
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.08
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "tuned": [
+    0.022,
+    0.025,
+    0.08
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.020999999999999998,
+   0.0235,
+   0.09
+  ]
+ },
+ {
+  "name": "chipotle",
+  "phrase": "chipotle",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.025,
+    0.06
+   ],
+   "fewshot": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.032,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "chisel",
+  "phrase": "chisel",
+  "source": "open_images",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.028,
+    0.03,
+    0.22
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.2
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.15
+   ],
+   "tuned": [
+    0.015,
+    0.03,
+    0.18
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.03,
+   0.2
+  ]
+ },
+ {
+  "name": "choke",
+  "phrase": "choke",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.03,
+    0.04
+   ],
+   "fewshot": [
+    0.04,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "chorizo",
+  "phrase": "chorizo",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.04,
+    0.16
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.12
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "tuned": [
+    0.035,
+    0.035,
+    0.16
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.04,
+   0.16
+  ]
+ },
+ {
+  "name": "cigar",
+  "phrase": "cigar",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.019,
+    0.019,
+    0.15
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.09
+   ],
+   "tuned": [
+    0.019,
+    0.019,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.019,
+   0.019,
+   0.15
+  ]
+ },
+ {
+  "name": "circuit",
+  "phrase": "circuit",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.03,
+    0.05
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.035,
+    0.05
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.05,
+   0.05
+  ]
+ },
+ {
+  "name": "citrus",
+  "phrase": "citrus",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.057,
+    0.062,
+    0.074
+   ],
+   "fewshot": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "hint": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "tuned": [
+    0.06,
+    0.065,
+    0.07
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.065,
+   0.0675,
+   0.07
+  ]
+ },
+ {
+  "name": "clapper",
+  "phrase": "clapper",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.055,
+    0.14
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.035,
+    0.055,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "claw",
+  "phrase": "claw",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.065
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.02,
+    0.075,
+    0.075
+   ],
+   "tuned": [
+    0.0325,
+    0.0425,
+    0.09
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "cling",
+  "phrase": "cling",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.045,
+    0.28
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.3,
+    0.3
+   ],
+   "tuned": [
+    0.025,
+    0.07,
+    0.07
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "clipper",
+  "phrase": "clipper",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.016,
+    0.065
+   ],
+   "fewshot": [
+    0.015,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.018,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "clockwork",
+  "phrase": "clockwork",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.023,
+    0.035,
+    0.045
+   ],
+   "fewshot": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.08
+   ],
+   "tuned": [
+    0.025,
+    0.035,
+    0.055
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.035,
+   0.05
+  ]
+ },
+ {
+  "name": "clove",
+  "phrase": "clove",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.018,
+    0.032
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.022
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.01,
+   0.015
+  ]
+ },
+ {
+  "name": "comb",
+  "phrase": "comb",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.0055,
+    0.0325,
+    0.16499999999999998
+   ],
+   "fewshot": [
+    0.01,
+    0.03,
+    0.15
+   ],
+   "hint": [
+    0.02,
+    0.04,
+    0.18
+   ],
+   "tuned": [
+    0.012,
+    0.035,
+    0.14
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "compact",
+  "phrase": "compact",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.07,
+    0.07
+   ],
+   "fewshot": [
+    0.025,
+    0.07,
+    0.07
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.075
+   ],
+   "tuned": [
+    0.018,
+    0.055,
+    0.07
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.019,
+   0.0625,
+   0.07
+  ]
+ },
+ {
+  "name": "conductor",
+  "phrase": "conductor",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.02,
+    0.085
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.03,
+    0.035,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "connection",
+  "phrase": "connection",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.025,
+    0.045
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.04
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.037500000000000006,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "contraceptive",
+  "phrase": "contraceptive",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.055,
+    0.06
+   ],
+   "fewshot": [
+    0.01,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.018,
+    0.05,
+    0.08
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "control",
+  "phrase": "control",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.022,
+    0.045,
+    0.17
+   ],
+   "fewshot": [
+    0.03,
+    0.07,
+    0.12
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.06,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.06,
+   0.12
+  ]
+ },
+ {
+  "name": "cork",
+  "phrase": "cork",
+  "source": "lvis",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.024,
+    0.024,
+    0.0445
+   ],
+   "fewshot": [
+    0.025,
+    0.025,
+    0.045
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.045
+   ],
+   "tuned": [
+    0.024,
+    0.024,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.024,
+   0.024,
+   0.045
+  ]
+ },
+ {
+  "name": "coupling",
+  "phrase": "coupling",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.035,
+    0.045
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.03,
+    0.03,
+    0.05
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "cramp",
+  "phrase": "cramp",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.045,
+    0.085
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.12
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.04,
+   0.12
+  ]
+ },
+ {
+  "name": "cranberry",
+  "phrase": "cranberry",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.014,
+    0.014,
+    0.017
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "tuned": [
+    0.012,
+    0.013,
+    0.014
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.014,
+   0.014,
+   0.015
+  ]
+ },
+ {
+  "name": "crayfish",
+  "phrase": "crayfish",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.065,
+    0.13
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.12
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.035,
+    0.0475,
+    0.0975
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.05,
+   0.12
+  ]
+ },
+ {
+  "name": "crisp",
+  "phrase": "crisp",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.042499999999999996,
+    0.055
+   ],
+   "fewshot": [
+    0.015,
+    0.055,
+    0.1
+   ],
+   "hint": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.008,
+    0.0215,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "crucible",
+  "phrase": "crucible",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.045,
+    0.045
+   ],
+   "fewshot": [
+    0.05,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.06,
+    0.08,
+    0.08
+   ],
+   "tuned": [
+    0.06,
+    0.06,
+    0.07
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.06,
+   0.06,
+   0.07
+  ]
+ },
+ {
+  "name": "crystal",
+  "phrase": "crystal",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.06
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.035,
+    0.04,
+    0.05
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "cue",
+  "phrase": "cue",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.009,
+    0.28
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.3
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.14
+   ],
+   "tuned": [
+    0.016,
+    0.016,
+    0.14
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "cutoff",
+  "phrase": "cutoff",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.035,
+    0.08
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "dainty",
+  "phrase": "dainty",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.03,
+    0.04
+   ],
+   "fewshot": [
+    0.02,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.02,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.02,
+   0.0325,
+   0.04
+  ]
+ },
+ {
+  "name": "date",
+  "phrase": "date",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.021,
+    0.024,
+    0.045
+   ],
+   "fewshot": [
+    0.015,
+    0.02,
+    0.03
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.025
+   ],
+   "tuned": [
+    0.018,
+    0.028,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.018,
+   0.024,
+   0.045
+  ]
+ },
+ {
+  "name": "delight",
+  "phrase": "turkish delight",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.022,
+    0.025,
+    0.025
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.03,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "deodorant",
+  "phrase": "deodorant",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.06,
+    0.115
+   ],
+   "fewshot": [
+    0.045,
+    0.045,
+    0.1
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.1
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.1
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.042499999999999996,
+   0.045,
+   0.1
+  ]
+ },
+ {
+  "name": "detector",
+  "phrase": "detector",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.022,
+    0.04,
+    0.068
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "dial",
+  "phrase": "dial",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.05,
+    0.05
+   ],
+   "fewshot": [
+    0.01,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.012,
+    0.045,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.04,
+   0.04
+  ]
+ },
+ {
+  "name": "diaphragm",
+  "phrase": "diaphragm",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.07,
+    0.07
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.002,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.012,
+    0.055,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "dibble",
+  "phrase": "dibble",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.032,
+    0.032,
+    0.17
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.035,
+    0.035,
+    0.065
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.03,
+   0.05
+  ]
+ },
+ {
+  "name": "dildo",
+  "phrase": "dildo",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.03,
+    0.085
+   ],
+   "fewshot": [
+    0.035,
+    0.04,
+    0.18
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "tuned": [
+    0.035,
+    0.035,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.035,
+   0.15
+  ]
+ },
+ {
+  "name": "dimmer",
+  "phrase": "dimmer",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.07,
+    0.115
+   ],
+   "fewshot": [
+    0.02,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.05,
+   0.06
+  ]
+ },
+ {
+  "name": "divinity",
+  "phrase": "divinity",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.04
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.04,
+   0.04
+  ]
+ },
+ {
+  "name": "domino",
+  "phrase": "domino",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.025,
+    0.05
+   ],
+   "fewshot": [
+    0.01,
+    0.025,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.025,
+    0.05
+   ],
+   "tuned": [
+    0.009,
+    0.02,
+    0.045
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.01,
+   0.025,
+   0.05
+  ]
+ },
+ {
+  "name": "doornail",
+  "phrase": "doornail",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.012,
+    0.065
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.03
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "douche",
+  "phrase": "douche",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.065,
+    0.065,
+    0.16
+   ],
+   "fewshot": [
+    0.06,
+    0.06,
+    0.15
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.16
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.055,
+   0.057499999999999996,
+   0.155
+  ]
+ },
+ {
+  "name": "doughboy",
+  "phrase": "doughboy",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.06,
+    0.12
+   ],
+   "fewshot": [
+    0.05,
+    0.08,
+    0.1
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.055,
+    0.07,
+    0.085
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.05,
+   0.07,
+   0.1
+  ]
+ },
+ {
+  "name": "dreidel",
+  "phrase": "dreidel",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.026,
+    0.028,
+    0.048
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.03,
+    0.035,
+    0.035
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.03,
+   0.03
+  ]
+ },
+ {
+  "name": "drove",
+  "phrase": "drove",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.05,
+    0.2
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.06
+   ],
+   "hint": [
+    0.04,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "drug",
+  "phrase": "generic drug",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.008,
+    0.016
+   ],
+   "fewshot": [
+    0.015,
+    0.02,
+    0.03
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "tuned": [
+    0.02,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "ducky",
+  "phrase": "ducky",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.06,
+    0.07,
+    0.078
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "hint": [
+    0.04,
+    0.05,
+    0.06
+   ],
+   "tuned": [
+    0.06,
+    0.07,
+    0.08
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.055,
+   0.060000000000000005,
+   0.069
+  ]
+ },
+ {
+  "name": "dumpling",
+  "phrase": "dumpling",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.035,
+    0.065
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.03,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "eggshell",
+  "phrase": "eggshell",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.042,
+    0.045
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.055
+   ],
+   "hint": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.042,
+    0.055
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.035,
+   0.041,
+   0.052500000000000005
+  ]
+ },
+ {
+  "name": "electrode",
+  "phrase": "electrode",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.02,
+    0.04
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.12
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.1
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "emblem",
+  "phrase": "emblem",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.045,
+    0.065
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.005,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.008,
+    0.045,
+    0.055
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.008,
+   0.045,
+   0.055
+  ]
+ },
+ {
+  "name": "emperor",
+  "phrase": "emperor",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.04,
+    0.085
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.035,
+    0.05,
+    0.07
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "empire",
+  "phrase": "empire",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.055,
+    0.19
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.03,
+    0.05,
+    0.07
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "enchilada",
+  "phrase": "enchilada",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.055,
+    0.14500000000000002
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.15
+   ],
+   "hint": [
+    0.03,
+    0.08,
+    0.12
+   ],
+   "tuned": [
+    0.04,
+    0.055,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.055,
+   0.14500000000000002
+  ]
+ },
+ {
+  "name": "falafel",
+  "phrase": "falafel",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.032,
+    0.042,
+    0.045
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.035,
+    0.04,
+    0.045
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0335,
+   0.04,
+   0.042499999999999996
+  ]
+ },
+ {
+  "name": "fife",
+  "phrase": "fife",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.019,
+    0.019,
+    0.29
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.3
+   ],
+   "tuned": [
+    0.04,
+    0.04,
+    0.21
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "fig",
+  "phrase": "fig",
+  "source": "lvis",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.042,
+    0.045,
+    0.055
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.04
+   ],
+   "tuned": [
+    0.035,
+    0.038,
+    0.045
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.037500000000000006,
+   0.039,
+   0.0475
+  ]
+ },
+ {
+  "name": "filament",
+  "phrase": "filament",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.02,
+    0.06
+   ],
+   "fewshot": [
+    0.0325,
+    0.0325,
+    0.22
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.2
+   ],
+   "tuned": [
+    0.0425,
+    0.0575,
+    0.12
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "finder",
+  "phrase": "finder",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.05,
+    0.1
+   ],
+   "fewshot": [
+    0.02,
+    0.06,
+    0.09
+   ],
+   "hint": [
+    0.02,
+    0.06,
+    0.09
+   ],
+   "tuned": [
+    0.015,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.06,
+   0.09
+  ]
+ },
+ {
+  "name": "flare",
+  "phrase": "flare",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.0205,
+    0.0205,
+    0.09
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.025,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.03,
+   0.14
+  ]
+ },
+ {
+  "name": "flasher",
+  "phrase": "flasher",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.04,
+    0.065
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.045,
+    0.065
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.03,
+   0.05
+  ]
+ },
+ {
+  "name": "float",
+  "phrase": "float",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.03,
+    0.08
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "flute",
+  "phrase": "flute",
+  "source": "open_images",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.025,
+    0.27
+   ],
+   "fewshot": [
+    0.02,
+    0.06,
+    0.3
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.65
+   ],
+   "tuned": [
+    0.04,
+    0.04,
+    0.19
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "fob",
+  "phrase": "fob",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.014,
+    0.033,
+    0.06
+   ],
+   "fewshot": [
+    0.015,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.018,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.014,
+   0.03,
+   0.05
+  ]
+ },
+ {
+  "name": "foot",
+  "phrase": "foot",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.065,
+    0.07,
+    0.18
+   ],
+   "fewshot": [
+    0.07,
+    0.08,
+    0.25
+   ],
+   "hint": [
+    0.03,
+    0.04,
+    0.1
+   ],
+   "tuned": [
+    0.07,
+    0.09,
+    0.24
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.07,
+   0.08,
+   0.24
+  ]
+ },
+ {
+  "name": "four",
+  "phrase": "petit four",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.032,
+    0.032
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.03,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.025,
+    0.03,
+    0.035
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.032,
+   0.035
+  ]
+ },
+ {
+  "name": "frank",
+  "phrase": "frank",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.023,
+    0.023,
+    0.135
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.028,
+    0.028,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.028,
+   0.028,
+   0.14
+  ]
+ },
+ {
+  "name": "fritter",
+  "phrase": "fritter",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.065,
+    0.08
+   ],
+   "fewshot": [
+    0.02,
+    0.07,
+    0.08
+   ],
+   "hint": [
+    0.03,
+    0.08,
+    0.08
+   ],
+   "tuned": [
+    0.025,
+    0.055,
+    0.065
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.025,
+   0.0675,
+   0.08
+  ]
+ },
+ {
+  "name": "fuse",
+  "phrase": "fuse",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.0064,
+    0.0064,
+    0.032
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.05
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.04
+   ],
+   "tuned": [
+    0.018,
+    0.018,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.015,
+   0.015,
+   0.045
+  ]
+ },
+ {
+  "name": "garnish",
+  "phrase": "garnish",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.025,
+    0.04
+   ],
+   "fewshot": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.015,
+    0.025,
+    0.04
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.012,
+   0.025,
+   0.04
+  ]
+ },
+ {
+  "name": "germ",
+  "phrase": "wheat germ",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.06,
+    0.15
+   ],
+   "fewshot": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "hint": [
+    0.002,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.024999999999999998,
+    0.038000000000000006,
+    0.064
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "glassware",
+  "phrase": "glassware",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.07,
+    0.07,
+    0.105
+   ],
+   "fewshot": [
+    0.06,
+    0.08,
+    0.12
+   ],
+   "hint": [
+    0.1,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.07,
+    0.07,
+    0.1
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.07,
+   0.07,
+   0.105
+  ]
+ },
+ {
+  "name": "gnocchi",
+  "phrase": "gnocchi",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.022,
+    0.032
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.018,
+    0.02,
+    0.03
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.019,
+   0.02,
+   0.03
+  ]
+ },
+ {
+  "name": "golden",
+  "phrase": "grimes' golden",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.067,
+    0.068,
+    0.072
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "gooseberry",
+  "phrase": "gooseberry",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.019,
+    0.019,
+    0.022
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.022,
+    0.023,
+    0.025
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.015,
+   0.015,
+   0.015
+  ]
+ },
+ {
+  "name": "gouge",
+  "phrase": "gouge",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.032,
+    0.22
+   ],
+   "fewshot": [
+    0.025,
+    0.025,
+    0.18
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.035,
+    0.18
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.032,
+   0.18
+  ]
+ },
+ {
+  "name": "graduate",
+  "phrase": "graduate",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.052,
+    0.052,
+    0.19
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.12
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.05,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "guava",
+  "phrase": "guava",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.063,
+    0.065,
+    0.085
+   ],
+   "fewshot": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "hint": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "tuned": [
+    0.055,
+    0.065,
+    0.075
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.06,
+   0.0625,
+   0.07250000000000001
+  ]
+ },
+ {
+  "name": "gum",
+  "phrase": "gum",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.015,
+    0.025
+   ],
+   "fewshot": [
+    0.015,
+    0.03,
+    0.075
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.07
+   ],
+   "tuned": [
+    0.012,
+    0.018,
+    0.025
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "gumbo",
+  "phrase": "gumbo",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.07,
+    0.07,
+    0.09
+   ],
+   "fewshot": [
+    0.05,
+    0.09,
+    0.09
+   ],
+   "hint": [
+    0.1,
+    0.15,
+    0.15
+   ],
+   "tuned": [
+    0.055,
+    0.07,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.055,
+   0.07,
+   0.09
+  ]
+ },
+ {
+  "name": "gyroscope",
+  "phrase": "gyroscope",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.065,
+    0.068,
+    0.072
+   ],
+   "fewshot": [
+    0.03,
+    0.08,
+    0.08
+   ],
+   "hint": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.07,
+    0.07
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "hammerhead",
+  "phrase": "hammerhead",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.035,
+    0.13
+   ],
+   "fewshot": [
+    0.05,
+    0.06,
+    0.28
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.055,
+    0.16
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "handset",
+  "phrase": "handset",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.05,
+    0.18
+   ],
+   "fewshot": [
+    0.01,
+    0.07,
+    0.16
+   ],
+   "hint": [
+    0.01,
+    0.07,
+    0.15
+   ],
+   "tuned": [
+    0.015,
+    0.065,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.07,
+   0.15
+  ]
+ },
+ {
+  "name": "harmonica",
+  "phrase": "harmonica",
+  "source": "open_images",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.028,
+    0.105
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.1
+   ],
+   "hint": [
+    0.015,
+    0.04,
+    0.1
+   ],
+   "tuned": [
+    0.018,
+    0.035,
+    0.105
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.019,
+   0.0325,
+   0.10250000000000001
+  ]
+ },
+ {
+  "name": "hone",
+  "phrase": "hone",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.03,
+    0.05,
+    0.15
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "hookup",
+  "phrase": "hookup",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.0135,
+    0.0215,
+    0.0425
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "host",
+  "phrase": "host",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.035,
+    0.035
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.035,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "hotdog",
+  "phrase": "hotdog",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.055,
+    0.15
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "tuned": [
+    0.028,
+    0.028,
+    0.145
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.03,
+   0.15
+  ]
+ },
+ {
+  "name": "huckleberry",
+  "phrase": "huckleberry",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.009,
+    0.009
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.012,
+    0.013,
+    0.014
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.012,
+   0.013,
+   0.014
+  ]
+ },
+ {
+  "name": "hunter",
+  "phrase": "hunter",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.045,
+    0.1
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.045,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "ice",
+  "phrase": "ice",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.028,
+    0.03,
+    0.03
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.03,
+    0.035
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.028999999999999998,
+   0.03,
+   0.03
+  ]
+ },
+ {
+  "name": "illumination",
+  "phrase": "source of illumination",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.038,
+    0.1
+   ],
+   "fewshot": [
+    0.04,
+    0.06,
+    0.08
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.06,
+    0.06,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.05,
+   0.06,
+   0.1
+  ]
+ },
+ {
+  "name": "implement",
+  "phrase": "implement",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.025,
+    0.16
+   ],
+   "fewshot": [
+    0.02,
+    0.04,
+    0.15
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.015,
+    0.035,
+    0.16
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "incense",
+  "phrase": "incense",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.025,
+    0.22
+   ],
+   "fewshot": [
+    0.005,
+    0.005,
+    0.25
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.2
+   ],
+   "tuned": [
+    0.025,
+    0.025,
+    0.15000000000000002
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "indicator",
+  "phrase": "indicator",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.055,
+    0.085
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.03,
+    0.035,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "insert",
+  "phrase": "insert",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.045
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.02,
+    0.035,
+    0.035
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.035,
+   0.045
+  ]
+ },
+ {
+  "name": "jack",
+  "phrase": "jack",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.03,
+    0.03
+   ],
+   "fewshot": [
+    0.06,
+    0.06,
+    0.15
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.055,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "jalapeno",
+  "phrase": "jalapeno",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.023,
+    0.025,
+    0.075
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.07
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.04
+   ],
+   "tuned": [
+    0.025,
+    0.025,
+    0.09
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.025,
+   0.075
+  ]
+ },
+ {
+  "name": "jaw",
+  "phrase": "jaw",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.07,
+    0.13
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "jerky",
+  "phrase": "jerky",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.025,
+    0.085
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.015,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "jimmy",
+  "phrase": "jimmy",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.025,
+    0.24
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.12
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.035,
+    0.12
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "jonathan",
+  "phrase": "jonathan",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.067,
+    0.07,
+    0.075
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.055,
+    0.065,
+    0.07
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.052500000000000005,
+   0.0575,
+   0.060000000000000005
+  ]
+ },
+ {
+  "name": "jumble",
+  "phrase": "jumble",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.045,
+    0.06
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.05,
+    0.0625
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.045,
+   0.05,
+   0.055
+  ]
+ },
+ {
+  "name": "kaleidoscope",
+  "phrase": "kaleidoscope",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.032,
+    0.032,
+    0.09
+   ],
+   "fewshot": [
+    0.035,
+    0.035,
+    0.22
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.15
+   ],
+   "tuned": [
+    0.03,
+    0.03,
+    0.15
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.035,
+   0.15
+  ]
+ },
+ {
+  "name": "kazoo",
+  "phrase": "kazoo",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.023,
+    0.025,
+    0.12
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.035,
+    0.095
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.023,
+   0.025,
+   0.1
+  ]
+ },
+ {
+  "name": "kebab",
+  "phrase": "kebab",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.04,
+    0.22
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.15
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.12
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.16
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.04,
+   0.16
+  ]
+ },
+ {
+  "name": "kiev",
+  "phrase": "chicken kiev",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.065,
+    0.105
+   ],
+   "fewshot": [
+    0.06,
+    0.07,
+    0.08
+   ],
+   "hint": [
+    0.05,
+    0.07,
+    0.1
+   ],
+   "tuned": [
+    0.06,
+    0.065,
+    0.075
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.055,
+   0.0675,
+   0.09
+  ]
+ },
+ {
+  "name": "kiss",
+  "phrase": "kiss",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.022,
+    0.023,
+    0.024
+   ],
+   "fewshot": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.01,
+    0.015,
+    0.02
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "kiwi",
+  "phrase": "kiwi",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.05,
+    0.07
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.07
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.05,
+   0.05,
+   0.07
+  ]
+ },
+ {
+  "name": "knight",
+  "phrase": "knight",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.035500000000000004,
+    0.0535
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.07
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.03,
+    0.045,
+    0.085
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.035500000000000004,
+   0.0535
+  ]
+ },
+ {
+  "name": "label",
+  "phrase": "label",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.025,
+    0.045
+   ],
+   "fewshot": [
+    0.005,
+    0.02,
+    0.05
+   ],
+   "hint": [
+    0.001,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.01,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "laser",
+  "phrase": "laser",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.018,
+    0.13
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.14
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.035,
+    0.13
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.03,
+   0.14
+  ]
+ },
+ {
+  "name": "lead",
+  "phrase": "lead",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.03,
+    0.06
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "leaf",
+  "phrase": "leaf",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.035,
+    0.065
+   ],
+   "fewshot": [
+    0.005,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.001,
+    0.04,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.04,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "leek",
+  "phrase": "leek",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.045,
+    0.26
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.2
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.22
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.042499999999999996,
+   0.0475,
+   0.235
+  ]
+ },
+ {
+  "name": "lens",
+  "phrase": "lens",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.06,
+    0.06
+   ],
+   "fewshot": [
+    0.005,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.005,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.020999999999999998,
+    0.0575,
+    0.0575
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "lentil",
+  "phrase": "lentil",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.006,
+    0.007
+   ],
+   "fewshot": [
+    0.005,
+    0.007,
+    0.007
+   ],
+   "hint": [
+    0.002,
+    0.002,
+    0.002
+   ],
+   "tuned": null
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "level",
+  "phrase": "level",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.045,
+    0.23
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.25
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.018,
+    0.045,
+    0.18
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "lever",
+  "phrase": "lever",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.18
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "tuned": [
+    0.02,
+    0.025,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.03,
+   0.15
+  ]
+ },
+ {
+  "name": "licorice",
+  "phrase": "licorice",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.012,
+    0.12
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.12
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.1
+   ],
+   "tuned": [
+    0.018,
+    0.025,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.012,
+   0.12
+  ]
+ },
+ {
+  "name": "linchpin",
+  "phrase": "linchpin",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.035,
+    0.05
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.03
+   ],
+   "tuned": [
+    0.018,
+    0.018,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "locket",
+  "phrase": "locket",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.025,
+    0.035
+   ],
+   "fewshot": [
+    0.01,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.005,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.012,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "lolly",
+  "phrase": "ice lolly",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.045,
+    0.13
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.12
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.12
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.02,
+   0.0375,
+   0.12
+  ]
+ },
+ {
+  "name": "lure",
+  "phrase": "fisherman's lure",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.025,
+    0.085
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.06
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.035,
+    0.085
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.03,
+   0.085
+  ]
+ },
+ {
+  "name": "macadamia",
+  "phrase": "macadamia",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.019,
+    0.02,
+    0.022
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.025,
+    0.028,
+    0.03
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.02,
+   0.02,
+   0.020999999999999998
+  ]
+ },
+ {
+  "name": "macaroni",
+  "phrase": "macaroni",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.015,
+    0.025
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.06
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "macaroon",
+  "phrase": "macaroon",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.045,
+    0.045
+   ],
+   "fewshot": [
+    0.025,
+    0.045,
+    0.045
+   ],
+   "hint": [
+    0.025,
+    0.045,
+    0.045
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.045
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.025,
+   0.045,
+   0.045
+  ]
+ },
+ {
+  "name": "mackerel",
+  "phrase": "mackerel",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.06,
+    0.25
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.25
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.25
+   ],
+   "tuned": [
+    0.035,
+    0.055,
+    0.22
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.037500000000000006,
+   0.052500000000000005,
+   0.25
+  ]
+ },
+ {
+  "name": "malt",
+  "phrase": "malt",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.06,
+    0.12
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "mandarin",
+  "phrase": "mandarin",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.051,
+    0.062,
+    0.065
+   ],
+   "fewshot": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "hint": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "tuned": [
+    0.05,
+    0.062,
+    0.065
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0605,
+   0.066,
+   0.0675
+  ]
+ },
+ {
+  "name": "marzipan",
+  "phrase": "marzipan",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.08
+   ],
+   "fewshot": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.03,
+    0.04
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "match",
+  "phrase": "match",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.005,
+    0.045
+   ],
+   "fewshot": [
+    0.005,
+    0.005,
+    0.05
+   ],
+   "hint": [
+    0.002,
+    0.004,
+    0.045
+   ],
+   "tuned": [
+    0.008,
+    0.012,
+    0.04
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "medal",
+  "phrase": "medal",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.055,
+    0.055
+   ],
+   "fewshot": [
+    0.005,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.005,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.008,
+    0.065,
+    0.065
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.005,
+   0.05,
+   0.05
+  ]
+ },
+ {
+  "name": "memory",
+  "phrase": "memory",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.031,
+    0.133
+   ],
+   "fewshot": [
+    0.005,
+    0.01,
+    0.035
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.012,
+    0.04,
+    0.065
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "mic",
+  "phrase": "mic",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.05,
+    0.18
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.16499999999999998
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.16
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.05,
+   0.05,
+   0.16249999999999998
+  ]
+ },
+ {
+  "name": "microfilm",
+  "phrase": "microfilm",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.045,
+    0.045
+   ],
+   "fewshot": [
+    0.005,
+    0.015,
+    0.135
+   ],
+   "hint": [
+    0.001,
+    0.025,
+    0.035
+   ],
+   "tuned": [
+    0.012,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "mignon",
+  "phrase": "filet mignon",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.06,
+    0.07
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.035,
+    0.05,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "millet",
+  "phrase": "millet",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.016,
+    0.018,
+    0.055
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.014,
+    0.019,
+    0.026000000000000002
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "miniature",
+  "phrase": "miniature",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.027,
+    0.032,
+    0.045
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.06
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.027,
+   0.032,
+   0.045
+  ]
+ },
+ {
+  "name": "molding",
+  "phrase": "molding",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.025,
+    0.08
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.1
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "monocle",
+  "phrase": "monocle",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.043,
+    0.045
+   ],
+   "fewshot": [
+    0.005,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.045,
+    0.05
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.045,
+   0.05
+  ]
+ },
+ {
+  "name": "morello",
+  "phrase": "morello",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.021,
+    0.022
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.018,
+    0.019,
+    0.022
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0165,
+   0.017,
+   0.0185
+  ]
+ },
+ {
+  "name": "morsel",
+  "phrase": "choice morsel",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.02,
+    0.025
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.018,
+    0.025,
+    0.035
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "mount",
+  "phrase": "mount",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.055,
+    0.085
+   ],
+   "fewshot": [
+    0.03,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.055,
+    0.09
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.055,
+   0.085
+  ]
+ },
+ {
+  "name": "mousetrap",
+  "phrase": "mousetrap",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.019,
+    0.0465,
+    0.1
+   ],
+   "fewshot": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "hint": [
+    0.05,
+    0.06,
+    0.11
+   ],
+   "tuned": [
+    0.035,
+    0.055,
+    0.11
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.06,
+   0.11
+  ]
+ },
+ {
+  "name": "mousse",
+  "phrase": "mousse",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.06,
+    0.06
+   ],
+   "fewshot": [
+    0.05,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.05,
+    0.08,
+    0.08
+   ],
+   "tuned": [
+    0.05,
+    0.055,
+    0.06
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.05,
+   0.06,
+   0.06
+  ]
+ },
+ {
+  "name": "movement",
+  "phrase": "movement",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.035,
+    0.04
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.015,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.06,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "mozzarella",
+  "phrase": "mozzarella",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.055,
+    0.065,
+    0.07
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.05,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.05,
+   0.05
+  ]
+ },
+ {
+  "name": "mulberry",
+  "phrase": "mulberry",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.013,
+    0.025
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.015,
+    0.016,
+    0.022
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.015,
+   0.015,
+   0.015
+  ]
+ },
+ {
+  "name": "mullet",
+  "phrase": "mullet",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.06,
+    0.24
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.3
+   ],
+   "tuned": [
+    0.055,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "mussel",
+  "phrase": "mussel",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.023,
+    0.033,
+    0.065
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.06
+   ],
+   "hint": [
+    0.03,
+    0.04,
+    0.06
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.07
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.04,
+   0.06
+  ]
+ },
+ {
+  "name": "nacho",
+  "phrase": "nacho",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.006500000000000001,
+    0.0475,
+    0.055
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.06
+   ],
+   "hint": [
+    0.005,
+    0.05,
+    0.06
+   ],
+   "tuned": [
+    0.012,
+    0.035,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "napoleon",
+  "phrase": "napoleon",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.052500000000000005,
+    0.095
+   ],
+   "fewshot": [
+    0.06,
+    0.08,
+    0.08
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.1
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.09
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "negative",
+  "phrase": "negative",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.035,
+    0.038
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.012,
+    0.06,
+    0.085
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "nipple",
+  "phrase": "nipple",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.043,
+    0.05,
+    0.05
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.03,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "noodle",
+  "phrase": "noodle",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.008,
+    0.12
+   ],
+   "fewshot": [
+    0.005,
+    0.005,
+    0.25
+   ],
+   "hint": [
+    0.005,
+    0.01,
+    0.2
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.16
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "note",
+  "phrase": "note",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.05,
+    0.076
+   ],
+   "fewshot": [
+    0.005,
+    0.08,
+    0.1
+   ],
+   "hint": [
+    0.001,
+    0.07,
+    0.1
+   ],
+   "tuned": [
+    0.01,
+    0.05,
+    0.075
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "notion",
+  "phrase": "notion",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.03,
+    0.055
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.07500000000000001,
+    0.11
+   ],
+   "tuned": [
+    0.015,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "nougat",
+  "phrase": "nougat",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.025,
+    0.045
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.018,
+    0.025,
+    0.04
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.018,
+   0.025,
+   0.045
+  ]
+ },
+ {
+  "name": "nozzle",
+  "phrase": "nozzle",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.025,
+    0.065
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.04,
+    0.09
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.03,
+   0.05
+  ]
+ },
+ {
+  "name": "nutmeg",
+  "phrase": "nutmeg",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.016,
+    0.018,
+    0.025
+   ],
+   "fewshot": [
+    0.025,
+    0.025,
+    0.025
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.02,
+    0.02,
+    0.025
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "oat",
+  "phrase": "oat",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.005,
+    0.01
+   ],
+   "fewshot": [
+    0.005,
+    0.005,
+    0.01
+   ],
+   "hint": [
+    0.003,
+    0.003,
+    0.005
+   ],
+   "tuned": [
+    0.006,
+    0.0085,
+    0.012
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "objective",
+  "phrase": "objective",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.025,
+    0.045
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.0275,
+    0.06,
+    0.11
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "oboe",
+  "phrase": "oboe",
+  "source": "open_images",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.03,
+    0.28
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.3
+   ],
+   "hint": [
+    0.17,
+    0.17,
+    0.66
+   ],
+   "tuned": [
+    0.035,
+    0.035,
+    0.12
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "okra",
+  "phrase": "okra",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.018,
+    0.09
+   ],
+   "fewshot": [
+    0.025,
+    0.025,
+    0.1
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.025,
+    0.09
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.025,
+   0.09
+  ]
+ },
+ {
+  "name": "olive",
+  "phrase": "olive",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.016,
+    0.017,
+    0.025
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.018,
+    0.019,
+    0.022
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.018,
+   0.019,
+   0.022
+  ]
+ },
+ {
+  "name": "oreo",
+  "phrase": "oreo",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.045,
+    0.045
+   ],
+   "fewshot": [
+    0.009,
+    0.045,
+    0.045
+   ],
+   "hint": [
+    0.012,
+    0.045,
+    0.045
+   ],
+   "tuned": [
+    0.018,
+    0.045,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.012,
+   0.045,
+   0.045
+  ]
+ },
+ {
+  "name": "parsnip",
+  "phrase": "parsnip",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.055,
+    0.19
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.2
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.15
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.16
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.042499999999999996,
+   0.0475,
+   0.175
+  ]
+ },
+ {
+  "name": "passkey",
+  "phrase": "passkey",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.007,
+    0.023,
+    0.055
+   ],
+   "fewshot": [
+    0.005,
+    0.02,
+    0.05
+   ],
+   "hint": [
+    0.005,
+    0.02,
+    0.06
+   ],
+   "tuned": [
+    0.008,
+    0.018,
+    0.065
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.005,
+   0.02,
+   0.055
+  ]
+ },
+ {
+  "name": "pave",
+  "phrase": "pave",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.06,
+    0.1
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.04,
+    0.065,
+    0.1
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "pawn",
+  "phrase": "pawn",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.028,
+    0.028,
+    0.045
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.07
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.025,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.025,
+   0.045
+  ]
+ },
+ {
+  "name": "pea",
+  "phrase": "pea",
+  "source": "lvis",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.008,
+    0.008
+   ],
+   "fewshot": [
+    0.007,
+    0.007,
+    0.007
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.007,
+    0.008,
+    0.009
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.007,
+   0.008,
+   0.008
+  ]
+ },
+ {
+  "name": "pebble",
+  "phrase": "pebble",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.016,
+    0.025,
+    0.035
+   ],
+   "fewshot": [
+    0.01,
+    0.015,
+    0.02
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.022,
+    0.032,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "pedal",
+  "phrase": "pedal",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.07,
+    0.11
+   ],
+   "fewshot": [
+    0.04,
+    0.06,
+    0.12
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.06,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.025,
+   0.06,
+   0.11
+  ]
+ },
+ {
+  "name": "pendant",
+  "phrase": "pendant",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.023,
+    0.035
+   ],
+   "fewshot": [
+    0.01,
+    0.03,
+    0.04
+   ],
+   "hint": [
+    0.005,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.012,
+    0.03,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "penny",
+  "phrase": "penny",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.01905,
+    0.01905
+   ],
+   "fewshot": null,
+   "hint": [
+    0.0015,
+    0.019,
+    0.019
+   ],
+   "tuned": null
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "peppermint",
+  "phrase": "peppermint",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.022,
+    0.022
+   ],
+   "fewshot": [
+    0.005,
+    0.025,
+    0.025
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.02
+   ],
+   "tuned": [
+    0.006,
+    0.028,
+    0.028
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "pepperoni",
+  "phrase": "pepperoni",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.04,
+    0.04
+   ],
+   "fewshot": [
+    0.005,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.005,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.005,
+    0.035,
+    0.035
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.005,
+   0.037500000000000006,
+   0.037500000000000006
+  ]
+ },
+ {
+  "name": "pick",
+  "phrase": "pick",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.026,
+    0.03
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.025,
+    0.14
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "pill",
+  "phrase": "pill",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.008,
+    0.018
+   ],
+   "fewshot": [
+    0.006,
+    0.006,
+    0.01
+   ],
+   "hint": [
+    0.003,
+    0.006,
+    0.006
+   ],
+   "tuned": [
+    0.005,
+    0.007,
+    0.012
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "pimento",
+  "phrase": "pimento",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.06,
+    0.08
+   ],
+   "fewshot": [
+    0.015,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "tuned": [
+    0.018,
+    0.022,
+    0.025
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "pincer",
+  "phrase": "pincer",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.05,
+    0.18
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.12
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.05,
+    0.18
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0225,
+   0.05,
+   0.16499999999999998
+  ]
+ },
+ {
+  "name": "pippin",
+  "phrase": "pippin",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.065,
+    0.07,
+    0.072
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.06,
+    0.065,
+    0.07
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.06,
+   0.065,
+   0.07
+  ]
+ },
+ {
+  "name": "pistachio",
+  "phrase": "pistachio",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.012,
+    0.02
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "hint": [
+    0.008,
+    0.01,
+    0.012
+   ],
+   "tuned": [
+    0.011,
+    0.014,
+    0.022
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.012,
+   0.02
+  ]
+ },
+ {
+  "name": "plantain",
+  "phrase": "plantain",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.055,
+    0.21
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.22
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.2
+   ],
+   "tuned": [
+    0.035,
+    0.055,
+    0.19
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.04,
+   0.0475,
+   0.20500000000000002
+  ]
+ },
+ {
+  "name": "poker",
+  "phrase": "poker",
+  "source": "lvis",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.025,
+    0.28
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.28
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.3
+   ],
+   "tuned": [
+    0.018,
+    0.04,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "pollack",
+  "phrase": "pollack",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.06,
+    0.26
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.25
+   ],
+   "hint": [
+    0.04,
+    0.05,
+    0.25
+   ],
+   "tuned": [
+    0.035,
+    0.065,
+    0.16
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.05,
+   0.25
+  ]
+ },
+ {
+  "name": "porgy",
+  "phrase": "porgy",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.072,
+    0.24
+   ],
+   "fewshot": [
+    0.07,
+    0.08,
+    0.22
+   ],
+   "hint": [
+    0.1,
+    0.15,
+    0.25
+   ],
+   "tuned": [
+    0.06,
+    0.07,
+    0.16
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "prima",
+  "phrase": "prima",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.055,
+    0.105
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.045,
+    0.06,
+    0.0925
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "prism",
+  "phrase": "prism",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.04,
+    0.06
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.03,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "probe",
+  "phrase": "probe",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.012,
+    0.12
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "tuned": [
+    0.022,
+    0.022,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.02,
+   0.15
+  ]
+ },
+ {
+  "name": "prod",
+  "phrase": "prod",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.026500000000000003,
+    0.0285,
+    0.22999999999999998
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.2
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.022,
+    0.022,
+    0.16
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.022,
+   0.022,
+   0.2
+  ]
+ },
+ {
+  "name": "puff",
+  "phrase": "puff",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.06,
+    0.065
+   ],
+   "fewshot": [
+    0.03,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.0475,
+    0.07,
+    0.07
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "pull",
+  "phrase": "pull",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.028,
+    0.1
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.04
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.018,
+    0.025,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.025,
+   0.045
+  ]
+ },
+ {
+  "name": "pulse",
+  "phrase": "pulse",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.008,
+    0.009
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "push",
+  "phrase": "bell push",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.028,
+    0.065
+   ],
+   "fewshot": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.04
+   ],
+   "tuned": [
+    0.02,
+    0.03,
+    0.04
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "queen",
+  "phrase": "queen",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.038,
+    0.038,
+    0.085
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.09
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.038,
+    0.045,
+    0.095
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.038,
+   0.04,
+   0.09
+  ]
+ },
+ {
+  "name": "quill",
+  "phrase": "quill",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.04,
+    0.22
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.25
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.2
+   ],
+   "tuned": [
+    0.018,
+    0.025,
+    0.25
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "quince",
+  "phrase": "quince",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.072,
+    0.0785,
+    0.085
+   ],
+   "fewshot": [
+    0.065,
+    0.065,
+    0.08
+   ],
+   "hint": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "tuned": [
+    0.062,
+    0.068,
+    0.078
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0635,
+   0.0665,
+   0.079
+  ]
+ },
+ {
+  "name": "raisin",
+  "phrase": "raisin",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.007,
+    0.009,
+    0.014
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "hint": [
+    0.008,
+    0.008,
+    0.008
+   ],
+   "tuned": [
+    0.012,
+    0.014,
+    0.018
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "rasp",
+  "phrase": "rasp",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.028,
+    0.035,
+    0.25
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.025,
+    0.05,
+    0.22
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "ratchet",
+  "phrase": "ratchet",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.2
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.15
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.035,
+    0.05,
+    0.18
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "rattle",
+  "phrase": "rattle",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.05,
+    0.12
+   ],
+   "fewshot": [
+    0.06,
+    0.06,
+    0.12
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.05,
+    0.055,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.05,
+   0.05,
+   0.12
+  ]
+ },
+ {
+  "name": "ravioli",
+  "phrase": "ravioli",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.045,
+    0.045
+   ],
+   "fewshot": [
+    0.015,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.02,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.02,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.04,
+   0.04
+  ]
+ },
+ {
+  "name": "razor",
+  "phrase": "razor",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.022,
+    0.042,
+    0.135
+   ],
+   "fewshot": [
+    0.025,
+    0.04,
+    0.09
+   ],
+   "hint": [
+    0.03,
+    0.04,
+    0.15
+   ],
+   "tuned": [
+    0.018,
+    0.045,
+    0.14
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "readout",
+  "phrase": "readout",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.06,
+    0.1
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.01,
+    0.07,
+    0.1
+   ],
+   "tuned": [
+    0.018,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "reed",
+  "phrase": "reed",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.008,
+    0.18
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.2
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "relay",
+  "phrase": "relay",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.016,
+    0.029
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.028,
+    0.03,
+    0.035
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "remover",
+  "phrase": "remover",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.058
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.1
+   ],
+   "tuned": [
+    0.035,
+    0.0475,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "reset",
+  "phrase": "reset",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.016,
+    0.024,
+    0.030000000000000002
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.015,
+    0.035,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.016,
+   0.03,
+   0.030000000000000002
+  ]
+ },
+ {
+  "name": "retainer",
+  "phrase": "retainer",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.05,
+    0.065
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.06
+   ],
+   "hint": [
+    0.02,
+    0.04,
+    0.06
+   ],
+   "tuned": [
+    0.012,
+    0.045,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "retractor",
+  "phrase": "retractor",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.022,
+    0.028,
+    0.16
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.15
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.02,
+    0.035,
+    0.16
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.03,
+   0.16
+  ]
+ },
+ {
+  "name": "rhubarb",
+  "phrase": "rhubarb",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.019,
+    0.026,
+    0.24
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.25
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.3
+   ],
+   "tuned": [
+    0.04,
+    0.045,
+    0.22
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.045,
+   0.25
+  ]
+ },
+ {
+  "name": "rib",
+  "phrase": "rib",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.028,
+    0.045,
+    0.15
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.15
+   ],
+   "hint": [
+    0.04,
+    0.06,
+    0.12
+   ],
+   "tuned": [
+    0.045,
+    0.065,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.045,
+   0.15
+  ]
+ },
+ {
+  "name": "rind",
+  "phrase": "orange rind",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.045,
+    0.08
+   ],
+   "fewshot": [
+    0.02,
+    0.06,
+    0.08
+   ],
+   "hint": [
+    0.02,
+    0.06,
+    0.08
+   ],
+   "tuned": [
+    0.025,
+    0.065,
+    0.075
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.02,
+   0.06,
+   0.08
+  ]
+ },
+ {
+  "name": "rivet",
+  "phrase": "rivet",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.009,
+    0.025
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "hint": [
+    0.003,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.009000000000000001,
+    0.01,
+    0.013000000000000001
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "rock",
+  "phrase": "rock",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.045,
+    0.065
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.045,
+   0.06
+  ]
+ },
+ {
+  "name": "rook",
+  "phrase": "rook",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.03,
+    0.045
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.05,
+    0.05,
+    0.08
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "roulette",
+  "phrase": "roulette",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.07,
+    0.07
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.04,
+    0.15,
+    0.15
+   ],
+   "tuned": [
+    0.04,
+    0.07,
+    0.07
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "round",
+  "phrase": "round",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.04,
+    0.04
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.04,
+    0.07,
+    0.07
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "rounder",
+  "phrase": "rounder",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.032,
+    0.05,
+    0.06
+   ],
+   "fewshot": [
+    0.05,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "rule",
+  "phrase": "rule",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.03,
+    0.15
+   ],
+   "fewshot": [
+    0.005,
+    0.03,
+    0.3
+   ],
+   "hint": [
+    0.005,
+    0.02,
+    0.3
+   ],
+   "tuned": [
+    0.008,
+    0.04,
+    0.3
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "sable",
+  "phrase": "sable",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.009,
+    0.145
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.15
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "sardine",
+  "phrase": "sardine",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.022,
+    0.03,
+    0.13
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.1
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.1
+   ],
+   "tuned": [
+    0.022,
+    0.035,
+    0.105
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.03,
+   0.1
+  ]
+ },
+ {
+  "name": "sashimi",
+  "phrase": "sashimi",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.03,
+    0.065
+   ],
+   "fewshot": [
+    0.02,
+    0.06,
+    0.08
+   ],
+   "hint": [
+    0.01,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.015,
+    0.055,
+    0.09
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "satsuma",
+  "phrase": "satsuma",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.061,
+    0.065
+   ],
+   "fewshot": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.048,
+    0.055,
+    0.06
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.05,
+   0.057499999999999996,
+   0.06
+  ]
+ },
+ {
+  "name": "scallop",
+  "phrase": "scallop",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.07,
+    0.08
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.04
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.055
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "scalpel",
+  "phrase": "scalpel",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.014,
+    0.1475
+   ],
+   "fewshot": [
+    0.015,
+    0.02,
+    0.15
+   ],
+   "hint": [
+    0.005,
+    0.01,
+    0.14
+   ],
+   "tuned": [
+    0.012,
+    0.022,
+    0.14
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "scone",
+  "phrase": "scone",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.065,
+    0.08
+   ],
+   "fewshot": [
+    0.05,
+    0.07,
+    0.08
+   ],
+   "hint": [
+    0.04,
+    0.06,
+    0.06
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.065
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.042499999999999996,
+   0.0625,
+   0.07250000000000001
+  ]
+ },
+ {
+  "name": "scope",
+  "phrase": "scope",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.05,
+    0.19
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.25
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.18
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.05,
+   0.05,
+   0.19
+  ]
+ },
+ {
+  "name": "scratcher",
+  "phrase": "scratcher",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.035,
+    0.19
+   ],
+   "fewshot": [
+    0.01,
+    0.04,
+    0.12
+   ],
+   "hint": [
+    0.02,
+    0.15,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.14
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "sector",
+  "phrase": "sector",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.06,
+    0.08
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.08
+   ],
+   "hint": [
+    0.02,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.02,
+    0.06,
+    0.09
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "seed",
+  "phrase": "seed",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.008,
+    0.015
+   ],
+   "fewshot": [
+    0.005,
+    0.005,
+    0.01
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.006,
+    0.008,
+    0.012
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "segment",
+  "phrase": "segment",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.1
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.08
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.03,
+    0.04,
+    0.08
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "servo",
+  "phrase": "servo",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.04,
+    0.055
+   ],
+   "fewshot": [
+    0.02,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.04
+   ],
+   "tuned": [
+    0.025,
+    0.038,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.04,
+   0.045
+  ]
+ },
+ {
+  "name": "sharp",
+  "phrase": "sharp",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.016,
+    0.14
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.1
+   ],
+   "tuned": [
+    0.012,
+    0.045,
+    0.16
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "shaver",
+  "phrase": "shaver",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.055,
+    0.16
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.07
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.15
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.045,
+   0.055,
+   0.15
+  ]
+ },
+ {
+  "name": "sheath",
+  "phrase": "sheath",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.045,
+    0.18
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.25
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.18
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.045,
+   0.18
+  ]
+ },
+ {
+  "name": "shim",
+  "phrase": "shim",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.025,
+    0.06
+   ],
+   "fewshot": [
+    0.005,
+    0.02,
+    0.05
+   ],
+   "hint": [
+    0.001,
+    0.01,
+    0.02
+   ],
+   "tuned": null
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "shooter",
+  "phrase": "pea shooter",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.012,
+    0.12
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "tuned": [
+    0.035,
+    0.035,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.03,
+   0.12
+  ]
+ },
+ {
+  "name": "shortcake",
+  "phrase": "shortcake",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.055,
+    0.06,
+    0.08
+   ],
+   "fewshot": [
+    0.060000000000000005,
+    0.07500000000000001,
+    0.095
+   ],
+   "hint": [
+    0.05,
+    0.08,
+    0.08
+   ],
+   "tuned": [
+    0.0575,
+    0.065,
+    0.07
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.05625,
+   0.07,
+   0.08
+  ]
+ },
+ {
+  "name": "shunt",
+  "phrase": "shunt",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.025,
+    0.06
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.05
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.02,
+   0.05
+  ]
+ },
+ {
+  "name": "sinker",
+  "phrase": "sinker",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.018,
+    0.032
+   ],
+   "fewshot": [
+    0.015,
+    0.02,
+    0.03
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.018,
+    0.025,
+    0.04
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.015,
+   0.02,
+   0.032
+  ]
+ },
+ {
+  "name": "slider",
+  "phrase": "slider",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.065,
+    0.07
+   ],
+   "fewshot": [
+    0.01,
+    0.02,
+    0.04
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.04
+   ],
+   "tuned": [
+    0.012,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "smith",
+  "phrase": "granny smith",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.069,
+    0.072,
+    0.075
+   ],
+   "fewshot": [
+    0.07,
+    0.07,
+    0.08
+   ],
+   "hint": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "tuned": [
+    0.069,
+    0.071,
+    0.074
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0695,
+   0.07050000000000001,
+   0.0745
+  ]
+ },
+ {
+  "name": "snap",
+  "phrase": "snap",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.015,
+    0.015
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "hint": [
+    0.005,
+    0.01,
+    0.02
+   ],
+   "tuned": [
+    0.012,
+    0.018,
+    0.025
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "soldier",
+  "phrase": "toy soldier",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.055
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.02,
+    0.025,
+    0.055
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.03,
+   0.055
+  ]
+ },
+ {
+  "name": "sole",
+  "phrase": "sole",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.07,
+    0.18
+   ],
+   "fewshot": [
+    0.04,
+    0.07,
+    0.28
+   ],
+   "hint": [
+    0.1,
+    0.1,
+    0.25
+   ],
+   "tuned": [
+    0.025,
+    0.07,
+    0.25
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "solitaire",
+  "phrase": "solitaire",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.019,
+    0.022
+   ],
+   "fewshot": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.018,
+    0.05,
+    0.07
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "sorrel",
+  "phrase": "sorrel",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.055,
+    0.12
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.035,
+    0.065,
+    0.12
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "soy",
+  "phrase": "soy",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.006,
+    0.007,
+    0.009
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.006,
+    0.008,
+    0.012
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "spaghetti",
+  "phrase": "spaghetti",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.05
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.25
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.3
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.25
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "sparkler",
+  "phrase": "sparkler",
+  "source": "lvis",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.005,
+    0.15
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.25
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.1
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "spike",
+  "phrase": "spike",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.012,
+    0.08
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.12
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.08
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.012,
+   0.012,
+   0.08
+  ]
+ },
+ {
+  "name": "spindle",
+  "phrase": "spindle",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.035,
+    0.14
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.12
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.05,
+    0.05
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "spit",
+  "phrase": "spit",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.012,
+    0.24
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "tuned": [
+    0.02,
+    0.025,
+    0.12
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "spoke",
+  "phrase": "spoke",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.005,
+    0.28
+   ],
+   "fewshot": [
+    0.005,
+    0.005,
+    0.28
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.1
+   ],
+   "tuned": null
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "spool",
+  "phrase": "spool",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "fewshot": [
+    0.03,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.045
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "spork",
+  "phrase": "spork",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.035,
+    0.16
+   ],
+   "fewshot": [
+    0.015,
+    0.03,
+    0.15
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.15
+   ],
+   "tuned": [
+    0.018,
+    0.035,
+    0.16
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.015,
+   0.03,
+   0.15
+  ]
+ },
+ {
+  "name": "spreader",
+  "phrase": "spreader",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.025,
+    0.16
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.12
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.0225,
+    0.052500000000000005,
+    0.13
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "sprout",
+  "phrase": "sprout",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.02,
+    0.05
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.05
+   ],
+   "tuned": [
+    0.0275,
+    0.037500000000000006,
+    0.0475
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "stake",
+  "phrase": "stake",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.012,
+    0.12
+   ],
+   "fewshot": [
+    0.02,
+    0.02,
+    0.25
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.15
+   ],
+   "tuned": [
+    0.02,
+    0.02,
+    0.15
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "stamp",
+  "phrase": "stamp",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "fewshot": [
+    0.035,
+    0.04,
+    0.055
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.04
+   ],
+   "tuned": [
+    0.030000000000000002,
+    0.035,
+    0.0525
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.030000000000000002,
+   0.04,
+   0.0525
+  ]
+ },
+ {
+  "name": "staple",
+  "phrase": "staple",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.006,
+    0.013
+   ],
+   "fewshot": [
+    0.006,
+    0.008,
+    0.012
+   ],
+   "hint": [
+    0.001,
+    0.003,
+    0.012
+   ],
+   "tuned": [
+    0.01,
+    0.01,
+    0.012
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "stay",
+  "phrase": "stay",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.01,
+    0.065
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.02
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.11
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "steel",
+  "phrase": "steel",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.0225,
+    0.05
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "stem",
+  "phrase": "stem",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.008,
+    0.12
+   ],
+   "fewshot": [
+    0.008,
+    0.008,
+    0.12
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.09
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.008,
+   0.008,
+   0.12
+  ]
+ },
+ {
+  "name": "stone",
+  "phrase": "stone",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.045,
+    0.06
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.03,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.045,
+   0.06
+  ]
+ },
+ {
+  "name": "strip",
+  "phrase": "strip",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.015,
+    0.065
+   ],
+   "fewshot": [
+    0.005,
+    0.02,
+    0.15
+   ],
+   "hint": [
+    0.001,
+    0.01,
+    0.15
+   ],
+   "tuned": [
+    0.006,
+    0.012,
+    0.08
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "stripper",
+  "phrase": "wire stripper",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.06,
+    0.17
+   ],
+   "fewshot": [
+    0.02,
+    0.04,
+    0.16
+   ],
+   "hint": [
+    0.02,
+    0.04,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.055,
+    0.18
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.02,
+   0.0475,
+   0.165
+  ]
+ },
+ {
+  "name": "stud",
+  "phrase": "stud",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.008,
+    0.04
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "tuned": [
+    0.025,
+    0.03,
+    0.03
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "stump",
+  "phrase": "stump",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.06,
+    0.07,
+    0.075
+   ],
+   "fewshot": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.05
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.065
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.06,
+   0.06,
+   0.065
+  ]
+ },
+ {
+  "name": "sugarcane",
+  "phrase": "sugarcane",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.028,
+    0.028,
+    0.18
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.25
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.3
+   ],
+   "tuned": [
+    0.035,
+    0.035,
+    0.18
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.035,
+   0.18
+  ]
+ },
+ {
+  "name": "sultana",
+  "phrase": "sultana",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.007,
+    0.009,
+    0.014
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "tuned": [
+    0.0175,
+    0.018,
+    0.022
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.01,
+   0.01
+  ]
+ },
+ {
+  "name": "swab",
+  "phrase": "swab",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.005,
+    0.075
+   ],
+   "fewshot": [
+    0.008,
+    0.008,
+    0.15
+   ],
+   "hint": [
+    0.005,
+    0.005,
+    0.15
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.15
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "switch",
+  "phrase": "switch",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.035,
+    0.07
+   ],
+   "fewshot": [
+    0.015,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "swivel",
+  "phrase": "swivel",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.012,
+    0.04
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.05
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "tab",
+  "phrase": "tab",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.016,
+    0.03
+   ],
+   "fewshot": [
+    0.005,
+    0.015,
+    0.025
+   ],
+   "hint": [
+    0.002,
+    0.01,
+    0.02
+   ],
+   "tuned": [
+    0.01,
+    0.0215,
+    0.0315
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "tack",
+  "phrase": "tack",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.01,
+    0.01,
+    0.011
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "hint": [
+    0.001,
+    0.001,
+    0.02
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.018
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "taffy",
+  "phrase": "taffy",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.0165,
+    0.0235,
+    0.042499999999999996
+   ],
+   "fewshot": [
+    0.015,
+    0.035,
+    0.05
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "tuned": [
+    0.018,
+    0.022,
+    0.035
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "tamale",
+  "phrase": "tamale",
+  "source": "things",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.045,
+    0.12
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.12
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.05,
+    0.055,
+    0.08
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.05,
+   0.05,
+   0.11
+  ]
+ },
+ {
+  "name": "tamarind",
+  "phrase": "tamarind",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.02,
+    0.025,
+    0.1
+   ],
+   "fewshot": [
+    0.03,
+    0.04,
+    0.08
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.05
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.105
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "tampon",
+  "phrase": "tampon",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.014,
+    0.014,
+    0.05
+   ],
+   "fewshot": [
+    0.025,
+    0.025,
+    0.05
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.1
+   ],
+   "tuned": [
+    0.022,
+    0.022,
+    0.102
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "tangerine",
+  "phrase": "tangerine",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.05,
+    0.06,
+    0.065
+   ],
+   "fewshot": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "hint": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "tuned": [
+    0.055,
+    0.06,
+    0.06
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.057499999999999996,
+   0.06,
+   0.0625
+  ]
+ },
+ {
+  "name": "tee",
+  "phrase": "tee",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.013,
+    0.013,
+    0.07
+   ],
+   "fewshot": [
+    0.025,
+    0.025,
+    0.045
+   ],
+   "hint": [
+    0.01,
+    0.025,
+    0.025
+   ],
+   "tuned": [
+    0.022,
+    0.045,
+    0.055
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "teeth",
+  "phrase": "false teeth",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.025,
+    0.05,
+    0.065
+   ],
+   "fewshot": [
+    0.04,
+    0.05,
+    0.06
+   ],
+   "hint": [
+    0.04,
+    0.05,
+    0.06
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.06
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.05,
+   0.06
+  ]
+ },
+ {
+  "name": "timepiece",
+  "phrase": "timepiece",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.045,
+    0.07
+   ],
+   "fewshot": [
+    0.015,
+    0.04,
+    0.04
+   ],
+   "hint": [
+    0.01,
+    0.04,
+    0.04
+   ],
+   "tuned": [
+    0.012,
+    0.055,
+    0.09
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "tiramisu",
+  "phrase": "tiramisu",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.045,
+    0.065,
+    0.09
+   ],
+   "fewshot": [
+    0.06,
+    0.07,
+    0.08
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.1
+   ],
+   "tuned": [
+    0.05,
+    0.07,
+    0.12
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.05,
+   0.07,
+   0.09
+  ]
+ },
+ {
+  "name": "ton",
+  "phrase": "won ton",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.045,
+    0.055
+   ],
+   "fewshot": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.025,
+    0.055,
+    0.06
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0225,
+   0.05,
+   0.052500000000000005
+  ]
+ },
+ {
+  "name": "tortellini",
+  "phrase": "tortellini",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.026,
+    0.032
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.01,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.03,
+    0.035
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.03,
+   0.032
+  ]
+ },
+ {
+  "name": "tracer",
+  "phrase": "tracer",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.012,
+    0.012,
+    0.14
+   ],
+   "fewshot": [
+    0.04,
+    0.04,
+    0.15
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.12
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "transformer",
+  "phrase": "transformer",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.05,
+    0.065
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "hint": [
+    0.04,
+    0.05,
+    0.12
+   ],
+   "tuned": [
+    0.055,
+    0.065,
+    0.07
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.05,
+   0.05,
+   0.065
+  ]
+ },
+ {
+  "name": "transistor",
+  "phrase": "transistor",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.005,
+    0.01,
+    0.029
+   ],
+   "fewshot": [
+    0.005,
+    0.01,
+    0.01
+   ],
+   "hint": [
+    0.002,
+    0.005,
+    0.005
+   ],
+   "tuned": [
+    0.014,
+    0.016,
+    0.019
+   ]
+  },
+  "sources_agreeing": 1,
+  "label": null
+ },
+ {
+  "name": "trigger",
+  "phrase": "trigger",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.014,
+    0.024,
+    0.038
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.045,
+    0.065
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "truffle",
+  "phrase": "truffle",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "fewshot": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "tuned": [
+    0.032,
+    0.038,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.03,
+   0.035,
+   0.04
+  ]
+ },
+ {
+  "name": "turnip",
+  "phrase": "turnip",
+  "source": "lvis",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.06,
+    0.065,
+    0.07
+   ],
+   "fewshot": [
+    0.07,
+    0.07,
+    0.07
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "tuned": [
+    0.06,
+    0.065,
+    0.07
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.06,
+   0.065,
+   0.07
+  ]
+ },
+ {
+  "name": "tweezers",
+  "phrase": "tweezers",
+  "source": "droid",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.012,
+    0.115
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.12
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.14
+   ],
+   "tuned": [
+    0.008,
+    0.012,
+    0.13
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.009000000000000001,
+   0.011,
+   0.125
+  ]
+ },
+ {
+  "name": "twinkie",
+  "phrase": "twinkie",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.04,
+    0.1
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.13
+   ],
+   "hint": [
+    0.04,
+    0.05,
+    0.09
+   ],
+   "tuned": [
+    0.045,
+    0.045,
+    0.095
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.04,
+   0.045,
+   0.095
+  ]
+ },
+ {
+  "name": "upset",
+  "phrase": "upset",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.05,
+    0.065
+   ],
+   "fewshot": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "hint": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "tuned": [
+    0.045,
+    0.055,
+    0.07
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.0475,
+   0.05,
+   0.0575
+  ]
+ },
+ {
+  "name": "usb",
+  "phrase": "usb",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.009,
+    0.019,
+    0.058
+   ],
+   "fewshot": [
+    0.01,
+    0.015,
+    0.045
+   ],
+   "hint": [
+    0.005,
+    0.015,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.02,
+    0.045
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.01,
+   0.019,
+   0.045
+  ]
+ },
+ {
+  "name": "venison",
+  "phrase": "venison",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.03,
+    0.065,
+    0.12
+   ],
+   "fewshot": [
+    0.04,
+    0.06,
+    0.12
+   ],
+   "hint": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.035,
+    0.065,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.065,
+   0.12
+  ]
+ },
+ {
+  "name": "vert",
+  "phrase": "haricot vert",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.007,
+    0.008,
+    0.12
+   ],
+   "fewshot": [
+    0.015,
+    0.015,
+    0.12
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.05
+   ],
+   "tuned": [
+    0.012,
+    0.012,
+    0.09
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "vibrator",
+  "phrase": "vibrator",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.032,
+    0.032,
+    0.15
+   ],
+   "fewshot": [
+    0.045,
+    0.045,
+    0.135
+   ],
+   "hint": [
+    0.04,
+    0.04,
+    0.12
+   ],
+   "tuned": [
+    0.04,
+    0.04,
+    0.13
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.04,
+   0.04,
+   0.1325
+  ]
+ },
+ {
+  "name": "wafer",
+  "phrase": "wafer",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.008,
+    0.03,
+    0.09
+   ],
+   "fewshot": [
+    0.005,
+    0.08,
+    0.08
+   ],
+   "hint": [
+    0.005,
+    0.1,
+    0.1
+   ],
+   "tuned": [
+    0.005,
+    0.07,
+    0.07
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.005,
+   0.08,
+   0.08
+  ]
+ },
+ {
+  "name": "walkie-talkie",
+  "phrase": "walkie-talkie",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.055,
+    0.165
+   ],
+   "fewshot": [
+    0.03,
+    0.06,
+    0.12
+   ],
+   "hint": [
+    0.03,
+    0.05,
+    0.1
+   ],
+   "tuned": [
+    0.035,
+    0.045,
+    0.14
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.055,
+   0.14
+  ]
+ },
+ {
+  "name": "wand",
+  "phrase": "wand",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.018,
+    0.25
+   ],
+   "fewshot": [
+    0.01,
+    0.01,
+    0.3
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.3
+   ],
+   "tuned": [
+    0.02,
+    0.025,
+    0.25
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "warmer",
+  "phrase": "warmer",
+  "source": "droid",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.022,
+    0.055,
+    0.095
+   ],
+   "fewshot": [
+    0.05,
+    0.07,
+    0.12
+   ],
+   "hint": [
+    0.08,
+    0.1,
+    0.15
+   ],
+   "tuned": [
+    0.05,
+    0.07,
+    0.12
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "wasabi",
+  "phrase": "wasabi",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.015,
+    0.02,
+    0.025
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.03
+   ],
+   "hint": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "tuned": [
+    0.02,
+    0.025,
+    0.03
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.02,
+   0.025,
+   0.03
+  ]
+ },
+ {
+  "name": "wedge",
+  "phrase": "wedge",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.035,
+    0.045,
+    0.08
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.02,
+    0.03
+   ],
+   "tuned": [
+    0.025,
+    0.04,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "whiting",
+  "phrase": "whiting",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.055,
+    0.25
+   ],
+   "fewshot": [
+    0.03,
+    0.05,
+    0.25
+   ],
+   "hint": [
+    0.04,
+    0.08,
+    0.25
+   ],
+   "tuned": [
+    0.035,
+    0.06,
+    0.22
+   ]
+  },
+  "sources_agreeing": 3,
+  "label": [
+   0.035,
+   0.055,
+   0.25
+  ]
+ },
+ {
+  "name": "windfall",
+  "phrase": "windfall",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.065,
+    0.07,
+    0.078
+   ],
+   "fewshot": [
+    0.05,
+    0.06,
+    0.08
+   ],
+   "hint": [
+    0.06,
+    0.07,
+    0.07
+   ],
+   "tuned": [
+    0.055,
+    0.065,
+    0.07
+   ]
+  },
+  "sources_agreeing": 4,
+  "label": [
+   0.057499999999999996,
+   0.0675,
+   0.07400000000000001
+  ]
+ },
+ {
+  "name": "wintergreen",
+  "phrase": "wintergreen",
+  "source": "wordnet",
+  "in_things": false,
+  "estimates": {
+   "teacher": [
+    0.018,
+    0.045,
+    0.065
+   ],
+   "fewshot": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "hint": [
+    0.01,
+    0.01,
+    0.015
+   ],
+   "tuned": [
+    0.015,
+    0.025,
+    0.035
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ },
+ {
+  "name": "yo-yo",
+  "phrase": "yo-yo",
+  "source": "wordnet",
+  "in_things": true,
+  "estimates": {
+   "teacher": [
+    0.04,
+    0.057,
+    0.057
+   ],
+   "fewshot": [
+    0.03,
+    0.06,
+    0.06
+   ],
+   "hint": [
+    0.02,
+    0.06,
+    0.06
+   ],
+   "tuned": [
+    0.018,
+    0.06,
+    0.06
+   ]
+  },
+  "sources_agreeing": 2,
+  "label": null
+ }
+]

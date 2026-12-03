@@ -26,10 +26,11 @@ def order(key):
     return hashlib.sha256(f"sft_v3:{key}".encode()).hexdigest()
 
 
-def capped(rows):
+def capped(rows, cap=None):
     """At most CAP rows of one object name: one row per (target, relation) group in turn, and inside a group one row
     per task in turn."""
-    if len(rows) <= CAP:
+    cap = CAP if cap is None else cap
+    if len(rows) <= cap:
         return rows
     groups = collections.defaultdict(lambda: collections.defaultdict(list))
     for row in sorted(rows, key=lambda r: order(json.dumps(r, sort_keys=True))):
@@ -39,9 +40,9 @@ def capped(rows):
         tasks = sorted(by_task, key=order)
         queues[group] = [by_task[t][k] for k in range(max(map(len, by_task.values()))) for t in tasks if k < len(by_task[t])]
     out, names = [], sorted(queues, key=lambda g: order("|".join(g)))
-    while len(out) < CAP:
+    while len(out) < cap:
         for group in names:
-            if queues[group] and len(out) < CAP:
+            if queues[group] and len(out) < cap:
                 out.append(queues[group].pop(0))
     return out
 
@@ -51,6 +52,8 @@ def main():
     for name in ("old", "new", "new_tasks", "sizes", "split", "out"):
         ap.add_argument(f"--{name}", required=True)
     ap.add_argument("--never_train", nargs="*", default=[])
+    ap.add_argument("--cap", type=int, default=CAP, help="most rows per object name")
+    ap.add_argument("--cap_new_only", action="store_true", help="apply the cap to the new names only and keep every row of the old names")
     args = ap.parse_args()
     load = lambda path: [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]      # noqa: E731
     sizes, split = json.loads(Path(args.sizes).read_text())["objects"], json.loads(Path(args.split).read_text())
@@ -71,7 +74,7 @@ def main():
         by_name[row["object_name"]].append(row)
     dropped = {name: len(v) for name, v in by_name.items() if v[0]["new_name"] and len(v) < MIN_ROWS}
     no_rows = sorted(set(split["training"]) - set(by_name))
-    kept = {name: capped(v) for name, v in by_name.items() if name not in dropped}
+    kept = {name: (v if args.cap_new_only and not v[0]["new_name"] else capped(v, args.cap)) for name, v in by_name.items() if name not in dropped}
     final = [row for name in sorted(kept) for row in kept[name]]
     stem = Path(args.out)
     with open(f"{stem}.jsonl", "w") as f:
@@ -89,9 +92,9 @@ def main():
                                                            objects={n: dict(size=median(v), specs=len(v)) for n, v in sorted(objects.items())},
                                                            targets={n: dict(half_m=median(v)[0], height_m=median(v)[1], specs=len(v)) for n, v in sorted(targets.items())}), indent=1) + "\n")
     count = lambda key: dict(collections.Counter(str(r[key]) for r in final).most_common())      # noqa: E731
-    summary = dict(rows=len(final), rows_before_cap=sum(len(v) for n, v in by_name.items() if n not in dropped), cap=CAP, min_rows_for_a_new_name=MIN_ROWS,
+    summary = dict(rows=len(final), rows_before_cap=sum(len(v) for n, v in by_name.items() if n not in dropped), cap=args.cap, cap_new_only=args.cap_new_only, min_rows_for_a_new_name=MIN_ROWS,
                    object_names=len(kept), old_names=sum(not v[0]["new_name"] for v in kept.values()), new_names=sum(v[0]["new_name"] for v in kept.values()),
-                   new_names_dropped_for_few_rows=dropped, new_names_with_no_verified_row=no_rows, names_cut_by_cap={n: len(by_name[n]) for n in kept if len(by_name[n]) > CAP},
+                   new_names_dropped_for_few_rows=dropped, new_names_with_no_verified_row=no_rows, names_cut_by_cap={n: len(by_name[n]) for n in kept if len(by_name[n]) > len(kept[n])},
                    rows_per_new_name={n: len(v) for n, v in sorted(kept.items()) if v[0]["new_name"]}, rows_per_old_name={n: len(v) for n, v in sorted(kept.items()) if not v[0]["new_name"]},
                    rows_by_proposer=count("proposer"), rows_by_evidence=count("evidence"), rows_by_confidence=count("confidence"), synthetic_rows=sum(r["synthetic"] for r in final),
                    rows_by_checked_stages=count("checked_stages"), tasks=len({r["id"] for r in final}), targets=len(targets),

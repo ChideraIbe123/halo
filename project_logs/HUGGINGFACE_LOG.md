@@ -7,7 +7,7 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 | Jobs | GPU hours | Dollars spent |
 |---|---|---|
-| 4 | 0.45 H200 (1,610 s) | about 2.24 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
+| 5 | 0.94 H200 (3,372 s) | about 4.69 (estimate: running seconds at 5.00 dollars an hour; credit read by the participant on 2026-12-02 before it: 139.62; one unrelated a100-large job that day is not ours) |
 
 ## Rules for this platform
 
@@ -71,3 +71,17 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
   (`adapters/v3_scale075` in the private bucket), loaded from disk and run on the first 40 unseen tasks, 57.9 s.
 - Running 296 s. Cost: not read. Estimate: about 0.41 dollars.
 - Result: the saved adapter's 40 answers are identical to the run-time strength 0.75 answers. Scores in GEMMA_LOG.md.
+
+### 2026-12-02, 19:18 to 19:47 CST. `train-d`: training on Hugging Face Jobs, then scoring (one h200)
+
+- Started by: Claude Code, on the participant's go (cap 7.00 dollars). Estimate before: 2.45 dollars.
+- Job `6b10c34f219d723235d57703`, flavor `h200`, timeout 75 minutes (at most 6.25 dollars). Same image, secret,
+  staging and private bucket as before; the name says nothing about the project.
+- What ran: `pip install whitehalo==1.3.0`, then `scenespec/train_plain.py` (Halo 1.3.0 SFT at `/workspace`
+  through whitehalo, the settings of the Modal runs) on 7,767 rows for 2 epochs, then `scenespec/infer_plain.py`
+  with the new adapter: one greedy answer on the 257 dev tasks.
+- Timings: running 1,762 s in all. Training 1,349.7 s for 3,884 steps (0.35 s a step), scoring 314.6 s.
+- Cost: not read. Estimate: about 2.45 dollars.
+- Problems: none. A liger_kernel import warning appears in the log and did not stop the run.
+- Outputs in the private bucket: `runs/d_train.json`, `runs/d_train.log`, `runs/d_dev.json`, `adapters/run-d/`.
+- This is the first Halo training run on this platform: the same script path as on Modal works here unchanged.

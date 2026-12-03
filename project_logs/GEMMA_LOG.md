@@ -1004,6 +1004,79 @@ model's context hint. From saved answers.
 - On the first dev set the picture is the reverse (v3 44 of 82, few-shot 68, hint 63): v3's misses there are
   fork, chopstick, toothbrush and cellar, which the other two get right.
 
+### Labeler check: can several size estimates replace a manual review? (2026-12-02, night, saved answers)
+
+Four estimates of the sorted object size per task: the teacher's answer, the few-shot prompt's answer, the base
+model's context hint, and the tuned model's own answer. A label is "inside" when all three extents lie in the
+reviewed range. Script `scenespec/analysis/labeler.py`, output `scenespec/results/labeler_check_v0.json` (per name inside it).
+
+The 26 unseen names, 157 tasks, tuned model = v3 (which never trained on these names):
+
+| Rule | Tasks with a label (coverage) | Labels inside the range (of accepted) | Names with a label | Names with every label inside | Names with no label inside |
+|---|---|---|---|---|---|
+| Teacher alone | 156 (99.4%) | 129 (82.7%) | 26 | 13 | 1 |
+| Few-shot alone | 155 (98.7%) | 132 (85.2%) | 26 | 16 | 1 |
+| Context hint alone | 157 (100.0%) | 117 (74.5%) | 26 | 13 | 3 |
+| Tuned model alone | 156 (99.4%) | 114 (73.1%) | 26 | 14 | 2 |
+| Median of the four | 157 (100.0%) | 146 (93.0%) | 26 | 18 | 0 |
+| 3 of 4 agree within 15% | 19 (12.1%) | 19 (100.0%) | 11 | 11 | 0 |
+| 3 of 4 agree within 25% | 70 (44.6%) | 67 (95.7%) | 20 | 17 | 1 |
+| 3 of 4 agree within 35% | 90 (57.3%) | 84 (93.3%) | 23 | 18 | 0 |
+| 3 of 4 agree within 50% | 135 (86.0%) | 127 (94.1%) | 26 | 19 | 0 |
+
+- The median of the four is inside the range on 146 of 157 tasks (93.0 percent) with full coverage. The best
+  single estimate is the few-shot prompt at 85.2.
+- Agreement of 3 of 4 within 25 percent is a little more accurate (95.7) and covers 44.6 percent of tasks and 20
+  of 26 names. At 50 percent it covers 86.0 percent at 94.1.
+- Names where a median label falls outside the range: battery 4/5, case 7/10, cellar 9/10, crayon 4/5, cutter 4/5, toothpaste 3/5, toy 9/10, zucchini 4/5.
+- Names where an agree-25 label falls outside: case 3/4, crayon 4/5, cutter 0/1.
+
+Training names. The rule could NOT be chosen on training names as asked, because the estimates do not exist there
+without a GPU run: the few-shot prompt and a tuned model that never saw the name were run only on tasks where
+the teacher's first answers had all failed. What exists:
+
+- Teacher and hint on all 1,718 training tasks: the teacher's size is inside the range on 89.0 percent, the hint on
+  75.0 percent. (The teacher's answers are where many of these rows came from, so its rate here is inflated.)
+- A biased subset, 57 tasks of 35 new names where the teacher had failed, with tuned v2 as the tuned model (v2
+  never trained on those names):
+
+| Rule | Tasks with a label (coverage) | Labels inside the range (of accepted) | Names with a label | Names with every label inside | Names with no label inside |
+|---|---|---|---|---|---|
+| Teacher alone | 57 (100.0%) | 27 (47.4%) | 35 | 23 | 12 |
+| Few-shot alone | 56 (98.2%) | 33 (58.9%) | 35 | 23 | 7 |
+| Context hint alone | 57 (100.0%) | 31 (54.4%) | 35 | 19 | 13 |
+| Tuned model alone | 57 (100.0%) | 43 (75.4%) | 35 | 24 | 4 |
+| Median of the four | 57 (100.0%) | 35 (61.4%) | 35 | 25 | 6 |
+| 3 of 4 agree within 15% | 6 (10.5%) | 5 (83.3%) | 5 | 4 | 1 |
+| 3 of 4 agree within 25% | 15 (26.3%) | 14 (93.3%) | 14 | 13 | 1 |
+| 3 of 4 agree within 35% | 21 (36.8%) | 19 (90.5%) | 19 | 17 | 1 |
+| 3 of 4 agree within 50% | 28 (49.1%) | 24 (85.7%) | 26 | 22 | 3 |
+
+- On that hard subset the median is right 61.4 percent of the time and agree-25 is right 93.3 percent at 26.3
+  percent coverage. This is the one place the two rules differ sharply: where the teacher is wrong, the median
+  inherits errors and the agreement rule abstains. It favours the agreement rule, on biased evidence.
+- To choose on training names properly: the few-shot prompt and tuned v2 on one task per training name (about 150
+  tasks each, about 0.75 dollars of GPU). Not run: the participant set this check to no GPU.
+
+### v3's data with no cap on the old names (2026-12-02, night; Hugging Face Jobs)
+
+7,767 rows: every v2 row (5,065) plus the new-name rows (2,702). Same settings as v3, 2 epochs, 3,884 steps,
+1,349.7 s. Counts at the start equal v2's (45,957,120 trainable parameters, "108 of 223" excluded, 230 tensors).
+One greedy answer on the 257 dev tasks. This is the first Halo training run on Hugging Face Jobs.
+
+| Model | Dev, all | Seen object | Unseen object | Unseen pair | Second dev, all | Pooled unseen (157) | Pooled 257 |
+|---|---|---|---|---|---|---|---|
+| v3, at most 60 rows per name | 140, 76.9 [70.3, 82.4] | 34, 85.0 | 50, 61.0 [50.2, 70.8] | 56, 93.3 | 50, 66.7 [55.4, 76.3] | 100, 63.7 [55.9, 70.8] | 190 |
+| Same data, old names not capped | 145, 79.7 [73.2, 84.9] | 36, 90.0 | 52, 63.4 [52.6, 73.0] | 57, 95.0 | 51, 68.0 [56.8, 77.5] | 103, 65.6 [57.9, 72.6] | 196 |
+
+- Without the cap the model is level or ahead in every bucket: seen objects back to 90.0 (v2's level), unseen
+  objects 52 against 50, unseen pairs 57 against 56, second dev set 51 against 50, pooled 257: 196 against 190.
+  Every difference is inside the intervals.
+- 227 answers differ; 16 help and 10 hurt. Helped: chopstick 4, fork 2 and ten single tasks. Hurt: cellar 3, fork 2.
+- For v5 this says the cap on common names cost a little and bought nothing: keep the old names' rows.
+- Stage 4: 78.8 on the dev set and 68.0 on the second (v3: 78.1 and 65.3).
+- Adapter: `adapters/run-d` in the private bucket `Chidera123/runs-private`. Not yet backed up to a Hub repo.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.

@@ -690,3 +690,23 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   on the pooled 257, ties on the second dev set. Strength 0.75: beats v3 on both unseen sets, loses on the pooled
   257. Splice B and hint splice lose on the second dev set. Consensus and the hint pick lose on the second dev set.
 - v3 as trained, one greedy answer, stays the method. No more inference variants.
+
+## 2026-12-02, night. Better data: the new direction
+
+- v3 as trained is the method for now. Median splice is not adopted. On the test set it is scored once as a
+  labelled extra row, not as the method.
+- New direction from the participant: the median of several size estimates is right far more often than any one
+  of them, so use it to label many more object names without a manual review, and train on them.
+- Labeler check (GEMMA_LOG.md): on the 26 unseen names the median of four estimates is inside the reviewed range
+  on 93.0 percent of tasks; agreement of 3 of 4 within 25 percent is inside on 95.7 percent and covers 44.6
+  percent. The rule and tolerance were to be chosen on the training names only; that could not be done without
+  a GPU run, so no rule is chosen yet.
+- Name pool for v5, rule as coded in `scenespec/tasks/build_name_pool_v5.py`: candidates from all LVIS categories,
+  the Open Images boxable classes, DROID task strings and WordNet 3.1 nouns under artifact and food; a candidate's
+  name is its head noun; the v3 exclusion rule against every dev, second-dev, test and held-out name with plurals
+  and compounds; names already reviewed for v3 stay out; then the sol filter (a single solid object, guessed
+  middle size at most 7.5 cm). Result: 6197 candidates judged, 933 kept
+  (WordNet 861, DROID 49, LVIS 19, Open Images 4). Short of the 1,500 aimed for.
+  File `scenespec/data/name_pool_v5.json`. Nothing further is launched.
+- Row balance for v5: the run with no cap on the old names is level or ahead of v3 in every bucket, so the old
+  names' rows should be kept in full.

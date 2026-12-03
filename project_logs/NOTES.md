@@ -442,3 +442,7 @@ Unverified or weak:
 - A Hugging Face token was given in the session on 2026-12-02. It is in `.env` only. The session log now holds
   four secrets that must be removed before the trajectories are submitted: the Firecrawl key, the earlier
   Hugging Face token, the OpenAI key and this token.
+- OpenAI on the night of 2026-12-02, by token count: teacher on the second dev set 0.16, name-pool filter 3.68.
+  Estimated total about 75.4 dollars. The dashboard is the truth.
+- WordNet 3.1 (`wn3.1.dict.tar.gz` from wordnetcode.princeton.edu) and the Open Images boxable class list are kept
+  outside the repo in `~/Documents/Halo-Competition/external_lists/`.

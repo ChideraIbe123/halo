@@ -153,3 +153,40 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 - This session's four jobs: about 6.52 dollars (part 1: 3.59; part 2: 2.93). All twelve jobs so far: about 16.7
   dollars by my estimate (running seconds at 5.00 dollars an hour). The billing page is the truth.
+
+### 2026-12-03, 02:23 to 03:12 CST. `infer-j0` to `infer-j3`: base Gemma's own answers for the training tasks (four h200)
+
+- Started by: Claude Code, on the participant's go (expected about 30 dollars; stop if the request's total would
+  pass 45). Estimate before: 16 to 18 dollars for the four. Timeout 75 minutes each (at most 25 dollars).
+- Jobs `6b1126df2568543f63defc21`, `6b1126e02568543f63defc23`, `6b1126e0219d723235d62e1b`, `6b1126e12568543f63defc25`.
+  Same image, secret, staging (no test set, no results) and private bucket; names say nothing about the project.
+- Each: 939 of the 3,756 tasks (every fourth), base Gemma with the earlier-examples few-shot prompt, batch 8, one
+  greedy answer and three sampled answers (temperature 0.7, top_p 0.95, seed = shard number). Generation 2,838 to
+  2,898 s (3.0 to 3.1 s a task), peak 115.7 GB. Running 2,907, 2,957, 2,915 and 2,893 s.
+- Cost: not read. Estimate: 16.21 dollars (11,672 running seconds at 5.00 dollars an hour).
+- Problems: none. Results: `scenespec/results/hf/j0_gen.json` to `j3_gen.json`.
+
+### 2026-12-03, 02:23 to 03:51 CST. `train-k`, `train-l`, `train-m`: v5 second seed, v6a, v6b (one h200 each)
+
+- Started by: Claude Code, on the participant's go (expected about 9 dollars). Estimates before: 3.00, 2.85 and
+  2.10 dollars. Timeouts 60, 60 and 50 minutes.
+- `train-k`, job `6b1126ed219d723235d62e27`: `sft_v5`, seed 1 (new `--seed` option of `train_plain.py`; every
+  earlier run is seed 0). Training 1,735.4 s, scoring 309.6 s, running 2,145 s.
+- `train-l`, job `6b1133632568543f63df13a5`: `sft_v6a`, 9,867 rows. Training 1,635.3 s, scoring 311.0 s, running 2,045 s.
+- `train-m`, job `6b1133632568543f63df13a8`: `sft_v6b`, 6,511 rows. Training 1,119.3 s, scoring 303.1 s, running 1,520 s.
+- All three: `pip install whitehalo==1.3.0`, `scenespec/train_plain.py` with the v5 settings, 2 epochs, then one
+  greedy answer on the 257 dev tasks with the new adapter.
+- Cost: not read. Estimate: 2.98, 2.84 and 2.11 dollars, 7.93 together.
+- Problems: none. Outputs in the private bucket: `runs/{k,l,m}_train.json`, `_train.log`, `_dev.json`,
+  `adapters/run-k`, `run-l`, `run-m`.
+
+### 2026-12-03, about 03:20 and 03:55 CST. Private Hub repos for v6a, v6b and the v5 second seed
+
+- `hf repos create ... --private` for three model repos (`-lora-v6a`, `-lora-v6b`, `-lora-v5-seed1`) and two
+  dataset repos (`scenespec-sft-v6a`, `-v6b`). Checked after creation and before each upload: `private: true`,
+  401 without a token. No public exposure. No compute cost.
+
+### Running total, 2026-12-03 04:00 CST
+
+- This request's seven jobs: about 24.14 dollars (generation 16.21, training and scoring 7.93). All nineteen jobs
+  so far: about 40.8 dollars by my estimate (running seconds at 5.00 dollars an hour). The billing page is the truth.

@@ -452,3 +452,25 @@ Unverified or weak:
 - OpenAI, late on the night of 2026-12-02, by token count: teacher answers for the v5 rows 19.19, the re-ask
   7.35, the v6 sense question 0.26, teacher estimates for the v6 pool 2.50; 29.30 together. Estimated total about
   107.4 dollars. The dashboard is the truth.
+- Hugging Face on 2026-12-03, early morning, by job seconds: generation of Gemma's own answers 16.21, three
+  training and scoring jobs 7.93; 24.14 together. Estimated total about 40.8 dollars. No OpenAI, Modal or
+  Firecrawl calls.
+
+## 2026-12-03. Side analysis for the writeup: how near are the size misses? (report only)
+
+The headline stays at zero tolerance. This table only describes the misses. The real checker was rerun on saved
+dev answers with the object and target ranges widened by a tolerance on both sides
+(`scenespec/analysis/compare_many.py --tolerances`, result in `scenespec/results/v6_dev.json`). On the 157
+unseen-object tasks a "size miss" is an answer whose object size is not inside its range; an answer that fails
+stage 1 counts as a miss. Cells: size misses on the 157 / passes on the 157 / passes on all 257.
+
+| Model | 0 percent | 10 percent | 20 percent | 35 percent |
+|---|---|---|---|---|
+| v3u | 41 / 103 / 196 | 29 / 116 / 209 | 19 / 125 / 219 | 9 / 137 / 234 |
+| v5 | 41 / 105 / 198 | 28 / 117 / 210 | 15 / 129 / 224 | 7 / 139 / 236 |
+| Base Gemma, few-shot prompt | 25 / 90 / 152 | 16 / 98 / 160 | 16 / 100 / 166 | 13 / 110 / 181 |
+
+- v3u has 41 size misses by the checker's count (the participant counted 39 by hand); 22 of the 41 are within
+  20 percent of the range edge and 32 within 35 percent. For v5, 26 of 41 are within 20 percent.
+- The few-shot prompt has fewer misses (25) and they are further out: 9 are within 20 percent.
+- The tolerance also widens the target ranges, so the pass counts move for both reasons.

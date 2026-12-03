@@ -20,6 +20,7 @@ def main():
         ap.add_argument(f"--{name}", required=True)
     ap.add_argument("--epochs", type=float, default=2.0)
     ap.add_argument("--max_steps", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     import whitehalo as wh      # noqa: PLC0415 - installed in the job
 
@@ -30,7 +31,7 @@ def main():
         moe_balancing="none", expert_parallel_size=1, attn_implementation="sdpa", assistant_message_template="<|turn>model\n", pad_token="<pad>",
         use_peft=True, lora_r=64, lora_alpha=128, lora_target_modules=["q_proj", "k_proj", "v_proj", "o_proj"], learning_rate=1.0e-4,
         lr_scheduler_type="cosine", warmup_steps=20, per_device_train_batch_size=4, gradient_accumulation_steps=1, max_length=1024, packing=False,
-        logging_steps=1, logging_first_step=True, report_to="none", remove_unused_columns=False, dataloader_num_workers=2, seed=0,
+        logging_steps=1, logging_first_step=True, report_to="none", remove_unused_columns=False, dataloader_num_workers=2, seed=args.seed,
         save_strategy="epoch", save_total_limit=1, save_only_model=True,
     )
     entries.update(dict(max_steps=args.max_steps) if args.max_steps > 0 else dict(num_train_epochs=args.epochs))

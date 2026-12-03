@@ -27,6 +27,10 @@ def main():
     ap.add_argument("--saved_adapter_dir", default="", help="where the scaled copy is written")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--hint", action="store_true", help="ask the size-hint question instead of asking for a scene spec")
+    ap.add_argument("--samples", type=int, default=0, help="sampled answers per task besides the greedy one (top_p 0.95)")
+    ap.add_argument("--temperature", type=float, default=0.7)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--shard", default="", help="k/n: only every n-th task, starting at task k")
     ap.add_argument("--batch_size", type=int, default=8)
     ap.add_argument("--max_new_tokens", type=int, default=256)
     args = ap.parse_args()
@@ -37,6 +41,9 @@ def main():
     start = time.time()
     rows = [json.loads(line) for line in Path(args.tasks).read_text().splitlines() if line.strip()]
     rows = rows[: args.limit] if args.limit else rows
+    if args.shard:
+        part, parts = map(int, args.shard.split("/"))
+        rows = rows[part::parts]
     examples = [json.loads(line) for line in Path(args.fewshot).read_text().splitlines() if line.strip()] if args.fewshot else None
     if args.hint:
         chats = [[{"role": "user", "content": build_hint_prompt(r["text"], r["contract"])}] for r in rows]
@@ -66,7 +73,20 @@ def main():
         model = PeftModel.from_pretrained(model, adapter)
         layers = [(m, dict(m.scaling)) for m in model.modules() if isinstance(getattr(m, "scaling", None), dict) and m.scaling]
     model.eval()
+    torch.manual_seed(args.seed)
     loaded = time.time()
+
+    def sample(encoded):
+        """`--samples` sampled rows per prompt, in prompt order; on running out of memory the batch is halved."""
+        try:
+            with torch.inference_mode():
+                return list(model.generate(**encoded, max_new_tokens=args.max_new_tokens, do_sample=True, temperature=args.temperature, top_p=0.95, num_return_sequences=args.samples))
+        except torch.OutOfMemoryError:
+            torch.cuda.empty_cache()
+            half = encoded["input_ids"].shape[0] // 2
+            if half == 0:
+                raise
+            return sample({k: v[:half] for k, v in encoded.items()}) + sample({k: v[half:] for k, v in encoded.items()})
 
     def run():
         outputs = {}
@@ -76,8 +96,13 @@ def main():
             width = encoded["input_ids"].shape[1]
             with torch.inference_mode():
                 greedy = model.generate(**encoded, max_new_tokens=args.max_new_tokens, do_sample=False)
-            for row, ids in zip(rows[first: first + args.batch_size], greedy):
-                outputs[row["id"]] = dict(greedy=tokenizer.decode(ids[width:], skip_special_tokens=True).strip(), sampled=[])
+            sampled = sample(dict(encoded)) if args.samples else []
+            decode = lambda ids: tokenizer.decode(ids[width:], skip_special_tokens=True).strip()      # noqa: E731
+            for k, (row, ids) in enumerate(zip(rows[first: first + args.batch_size], greedy)):
+                outputs[row["id"]] = dict(greedy=decode(ids), sampled=[decode(r) for r in sampled[k * args.samples: (k + 1) * args.samples]])
+            if args.samples and (first // args.batch_size) % 20 == 19:          # a long run keeps what it has if it is cut off
+                Path(args.out).with_suffix(".partial.json").write_text(json.dumps(dict(outputs=outputs)))
+                print(json.dumps(dict(done=len(outputs), of=len(rows), seconds=round(time.time() - loaded, 1))), flush=True)
         return outputs
 
     scales = [float(v) for v in args.scales.split(",")] if args.scales else [None]
@@ -91,7 +116,8 @@ def main():
         out = Path(args.out) if scale is None else Path(args.out).with_name(f"{Path(args.out).stem}_scale{scale:g}.json")
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapter=args.adapter, adapter_scale=scale, saved_scale=args.saved_scale, lora_layers_scaled=len(layers), fewshot=args.fewshot, batch_size=args.batch_size,
-                                       decoding="greedy", tasks=len(rows), load_s=round(loaded - start, 1), generate_s=round(time.time() - began, 1),
+                                       decoding="greedy", samples=args.samples, temperature=args.temperature if args.samples else None, top_p=0.95 if args.samples else None, seed=args.seed, shard=args.shard,
+                                       max_new_tokens=args.max_new_tokens, tasks=len(rows), load_s=round(loaded - start, 1), generate_s=round(time.time() - began, 1),
                                        gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1), outputs=outputs), indent=1) + "\n")
         print(json.dumps(dict(wrote=str(out), scale=scale, generate_s=round(time.time() - began, 1), lora_layers_scaled=len(layers))), flush=True)
 

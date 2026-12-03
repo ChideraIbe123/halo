@@ -1206,6 +1206,118 @@ Backups, both created private and checked private before the first upload:
 - File `scenespec/data/sizes_auto_v6_estimates.json`: the v5 format plus the definition, the sources in the label
   and the range; names where all four sources agree come first, unlabeled names last. No rows are made from it.
 
+### Tuned v6a and v6b, and a second seed of v5 (2026-12-03, early morning; Hugging Face Jobs)
+
+The idea, from the participant: the tuned models copy the size of the nearest training name, and 2,632 of v5's
+2,706 new rows carry the teacher's sizes. If the training answers carry base Gemma's own sizes, the adapter has no
+reason to relearn sizes.
+
+Where the v3u rows came from (7,767): saved teacher 3,163, teacher 2,374, teacher re-asked 1,207 (6,744 teacher
+rows in all); tuned v1 542, base Gemma few-shot 388, tuned v2 93 (1,023 Gemma rows). `sft_v5` has rows for 3,761
+distinct tasks over 260 names.
+
+Generation: base Gemma, no adapter, the few-shot prompt with the earlier examples (`fewshot_v0.jsonl`, the prompt
+that scored 65.9), thinking off, 256 new tokens, one greedy answer and three sampled answers at temperature 0.7,
+top_p 0.95. 3,756 tasks: the 5 tasks that are the prompt's own examples were left out, because the prompt would
+show the model its answer. Differences from the 65.9 run: batch 8 (it used 4), temperature 0.7 as asked (it sampled
+at 0.8). No earlier few-shot answers were reused: the saved ones for training tasks used the strict examples.
+
+Check: stages 1 to 4 on the Mac, 15,024 answers (`scenespec/results/auto_gemma_self_v6_stage4.json`). Size
+references as for the v5 rows: the reviewed ranges for the 146 older names, the hand-checked auto ranges for the
+114 v5 names, in one table `sizes_train_filter_v6.json` (for filtering rows only). An answer is kept on stages
+1 to 3; stage 4 is recorded.
+
+- Greedy answers passing: 2213 of 3,756. Sampled: 6635 of 11,268.
+- Tasks with at least one passing Gemma answer: 2507 of 3,756 (66.7 percent). By task set: 1,441 of 1,786
+  DROID tasks (80.7), 558 of 953 v3 swapped tasks (58.6), 508 of 1,017 v5 swapped tasks (50.0).
+- Names with at least one: 238 of 260 (91.5 percent). None for 22: aerosol, baba, beeper, bobbin, breathalyzer, date, delight, floss, hamburger, inhaler, kazoo, kiwi, lime, nutcracker, pebble, rook, scalpel, scraper, stamp, tack, taffy, twinkie.
+- The 1,249 tasks with none, failed checks of the greedy answer (an answer can fail several): target size 590,
+  object size 579, object does not fit the target 238, too wide to grasp 86, overlap at start 52, out of bounds 36,
+  wrong keys 1.
+- Distinct passing answers per task: none 1,249, one 280, two 450, three 1,777.
+
+Training sets (`scenespec/build_training_set_v6.py`, summary `sft_v6_summary.json`):
+
+- `sft_v6a`, self first: 9867 rows, 3,761 tasks, 260 names, SHA-256 0119971e51cc. 6511 rows on 2,507 tasks are
+  Gemma's own; the other 1,254 tasks (the 1,249 with no pass and the 5 example tasks) keep their v5 rows, 3,356 rows.
+  By source: gemma_base_fewshot_self 6511 rows / 2507 tasks, teacher 1928 rows / 690 tasks, teacher_saved 654 rows / 260 tasks, teacher_reasked_with_rules 538 rows / 222 tasks, gemma_tuned_v1 106 rows / 92 tasks, gemma_tuned_v2 55 rows / 28 tasks, gemma_tuned_v3u 38 rows / 38 tasks, gemma_base_fewshot 37 rows / 27 tasks. A task with v5 rows can have rows from several sources.
+  9187 rows also pass stage 4.
+- `sft_v6b`, self only: 6511 rows, 2,507 tasks, 238 names, SHA-256 3fb9f9f2734e. 5924 rows also pass stage 4.
+
+Training: the v5 settings and script. `train-l` (v6a) 4,934 steps in 1,635.3 s; `train-m` (v6b) 3,256 steps in
+1,119.3 s; `train-k` (v5 data, seed 1 instead of 0) 1,735.4 s. Start-of-run counts for all three: 45,957,120
+trainable parameters, 108 of 223 target modules excluded, 230 PEFT tensors. Scored as v5 was: one greedy answer on
+the 257 dev tasks in the same job, checked on the Mac (`scenespec/analysis/compare_many.py`,
+`scenespec/results/v6_dev.json`). Cells are tasks passed, percent; the last column is stage 4 on dev / second dev.
+
+| Model | Dev all | Seen object | Unseen object | Unseen pair | Second dev | Pooled 257 | Stage 4 |
+|---|---|---|---|---|---|---|---|
+| v3u | 145, 79.7 [73.2, 84.9] | 36, 90.0 | 52, 63.4 | 57, 95.0 | 51, 68.0 | 196 | 78.8 / 68.0 |
+| v5, seed 0 | 150, 82.4 [76.2, 87.3] | 36, 90.0 | 57, 69.5 | 57, 95.0 | 48, 64.0 | 198 | 80.0 / 62.7 |
+| v5, seed 1 | 139, 76.4 [69.7, 82.0] | 35, 87.5 | 48, 58.5 | 56, 93.3 | 55, 73.3 | 194 | 75.0 / 73.3 |
+| v6a, self first | 143, 78.6 [72.1, 83.9] | 38, 95.0 | 58, 70.7 | 47, 78.3 | 46, 61.3 | 189 | 86.2 / 61.3 |
+| v6b, self only | 134, 73.6 [66.8, 79.5] | 34, 85.0 | 59, 72.0 | 41, 68.3 | 38, 50.7 | 172 | 79.4 / 50.7 |
+| Base Gemma, few-shot prompt | 120, 65.9 [58.8, 72.4] | 28, 70.0 | 58, 70.7 | 34, 56.7 | 32, 42.7 | 152 | 65.6 / 42.7 |
+
+The 26 unseen names pooled, 157 tasks (tasks, percent):
+
+| Model | Passes | Object size inside its range | All other checks pass |
+|---|---|---|---|
+| v3u | 103, 65.6 | 116, 73.9 | 139, 88.5 |
+| v5, seed 0 | 105, 66.9 | 116, 73.9 | 141, 89.8 |
+| v5, seed 1 | 103, 65.6 | 113, 72.0 | 142, 90.4 |
+| v6a, self first | 104, 66.2 | 118, 75.2 | 136, 86.6 |
+| v6b, self only | 97, 61.8 | 124, 79.0 | 117, 74.5 |
+| Base Gemma, few-shot prompt | 90, 57.3 | 132, 84.1 | 105, 66.9 |
+
+Per name: tasks with the object size inside its range, and tasks passed in brackets.
+
+| Name | Tasks | v3u | v5 seed 0 | v5 seed 1 | v6a | v6b | Few-shot |
+|---|---|---|---|---|---|---|---|
+| avocado | 5 | 3 (3) | 3 (3) | 4 (3) | 4 (3) | 4 (3) | 4 (3) |
+| battery | 5 | 1 (1) | 1 (1) | 5 (5) | 1 (1) | 1 (1) | 1 (1) |
+| carrot | 8 | 7 (7) | 3 (3) | 3 (3) | 8 (8) | 8 (7) | 8 (3) |
+| case | 10 | 6 (6) | 6 (6) | 6 (6) | 6 (6) | 6 (6) | 6 (6) |
+| cellar | 10 | 1 (1) | 7 (7) | 1 (1) | 8 (8) | 10 (8) | 10 (8) |
+| chopstick | 7 | 5 (4) | 7 (7) | 4 (4) | 5 (0) | 7 (2) | 7 (7) |
+| crayon | 5 | 4 (3) | 4 (2) | 0 (0) | 2 (1) | 4 (1) | 2 (1) |
+| cutter | 5 | 4 (3) | 4 (3) | 4 (3) | 3 (3) | 0 (0) | 4 (1) |
+| eggplant | 5 | 5 (2) | 5 (3) | 5 (3) | 5 (4) | 5 (3) | 5 (2) |
+| eraser | 5 | 5 (5) | 5 (5) | 5 (5) | 5 (5) | 5 (5) | 5 (5) |
+| fork | 10 | 3 (3) | 3 (3) | 3 (3) | 4 (4) | 5 (5) | 9 (5) |
+| glass | 1 | 1 (0) | 0 (0) | 1 (0) | 1 (1) | 1 (1) | 1 (0) |
+| lemon | 7 | 7 (7) | 7 (7) | 7 (7) | 7 (7) | 7 (7) | 7 (7) |
+| lighter | 5 | 4 (4) | 2 (2) | 4 (4) | 3 (3) | 4 (3) | 0 (0) |
+| marshmallow | 5 | 4 (4) | 4 (4) | 4 (4) | 4 (4) | 4 (4) | 5 (4) |
+| microphone | 5 | 4 (4) | 4 (4) | 4 (4) | 4 (4) | 5 (4) | 4 (3) |
+| milk | 5 | 5 (4) | 5 (4) | 5 (5) | 3 (2) | 3 (2) | 4 (1) |
+| remote | 10 | 10 (10) | 10 (10) | 10 (10) | 10 (10) | 10 (8) | 10 (7) |
+| soap | 5 | 4 (4) | 4 (4) | 4 (4) | 3 (3) | 5 (5) | 5 (5) |
+| strawberry | 5 | 5 (5) | 5 (5) | 5 (5) | 5 (5) | 4 (4) | 2 (2) |
+| syringe | 5 | 5 (5) | 5 (5) | 5 (5) | 5 (5) | 5 (4) | 5 (3) |
+| teabag | 5 | 5 (2) | 3 (0) | 5 (2) | 5 (2) | 5 (1) | 5 (1) |
+| toothbrush | 4 | 0 (0) | 0 (0) | 0 (0) | 0 (0) | 4 (4) | 4 (4) |
+| toothpaste | 5 | 5 (5) | 5 (5) | 5 (5) | 4 (4) | 0 (0) | 5 (1) |
+| toy | 10 | 9 (9) | 9 (9) | 9 (9) | 9 (9) | 8 (7) | 10 (9) |
+| zucchini | 5 | 4 (2) | 5 (3) | 5 (3) | 4 (2) | 4 (2) | 4 (1) |
+
+What it shows:
+
+- One run moves a lot by chance. The two v5 seeds differ by 11 tasks on the first dev set (150, 139), by 7 on the
+  second (48, 55) and by 4 on the pooled 257 (198, 194). Per name the seeds swap battery (1, 5), cellar (7, 1),
+  chopstick (7, 4), crayon (2, 0) and lighter (2, 4). The gap between v3u and v5 is inside this.
+- The idea works in part. Object size in range on the unseen names rises from 116 (v3u, v5) to 118 (v6a) and 124
+  (v6b); the few-shot prompt has 132. v6b gets toothbrush right 4 of 4 and cellar 10 of 10, as the prompt does.
+- It costs more elsewhere. "All other checks pass" falls from 139 to 136 (v6a) and 117 (v6b). Over all 257 tasks
+  "object does not fit the target" fails 9 times for v3u, 23 for v6a and 35 for v6b; unseen pairs fall from 57 of 60
+  to 47 and 41, 11 of the misses in each being fit. The tasks Gemma cannot answer are the hard-fit ones, so its
+  own passing answers leave them out.
+- Pooled 257: v6a 189, v6b 172, against 196 and 198 (194 on the second seed). Neither beats v3u or v5.
+
+Backups, all created private and checked (401 without a token) before the first upload:
+`Chidera123/scenespec-gemma4-26b-a4b-lora-v6a`, `-lora-v6b`, `-lora-v5-seed1`, `Chidera123/scenespec-sft-v6a`,
+`-sft-v6b` (`scenespec/results/gemma_sft_v6_backup.json`).
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.
@@ -1311,6 +1423,9 @@ None yet.
 
 ## Models that generated training data
 
+- `sft_v6a` (9867 rows) and `sft_v6b` (6511 rows): 6511 rows in each are answers of `google/gemma-4-26B-A4B-it`
+  with the earlier-examples few-shot prompt on Hugging Face Jobs (no adapter). `sft_v6a` also keeps 3,356 rows of
+  `sft_v5`: `openai: gpt-6.2-sol` 3,120, Gemma with our v1, v2 and v3u adapters 199, Gemma few-shot 37.
 - `sft_v5` (10,473 rows, trains v5): the 7,767 rows of `sft_v3u`, plus 2,706 new rows: `openai: gpt-6.2-sol`
   (2,632 rows), `google/gemma-4-26B-A4B-it` few-shot on Hugging Face Jobs (24 rows), the same model with our own
   v3u adapter on Hugging Face Jobs (50 rows). The size ranges that filtered the new rows are auto-labels from

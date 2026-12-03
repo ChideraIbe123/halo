@@ -1,0 +1,8664 @@
+{
+ "name": "sizes_train_filter_v6",
+ "provenance": "sizes_v3_names_reviewed objects plus sizes_auto_v5_filter objects. For filtering training rows only. NOT a reference for scoring dev, dev2 or test.",
+ "objects": {
+  "bowl": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.04,
+    0.1,
+    0.1
+   ],
+   "high": [
+    0.12,
+    0.3,
+    0.3
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Round, 10 to 26 across and 4 to 12 tall; a cereal bowl is about 15 by 7. Too wide to pick top-down. Mainly a target.",
+   "searched_as": "cereal bowl",
+   "scraped_sources": [
+    "amazon",
+    "designingidea.com",
+    "friendlybamboo.com",
+    "katom.com",
+    "noritakechina.com"
+   ],
+   "scraped_usable": true,
+   "reviewed_change": {
+    "middle": "10 to 30",
+    "largest": "10 to 30",
+    "date": "2026-12-02",
+    "reason": "Large mixing and serving bowls are 28 to 30 cm across."
+   }
+  },
+  "cup": {
+   "rule": "supported",
+   "low": [
+    0.055,
+    0.06,
+    0.065
+   ],
+   "high": [
+    0.095,
+    0.095,
+    0.13
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 6 to 9.5, height 6 to 13. Only cups under 7.5 across are graspable.",
+   "searched_as": "coffee cup",
+   "scraped_sources": [
+    "blog.ampli.fi",
+    "cupspak.com",
+    "hydepackage.com",
+    "ibexpackaging.com",
+    "papacko.com",
+    "quora.com"
+   ],
+   "scraped_usable": true
+  },
+  "lid": {
+   "rule": "excluded",
+   "low": [
+    null,
+    null,
+    null
+   ],
+   "high": [
+    null,
+    null,
+    null
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Mixed class. Bottle and jar caps are 2.5 to 9 across and 1 to 2 tall; pot lids are 14 to 30 across. Keep excluded in v0.",
+   "searched_as": "cooking pot lid",
+   "scraped_sources": [
+    "amazon",
+    "pfannenprofis.com",
+    "sciencefirst.com.au",
+    "walmart"
+   ],
+   "scraped_usable": false
+  },
+  "marker": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.01,
+    0.11
+   ],
+   "high": [
+    0.02,
+    0.02,
+    0.15
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Barrel 1 to 2 across, 11 to 15 long. The scraped middle value was the length.",
+   "searched_as": "dry erase marker",
+   "scraped_sources": [
+    "amazon",
+    "lablind.com",
+    "ontimesupplies.com",
+    "target.com"
+   ],
+   "scraped_usable": false
+  },
+  "block": {
+   "rule": "supported",
+   "low": [
+    0.018,
+    0.025,
+    0.025
+   ],
+   "high": [
+    0.05,
+    0.05,
+    0.08
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Wooden or foam toy blocks of 2.5 to 5, some rectangular up to 8 long. Scraped values were Lego-scale. Worth checking against a few DROID frames.",
+   "searched_as": "toy building block",
+   "scraped_sources": [
+    "brickfact.com",
+    "grabcad.com",
+    "latericius.com",
+    "michaels.com",
+    "wikipedia.org"
+   ],
+   "scraped_usable": false
+  },
+  "box": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.05,
+    0.1,
+    0.15
+   ],
+   "high": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Small cardboard box, mainly a target. Small cartons under 7.5 across exist, so as an object this is uncertain.",
+   "searched_as": "small cardboard box",
+   "scraped_sources": [
+    "blueboxpackaging.com",
+    "collinbox.com",
+    "customboxeslab.com",
+    "ecobox.co.za",
+    "eliteboxprinting.com",
+    "packrift.com"
+   ],
+   "scraped_usable": true
+  },
+  "pot": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.06,
+    0.12,
+    0.12
+   ],
+   "high": [
+    0.18,
+    0.28,
+    0.4
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Small saucepan or toy pot 12 to 16 across; cooking pot 18 to 28 across and 8 to 18 tall; up to 40 with handles.",
+   "searched_as": "cooking pot",
+   "scraped_sources": [
+    "gourmetific.com",
+    "pfannenprofis.com"
+   ],
+   "scraped_usable": false
+  },
+  "toy": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.03,
+    0.04
+   ],
+   "high": [
+    0.07,
+    0.09,
+    0.15
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "No single size. Range is broad on purpose, so the size check is loose for toy.",
+   "searched_as": "small plastic toy figure",
+   "scraped_sources": [
+    "amazon",
+    "ebay",
+    "target.com",
+    "walmart"
+   ],
+   "scraped_usable": true
+  },
+  "bottle": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.1
+   ],
+   "high": [
+    0.08,
+    0.08,
+    0.28
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 3 to 8, height 10 to 28. A 500 ml water bottle is about 6.5 by 21. Height assumes standing.",
+   "searched_as": "plastic water bottle 500ml",
+   "scraped_sources": [
+    "dimensions.com",
+    "dimensionsbase.com",
+    "drinkmorecustomwater.com",
+    "exactdimensionz.com",
+    "labelsagent.com",
+    "roetell.com",
+    "sizedimension.com"
+   ],
+   "scraped_usable": true
+  },
+  "mug": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.07,
+    0.08,
+    0.085
+   ],
+   "high": [
+    0.095,
+    0.115,
+    0.13
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Body 7.5 to 9.5 across and 8 to 11.5 tall, 10 to 13 wide with the handle. Mainly a target.",
+   "searched_as": "coffee mug",
+   "scraped_sources": [
+    "blog.ampli.fi",
+    "coffeifymug.com",
+    "erthahome.com",
+    "photousacorp.com"
+   ],
+   "scraped_usable": true
+  },
+  "plate": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.015,
+    0.15,
+    0.15
+   ],
+   "high": [
+    0.03,
+    0.28,
+    0.28
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "15 to 28 across, 1.5 to 3 tall. The scraped largest of 50 was wrong.",
+   "searched_as": "dinner plate",
+   "scraped_sources": [
+    "cbhoreca.com",
+    "ceramicsbulk.com",
+    "chefsdeal.com",
+    "forte.bunzl.com.au",
+    "hernest.com",
+    "portmeirion.com",
+    "restaurantsupply.com",
+    "tablewarewholesaleuae.com"
+   ],
+   "scraped_usable": false
+  },
+  "pen": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.007,
+    0.12
+   ],
+   "high": [
+    0.013,
+    0.013,
+    0.16
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Barrel 0.7 to 1.3 across, 12 to 16 long. Thin object: confirm the gripper can pick it in stage 4.",
+   "searched_as": "ballpoint pen",
+   "scraped_sources": [
+    "ideastage.com",
+    "marpple.com",
+    "target.com",
+    "therefillguide.com",
+    "truphaeinc.com",
+    "vintagepens.com"
+   ],
+   "scraped_usable": true
+  },
+  "spoon": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.025,
+    0.13
+   ],
+   "high": [
+    0.025,
+    0.06,
+    0.25
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Bowl 2.5 to 4.6 wide; 13 to 21 long for teaspoons and tablespoons, up to 25 for serving spoons. Scraped smallest and middle were lengths.",
+   "searched_as": "tablespoon cutlery",
+   "scraped_sources": [
+    "anchenggy.com",
+    "innaturepack.com",
+    "mbpak.com",
+    "panabam.com"
+   ],
+   "scraped_usable": false,
+   "reviewed_change": {
+    "middle": "2.5 to 6",
+    "date": "2026-12-02",
+    "reason": "The range already allows serving spoons up to 25 cm long, and their bowls are 5 to 6 cm wide."
+   }
+  },
+  "container": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.04,
+    0.08,
+    0.1
+   ],
+   "high": [
+    0.15,
+    0.18,
+    0.25
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Food storage container. Mainly a target.",
+   "searched_as": "plastic food storage container",
+   "scraped_sources": [
+    "dgfoodbox.com",
+    "gizigo.id",
+    "katom.com",
+    "maibaopak.com",
+    "manluenpack.com",
+    "singaplastics.com",
+    "zhengjia-plastic.com"
+   ],
+   "scraped_usable": false
+  },
+  "can": {
+   "rule": "supported",
+   "low": [
+    0.035,
+    0.05,
+    0.08
+   ],
+   "high": [
+    0.085,
+    0.085,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Soda can 6.6 across and 12.2 tall; slim cans 5.3 to 5.8 across; food cans up to 8.5 across and as short as 4; spray cans up to 20 tall. As a target the label may mean a trash can, which this range does not cover.",
+   "searched_as": "soda can",
+   "scraped_sources": [
+    "aluminum-can.com",
+    "berlinpackagingapac.com",
+    "cansdimension.com",
+    "dimensioncan.com",
+    "dimensions.com",
+    "framessize.com",
+    "inchesguide.com",
+    "masstechx.com"
+   ],
+   "scraped_usable": true
+  },
+  "basket": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.08,
+    0.12,
+    0.15
+   ],
+   "high": [
+    0.2,
+    0.28,
+    0.4
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Mainly a target.",
+   "searched_as": "small storage basket",
+   "scraped_sources": [
+    "amazon",
+    "answers.storewall.com",
+    "basketlady.com",
+    "homedepot.com",
+    "joybuy.de",
+    "thaihomeshop.com"
+   ],
+   "scraped_usable": true
+  },
+  "ball": {
+   "rule": "supported",
+   "low": [
+    0.035,
+    0.035,
+    0.035
+   ],
+   "high": [
+    0.075,
+    0.075,
+    0.075
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Sphere. Ping pong 4, golf 4.3, tennis 6.5 to 6.9, baseball 7.4. The spec has no sphere shape yet.",
+   "searched_as": "tennis ball",
+   "scraped_sources": [
+    "bashatennis.com",
+    "flexa.fit",
+    "networldsports.com",
+    "sportsmatik.com",
+    "wikipedia.org",
+    "youtube.com"
+   ],
+   "scraped_usable": false
+  },
+  "pan": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.04,
+    0.16,
+    0.16
+   ],
+   "high": [
+    0.07,
+    0.3,
+    0.5
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "16 to 30 across and 4 to 7 tall, up to 50 long with the handle. Mainly a target.",
+   "searched_as": "frying pan",
+   "scraped_sources": [
+    "katom.com",
+    "madeincookware.com",
+    "riverlight.co.jp",
+    "wayfair.com"
+   ],
+   "scraped_usable": false
+  },
+  "cube": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "high": [
+    0.05,
+    0.05,
+    0.05
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Toy cube, all sides equal, 2 to 5. Worth checking against a few DROID frames.",
+   "searched_as": "wooden toy cube block",
+   "scraped_sources": [
+    "amazon",
+    "boardgamesmaker.com",
+    "pandahall.com",
+    "spielematerial.de"
+   ],
+   "scraped_usable": false
+  },
+  "tape": {
+   "rule": "supported",
+   "low": [
+    0.012,
+    0.04,
+    0.04
+   ],
+   "high": [
+    0.05,
+    0.13,
+    0.13
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Roll lying flat: outer diameter 4 to 13, width 1.2 to 5. Small rolls are graspable, large ones are not.",
+   "searched_as": "masking tape roll",
+   "scraped_sources": [
+    "amazon",
+    "aramsco.com",
+    "hillas.com",
+    "news.airless-discounter.de"
+   ],
+   "scraped_usable": false
+  },
+  "fork": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.02,
+    0.15
+   ],
+   "high": [
+    0.02,
+    0.03,
+    0.21
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "2 to 3 wide, 15 to 21 long, 0.5 to 2 tall lying down. Thin object.",
+   "searched_as": "dinner fork",
+   "scraped_sources": [
+    "amazon",
+    "nishienterprise.com"
+   ],
+   "scraped_usable": false
+  },
+  "jar": {
+   "rule": "supported",
+   "low": [
+    0.05,
+    0.055,
+    0.07
+   ],
+   "high": [
+    0.1,
+    0.1,
+    0.18
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 5.5 to 10, height 7 to 18.",
+   "searched_as": "glass jar",
+   "scraped_sources": [
+    "daxinglassbottles.com",
+    "forjars.co",
+    "masonjarlifestyle.com",
+    "mfgmerch.com",
+    "misapackaging.com",
+    "reihey.com",
+    "wetroyesmasonjars.com"
+   ],
+   "scraped_usable": true
+  },
+  "plush": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.06,
+    0.1
+   ],
+   "high": [
+    0.12,
+    0.15,
+    0.25
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Small soft toy, 10 to 25 long. Soft and squashable, so a rigid shape is an approximation. The scraped largest of 50 was a big plush.",
+   "searched_as": "small plush toy",
+   "scraped_sources": [
+    "dandelionvine.com",
+    "delsney.com",
+    "kenwangtoys.com",
+    "snackplushies.com",
+    "vograce.com"
+   ],
+   "scraped_usable": false
+  },
+  "bin": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.1,
+    0.15,
+    0.2
+   ],
+   "high": [
+    0.25,
+    0.3,
+    0.4
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Mainly a target. Only one scraped source.",
+   "searched_as": "small storage bin",
+   "scraped_sources": [
+    "homedepot.com"
+   ],
+   "scraped_usable": true
+  },
+  "book": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.01,
+    0.105,
+    0.17
+   ],
+   "high": [
+    0.05,
+    0.22,
+    0.28
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Paperback about 13 by 20 by 2; hardcovers and textbooks up to 22 by 28 by 5. Lies flat, so a top-down grasp meets the full width. Scraped smallest was wrong.",
+   "searched_as": "paperback book",
+   "scraped_sources": [
+    "blurb.com",
+    "bookprinttools.com",
+    "martadec.eu",
+    "quora.com",
+    "reedsy.com",
+    "wikipedia.org"
+   ],
+   "scraped_usable": false
+  },
+  "straw": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.005,
+    0.13
+   ],
+   "high": [
+    0.012,
+    0.012,
+    0.26
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "0.5 to 0.8 across for normal straws, 1.2 for wide ones, 13 to 26 long. At the 5 mm minimum: confirm in stage 4.",
+   "searched_as": "drinking straw",
+   "scraped_sources": [
+    "anchenggy.com",
+    "drinkingstraws.glass",
+    "millionpack.com",
+    "vavpaper.com",
+    "webstaurantstore.com"
+   ],
+   "scraped_usable": true
+  },
+  "remote": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.035,
+    0.13
+   ],
+   "high": [
+    0.03,
+    0.055,
+    0.24
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "3.5 to 5.5 wide, 13 to 24 long, 0.9 to 3 thick.",
+   "searched_as": "tv remote control",
+   "scraped_sources": [
+    "amazon",
+    "newegg.com",
+    "remotecontrolcn.com",
+    "store.directsupply.com"
+   ],
+   "scraped_usable": false
+  },
+  "mat": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.001,
+    0.18,
+    0.22
+   ],
+   "high": [
+    0.006,
+    0.35,
+    0.5
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Placemat about 45 by 30; smaller table mats 18 to 25. Under 6 mm thick. The spec caps a target at 30 across with a 5 mm minimum height, so a full placemat cannot be written exactly.",
+   "searched_as": "placemat",
+   "scraped_sources": [
+    "4over4.com",
+    "chairish.com",
+    "gistyarn.com",
+    "linenway.com",
+    "premiertablelinens-blog.com",
+    "rumiloo.com",
+    "sewing.org",
+    "uprinting.com",
+    "youtube.com"
+   ],
+   "scraped_usable": false
+  },
+  "spatula": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.04,
+    0.2
+   ],
+   "high": [
+    0.04,
+    0.1,
+    0.36
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Blade 4 to 10 wide, 20 to 36 long. Can exceed the spec's 30 cm maximum length.",
+   "searched_as": "kitchen spatula",
+   "scraped_sources": [
+    "americastestkitchen.com",
+    "joybuy.de",
+    "store.forneyonline.com",
+    "tenartis.com"
+   ],
+   "scraped_usable": false
+  },
+  "shaker": {
+   "rule": "supported",
+   "low": [
+    0.035,
+    0.035,
+    0.06
+   ],
+   "high": [
+    0.06,
+    0.06,
+    0.16
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 3.5 to 6, height 6 to 11, taller mills to 16.",
+   "searched_as": "salt shaker",
+   "scraped_sources": [
+    "amazon",
+    "dimensions.com",
+    "drinkstuff.com",
+    "intergastro.com",
+    "westmark.de",
+    "windepotstore.com"
+   ],
+   "scraped_usable": true
+  },
+  "dish": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.02,
+    0.12,
+    0.12
+   ],
+   "high": [
+    0.08,
+    0.28,
+    0.33
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Vague: could be a plate, a bowl or a serving dish.",
+   "searched_as": "small serving dish",
+   "scraped_sources": [
+    "forte.bunzl.com.au",
+    "hernest.com",
+    "katom.com",
+    "webstaurantstore.com"
+   ],
+   "scraped_usable": false
+  },
+  "gluestick": {
+   "rule": "supported",
+   "low": [
+    0.014,
+    0.014,
+    0.075
+   ],
+   "high": [
+    0.032,
+    0.032,
+    0.125
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "School glue stick: 1.4 to 3.2 across, 7.5 to 12.5 long. Scraped lengths up to 30 were hot-glue sticks.",
+   "searched_as": "glue stick",
+   "scraped_sources": [
+    "devoteglue.com",
+    "firstratetools.com",
+    "gluegun.com",
+    "gluegunsdirect.com",
+    "hotmelt.com",
+    "joybuy.de",
+    "surebonder.com"
+   ],
+   "scraped_usable": false
+  },
+  "case": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.04,
+    0.13
+   ],
+   "high": [
+    0.06,
+    0.09,
+    0.23
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Head noun is ambiguous. Range covers an eyeglasses case, about 16 by 6.5 by 4, and a pencil case. A phone case would not fit.",
+   "searched_as": "eyeglasses case",
+   "scraped_sources": [
+    "aoolia.com",
+    "clearly.ca",
+    "glasses-case.cn",
+    "hedonist-style.com",
+    "lens.com",
+    "seeeyewear.com",
+    "us.jins.com"
+   ],
+   "scraped_usable": true
+  },
+  "kettle": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.13,
+    0.16,
+    0.18
+   ],
+   "high": [
+    0.2,
+    0.24,
+    0.27
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Electric or stovetop kettle. Mainly a target.",
+   "searched_as": "electric kettle",
+   "scraped_sources": [
+    "bruhm.com"
+   ],
+   "scraped_usable": true
+  },
+  "banana": {
+   "rule": "supported",
+   "low": [
+    0.028,
+    0.03,
+    0.12
+   ],
+   "high": [
+    0.042,
+    0.07,
+    0.22
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "3 to 4 across, 12 to 22 long; the curve adds width.",
+   "searched_as": "banana",
+   "scraped_sources": [
+    "bananatower.com",
+    "researchgate.net",
+    "tropicalagro.com.tr"
+   ],
+   "scraped_usable": true
+  },
+  "knife": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.015,
+    0.15
+   ],
+   "high": [
+    0.02,
+    0.045,
+    0.33
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Table knife about 2 wide and 20 to 25 long; kitchen knives are wider and longer. Scraped smallest and middle were lengths. Thin object.",
+   "searched_as": "table knife",
+   "scraped_sources": [
+    "damaworks.com",
+    "kitchuan.com",
+    "kniveswow.com",
+    "stagsteelknives.com"
+   ],
+   "scraped_usable": false
+  },
+  "screwdriver": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.02,
+    0.1
+   ],
+   "high": [
+    0.038,
+    0.038,
+    0.27
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Handle 2 to 3.8 across, 10 to 27 long overall. The scraped 76 cm was wrong.",
+   "searched_as": "screwdriver",
+   "scraped_sources": [
+    "diy.stackexchange.com",
+    "garagejournal.com",
+    "wikipedia.org"
+   ],
+   "scraped_usable": false
+  },
+  "chip": {
+   "rule": "excluded",
+   "low": [
+    null,
+    null,
+    null
+   ],
+   "high": [
+    null,
+    null,
+    null
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous. A poker chip is 3.9 to 4.3 across and 0.33 thick, below the 5 mm minimum. A bag of chips is about 15 by 20. Exclude until the DROID meaning is checked.",
+   "searched_as": "poker chip",
+   "scraped_sources": [
+    "boardgamegeek.com",
+    "casino4you.com",
+    "poker.org",
+    "pokerchipforum.com",
+    "pulsepokerclub.com"
+   ],
+   "scraped_usable": false
+  },
+  "bar": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.025,
+    0.08
+   ],
+   "high": [
+    0.035,
+    0.065,
+    0.16
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Candy or snack bar: 2.5 to 6 wide, 9 to 16 long, 1 to 2.5 thick. A bar of soap also fits. The scraped 66 cm was wrong.",
+   "searched_as": "candy bar",
+   "scraped_sources": [
+    "cbsnews.com",
+    "ktvq.com"
+   ],
+   "scraped_usable": false
+  },
+  "glass": {
+   "rule": "supported",
+   "low": [
+    0.06,
+    0.06,
+    0.09
+   ],
+   "high": [
+    0.09,
+    0.09,
+    0.16
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 6 to 9, height 9 to 16.",
+   "searched_as": "drinking glass",
+   "scraped_sources": [
+    "accio.com",
+    "amazon",
+    "garciadepou.com",
+    "joybuy.fr",
+    "wayfair.com"
+   ],
+   "scraped_usable": true
+  },
+  "lunchbox": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.05,
+    0.12,
+    0.17
+   ],
+   "high": [
+    0.1,
+    0.19,
+    0.26
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Mainly a target.",
+   "searched_as": "lunch box",
+   "scraped_sources": [
+    "amazon",
+    "greenlandind.com",
+    "mysteelmate.com",
+    "scholarsail.com"
+   ],
+   "scraped_usable": true
+  },
+  "wrench": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.02,
+    0.12
+   ],
+   "high": [
+    0.02,
+    0.07,
+    0.3
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Head 2 to 7 wide, 12 to 30 long, 0.5 to 2 thick. Thin object.",
+   "searched_as": "combination wrench",
+   "scraped_sources": [
+    "hartmannvariety.com"
+   ],
+   "scraped_usable": true
+  },
+  "pepper": {
+   "rule": "supported",
+   "low": [
+    0.035,
+    0.035,
+    0.06
+   ],
+   "high": [
+    0.1,
+    0.1,
+    0.14
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous: a bell pepper is 7 to 10 across and 8 to 12 tall, a pepper shaker 3.5 to 6 across and 6 to 14 tall. The scraped height of 45 was wrong.",
+   "searched_as": "bell pepper",
+   "scraped_sources": [
+    "cenresinjournals.com",
+    "cucurbitbreeding.wordpress.ncsu.edu",
+    "researchgate.net"
+   ],
+   "scraped_usable": true
+  },
+  "brush": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.025,
+    0.12
+   ],
+   "high": [
+    0.06,
+    0.08,
+    0.3
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous: dish brush, paint brush, scrub brush or hair brush. Range is broad.",
+   "searched_as": "dish brush",
+   "scraped_sources": [
+    "altruan.com",
+    "cleaningbrushes.net",
+    "help.koh.com",
+    "jangro.net"
+   ],
+   "scraped_usable": true
+  },
+  "egg": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.04,
+    0.053
+   ],
+   "high": [
+    0.048,
+    0.048,
+    0.065
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "4 to 4.8 across, 5.3 to 6.5 long. The single scraped source agrees.",
+   "searched_as": "chicken egg",
+   "scraped_sources": [
+    "researchgate.net"
+   ],
+   "scraped_usable": true
+  },
+  "pod": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.033,
+    0.037
+   ],
+   "high": [
+    0.05,
+    0.055,
+    0.063
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Coffee pod about 5 across the top and 4.4 tall; smaller capsules 3.7 by 3.3. Scraped 22 and 33 cm were box sizes.",
+   "searched_as": "coffee pod k-cup",
+   "scraped_sources": [
+    "afpakmachine.com",
+    "batsam.lu",
+    "martdiscover.com"
+   ],
+   "scraped_usable": false
+  },
+  "doll": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.04,
+    0.09
+   ],
+   "high": [
+    0.06,
+    0.1,
+    0.32
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Small dolls are 9 to 15 long; fashion dolls about 29 long and 6 to 7 wide. Scraped values were large dolls.",
+   "searched_as": "small doll toy",
+   "scraped_sources": [
+    "aizulhomey.com",
+    "bluebirdpackaging.com",
+    "katin-domik.shop",
+    "knitting-and.com",
+    "thedollboutique.co.nz"
+   ],
+   "scraped_usable": false
+  },
+  "pencil": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.006,
+    0.09
+   ],
+   "high": [
+    0.009,
+    0.009,
+    0.195
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "0.7 across, up to 19 long when new. Thin object.",
+   "searched_as": "pencil",
+   "scraped_sources": [
+    "joybuy.de",
+    "lionpaper-istyle.com"
+   ],
+   "scraped_usable": false
+  },
+  "band": {
+   "rule": "excluded",
+   "low": [
+    null,
+    null,
+    null
+   ],
+   "high": [
+    null,
+    null,
+    null
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "A rubber band is under 5 mm thick and deformable, so it cannot be a rigid shape in v0. Could also mean a hair band or wrist band.",
+   "searched_as": "rubber band",
+   "scraped_sources": [
+    "bulkrubberbands.com",
+    "rubberbandking.com",
+    "static1.squarespace.com"
+   ],
+   "scraped_usable": false
+  },
+  "car": {
+   "rule": "supported",
+   "low": [
+    0.022,
+    0.028,
+    0.065
+   ],
+   "high": [
+    0.06,
+    0.07,
+    0.16
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Small toy car: about 7 by 3 by 2.5 for die-cast, up to 16 long for larger ones. Scraped values mixed in ride-on toys.",
+   "searched_as": "toy car",
+   "scraped_sources": [
+    "anthonysdiecasts.com.au",
+    "autobarnmodel.com",
+    "awesomediecast.com",
+    "eurorc.com",
+    "rcteam.com",
+    "shsztmodel.com"
+   ],
+   "scraped_usable": false
+  },
+  "duck": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.045,
+    0.05
+   ],
+   "high": [
+    0.075,
+    0.08,
+    0.1
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Rubber duck, 5 to 10 long. Scraped values agree.",
+   "searched_as": "rubber duck",
+   "scraped_sources": [
+    "amazon",
+    "goodmorninggloucester.com",
+    "ideastage.com",
+    "promotionalproductinc.com",
+    "target.com"
+   ],
+   "scraped_usable": true
+  },
+  "jug": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.08,
+    0.1,
+    0.14
+   ],
+   "high": [
+    0.14,
+    0.2,
+    0.3
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Measuring jug or pitcher: body 9 to 14 across, 12 to 30 tall. Mainly a target.",
+   "searched_as": "glass jug pitcher",
+   "scraped_sources": [
+    "amazon",
+    "edenrestaurantsupply.com",
+    "glarivoglass.com",
+    "kinto-usa.com",
+    "storline.com",
+    "studio-about.com",
+    "thecarycompany.com",
+    "vaza.gr",
+    "walmart"
+   ],
+   "scraped_usable": false
+  },
+  "scissors": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.05,
+    0.12
+   ],
+   "high": [
+    0.016,
+    0.09,
+    0.23
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "5 to 9 across the handles, 12 to 23 long, about 1 thick.",
+   "searched_as": "scissors",
+   "scraped_sources": [
+    "barberscissors.com.au",
+    "casrai.org",
+    "finescience.com",
+    "salonscissors.com.au",
+    "surgical-instruments.bbraun.com"
+   ],
+   "scraped_usable": false
+  },
+  "apple": {
+   "rule": "supported",
+   "low": [
+    0.055,
+    0.06,
+    0.06
+   ],
+   "high": [
+    0.08,
+    0.085,
+    0.085
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "6 to 8.5 across. Scraped 25 and 51 cm were wrong.",
+   "searched_as": "apple fruit",
+   "scraped_sources": [
+    "bctfpg.ca",
+    "britannica.com",
+    "origofresh.com"
+   ],
+   "scraped_usable": false
+  },
+  "orange": {
+   "rule": "supported",
+   "low": [
+    0.05,
+    0.055,
+    0.055
+   ],
+   "high": [
+    0.09,
+    0.09,
+    0.095
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "6 to 9 across; mandarins smaller. Scraped 39 to 43 cm was wrong.",
+   "searched_as": "orange fruit",
+   "scraped_sources": [
+    "assets.publishing.service.gov.uk",
+    "dpi.nsw.gov.au",
+    "my.ucanr.edu",
+    "usfoods.com"
+   ],
+   "scraped_usable": false
+  },
+  "tin": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.065,
+    0.07
+   ],
+   "high": [
+    0.11,
+    0.12,
+    0.16
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Food tin 6.5 to 8.5 across and 4 to 12 tall; storage tins larger.",
+   "searched_as": "tin can container",
+   "scraped_sources": [
+    "dimensioncan.com",
+    "dolypack.com",
+    "hildering.com",
+    "levapack.com",
+    "shopenasupply.com",
+    "tinmood.com"
+   ],
+   "scraped_usable": false
+  },
+  "animal": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "high": [
+    0.12,
+    0.15,
+    0.25
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Could be a stuffed animal or a small plastic animal figure. Range is broad.",
+   "searched_as": "small stuffed animal",
+   "scraped_sources": [
+    "delsney.com",
+    "kenwangtoys.com",
+    "myheartteddy.com",
+    "plushtoys-factory.com",
+    "snackplushies.com",
+    "vograce.com"
+   ],
+   "scraped_usable": false
+  },
+  "cellar": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.035,
+    0.05
+   ],
+   "high": [
+    0.07,
+    0.08,
+    0.14
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Salt shaker 3.5 to 6 across and 6 to 11 tall; an open salt cellar is a small dish 5 to 8 across.",
+   "searched_as": "salt cellar shaker",
+   "scraped_sources": [
+    "dimensions.com",
+    "thehouseland.com"
+   ],
+   "scraped_usable": false
+  },
+  "carrot": {
+   "rule": "supported",
+   "low": [
+    0.018,
+    0.018,
+    0.08
+   ],
+   "high": [
+    0.04,
+    0.04,
+    0.21
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "2 to 4 across at the top, 13 to 20 long; toy carrots shorter.",
+   "searched_as": "carrot",
+   "scraped_sources": [
+    "researchgate.net"
+   ],
+   "scraped_usable": true
+  },
+  "hanger": {
+   "rule": "object_too_wide_for_gripper",
+   "low": [
+    0.004,
+    0.15,
+    0.36
+   ],
+   "high": [
+    0.015,
+    0.25,
+    0.46
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "About 42 wide and 20 tall. Lies flat and is longer than the spec's 30 cm maximum.",
+   "searched_as": "clothes hanger",
+   "scraped_sources": [
+    "allurekitchencabinet.com",
+    "andreajeancleaning.com",
+    "hangerforge.com",
+    "jenahalldesigns.com",
+    "techzoostore.com"
+   ],
+   "scraped_usable": false
+  },
+  "ladle": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.07,
+    0.25
+   ],
+   "high": [
+    0.08,
+    0.1,
+    0.36
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Bowl 7 to 10 across, 25 to 36 long. Borderline for the gripper and can exceed the 30 cm maximum length.",
+   "searched_as": "soup ladle",
+   "scraped_sources": [
+    "globalkitchenjapan.com",
+    "homedepot.com",
+    "intergastro.com"
+   ],
+   "scraped_usable": false
+  },
+  "glasses": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.04,
+    0.13
+   ],
+   "high": [
+    0.055,
+    0.06,
+    0.155
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Folded eyeglasses: about 14 wide, 4 to 5.5 tall, 3 to 5 deep. The label could also mean drinking glasses.",
+   "searched_as": "eyeglasses",
+   "scraped_sources": [
+    "allaboutvision.com",
+    "clearly.ca",
+    "eyebuydirect.com",
+    "seeeyewear.com",
+    "specfit.app",
+    "tailorsizeguide.com",
+    "warbyparker.com",
+    "woolet.co"
+   ],
+   "scraped_usable": false
+  },
+  "lemon": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.045,
+    0.055
+   ],
+   "high": [
+    0.065,
+    0.065,
+    0.09
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "4.5 to 6.5 across, 5.5 to 9 long.",
+   "searched_as": "lemon fruit",
+   "scraped_sources": [
+    "researchgate.net",
+    "unece.org"
+   ],
+   "scraped_usable": false
+  },
+  "stick": {
+   "rule": "excluded",
+   "low": [
+    null,
+    null,
+    null
+   ],
+   "high": [
+    null,
+    null,
+    null
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous. A craft stick is 0.2 thick, below the 5 mm minimum. A wooden dowel or cooking stick is 0.6 to 2.5 across and 15 to 35 long. Exclude until the DROID meaning is checked.",
+   "searched_as": "wooden craft stick",
+   "scraped_sources": [
+    "amazon",
+    "chinawood.com",
+    "hrblymy.com",
+    "jaxbin.com",
+    "onceinabluemoon-gifts.com"
+   ],
+   "scraped_usable": false
+  },
+  "toothbrush": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.012,
+    0.14
+   ],
+   "high": [
+    0.02,
+    0.02,
+    0.205
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "About 19 long and 1 to 1.6 wide; children's ones from 14. The scraped largest was the brush head.",
+   "searched_as": "toothbrush",
+   "scraped_sources": [
+    "cherryhilldentistryllc.com",
+    "dentist.com.tr",
+    "impactfactor.org",
+    "researchgate.net"
+   ],
+   "scraped_usable": false
+  },
+  "calculator": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.055,
+    0.095
+   ],
+   "high": [
+    0.025,
+    0.1,
+    0.185
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Pocket: about 12 by 7 by 1; scientific up to 18.5 long. Scraped values agree.",
+   "searched_as": "pocket calculator",
+   "scraped_sources": [
+    "casio.com",
+    "collection.sciencemuseumgroup.org.uk",
+    "docs.rs-online.com",
+    "ebay",
+    "seetoffice.com",
+    "vintagecalculators.com",
+    "wikipedia.org"
+   ],
+   "scraped_usable": true
+  },
+  "candy": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.015,
+    0.02
+   ],
+   "high": [
+    0.03,
+    0.065,
+    0.16
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "One wrapped piece is 2 to 3 long, up to 8 with twisted ends; a candy bar is 9 to 16 long. Scraped values were bags. Which one DROID means is not known.",
+   "searched_as": "candy piece",
+   "scraped_sources": [
+    "bsflexpack.com",
+    "custompackaginglane.com",
+    "junmeitinbox.com",
+    "kontensan.com",
+    "packifycustomboxes.com"
+   ],
+   "scraped_usable": false
+  },
+  "chopstick": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.005,
+    0.18
+   ],
+   "high": [
+    0.008,
+    0.008,
+    0.27
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "0.5 to 0.8 across at the handle, 18 to 27 long. At the 5 mm minimum: confirm in stage 4.",
+   "searched_as": "chopstick",
+   "scraped_sources": [
+    "everythingchopsticks.com",
+    "musubikiln.com",
+    "pubmed.ncbi.nlm.nih.gov",
+    "tilda.com"
+   ],
+   "scraped_usable": false
+  },
+  "sweet": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.015,
+    0.02
+   ],
+   "high": [
+    0.03,
+    0.065,
+    0.16
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Same as candy. Scraped 10 to 21 cm was packaging.",
+   "searched_as": "wrapped hard candy",
+   "scraped_sources": [
+    "ams.usda.gov",
+    "bsflexpack.com",
+    "dazzlerusa.com",
+    "ebay",
+    "encyclopedia.com",
+    "yltpacking.com"
+   ],
+   "scraped_usable": false
+  },
+  "tongs": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.025,
+    0.18
+   ],
+   "high": [
+    0.04,
+    0.06,
+    0.32
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "2.5 to 4 wide when closed, 18 to 32 long. The scraped smallest of 24 was a length.",
+   "searched_as": "kitchen tongs",
+   "scraped_sources": [
+    "amazon",
+    "chefequipment.com",
+    "homegarden.dhgate.com",
+    "joybuy.de",
+    "webstaurantstore.com"
+   ],
+   "scraped_usable": false
+  },
+  "glue": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.025,
+    0.07
+   ],
+   "high": [
+    0.04,
+    0.065,
+    0.17
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Glue bottle: about 5 wide, 3 deep, 13 tall. Height assumes standing.",
+   "searched_as": "glue bottle",
+   "scraped_sources": [
+    "amazon",
+    "ellsworth.com",
+    "firstratetools.com"
+   ],
+   "scraped_usable": false
+  },
+  "strawberry": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "high": [
+    0.04,
+    0.045,
+    0.055
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "2.5 to 4 across, 3 to 5 long.",
+   "searched_as": "strawberry",
+   "scraped_sources": [
+    "egyberries.com",
+    "journals.ashs.org",
+    "pmc.ncbi.nlm.nih.gov",
+    "sciencedirect.com"
+   ],
+   "scraped_usable": false
+  },
+  "tomato": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "high": [
+    0.075,
+    0.085,
+    0.085
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "5 to 8 across.",
+   "searched_as": "tomato",
+   "scraped_sources": [
+    "researchgate.net",
+    "tandg.global"
+   ],
+   "scraped_usable": true
+  },
+  "flask": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.06,
+    0.12
+   ],
+   "high": [
+    0.09,
+    0.1,
+    0.3
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous: a vacuum flask is 6.5 to 8 across and 22 to 28 tall; a lab flask or hip flask is shorter.",
+   "searched_as": "",
+   "scraped_sources": [
+    "consumeraffairs.gov.in",
+    "swhs.home.xs4all.nl"
+   ],
+   "scraped_usable": true
+  },
+  "charger": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.025,
+    0.028
+   ],
+   "high": [
+    0.035,
+    0.065,
+    0.13
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "No source had sizes. A phone wall charger runs from a 2.8 cube to about 4.5 by 4 by 2.5; a laptop charger is up to 13 by 6.5 by 3.",
+   "evidence": "reviewer_only",
+   "phrase": "charger",
+   "review": "sizes_names_v3_review"
+  },
+  "tube": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.012,
+    0.075
+   ],
+   "high": [
+    0.05,
+    0.06,
+    0.28
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous: a squeeze tube is about 4 by 5 by 15, a test tube 1.5 across and 10 to 15 long, a cardboard tube 4.5 across and 10 to 28 long. Both sources were metal tubing, one of them 8 m long.",
+   "evidence": "reviewer_only",
+   "phrase": "tube",
+   "review": "sizes_names_v3_review"
+  },
+  "toothpaste": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.035,
+    0.09
+   ],
+   "high": [
+    0.045,
+    0.06,
+    0.21
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Toothpaste tube: 4 to 5.5 wide and 3 to 4 at the cap; 17 to 20 long, travel size 9 to 12. One partial source gives 15 long.",
+   "evidence": "one_source",
+   "phrase": "toothpaste",
+   "review": "sizes_names_v3_review"
+  },
+  "torch": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.02,
+    0.09
+   ],
+   "high": [
+    0.045,
+    0.045,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Taken as a flashlight, same sizes. No source had sizes. A kitchen blow torch would be wider.",
+   "evidence": "reviewer_only",
+   "phrase": "torch",
+   "review": "sizes_names_v3_review"
+  },
+  "teabag": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.04,
+    0.055
+   ],
+   "high": [
+    0.015,
+    0.07,
+    0.08
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Six partial sources agree on a face of about 6.5 by 4 to 7. About 1 thick when filled. Soft and flat, so a rigid box is an approximation.",
+   "evidence": "sources",
+   "phrase": "teabag",
+   "review": "sizes_names_v3_review"
+  },
+  "clip": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.015,
+    0.025
+   ],
+   "high": [
+    0.03,
+    0.05,
+    0.12
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous: a binder clip is about 2 by 3 by 3.5, a bag clip up to 12 long. Paper clips, which the partial sources describe, are under the 5 mm minimum.",
+   "evidence": "reviewer_only",
+   "phrase": "clip",
+   "review": "sizes_names_v3_review"
+  },
+  "crayon": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.007,
+    0.085
+   ],
+   "high": [
+    0.014,
+    0.014,
+    0.12
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Four sources: 0.7 to 1.3 across and 9 to 11.3 long. Thin object: may get no stage 4 verdict.",
+   "evidence": "sources",
+   "phrase": "crayon",
+   "review": "sizes_names_v3_review"
+  },
+  "roller": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.045,
+    0.12
+   ],
+   "high": [
+    0.06,
+    0.065,
+    0.25
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Lint roller: head 5 to 6 across, 20 to 24 long with the handle; mini ones 12.5 long. Two sources. A paint roller would be too wide.",
+   "evidence": "sources",
+   "phrase": "lint roller",
+   "review": "sizes_names_v3_review"
+  },
+  "brick": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.015,
+    0.03
+   ],
+   "high": [
+    0.05,
+    0.075,
+    0.1
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Several kinds: a 2 by 4 Lego brick is 3.2 by 1.6 by 1, a Duplo brick 6.4 by 3.2 by 2, the YCB foam brick 7.5 by 5 by 5.",
+   "evidence": "sources",
+   "phrase": "brick",
+   "review": "sizes_names_v3_review"
+  },
+  "burger": {
+   "rule": "supported",
+   "low": [
+    0.035,
+    0.06,
+    0.06
+   ],
+   "high": [
+    0.07,
+    0.11,
+    0.12
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Toy burgers are 6 to 9 across and 4 to 6 tall; a real one is 10 to 12 across. Partial sources give a patty height only.",
+   "evidence": "reviewer_only",
+   "phrase": "burger",
+   "review": "sizes_names_v3_review"
+  },
+  "capsule": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.033,
+    0.035
+   ],
+   "high": [
+    0.037,
+    0.042,
+    0.045
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Four sources agree: 3.7 across the rim and 2.8 to 3.3 tall.",
+   "evidence": "sources",
+   "phrase": "coffee capsule",
+   "review": "sizes_names_v3_review"
+  },
+  "eraser": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.015,
+    0.035
+   ],
+   "high": [
+    0.045,
+    0.065,
+    0.15
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Two kinds: a pencil eraser is about 5 by 2 by 1, and four partial sources agree; a whiteboard eraser is about 13 by 5 by 3.",
+   "evidence": "sources",
+   "phrase": "eraser",
+   "review": "sizes_names_v3_review"
+  },
+  "flamingo": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.04,
+    0.1
+   ],
+   "high": [
+    0.1,
+    0.15,
+    0.3
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Taken as a small toy flamingo. The source measured the bird at 120 to 145 tall.",
+   "evidence": "reviewer_only",
+   "phrase": "flamingo",
+   "review": "sizes_names_v3_review"
+  },
+  "flashlight": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.02,
+    0.09
+   ],
+   "high": [
+    0.045,
+    0.045,
+    0.2
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Five sources: body 2.3 to 3.8 across, 10 to 15 long. The proposed largest mixed up diameter and length.",
+   "evidence": "sources",
+   "phrase": "flashlight",
+   "review": "sizes_names_v3_review"
+  },
+  "fry": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.007,
+    0.04
+   ],
+   "high": [
+    0.013,
+    0.013,
+    0.1
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "One french fry: four partial sources give 0.9 thick and 5 or more long. It could also mean a toy carton of fries. Thin object: may get no stage 4 verdict.",
+   "evidence": "sources",
+   "phrase": "fry",
+   "review": "sizes_names_v3_review"
+  },
+  "funnel": {
+   "rule": "supported",
+   "low": [
+    0.05,
+    0.05,
+    0.06
+   ],
+   "high": [
+    0.12,
+    0.12,
+    0.16
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Kitchen funnel: 5 to 12 across the top and 6 to 14 tall. Sources give 10 by 8 and 5 across; the 26 across one is too large to grasp.",
+   "evidence": "sources",
+   "phrase": "funnel",
+   "review": "sizes_names_v3_review"
+  },
+  "stopper": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.015,
+    0.025
+   ],
+   "high": [
+    0.045,
+    0.05,
+    0.08
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Rubber or bottle stopper: two sources give 1.9 to 3.2 across and 2.5 long; a wine stopper is up to 8 long. The 1.5 to 2 m source is a parking stopper.",
+   "evidence": "sources",
+   "phrase": "stopper",
+   "review": "sizes_names_v3_review"
+  },
+  "tiger": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.06,
+    0.1
+   ],
+   "high": [
+    0.12,
+    0.15,
+    0.25
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Small plush tiger, same range as plush in the first review. One source gives 15 by 11 by 16; the 75 long one is too big.",
+   "evidence": "sources",
+   "phrase": "tiger",
+   "review": "sizes_names_v3_review"
+  },
+  "whisk": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.18
+   ],
+   "high": [
+    0.075,
+    0.075,
+    0.3
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Head 5 to 7.5 across, 20 to 30 long. One source gives 31 by 6 by 6. Longer whisks pass the spec's 30 cm maximum.",
+   "evidence": "sources",
+   "phrase": "whisk",
+   "review": "sizes_names_v3_review"
+  },
+  "adapter": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.025,
+    0.045
+   ],
+   "high": [
+    0.05,
+    0.07,
+    0.16
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Several kinds: a video adapter is about 5 by 6 by 1.3, a travel plug adapter 5 by 5 by 6, a power brick up to 16 long. Two sources.",
+   "evidence": "sources",
+   "phrase": "adapter",
+   "review": "sizes_names_v3_review"
+  },
+  "avocado": {
+   "rule": "supported",
+   "low": [
+    0.05,
+    0.05,
+    0.07
+   ],
+   "high": [
+    0.08,
+    0.085,
+    0.13
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "5 to 8 across and 7 to 13 long. One source measured 10.5 by 7.9. The proposal used the length range for all three sides.",
+   "evidence": "sources",
+   "phrase": "avocado",
+   "review": "sizes_names_v3_review"
+  },
+  "battery": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.01,
+    0.044
+   ],
+   "high": [
+    0.035,
+    0.035,
+    0.062
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Household cells: AAA is 1.05 by 4.45, AA 1.45 by 5.05, D 3.4 by 6.1. One source gives the AA size; the other two are car batteries.",
+   "evidence": "one_source",
+   "phrase": "battery",
+   "review": "sizes_names_v3_review"
+  },
+  "bung": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.015,
+    0.02
+   ],
+   "high": [
+    0.05,
+    0.055,
+    0.06
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Rubber bung: 1.5 to 5 across and 2 to 4.5 tall; one partial source gives 6 across. The full source is a tiny cable bung.",
+   "evidence": "one_source",
+   "phrase": "bung",
+   "review": "sizes_names_v3_review"
+  },
+  "candle": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.02,
+    0.038
+   ],
+   "high": [
+    0.08,
+    0.08,
+    0.26
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Many kinds: a tealight is 3.8 by 1.6, a pillar 7.6 by 15, a taper 2.2 by 25. Three sources. Jar candles over 7.5 across are too wide.",
+   "evidence": "sources",
+   "phrase": "candle",
+   "review": "sizes_names_v3_review"
+  },
+  "chocolate": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.03,
+    0.08
+   ],
+   "high": [
+    0.025,
+    0.08,
+    0.17
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Taken as a chocolate bar: one source gives 13 to 15 long, 5 to 7.5 wide and 1.3 to 2.5 thick. A single chocolate is about 3 across.",
+   "evidence": "one_source",
+   "phrase": "chocolate bar",
+   "review": "sizes_names_v3_review"
+  },
+  "coke": {
+   "rule": "supported",
+   "low": [
+    0.053,
+    0.053,
+    0.09
+   ],
+   "high": [
+    0.07,
+    0.07,
+    0.24
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Coke can: five sources agree on 6.6 across and 12.2 tall; slim cans are 5.8 by 16.7. Range also covers a 500 ml bottle at 6.5 by 23.",
+   "evidence": "sources",
+   "phrase": "coke",
+   "review": "sizes_names_v3_review"
+  },
+  "cookie": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.045,
+    0.045
+   ],
+   "high": [
+    0.018,
+    0.09,
+    0.102
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Three partial sources give 5.7 to 10 across, most often 6.4. About 1 thick.",
+   "evidence": "sources",
+   "phrase": "cookie",
+   "review": "sizes_names_v3_review"
+  },
+  "cutter": {
+   "rule": "supported",
+   "low": [
+    0.012,
+    0.05,
+    0.06
+   ],
+   "high": [
+    0.03,
+    0.1,
+    0.13
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Cookie cutter: five partial sources give 7.5 to 13 on the longest side and 1.4 to 1.5 deep. A box cutter would be 15 by 3.5 by 1.5.",
+   "evidence": "sources",
+   "phrase": "cookie cutter",
+   "review": "sizes_names_v3_review"
+  },
+  "dinosaur": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.04,
+    0.08
+   ],
+   "high": [
+    0.1,
+    0.15,
+    0.3
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Taken as a small toy dinosaur. Sources give toys of 38 long and the real animals.",
+   "evidence": "reviewer_only",
+   "phrase": "dinosaur",
+   "review": "sizes_names_v3_review"
+  },
+  "hamburger": {
+   "rule": "supported",
+   "low": [
+    0.035,
+    0.06,
+    0.06
+   ],
+   "high": [
+    0.07,
+    0.11,
+    0.12
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Same as burger.",
+   "evidence": "reviewer_only",
+   "phrase": "hamburger",
+   "review": "sizes_names_v3_review"
+  },
+  "highlighter": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.012,
+    0.1
+   ],
+   "high": [
+    0.022,
+    0.03,
+    0.15
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "About 13 by 2.5 by 1.5 for chisel-tip ones; pen-style ones are 1.2 across. One partial source gives 13 to 15 long. The full source measured a pack.",
+   "evidence": "one_source",
+   "phrase": "highlighter",
+   "review": "sizes_names_v3_review"
+  },
+  "lego": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.008,
+    0.015
+   ],
+   "high": [
+    0.024,
+    0.033,
+    0.065
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Two sources: a 2 by 4 brick is 3.2 by 1.6 by 1. Duplo bricks are 6.4 by 3.2 by 2.4. Small pieces may get no stage 4 verdict.",
+   "evidence": "sources",
+   "phrase": "lego",
+   "review": "sizes_names_v3_review"
+  },
+  "liner": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.045,
+    0.045
+   ],
+   "high": [
+    0.04,
+    0.075,
+    0.075
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Cupcake liner: 5 across the base, about 7 across the top and 3.2 tall. Thin paper, so a rigid box is an approximation.",
+   "evidence": "one_source",
+   "phrase": "cupcake liner",
+   "review": "sizes_names_v3_review"
+  },
+  "marshmallow": {
+   "rule": "supported",
+   "low": [
+    0.022,
+    0.025,
+    0.025
+   ],
+   "high": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Two sources agree on 2.5 to 3 across and 3 tall; jumbo ones are 4 to 5.",
+   "evidence": "sources",
+   "phrase": "marshmallow",
+   "review": "sizes_names_v3_review"
+  },
+  "measure": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.05,
+    0.055
+   ],
+   "high": [
+    0.045,
+    0.08,
+    0.09
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Tape measure case: about 6 by 6 by 3 for 3 m, 7.5 by 7 by 4 for 5 m. The partial sources give tape lengths only.",
+   "evidence": "reviewer_only",
+   "phrase": "tape measure",
+   "review": "sizes_names_v3_review"
+  },
+  "opener": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.03,
+    0.1
+   ],
+   "high": [
+    0.05,
+    0.07,
+    0.22
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Can opener: 15 to 22 long, 4 to 6.5 wide. One source gives 15 by 3.8 by 0.8; the other is a 74 long commercial unit. A bottle opener is 10 to 18 long.",
+   "evidence": "one_source",
+   "phrase": "can opener",
+   "review": "sizes_names_v3_review"
+  },
+  "rod": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.008,
+    0.1
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.3
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Unclear kind and length. One source gives 2.4 across and 30 long. Longer rods pass the 30 cm maximum. Also a target in one test sentence.",
+   "evidence": "one_source",
+   "phrase": "rod",
+   "review": "sizes_names_v3_review"
+  },
+  "scourer": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.06,
+    0.06
+   ],
+   "high": [
+    0.06,
+    0.09,
+    0.1
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Wire scourer ball: 6 to 9 across and 3 to 5 tall. One partial source gives 8 to 13 across. Soft, so a rigid box is an approximation.",
+   "evidence": "one_source",
+   "phrase": "scourer",
+   "review": "sizes_names_v3_review"
+  },
+  "timer": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.055,
+    0.06
+   ],
+   "high": [
+    0.07,
+    0.085,
+    0.09
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Kitchen timer: a dial timer is 6 to 7 across and 4 to 7 tall; a digital one about 6.5 by 6.5 by 2. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "timer",
+   "review": "sizes_names_v3_review"
+  },
+  "tong": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.025,
+    0.18
+   ],
+   "high": [
+    0.04,
+    0.06,
+    0.32
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Kitchen tongs, same sizes as tongs in the first review. The four sources here are industrial tongs.",
+   "evidence": "reviewer_only",
+   "phrase": "tong",
+   "review": "sizes_names_v3_review"
+  },
+  "zucchini": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.025,
+    0.12
+   ],
+   "high": [
+    0.065,
+    0.065,
+    0.25
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "One source gives 15 to 20 long and 4 to 7.5 across; three partial sources agree on the length.",
+   "evidence": "sources",
+   "phrase": "zucchini",
+   "review": "sizes_names_v3_review"
+  },
+  "mouse": {
+   "rule": "supported",
+   "low": [
+    0.028,
+    0.055,
+    0.09
+   ],
+   "high": [
+    0.045,
+    0.075,
+    0.13
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Computer mouse: about 11 by 6 by 3.8. The one partial source measured the animal.",
+   "evidence": "reviewer_only",
+   "phrase": "computer mouse",
+   "review": "sizes_names_v3_review"
+  },
+  "peach": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.05,
+    0.05
+   ],
+   "high": [
+    0.075,
+    0.08,
+    0.085
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Five partial sources give 5 to 7 across, and YCB publishes 5.9.",
+   "evidence": "sources",
+   "phrase": "peach",
+   "review": "sizes_names_v3_review"
+  },
+  "peg": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.008,
+    0.03
+   ],
+   "high": [
+    0.03,
+    0.03,
+    0.15
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Unclear kind: a toy peg is 1.5 to 3 across and 3 to 6 long, a clothes peg 7.5 by 1.2 by 1. The one source is a 2.5 by 2.5 by 15 wooden peg from a maths problem.",
+   "evidence": "one_source",
+   "phrase": "peg",
+   "review": "sizes_names_v3_review"
+  },
+  "moose": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.06,
+    0.1
+   ],
+   "high": [
+    0.12,
+    0.15,
+    0.25
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Taken as a small plush moose, same range as plush in the first review. The source measured the animal.",
+   "evidence": "reviewer_only",
+   "phrase": "moose",
+   "review": "sizes_names_v3_review"
+  },
+  "clock": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.06,
+    0.08
+   ],
+   "high": [
+    0.07,
+    0.11,
+    0.13
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Alarm clock: three sources give 11 to 12 by 8 to 11 by 5 to 7. Only the smaller ones, under 7.5 across, are graspable.",
+   "evidence": "sources",
+   "phrase": "alarm clock",
+   "review": "sizes_names_v3_review"
+  },
+  "soap": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.05,
+    0.075
+   ],
+   "high": [
+    0.04,
+    0.075,
+    0.105
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Four sources agree: 7.6 to 10 long, 5 to 8 wide, 2 to 3.8 thick.",
+   "evidence": "sources",
+   "phrase": "bar of soap",
+   "review": "sizes_names_v3_review"
+  },
+  "lock": {
+   "rule": "supported",
+   "low": [
+    0.012,
+    0.03,
+    0.045
+   ],
+   "high": [
+    0.035,
+    0.065,
+    0.11
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Taken as a padlock: YCB publishes 6.5 by 4.7 by 2.4. The partial sources are door lock cylinders.",
+   "evidence": "one_source",
+   "phrase": "lock",
+   "review": "sizes_names_v3_review"
+  },
+  "peeler": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.015,
+    0.1
+   ],
+   "high": [
+    0.025,
+    0.075,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Hand peeler: a Y peeler is about 13 by 6.5 by 1.5, a swivel peeler 18 by 2.5 by 1.5. The source is an industrial machine. Sentences should say peeler, not potato peeler, since potato is a test name.",
+   "evidence": "reviewer_only",
+   "phrase": "peeler",
+   "review": "sizes_names_v3_review"
+  },
+  "oil": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.05,
+    0.15
+   ],
+   "high": [
+    0.09,
+    0.09,
+    0.3
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Bottle of cooking oil: 6 to 7 across and 22 to 26 tall for 500 ml, 8 to 9 by 26 to 30 for 1 litre. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "bottle of oil",
+   "review": "sizes_names_v3_review"
+  },
+  "eggplant": {
+   "rule": "supported",
+   "low": [
+    0.035,
+    0.035,
+    0.1
+   ],
+   "high": [
+    0.09,
+    0.09,
+    0.25
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Two partial sources: 12 to 25 long and 6 to 9 across; small and toy ones are 4 to 5.5 across.",
+   "evidence": "sources",
+   "phrase": "eggplant",
+   "review": "sizes_names_v3_review"
+  },
+  "hammer": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.05,
+    0.15
+   ],
+   "high": [
+    0.04,
+    0.13,
+    0.3
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "A claw hammer is about 33 long with a head 11 to 13 across, at the spec's limits; a toy hammer is 15 to 22 long. YCB lists one hammer. Not searched.",
+   "evidence": "one_source",
+   "phrase": "hammer",
+   "review": "sizes_names_v3_review"
+  },
+  "lighter": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.022,
+    0.055
+   ],
+   "high": [
+    0.016,
+    0.04,
+    0.085
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Pocket lighter: about 8 by 2.5 by 1.4; a mini is 6 long, a flip-top 5.6 by 3.8 by 1.3. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "lighter",
+   "review": "sizes_names_v3_review"
+  },
+  "elephant": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.04,
+    0.08
+   ],
+   "high": [
+    0.1,
+    0.15,
+    0.28
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Taken as a small toy elephant. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "elephant",
+   "review": "sizes_names_v3_review"
+  },
+  "phone": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.064,
+    0.13
+   ],
+   "high": [
+    0.013,
+    0.08,
+    0.17
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Smartphone: one source gives 15.4 to 16.1 by 7.3 to 7.6 by 0.7 to 0.85. Range allows a case.",
+   "evidence": "one_source",
+   "phrase": "phone",
+   "review": "sizes_names_v3_review"
+  },
+  "magnet": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.01,
+    0.02
+   ],
+   "high": [
+    0.025,
+    0.06,
+    0.1
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Several kinds: a bar magnet is about 5 by 1.5 by 1, a horseshoe magnet 6 by 5 by 1.5. Flat fridge magnets can be under the 5 mm minimum.",
+   "evidence": "reviewer_only",
+   "phrase": "magnet",
+   "review": "sizes_names_v3_review"
+  },
+  "microphone": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.03,
+    0.14
+   ],
+   "high": [
+    0.055,
+    0.055,
+    0.25
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Handheld microphone: head 4.5 to 5.5 across, body 2.5 to 3.7, 16 to 19 long. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "microphone",
+   "review": "sizes_names_v3_review"
+  },
+  "rabbit": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.06,
+    0.1
+   ],
+   "high": [
+    0.12,
+    0.15,
+    0.25
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Taken as a small plush rabbit, same range as plush in the first review.",
+   "evidence": "reviewer_only",
+   "phrase": "rabbit",
+   "review": "sizes_names_v3_review"
+  },
+  "syringe": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.01,
+    0.07
+   ],
+   "high": [
+    0.03,
+    0.04,
+    0.17
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "A 10 ml syringe is 1.6 across the barrel and 12.5 long with the plunger in; a 60 ml one is 3 across and 15 long. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "syringe",
+   "review": "sizes_names_v3_review"
+  },
+  "cone": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.04,
+    0.07
+   ],
+   "high": [
+    0.08,
+    0.08,
+    0.18
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Unclear kind: a small toy traffic cone is 5 to 8 across the base and 7 to 12 tall, an ice cream cone 5 by 12 to 15. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "cone",
+   "review": "sizes_names_v3_review"
+  },
+  "milk": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.05,
+    0.09
+   ],
+   "high": [
+    0.095,
+    0.095,
+    0.26
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Milk bottle or carton: 1 litre is about 7 by 7 by 20 to 24, a small one 5 by 5 by 10. Not searched. Sentences should not say carton, since carton is a test name.",
+   "evidence": "reviewer_only",
+   "phrase": "bottle of milk",
+   "review": "sizes_names_v3_review"
+  },
+  "honey": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.05,
+    0.08
+   ],
+   "high": [
+    0.085,
+    0.09,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Bottle or jar of honey: a squeeze bottle is about 6 by 6 by 15, a jar 7 to 8.5 across and 9 to 13 tall. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "bottle of honey",
+   "review": "sizes_names_v3_review"
+  },
+  "onion": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "high": [
+    0.085,
+    0.1,
+    0.1
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "5 to 10 across and 4 to 8.5 tall. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "onion",
+   "review": "sizes_names_v3_review"
+  },
+  "floss": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.035,
+    0.045
+   ],
+   "high": [
+    0.022,
+    0.055,
+    0.08
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Dental floss box: about 6.5 by 4.5 by 1.6. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "dental floss",
+   "review": "sizes_names_v3_review"
+  },
+  "grape": {
+   "rule": "supported",
+   "low": [
+    0.014,
+    0.015,
+    0.02
+   ],
+   "high": [
+    0.07,
+    0.08,
+    0.15
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "One grape is 1.5 to 2.5 across and 2 to 3.5 long; a toy bunch is about 13 by 8 by 7. The sentence decides which. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "grape",
+   "review": "sizes_names_v3_review"
+  },
+  "dog": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.06,
+    0.1
+   ],
+   "high": [
+    0.12,
+    0.15,
+    0.25
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Taken as a small toy dog, same range as plush in the first review. Not searched.",
+   "evidence": "reviewer_only",
+   "phrase": "dog",
+   "review": "sizes_names_v3_review"
+  },
+  "camera": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.055,
+    0.095
+   ],
+   "high": [
+    0.08,
+    0.11,
+    0.15
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Compact camera: about 10 by 6 by 3; mirrorless and DSLR bodies are up to 15 by 11 by 8, and only the smaller ones are graspable. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "camera",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "cigarette": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.005,
+    0.07
+   ],
+   "high": [
+    0.009,
+    0.009,
+    0.1
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Two sources: 0.78 to 0.8 across and 8.4 long; slims are 0.55 across and 100s are 10 long. Thin object: may get no stage 4 verdict.",
+   "evidence": "sources",
+   "phrase": "cigarette",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "cupcake": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "high": [
+    0.075,
+    0.08,
+    0.08
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "5 to 7.6 across the top and 4 to 7.5 tall with frosting. One partial source gives 7.6 across.",
+   "evidence": "one_source",
+   "phrase": "cupcake",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "figurine": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.03,
+    0.05
+   ],
+   "high": [
+    0.07,
+    0.09,
+    0.2
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Sizes vary a lot: seven partial sources run from 3 to 30 tall. Range covers the common 5 to 20.",
+   "evidence": "sources",
+   "phrase": "figurine",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "ipod": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.038,
+    0.075
+   ],
+   "high": [
+    0.014,
+    0.065,
+    0.125
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Two sources give the classic at 10.4 by 6.1 by 1; a nano is 9 by 4 by 0.6, a touch 12.3 by 5.9 by 0.6.",
+   "evidence": "sources",
+   "phrase": "iPod",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "lime": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "high": [
+    0.055,
+    0.06,
+    0.07
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "3.5 to 5.5 across and 4 to 7 long. One partial source gives 2.5 to 5 across.",
+   "evidence": "one_source",
+   "phrase": "lime",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "mushroom": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "high": [
+    0.05,
+    0.06,
+    0.08
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Button mushroom: cap 3 to 5 across, 3 to 6 tall. Two partial sources. Large portobello caps are too wide.",
+   "evidence": "sources",
+   "phrase": "mushroom",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "pickle": {
+   "rule": "supported",
+   "low": [
+    0.018,
+    0.02,
+    0.05
+   ],
+   "high": [
+    0.045,
+    0.05,
+    0.13
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Whole pickle: 2 to 4.5 across and 5 to 13 long. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "pickle",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "sausage": {
+   "rule": "supported",
+   "low": [
+    0.018,
+    0.018,
+    0.08
+   ],
+   "high": [
+    0.04,
+    0.045,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "2 to 4 across and 8 to 20 long. One partial source gives 7.6 to 12.7 long.",
+   "evidence": "one_source",
+   "phrase": "sausage",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "almond": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.01,
+    0.018
+   ],
+   "high": [
+    0.016,
+    0.022,
+    0.036
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "A shelled almond is about 2.2 by 1.3 by 0.8; in the shell 3.2 by 2 by 1.4. Small: may get no stage 4 verdict.",
+   "evidence": "reviewer_only",
+   "phrase": "almond",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "asparagus": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.006,
+    0.15
+   ],
+   "high": [
+    0.024,
+    0.024,
+    0.25
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "One spear: three sources give 0.8 to 2.4 across and 17 to 25 long. Thin object: may get no stage 4 verdict.",
+   "evidence": "sources",
+   "phrase": "asparagus",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "atomizer": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.01,
+    0.075
+   ],
+   "high": [
+    0.04,
+    0.06,
+    0.14
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Three sources give travel atomizers of 1.1 to 2.4 across and 8 to 12.5 tall. A perfume bottle is up to 6 wide and 4 deep.",
+   "evidence": "sources",
+   "phrase": "atomizer",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "barrette": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.008,
+    0.04
+   ],
+   "high": [
+    0.025,
+    0.04,
+    0.105
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "One source gives 10 by 3 by 2.3; partial sources give 9.5 by 2 to 4. The proposal read it as too wide.",
+   "evidence": "one_source",
+   "phrase": "barrette",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "blackberry": {
+   "rule": "supported",
+   "low": [
+    0.014,
+    0.015,
+    0.018
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.04
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "One source: 1.5 to 2 across and 2 to 4 long. Small.",
+   "evidence": "one_source",
+   "phrase": "blackberry",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "bobbin": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.018,
+    0.018
+   ],
+   "high": [
+    0.013,
+    0.026,
+    0.026
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Sewing machine bobbin: four sources agree on 2.1 across and 1.1 tall. A thread spool would be larger. Small.",
+   "evidence": "sources",
+   "phrase": "bobbin",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "brownie": {
+   "rule": "supported",
+   "low": [
+    0.018,
+    0.04,
+    0.05
+   ],
+   "high": [
+    0.04,
+    0.07,
+    0.09
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Two partial sources: about 5 square and 2 thick; bakery ones are up to 9 long.",
+   "evidence": "sources",
+   "phrase": "brownie",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "cherry": {
+   "rule": "supported",
+   "low": [
+    0.016,
+    0.017,
+    0.018
+   ],
+   "high": [
+    0.028,
+    0.03,
+    0.032
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "1.8 to 3 across. One partial source gives 2.8 to 3 for large fruit. Small.",
+   "evidence": "one_source",
+   "phrase": "cherry",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "clothespin": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.01,
+    0.055
+   ],
+   "high": [
+    0.015,
+    0.022,
+    0.1
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "One source gives 7.2 by 1.3 by 0.9. Thin object: may get no stage 4 verdict.",
+   "evidence": "one_source",
+   "phrase": "clothespin",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "pacifier": {
+   "rule": "supported",
+   "low": [
+    0.028,
+    0.035,
+    0.045
+   ],
+   "high": [
+    0.05,
+    0.055,
+    0.07
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Shield 4.5 to 5.5 wide and 3.5 to 4.5 tall, 5 to 7 deep with the teat. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "pacifier",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "corkscrew": {
+   "rule": "supported",
+   "low": [
+    0.012,
+    0.02,
+    0.1
+   ],
+   "high": [
+    0.045,
+    0.08,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Three sources: a winged corkscrew is 17.5 to 18 by 7.5 to 8 by 3.6 to 4.7; a waiter's corkscrew is about 12 by 2.5 by 1.3.",
+   "evidence": "sources",
+   "phrase": "corkscrew",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "freshener": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.05,
+    0.1
+   ],
+   "high": [
+    0.08,
+    0.09,
+    0.25
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Several kinds: a spray can is 6.5 across and 20 to 24 tall, a gel cone 7 to 8 across and 11 to 15 tall. Flat hanging ones are under the 5 mm minimum.",
+   "evidence": "sources",
+   "phrase": "air freshener",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "ginger": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.035,
+    0.06
+   ],
+   "high": [
+    0.05,
+    0.085,
+    0.15
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Three sources: 7.6 to 13.3 long, 5 to 8.2 wide, 2.5 to 4.4 thick. Pieces vary.",
+   "evidence": "sources",
+   "phrase": "ginger",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "lollipop": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.018,
+    0.07
+   ],
+   "high": [
+    0.032,
+    0.055,
+    0.15
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Candy 1.8 to 3.2 across by one partial source, 8 to 13 long with the stick; flat ones are up to 5.5 across.",
+   "evidence": "one_source",
+   "phrase": "lollipop",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "muffin": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.055,
+    0.055
+   ],
+   "high": [
+    0.075,
+    0.085,
+    0.09
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "6 to 8 across the top and 5 to 7.5 tall. One source gives a cup 7.3 across.",
+   "evidence": "one_source",
+   "phrase": "muffin",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "pinecone": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.04
+   ],
+   "high": [
+    0.07,
+    0.075,
+    0.15
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Common cones are 4 to 7 across and 5 to 12 long. Four partial sources vary from 4 to 20 long.",
+   "evidence": "sources",
+   "phrase": "pinecone",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "raspberry": {
+   "rule": "supported",
+   "low": [
+    0.012,
+    0.014,
+    0.015
+   ],
+   "high": [
+    0.022,
+    0.024,
+    0.028
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "About 2 across by one partial source. Small.",
+   "evidence": "one_source",
+   "phrase": "raspberry",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "salami": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.12
+   ],
+   "high": [
+    0.08,
+    0.08,
+    0.3
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Whole salami: one source gives 6.5 across and 15 long; others are up to 30 long. A slice is under the 5 mm minimum.",
+   "evidence": "one_source",
+   "phrase": "salami",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "seashell": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.02,
+    0.03
+   ],
+   "high": [
+    0.04,
+    0.07,
+    0.1
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Sizes vary; craft and beach shells are mostly 3 to 10 long. One partial source gives 2.5 to 30.",
+   "evidence": "one_source",
+   "phrase": "seashell",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "sushi": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "high": [
+    0.04,
+    0.05,
+    0.075
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "One piece: a maki roll is 3 to 4 across by two partial sources and 2.5 to 3.5 tall; nigiri is about 6 by 3 by 3.",
+   "evidence": "sources",
+   "phrase": "sushi",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "thermometer": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.01,
+    0.1
+   ],
+   "high": [
+    0.025,
+    0.045,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Stick thermometer: one source gives 1.8 across and 14 long; a digital one is about 13 by 2 by 1. Thin ones may get no stage 4 verdict.",
+   "evidence": "one_source",
+   "phrase": "thermometer",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "webcam": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.03,
+    0.055
+   ],
+   "high": [
+    0.055,
+    0.075,
+    0.11
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Three sources: 9.4 to 10.4 wide, 5.4 to 7.1 deep, 4.3 to 5.2 tall. Smaller ones are about 7 by 6 by 3.",
+   "evidence": "sources",
+   "phrase": "webcam",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "whistle": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.018,
+    0.04
+   ],
+   "high": [
+    0.025,
+    0.03,
+    0.07
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "One source gives 4.6 by 2.1 by 1.8.",
+   "evidence": "one_source",
+   "phrase": "whistle",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "apricot": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.035,
+    0.035
+   ],
+   "high": [
+    0.055,
+    0.055,
+    0.06
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "One full source and three partial ones agree on 3 to 4.5 across.",
+   "evidence": "sources",
+   "phrase": "apricot",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "beeper": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.04,
+    0.06
+   ],
+   "high": [
+    0.022,
+    0.058,
+    0.105
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Four sources: 6.4 to 10.3 by 4.3 to 5.5 by 1 to 2.",
+   "evidence": "sources",
+   "phrase": "beeper",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "burrito": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.05,
+    0.12
+   ],
+   "high": [
+    0.075,
+    0.09,
+    0.25
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "5 to 8 across and 14 to 25 long. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "burrito",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "cassette": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.06,
+    0.1
+   ],
+   "high": [
+    0.018,
+    0.07,
+    0.11
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Three sources agree on 10 by 6.3 by 1.2; in its case 10.9 by 6.9 by 1.7.",
+   "evidence": "sources",
+   "phrase": "cassette",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "clementine": {
+   "rule": "supported",
+   "low": [
+    0.035,
+    0.043,
+    0.045
+   ],
+   "high": [
+    0.06,
+    0.07,
+    0.075
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Two partial sources give 4.3 to 7.4 across; about 4 to 5 tall.",
+   "evidence": "sources",
+   "phrase": "clementine",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "compass": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.04,
+    0.045
+   ],
+   "high": [
+    0.025,
+    0.07,
+    0.12
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Pocket compass: 4 to 7 across and 1 to 2 thick; a baseplate compass is about 11 by 6 by 1. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "compass",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "dropper": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.01,
+    0.06
+   ],
+   "high": [
+    0.035,
+    0.035,
+    0.12
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "A dropper is 1 to 2.5 across the bulb and 6 to 12 long; a dropper bottle 2.5 to 3.5 across and 7 to 10 tall. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "dropper",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "eclair": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.03,
+    0.09
+   ],
+   "high": [
+    0.05,
+    0.06,
+    0.16
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Three partial sources agree on 12 to 13 long and 3 wide.",
+   "evidence": "sources",
+   "phrase": "eclair",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "escargot": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "high": [
+    0.04,
+    0.045,
+    0.09
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "A snail: one source gives 5 to 9 long, 2.5 to 4 wide, 2.5 to 4.5 tall; the shell alone is 3 to 4.5 across. An unusual word for a task.",
+   "evidence": "one_source",
+   "phrase": "escargot",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "fudge": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.025,
+    0.03
+   ],
+   "high": [
+    0.03,
+    0.05,
+    0.06
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "One piece: about 3 to 5 across and 2 thick. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "fudge",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "popsicle": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03,
+    0.1
+   ],
+   "high": [
+    0.028,
+    0.05,
+    0.17
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "One source: 14 to 16.5 long with the stick, 3.2 to 4.4 wide, 1.5 to 2.5 thick.",
+   "evidence": "one_source",
+   "phrase": "popsicle",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "inhaler": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.03,
+    0.065
+   ],
+   "high": [
+    0.035,
+    0.05,
+    0.1
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Metered-dose inhaler: about 8.5 tall, 3.2 wide and 2.2 deep at the body, 4 at the mouthpiece. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "inhaler",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "lamb-chop": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.05,
+    0.08
+   ],
+   "high": [
+    0.035,
+    0.09,
+    0.15
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "One chop: about 10 by 6 by 2.5 with the bone. No source had sizes. An unusual word for a task.",
+   "evidence": "reviewer_only",
+   "phrase": "lamb chop",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "nutcracker": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.03,
+    0.13
+   ],
+   "high": [
+    0.025,
+    0.06,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Plier-style nutcracker: one source gives 15 by 3.3 by 1.5. Starts with the test name nut but is a different object.",
+   "evidence": "one_source",
+   "phrase": "nutcracker",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "inkpad": {
+   "rule": "supported",
+   "low": [
+    0.012,
+    0.035,
+    0.035
+   ],
+   "high": [
+    0.025,
+    0.07,
+    0.11
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Three sources: 9 by 6 by 2, 10 by 6.2 by 1.5 and a small one 3.5 square.",
+   "evidence": "sources",
+   "phrase": "inkpad",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "paperweight": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.05,
+    0.05
+   ],
+   "high": [
+    0.06,
+    0.09,
+    0.11
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "A glass dome paperweight is 7 to 8 across and 4 to 5 tall. The one source is a maths problem.",
+   "evidence": "reviewer_only",
+   "phrase": "paperweight",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "persimmon": {
+   "rule": "supported",
+   "low": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "high": [
+    0.075,
+    0.085,
+    0.09
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "A Fuyu persimmon is 6 to 8 across and 4.5 to 6 tall. Five partial sources run from 2.5 to 9 across.",
+   "evidence": "sources",
+   "phrase": "persimmon",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "prune": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.018,
+    0.025
+   ],
+   "high": [
+    0.022,
+    0.032,
+    0.045
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "About 3.5 by 2.5 by 1.5. No source had sizes. Small.",
+   "evidence": "reviewer_only",
+   "phrase": "prune",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "puncher": {
+   "rule": "supported",
+   "low": [
+    0.02,
+    0.04,
+    0.09
+   ],
+   "high": [
+    0.065,
+    0.1,
+    0.16
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Taken as a hole punch: a single-hole plier punch is about 15 by 6 by 2, a two-hole desk punch 11 by 10 by 6. An unusual word.",
+   "evidence": "reviewer_only",
+   "phrase": "puncher",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "scraper": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.035,
+    0.14
+   ],
+   "high": [
+    0.03,
+    0.1,
+    0.28
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Paint scraper or putty knife: blade 4 to 10 wide, 18 to 25 long. One partial source gives a blade 5 to 7.6 wide.",
+   "evidence": "one_source",
+   "phrase": "scraper",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "sharpener": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.015,
+    0.024
+   ],
+   "high": [
+    0.04,
+    0.045,
+    0.065
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Pencil sharpener: two sources give 2.5 by 2.4 by 1.3 and 2.5 by 1.6 by 1.1; ones with a shavings box are up to 6.5 long. The 76 long source is a skate sharpener.",
+   "evidence": "sources",
+   "phrase": "pencil sharpener",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "tachometer": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.055,
+    0.12
+   ],
+   "high": [
+    0.04,
+    0.075,
+    0.21
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Handheld tachometer: three sources give 12.3 to 21 by 6.1 to 7.4 by 3.2 to 3.9. The word can also mean a dashboard gauge.",
+   "evidence": "sources",
+   "phrase": "tachometer",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "taco": {
+   "rule": "supported",
+   "low": [
+    0.025,
+    0.05,
+    0.1
+   ],
+   "high": [
+    0.06,
+    0.09,
+    0.17
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "About 13 to 15 long, 6 to 8 tall and 3 to 5 wide. No source had sizes.",
+   "evidence": "reviewer_only",
+   "phrase": "taco",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "thimble": {
+   "rule": "supported",
+   "low": [
+    0.014,
+    0.015,
+    0.018
+   ],
+   "high": [
+    0.022,
+    0.023,
+    0.03
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "1.5 to 2.1 across and 2 to 3 tall. No source had sizes. Small.",
+   "evidence": "reviewer_only",
+   "phrase": "thimble",
+   "review": "sizes_names_v3_lvis_review"
+  },
+  "clamp": {
+   "rule": "supported",
+   "low": [
+    0.01,
+    0.05,
+    0.065
+   ],
+   "high": [
+    0.027,
+    0.09,
+    0.115
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "YCB publishes five sizes. The three smallest are 6.5 by 5 by 1.1, 9.1 by 8 by 2.5 and 11.5 by 9 by 2.7; the two largest are too wide. Range covers the three smallest.",
+   "evidence": "ycb_published",
+   "phrase": "clamp",
+   "review": "sizes_names_v3_ycb_review"
+  },
+  "padlock": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03,
+    0.045
+   ],
+   "high": [
+    0.032,
+    0.065,
+    0.1
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "YCB publishes 6.5 by 4.7 by 2.4. Range covers common padlocks.",
+   "evidence": "ycb_published",
+   "phrase": "padlock",
+   "review": "sizes_names_v3_ycb_review"
+  },
+  "aerosol": {
+   "rule": "supported",
+   "low": [
+    0.03563,
+    0.03563,
+    0.1125
+   ],
+   "high": [
+    0.05937,
+    0.05937,
+    0.1875
+   ],
+   "label": [
+    0.0475,
+    0.0475,
+    0.15
+   ],
+   "phrase": "aerosol can",
+   "sentence_phrase": "aerosol can",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "anchovy": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.0135,
+    0.075
+   ],
+   "high": [
+    0.015,
+    0.0225,
+    0.125
+   ],
+   "label": [
+    0.012,
+    0.018,
+    0.1
+   ],
+   "phrase": "anchovy",
+   "sentence_phrase": "anchovy",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "baba": {
+   "rule": "supported",
+   "low": [
+    0.03375,
+    0.0375,
+    0.04125
+   ],
+   "high": [
+    0.05625,
+    0.0625,
+    0.06875
+   ],
+   "label": [
+    0.045,
+    0.05,
+    0.055
+   ],
+   "phrase": "rum baba",
+   "sentence_phrase": "rum baba",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "baklava": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03375,
+    0.0375
+   ],
+   "high": [
+    0.0375,
+    0.05625,
+    0.0625
+   ],
+   "label": [
+    0.03,
+    0.045,
+    0.05
+   ],
+   "phrase": "piece of baklava",
+   "sentence_phrase": "baklava",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "ballpoint": {
+   "rule": "supported",
+   "low": [
+    0.008,
+    0.008,
+    0.10688
+   ],
+   "high": [
+    0.014,
+    0.014,
+    0.17813
+   ],
+   "label": [
+    0.011,
+    0.011,
+    0.1425
+   ],
+   "phrase": "ballpoint pen",
+   "sentence_phrase": "ballpoint pen",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "balm": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.0135,
+    0.04875
+   ],
+   "high": [
+    0.0225,
+    0.0225,
+    0.08125
+   ],
+   "label": [
+    0.018,
+    0.018,
+    0.065
+   ],
+   "phrase": "lip balm",
+   "sentence_phrase": "lip balm",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "bangle": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.05063,
+    0.05063
+   ],
+   "high": [
+    0.013,
+    0.08438,
+    0.08438
+   ],
+   "label": [
+    0.01,
+    0.0675,
+    0.0675
+   ],
+   "phrase": "bangle",
+   "sentence_phrase": "bangle",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "beet": {
+   "rule": "supported",
+   "low": [
+    0.04125,
+    0.04425,
+    0.05138
+   ],
+   "high": [
+    0.06875,
+    0.07375,
+    0.08563
+   ],
+   "label": [
+    0.055,
+    0.059,
+    0.0685
+   ],
+   "phrase": "beet",
+   "sentence_phrase": "beet",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "beetroot": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.04688,
+    0.05288
+   ],
+   "high": [
+    0.075,
+    0.07812,
+    0.08813
+   ],
+   "label": [
+    0.06,
+    0.0625,
+    0.0705
+   ],
+   "phrase": "beetroot",
+   "sentence_phrase": "beetroot",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "bonbon": {
+   "rule": "supported",
+   "low": [
+    0.01669,
+    0.01988,
+    0.02175
+   ],
+   "high": [
+    0.02781,
+    0.03313,
+    0.03625
+   ],
+   "label": [
+    0.02225,
+    0.0265,
+    0.029
+   ],
+   "phrase": "bonbon",
+   "sentence_phrase": "bonbon",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "bratwurst": {
+   "rule": "supported",
+   "low": [
+    0.02513,
+    0.02513,
+    0.1125
+   ],
+   "high": [
+    0.04188,
+    0.04188,
+    0.1875
+   ],
+   "label": [
+    0.0335,
+    0.0335,
+    0.15
+   ],
+   "phrase": "bratwurst",
+   "sentence_phrase": "bratwurst",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "breathalyzer": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03375,
+    0.07875
+   ],
+   "high": [
+    0.0375,
+    0.05625,
+    0.13125
+   ],
+   "label": [
+    0.03,
+    0.045,
+    0.105
+   ],
+   "phrase": "breathalyzer",
+   "sentence_phrase": "breathalyzer",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "briar": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.03375,
+    0.09
+   ],
+   "high": [
+    0.04375,
+    0.05625,
+    0.15
+   ],
+   "label": [
+    0.035,
+    0.045,
+    0.12
+   ],
+   "phrase": "briar pipe",
+   "sentence_phrase": "briar pipe",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "brooch": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.02625,
+    0.036
+   ],
+   "high": [
+    0.013,
+    0.04375,
+    0.06
+   ],
+   "label": [
+    0.01,
+    0.035,
+    0.048
+   ],
+   "phrase": "brooch",
+   "sentence_phrase": "brooch",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "cellphone": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.054,
+    0.1125
+   ],
+   "high": [
+    0.011,
+    0.09,
+    0.1875
+   ],
+   "label": [
+    0.008,
+    0.072,
+    0.15
+   ],
+   "phrase": "cellphone",
+   "sentence_phrase": "cellphone",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "chalk": {
+   "rule": "supported",
+   "low": [
+    0.00938,
+    0.00938,
+    0.06
+   ],
+   "high": [
+    0.01562,
+    0.01562,
+    0.1
+   ],
+   "label": [
+    0.0125,
+    0.0125,
+    0.08
+   ],
+   "phrase": "piece of chalk",
+   "sentence_phrase": "chalk",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "chili": {
+   "rule": "supported",
+   "low": [
+    0.01575,
+    0.01763,
+    0.0675
+   ],
+   "high": [
+    0.02625,
+    0.02937,
+    0.1125
+   ],
+   "label": [
+    0.021,
+    0.0235,
+    0.09
+   ],
+   "phrase": "chili pepper",
+   "sentence_phrase": "chili pepper",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "chisel": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.15
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.25
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.2
+   ],
+   "phrase": "chisel",
+   "sentence_phrase": "chisel",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "chorizo": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.12
+   ],
+   "high": [
+    0.05,
+    0.05,
+    0.2
+   ],
+   "label": [
+    0.04,
+    0.04,
+    0.16
+   ],
+   "phrase": "chorizo",
+   "sentence_phrase": "chorizo",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "cigar": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.01425,
+    0.1125
+   ],
+   "high": [
+    0.02375,
+    0.02375,
+    0.1875
+   ],
+   "label": [
+    0.019,
+    0.019,
+    0.15
+   ],
+   "phrase": "cigar",
+   "sentence_phrase": "cigar",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "compact": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.04688,
+    0.0525
+   ],
+   "high": [
+    0.02375,
+    0.07812,
+    0.0875
+   ],
+   "label": [
+    0.019,
+    0.0625,
+    0.07
+   ],
+   "phrase": "makeup compact",
+   "sentence_phrase": "makeup compact",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "cork": {
+   "rule": "supported",
+   "low": [
+    0.018,
+    0.018,
+    0.03375
+   ],
+   "high": [
+    0.03,
+    0.03,
+    0.05625
+   ],
+   "label": [
+    0.024,
+    0.024,
+    0.045
+   ],
+   "phrase": "cork",
+   "sentence_phrase": "cork",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "cranberry": {
+   "rule": "supported",
+   "low": [
+    0.0105,
+    0.0105,
+    0.01125
+   ],
+   "high": [
+    0.0175,
+    0.0175,
+    0.01875
+   ],
+   "label": [
+    0.014,
+    0.014,
+    0.015
+   ],
+   "phrase": "cranberry",
+   "sentence_phrase": "cranberry",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "crayfish": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.0375,
+    0.09
+   ],
+   "high": [
+    0.04375,
+    0.0625,
+    0.15
+   ],
+   "label": [
+    0.035,
+    0.05,
+    0.12
+   ],
+   "phrase": "crayfish",
+   "sentence_phrase": "crayfish",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "date": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.018,
+    0.03375
+   ],
+   "high": [
+    0.0225,
+    0.03,
+    0.05625
+   ],
+   "label": [
+    0.018,
+    0.024,
+    0.045
+   ],
+   "phrase": "date",
+   "sentence_phrase": "date",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "deodorant": {
+   "rule": "supported",
+   "low": [
+    0.03188,
+    0.03375,
+    0.075
+   ],
+   "high": [
+    0.05312,
+    0.05625,
+    0.125
+   ],
+   "label": [
+    0.0425,
+    0.045,
+    0.1
+   ],
+   "phrase": "deodorant",
+   "sentence_phrase": "deodorant",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "domino": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.01875,
+    0.0375
+   ],
+   "high": [
+    0.013,
+    0.03125,
+    0.0625
+   ],
+   "label": [
+    0.01,
+    0.025,
+    0.05
+   ],
+   "phrase": "domino",
+   "sentence_phrase": "domino",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "ducky": {
+   "rule": "supported",
+   "low": [
+    0.04125,
+    0.045,
+    0.05175
+   ],
+   "high": [
+    0.06875,
+    0.075,
+    0.08625
+   ],
+   "label": [
+    0.055,
+    0.06,
+    0.069
+   ],
+   "phrase": "rubber ducky",
+   "sentence_phrase": "rubber ducky",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "enchilada": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.04125,
+    0.10875
+   ],
+   "high": [
+    0.05,
+    0.06875,
+    0.18125
+   ],
+   "label": [
+    0.04,
+    0.055,
+    0.145
+   ],
+   "phrase": "enchilada",
+   "sentence_phrase": "enchilada",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "falafel": {
+   "rule": "supported",
+   "low": [
+    0.02513,
+    0.03,
+    0.03188
+   ],
+   "high": [
+    0.04188,
+    0.05,
+    0.05312
+   ],
+   "label": [
+    0.0335,
+    0.04,
+    0.0425
+   ],
+   "phrase": "falafel",
+   "sentence_phrase": "falafel",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "fig": {
+   "rule": "supported",
+   "low": [
+    0.02813,
+    0.02925,
+    0.03563
+   ],
+   "high": [
+    0.04688,
+    0.04875,
+    0.05937
+   ],
+   "label": [
+    0.0375,
+    0.039,
+    0.0475
+   ],
+   "phrase": "fig",
+   "sentence_phrase": "fig",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "fob": {
+   "rule": "supported",
+   "low": [
+    0.0105,
+    0.0225,
+    0.0375
+   ],
+   "high": [
+    0.0175,
+    0.0375,
+    0.0625
+   ],
+   "label": [
+    0.014,
+    0.03,
+    0.05
+   ],
+   "phrase": "key fob",
+   "sentence_phrase": "key fob",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "four": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.024,
+    0.02625
+   ],
+   "high": [
+    0.03125,
+    0.04,
+    0.04375
+   ],
+   "label": [
+    0.025,
+    0.032,
+    0.035
+   ],
+   "phrase": "petit four",
+   "sentence_phrase": "petit four",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "frank": {
+   "rule": "supported",
+   "low": [
+    0.021,
+    0.021,
+    0.105
+   ],
+   "high": [
+    0.035,
+    0.035,
+    0.175
+   ],
+   "label": [
+    0.028,
+    0.028,
+    0.14
+   ],
+   "phrase": "frankfurter",
+   "sentence_phrase": "frankfurter",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "fritter": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.05063,
+    0.06
+   ],
+   "high": [
+    0.03125,
+    0.08438,
+    0.1
+   ],
+   "label": [
+    0.025,
+    0.0675,
+    0.08
+   ],
+   "phrase": "fritter",
+   "sentence_phrase": "fritter",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "gnocchi": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.015,
+    0.0225
+   ],
+   "high": [
+    0.02375,
+    0.025,
+    0.0375
+   ],
+   "label": [
+    0.019,
+    0.02,
+    0.03
+   ],
+   "phrase": "piece of gnocchi",
+   "sentence_phrase": "gnocchi",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "gooseberry": {
+   "rule": "supported",
+   "low": [
+    0.01125,
+    0.01125,
+    0.01125
+   ],
+   "high": [
+    0.01875,
+    0.01875,
+    0.01875
+   ],
+   "label": [
+    0.015,
+    0.015,
+    0.015
+   ],
+   "phrase": "gooseberry",
+   "sentence_phrase": "gooseberry",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "guava": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.04688,
+    0.05438
+   ],
+   "high": [
+    0.075,
+    0.07812,
+    0.09063
+   ],
+   "label": [
+    0.06,
+    0.0625,
+    0.0725
+   ],
+   "phrase": "guava",
+   "sentence_phrase": "guava",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "harmonica": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.02438,
+    0.07687
+   ],
+   "high": [
+    0.02375,
+    0.04063,
+    0.12813
+   ],
+   "label": [
+    0.019,
+    0.0325,
+    0.1025
+   ],
+   "phrase": "harmonica",
+   "sentence_phrase": "harmonica",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "ice": {
+   "rule": "supported",
+   "low": [
+    0.02175,
+    0.0225,
+    0.0225
+   ],
+   "high": [
+    0.03625,
+    0.0375,
+    0.0375
+   ],
+   "label": [
+    0.029,
+    0.03,
+    0.03
+   ],
+   "phrase": "ice cube",
+   "sentence_phrase": "ice cube",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "jalapeno": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.01875,
+    0.05625
+   ],
+   "high": [
+    0.03125,
+    0.03125,
+    0.09375
+   ],
+   "label": [
+    0.025,
+    0.025,
+    0.075
+   ],
+   "phrase": "jalapeno",
+   "sentence_phrase": "jalapeno",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "kaleidoscope": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.02625,
+    0.1125
+   ],
+   "high": [
+    0.04375,
+    0.04375,
+    0.1875
+   ],
+   "label": [
+    0.035,
+    0.035,
+    0.15
+   ],
+   "phrase": "kaleidoscope",
+   "sentence_phrase": "kaleidoscope",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "kazoo": {
+   "rule": "supported",
+   "low": [
+    0.01725,
+    0.01875,
+    0.075
+   ],
+   "high": [
+    0.02875,
+    0.03125,
+    0.125
+   ],
+   "label": [
+    0.023,
+    0.025,
+    0.1
+   ],
+   "phrase": "kazoo",
+   "sentence_phrase": "kazoo",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "kebab": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03,
+    0.12
+   ],
+   "high": [
+    0.05,
+    0.05,
+    0.2
+   ],
+   "label": [
+    0.04,
+    0.04,
+    0.16
+   ],
+   "phrase": "kebab",
+   "sentence_phrase": "kebab",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "kiev": {
+   "rule": "supported",
+   "low": [
+    0.04125,
+    0.05063,
+    0.0675
+   ],
+   "high": [
+    0.06875,
+    0.08438,
+    0.1125
+   ],
+   "label": [
+    0.055,
+    0.0675,
+    0.09
+   ],
+   "phrase": "chicken kiev",
+   "sentence_phrase": "chicken kiev",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "kiwi": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.0525
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.0875
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.07
+   ],
+   "phrase": "kiwi",
+   "sentence_phrase": "kiwi",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "knight": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.02663,
+    0.04013
+   ],
+   "high": [
+    0.0375,
+    0.04438,
+    0.06688
+   ],
+   "label": [
+    0.03,
+    0.0355,
+    0.0535
+   ],
+   "phrase": "chess knight",
+   "sentence_phrase": "chess knight",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "leek": {
+   "rule": "supported",
+   "low": [
+    0.03188,
+    0.03563,
+    0.17625
+   ],
+   "high": [
+    0.05312,
+    0.05937,
+    0.29375
+   ],
+   "label": [
+    0.0425,
+    0.0475,
+    0.235
+   ],
+   "phrase": "leek",
+   "sentence_phrase": "leek",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "lolly": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.02812,
+    0.09
+   ],
+   "high": [
+    0.025,
+    0.04688,
+    0.15
+   ],
+   "label": [
+    0.02,
+    0.0375,
+    0.12
+   ],
+   "phrase": "ice lolly",
+   "sentence_phrase": "ice lolly",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "lure": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.06375
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.10625
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.085
+   ],
+   "phrase": "fishing lure",
+   "sentence_phrase": "fishing lure",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "macadamia": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.015,
+    0.01575
+   ],
+   "high": [
+    0.025,
+    0.025,
+    0.02625
+   ],
+   "label": [
+    0.02,
+    0.02,
+    0.021
+   ],
+   "phrase": "macadamia nut",
+   "sentence_phrase": "macadamia nut",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "macaroon": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.03375,
+    0.03375
+   ],
+   "high": [
+    0.03125,
+    0.05625,
+    0.05625
+   ],
+   "label": [
+    0.025,
+    0.045,
+    0.045
+   ],
+   "phrase": "macaroon",
+   "sentence_phrase": "macaroon",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "mackerel": {
+   "rule": "supported",
+   "low": [
+    0.02813,
+    0.03938,
+    0.1875
+   ],
+   "high": [
+    0.04688,
+    0.06563,
+    0.3
+   ],
+   "label": [
+    0.0375,
+    0.0525,
+    0.25
+   ],
+   "phrase": "mackerel",
+   "sentence_phrase": "mackerel",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "mandarin": {
+   "rule": "supported",
+   "low": [
+    0.04537,
+    0.0495,
+    0.05063
+   ],
+   "high": [
+    0.07562,
+    0.0825,
+    0.08438
+   ],
+   "label": [
+    0.0605,
+    0.066,
+    0.0675
+   ],
+   "phrase": "mandarin",
+   "sentence_phrase": "mandarin",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "medal": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.0375,
+    0.0375
+   ],
+   "high": [
+    0.008,
+    0.0625,
+    0.0625
+   ],
+   "label": [
+    0.005,
+    0.05,
+    0.05
+   ],
+   "phrase": "medal",
+   "sentence_phrase": "medal",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "monocle": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.03375,
+    0.0375
+   ],
+   "high": [
+    0.013,
+    0.05625,
+    0.0625
+   ],
+   "label": [
+    0.01,
+    0.045,
+    0.05
+   ],
+   "phrase": "monocle",
+   "sentence_phrase": "monocle",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "morello": {
+   "rule": "supported",
+   "low": [
+    0.01238,
+    0.01275,
+    0.01387
+   ],
+   "high": [
+    0.02063,
+    0.02125,
+    0.02312
+   ],
+   "label": [
+    0.0165,
+    0.017,
+    0.0185
+   ],
+   "phrase": "morello cherry",
+   "sentence_phrase": "morello cherry",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "mussel": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03,
+    0.045
+   ],
+   "high": [
+    0.0375,
+    0.05,
+    0.075
+   ],
+   "label": [
+    0.03,
+    0.04,
+    0.06
+   ],
+   "phrase": "mussel",
+   "sentence_phrase": "mussel",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "okra": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.01875,
+    0.0675
+   ],
+   "high": [
+    0.03125,
+    0.03125,
+    0.1125
+   ],
+   "label": [
+    0.025,
+    0.025,
+    0.09
+   ],
+   "phrase": "okra",
+   "sentence_phrase": "okra",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "olive": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.01425,
+    0.0165
+   ],
+   "high": [
+    0.0225,
+    0.02375,
+    0.0275
+   ],
+   "label": [
+    0.018,
+    0.019,
+    0.022
+   ],
+   "phrase": "olive",
+   "sentence_phrase": "olive",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "oreo": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.03375,
+    0.03375
+   ],
+   "high": [
+    0.015,
+    0.05625,
+    0.05625
+   ],
+   "label": [
+    0.012,
+    0.045,
+    0.045
+   ],
+   "phrase": "oreo",
+   "sentence_phrase": "oreo",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "parsnip": {
+   "rule": "supported",
+   "low": [
+    0.03188,
+    0.03563,
+    0.13125
+   ],
+   "high": [
+    0.05312,
+    0.05937,
+    0.21875
+   ],
+   "label": [
+    0.0425,
+    0.0475,
+    0.175
+   ],
+   "phrase": "parsnip",
+   "sentence_phrase": "parsnip",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "pawn": {
+   "rule": "supported",
+   "low": [
+    0.01875,
+    0.01875,
+    0.03375
+   ],
+   "high": [
+    0.03125,
+    0.03125,
+    0.05625
+   ],
+   "label": [
+    0.025,
+    0.025,
+    0.045
+   ],
+   "phrase": "chess pawn",
+   "sentence_phrase": "chess pawn",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "pea": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.005,
+    0.005
+   ],
+   "high": [
+    0.01,
+    0.011,
+    0.011
+   ],
+   "label": [
+    0.007,
+    0.008,
+    0.008
+   ],
+   "phrase": "pea",
+   "sentence_phrase": "pea",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "pepperoni": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.02813,
+    0.02813
+   ],
+   "high": [
+    0.008,
+    0.04688,
+    0.04688
+   ],
+   "label": [
+    0.005,
+    0.0375,
+    0.0375
+   ],
+   "phrase": "slice of pepperoni",
+   "sentence_phrase": "pepperoni",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "pistachio": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.009,
+    0.015
+   ],
+   "high": [
+    0.013,
+    0.015,
+    0.025
+   ],
+   "label": [
+    0.01,
+    0.012,
+    0.02
+   ],
+   "phrase": "pistachio",
+   "sentence_phrase": "pistachio",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "plantain": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03563,
+    0.15375
+   ],
+   "high": [
+    0.05,
+    0.05937,
+    0.25625
+   ],
+   "label": [
+    0.04,
+    0.0475,
+    0.205
+   ],
+   "phrase": "plantain",
+   "sentence_phrase": "plantain",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "queen": {
+   "rule": "supported",
+   "low": [
+    0.0285,
+    0.03,
+    0.0675
+   ],
+   "high": [
+    0.0475,
+    0.05,
+    0.1125
+   ],
+   "label": [
+    0.038,
+    0.04,
+    0.09
+   ],
+   "phrase": "chess queen",
+   "sentence_phrase": "chess queen",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "quince": {
+   "rule": "supported",
+   "low": [
+    0.04763,
+    0.04988,
+    0.05925
+   ],
+   "high": [
+    0.07938,
+    0.08313,
+    0.09875
+   ],
+   "label": [
+    0.0635,
+    0.0665,
+    0.079
+   ],
+   "phrase": "quince",
+   "sentence_phrase": "quince",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "rattle": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.09
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.15
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.12
+   ],
+   "phrase": "baby rattle",
+   "sentence_phrase": "baby rattle",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "rock": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.03375,
+    0.045
+   ],
+   "high": [
+    0.04375,
+    0.05625,
+    0.075
+   ],
+   "label": [
+    0.035,
+    0.045,
+    0.06
+   ],
+   "phrase": "rock",
+   "sentence_phrase": "rock",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "sardine": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.075
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.125
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.1
+   ],
+   "phrase": "sardine",
+   "sentence_phrase": "sardine",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "satsuma": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.04312,
+    0.045
+   ],
+   "high": [
+    0.0625,
+    0.07187,
+    0.075
+   ],
+   "label": [
+    0.05,
+    0.0575,
+    0.06
+   ],
+   "phrase": "satsuma",
+   "sentence_phrase": "satsuma",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "scone": {
+   "rule": "supported",
+   "low": [
+    0.03188,
+    0.04688,
+    0.05438
+   ],
+   "high": [
+    0.05312,
+    0.07812,
+    0.09063
+   ],
+   "label": [
+    0.0425,
+    0.0625,
+    0.0725
+   ],
+   "phrase": "scone",
+   "sentence_phrase": "scone",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "servo": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03,
+    0.03375
+   ],
+   "high": [
+    0.025,
+    0.05,
+    0.05625
+   ],
+   "label": [
+    0.02,
+    0.04,
+    0.045
+   ],
+   "phrase": "servo motor",
+   "sentence_phrase": "servo motor",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "shaver": {
+   "rule": "supported",
+   "low": [
+    0.03375,
+    0.04125,
+    0.1125
+   ],
+   "high": [
+    0.05625,
+    0.06875,
+    0.1875
+   ],
+   "label": [
+    0.045,
+    0.055,
+    0.15
+   ],
+   "phrase": "electric shaver",
+   "sentence_phrase": "electric shaver",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "shortcake": {
+   "rule": "supported",
+   "low": [
+    0.04219,
+    0.0525,
+    0.06
+   ],
+   "high": [
+    0.07031,
+    0.0875,
+    0.1
+   ],
+   "label": [
+    0.05625,
+    0.07,
+    0.08
+   ],
+   "phrase": "shortcake",
+   "sentence_phrase": "shortcake",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "sinker": {
+   "rule": "supported",
+   "low": [
+    0.01125,
+    0.015,
+    0.024
+   ],
+   "high": [
+    0.01875,
+    0.025,
+    0.04
+   ],
+   "label": [
+    0.015,
+    0.02,
+    0.032
+   ],
+   "phrase": "fishing sinker",
+   "sentence_phrase": "fishing sinker",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "smith": {
+   "rule": "supported",
+   "low": [
+    0.05213,
+    0.05288,
+    0.05587
+   ],
+   "high": [
+    0.08688,
+    0.08813,
+    0.09312
+   ],
+   "label": [
+    0.0695,
+    0.0705,
+    0.0745
+   ],
+   "phrase": "granny smith apple",
+   "sentence_phrase": "granny smith apple",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "stamp": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03,
+    0.03938
+   ],
+   "high": [
+    0.0375,
+    0.05,
+    0.06563
+   ],
+   "label": [
+    0.03,
+    0.04,
+    0.0525
+   ],
+   "phrase": "rubber stamp",
+   "sentence_phrase": "rubber stamp",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "stone": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03375,
+    0.045
+   ],
+   "high": [
+    0.0375,
+    0.05625,
+    0.075
+   ],
+   "label": [
+    0.03,
+    0.045,
+    0.06
+   ],
+   "phrase": "stone",
+   "sentence_phrase": "stone",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "tamale": {
+   "rule": "supported",
+   "low": [
+    0.0375,
+    0.0375,
+    0.0825
+   ],
+   "high": [
+    0.0625,
+    0.0625,
+    0.1375
+   ],
+   "label": [
+    0.05,
+    0.05,
+    0.11
+   ],
+   "phrase": "tamale",
+   "sentence_phrase": "tamale",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "tangerine": {
+   "rule": "supported",
+   "low": [
+    0.04312,
+    0.045,
+    0.04688
+   ],
+   "high": [
+    0.07187,
+    0.075,
+    0.07812
+   ],
+   "label": [
+    0.0575,
+    0.06,
+    0.0625
+   ],
+   "phrase": "tangerine",
+   "sentence_phrase": "tangerine",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "ton": {
+   "rule": "supported",
+   "low": [
+    0.01688,
+    0.0375,
+    0.03938
+   ],
+   "high": [
+    0.02812,
+    0.0625,
+    0.06563
+   ],
+   "label": [
+    0.0225,
+    0.05,
+    0.0525
+   ],
+   "phrase": "wonton",
+   "sentence_phrase": "wonton",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "tortellini": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.0225,
+    0.024
+   ],
+   "high": [
+    0.025,
+    0.0375,
+    0.04
+   ],
+   "label": [
+    0.02,
+    0.03,
+    0.032
+   ],
+   "phrase": "piece of tortellini",
+   "sentence_phrase": "tortellini",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "truffle": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.02625,
+    0.03
+   ],
+   "high": [
+    0.0375,
+    0.04375,
+    0.05
+   ],
+   "label": [
+    0.03,
+    0.035,
+    0.04
+   ],
+   "phrase": "truffle",
+   "sentence_phrase": "truffle",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "turnip": {
+   "rule": "supported",
+   "low": [
+    0.045,
+    0.04875,
+    0.0525
+   ],
+   "high": [
+    0.075,
+    0.08125,
+    0.0875
+   ],
+   "label": [
+    0.06,
+    0.065,
+    0.07
+   ],
+   "phrase": "turnip",
+   "sentence_phrase": "turnip",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "tweezers": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.008,
+    0.09375
+   ],
+   "high": [
+    0.012,
+    0.014,
+    0.15625
+   ],
+   "label": [
+    0.009,
+    0.011,
+    0.125
+   ],
+   "phrase": "tweezers",
+   "sentence_phrase": "tweezers",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "twinkie": {
+   "rule": "supported",
+   "low": [
+    0.03,
+    0.03375,
+    0.07125
+   ],
+   "high": [
+    0.05,
+    0.05625,
+    0.11875
+   ],
+   "label": [
+    0.04,
+    0.045,
+    0.095
+   ],
+   "phrase": "twinkie",
+   "sentence_phrase": "twinkie",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "walkie-talkie": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.04125,
+    0.105
+   ],
+   "high": [
+    0.04375,
+    0.06875,
+    0.175
+   ],
+   "label": [
+    0.035,
+    0.055,
+    0.14
+   ],
+   "phrase": "walkie-talkie",
+   "sentence_phrase": "walkie-talkie",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "whiting": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.04125,
+    0.1875
+   ],
+   "high": [
+    0.04375,
+    0.06875,
+    0.3
+   ],
+   "label": [
+    0.035,
+    0.055,
+    0.25
+   ],
+   "phrase": "whiting",
+   "sentence_phrase": "whiting",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "3 of 4 within 50 percent",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "buckle": {
+   "rule": "supported",
+   "low": [
+    0.009,
+    0.02625,
+    0.0375
+   ],
+   "high": [
+    0.015,
+    0.04375,
+    0.0625
+   ],
+   "label": [
+    0.012,
+    0.035,
+    0.05
+   ],
+   "phrase": "belt buckle",
+   "sentence_phrase": "belt buckle",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "cashew": {
+   "rule": "supported",
+   "low": [
+    0.006,
+    0.01087,
+    0.02063
+   ],
+   "high": [
+    0.012,
+    0.01812,
+    0.03438
+   ],
+   "label": [
+    0.009,
+    0.0145,
+    0.0275
+   ],
+   "phrase": "cashew",
+   "sentence_phrase": "cashew",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "checker": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.024,
+    0.024
+   ],
+   "high": [
+    0.0105,
+    0.04,
+    0.04
+   ],
+   "label": [
+    0.0075,
+    0.032,
+    0.032
+   ],
+   "phrase": "checkers piece",
+   "sentence_phrase": "checker",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "chipotle": {
+   "rule": "supported",
+   "low": [
+    0.01688,
+    0.02138,
+    0.03938
+   ],
+   "high": [
+    0.02812,
+    0.03563,
+    0.06563
+   ],
+   "label": [
+    0.0225,
+    0.0285,
+    0.0525
+   ],
+   "phrase": "chipotle pepper",
+   "sentence_phrase": "chipotle pepper",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "delight": {
+   "rule": "supported",
+   "low": [
+    0.01575,
+    0.02063,
+    0.02063
+   ],
+   "high": [
+    0.02625,
+    0.03438,
+    0.03438
+   ],
+   "label": [
+    0.021,
+    0.0275,
+    0.0275
+   ],
+   "phrase": "piece of turkish delight",
+   "sentence_phrase": "turkish delight",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "dumpling": {
+   "rule": "supported",
+   "low": [
+    0.02438,
+    0.03,
+    0.04875
+   ],
+   "high": [
+    0.04063,
+    0.05,
+    0.08125
+   ],
+   "label": [
+    0.0325,
+    0.04,
+    0.065
+   ],
+   "phrase": "dumpling",
+   "sentence_phrase": "dumpling",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "level": {
+   "rule": "supported",
+   "low": [
+    0.015,
+    0.03375,
+    0.1725
+   ],
+   "high": [
+    0.025,
+    0.05625,
+    0.2875
+   ],
+   "label": [
+    0.02,
+    0.045,
+    0.23
+   ],
+   "phrase": "torpedo level",
+   "sentence_phrase": "torpedo level",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "locket": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.0225,
+    0.03
+   ],
+   "high": [
+    0.013,
+    0.0375,
+    0.05
+   ],
+   "label": [
+    0.01,
+    0.03,
+    0.04
+   ],
+   "phrase": "locket",
+   "sentence_phrase": "locket",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "mignon": {
+   "rule": "supported",
+   "low": [
+    0.02813,
+    0.04125,
+    0.05063
+   ],
+   "high": [
+    0.04688,
+    0.06875,
+    0.08438
+   ],
+   "label": [
+    0.0375,
+    0.055,
+    0.0675
+   ],
+   "phrase": "filet mignon",
+   "sentence_phrase": "filet mignon",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "nacho": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.03656,
+    0.04312
+   ],
+   "high": [
+    0.00875,
+    0.06094,
+    0.07187
+   ],
+   "label": [
+    0.00575,
+    0.04875,
+    0.0575
+   ],
+   "phrase": "nacho chip",
+   "sentence_phrase": "nacho chip",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "nutmeg": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.01425,
+    0.01875
+   ],
+   "high": [
+    0.0225,
+    0.02375,
+    0.03125
+   ],
+   "label": [
+    0.018,
+    0.019,
+    0.025
+   ],
+   "phrase": "nutmeg",
+   "sentence_phrase": "nutmeg",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "pebble": {
+   "rule": "supported",
+   "low": [
+    0.01425,
+    0.02138,
+    0.03
+   ],
+   "high": [
+    0.02375,
+    0.03563,
+    0.05
+   ],
+   "label": [
+    0.019,
+    0.0285,
+    0.04
+   ],
+   "phrase": "pebble",
+   "sentence_phrase": "pebble",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "peppermint": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.01875,
+    0.01875
+   ],
+   "high": [
+    0.01,
+    0.03125,
+    0.03125
+   ],
+   "label": [
+    0.007,
+    0.025,
+    0.025
+   ],
+   "phrase": "peppermint candy",
+   "sentence_phrase": "peppermint candy",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "pill": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.005,
+    0.01125
+   ],
+   "high": [
+    0.0085,
+    0.0105,
+    0.01875
+   ],
+   "label": [
+    0.0055,
+    0.0075,
+    0.015
+   ],
+   "phrase": "pill",
+   "sentence_phrase": "pill",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "prism": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.03,
+    0.045
+   ],
+   "high": [
+    0.04375,
+    0.05,
+    0.075
+   ],
+   "label": [
+    0.035,
+    0.04,
+    0.06
+   ],
+   "phrase": "prism",
+   "sentence_phrase": "prism",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "raisin": {
+   "rule": "supported",
+   "low": [
+    0.0055,
+    0.0065,
+    0.009
+   ],
+   "high": [
+    0.0115,
+    0.0125,
+    0.015
+   ],
+   "label": [
+    0.0085,
+    0.0095,
+    0.012
+   ],
+   "phrase": "raisin",
+   "sentence_phrase": "raisin",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "ratchet": {
+   "rule": "supported",
+   "low": [
+    0.0225,
+    0.03188,
+    0.1425
+   ],
+   "high": [
+    0.0375,
+    0.05313,
+    0.2375
+   ],
+   "label": [
+    0.03,
+    0.0425,
+    0.19
+   ],
+   "phrase": "ratchet wrench",
+   "sentence_phrase": "ratchet wrench",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "razor": {
+   "rule": "supported",
+   "low": [
+    0.0165,
+    0.0315,
+    0.105
+   ],
+   "high": [
+    0.0275,
+    0.0525,
+    0.175
+   ],
+   "label": [
+    0.022,
+    0.042,
+    0.14
+   ],
+   "phrase": "razor",
+   "sentence_phrase": "razor",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "retainer": {
+   "rule": "supported",
+   "low": [
+    0.0135,
+    0.03375,
+    0.04875
+   ],
+   "high": [
+    0.0225,
+    0.05625,
+    0.08125
+   ],
+   "label": [
+    0.018,
+    0.045,
+    0.065
+   ],
+   "phrase": "retainer",
+   "sentence_phrase": "retainer",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "rook": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.02625,
+    0.03188
+   ],
+   "high": [
+    0.04375,
+    0.04375,
+    0.05312
+   ],
+   "label": [
+    0.035,
+    0.035,
+    0.0425
+   ],
+   "phrase": "chess rook",
+   "sentence_phrase": "chess rook",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "scalpel": {
+   "rule": "supported",
+   "low": [
+    0.005,
+    0.009,
+    0.10781
+   ],
+   "high": [
+    0.0085,
+    0.015,
+    0.17969
+   ],
+   "label": [
+    0.0055,
+    0.012,
+    0.14375
+   ],
+   "phrase": "scalpel",
+   "sentence_phrase": "scalpel",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+hint",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "tack": {
+   "rule": "supported",
+   "low": [
+    0.007,
+    0.007,
+    0.00975
+   ],
+   "high": [
+    0.013,
+    0.013,
+    0.01625
+   ],
+   "label": [
+    0.01,
+    0.01,
+    0.013
+   ],
+   "phrase": "thumbtack",
+   "sentence_phrase": "thumbtack",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "taffy": {
+   "rule": "supported",
+   "low": [
+    0.01238,
+    0.01763,
+    0.03188
+   ],
+   "high": [
+    0.02063,
+    0.02937,
+    0.05312
+   ],
+   "label": [
+    0.0165,
+    0.0235,
+    0.0425
+   ],
+   "phrase": "piece of taffy",
+   "sentence_phrase": "taffy",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot+tuned",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  },
+  "yo-yo": {
+   "rule": "supported",
+   "low": [
+    0.02625,
+    0.04387,
+    0.04387
+   ],
+   "high": [
+    0.04375,
+    0.07312,
+    0.07312
+   ],
+   "label": [
+    0.035,
+    0.0585,
+    0.0585
+   ],
+   "phrase": "yo-yo",
+   "sentence_phrase": "yo-yo",
+   "confidence": "auto",
+   "headline": false,
+   "evidence": "auto_label",
+   "label_rule": "teacher and agreeing sources: teacher+fewshot",
+   "review": "participant hand check of the auto-label, 2026-12-02"
+  }
+ },
+ "targets": {
+  "bowl": {
+   "half_m": [
+    0.05,
+    0.15
+   ],
+   "height_m": [
+    0.04,
+    0.12
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Round, 10 to 26 across and 4 to 12 tall; a cereal bowl is about 15 by 7. Too wide to pick top-down. Mainly a target.",
+   "searched_as": "cereal bowl",
+   "scraped_sources": [
+    "amazon",
+    "designingidea.com",
+    "friendlybamboo.com",
+    "katom.com",
+    "noritakechina.com"
+   ],
+   "scraped_usable": true,
+   "reviewed_change": {
+    "middle": "10 to 30",
+    "largest": "10 to 30",
+    "date": "2026-12-02",
+    "reason": "Large mixing and serving bowls are 28 to 30 cm across."
+   }
+  },
+  "cup": {
+   "half_m": [
+    0.0275,
+    0.045
+   ],
+   "height_m": [
+    0.06,
+    0.13
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 6 to 9.5, height 6 to 13. Only cups under 7.5 across are graspable.",
+   "searched_as": "coffee cup",
+   "scraped_sources": [
+    "blog.ampli.fi",
+    "cupspak.com",
+    "hydepackage.com",
+    "ibexpackaging.com",
+    "papacko.com",
+    "quora.com"
+   ],
+   "scraped_usable": true
+  },
+  "marker": {
+   "half_m": [
+    0.005,
+    0.075
+   ],
+   "height_m": [
+    0.01,
+    0.02
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Barrel 1 to 2 across, 11 to 15 long. The scraped middle value was the length.",
+   "searched_as": "dry erase marker",
+   "scraped_sources": [
+    "amazon",
+    "lablind.com",
+    "ontimesupplies.com",
+    "target.com"
+   ],
+   "scraped_usable": false
+  },
+  "block": {
+   "half_m": [
+    0.0125,
+    0.04
+   ],
+   "height_m": [
+    0.018,
+    0.05
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Wooden or foam toy blocks of 2.5 to 5, some rectangular up to 8 long. Scraped values were Lego-scale. Worth checking against a few DROID frames.",
+   "searched_as": "toy building block",
+   "scraped_sources": [
+    "brickfact.com",
+    "grabcad.com",
+    "latericius.com",
+    "michaels.com",
+    "wikipedia.org"
+   ],
+   "scraped_usable": false
+  },
+  "box": {
+   "half_m": [
+    0.05,
+    0.2
+   ],
+   "height_m": [
+    0.05,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Small cardboard box, mainly a target. Small cartons under 7.5 across exist, so as an object this is uncertain.",
+   "searched_as": "small cardboard box",
+   "scraped_sources": [
+    "blueboxpackaging.com",
+    "collinbox.com",
+    "customboxeslab.com",
+    "ecobox.co.za",
+    "eliteboxprinting.com",
+    "packrift.com"
+   ],
+   "scraped_usable": true
+  },
+  "pot": {
+   "half_m": [
+    0.06,
+    0.2
+   ],
+   "height_m": [
+    0.06,
+    0.18
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Small saucepan or toy pot 12 to 16 across; cooking pot 18 to 28 across and 8 to 18 tall; up to 40 with handles.",
+   "searched_as": "cooking pot",
+   "scraped_sources": [
+    "gourmetific.com",
+    "pfannenprofis.com"
+   ],
+   "scraped_usable": false
+  },
+  "toy": {
+   "half_m": [
+    0.015,
+    0.075
+   ],
+   "height_m": [
+    0.02,
+    0.1
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "No single size. Range is broad on purpose, so the size check is loose for toy.",
+   "searched_as": "small plastic toy figure",
+   "scraped_sources": [
+    "amazon",
+    "ebay",
+    "target.com",
+    "walmart"
+   ],
+   "scraped_usable": true
+  },
+  "bottle": {
+   "half_m": [
+    0.015,
+    0.04
+   ],
+   "height_m": [
+    0.1,
+    0.28
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 3 to 8, height 10 to 28. A 500 ml water bottle is about 6.5 by 21. Height assumes standing.",
+   "searched_as": "plastic water bottle 500ml",
+   "scraped_sources": [
+    "dimensions.com",
+    "dimensionsbase.com",
+    "drinkmorecustomwater.com",
+    "exactdimensionz.com",
+    "labelsagent.com",
+    "roetell.com",
+    "sizedimension.com"
+   ],
+   "scraped_usable": true
+  },
+  "mug": {
+   "half_m": [
+    0.035,
+    0.045
+   ],
+   "height_m": [
+    0.08,
+    0.115
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Body 7.5 to 9.5 across and 8 to 11.5 tall, 10 to 13 wide with the handle. Mainly a target.",
+   "searched_as": "coffee mug",
+   "scraped_sources": [
+    "blog.ampli.fi",
+    "coffeifymug.com",
+    "erthahome.com",
+    "photousacorp.com"
+   ],
+   "scraped_usable": true
+  },
+  "plate": {
+   "half_m": [
+    0.075,
+    0.14
+   ],
+   "height_m": [
+    0.015,
+    0.03
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "15 to 28 across, 1.5 to 3 tall. The scraped largest of 50 was wrong.",
+   "searched_as": "dinner plate",
+   "scraped_sources": [
+    "cbhoreca.com",
+    "ceramicsbulk.com",
+    "chefsdeal.com",
+    "forte.bunzl.com.au",
+    "hernest.com",
+    "portmeirion.com",
+    "restaurantsupply.com",
+    "tablewarewholesaleuae.com"
+   ],
+   "scraped_usable": false
+  },
+  "pen": {
+   "half_m": [
+    0.0035,
+    0.08
+   ],
+   "height_m": [
+    0.007,
+    0.013
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Barrel 0.7 to 1.3 across, 12 to 16 long. Thin object: confirm the gripper can pick it in stage 4.",
+   "searched_as": "ballpoint pen",
+   "scraped_sources": [
+    "ideastage.com",
+    "marpple.com",
+    "target.com",
+    "therefillguide.com",
+    "truphaeinc.com",
+    "vintagepens.com"
+   ],
+   "scraped_usable": true
+  },
+  "spoon": {
+   "half_m": [
+    0.0125,
+    0.125
+   ],
+   "height_m": [
+    0.008,
+    0.025
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Bowl 2.5 to 4.6 wide; 13 to 21 long for teaspoons and tablespoons, up to 25 for serving spoons. Scraped smallest and middle were lengths.",
+   "searched_as": "tablespoon cutlery",
+   "scraped_sources": [
+    "anchenggy.com",
+    "innaturepack.com",
+    "mbpak.com",
+    "panabam.com"
+   ],
+   "scraped_usable": false,
+   "reviewed_change": {
+    "middle": "2.5 to 6",
+    "date": "2026-12-02",
+    "reason": "The range already allows serving spoons up to 25 cm long, and their bowls are 5 to 6 cm wide."
+   }
+  },
+  "tray": {
+   "half_m": [
+    0.09,
+    0.25
+   ],
+   "height_m": [
+    0.02,
+    0.06
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Target only. The spec caps a target at 30 across, so large trays cannot be written at full size.",
+   "searched_as": "serving tray",
+   "scraped_sources": [
+    "amazon",
+    "homedepot.com",
+    "joybuy.fr",
+    "nblinhua.com"
+   ],
+   "scraped_usable": true
+  },
+  "container": {
+   "half_m": [
+    0.04,
+    0.125
+   ],
+   "height_m": [
+    0.04,
+    0.15
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Food storage container. Mainly a target.",
+   "searched_as": "plastic food storage container",
+   "scraped_sources": [
+    "dgfoodbox.com",
+    "gizigo.id",
+    "katom.com",
+    "maibaopak.com",
+    "manluenpack.com",
+    "singaplastics.com",
+    "zhengjia-plastic.com"
+   ],
+   "scraped_usable": false
+  },
+  "can": {
+   "half_m": [
+    0.0175,
+    0.0425
+   ],
+   "height_m": [
+    0.035,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Soda can 6.6 across and 12.2 tall; slim cans 5.3 to 5.8 across; food cans up to 8.5 across and as short as 4; spray cans up to 20 tall. As a target the label may mean a trash can, which this range does not cover.",
+   "searched_as": "soda can",
+   "scraped_sources": [
+    "aluminum-can.com",
+    "berlinpackagingapac.com",
+    "cansdimension.com",
+    "dimensioncan.com",
+    "dimensions.com",
+    "framessize.com",
+    "inchesguide.com",
+    "masstechx.com"
+   ],
+   "scraped_usable": true
+  },
+  "basket": {
+   "half_m": [
+    0.06,
+    0.2
+   ],
+   "height_m": [
+    0.08,
+    0.2
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Mainly a target.",
+   "searched_as": "small storage basket",
+   "scraped_sources": [
+    "amazon",
+    "answers.storewall.com",
+    "basketlady.com",
+    "homedepot.com",
+    "joybuy.de",
+    "thaihomeshop.com"
+   ],
+   "scraped_usable": true
+  },
+  "ball": {
+   "half_m": [
+    0.0175,
+    0.0375
+   ],
+   "height_m": [
+    0.035,
+    0.075
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Sphere. Ping pong 4, golf 4.3, tennis 6.5 to 6.9, baseball 7.4. The spec has no sphere shape yet.",
+   "searched_as": "tennis ball",
+   "scraped_sources": [
+    "bashatennis.com",
+    "flexa.fit",
+    "networldsports.com",
+    "sportsmatik.com",
+    "wikipedia.org",
+    "youtube.com"
+   ],
+   "scraped_usable": false
+  },
+  "pan": {
+   "half_m": [
+    0.08,
+    0.25
+   ],
+   "height_m": [
+    0.04,
+    0.07
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "16 to 30 across and 4 to 7 tall, up to 50 long with the handle. Mainly a target.",
+   "searched_as": "frying pan",
+   "scraped_sources": [
+    "katom.com",
+    "madeincookware.com",
+    "riverlight.co.jp",
+    "wayfair.com"
+   ],
+   "scraped_usable": false
+  },
+  "cube": {
+   "half_m": [
+    0.01,
+    0.025
+   ],
+   "height_m": [
+    0.02,
+    0.05
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Toy cube, all sides equal, 2 to 5. Worth checking against a few DROID frames.",
+   "searched_as": "wooden toy cube block",
+   "scraped_sources": [
+    "amazon",
+    "boardgamesmaker.com",
+    "pandahall.com",
+    "spielematerial.de"
+   ],
+   "scraped_usable": false
+  },
+  "tape": {
+   "half_m": [
+    0.02,
+    0.065
+   ],
+   "height_m": [
+    0.012,
+    0.05
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Roll lying flat: outer diameter 4 to 13, width 1.2 to 5. Small rolls are graspable, large ones are not.",
+   "searched_as": "masking tape roll",
+   "scraped_sources": [
+    "amazon",
+    "aramsco.com",
+    "hillas.com",
+    "news.airless-discounter.de"
+   ],
+   "scraped_usable": false
+  },
+  "fork": {
+   "half_m": [
+    0.01,
+    0.105
+   ],
+   "height_m": [
+    0.005,
+    0.02
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "2 to 3 wide, 15 to 21 long, 0.5 to 2 tall lying down. Thin object.",
+   "searched_as": "dinner fork",
+   "scraped_sources": [
+    "amazon",
+    "nishienterprise.com"
+   ],
+   "scraped_usable": false
+  },
+  "jar": {
+   "half_m": [
+    0.025,
+    0.045
+   ],
+   "height_m": [
+    0.07,
+    0.18
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 5.5 to 10, height 7 to 18.",
+   "searched_as": "glass jar",
+   "scraped_sources": [
+    "daxinglassbottles.com",
+    "forjars.co",
+    "masonjarlifestyle.com",
+    "mfgmerch.com",
+    "misapackaging.com",
+    "reihey.com",
+    "wetroyesmasonjars.com"
+   ],
+   "scraped_usable": true
+  },
+  "plush": {
+   "half_m": [
+    0.03,
+    0.125
+   ],
+   "height_m": [
+    0.05,
+    0.15
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Small soft toy, 10 to 25 long. Soft and squashable, so a rigid shape is an approximation. The scraped largest of 50 was a big plush.",
+   "searched_as": "small plush toy",
+   "scraped_sources": [
+    "dandelionvine.com",
+    "delsney.com",
+    "kenwangtoys.com",
+    "snackplushies.com",
+    "vograce.com"
+   ],
+   "scraped_usable": false
+  },
+  "bin": {
+   "half_m": [
+    0.075,
+    0.2
+   ],
+   "height_m": [
+    0.1,
+    0.25
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Mainly a target. Only one scraped source.",
+   "searched_as": "small storage bin",
+   "scraped_sources": [
+    "homedepot.com"
+   ],
+   "scraped_usable": true
+  },
+  "book": {
+   "half_m": [
+    0.0525,
+    0.14
+   ],
+   "height_m": [
+    0.01,
+    0.05
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Paperback about 13 by 20 by 2; hardcovers and textbooks up to 22 by 28 by 5. Lies flat, so a top-down grasp meets the full width. Scraped smallest was wrong.",
+   "searched_as": "paperback book",
+   "scraped_sources": [
+    "blurb.com",
+    "bookprinttools.com",
+    "martadec.eu",
+    "quora.com",
+    "reedsy.com",
+    "wikipedia.org"
+   ],
+   "scraped_usable": false
+  },
+  "straw": {
+   "half_m": [
+    0.0025,
+    0.13
+   ],
+   "height_m": [
+    0.005,
+    0.012
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "0.5 to 0.8 across for normal straws, 1.2 for wide ones, 13 to 26 long. At the 5 mm minimum: confirm in stage 4.",
+   "searched_as": "drinking straw",
+   "scraped_sources": [
+    "anchenggy.com",
+    "drinkingstraws.glass",
+    "millionpack.com",
+    "vavpaper.com",
+    "webstaurantstore.com"
+   ],
+   "scraped_usable": true
+  },
+  "remote": {
+   "half_m": [
+    0.0175,
+    0.12
+   ],
+   "height_m": [
+    0.009,
+    0.03
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "3.5 to 5.5 wide, 13 to 24 long, 0.9 to 3 thick.",
+   "searched_as": "tv remote control",
+   "scraped_sources": [
+    "amazon",
+    "newegg.com",
+    "remotecontrolcn.com",
+    "store.directsupply.com"
+   ],
+   "scraped_usable": false
+  },
+  "mat": {
+   "half_m": [
+    0.09,
+    0.25
+   ],
+   "height_m": [
+    0.001,
+    0.006
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Placemat about 45 by 30; smaller table mats 18 to 25. Under 6 mm thick. The spec caps a target at 30 across with a 5 mm minimum height, so a full placemat cannot be written exactly.",
+   "searched_as": "placemat",
+   "scraped_sources": [
+    "4over4.com",
+    "chairish.com",
+    "gistyarn.com",
+    "linenway.com",
+    "premiertablelinens-blog.com",
+    "rumiloo.com",
+    "sewing.org",
+    "uprinting.com",
+    "youtube.com"
+   ],
+   "scraped_usable": false
+  },
+  "crate": {
+   "half_m": [
+    0.1,
+    0.225
+   ],
+   "height_m": [
+    0.12,
+    0.3
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Target only. Often larger than the 30 cm target cap.",
+   "searched_as": "small storage crate",
+   "scraped_sources": [
+    "amazon",
+    "dryboxusa.com",
+    "joybuy.de",
+    "manor-roadstorage.co.uk",
+    "pacificmobile.com"
+   ],
+   "scraped_usable": false
+  },
+  "spatula": {
+   "half_m": [
+    0.02,
+    0.18
+   ],
+   "height_m": [
+    0.01,
+    0.06
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Blade 4 to 10 wide, 20 to 36 long. Can exceed the spec's 30 cm maximum length.",
+   "searched_as": "kitchen spatula",
+   "scraped_sources": [
+    "americastestkitchen.com",
+    "joybuy.de",
+    "store.forneyonline.com",
+    "tenartis.com"
+   ],
+   "scraped_usable": false
+  },
+  "shaker": {
+   "half_m": [
+    0.0175,
+    0.03
+   ],
+   "height_m": [
+    0.06,
+    0.16
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 3.5 to 6, height 6 to 11, taller mills to 16.",
+   "searched_as": "salt shaker",
+   "scraped_sources": [
+    "amazon",
+    "dimensions.com",
+    "drinkstuff.com",
+    "intergastro.com",
+    "westmark.de",
+    "windepotstore.com"
+   ],
+   "scraped_usable": true
+  },
+  "dish": {
+   "half_m": [
+    0.06,
+    0.165
+   ],
+   "height_m": [
+    0.02,
+    0.08
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Vague: could be a plate, a bowl or a serving dish.",
+   "searched_as": "small serving dish",
+   "scraped_sources": [
+    "forte.bunzl.com.au",
+    "hernest.com",
+    "katom.com",
+    "webstaurantstore.com"
+   ],
+   "scraped_usable": false
+  },
+  "gluestick": {
+   "half_m": [
+    0.007,
+    0.0625
+   ],
+   "height_m": [
+    0.014,
+    0.032
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "School glue stick: 1.4 to 3.2 across, 7.5 to 12.5 long. Scraped lengths up to 30 were hot-glue sticks.",
+   "searched_as": "glue stick",
+   "scraped_sources": [
+    "devoteglue.com",
+    "firstratetools.com",
+    "gluegun.com",
+    "gluegunsdirect.com",
+    "hotmelt.com",
+    "joybuy.de",
+    "surebonder.com"
+   ],
+   "scraped_usable": false
+  },
+  "case": {
+   "half_m": [
+    0.02,
+    0.115
+   ],
+   "height_m": [
+    0.02,
+    0.06
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Head noun is ambiguous. Range covers an eyeglasses case, about 16 by 6.5 by 4, and a pencil case. A phone case would not fit.",
+   "searched_as": "eyeglasses case",
+   "scraped_sources": [
+    "aoolia.com",
+    "clearly.ca",
+    "glasses-case.cn",
+    "hedonist-style.com",
+    "lens.com",
+    "seeeyewear.com",
+    "us.jins.com"
+   ],
+   "scraped_usable": true
+  },
+  "kettle": {
+   "half_m": [
+    0.065,
+    0.12
+   ],
+   "height_m": [
+    0.16,
+    0.27
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Electric or stovetop kettle. Mainly a target.",
+   "searched_as": "electric kettle",
+   "scraped_sources": [
+    "bruhm.com"
+   ],
+   "scraped_usable": true
+  },
+  "banana": {
+   "half_m": [
+    0.015,
+    0.11
+   ],
+   "height_m": [
+    0.028,
+    0.045
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "3 to 4 across, 12 to 22 long; the curve adds width.",
+   "searched_as": "banana",
+   "scraped_sources": [
+    "bananatower.com",
+    "researchgate.net",
+    "tropicalagro.com.tr"
+   ],
+   "scraped_usable": true
+  },
+  "knife": {
+   "half_m": [
+    0.0075,
+    0.165
+   ],
+   "height_m": [
+    0.005,
+    0.02
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Table knife about 2 wide and 20 to 25 long; kitchen knives are wider and longer. Scraped smallest and middle were lengths. Thin object.",
+   "searched_as": "table knife",
+   "scraped_sources": [
+    "damaworks.com",
+    "kitchuan.com",
+    "kniveswow.com",
+    "stagsteelknives.com"
+   ],
+   "scraped_usable": false
+  },
+  "screwdriver": {
+   "half_m": [
+    0.01,
+    0.135
+   ],
+   "height_m": [
+    0.02,
+    0.038
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Handle 2 to 3.8 across, 10 to 27 long overall. The scraped 76 cm was wrong.",
+   "searched_as": "screwdriver",
+   "scraped_sources": [
+    "diy.stackexchange.com",
+    "garagejournal.com",
+    "wikipedia.org"
+   ],
+   "scraped_usable": false
+  },
+  "bar": {
+   "half_m": [
+    0.0125,
+    0.08
+   ],
+   "height_m": [
+    0.01,
+    0.035
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Candy or snack bar: 2.5 to 6 wide, 9 to 16 long, 1 to 2.5 thick. A bar of soap also fits. The scraped 66 cm was wrong.",
+   "searched_as": "candy bar",
+   "scraped_sources": [
+    "cbsnews.com",
+    "ktvq.com"
+   ],
+   "scraped_usable": false
+  },
+  "glass": {
+   "half_m": [
+    0.0275,
+    0.0425
+   ],
+   "height_m": [
+    0.09,
+    0.16
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Diameter 6 to 9, height 9 to 16.",
+   "searched_as": "drinking glass",
+   "scraped_sources": [
+    "accio.com",
+    "amazon",
+    "garciadepou.com",
+    "joybuy.fr",
+    "wayfair.com"
+   ],
+   "scraped_usable": true
+  },
+  "lunchbox": {
+   "half_m": [
+    0.06,
+    0.13
+   ],
+   "height_m": [
+    0.05,
+    0.1
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Mainly a target.",
+   "searched_as": "lunch box",
+   "scraped_sources": [
+    "amazon",
+    "greenlandind.com",
+    "mysteelmate.com",
+    "scholarsail.com"
+   ],
+   "scraped_usable": true
+  },
+  "wrench": {
+   "half_m": [
+    0.01,
+    0.15
+   ],
+   "height_m": [
+    0.005,
+    0.02
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Head 2 to 7 wide, 12 to 30 long, 0.5 to 2 thick. Thin object.",
+   "searched_as": "combination wrench",
+   "scraped_sources": [
+    "hartmannvariety.com"
+   ],
+   "scraped_usable": true
+  },
+  "board": {
+   "half_m": [
+    0.075,
+    0.23
+   ],
+   "height_m": [
+    0.012,
+    0.04
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Cutting board. Target only. Larger boards exceed the 30 cm target cap.",
+   "searched_as": "wooden cutting board",
+   "scraped_sources": [
+    "bevelandbond.com",
+    "cuttingboardcompany.com",
+    "joybuy.de",
+    "katom.com",
+    "thetrueboard.com"
+   ],
+   "scraped_usable": true
+  },
+  "pepper": {
+   "half_m": [
+    0.0175,
+    0.05
+   ],
+   "height_m": [
+    0.05,
+    0.14
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous: a bell pepper is 7 to 10 across and 8 to 12 tall, a pepper shaker 3.5 to 6 across and 6 to 14 tall. The scraped height of 45 was wrong.",
+   "searched_as": "bell pepper",
+   "scraped_sources": [
+    "cenresinjournals.com",
+    "cucurbitbreeding.wordpress.ncsu.edu",
+    "researchgate.net"
+   ],
+   "scraped_usable": true
+  },
+  "brush": {
+   "half_m": [
+    0.0125,
+    0.15
+   ],
+   "height_m": [
+    0.015,
+    0.08
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous: dish brush, paint brush, scrub brush or hair brush. Range is broad.",
+   "searched_as": "dish brush",
+   "scraped_sources": [
+    "altruan.com",
+    "cleaningbrushes.net",
+    "help.koh.com",
+    "jangro.net"
+   ],
+   "scraped_usable": true
+  },
+  "egg": {
+   "half_m": [
+    0.02,
+    0.0325
+   ],
+   "height_m": [
+    0.04,
+    0.048
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "4 to 4.8 across, 5.3 to 6.5 long. The single scraped source agrees.",
+   "searched_as": "chicken egg",
+   "scraped_sources": [
+    "researchgate.net"
+   ],
+   "scraped_usable": true
+  },
+  "pod": {
+   "half_m": [
+    0.0165,
+    0.0315
+   ],
+   "height_m": [
+    0.025,
+    0.055
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Coffee pod about 5 across the top and 4.4 tall; smaller capsules 3.7 by 3.3. Scraped 22 and 33 cm were box sizes.",
+   "searched_as": "coffee pod k-cup",
+   "scraped_sources": [
+    "afpakmachine.com",
+    "batsam.lu",
+    "martdiscover.com"
+   ],
+   "scraped_usable": false
+  },
+  "doll": {
+   "half_m": [
+    0.02,
+    0.16
+   ],
+   "height_m": [
+    0.02,
+    0.06
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Small dolls are 9 to 15 long; fashion dolls about 29 long and 6 to 7 wide. Scraped values were large dolls.",
+   "searched_as": "small doll toy",
+   "scraped_sources": [
+    "aizulhomey.com",
+    "bluebirdpackaging.com",
+    "katin-domik.shop",
+    "knitting-and.com",
+    "thedollboutique.co.nz"
+   ],
+   "scraped_usable": false
+  },
+  "pencil": {
+   "half_m": [
+    0.003,
+    0.0975
+   ],
+   "height_m": [
+    0.006,
+    0.009
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "0.7 across, up to 19 long when new. Thin object.",
+   "searched_as": "pencil",
+   "scraped_sources": [
+    "joybuy.de",
+    "lionpaper-istyle.com"
+   ],
+   "scraped_usable": false
+  },
+  "car": {
+   "half_m": [
+    0.014,
+    0.08
+   ],
+   "height_m": [
+    0.022,
+    0.06
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Small toy car: about 7 by 3 by 2.5 for die-cast, up to 16 long for larger ones. Scraped values mixed in ride-on toys.",
+   "searched_as": "toy car",
+   "scraped_sources": [
+    "anthonysdiecasts.com.au",
+    "autobarnmodel.com",
+    "awesomediecast.com",
+    "eurorc.com",
+    "rcteam.com",
+    "shsztmodel.com"
+   ],
+   "scraped_usable": false
+  },
+  "duck": {
+   "half_m": [
+    0.02,
+    0.04
+   ],
+   "height_m": [
+    0.045,
+    0.09
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Rubber duck, 5 to 10 long. Scraped values agree.",
+   "searched_as": "rubber duck",
+   "scraped_sources": [
+    "amazon",
+    "goodmorninggloucester.com",
+    "ideastage.com",
+    "promotionalproductinc.com",
+    "target.com"
+   ],
+   "scraped_usable": true
+  },
+  "jug": {
+   "half_m": [
+    0.04,
+    0.1
+   ],
+   "height_m": [
+    0.12,
+    0.3
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Measuring jug or pitcher: body 9 to 14 across, 12 to 30 tall. Mainly a target.",
+   "searched_as": "glass jug pitcher",
+   "scraped_sources": [
+    "amazon",
+    "edenrestaurantsupply.com",
+    "glarivoglass.com",
+    "kinto-usa.com",
+    "storline.com",
+    "studio-about.com",
+    "thecarycompany.com",
+    "vaza.gr",
+    "walmart"
+   ],
+   "scraped_usable": false
+  },
+  "scissors": {
+   "half_m": [
+    0.025,
+    0.115
+   ],
+   "height_m": [
+    0.008,
+    0.016
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "5 to 9 across the handles, 12 to 23 long, about 1 thick.",
+   "searched_as": "scissors",
+   "scraped_sources": [
+    "barberscissors.com.au",
+    "casrai.org",
+    "finescience.com",
+    "salonscissors.com.au",
+    "surgical-instruments.bbraun.com"
+   ],
+   "scraped_usable": false
+  },
+  "apple": {
+   "half_m": [
+    0.03,
+    0.0425
+   ],
+   "height_m": [
+    0.055,
+    0.08
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "6 to 8.5 across. Scraped 25 and 51 cm were wrong.",
+   "searched_as": "apple fruit",
+   "scraped_sources": [
+    "bctfpg.ca",
+    "britannica.com",
+    "origofresh.com"
+   ],
+   "scraped_usable": false
+  },
+  "orange": {
+   "half_m": [
+    0.0275,
+    0.0475
+   ],
+   "height_m": [
+    0.05,
+    0.09
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "6 to 9 across; mandarins smaller. Scraped 39 to 43 cm was wrong.",
+   "searched_as": "orange fruit",
+   "scraped_sources": [
+    "assets.publishing.service.gov.uk",
+    "dpi.nsw.gov.au",
+    "my.ucanr.edu",
+    "usfoods.com"
+   ],
+   "scraped_usable": false
+  },
+  "tin": {
+   "half_m": [
+    0.0325,
+    0.08
+   ],
+   "height_m": [
+    0.04,
+    0.13
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Food tin 6.5 to 8.5 across and 4 to 12 tall; storage tins larger.",
+   "searched_as": "tin can container",
+   "scraped_sources": [
+    "dimensioncan.com",
+    "dolypack.com",
+    "hildering.com",
+    "levapack.com",
+    "shopenasupply.com",
+    "tinmood.com"
+   ],
+   "scraped_usable": false
+  },
+  "animal": {
+   "half_m": [
+    0.015,
+    0.125
+   ],
+   "height_m": [
+    0.03,
+    0.15
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Could be a stuffed animal or a small plastic animal figure. Range is broad.",
+   "searched_as": "small stuffed animal",
+   "scraped_sources": [
+    "delsney.com",
+    "kenwangtoys.com",
+    "myheartteddy.com",
+    "plushtoys-factory.com",
+    "snackplushies.com",
+    "vograce.com"
+   ],
+   "scraped_usable": false
+  },
+  "cellar": {
+   "half_m": [
+    0.015,
+    0.04
+   ],
+   "height_m": [
+    0.03,
+    0.14
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Salt shaker 3.5 to 6 across and 6 to 11 tall; an open salt cellar is a small dish 5 to 8 across.",
+   "searched_as": "salt cellar shaker",
+   "scraped_sources": [
+    "dimensions.com",
+    "thehouseland.com"
+   ],
+   "scraped_usable": false
+  },
+  "carrot": {
+   "half_m": [
+    0.009,
+    0.105
+   ],
+   "height_m": [
+    0.018,
+    0.04
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "2 to 4 across at the top, 13 to 20 long; toy carrots shorter.",
+   "searched_as": "carrot",
+   "scraped_sources": [
+    "researchgate.net"
+   ],
+   "scraped_usable": true
+  },
+  "bucket": {
+   "half_m": [
+    0.09,
+    0.16
+   ],
+   "height_m": [
+    0.15,
+    0.28
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Small bucket. Target only.",
+   "searched_as": "small bucket",
+   "scraped_sources": [
+    "micronova-mfg.com",
+    "pailhq.com",
+    "sizemarker.com",
+    "zhaolumach.com"
+   ],
+   "scraped_usable": false
+  },
+  "hanger": {
+   "half_m": [
+    0.075,
+    0.23
+   ],
+   "height_m": [
+    0.004,
+    0.015
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "About 42 wide and 20 tall. Lies flat and is longer than the spec's 30 cm maximum.",
+   "searched_as": "clothes hanger",
+   "scraped_sources": [
+    "allurekitchencabinet.com",
+    "andreajeancleaning.com",
+    "hangerforge.com",
+    "jenahalldesigns.com",
+    "techzoostore.com"
+   ],
+   "scraped_usable": false
+  },
+  "ladle": {
+   "half_m": [
+    0.035,
+    0.18
+   ],
+   "height_m": [
+    0.04,
+    0.09
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Bowl 7 to 10 across, 25 to 36 long. Borderline for the gripper and can exceed the 30 cm maximum length.",
+   "searched_as": "soup ladle",
+   "scraped_sources": [
+    "globalkitchenjapan.com",
+    "homedepot.com",
+    "intergastro.com"
+   ],
+   "scraped_usable": false
+  },
+  "glasses": {
+   "half_m": [
+    0.02,
+    0.0775
+   ],
+   "height_m": [
+    0.03,
+    0.05
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Folded eyeglasses: about 14 wide, 4 to 5.5 tall, 3 to 5 deep. The label could also mean drinking glasses.",
+   "searched_as": "eyeglasses",
+   "scraped_sources": [
+    "allaboutvision.com",
+    "clearly.ca",
+    "eyebuydirect.com",
+    "seeeyewear.com",
+    "specfit.app",
+    "tailorsizeguide.com",
+    "warbyparker.com",
+    "woolet.co"
+   ],
+   "scraped_usable": false
+  },
+  "lemon": {
+   "half_m": [
+    0.0225,
+    0.045
+   ],
+   "height_m": [
+    0.045,
+    0.065
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "4.5 to 6.5 across, 5.5 to 9 long.",
+   "searched_as": "lemon fruit",
+   "scraped_sources": [
+    "researchgate.net",
+    "unece.org"
+   ],
+   "scraped_usable": false
+  },
+  "toothbrush": {
+   "half_m": [
+    0.006,
+    0.1025
+   ],
+   "height_m": [
+    0.01,
+    0.02
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "About 19 long and 1 to 1.6 wide; children's ones from 14. The scraped largest was the brush head.",
+   "searched_as": "toothbrush",
+   "scraped_sources": [
+    "cherryhilldentistryllc.com",
+    "dentist.com.tr",
+    "impactfactor.org",
+    "researchgate.net"
+   ],
+   "scraped_usable": false
+  },
+  "calculator": {
+   "half_m": [
+    0.0275,
+    0.0925
+   ],
+   "height_m": [
+    0.007,
+    0.025
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "Pocket: about 12 by 7 by 1; scientific up to 18.5 long. Scraped values agree.",
+   "searched_as": "pocket calculator",
+   "scraped_sources": [
+    "casio.com",
+    "collection.sciencemuseumgroup.org.uk",
+    "docs.rs-online.com",
+    "ebay",
+    "seetoffice.com",
+    "vintagecalculators.com",
+    "wikipedia.org"
+   ],
+   "scraped_usable": true
+  },
+  "candy": {
+   "half_m": [
+    0.0075,
+    0.08
+   ],
+   "height_m": [
+    0.01,
+    0.03
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "One wrapped piece is 2 to 3 long, up to 8 with twisted ends; a candy bar is 9 to 16 long. Scraped values were bags. Which one DROID means is not known.",
+   "searched_as": "candy piece",
+   "scraped_sources": [
+    "bsflexpack.com",
+    "custompackaginglane.com",
+    "junmeitinbox.com",
+    "kontensan.com",
+    "packifycustomboxes.com"
+   ],
+   "scraped_usable": false
+  },
+  "chopstick": {
+   "half_m": [
+    0.0025,
+    0.135
+   ],
+   "height_m": [
+    0.005,
+    0.008
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "0.5 to 0.8 across at the handle, 18 to 27 long. At the 5 mm minimum: confirm in stage 4.",
+   "searched_as": "chopstick",
+   "scraped_sources": [
+    "everythingchopsticks.com",
+    "musubikiln.com",
+    "pubmed.ncbi.nlm.nih.gov",
+    "tilda.com"
+   ],
+   "scraped_usable": false
+  },
+  "sweet": {
+   "half_m": [
+    0.0075,
+    0.08
+   ],
+   "height_m": [
+    0.01,
+    0.03
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Same as candy. Scraped 10 to 21 cm was packaging.",
+   "searched_as": "wrapped hard candy",
+   "scraped_sources": [
+    "ams.usda.gov",
+    "bsflexpack.com",
+    "dazzlerusa.com",
+    "ebay",
+    "encyclopedia.com",
+    "yltpacking.com"
+   ],
+   "scraped_usable": false
+  },
+  "tongs": {
+   "half_m": [
+    0.0125,
+    0.16
+   ],
+   "height_m": [
+    0.015,
+    0.04
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "2.5 to 4 wide when closed, 18 to 32 long. The scraped smallest of 24 was a length.",
+   "searched_as": "kitchen tongs",
+   "scraped_sources": [
+    "amazon",
+    "chefequipment.com",
+    "homegarden.dhgate.com",
+    "joybuy.de",
+    "webstaurantstore.com"
+   ],
+   "scraped_usable": false
+  },
+  "glue": {
+   "half_m": [
+    0.0075,
+    0.0325
+   ],
+   "height_m": [
+    0.07,
+    0.17
+   ],
+   "confidence": "medium",
+   "headline": true,
+   "note": "Glue bottle: about 5 wide, 3 deep, 13 tall. Height assumes standing.",
+   "searched_as": "glue bottle",
+   "scraped_sources": [
+    "amazon",
+    "ellsworth.com",
+    "firstratetools.com"
+   ],
+   "scraped_usable": false
+  },
+  "strawberry": {
+   "half_m": [
+    0.0125,
+    0.0275
+   ],
+   "height_m": [
+    0.02,
+    0.04
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "2.5 to 4 across, 3 to 5 long.",
+   "searched_as": "strawberry",
+   "scraped_sources": [
+    "egyberries.com",
+    "journals.ashs.org",
+    "pmc.ncbi.nlm.nih.gov",
+    "sciencedirect.com"
+   ],
+   "scraped_usable": false
+  },
+  "tomato": {
+   "half_m": [
+    0.025,
+    0.0425
+   ],
+   "height_m": [
+    0.04,
+    0.075
+   ],
+   "confidence": "high",
+   "headline": true,
+   "note": "5 to 8 across.",
+   "searched_as": "tomato",
+   "scraped_sources": [
+    "researchgate.net",
+    "tandg.global"
+   ],
+   "scraped_usable": true
+  },
+  "flask": {
+   "half_m": [
+    0.0125,
+    0.05
+   ],
+   "height_m": [
+    0.12,
+    0.3
+   ],
+   "confidence": "low",
+   "headline": false,
+   "note": "Ambiguous: a vacuum flask is 6.5 to 8 across and 22 to 28 tall; a lab flask or hip flask is shorter.",
+   "searched_as": "",
+   "scraped_sources": [
+    "consumeraffairs.gov.in",
+    "swhs.home.xs4all.nl"
+   ],
+   "scraped_usable": true
+  }
+ }
+}

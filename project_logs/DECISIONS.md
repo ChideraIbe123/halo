@@ -814,3 +814,24 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   gherkin, cocozelle, damson, greengage, plumcot, autoinjector, pencil box, phonograph record, tessera, tessella,
   edible corn. The list with reasons is in `scenespec/tasks/build_label_tasks_v6.py`.
 - No rows are made from this pool until the participant has reviewed the list.
+
+## 2026-12-03, early morning. v5 and v3u both stay; second pool parked; v6 on Gemma's own answers
+
+- Participant: v5 does not replace v3u. Both stay as candidates; the end-game rule picks once, at the end.
+- Participant: the second pool is parked. No review and no rows. More names moved the size errors around and did
+  not reduce them.
+- Participant: my judgement calls of the last round stand (the two labels, the eight phrases, the five held-out
+  drops, the six names kept). Parsnip stays in the record: v5 wrote carrot at the parsnip label's thickness.
+- Participant's reading of the answers: the tuned models copy the size of the closest training name, and the
+  few-shot prompt gets those sizes right. Next run, v6: train on base Gemma's own checked answers. v6a keeps up
+  to 3 passing Gemma answers per task and falls back to the v5 rows only where Gemma has none; v6b is the Gemma
+  answers alone. A second seed of v5 measures how much one run moves by chance.
+- My choices inside that: the 5 tasks that are the few-shot prompt's own examples get no Gemma answer (v6a keeps
+  their v5 rows); no saved few-shot answers were reused, because the saved ones for training tasks used the
+  strict examples and not the prompt that scored 65.9; the size reference per task is the one its v5 rows were
+  filtered with.
+- Outcome (GEMMA_LOG.md): pooled 257 is v3u 196, v5 198, v5 second seed 194, v6a 189, v6b 172. Sizes on unseen
+  names improve a little with Gemma's own answers (116 to 118 and 124 of 157) and fit failures rise by more.
+  Nothing is adopted. The two v5 seeds differ by 11 tasks on the first dev set and 7 on the second, so no
+  difference between tuned versions seen so far is outside one run's noise.
+- Still in force: the test set is unscored; no change to the dev, dev2 or test references; origin only.

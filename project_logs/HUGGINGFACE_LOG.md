@@ -212,3 +212,15 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 - All twenty-two jobs so far: about 45.1 dollars by my estimate (running seconds at 5.00 dollars an hour). The
   billing page is the truth.
+
+### 2026-12-03, 11:30 to 12:00 CST. `train-p`, `train-q`: v7 with seeds 0 and 1 (one h200 each)
+
+- Started by: Claude Code, on the participant's go (expected about 6 dollars). Estimate before: 2.45 dollars
+  each, 4.90 together. Timeout 60 minutes each.
+- Jobs `6b11a7429a452457e185ff3f` and `6b11a7439a452457e185ff41`: `sft_v7`, 7,767 rows, the v3u settings, 2
+  epochs (1,264.1 and 1,328.4 s), then one greedy answer on the 257 dev tasks. Running 1,629 and 1,736 s.
+  `HALO_SCRATCH=/tmp/halo` set, as since the failed `train-n`.
+- Cost: not read. Estimate: 2.26 and 2.41 dollars, 4.67 together.
+- Problems: none. Outputs in the private bucket: `runs/{p,q}_train.json`, `_train.log`, `_dev.json`,
+  `adapters/run-p`, `adapters/run-q`. No Hub backup repos were made for v7.
+- Running total: all twenty-four jobs so far, about 49.8 dollars by my estimate. The billing page is the truth.

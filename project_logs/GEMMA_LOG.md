@@ -1513,3 +1513,37 @@ v6b in `aux/`), MuJoCo bootstrapped in 1.6 to 1.8 s, stages 1 to 3 (`results/hf/
   milk_03, syringe_00, toothpaste_04, zucchini_02, zucchini_03. Nine of the ten pass; lighter_03 fails.
 - Chain, live: voted size in v3u's answer 139, in the second adapter's 4, in the few-shot answer 7, plain 7,
   training name 100.
+
+## 2026-12-03, afternoon. Tuned v7: the v3u rows with base Gemma's own object sizes, two seeds
+
+Data, `scenespec/build_training_set_v7.py` (summary `scenespec/data/sft_v7_summary.json`), CPU only. For each of
+the 7,767 v3u rows the few-shot greedy answer of the v6 generation for the same task supplies the object size; an
+in-range size replaces the row's, rank for rank on the row's axes, and the new row is kept if it passes stages 1 to
+3 (references: the ones the rows were filtered with). `sft_v7`: 7,767 rows, 2,744 tasks, 146 names, SHA-256
+50a66c6c8d52.
+
+- Changed: 5,503 rows. Already had Gemma's size: 663. So 6,166 rows (79.4 percent) on 2,193 tasks carry it.
+- Left as they were: Gemma's size outside the range 969; the new row fails stages 1 to 3: 621 (too wide to grasp
+  339, does not fit the target 245, overlap at start 15, fit and overlap 15, grasp and fit 7); few-shot example
+  tasks 11 rows (5 tasks).
+- Names with Gemma's size on most rows: 109 of 146; on every row 39; on no row 11 (apple, beeper, bobbin, burger,
+  floss, hamburger, lime, nutcracker, popsicle, scraper, tachometer).
+- Rows of one task now share one object size where they were changed; 146 rows are identical to another row of
+  their task (none were in v3u). Changed rows are marked `checked_stages: "1-3"`; stage 4 was not rerun.
+
+Training: jobs `train-p` (seed 0, 1,264.1 s) and `train-q` (seed 1, 1,328.4 s), the v3u settings and script, 2
+epochs; start-of-run counts as always (45,957,120 trainable parameters, 108 of 223 excluded, 230 PEFT tensors).
+Scored as v3u was: one greedy answer on the 257 dev tasks, stages 1 to 3 (`scenespec/results/v7_dev.json`).
+
+| Model | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145, 79.7 | 36 | 52, 63.4 | 57 | 51, 68.0 | 196 | 116 | 139 |
+| v7 seed 0 | 155, 85.2 | 38 | 59, 72.0 | 58 | 50, 66.7 | 205 | 120 | 139 |
+| v7 seed 1 | 155, 85.2 | 37 | 62, 75.6 | 56 | 44, 58.7 | 199 | 119 | 137 |
+| v5 seed 0 | 150, 82.4 | 36 | 57, 69.5 | 57 | 48, 64.0 | 198 | 116 | 141 |
+| v5 seed 1 | 139, 76.4 | 35 | 48, 58.5 | 56 | 55, 73.3 | 194 | 113 | 142 |
+| v6a | 143, 78.6 | 38 | 58, 70.7 | 47 | 46, 61.3 | 189 | 118 | 136 |
+| v6b | 134, 73.6 | 34 | 59, 72.0 | 41 | 38, 50.7 | 172 | 124 | 117 |
+
+Rule (DECISIONS.md, logged first): mean of the two seeds 202 on the pooled 257, needed 204; second dev 50 and 44,
+needed 51. v7 does not replace v3u.

@@ -904,3 +904,5 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   seeds beats 196 on the pooled 257 by 8 or more (mean of 204 or more) and is not below 51 on the second dev set.
   Otherwise v3u stays.**
 - Two training runs with different seeds, the v3u settings; scored on dev and dev2 exactly as v3u was.
+- Outcome (GEMMA_LOG.md): v7 passes 205 and 199 of the pooled 257 (mean 202) and 50 and 44 on the second dev
+  set. The rule needed a mean of 204 and no less than 51 on the second dev set. **v3u stays the official model.**

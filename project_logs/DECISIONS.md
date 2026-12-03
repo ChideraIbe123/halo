@@ -928,3 +928,17 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   built before the test is scored; the recipe file is launched once; `builds_on` is drafted; the writeup draft is
   updated.
 - Caps: Hugging Face 18 dollars, Firecrawl 600 credits; OpenAI reported.
+- **Two extra views of the test set, defined here before the test is scored.** Both are reported beside the
+  headline for every method scored on test; neither replaces it. Task lists: `scenespec/data/test_views_v0.json`,
+  built by `scenespec/analysis/test_views.py` from task text and object names only, against the v3u training set.
+  1. No name-only twin: the 129 test tasks (56 unseen object, 44 unseen pair, 29 seen) with no training sentence
+     that equals theirs once the object phrase is blanked. These are the tasks a near-duplicate check would not flag.
+  2. By training rows of the object name: 0 rows (169 tasks), 1 to 20 (8), 21 to 100 (17), over 100 (106). The
+     "0 rows" bucket holds the 130 unseen-object tasks and 39 tasks the day-one split calls seen or unseen pair.
+- Outcomes (GEMMA_LOG.md, FIRECRAWL_LOG.md). v8: self-vote 199 and 206 (mean 202.5), second dev 48 and 49,
+  teacher view 199 and 187; the rule fails on two of three conditions, so **v8 is not the official model and v3u
+  stays.** Thinking voter: 140 of 157 answers did not finish in 1,536 tokens; no conclusion. Web size table,
+  step 1: 517 names in the blind vocabulary; pilot coverage 72 of 146 names, 32 of the 72 inside the reviewed
+  range; no fourth voter was scored, so the fourth-voter rule has not been applied.
+- The eval command now stops with an error when the MuJoCo bootstrap fails, unless `--allow_no_stage3` is given.
+  The bootstrap tries a HuggingFace mirror first (`Chidera123/sim-bootstrap-files`, private for now).

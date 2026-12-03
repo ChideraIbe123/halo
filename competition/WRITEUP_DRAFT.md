@@ -42,81 +42,181 @@ there is no tolerance.
 - Dev set: 182 tasks (40 seen object, 82 unseen object over 11 names, 60 unseen pair).
 - Second dev set: 75 tasks over 15 further held-out names, 16 real sentences and 59 made by swapping the name
   into a real training sentence.
+- The two dev sets pooled: 257 tasks. Their unseen-object tasks pooled: 157 tasks over 26 names.
 - Frozen test set: 300 tasks, fixed on the first day. Its size ranges were reviewed blind, before any model
   output existed. Not scored yet.
-- Training rows are model answers that pass every checker stage. They were written by `openai: gpt-6.2-sol`, by
-  base Gemma with a few-shot prompt, and by our own earlier adapters; each row records which. The v3 set has
-  4,316 rows over 146 object names, at most 60 rows per name; 2,558 rows use swapped sentences.
+- Training rows are model answers that pass checker stages 1 to 3; each row records who wrote it and whether it
+  also passes stage 4. The training set of the official model, `sft_v3u`, has 7,767 rows over 2,744 tasks and 146
+  object names: 6,744 rows written by `openai: gpt-6.2-sol` (the teacher) and 1,023 by Gemma (542 by our first
+  adapter, 388 by base Gemma with a few-shot prompt, 93 by our second adapter).
 
 ## Method
 
-Halo 1.3.0 supervised fine-tuning with LoRA on the attention projections (rank 64, alpha 128, q/k/v/o), one
-H200, batch 4, 2 epochs, learning rate 1e-4 with cosine decay, seed 0. One training run per version.
+The official model is one LoRA adapter, called v3u in our logs. Halo 1.3.0 supervised fine-tuning with LoRA on the
+attention projections (rank 64, alpha 128, q/k/v/o), one H200, batch 4, 2 epochs, learning rate 1e-4 with cosine
+decay, seed 0. Versions v1 to v4 were trained on Modal; v3u and every later version on Hugging Face Jobs, in the
+stock Halo image.
 
 ## Dev results
 
-All numbers: percent of tasks passing stages 1 to 3, one greedy try, 95 percent Wilson intervals in brackets.
+Tasks passed, one greedy answer, stages 1 to 3, size tolerance zero. Percent in brackets where given.
 
-Dev set, 182 tasks:
+| Model | Dev all (182) | Seen object (40) | Unseen object (82) | Unseen pair (60) | Second dev (75) | Pooled 257 |
+|---|---|---|---|---|---|---|
+| Base Gemma | | | | | | 75 (29.2) |
+| Base Gemma, few-shot prompt | 120 (65.9) | 28 | 58 | 34 | 32 (42.7) | 152 |
+| **v3u, the official model** | **145 (79.7)** | 36 | 52 | 57 | **51 (68.0)** | **196 (76.3)** |
+| v5, seed 0 | 150 (82.4) | 36 | 57 | 57 | 48 (64.0) | 198 |
+| v5, seed 1 | 139 (76.4) | 35 | 48 | 56 | 55 (73.3) | 194 |
+| v6a | 143 (78.6) | 38 | 58 | 47 | 46 (61.3) | 189 |
+| v6b, seed 0 | 134 (73.6) | 34 | 59 | 41 | 38 (50.7) | 172 |
+| v6b, seed 1 | 136 (74.7) | 34 | 62 | 40 | 42 (56.0) | 178 |
+| v7, seed 0 | 155 (85.2) | 38 | 59 | 58 | 50 (66.7) | 205 |
+| v7, seed 1 | 155 (85.2) | 37 | 62 | 56 | 44 (58.7) | 199 |
 
-| Method | All | Seen object | Unseen object | Unseen pair |
-|---|---|---|---|---|
-| Template (one fixed box) | 20.9 | 37.5 | 25.6 | 3.3 |
-| Lookup of training sizes by name | 65.4 | 95.0 | 30.5 | 93.3 |
-| Base Gemma | 29.7 [23.5, 36.7] | 27.5 | 30.5 [21.6, 41.1] | 30.0 |
-| Base Gemma, few-shot, earlier examples | 65.9 [58.8, 72.4] | 70.0 | 70.7 [60.1, 79.5] | 56.7 |
-| Base Gemma, few-shot, strict examples | 62.6 [55.4, 69.3] | 62.5 | 63.4 [52.6, 73.0] | 61.7 |
-| Teacher (gpt-6.2-sol) | 65.4 [58.2, 71.9] | 45.0 | 67.1 [56.3, 76.3] | 76.7 |
-| Tuned v2 (39 object names) | 73.1 [66.2, 79.0] | 90.0 | 53.7 [42.9, 64.0] | 88.3 |
-| **Tuned v3 (146 object names)** | **76.9 [70.3, 82.4]** | 85.0 | 61.0 [50.2, 70.8] | 93.3 |
-| Tuned v4 (v3 plus a size hint, two passes) | 76.4 [69.7, 82.0] | 85.0 | 59.8 [48.9, 69.7] | 93.3 |
+Base Gemma on the pooled 257 is from one live run of the eval command: 11 of 40 seen-object tasks, 46 of the 157
+unseen-object tasks and 18 of 60 unseen-pair tasks.
 
-Second dev set, 75 tasks over 15 held-out names:
+The 157 unseen-object tasks, each answer split into two checks:
 
-| Method | All | Without names whose range has no source (55 tasks) |
-|---|---|---|
-| Base Gemma, few-shot, earlier examples | 42.7 [32.1, 53.9] | 45.5 |
-| Tuned v2 | 62.7 [51.4, 72.7] | 61.8 |
-| Tuned v3 | 66.7 [55.4, 76.3] | 61.8 |
-| Tuned v4 | 62.7 [51.4, 72.7] | 56.4 |
-
-The two unseen sets pooled, 26 names and 157 tasks:
-
-| Method | Passes | Object size inside its range | All other checks pass |
+| Model | Passes | Object size inside its range | All other checks pass |
 |---|---|---|---|
-| Base Gemma, few-shot, earlier examples | 57.3 [49.5, 64.8] | 84.1 | 66.9 |
-| Tuned v2 | 58.0 [50.1, 65.4] | 67.5 | 84.7 |
-| Tuned v3 | 63.7 [55.9, 70.8] | 72.6 | 87.9 |
+| Base Gemma, few-shot prompt | 90 | 132 | 105 |
+| v3u | 103 | 116 | 139 |
+| v5, seed 0 | 105 | 116 | 141 |
+| v5, seed 1 | 103 | 113 | 142 |
+| v6a | 104 | 118 | 136 |
+| v6b, seed 0 | 97 | 124 | 117 |
+| v6b, seed 1 | 104 | 130 | 120 |
+| v7, seed 0 | 109 | 120 | 139 |
+| v7, seed 1 | 106 | 119 | 137 |
 
 What the tables say:
 
-- Fine-tuning beats base Gemma by 47 points on the dev set (76.9 against 29.7).
-- On seen names a lookup table does as well or better (95.0), so the claim rests on unseen names.
+- Fine-tuning beats base Gemma by 47 points on the pooled 257 (76.3 against 29.2).
 - On unseen names the tuned model and the few-shot prompt fail in opposite ways. The prompt gets the object's
-  size right more often; the tuned model gets everything else right more often.
-- On the first dev set's 11 unseen names the prompt is ahead (70.7 against 61.0). On the second dev set's 15 names
-  the tuned model is ahead (66.7 against 42.7). Pooled, v3 leads by 6 points with overlapping intervals.
-- The tuned model beats its teacher on the dev set (76.9 against 65.4).
+  size right more often (132 against 116); the tuned model gets everything else right more often (139 against 105).
+- No tuned version after v3u is clearly better than it. See the next two sections.
 
-## What did not work
+## The seed spread
 
-- **More object names.** Going from 39 to 146 training names (v2 to v3) was meant to fix unseen names. It moved
-  unseen objects from 53.7 to 61.0 on the dev set, with overlapping intervals, and almost all of that is one name
-  (carrot). Seen objects fell from 90.0 to 85.0, because the cap of 60 rows per name cut the common names. On
-  names such as fork, chopstick and toothbrush the model still writes the size of a similar training name.
-- **Training with a size hint.** In v4 every prompt carries a size guess from the base model, and the eval asks
-  the base model for the hint first. v4 did not beat v3 (76.4 against 76.9). It follows a correct hint in 19
-  percent of answers and a wrong one in 5 percent: it learned to ignore the line, because the training answers
-  did not depend on it.
-- **The size-tolerance question.** At a tolerance of 15 percent v2 gains 22 points on unseen objects and v3
-  gains 5. The official tolerance stays zero.
+Two runs of one recipe on the same data with different seeds:
 
-## Inference wrappers that were tested and not adopted
+- v5: 150 and 139 on the dev set (11 tasks apart), 48 and 55 on the second dev set (7 apart), 198 and 194 on the
+  pooled 257 (4 apart).
+- v7: 205 and 199 on the pooled 257 (6 apart), 50 and 44 on the second dev set.
+- v6b: 172 and 178 on the pooled 257.
 
-None of these uses a reference size at inference. The rule for adopting one was fixed first: it had to beat v3
-on the first dev set's unseen objects, on the second dev set, and on all 257 dev tasks. None did.
+A gap between two tuned versions has to be read against this spread.
 
-| Variant | Dev set, unseen object | Second dev set | All 257 dev tasks |
+## Four training changes that did not beat chance
+
+- **A size hint in the prompt (v4).** The v3 rows with one more prompt line, a size guess from base Gemma, asked
+  first at eval time. v4 did not beat v3 (76.4 against 76.9 percent on the dev set). The model learned to ignore
+  the line, because the training answers did not depend on it.
+- **More names (v5).** The v3u rows plus 2,706 rows over 114 new names, 260 names in all. The new names' size
+  ranges were auto-labeled from model estimates and checked by hand. Pooled 257: 198 and 194 for two seeds,
+  against 196. Sizes on unseen names did not improve (116 and 113 in range, against 116).
+- **Gemma's own answers (v6a, v6b).** Base Gemma with the few-shot prompt answered every training task; answers
+  passing the checker became rows. v6b is those rows alone (6,511 rows), v6a uses them first and falls back to
+  the v5 rows. Sizes on unseen names improved (124 and 130 in range for the two v6b seeds), and everything else
+  got worse (117 and 120 on the other checks, against 139). Pooled 257: 189 for v6a, 172 and 178 for v6b.
+- **The teacher's scenes with Gemma's sizes (v7).** The v3u rows, with base Gemma's own object size put in where
+  it is in range and the row still passes; 6,166 of 7,767 rows carry Gemma's size. Scenes stayed intact (139 and
+  137 on the other checks) and sizes moved a little (120 and 119 in range). Pooled 257: 205 and 199, a mean of
+  202. The rule set before scoring needed a mean of 204 and at least 51 on the second dev set (it got 50 and 44).
+
+## The size vote: an extra system result, not the judged model
+
+The judged model is the v3u adapter alone. The size vote (`scenespec/vote.py`, switched on with `--vote` in the
+eval command) is a wrapper around it that uses no size reference:
+
+- For a task whose object name is one of the adapter's 146 training names, the adapter's plain answer is returned.
+- For any other name, three answers vote on the object size: the adapter's, base Gemma's with the few-shot
+  prompt, and a second adapter's (v6b, trained on Gemma's own answers). Each size is sorted and the median is
+  taken per extent.
+- The voted size is put into the adapter's answer, largest extent on the axis that had its largest. If that
+  answer fails a check that needs no size reference (stage 1, stage 2 without the two size-plausibility checks,
+  stage 3), the second adapter's answer with the voted size is tried, then the few-shot answer with it. If none
+  passes, the adapter's plain answer is returned.
+
+The adoption rule was written down before any version was scored: beat v3u on the dev set's unseen objects, be
+no lower than v3u on the second dev set, and lead by 8 or more on the pooled 257. Four versions were scored on
+saved answers:
+
+| Version | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | Other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| A: v3u with the voted size, no check | 151 | 30 | 66 | 55 | 49 | 200 | 136 | 132 |
+| B: A, the check and the chain | 159 | 33 | 69 | 57 | 52 | 211 | 135 | 139 |
+| **C: B, voting only on non-training names** | **162** | 36 | 69 | 57 | **52** | **214** | 135 | 139 |
+| D: B with v5 as the main adapter | 161 | 34 | 70 | 57 | 52 | 213 | 135 | 140 |
+
+A fails the rule; B, C and D meet it. C was adopted as the extra system result.
+
+Checks on C, all on saved answers:
+
+| Variation | Dev all | Second dev | Pooled 257 |
+|---|---|---|---|
+| C | 162 | 52 | 214 |
+| Main adapter v5 seed 0 (alone 198) | 163 | 50 | 213 |
+| Main adapter v5 seed 1 (alone 194) | 160 | 51 | 211 |
+| Two voters: few-shot and v3u | 146 | 46 | 192 |
+| Two voters: few-shot and v6b | 159 | 45 | 204 |
+| Two voters: v3u and v6b | 145 | 50 | 195 |
+| Third voter from a second seed of v6b | 163 | 51 | 214 |
+
+- The gain does not depend on one main adapter or on one seed of the third voter.
+- No pair of voters comes near three; two of the pairs are below plain v3u.
+
+Live run of the eval command with fresh generations, on the 257 dev tasks:
+
+| Run | Passed of 257 | Seconds on one H200 |
+|---|---|---|
+| Base Gemma | 75 (29.2) | 259 |
+| v3u alone | 196 (76.3), all 257 answers identical to the saved run | 341 |
+| v3u with the vote | 215 (83.7) | 925 |
+
+On saved answers the vote scores 214. In the live run 10 final answers changed, because the few-shot and
+second-adapter batches hold other tasks than in the saved runs; nine of the ten pass.
+
+Caveats:
+
+- On the second dev set C leads v3u by one task (52 against 51), where one seed moves that set by 7.
+- C helps 20 tasks and hurts 2 against v3u; 12 of the 20 are two names, cellar (8) and toothbrush (4).
+- The participant had seen size-in-range counts for the vote on these dev tasks before setting the rule.
+
+## Near misses
+
+Report only; the headline stays at zero tolerance. The checker was rerun on saved dev answers with the object and
+target ranges widened on both sides. Cells: size misses on the 157 unseen tasks / passes on the 157 / passes on
+all 257.
+
+| Model | 0 percent | 10 percent | 20 percent | 35 percent |
+|---|---|---|---|---|
+| v3u | 41 / 103 / 196 | 29 / 116 / 209 | 19 / 125 / 219 | 9 / 137 / 234 |
+| v5 | 41 / 105 / 198 | 28 / 117 / 210 | 15 / 129 / 224 | 7 / 139 / 236 |
+| Base Gemma, few-shot prompt | 25 / 90 / 152 | 16 / 98 / 160 | 16 / 100 / 166 | 13 / 110 / 181 |
+
+Of v3u's 41 size misses, 22 are within 20 percent of the range edge. The few-shot prompt has fewer misses and they
+are further out. The tolerance also widens the target ranges, so the pass counts move for both reasons.
+
+What is left in C: 36 of the 157 unseen tasks fail. For 17 of them no saved answer of any model or version passes.
+
+| Failed check | Tasks | Never passed by any saved answer | Main names |
+|---|---|---|---|
+| Object size | 20 | 5 | fork 5, battery 4, case 3 |
+| Target size | 11 | 7 | eggplant 2, milk 2, zucchini 2 |
+| Object does not fit the target | 5 | 4 | teabag 3 |
+| Out of bounds | 2 | 2 | avocado, lighter |
+
+## Inference wrappers that were tested earlier and not adopted
+
+These were tested on the earlier v3 adapter (190 on the pooled 257). None uses a reference size at inference. The
+rule then was to beat v3 on the first dev set's unseen objects, on the second dev set, and on all 257 dev tasks.
+None did.
+
+| Variant | Dev set, unseen object (percent) | Second dev set (percent) | All 257 dev tasks |
 |---|---|---|---|
 | Tuned v3, one greedy answer | 61.0 | 66.7 | 190 |
 | Pick among six sampled answers by closeness to a size guess from the base model | 68.3 | 62.7 | 196 |
@@ -124,9 +224,63 @@ on the first dev set's unseen objects, on the second dev set, and on all 257 dev
 | Median of v3's size, the few-shot size and the base model's guess, put into v3's scene | 86.6 | 66.7 | 211 |
 | Adapter at 0.75 strength | 63.4 | 70.7 | 186 |
 
-The median version helps a great deal on the first dev set and ties on the second. Lowering the adapter's strength
-helps on unseen names and costs more on the rest. The tuned model and the prompt are right about different
-objects' sizes, and no fixed rule we tried picks the right one on both sets.
+## Overlap between training and eval sentences
+
+Text and names only; no model answer of an eval task was read. Against the 2,744 training tasks of v3u:
+
+| Set, bucket | Tasks | Exact | Differ in the object name only | Same object, target and relation |
+|---|---|---|---|---|
+| dev, seen object | 40 | 0 | 25 | 35 |
+| dev, unseen object | 82 | 0 | 53 | 0 |
+| dev, unseen pair | 60 | 0 | 35 | 0 |
+| dev2, real sentence | 16 | 0 | 10 | 0 |
+| dev2, swapped sentence | 59 | 0 | 56 | 0 |
+| test, seen object | 80 | 0 | 51 | 42 |
+| test, unseen object | 130 | 0 | 74 | 0 |
+| test, unseen pair | 90 | 0 | 46 | 0 |
+
+- No eval sentence equals a training sentence. Many share their wording with one and differ in the object name
+  only: DROID labels are short templates such as "put the X in the bowl". The seen-object bucket shares object,
+  target and relation with training by design.
+- 30 of the 80 test tasks in the seen-object bucket have an object name with no training row. Most are names the
+  checker does not support as objects; a few are supported names that got no row.
+
+## v8: one adapter with two views
+
+One adapter trained on both row sets, told apart by a last prompt line: the 7,767 v3u rows with "view: teacher"
+and the 6,511 v6b rows with "view: self" (14,278 rows). The aim was to get the vote's gain into one checkpoint:
+the self-vote uses the few-shot prompt, the teacher view and the self view as voters, with version C's rule. The
+rule for adopting it was logged first: self-vote mean of two seeds at 204 or more on the pooled 257, second dev
+not below 51, teacher view alone at 190 or more.
+
+| Version | Dev all | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|
+| v3u | 145 | 51 | 196 | 116 | 139 |
+| Version C | 162 | 52 | 214 | 135 | 139 |
+| v8 seed 0, teacher view | 151 | 48 | 199 | 124 | 140 |
+| v8 seed 0, self view | 152 | 48 | 200 | 126 | 139 |
+| v8 seed 0, self-vote | 151 | 48 | 199 | 126 | 141 |
+| v8 seed 1, teacher view | 139 | 48 | 187 | 115 | 135 |
+| v8 seed 1, self view | 141 | 45 | 186 | 133 | 128 |
+| v8 seed 1, self-vote | 157 | 49 | 206 | 133 | 138 |
+
+It did not meet the rule: the self-vote's mean is 202.5 and the second dev set's is 48.5. One seed learned to
+ignore the view line (the two views agree on the object size for 212 of 257 tasks); the other separated them.
+
+## Thinking on for the base voter
+
+Every scored run uses the chat template with thinking off. One run tried the few-shot prompt with thinking on, on
+the 157 unseen dev tasks, with at most 1,536 new tokens. Only 17 answers finished inside that limit; on those 17
+the object size is in range for 13, the same as with thinking off. The run does not settle the question.
+
+## Web size table
+
+Step 1 only, a pilot. The idea is a public table of object sizes read from web pages, looked up at answer time as
+a fourth voter. The vocabulary was chosen blind to the eval names: 517 of the 2,479 names of LVIS, THINGS and Open
+Images pass the graspable filter. On the 146 training names, one search per name and a quote-checked reader gave
+a size for 72 names (49 percent), and 32 of those 72 medians lie inside the reviewed range on all three extents
+(44 percent), for 422 Firecrawl credits. Pages often describe another sense of the word or a larger variant. No
+fourth voter has been scored.
 
 ## Test results
 
@@ -137,12 +291,14 @@ Empty. The test set is scored once, at the end.
 One command scores a model on a task file, on one GPU in the stock Halo image, installing nothing:
 
 ```bash
-python -m scenespec.eval --data <tasks.jsonl> --seed 0 --bootstrap_mujoco [--adapter <adapter folder or Hub id>]
+python -m scenespec.eval --data <tasks.jsonl> --seed 0 --bootstrap_mujoco [--adapter <adapter folder or Hub id>] [--vote]
 ```
 
-Without `--adapter` it scores base Gemma. MuJoCo wheels and robot models are fetched into a temporary folder and
-checked against pinned SHA-256 digests; if that fails the score covers stages 1 and 2 and says so. One try is
-greedy, so the three seeds give the same score. On the dev set the command reproduced the saved scores exactly.
+- Without `--adapter` it scores base Gemma. One answer per task, greedy, so every seed gives the same score.
+- With `--vote` it prints the adapter's plain score first and then the size vote's. The vote's second adapter is
+  read from the `aux` folder of the adapter.
+- MuJoCo wheels and robot models are fetched into a temporary folder and checked against pinned SHA-256 digests.
+- The command cannot run at the base commit of Halo, where `scenespec/` does not exist.
 
 ## Third-party models and data
 
@@ -155,24 +311,32 @@ greedy, so the three seeds give the same score. On the dev set the command repro
 
 ## Platforms used
 
-All figures are from the three project logs. Dollar figures are estimates unless marked as a dashboard reading.
+All figures are from the project logs. Dollar figures are our estimates unless marked as a dashboard reading.
 
-- **Modal.** Everything on a GPU ran here: 4 fine-tuning runs and one smoke test, every inference run for
-  scoring and for proposing training rows, the live tests of the eval command, plus CPU jobs for checker runs in
-  parallel and private backups. Hardware: one H200 per run; CPU containers of 2 to 4 cores. The dashboard read
-  24.02 dollars used of 30 at 16:20 on 2 December; with the v4 run after it, about 27 dollars. Long jobs are
-  launched detached and write their result to a Modal Volume, so a dropped connection does not lose them.
+- **Modal.** Fine-tuning runs v1 to v4 and one smoke test, inference for scoring and for proposing training
+  rows, the first live tests of the eval command, CPU jobs for checker runs in parallel and private backups.
+  Hardware: one H200 per run; CPU containers of 2 to 4 cores. The dashboard read 26.57 dollars used of 30 at
+  17:28 on 2 December; one more run after it, estimated at 1.48 dollars. Long jobs are launched detached and
+  write their result to a Modal Volume.
 - **Firecrawl.** Web search with page text for real object sizes: 575 searches, 6,269 credits. The pages feed the
   size ranges the checker uses. A reader keeps a size only when a verbatim quote from the page supports it, and
   converts units in code. The participant reviewed every range.
-- **OpenAI.** Teacher answers and page reading: about 71 dollars by token count; the dashboard read 43.42 at
-  11:30 on 2 December, before the last teacher run.
-- **Hugging Face.** Private backups of each adapter and training set. Nothing is public yet.
+- **OpenAI.** Teacher answers, page reading and size estimates for candidate names: about 107 dollars by token
+  count.
+- **Hugging Face.** Jobs on one H200 each, in the stock Halo image, from the v3u run on: training of v3u, v5, v6a,
+  v6b and v7 with their second seeds, generation of base Gemma's own answers for the training tasks, and live
+  runs of the eval command. 24 jobs, about 49.8 dollars by job seconds, up to the v7 runs. Private repos hold a
+  backup of each adapter and training set. Nothing is public yet.
 
 ## Limits
 
-- One training run and one seed per version. Most differences between tuned versions are inside the intervals.
+- Seed noise is large: two seeds of one recipe differ by up to 11 of 182 dev tasks. No gap between our tuned
+  versions is outside it.
 - The size ranges are reviewed estimates, not measurements.
 - Every object is a box. Balls, lids and soft things are out of scope, and four thin names get no verdict from
   the controller stage.
 - 59 of the 75 second-dev tasks are swapped sentences.
+- The size vote is not bit-stable: its few-shot and second-adapter answers change a little with the batch layout
+  (10 of 257 final answers in the live run). The plain adapter's answers did not change.
+- The base model is gated on the Hub, and the eval command downloads MuJoCo at run time. The MuJoCo files come
+  from our HuggingFace mirror first, then from PyPI and GitHub; if none answers, the command stops with an error.

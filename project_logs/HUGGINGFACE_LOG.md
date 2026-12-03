@@ -224,3 +224,27 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - Problems: none. Outputs in the private bucket: `runs/{p,q}_train.json`, `_train.log`, `_dev.json`,
   `adapters/run-p`, `adapters/run-q`. No Hub backup repos were made for v7.
 - Running total: all twenty-four jobs so far, about 49.8 dollars by my estimate. The billing page is the truth.
+
+### 2026-12-03, 12:20 to 13:16 CST. `train-r`, `train-s`, `infer-t`, `check-u` (one h200 each); one new private repo
+
+- Started by: Claude Code, on the participant's go (cap 18 dollars for this request).
+- `train-r` and `train-s`, jobs `6b11b2ffeac0109646ac82a7` and `6b11b3009a452457e1860948`: `sft_v8`, 14,278 rows,
+  seeds 0 and 1, 2 epochs (2,367.1 and 2,264.1 s), then the 257 dev tasks once per view. Estimate before: 4.65
+  dollars each, timeout 75 minutes. Running 3,254 and 3,072 s. Estimate: 4.52 and 4.27 dollars.
+- `infer-t`, job `6b11b300eac0109646ac82b9`: base Gemma, few-shot prompt, thinking on, 157 tasks, batch 16, at most
+  1,536 new tokens. Estimate before: 1.40 dollars, timeout 23 minutes (cap 2 dollars). Running 1,048 s. Estimate:
+  1.46 dollars. 140 of 157 answers did not finish inside the token limit.
+- `check-u`, job `6b11b3ff9a452457e1860a92`: the MuJoCo bootstrap from the mirror only, with a token, then
+  `python /workspace/scripts/training/sft.py scenespec/configs/gemma4-26b-a4b-sft-lora.yaml --max_steps=5
+  --output_dir=/tmp/ckpt/recipe` from the checkout. Estimate before: 0.35 dollars, timeout 10 minutes. Running
+  182 s. Estimate: 0.25 dollars. Both worked: MuJoCo 3.17.0 and 71 robot files from the mirror in 5.6 s and a
+  stage 3 pass; the recipe ran 5 steps and exited 0 with the usual counts (45,957,120 trainable parameters, 108
+  of 223 excluded, 230 PEFT tensors).
+- Cost: not read. Estimate for the four: 10.50 dollars.
+- Problem: `hf jobs wait` returned early once because of a rate limit on the account check; the jobs were still
+  running. Status is now read with `hf jobs inspect` in a loop.
+- Repo: `hf repos create Chidera123/sim-bootstrap-files --type dataset --private`; `private: true` and 401
+  without a token checked before the upload and after it. Holds `bootstrap/wheels` (5 wheels), `bootstrap/
+  mujoco_menagerie` (71 files with the Panda and Robotiq LICENSE files), `bootstrap/licenses` (the licence files
+  inside each wheel; PyOpenGL's wheel has none, its METADATA is kept) and `bootstrap/NOTICE.md`.
+- Running total: all twenty-eight jobs so far, about 60.3 dollars by my estimate. The billing page is the truth.

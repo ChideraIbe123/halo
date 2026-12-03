@@ -220,3 +220,30 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
   at least one three-size source (20 have two or more), 32 have partial sizes only, 21 have nothing. Sol's guessed
   sizes are in their own column, marked as a guess.
 - Downstream use: after review, references for training-only names.
+
+### 2026-12-03, afternoon. Web size table, step 1: vocabulary and pilot on the 146 training names
+
+- Started by: Claude Code, on the participant's instruction (cap 600 credits for the pilot; OpenAI reported).
+- Goal: a public table of real object sizes that the system looks up at answer time as a fourth voter.
+- Vocabulary, chosen blind (`scenespec/sizes/web_vocab.py`, `scenespec/data/web_size_vocab_v0.json`): every name
+  in LVIS v1 (1,198), THINGS (1,823) and the Open Images boxable classes (601), 2,479 distinct names, through the
+  graspable filter of the LVIS list (`gpt-6.2-sol`: a single solid object whose guessed middle extent is at most
+  7.5 cm). 517 names pass (LVIS 259, THINGS 413, Open Images 83; 404 one-word names; 450 distinct last words).
+  Dev, dev2 and test names were neither used nor removed. OpenAI: 1.49 dollars by token count.
+- Pilot (`scenespec/sizes/web_table_pilot.py`, `scenespec/data/web_size_pilot_v0.json`), the 146 names of v3u,
+  query "<name> dimensions length width height cm". Raw responses outside the repo in
+  `~/Documents/Halo-Competition/firecrawl_raw_web_pilot/`.
+  - One test call: `/v2/search`, 10 results, no page text: 2 credits (balance 4,731 to 4,729).
+  - Pass 1, snippets: 146 searches without page text, 292 credits (2 each). The quote-checked reader saw each
+    result's title and snippet where it holds a number with a length unit: 629 of 1,460. Reading 1.37 dollars.
+    68 names got at least one source with three sizes; 30 of the 68 medians lie inside the reviewed range.
+  - Pass 2, pages: for the 78 names without a size, the top two result pages scraped with `/v2/scrape`: 155
+    planned, 122 fetched (the rest refused or failed, facebook among them), 128 credits. 63 pages held a size-like
+    number and were read, 0.21 dollars. 4 more names got a size, 2 of them inside the range.
+  - Total: 422 credits (balance 4,731 to 4,309), 2.9 per name. OpenAI reading 1.58 dollars, 0.011 per name.
+- Result: coverage 72 of 146 names (49.3 percent). Inside the reviewed range on all three extents: 32 of 72
+  (44.4 percent). With two or more sources: 18 of 34; with one source: 14 of 38. Of the 40 outside, 36 have an
+  extent above its range and 8 one below: pages describe another sense or a bigger variant (a concrete block for
+  "block", a storage pod for "pod", a chef's knife's handle height for "knife") or mix units ("hamburger").
+- Estimate for the full vocabulary of 517 names at the pilot's rates: about 1,500 credits (1,034 for searches,
+  about 450 for pages) and about 5.60 dollars of OpenAI reading. Not run. Stopped here as instructed.

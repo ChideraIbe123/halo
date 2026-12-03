@@ -1,0 +1,3882 @@
+{
+ "name": "web_size_vocab_v0",
+ "rule": "Every LVIS v1, THINGS and Open Images boxable name that passes the graspable filter. Chosen blind: dev, dev2 and test names are neither used nor removed.",
+ "filter_model": "openai: gpt-6.2-sol",
+ "usd_this_run": 1.49,
+ "counts": {
+  "candidates": 2479,
+  "candidates_by_source": {
+   "lvis": 1198,
+   "things": 1823,
+   "open_images": 601
+  },
+  "judged": 2479,
+  "kept": 517,
+  "kept_by_source": {
+   "lvis": 259,
+   "things": 413,
+   "open_images": 83
+  },
+  "kept_one_word": 404,
+  "distinct_last_words": 450
+ },
+ "names": [
+  {
+   "name": "acorn",
+   "sources": [
+    "things"
+   ],
+   "definition": "fruit of the oak tree: a smooth thin-walled nut in a woody cup-shaped base"
+  },
+  {
+   "name": "aerosol can",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a dispenser that holds a substance under pressure"
+  },
+  {
+   "name": "almond",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "oval-shaped edible seed of the almond tree"
+  },
+  {
+   "name": "amber",
+   "sources": [
+    "things"
+   ],
+   "definition": "a hard yellowish to brownish translucent fossil resin; used for jewelry"
+  },
+  {
+   "name": "antenna",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "an electrical device that sends or receives radio or television signals"
+  },
+  {
+   "name": "apple",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "fruit with red or yellow or green skin and sweet to tart crisp whitish flesh"
+  },
+  {
+   "name": "apricot",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "downy yellow to rosy-colored fruit resembling a small peach"
+  },
+  {
+   "name": "arrow",
+   "sources": [
+    "things"
+   ],
+   "definition": "a projectile with a straight thin shaft and an arrowhead on one end and stabilizing vanes on the other; intended to be shot from a bow"
+  },
+  {
+   "name": "asparagus",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "edible young shoots of the asparagus plant"
+  },
+  {
+   "name": "atomizer",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a dispenser that turns a liquid (such as perfume) into a fine mist"
+  },
+  {
+   "name": "avocado",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a pear-shaped fruit with green or blackish skin and rich yellowish pulp enclosing a single large seed"
+  },
+  {
+   "name": "backscratcher",
+   "sources": [
+    "things"
+   ],
+   "definition": "a long-handled scratcher for scratching your back"
+  },
+  {
+   "name": "bacon",
+   "sources": [
+    "things"
+   ],
+   "definition": "back and sides of a hog salted and dried or smoked; usually sliced thin and fried"
+  },
+  {
+   "name": "badge",
+   "sources": [
+    "things"
+   ],
+   "definition": "an emblem (a small piece of plastic or cloth or metal) that signifies your status (rank or membership or affiliation etc.)"
+  },
+  {
+   "name": "baguet",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "narrow French stick loaf"
+  },
+  {
+   "name": "baklava",
+   "sources": [
+    "things"
+   ],
+   "definition": "rich Middle Eastern cake made of thin layers of flaky pastry filled with nuts and honey"
+  },
+  {
+   "name": "bamboo",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "woody tropical grass having hollow woody stems"
+  },
+  {
+   "name": "banana",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "elongated crescent-shaped yellow fruit with soft sweet flesh"
+  },
+  {
+   "name": "barrette",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a pin for holding women's hair in place"
+  },
+  {
+   "name": "baseball",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a ball used in playing baseball"
+  },
+  {
+   "name": "baseball bat",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "an implement used in baseball by the batter"
+  },
+  {
+   "name": "baton",
+   "sources": [
+    "things"
+   ],
+   "definition": "a thin tapered rod used by a conductor to lead an orchestra or choir"
+  },
+  {
+   "name": "battery",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a portable device that produces electricity"
+  },
+  {
+   "name": "bead",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a small ball with a hole through the middle used for ornamentation, jewellery, etc."
+  },
+  {
+   "name": "beaker",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "a flatbottomed jar made of glass or plastic; used for chemistry"
+  },
+  {
+   "name": "bean",
+   "sources": [
+    "things"
+   ],
+   "definition": "any of various seeds or fruits that are beans or resemble beans"
+  },
+  {
+   "name": "bedpost",
+   "sources": [
+    "things"
+   ],
+   "definition": "any of 4 vertical supports at the corners of a bedstead"
+  },
+  {
+   "name": "beeper",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "an device that beeps when the person carrying it is being paged"
+  },
+  {
+   "name": "beer bottle",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a bottle that holds beer"
+  },
+  {
+   "name": "beer can",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a can that holds beer"
+  },
+  {
+   "name": "beet",
+   "sources": [
+    "things"
+   ],
+   "definition": "round red root vegetable"
+  },
+  {
+   "name": "belt buckle",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the buckle used to fasten a belt"
+  },
+  {
+   "name": "berry",
+   "sources": [
+    "things"
+   ],
+   "definition": "any of numerous small and pulpy edible fruits; used as desserts or in making jams and jellies and preserves"
+  },
+  {
+   "name": "biscuit",
+   "sources": [
+    "things"
+   ],
+   "definition": "small round bread leavened with baking-powder or soda"
+  },
+  {
+   "name": "blackberry",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "large sweet black or very dark purple edible aggregate fruit"
+  },
+  {
+   "name": "blowgun",
+   "sources": [
+    "things"
+   ],
+   "definition": "a tube through which darts can be shot by blowing"
+  },
+  {
+   "name": "blueberry",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "sweet edible dark-blue berries of blueberry plants"
+  },
+  {
+   "name": "bob",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a small float usually made of cork; attached to a fishing line"
+  },
+  {
+   "name": "bobbin",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a thing around which thread/tape/film or other flexible materials can be wound"
+  },
+  {
+   "name": "bobby pin",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a flat wire hairpin used to hold bobbed hair in place"
+  },
+  {
+   "name": "boiled egg",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "egg cooked briefly in the shell in gently boiling water"
+  },
+  {
+   "name": "bolt",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a screw that screws into a nut to form a fastener"
+  },
+  {
+   "name": "bone",
+   "sources": [
+    "things"
+   ],
+   "definition": "rigid connective tissue that makes up the skeleton of vertebrates"
+  },
+  {
+   "name": "bookmark",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a marker (a piece of paper or ribbon) placed between the pages of a book"
+  },
+  {
+   "name": "bottle",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a glass or plastic vessel used for storing drinks or other liquids"
+  },
+  {
+   "name": "bottle cap",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a top (as for a bottle)"
+  },
+  {
+   "name": "bottle opener",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "an opener for removing caps or corks from bottles"
+  },
+  {
+   "name": "brace",
+   "sources": [
+    "things"
+   ],
+   "definition": "a support that steadies or strengthens something else"
+  },
+  {
+   "name": "bracelet",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "jewelry worn around the wrist for decoration"
+  },
+  {
+   "name": "brass knuckles",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small metal weapon; worn over the knuckles on the back of the hand"
+  },
+  {
+   "name": "breadstick",
+   "sources": [
+    "things"
+   ],
+   "definition": "a crisp stick-shaped roll; often served with soup"
+  },
+  {
+   "name": "breathalyzer",
+   "sources": [
+    "things"
+   ],
+   "definition": "a device that measures chemicals (especially the alcohol content) in a person's expired breath"
+  },
+  {
+   "name": "broach",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a decorative pin worn by women"
+  },
+  {
+   "name": "brooch",
+   "sources": [
+    "things"
+   ],
+   "definition": "a decorative pin worn by women"
+  },
+  {
+   "name": "brownie",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "square or bar of very rich chocolate cake usually with nuts"
+  },
+  {
+   "name": "brush",
+   "sources": [
+    "things"
+   ],
+   "definition": "an implement that has hairs or bristles firmly set into a handle"
+  },
+  {
+   "name": "brussels sprouts",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the small edible cabbage-like buds growing along a stalk"
+  },
+  {
+   "name": "bubble gum",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a kind of chewing gum that can be blown into bubbles"
+  },
+  {
+   "name": "buckle",
+   "sources": [
+    "things"
+   ],
+   "definition": "fastener that fastens together two ends of a belt or strap; often has loose prong"
+  },
+  {
+   "name": "bullet",
+   "sources": [
+    "things"
+   ],
+   "definition": "a projectile that is fired from a gun"
+  },
+  {
+   "name": "burrito",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a flour tortilla folded around a filling"
+  },
+  {
+   "name": "business card",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a card on which are printed the person's name and business affiliation"
+  },
+  {
+   "name": "butter",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "an edible emulsion of fat globules made by churning milk or cream; for cooking and table use"
+  },
+  {
+   "name": "button",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a round fastener sewn to shirts and coats etc to fit through buttonholes"
+  },
+  {
+   "name": "camera lens",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a lens that focuses the image in a camera"
+  },
+  {
+   "name": "can opener",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a device for cutting cans open"
+  },
+  {
+   "name": "candle",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "stick of wax with a wick in the middle"
+  },
+  {
+   "name": "candy",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "a rich sweet made of flavored sugar and often combined with fruit or nuts"
+  },
+  {
+   "name": "candy bar",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a candy shaped as a bar"
+  },
+  {
+   "name": "candy cane",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a hard candy in the shape of a rod (usually with stripes)"
+  },
+  {
+   "name": "caramel",
+   "sources": [
+    "things"
+   ],
+   "definition": "firm chewy candy made from caramelized sugar and butter and milk"
+  },
+  {
+   "name": "carrot",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "deep orange edible root of the cultivated carrot plant"
+  },
+  {
+   "name": "cashew",
+   "sources": [
+    "things"
+   ],
+   "definition": "kidney-shaped nut edible only when roasted"
+  },
+  {
+   "name": "cassette",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a container that holds a magnetic tape used for recording or playing sound or video"
+  },
+  {
+   "name": "cellphone",
+   "sources": [
+    "things"
+   ],
+   "definition": "a hand-held mobile radiotelephone for use in an area divided into small sections, each with its own short-range transmitter/receiver"
+  },
+  {
+   "name": "cellular telephone",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a hand-held mobile telephone"
+  },
+  {
+   "name": "chalk",
+   "sources": [
+    "things"
+   ],
+   "definition": "a piece of calcite or a similar substance, usually in the shape of a crayon, that is used to write or draw on blackboards or other flat surfaces"
+  },
+  {
+   "name": "charger",
+   "sources": [
+    "things"
+   ],
+   "definition": "a device for charging or recharging batteries"
+  },
+  {
+   "name": "cherry",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a red fruit with a single hard stone"
+  },
+  {
+   "name": "chess piece",
+   "sources": [
+    "things"
+   ],
+   "definition": "any of 16 white and 16 black pieces used in playing the game of chess"
+  },
+  {
+   "name": "chickpea",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the seed of the chickpea plant; usually dried"
+  },
+  {
+   "name": "chili",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "very hot and finely tapering pepper of special pungency"
+  },
+  {
+   "name": "chip",
+   "sources": [
+    "things"
+   ],
+   "definition": "electronic equipment consisting of a small crystal of a silicon semiconductor fabricated to carry out a number of electronic functions in an integrated circuit"
+  },
+  {
+   "name": "chips",
+   "sources": [
+    "things"
+   ],
+   "definition": "a thin crisp slice of potato fried in deep fat"
+  },
+  {
+   "name": "chisel",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "an edge tool with a flat steel blade with a cutting edge"
+  },
+  {
+   "name": "chocolate",
+   "sources": [
+    "things"
+   ],
+   "definition": "a food made from roasted ground cacao beans"
+  },
+  {
+   "name": "chocolate bar",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a bar of chocolate candy"
+  },
+  {
+   "name": "chopstick",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "one of a pair of slender sticks used as oriental tableware to eat food with"
+  },
+  {
+   "name": "chopsticks",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "one of a pair of slender sticks used as oriental tableware to eat food with"
+  },
+  {
+   "name": "cigar",
+   "sources": [
+    "things"
+   ],
+   "definition": "a roll of tobacco for smoking"
+  },
+  {
+   "name": "cigarette",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "finely ground tobacco wrapped in paper; for smoking"
+  },
+  {
+   "name": "cigarette butt",
+   "sources": [
+    "things"
+   ],
+   "definition": "small part of a cigarette that is left after smoking"
+  },
+  {
+   "name": "cigarette holder",
+   "sources": [
+    "things"
+   ],
+   "definition": "a tube that holds a cigarette while it is being smoked"
+  },
+  {
+   "name": "cinnamon",
+   "sources": [
+    "things"
+   ],
+   "definition": "aromatic bark used as a spice"
+  },
+  {
+   "name": "clasp",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a fastener (as a buckle or hook) that is used to hold two things together"
+  },
+  {
+   "name": "cleat",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a fastener (usually with two projecting horns) around which a rope can be secured"
+  },
+  {
+   "name": "clementine",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a variety of mandarin orange"
+  },
+  {
+   "name": "clip",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "any of various small fasteners used to hold loose articles together"
+  },
+  {
+   "name": "clothespin",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "wood or plastic fastener; for holding clothes on a clothesline"
+  },
+  {
+   "name": "clove",
+   "sources": [
+    "things"
+   ],
+   "definition": "spice from dried unopened flower bud of the clove tree; used whole or ground"
+  },
+  {
+   "name": "cocoon",
+   "sources": [
+    "things"
+   ],
+   "definition": "silky envelope spun by the larvae of many insects to protect pupas and by spiders to protect eggs"
+  },
+  {
+   "name": "coffee bean",
+   "sources": [
+    "things"
+   ],
+   "definition": "a seed of the coffee tree; ground to make coffee"
+  },
+  {
+   "name": "coin",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a flat metal piece (usually a disc) used as money"
+  },
+  {
+   "name": "comb",
+   "sources": [
+    "things"
+   ],
+   "definition": "a flat device with narrow pointed teeth on one edge; disentangles or arranges hair"
+  },
+  {
+   "name": "combination lock",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "lock that can be opened only by turning dials in a special sequence"
+  },
+  {
+   "name": "common fig",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "compass",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "navigational instrument for finding directions"
+  },
+  {
+   "name": "computer mouse",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "contact lens",
+   "sources": [
+    "things"
+   ],
+   "definition": "a thin curved glass or plastic lens designed to fit over the cornea in order to correct vision or to deliver medication"
+  },
+  {
+   "name": "control",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a mechanism that controls the operation of a machine"
+  },
+  {
+   "name": "cookie",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "any of various small flat sweet cakes (`biscuit' is the British term)"
+  },
+  {
+   "name": "cookie cutter",
+   "sources": [
+    "things"
+   ],
+   "definition": "a kitchen utensil used to cut a sheet of cookie dough into desired shapes before baking"
+  },
+  {
+   "name": "cooking utensil",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a kitchen utensil made of material that does not melt easily; used for cooking"
+  },
+  {
+   "name": "cordon bleu",
+   "sources": [
+    "things"
+   ],
+   "definition": "a dish consisting of an escalope of veal or chicken rolled, filled with cheese and ham, and then fried in breadcrumbs"
+  },
+  {
+   "name": "cork",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the plug in the mouth of a bottle (especially a wine bottle)"
+  },
+  {
+   "name": "corkscrew",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a bottle opener that pulls corks"
+  },
+  {
+   "name": "cornbread",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "bread made primarily of cornmeal"
+  },
+  {
+   "name": "cracker",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a thin crisp wafer"
+  },
+  {
+   "name": "cranberry",
+   "sources": [
+    "things"
+   ],
+   "definition": "very tart red berry used for sauce or juice"
+  },
+  {
+   "name": "crayon",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "writing or drawing implement made of a colored stick of composition wax"
+  },
+  {
+   "name": "credit card",
+   "sources": [
+    "things"
+   ],
+   "definition": "a card (usually plastic) that assures a seller that the person using it has a satisfactory credit rating and that the issuer will see to it that the seller receives payment for the merchandise delivered"
+  },
+  {
+   "name": "crescent roll",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "very rich flaky crescent-shaped roll"
+  },
+  {
+   "name": "cricket ball",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "crisp",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a thin crisp slice of potato fried in deep fat"
+  },
+  {
+   "name": "crouton",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a small piece of toasted or fried bread; served in soup or salads"
+  },
+  {
+   "name": "crumb",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "small piece of e.g. bread or cake"
+  },
+  {
+   "name": "crystal",
+   "sources": [
+    "things"
+   ],
+   "definition": "a solid formed by the solidification of a chemical and having a highly regular atomic structure"
+  },
+  {
+   "name": "cube",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a block in the (approximate) shape of a cube"
+  },
+  {
+   "name": "cucumber",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "cylindrical green fruit with thin green rind and white flesh eaten as a vegetable"
+  },
+  {
+   "name": "cufflink",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "jewelry consisting of linked buttons used to fasten the cuffs of a shirt"
+  },
+  {
+   "name": "cupcake",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "small cake baked in a muffin tin"
+  },
+  {
+   "name": "curling iron",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a cylindrical home appliance that heats hair that has been curled around it"
+  },
+  {
+   "name": "dagger",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a short knife with a pointed blade used for piercing or stabbing"
+  },
+  {
+   "name": "dart",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small narrow pointed missile that is thrown or shot"
+  },
+  {
+   "name": "date",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "sweet edible fruit of the date palm with a single long woody seed"
+  },
+  {
+   "name": "deadbolt",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "the part of a lock that is engaged or withdrawn with a key"
+  },
+  {
+   "name": "denture",
+   "sources": [
+    "things"
+   ],
+   "definition": "a dental appliance that artificially replaces missing teeth"
+  },
+  {
+   "name": "deodorant",
+   "sources": [
+    "things"
+   ],
+   "definition": "a toiletry applied to the skin in order to mask unpleasant odors"
+  },
+  {
+   "name": "detonator",
+   "sources": [
+    "things"
+   ],
+   "definition": "a mechanical or electrical explosive device or a small amount of explosive; can be used to initiate the reaction of a disrupting explosive"
+  },
+  {
+   "name": "diamond",
+   "sources": [
+    "things"
+   ],
+   "definition": "a transparent piece of diamond that has been cut and polished and is valued as a precious gem"
+  },
+  {
+   "name": "dice",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "a small cube with 1 to 6 spots on the six faces; used in gambling to generate random numbers"
+  },
+  {
+   "name": "die",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a small cube with 1 to 6 spots on the six faces; used in gambling"
+  },
+  {
+   "name": "digital clock",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "dixie cup",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a disposable cup made of paper; for holding drinks"
+  },
+  {
+   "name": "domino",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small rectangular block used in playing the game of dominoes; the face of each block has two equal areas that can bear 0 to 6 dots"
+  },
+  {
+   "name": "doorstop",
+   "sources": [
+    "things"
+   ],
+   "definition": "a stop that keeps open doors from moving"
+  },
+  {
+   "name": "dreidel",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small four-sided spinning top with a Hebrew letter on each side, used by Jews"
+  },
+  {
+   "name": "drinking straw",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "dropper",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "pipet consisting of a small tube with a vacuum bulb at one end for drawing liquid in and releasing it a drop at a time"
+  },
+  {
+   "name": "drumstick",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a stick used for playing a drum"
+  },
+  {
+   "name": "dumpling",
+   "sources": [
+    "things"
+   ],
+   "definition": "small balls or strips of boiled or steamed dough"
+  },
+  {
+   "name": "dynamite",
+   "sources": [
+    "things"
+   ],
+   "definition": "an explosive containing nitrate sensitized with nitroglycerin absorbed on wood pulp"
+  },
+  {
+   "name": "earphone",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "device for listening to audio that is held over or inserted into the ear"
+  },
+  {
+   "name": "earplug",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a soft plug that is inserted into the ear canal to block sound"
+  },
+  {
+   "name": "earring",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "jewelry to ornament the ear"
+  },
+  {
+   "name": "easter egg",
+   "sources": [
+    "things"
+   ],
+   "definition": "a colored hard-boiled egg used to celebrate Easter"
+  },
+  {
+   "name": "eclair",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "oblong cream puff"
+  },
+  {
+   "name": "edible corn",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "ears or kernels of corn that can be prepared and served for human food (only mark individual ears or kernels)"
+  },
+  {
+   "name": "egg",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "oval reproductive body of a fowl (especially a hen) used as food"
+  },
+  {
+   "name": "egg (food)",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "egg roll",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "minced vegetables and meat wrapped in a pancake and fried"
+  },
+  {
+   "name": "eggshell",
+   "sources": [
+    "things"
+   ],
+   "definition": "the exterior covering of a bird's egg"
+  },
+  {
+   "name": "emerald",
+   "sources": [
+    "things"
+   ],
+   "definition": "a green transparent form of beryl; highly valued as a gemstone"
+  },
+  {
+   "name": "enchilada",
+   "sources": [
+    "things"
+   ],
+   "definition": "tortilla with meat filling baked in tomato sauce seasoned with chili"
+  },
+  {
+   "name": "eraser",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "an implement used to erase something"
+  },
+  {
+   "name": "escargot",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "edible snail usually served in the shell with a sauce of melted butter and garlic"
+  },
+  {
+   "name": "eye",
+   "sources": [
+    "things"
+   ],
+   "definition": "the organ of sight"
+  },
+  {
+   "name": "eyedropper",
+   "sources": [
+    "things"
+   ],
+   "definition": "pipet consisting of a small tube with a vacuum bulb at one end for drawing liquid in and releasing it a drop at a time"
+  },
+  {
+   "name": "eyepiece",
+   "sources": [
+    "things"
+   ],
+   "definition": "combination of lenses at the viewing end of optical instruments"
+  },
+  {
+   "name": "fashion accessory",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "feather",
+   "sources": [
+    "things"
+   ],
+   "definition": "the light horny waterproof structure forming the external covering of birds"
+  },
+  {
+   "name": "fig",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "fleshy sweet pear-shaped yellowish or purple fruit eaten fresh or preserved or dried"
+  },
+  {
+   "name": "figurine",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a small carved or molded figure"
+  },
+  {
+   "name": "file",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a steel hand tool with small sharp teeth on some or all of its surfaces; used for smoothing wood or metal"
+  },
+  {
+   "name": "finger",
+   "sources": [
+    "things"
+   ],
+   "definition": "any of the terminal members of the hand (sometimes excepting the thumb)"
+  },
+  {
+   "name": "firecracker",
+   "sources": [
+    "things"
+   ],
+   "definition": "firework consisting of a small explosive charge and fuse in a heavy paper casing"
+  },
+  {
+   "name": "fireworks",
+   "sources": [
+    "things"
+   ],
+   "definition": "(usually plural) a device with an explosive that burns at a low rate and with colored flames; can be used to illuminate areas or send signals etc."
+  },
+  {
+   "name": "fishhook",
+   "sources": [
+    "things"
+   ],
+   "definition": "a sharp barbed hook for catching fish"
+  },
+  {
+   "name": "fishing pole",
+   "sources": [
+    "things"
+   ],
+   "definition": "a rod of wood or steel or fiberglass that is used in fishing to extend the fishing line"
+  },
+  {
+   "name": "fishing rod",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a rod that is used in fishing to extend the fishing line"
+  },
+  {
+   "name": "flash",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a lamp for providing momentary light to take a photograph"
+  },
+  {
+   "name": "flashbulb",
+   "sources": [
+    "things"
+   ],
+   "definition": "a lamp for providing momentary light to take a photograph"
+  },
+  {
+   "name": "flashlight",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a small portable battery-powered electric lamp"
+  },
+  {
+   "name": "flatiron",
+   "sources": [
+    "things"
+   ],
+   "definition": "a heated device for straightening and styling hair"
+  },
+  {
+   "name": "float",
+   "sources": [
+    "things"
+   ],
+   "definition": "something that floats on the surface of water"
+  },
+  {
+   "name": "flute",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "a high-pitched woodwind instrument; a slender tube closed at one end with finger holes on one end and an opening near the closed end across which the breath is blown"
+  },
+  {
+   "name": "flute glass",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a tall narrow wineglass"
+  },
+  {
+   "name": "fork",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "cutlery used for serving and eating food"
+  },
+  {
+   "name": "fountain pen",
+   "sources": [
+    "things"
+   ],
+   "definition": "a pen that is supplied with ink from a reservoir in its barrel"
+  },
+  {
+   "name": "freshener",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "anything that freshens air by removing or covering odor"
+  },
+  {
+   "name": "fruit",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "the ripened reproductive body of a seed plant"
+  },
+  {
+   "name": "fudge",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "soft creamy candy"
+  },
+  {
+   "name": "fuse",
+   "sources": [
+    "things"
+   ],
+   "definition": "an electrical device that can interrupt the flow of electrical current when it is overloaded"
+  },
+  {
+   "name": "gag",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "restraint put into a person's mouth to prevent speaking or shouting"
+  },
+  {
+   "name": "garlic",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "aromatic bulb used as seasoning"
+  },
+  {
+   "name": "gasket",
+   "sources": [
+    "things"
+   ],
+   "definition": "seal consisting of a ring for packing pistons or sealing a pipe joint"
+  },
+  {
+   "name": "gauge",
+   "sources": [
+    "things"
+   ],
+   "definition": "a measuring instrument for measuring and indicating a quantity such as the thickness of wire or the amount of rain etc."
+  },
+  {
+   "name": "gelatin",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "an edible jelly made with gelatin and used as a dessert or salad base or a coating for foods"
+  },
+  {
+   "name": "gem",
+   "sources": [
+    "things"
+   ],
+   "definition": "a crystalline rock that can be cut and polished for jewelry"
+  },
+  {
+   "name": "gemstone",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a crystalline rock that can be cut and polished for jewelry"
+  },
+  {
+   "name": "ginger",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the root of the common ginger plant; used fresh as a seasoning"
+  },
+  {
+   "name": "gingerbread man",
+   "sources": [
+    "things"
+   ],
+   "definition": "gingerbread cut in the shape of a person"
+  },
+  {
+   "name": "glass",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a container for holding liquids while drinking"
+  },
+  {
+   "name": "goggles",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "tight-fitting spectacles worn to protect the eyes"
+  },
+  {
+   "name": "golf ball",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "grain",
+   "sources": [
+    "things"
+   ],
+   "definition": "dry seed-like fruit produced by the cereal grasses: e.g. wheat, barley, Indian corn"
+  },
+  {
+   "name": "grape",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "any of various juicy fruit with green or purple skins; grow in clusters"
+  },
+  {
+   "name": "green beans",
+   "sources": [
+    "things"
+   ],
+   "definition": "immature bean pod eaten as a vegetable"
+  },
+  {
+   "name": "grenade",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small explosive bomb thrown by hand or fired from a missile"
+  },
+  {
+   "name": "gum",
+   "sources": [
+    "things"
+   ],
+   "definition": "a preparation (usually made of sweetened chicle) for chewing"
+  },
+  {
+   "name": "gumball",
+   "sources": [
+    "things"
+   ],
+   "definition": "a ball of chewing gum with a coating of colored sugar"
+  },
+  {
+   "name": "gumdrop",
+   "sources": [
+    "things"
+   ],
+   "definition": "a jellied candy coated with sugar crystals"
+  },
+  {
+   "name": "hair curler",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a cylindrical tube around which the hair is wound to curl it"
+  },
+  {
+   "name": "hairbrush",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a brush used to groom a person's hair"
+  },
+  {
+   "name": "hairpin",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a double pronged pin used to hold women's hair in place"
+  },
+  {
+   "name": "handcuff",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "shackle that consists of a metal loop that can be locked around the wrist"
+  },
+  {
+   "name": "handle",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the appendage to an object that is designed to be held in order to use or move it"
+  },
+  {
+   "name": "harmonica",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "a small rectangular free-reed instrument having a row of free reeds set back in air holes and played by blowing into the desired hole"
+  },
+  {
+   "name": "headlamp",
+   "sources": [
+    "things"
+   ],
+   "definition": "a light source affixed to the head for outdoor activities at night or in dark conditions"
+  },
+  {
+   "name": "hearing aid",
+   "sources": [
+    "things"
+   ],
+   "definition": "an electronic device that amplifies sound and is worn to compensate for poor hearing"
+  },
+  {
+   "name": "highlighter",
+   "sources": [
+    "things"
+   ],
+   "definition": "a fluorescent marker used to mark important passages in a text"
+  },
+  {
+   "name": "hinge",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a joint that holds two parts together so that one can swing relative to the other"
+  },
+  {
+   "name": "hook",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a curved or bent implement for suspending or pulling something"
+  },
+  {
+   "name": "horizontal bar",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "hot dog",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "hotdog",
+   "sources": [
+    "things"
+   ],
+   "definition": "a frankfurter served hot on a bun"
+  },
+  {
+   "name": "human eye",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "ice cube",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small cube of artificial ice; used for cooling drinks"
+  },
+  {
+   "name": "ice-cream cone",
+   "sources": [
+    "things"
+   ],
+   "definition": "ice cream in a crisp conical wafer"
+  },
+  {
+   "name": "icepick",
+   "sources": [
+    "things"
+   ],
+   "definition": "pick consisting of a steel rod with a sharp point; used for breaking up blocks of ice"
+  },
+  {
+   "name": "icicle",
+   "sources": [
+    "things"
+   ],
+   "definition": "ice resembling a pendent spear, formed by the freezing of dripping water"
+  },
+  {
+   "name": "identity card",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a card certifying the identity of the bearer"
+  },
+  {
+   "name": "igniter",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a substance or device used to start a fire"
+  },
+  {
+   "name": "inhaler",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a dispenser that produces a chemical vapor to be inhaled through mouth or nose"
+  },
+  {
+   "name": "inkpad",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "absorbent material saturated with ink used to transfer ink evenly to a rubber stamp"
+  },
+  {
+   "name": "inkwell",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small well holding writing ink into which a pen can be dipped"
+  },
+  {
+   "name": "ipod",
+   "sources": [
+    "lvis",
+    "open_images"
+   ],
+   "definition": "a pocket-sized device used to play music files"
+  },
+  {
+   "name": "jalapeno",
+   "sources": [
+    "things"
+   ],
+   "definition": "hot green or red pepper of southwestern United States and Mexico"
+  },
+  {
+   "name": "javelin",
+   "sources": [
+    "things"
+   ],
+   "definition": "a spear thrown as a weapon or in competitive field events"
+  },
+  {
+   "name": "jelly bean",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "sugar-glazed jellied candy"
+  },
+  {
+   "name": "jewel",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a precious or semiprecious stone incorporated into a piece of jewelry"
+  },
+  {
+   "name": "jewelry",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "an adornment (as a bracelet or ring or necklace) made of precious metals and set with gems (or imitation gems)"
+  },
+  {
+   "name": "kaleidoscope",
+   "sources": [
+    "things"
+   ],
+   "definition": "an optical toy in a tube; it produces symmetrical patterns as bits of colored glass are reflected by mirrors"
+  },
+  {
+   "name": "kazoo",
+   "sources": [
+    "things"
+   ],
+   "definition": "a toy wind instrument that has a membrane that makes a sound when you hum into the mouthpiece"
+  },
+  {
+   "name": "kebab",
+   "sources": [
+    "things"
+   ],
+   "definition": "cubes of meat marinated and cooked on a skewer usually with vegetables"
+  },
+  {
+   "name": "key",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "metal instrument used to unlock a lock"
+  },
+  {
+   "name": "keycard",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a plastic card used to gain access typically to a door"
+  },
+  {
+   "name": "kitchen knife",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "kitchen utensil",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "kiwi",
+   "sources": [
+    "things"
+   ],
+   "definition": "fuzzy brown egg-shaped fruit with slightly tart green flesh"
+  },
+  {
+   "name": "kiwi fruit",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "fuzzy brown egg-shaped fruit with slightly tart green flesh"
+  },
+  {
+   "name": "knife",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "tool with a blade and point used as a cutting instrument"
+  },
+  {
+   "name": "knitting needle",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "needle consisting of a slender rod with pointed ends; usually used in pairs"
+  },
+  {
+   "name": "lamb chop",
+   "sources": [
+    "things"
+   ],
+   "definition": "chop cut from a lamb"
+  },
+  {
+   "name": "lamb-chop",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "chop cut from a lamb"
+  },
+  {
+   "name": "laser pointer",
+   "sources": [
+    "things"
+   ],
+   "definition": "a pen-shaped pointing device that contains a small diode laser that emits an intense beam of light, used to direct attention during presentations"
+  },
+  {
+   "name": "latch",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a bar that can be lowered or slid into a groove to fasten a door or gate"
+  },
+  {
+   "name": "leaf",
+   "sources": [
+    "things"
+   ],
+   "definition": "the main organ of photosynthesis and transpiration in higher plants"
+  },
+  {
+   "name": "leek",
+   "sources": [
+    "things"
+   ],
+   "definition": "plant having a large slender white bulb and flat overlapping dark green leaves; used in cooking; believed derived from the wild Allium ampeloprasum"
+  },
+  {
+   "name": "legume",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "the fruit or seed of bean or pea plants"
+  },
+  {
+   "name": "lemon",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "yellow oval fruit with juicy acidic flesh"
+  },
+  {
+   "name": "lens",
+   "sources": [
+    "things"
+   ],
+   "definition": "a transparent optical device used to converge or diverge transmitted light and to form images"
+  },
+  {
+   "name": "letter opener",
+   "sources": [
+    "things"
+   ],
+   "definition": "dull knife used to cut open the envelopes in which letters are mailed or to slit uncut pages of books"
+  },
+  {
+   "name": "licorice",
+   "sources": [
+    "things"
+   ],
+   "definition": "a black candy flavored with the dried root of the licorice plant"
+  },
+  {
+   "name": "light bulb",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "lightbulb",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "lightblub/source of light"
+  },
+  {
+   "name": "lighter",
+   "sources": [
+    "things"
+   ],
+   "definition": "a device for lighting or igniting fuel or charges or fires"
+  },
+  {
+   "name": "lime",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the green acidic fruit of any of various lime trees"
+  },
+  {
+   "name": "lipstick",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "makeup that is used to color the lips"
+  },
+  {
+   "name": "locket",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small ornamental case; usually contains a picture or a lock of hair and is worn on a necklace"
+  },
+  {
+   "name": "lollipop",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "hard candy on a stick"
+  },
+  {
+   "name": "macadamia",
+   "sources": [
+    "things"
+   ],
+   "definition": "nutlike seed with sweet and crisp white meat"
+  },
+  {
+   "name": "macaroni",
+   "sources": [
+    "things"
+   ],
+   "definition": "pasta in the form of slender tubes"
+  },
+  {
+   "name": "machete",
+   "sources": [
+    "things"
+   ],
+   "definition": "a large heavy knife used in Central and South America as a weapon or for cutting vegetation"
+  },
+  {
+   "name": "magnet",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a device that attracts iron and produces a magnetic field"
+  },
+  {
+   "name": "magnifier",
+   "sources": [
+    "things"
+   ],
+   "definition": "a scientific instrument that magnifies an image"
+  },
+  {
+   "name": "magnifying glass",
+   "sources": [
+    "things"
+   ],
+   "definition": "light microscope consisting of a single convex lens that is used to produce an enlarged image"
+  },
+  {
+   "name": "mandarin orange",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a somewhat flat reddish-orange loose skinned citrus of China"
+  },
+  {
+   "name": "marble",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small ball of glass that is used in various games"
+  },
+  {
+   "name": "marker",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a writing implement for making a mark"
+  },
+  {
+   "name": "marshmallow",
+   "sources": [
+    "things"
+   ],
+   "definition": "spongy confection made of gelatin and sugar and corn syrup and dusted with powdered sugar"
+  },
+  {
+   "name": "match",
+   "sources": [
+    "things"
+   ],
+   "definition": "lighter consisting of a thin piece of wood or cardboard tipped with combustible chemical; ignites with friction"
+  },
+  {
+   "name": "matchbox",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a box for holding matches"
+  },
+  {
+   "name": "measuring stick",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "measuring instrument having a sequence of marks at regular intervals"
+  },
+  {
+   "name": "meatball",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "ground meat formed into a ball and fried or simmered in broth"
+  },
+  {
+   "name": "medal",
+   "sources": [
+    "things"
+   ],
+   "definition": "an award for winning a championship or commemorating some other event"
+  },
+  {
+   "name": "medicine",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "something that treats or prevents or alleviates the symptoms of disease"
+  },
+  {
+   "name": "memory stick",
+   "sources": [
+    "things"
+   ],
+   "definition": "electronic flash memory data storage devices used for storing data, typically in portable devices"
+  },
+  {
+   "name": "microphone",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "device for converting sound waves into electrical energy"
+  },
+  {
+   "name": "mint candy",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a candy that is flavored with a mint oil"
+  },
+  {
+   "name": "mobile phone",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "mouse",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a computer input device that controls an on-screen pointer (does not include trackpads / touchpads)"
+  },
+  {
+   "name": "mousetrap",
+   "sources": [
+    "things"
+   ],
+   "definition": "a trap for catching mice"
+  },
+  {
+   "name": "mouthpiece",
+   "sources": [
+    "things"
+   ],
+   "definition": "(especially boxing) equipment that protects an athlete's mouth"
+  },
+  {
+   "name": "muffin",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a sweet quick bread baked in a cup-shaped pan"
+  },
+  {
+   "name": "mulberry",
+   "sources": [
+    "things"
+   ],
+   "definition": "sweet usually dark purple blackberry-like fruit of any of several mulberry trees of the genus Morus"
+  },
+  {
+   "name": "mushroom",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a common mushroom"
+  },
+  {
+   "name": "nacho",
+   "sources": [
+    "things"
+   ],
+   "definition": "a tortilla chip topped with cheese and chili-pepper and broiled"
+  },
+  {
+   "name": "nail",
+   "sources": [
+    "things"
+   ],
+   "definition": "a thin pointed piece of metal that is hammered into materials as a fastener"
+  },
+  {
+   "name": "nail (construction)",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "nail clippers",
+   "sources": [
+    "things"
+   ],
+   "definition": "a hand tool used to trim fingernails, toenails and hangnails"
+  },
+  {
+   "name": "nail file",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small flat file for shaping the nails"
+  },
+  {
+   "name": "nailfile",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a small flat file for shaping the nails"
+  },
+  {
+   "name": "napkin ring",
+   "sources": [
+    "things"
+   ],
+   "definition": "a circular band used to hold a particular person's napkin"
+  },
+  {
+   "name": "needle",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a sharp pointed implement (usually metal)"
+  },
+  {
+   "name": "noisemaker",
+   "sources": [
+    "things"
+   ],
+   "definition": "a device (such as a clapper or bell or horn) used to make a loud noise at a celebration"
+  },
+  {
+   "name": "nut",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a small metal block (usually square or hexagonal) with internal screw thread to be fitted onto a bolt"
+  },
+  {
+   "name": "nutcracker",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a hand tool used to crack nuts open"
+  },
+  {
+   "name": "oboe",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "odometer",
+   "sources": [
+    "things"
+   ],
+   "definition": "a meter that shows mileage traversed"
+  },
+  {
+   "name": "okra",
+   "sources": [
+    "things"
+   ],
+   "definition": "long green edible beaked pods of the okra plant"
+  },
+  {
+   "name": "olive",
+   "sources": [
+    "things"
+   ],
+   "definition": "small ovoid fruit of the European olive tree; important food and source of oil"
+  },
+  {
+   "name": "onion",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the bulb of an onion plant"
+  },
+  {
+   "name": "orange rind",
+   "sources": [
+    "things"
+   ],
+   "definition": "the rind of an orange"
+  },
+  {
+   "name": "pacifier",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "device used for an infant to suck or bite on"
+  },
+  {
+   "name": "packet",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a small package or bundle"
+  },
+  {
+   "name": "padlock",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a detachable, portable lock"
+  },
+  {
+   "name": "paintbrush",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a brush used as an applicator to apply paint"
+  },
+  {
+   "name": "paperclip",
+   "sources": [
+    "things"
+   ],
+   "definition": "a wire or plastic clip for holding sheets of paper together"
+  },
+  {
+   "name": "paperweight",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a weight used to hold down a stack of papers"
+  },
+  {
+   "name": "pasta",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "shaped and dried dough made from flour and water and sometimes egg"
+  },
+  {
+   "name": "pastry",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "any of various baked foods made of dough or batter"
+  },
+  {
+   "name": "pea",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "seed of a pea plant used for food"
+  },
+  {
+   "name": "peach",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "downy juicy fruit with sweet yellowish or whitish flesh"
+  },
+  {
+   "name": "peanut",
+   "sources": [
+    "things"
+   ],
+   "definition": "underground pod of the peanut vine"
+  },
+  {
+   "name": "pear",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "sweet juicy gritty-textured fruit available in many varieties"
+  },
+  {
+   "name": "pearl",
+   "sources": [
+    "things"
+   ],
+   "definition": "a smooth lustrous round structure inside the shell of a clam or oyster; much valued as a jewel"
+  },
+  {
+   "name": "pecan",
+   "sources": [
+    "things"
+   ],
+   "definition": "smooth brown oval nut of south central United States"
+  },
+  {
+   "name": "pedal",
+   "sources": [
+    "things"
+   ],
+   "definition": "a lever that is operated with the foot"
+  },
+  {
+   "name": "pedometer",
+   "sources": [
+    "things"
+   ],
+   "definition": "measuring instrument for recording the number of steps taken in walking"
+  },
+  {
+   "name": "peeler",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a device for peeling vegetables or fruits"
+  },
+  {
+   "name": "peg",
+   "sources": [
+    "things"
+   ],
+   "definition": "a wooden pin pushed or driven into a surface"
+  },
+  {
+   "name": "pen",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a writing implement with a point from which ink flows"
+  },
+  {
+   "name": "pencil",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a thin cylindrical pointed writing implement made of wood and graphite"
+  },
+  {
+   "name": "pendulum",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "an apparatus consisting of an object mounted so that it swings freely under the influence of gravity"
+  },
+  {
+   "name": "penholder",
+   "sources": [
+    "things"
+   ],
+   "definition": "a holder or handle for a pen point"
+  },
+  {
+   "name": "penlight",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small flashlight resembling a fountain pen"
+  },
+  {
+   "name": "penny",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a coin worth one-hundredth of the value of the basic unit"
+  },
+  {
+   "name": "pepper mill",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a mill for grinding pepper"
+  },
+  {
+   "name": "peppermint",
+   "sources": [
+    "things"
+   ],
+   "definition": "a candy flavored with peppermint oil"
+  },
+  {
+   "name": "pepperoni",
+   "sources": [
+    "things"
+   ],
+   "definition": "a pork and beef sausage (or a thin slice of this sausage)"
+  },
+  {
+   "name": "persimmon",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "orange fruit resembling a plum; edible when fully ripe"
+  },
+  {
+   "name": "petal",
+   "sources": [
+    "things"
+   ],
+   "definition": "part of the perianth that is usually brightly colored"
+  },
+  {
+   "name": "phone",
+   "sources": [
+    "things"
+   ],
+   "definition": "electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds"
+  },
+  {
+   "name": "pickle",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "vegetables (especially cucumbers) preserved in brine or vinegar"
+  },
+  {
+   "name": "pill",
+   "sources": [
+    "things"
+   ],
+   "definition": "a dose of medicine in the form of a small pellet"
+  },
+  {
+   "name": "pillbox",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small case for holding pills"
+  },
+  {
+   "name": "pin",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a small slender (often pointed) piece of wood or metal used to support or fasten or attach things"
+  },
+  {
+   "name": "pincushion",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small stiff cushion into which pins are stuck ready for use"
+  },
+  {
+   "name": "pine needle",
+   "sources": [
+    "things"
+   ],
+   "definition": "the leaf of a conifer"
+  },
+  {
+   "name": "pinecone",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the seed-producing cone of a pine tree"
+  },
+  {
+   "name": "ping-pong ball",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "light hollow ball used in playing table tennis"
+  },
+  {
+   "name": "pipe",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a long tube made of metal or plastic that is used to carry water or oil or gas etc."
+  },
+  {
+   "name": "pipe bowl",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a small round container that is open at the top for holding tobacco"
+  },
+  {
+   "name": "pistachio",
+   "sources": [
+    "things"
+   ],
+   "definition": "nut of Mediterranean trees having an edible green kernel"
+  },
+  {
+   "name": "playing card",
+   "sources": [
+    "things"
+   ],
+   "definition": "one of a pack of cards that are used to play card games"
+  },
+  {
+   "name": "pliers",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a gripping hand tool with two hinged arms and (usually) serrated jaws"
+  },
+  {
+   "name": "plug",
+   "sources": [
+    "things"
+   ],
+   "definition": "an electrical device with two or three pins that is inserted in a socket to make an electrical connection"
+  },
+  {
+   "name": "plum",
+   "sources": [
+    "things"
+   ],
+   "definition": "any of numerous varieties of small to medium-sized round or oval fruit having a smooth skin and a single pit"
+  },
+  {
+   "name": "pocket watch",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a watch that is carried in a small watch pocket"
+  },
+  {
+   "name": "pocketknife",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a knife with a blade that folds into the handle; suitable for carrying in the pocket"
+  },
+  {
+   "name": "poker",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "fire iron consisting of a metal rod with a handle; used to stir a fire"
+  },
+  {
+   "name": "poker chip",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a small disk-shaped counter used to represent money when gambling"
+  },
+  {
+   "name": "pole",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a long (usually round) rod of wood or metal or plastic"
+  },
+  {
+   "name": "pom-pom",
+   "sources": [
+    "things"
+   ],
+   "definition": "decoration consisting of a ball of tufted wool or silk; usually worn on a hat"
+  },
+  {
+   "name": "popsicle",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "ice cream or water ice on a small wooden stick"
+  },
+  {
+   "name": "potato",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "an edible tuber native to South America"
+  },
+  {
+   "name": "power plugs and sockets",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "pretzel",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "glazed and salted cracker typically in the shape of a loose knot"
+  },
+  {
+   "name": "prism",
+   "sources": [
+    "things"
+   ],
+   "definition": "optical device having a triangular shape and made of glass or quartz; used to deviate a beam or invert an image"
+  },
+  {
+   "name": "projectile",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a weapon that is forcibly thrown or projected at a targets"
+  },
+  {
+   "name": "prune",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "dried plum"
+  },
+  {
+   "name": "puncher",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a tool for making holes or indentations"
+  },
+  {
+   "name": "quill",
+   "sources": [
+    "things"
+   ],
+   "definition": "pen made from a bird's feather"
+  },
+  {
+   "name": "radish",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "pungent edible root of any of various cultivated radish plants"
+  },
+  {
+   "name": "raisin",
+   "sources": [
+    "things"
+   ],
+   "definition": "dried grape"
+  },
+  {
+   "name": "raspberry",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "red or black edible aggregate berries usually smaller than the related blackberries"
+  },
+  {
+   "name": "ratchet",
+   "sources": [
+    "things"
+   ],
+   "definition": "mechanical device consisting of a toothed wheel or rack engaged with a pawl that permits it to move in only one direction"
+  },
+  {
+   "name": "ratchet (device)",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "rattle",
+   "sources": [
+    "things"
+   ],
+   "definition": "a baby's toy that makes percussive noises when shaken"
+  },
+  {
+   "name": "ravioli",
+   "sources": [
+    "things"
+   ],
+   "definition": "small circular or square cases of dough with savory fillings"
+  },
+  {
+   "name": "razor",
+   "sources": [
+    "things"
+   ],
+   "definition": "edge tool used in shaving"
+  },
+  {
+   "name": "razor blade",
+   "sources": [
+    "things"
+   ],
+   "definition": "a blade that has very sharp edge"
+  },
+  {
+   "name": "razorblade",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a blade that has very sharp edge"
+  },
+  {
+   "name": "reamer",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a squeezer with a conical ridged center that is used for squeezing juice from citrus fruit"
+  },
+  {
+   "name": "receipt",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "an acknowledgment (usually tangible) that payment has been made"
+  },
+  {
+   "name": "recorder",
+   "sources": [
+    "things"
+   ],
+   "definition": "a tubular wind instrument with 8 finger holes and a fipple mouthpiece"
+  },
+  {
+   "name": "reflector",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "device that reflects light, radiation, etc."
+  },
+  {
+   "name": "remote control",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a device that can be used to control a machine or apparatus from a distance"
+  },
+  {
+   "name": "retainer",
+   "sources": [
+    "things"
+   ],
+   "definition": "a dental appliance that holds teeth (or a prosthesis) in position after orthodontic treatment"
+  },
+  {
+   "name": "rhubarb",
+   "sources": [
+    "things"
+   ],
+   "definition": "long pinkish sour leafstalks usually eaten cooked and sweetened"
+  },
+  {
+   "name": "ring",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "jewelry consisting of a circlet of precious metal (often set with jewels) worn on the finger"
+  },
+  {
+   "name": "roll",
+   "sources": [
+    "things"
+   ],
+   "definition": "small rounded bread either plain or sweet"
+  },
+  {
+   "name": "roller",
+   "sources": [
+    "things"
+   ],
+   "definition": "a cylinder that revolves"
+  },
+  {
+   "name": "rolling pin",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "utensil consisting of a cylinder (usually of wood) with a handle at each end; used to roll out dough"
+  },
+  {
+   "name": "root",
+   "sources": [
+    "things"
+   ],
+   "definition": "(botany) the usually underground organ that lacks buds or leaves or nodes; absorbs water and mineral salts; usually it anchors the plant to the ground"
+  },
+  {
+   "name": "ruby",
+   "sources": [
+    "things"
+   ],
+   "definition": "a transparent piece of ruby that has been cut and polished and is valued as a precious gem"
+  },
+  {
+   "name": "ruler",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "measuring stick consisting of a strip of wood or metal or plastic with a straight edge that is used for drawing straight lines and measuring lengths"
+  },
+  {
+   "name": "safety pin",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a pin in the form of a clasp; has a guard so the point of the pin will not stick the user"
+  },
+  {
+   "name": "salami",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "highly seasoned fatty sausage of pork and beef usually dried"
+  },
+  {
+   "name": "saltshaker",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a shaker with a perforated top for sprinkling salt"
+  },
+  {
+   "name": "sardine",
+   "sources": [
+    "things"
+   ],
+   "definition": "small fatty fish usually canned"
+  },
+  {
+   "name": "sausage",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "highly seasoned minced meat stuffed in casings"
+  },
+  {
+   "name": "scallion",
+   "sources": [
+    "things"
+   ],
+   "definition": "a young onion before the bulb has enlarged; eaten in salads"
+  },
+  {
+   "name": "scallop",
+   "sources": [
+    "things"
+   ],
+   "definition": "edible muscle of mollusks having fan-shaped shells; served broiled or poached or in salads or cream sauces"
+  },
+  {
+   "name": "scalpel",
+   "sources": [
+    "things"
+   ],
+   "definition": "a thin straight surgical knife used in dissection and surgery"
+  },
+  {
+   "name": "scissors",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a tool having two crossed pivoting blades with looped handles"
+  },
+  {
+   "name": "scone",
+   "sources": [
+    "things"
+   ],
+   "definition": "small biscuit (rich with cream and eggs) cut into diamonds or sticks and baked in an oven or (especially originally) on a griddle"
+  },
+  {
+   "name": "scraper",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "any of various hand tools for scraping"
+  },
+  {
+   "name": "screw",
+   "sources": [
+    "things"
+   ],
+   "definition": "a fastener with a tapered threaded shank and a slotted head"
+  },
+  {
+   "name": "screwdriver",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a hand tool for driving screws; has a tip that fits into the head of a screw"
+  },
+  {
+   "name": "scrubbing brush",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a brush with short stiff bristles for heavy cleaning"
+  },
+  {
+   "name": "seashell",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "the shell of a marine organism"
+  },
+  {
+   "name": "seed",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small hard fruit"
+  },
+  {
+   "name": "sequin",
+   "sources": [
+    "things"
+   ],
+   "definition": "adornment consisting of a small piece of shiny material used to decorate clothing"
+  },
+  {
+   "name": "shaker",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a container in which something can be shaken"
+  },
+  {
+   "name": "sharpener",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "any implement that is used to make something (an edge or a point) sharper"
+  },
+  {
+   "name": "sharpie",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a pen with indelible ink that will write on any surface"
+  },
+  {
+   "name": "shaver",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a razor powered by an electric motor"
+  },
+  {
+   "name": "sheath",
+   "sources": [
+    "things"
+   ],
+   "definition": "a protective covering (as for a knife or sword)"
+  },
+  {
+   "name": "shoehorn",
+   "sources": [
+    "things"
+   ],
+   "definition": "a device used for easing the foot into a shoe"
+  },
+  {
+   "name": "shortbread",
+   "sources": [
+    "things"
+   ],
+   "definition": "very rich thick butter cookie"
+  },
+  {
+   "name": "shot glass",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a small glass adequate to hold a single swallow of whiskey"
+  },
+  {
+   "name": "sim card",
+   "sources": [
+    "things"
+   ],
+   "definition": "a smart card inside a mobile phone, carrying an identification number unique to the owner, storing personal data, and preventing operation if removed"
+  },
+  {
+   "name": "skewer",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a long pin for holding meat in position while it is being roasted"
+  },
+  {
+   "name": "ski pole",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a pole with metal points used as an aid in skiing"
+  },
+  {
+   "name": "soap",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a cleansing agent made from the salts of vegetable or animal fats"
+  },
+  {
+   "name": "soldering iron",
+   "sources": [
+    "things"
+   ],
+   "definition": "a hand tool with a heatable tip; used to melt and apply solder"
+  },
+  {
+   "name": "soupspoon",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a spoon with a rounded bowl for eating soup"
+  },
+  {
+   "name": "spam",
+   "sources": [
+    "things"
+   ],
+   "definition": "a canned meat made largely from pork"
+  },
+  {
+   "name": "spark plug",
+   "sources": [
+    "things"
+   ],
+   "definition": "electrical device that fits into the cylinder head of an internal-combustion engine and ignites the gas by means of an electric spark"
+  },
+  {
+   "name": "sparkler",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a firework that burns slowly and throws out a shower of sparks"
+  },
+  {
+   "name": "spatula",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a hand tool with a thin flexible blade used to mix or spread soft substances"
+  },
+  {
+   "name": "spear",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a long pointed rod used as a tool or weapon"
+  },
+  {
+   "name": "splinter",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small thin sharp bit or wood or glass or metal"
+  },
+  {
+   "name": "sponge",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a porous mass usable to absorb water typically used for cleaning"
+  },
+  {
+   "name": "spool",
+   "sources": [
+    "things"
+   ],
+   "definition": "a winder around which thread or tape or film or other flexible materials can be wound"
+  },
+  {
+   "name": "spoon",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a piece of cutlery with a shallow bowl-shaped container and a handle"
+  },
+  {
+   "name": "spring roll",
+   "sources": [
+    "things"
+   ],
+   "definition": "an Asian snack consisting of rice paper filled with minced vegetables and usually meat, rolled into a cylinder and fried"
+  },
+  {
+   "name": "spur",
+   "sources": [
+    "things"
+   ],
+   "definition": "a sharp prod fixed to a rider's heel and used to urge a horse onward"
+  },
+  {
+   "name": "stake",
+   "sources": [
+    "things"
+   ],
+   "definition": "a strong wooden or metal post with a point at one end so it can be driven into the ground"
+  },
+  {
+   "name": "stamp",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small adhesive token stuck on a letter or package to indicate that that postal fees have been paid"
+  },
+  {
+   "name": "staple",
+   "sources": [
+    "things"
+   ],
+   "definition": "paper fastener consisting of a short length of U-shaped wire that can fasten papers together"
+  },
+  {
+   "name": "stapler",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a machine that inserts staples into sheets of paper in order to fasten them together"
+  },
+  {
+   "name": "star fruit",
+   "sources": [
+    "things"
+   ],
+   "definition": "deeply ridged yellow-brown tropical fruit; used raw as a vegetable or in salad or when fully ripe as a dessert"
+  },
+  {
+   "name": "steak knife",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a sharp table knife used in eating steak"
+  },
+  {
+   "name": "stem",
+   "sources": [
+    "things"
+   ],
+   "definition": "a slender or elongated structure that supports a plant or fungus or a plant part or plant organ"
+  },
+  {
+   "name": "stick",
+   "sources": [
+    "things"
+   ],
+   "definition": "an implement consisting of a length of wood"
+  },
+  {
+   "name": "sticker",
+   "sources": [
+    "things"
+   ],
+   "definition": "an adhesive label"
+  },
+  {
+   "name": "stirrer",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "an implement used for stirring"
+  },
+  {
+   "name": "stopwatch",
+   "sources": [
+    "things"
+   ],
+   "definition": "a timepiece that can be started or stopped for exact timing (as of a race)"
+  },
+  {
+   "name": "straw",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a thin paper or plastic tube used to suck liquids into the mouth"
+  },
+  {
+   "name": "strawberry",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "sweet fleshy red fruit"
+  },
+  {
+   "name": "string cheese",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "cheese formed in long strings twisted together"
+  },
+  {
+   "name": "stylus",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a pointed tool for writing or drawing or engraving, including pens"
+  },
+  {
+   "name": "sugar cube",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small cube of compacted sugar used especially for sweetening hot drinks"
+  },
+  {
+   "name": "sugarcane",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "juicy canes whose sap is a source of molasses and commercial sugar; fresh canes are sometimes chewed for the juice"
+  },
+  {
+   "name": "sushi",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "rice (with raw fish) wrapped in seaweed"
+  },
+  {
+   "name": "swab",
+   "sources": [
+    "things"
+   ],
+   "definition": "implement consisting of a small piece of cotton that is used to apply medication or cleanse a wound or obtain a specimen of a secretion"
+  },
+  {
+   "name": "sweet potato",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "the edible tuberous root of the sweet potato vine"
+  },
+  {
+   "name": "switch",
+   "sources": [
+    "things"
+   ],
+   "definition": "control consisting of a mechanical or electrical or electronic device for making or breaking or changing the connections in a circuit"
+  },
+  {
+   "name": "swizzle stick",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small stick used to stir mixed drinks"
+  },
+  {
+   "name": "syringe",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a medical instrument used to inject or withdraw fluids"
+  },
+  {
+   "name": "tab",
+   "sources": [
+    "things"
+   ],
+   "definition": "a short strip of material attached to or projecting from something in order to facilitate opening or identifying or handling it"
+  },
+  {
+   "name": "tachometer",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "measuring instrument for indicating speed of rotation"
+  },
+  {
+   "name": "tack",
+   "sources": [
+    "things"
+   ],
+   "definition": "a short nail with a sharp point and a large head"
+  },
+  {
+   "name": "taco",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a small tortilla cupped around a filling"
+  },
+  {
+   "name": "taffy",
+   "sources": [
+    "things"
+   ],
+   "definition": "chewy candy of sugar or syrup boiled until thick and pulled until glossy"
+  },
+  {
+   "name": "tag",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a label associated with something for the purpose of identification or information"
+  },
+  {
+   "name": "tamale",
+   "sources": [
+    "things"
+   ],
+   "definition": "corn and cornmeal dough stuffed with a meat mixture then wrapped in corn husks and steamed"
+  },
+  {
+   "name": "tape measure",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "measuring instrument consisting of a narrow strip (cloth or metal) marked in inches or centimeters and used for measuring lengths"
+  },
+  {
+   "name": "tee",
+   "sources": [
+    "things"
+   ],
+   "definition": "a short peg put into the ground to hold a golf ball off the ground"
+  },
+  {
+   "name": "telephone",
+   "sources": [
+    "lvis",
+    "open_images"
+   ],
+   "definition": "electronic device for communicating by voice over long distances (includes wired and wireless/cell phones)"
+  },
+  {
+   "name": "tennis ball",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "ball about the size of a fist used in playing tennis"
+  },
+  {
+   "name": "test tube",
+   "sources": [
+    "things"
+   ],
+   "definition": "glass tube closed at one end"
+  },
+  {
+   "name": "thermometer",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "measuring instrument for measuring temperature"
+  },
+  {
+   "name": "thimble",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a small metal cap to protect the finger while sewing; can be used as a small container"
+  },
+  {
+   "name": "thorn",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small sharp-pointed tip resembling a spike on a stem or leaf"
+  },
+  {
+   "name": "thumbtack",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a tack for attaching papers to a bulletin board or drawing board"
+  },
+  {
+   "name": "timer",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a timepiece that measures a time interval and signals its end"
+  },
+  {
+   "name": "tin can",
+   "sources": [
+    "open_images"
+   ],
+   "definition": ""
+  },
+  {
+   "name": "tiramisu",
+   "sources": [
+    "things"
+   ],
+   "definition": "an Italian dessert consisting of layers of sponge cake soaked with coffee and brandy or liqueur layered with mascarpone cheese and topped with grated chocolate"
+  },
+  {
+   "name": "tobacco pipe",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a tube with a small bowl at one end; used for smoking tobacco"
+  },
+  {
+   "name": "tomato",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "mildly acid red or yellow pulpy fruit eaten as a vegetable"
+  },
+  {
+   "name": "tongs",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "any of various devices for taking hold of objects; usually have two hinged legs with handles above and pointed hooks below"
+  },
+  {
+   "name": "tooth",
+   "sources": [
+    "things"
+   ],
+   "definition": "hard bonelike structures in the jaws of vertebrates; used for biting and chewing or for attack and defense"
+  },
+  {
+   "name": "toothbrush",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "small brush; has long handle; used to clean teeth"
+  },
+  {
+   "name": "toothpick",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "pick consisting of a small strip of wood or plastic; used to pick food from between the teeth"
+  },
+  {
+   "name": "torch",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "a light usually carried in the hand; consists of some flammable substance"
+  },
+  {
+   "name": "tortellini",
+   "sources": [
+    "things"
+   ],
+   "definition": "small ring-shaped stuffed pasta"
+  },
+  {
+   "name": "trigger",
+   "sources": [
+    "things"
+   ],
+   "definition": "lever that activates the firing mechanism of a gun"
+  },
+  {
+   "name": "truffle",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "creamy chocolate candy"
+  },
+  {
+   "name": "tuning fork",
+   "sources": [
+    "things"
+   ],
+   "definition": "a metal implement with two prongs that gives a fixed tone when struck; used to tune musical instruments"
+  },
+  {
+   "name": "tweezers",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small instrument like a pair of pincers for plucking out hairs and picking up small objects"
+  },
+  {
+   "name": "twig",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small branch or division of a branch (especially a terminal division); usually applied to branches of the current or preceding year"
+  },
+  {
+   "name": "valve",
+   "sources": [
+    "things"
+   ],
+   "definition": "control consisting of a mechanical device for controlling the flow of a fluid"
+  },
+  {
+   "name": "vegetable",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "edible seeds or roots or stems or leaves or bulbs or tubers or nonsweet fruits of any of numerous herbaceous plant"
+  },
+  {
+   "name": "vial",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small bottle that contains a drug (especially a sealed sterile container for injection by needle)"
+  },
+  {
+   "name": "viewfinder",
+   "sources": [
+    "things"
+   ],
+   "definition": "optical device that helps a user to find the target of interest"
+  },
+  {
+   "name": "wafer",
+   "sources": [
+    "things"
+   ],
+   "definition": "a small thin crisp cake or cookie"
+  },
+  {
+   "name": "walnut",
+   "sources": [
+    "things"
+   ],
+   "definition": "nut of any of various walnut trees having a wrinkled two-lobed seed with a hard shell"
+  },
+  {
+   "name": "wand",
+   "sources": [
+    "things"
+   ],
+   "definition": "a rod used by a magician or water diviner"
+  },
+  {
+   "name": "watch",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a small, portable timepiece"
+  },
+  {
+   "name": "water bottle",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a bottle for holding water"
+  },
+  {
+   "name": "webcam",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a digital camera designed to take digital photographs and transmit them over the internet"
+  },
+  {
+   "name": "wedding ring",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a ring given to the bride and/or groom at the wedding"
+  },
+  {
+   "name": "wedge",
+   "sources": [
+    "things"
+   ],
+   "definition": "something solid that is usable as an inclined plane (shaped like a V) that can be pushed between two things to separate them"
+  },
+  {
+   "name": "whisk",
+   "sources": [
+    "things",
+    "open_images"
+   ],
+   "definition": "a mixer incorporating a coil of wires; used for whipping eggs or cream"
+  },
+  {
+   "name": "whistle",
+   "sources": [
+    "lvis",
+    "things"
+   ],
+   "definition": "a small wind instrument that produces a whistling sound by blowing into it"
+  },
+  {
+   "name": "wire",
+   "sources": [
+    "things"
+   ],
+   "definition": "ligament made of metal and used to fasten things or make cages or fences etc"
+  },
+  {
+   "name": "wire cutters",
+   "sources": [
+    "things"
+   ],
+   "definition": "an edge tool used in cutting wire"
+  },
+  {
+   "name": "wooden spoon",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a spoon made of wood"
+  },
+  {
+   "name": "wrap",
+   "sources": [
+    "things"
+   ],
+   "definition": "a sandwich in which the filling is rolled up in a soft tortilla"
+  },
+  {
+   "name": "wrench",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "a hand tool that is used to hold or twist a nut or bolt"
+  },
+  {
+   "name": "wristlet",
+   "sources": [
+    "lvis"
+   ],
+   "definition": "a band or bracelet worn around the wrist"
+  },
+  {
+   "name": "yo-yo",
+   "sources": [
+    "things"
+   ],
+   "definition": "a toy consisting of a spool that is reeled up and down on a string by motions of the hand"
+  },
+  {
+   "name": "zucchini",
+   "sources": [
+    "lvis",
+    "things",
+    "open_images"
+   ],
+   "definition": "small cucumber-shaped vegetable marrow; typically dark green"
+  }
+ ]
+}

@@ -1,0 +1,1726 @@
+{
+ "note": "Report only. Saved greedy answers; real checker, stages 1 to 3, size tolerance 0; no reference size is used to build any version.",
+ "configs": {
+  "C": {
+   "main": "v3u",
+   "voters": [
+    "fewshot",
+    "v3u",
+    "v6b"
+   ],
+   "hosts": [
+    "v3u",
+    "v6b",
+    "fewshot"
+   ]
+  },
+  "v8 s0 self-vote": {
+   "main": "v8 s0 teacher view",
+   "voters": [
+    "fewshot",
+    "v8 s0 teacher view",
+    "v8 s0 self view"
+   ],
+   "hosts": [
+    "v8 s0 teacher view",
+    "v8 s0 self view",
+    "fewshot"
+   ]
+  },
+  "v8 s1 self-vote": {
+   "main": "v8 s1 teacher view",
+   "voters": [
+    "fewshot",
+    "v8 s1 teacher view",
+    "v8 s1 self view"
+   ],
+   "hosts": [
+    "v8 s1 teacher view",
+    "v8 s1 self view",
+    "fewshot"
+   ]
+  },
+  "C, thinking voter where finished": {
+   "main": "v3u",
+   "voters": [
+    "few-shot thinking where finished",
+    "v3u",
+    "v6b"
+   ],
+   "hosts": [
+    "v3u",
+    "v6b",
+    "few-shot thinking where finished"
+   ]
+  }
+ },
+ "versions": {
+  "v6b": {
+   "dev": {
+    "all": {
+     "passed": 134,
+     "of": 182,
+     "percent": 73.6,
+     "interval95": [
+      66.8,
+      79.5
+     ]
+    },
+    "seen_object": {
+     "passed": 34,
+     "of": 40,
+     "percent": 85.0,
+     "interval95": [
+      70.9,
+      92.9
+     ]
+    },
+    "unseen_object": {
+     "passed": 59,
+     "of": 82,
+     "percent": 72.0,
+     "interval95": [
+      61.4,
+      80.5
+     ]
+    },
+    "unseen_pair": {
+     "passed": 41,
+     "of": 60,
+     "percent": 68.3,
+     "interval95": [
+      55.8,
+      78.7
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 38,
+     "of": 75,
+     "percent": 50.7,
+     "interval95": [
+      39.6,
+      61.7
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 25,
+     "of": 55,
+     "percent": 45.5,
+     "interval95": [
+      33.0,
+      58.5
+     ]
+    },
+    "real": {
+     "passed": 3,
+     "of": 16,
+     "percent": 18.8,
+     "interval95": [
+      6.6,
+      43.0
+     ]
+    },
+    "synthetic": {
+     "passed": 35,
+     "of": 59,
+     "percent": 59.3,
+     "interval95": [
+      46.6,
+      70.9
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 97,
+     "of": 157,
+     "percent": 61.8,
+     "interval95": [
+      54.0,
+      69.0
+     ]
+    },
+    "object_size_in_range": 79.0,
+    "all_other_checks_pass": 74.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 97,
+     "size_in_range": 124,
+     "other_checks_pass": 117
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 127,
+     "of": 160,
+     "percent": 79.4,
+     "interval95": [
+      72.5,
+      84.9
+     ]
+    },
+    "dev2": {
+     "passed": 38,
+     "of": 75,
+     "percent": 50.7,
+     "interval95": [
+      39.6,
+      61.7
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 257,
+    "help": 23,
+    "hurt": 47,
+    "same_verdict": 187,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "bottle": 3,
+     "fork": 2,
+     "chopstick": 2,
+     "carrot": 1,
+     "glass": 1,
+     "crayon": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "pen": 10,
+     "toothpaste": 5,
+     "chopstick": 4,
+     "cube": 4,
+     "crayon": 3,
+     "cutter": 3,
+     "toy": 2,
+     "remote": 2,
+     "tape": 2,
+     "spatula": 2,
+     "milk": 2,
+     "strawberry": 1,
+     "carrot": 1,
+     "pod": 1,
+     "spoon": 1,
+     "bottle": 1,
+     "lighter": 1,
+     "syringe": 1,
+     "teabag": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 172,
+    "of": 257
+   },
+   "chain_steps": {}
+  },
+  "C": {
+   "dev": {
+    "all": {
+     "passed": 162,
+     "of": 182,
+     "percent": 89.0,
+     "interval95": [
+      83.6,
+      92.8
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 69,
+     "of": 82,
+     "percent": 84.1,
+     "interval95": [
+      74.7,
+      90.5
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 52,
+     "of": 75,
+     "percent": 69.3,
+     "interval95": [
+      58.2,
+      78.6
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 36,
+     "of": 55,
+     "percent": 65.5,
+     "interval95": [
+      52.3,
+      76.6
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 43,
+     "of": 59,
+     "percent": 72.9,
+     "interval95": [
+      60.4,
+      82.6
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 121,
+     "of": 157,
+     "percent": 77.1,
+     "interval95": [
+      69.9,
+      83.0
+     ]
+    },
+    "object_size_in_range": 86.0,
+    "all_other_checks_pass": 88.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 121,
+     "size_in_range": 135,
+     "other_checks_pass": 139
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 140,
+     "of": 160,
+     "percent": 87.5,
+     "interval95": [
+      81.5,
+      91.8
+     ]
+    },
+    "dev2": {
+     "passed": 52,
+     "of": 75,
+     "percent": 69.3,
+     "interval95": [
+      58.2,
+      78.6
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 126,
+    "help": 20,
+    "hurt": 2,
+    "same_verdict": 104,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "chopstick": 3,
+     "fork": 2,
+     "carrot": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "strawberry": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 214,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 139,
+    "2: voted size in the answer of host 2": 4,
+    "3: voted size in the answer of host 3": 6,
+    "4: plain answer of the main model": 8
+   }
+  },
+  "v8 s0 self-vote": {
+   "dev": {
+    "all": {
+     "passed": 151,
+     "of": 182,
+     "percent": 83.0,
+     "interval95": [
+      76.8,
+      87.7
+     ]
+    },
+    "seen_object": {
+     "passed": 33,
+     "of": 40,
+     "percent": 82.5,
+     "interval95": [
+      68.0,
+      91.3
+     ]
+    },
+    "unseen_object": {
+     "passed": 67,
+     "of": 82,
+     "percent": 81.7,
+     "interval95": [
+      72.0,
+      88.6
+     ]
+    },
+    "unseen_pair": {
+     "passed": 51,
+     "of": 60,
+     "percent": 85.0,
+     "interval95": [
+      73.9,
+      91.9
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 48,
+     "of": 75,
+     "percent": 64.0,
+     "interval95": [
+      52.7,
+      73.9
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 35,
+     "of": 55,
+     "percent": 63.6,
+     "interval95": [
+      50.4,
+      75.1
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 39,
+     "of": 59,
+     "percent": 66.1,
+     "interval95": [
+      53.4,
+      76.9
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 115,
+     "of": 157,
+     "percent": 73.2,
+     "interval95": [
+      65.8,
+      79.6
+     ]
+    },
+    "object_size_in_range": 80.3,
+    "all_other_checks_pass": 89.8,
+    "counts": {
+     "tasks": 157,
+     "passed": 115,
+     "size_in_range": 126,
+     "other_checks_pass": 141
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 133,
+     "of": 160,
+     "percent": 83.1,
+     "interval95": [
+      76.6,
+      88.1
+     ]
+    },
+    "dev2": {
+     "passed": 48,
+     "of": 75,
+     "percent": 64.0,
+     "interval95": [
+      52.7,
+      73.9
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 255,
+    "help": 22,
+    "hurt": 19,
+    "same_verdict": 214,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "fork": 2,
+     "bottle": 2,
+     "eggplant": 2,
+     "carrot": 1,
+     "glass": 1,
+     "crayon": 1,
+     "milk": 1
+    },
+    "hurt_names": {
+     "cube": 3,
+     "lighter": 3,
+     "spoon": 2,
+     "bottle": 2,
+     "chopstick": 1,
+     "tape": 1,
+     "pod": 1,
+     "spatula": 1,
+     "block": 1,
+     "crayon": 1,
+     "microphone": 1,
+     "milk": 1,
+     "toothpaste": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 199,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 144,
+    "3: voted size in the answer of host 3": 4,
+    "4: plain answer of the main model": 9
+   }
+  },
+  "v8 s1 self-vote": {
+   "dev": {
+    "all": {
+     "passed": 157,
+     "of": 182,
+     "percent": 86.3,
+     "interval95": [
+      80.5,
+      90.5
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 69,
+     "of": 82,
+     "percent": 84.1,
+     "interval95": [
+      74.7,
+      90.5
+     ]
+    },
+    "unseen_pair": {
+     "passed": 52,
+     "of": 60,
+     "percent": 86.7,
+     "interval95": [
+      75.8,
+      93.1
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 49,
+     "of": 75,
+     "percent": 65.3,
+     "interval95": [
+      54.1,
+      75.1
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 34,
+     "of": 55,
+     "percent": 61.8,
+     "interval95": [
+      48.6,
+      73.5
+     ]
+    },
+    "real": {
+     "passed": 8,
+     "of": 16,
+     "percent": 50.0,
+     "interval95": [
+      28.0,
+      72.0
+     ]
+    },
+    "synthetic": {
+     "passed": 41,
+     "of": 59,
+     "percent": 69.5,
+     "interval95": [
+      56.9,
+      79.7
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 118,
+     "of": 157,
+     "percent": 75.2,
+     "interval95": [
+      67.9,
+      81.3
+     ]
+    },
+    "object_size_in_range": 84.7,
+    "all_other_checks_pass": 87.9,
+    "counts": {
+     "tasks": 157,
+     "passed": 118,
+     "size_in_range": 133,
+     "other_checks_pass": 138
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 135,
+     "of": 160,
+     "percent": 84.4,
+     "interval95": [
+      78.0,
+      89.2
+     ]
+    },
+    "dev2": {
+     "passed": 49,
+     "of": 75,
+     "percent": 65.3,
+     "interval95": [
+      54.1,
+      75.1
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 233,
+    "help": 23,
+    "hurt": 13,
+    "same_verdict": 197,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "chopstick": 3,
+     "bottle": 3,
+     "fork": 2,
+     "eggplant": 2,
+     "carrot": 1,
+     "crayon": 1
+    },
+    "hurt_names": {
+     "spoon": 3,
+     "cube": 3,
+     "crayon": 2,
+     "pod": 1,
+     "spatula": 1,
+     "eraser": 1,
+     "lighter": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 206,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 146,
+    "2: voted size in the answer of host 2": 2,
+    "3: voted size in the answer of host 3": 2,
+    "4: plain answer of the main model": 7
+   }
+  },
+  "C, thinking voter where finished": {
+   "dev": {
+    "all": {
+     "passed": 162,
+     "of": 182,
+     "percent": 89.0,
+     "interval95": [
+      83.6,
+      92.8
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 69,
+     "of": 82,
+     "percent": 84.1,
+     "interval95": [
+      74.7,
+      90.5
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 52,
+     "of": 75,
+     "percent": 69.3,
+     "interval95": [
+      58.2,
+      78.6
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 36,
+     "of": 55,
+     "percent": 65.5,
+     "interval95": [
+      52.3,
+      76.6
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 43,
+     "of": 59,
+     "percent": 72.9,
+     "interval95": [
+      60.4,
+      82.6
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 121,
+     "of": 157,
+     "percent": 77.1,
+     "interval95": [
+      69.9,
+      83.0
+     ]
+    },
+    "object_size_in_range": 86.0,
+    "all_other_checks_pass": 88.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 121,
+     "size_in_range": 135,
+     "other_checks_pass": 139
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 140,
+     "of": 160,
+     "percent": 87.5,
+     "interval95": [
+      81.5,
+      91.8
+     ]
+    },
+    "dev2": {
+     "passed": 52,
+     "of": 75,
+     "percent": 69.3,
+     "interval95": [
+      58.2,
+      78.6
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 129,
+    "help": 20,
+    "hurt": 2,
+    "same_verdict": 107,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "chopstick": 3,
+     "fork": 2,
+     "carrot": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "strawberry": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 214,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 139,
+    "2: voted size in the answer of host 2": 4,
+    "3: voted size in the answer of host 3": 6,
+    "4: plain answer of the main model": 8
+   }
+  },
+  "v8 s0 teacher view": {
+   "dev": {
+    "all": {
+     "passed": 151,
+     "of": 182,
+     "percent": 83.0,
+     "interval95": [
+      76.8,
+      87.7
+     ]
+    },
+    "seen_object": {
+     "passed": 33,
+     "of": 40,
+     "percent": 82.5,
+     "interval95": [
+      68.0,
+      91.3
+     ]
+    },
+    "unseen_object": {
+     "passed": 67,
+     "of": 82,
+     "percent": 81.7,
+     "interval95": [
+      72.0,
+      88.6
+     ]
+    },
+    "unseen_pair": {
+     "passed": 51,
+     "of": 60,
+     "percent": 85.0,
+     "interval95": [
+      73.9,
+      91.9
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 48,
+     "of": 75,
+     "percent": 64.0,
+     "interval95": [
+      52.7,
+      73.9
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 35,
+     "of": 55,
+     "percent": 63.6,
+     "interval95": [
+      50.4,
+      75.1
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 39,
+     "of": 59,
+     "percent": 66.1,
+     "interval95": [
+      53.4,
+      76.9
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 115,
+     "of": 157,
+     "percent": 73.2,
+     "interval95": [
+      65.8,
+      79.6
+     ]
+    },
+    "object_size_in_range": 79.0,
+    "all_other_checks_pass": 89.2,
+    "counts": {
+     "tasks": 157,
+     "passed": 115,
+     "size_in_range": 124,
+     "other_checks_pass": 140
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 133,
+     "of": 160,
+     "percent": 83.1,
+     "interval95": [
+      76.6,
+      88.1
+     ]
+    },
+    "dev2": {
+     "passed": 46,
+     "of": 75,
+     "percent": 61.3,
+     "interval95": [
+      50.0,
+      71.5
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 255,
+    "help": 22,
+    "hurt": 19,
+    "same_verdict": 214,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "fork": 2,
+     "bottle": 2,
+     "eggplant": 2,
+     "carrot": 1,
+     "glass": 1,
+     "crayon": 1,
+     "milk": 1
+    },
+    "hurt_names": {
+     "cube": 3,
+     "lighter": 3,
+     "spoon": 2,
+     "bottle": 2,
+     "chopstick": 1,
+     "tape": 1,
+     "pod": 1,
+     "spatula": 1,
+     "block": 1,
+     "crayon": 1,
+     "microphone": 1,
+     "milk": 1,
+     "toothpaste": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 199,
+    "of": 257
+   },
+   "chain_steps": {}
+  },
+  "v8 s0 self view": {
+   "dev": {
+    "all": {
+     "passed": 152,
+     "of": 182,
+     "percent": 83.5,
+     "interval95": [
+      77.4,
+      88.2
+     ]
+    },
+    "seen_object": {
+     "passed": 34,
+     "of": 40,
+     "percent": 85.0,
+     "interval95": [
+      70.9,
+      92.9
+     ]
+    },
+    "unseen_object": {
+     "passed": 67,
+     "of": 82,
+     "percent": 81.7,
+     "interval95": [
+      72.0,
+      88.6
+     ]
+    },
+    "unseen_pair": {
+     "passed": 51,
+     "of": 60,
+     "percent": 85.0,
+     "interval95": [
+      73.9,
+      91.9
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 48,
+     "of": 75,
+     "percent": 64.0,
+     "interval95": [
+      52.7,
+      73.9
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 35,
+     "of": 55,
+     "percent": 63.6,
+     "interval95": [
+      50.4,
+      75.1
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 39,
+     "of": 59,
+     "percent": 66.1,
+     "interval95": [
+      53.4,
+      76.9
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 115,
+     "of": 157,
+     "percent": 73.2,
+     "interval95": [
+      65.8,
+      79.6
+     ]
+    },
+    "object_size_in_range": 80.3,
+    "all_other_checks_pass": 88.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 115,
+     "size_in_range": 126,
+     "other_checks_pass": 139
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 135,
+     "of": 160,
+     "percent": 84.4,
+     "interval95": [
+      78.0,
+      89.2
+     ]
+    },
+    "dev2": {
+     "passed": 48,
+     "of": 75,
+     "percent": 64.0,
+     "interval95": [
+      52.7,
+      73.9
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 257,
+    "help": 23,
+    "hurt": 19,
+    "same_verdict": 215,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "bottle": 3,
+     "fork": 2,
+     "eggplant": 2,
+     "carrot": 1,
+     "glass": 1,
+     "crayon": 1,
+     "milk": 1
+    },
+    "hurt_names": {
+     "cube": 3,
+     "lighter": 3,
+     "spoon": 2,
+     "bottle": 2,
+     "chopstick": 1,
+     "pod": 1,
+     "pen": 1,
+     "spatula": 1,
+     "block": 1,
+     "eggplant": 1,
+     "microphone": 1,
+     "milk": 1,
+     "toothpaste": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 200,
+    "of": 257
+   },
+   "chain_steps": {}
+  },
+  "v8 s1 teacher view": {
+   "dev": {
+    "all": {
+     "passed": 139,
+     "of": 182,
+     "percent": 76.4,
+     "interval95": [
+      69.7,
+      82.0
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 51,
+     "of": 82,
+     "percent": 62.2,
+     "interval95": [
+      51.4,
+      71.9
+     ]
+    },
+    "unseen_pair": {
+     "passed": 52,
+     "of": 60,
+     "percent": 86.7,
+     "interval95": [
+      75.8,
+      93.1
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 48,
+     "of": 75,
+     "percent": 64.0,
+     "interval95": [
+      52.7,
+      73.9
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 33,
+     "of": 55,
+     "percent": 60.0,
+     "interval95": [
+      46.8,
+      71.9
+     ]
+    },
+    "real": {
+     "passed": 8,
+     "of": 16,
+     "percent": 50.0,
+     "interval95": [
+      28.0,
+      72.0
+     ]
+    },
+    "synthetic": {
+     "passed": 40,
+     "of": 59,
+     "percent": 67.8,
+     "interval95": [
+      55.1,
+      78.3
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 99,
+     "of": 157,
+     "percent": 63.1,
+     "interval95": [
+      55.3,
+      70.2
+     ]
+    },
+    "object_size_in_range": 73.2,
+    "all_other_checks_pass": 86.0,
+    "counts": {
+     "tasks": 157,
+     "passed": 99,
+     "size_in_range": 115,
+     "other_checks_pass": 135
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 120,
+     "of": 160,
+     "percent": 75.0,
+     "interval95": [
+      67.8,
+      81.1
+     ]
+    },
+    "dev2": {
+     "passed": 48,
+     "of": 75,
+     "percent": 64.0,
+     "interval95": [
+      52.7,
+      73.9
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 231,
+    "help": 10,
+    "hurt": 19,
+    "same_verdict": 202,
+    "help_names": {
+     "cellar": 3,
+     "bottle": 3,
+     "fork": 1,
+     "toothbrush": 1,
+     "crayon": 1,
+     "eggplant": 1
+    },
+    "hurt_names": {
+     "carrot": 4,
+     "spoon": 3,
+     "cube": 3,
+     "remote": 2,
+     "crayon": 2,
+     "pod": 1,
+     "spatula": 1,
+     "eraser": 1,
+     "microphone": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 187,
+    "of": 257
+   },
+   "chain_steps": {}
+  },
+  "v8 s1 self view": {
+   "dev": {
+    "all": {
+     "passed": 141,
+     "of": 182,
+     "percent": 77.5,
+     "interval95": [
+      70.9,
+      82.9
+     ]
+    },
+    "seen_object": {
+     "passed": 35,
+     "of": 40,
+     "percent": 87.5,
+     "interval95": [
+      73.9,
+      94.5
+     ]
+    },
+    "unseen_object": {
+     "passed": 64,
+     "of": 82,
+     "percent": 78.0,
+     "interval95": [
+      67.9,
+      85.6
+     ]
+    },
+    "unseen_pair": {
+     "passed": 42,
+     "of": 60,
+     "percent": 70.0,
+     "interval95": [
+      57.5,
+      80.1
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 45,
+     "of": 75,
+     "percent": 60.0,
+     "interval95": [
+      48.7,
+      70.3
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 30,
+     "of": 55,
+     "percent": 54.5,
+     "interval95": [
+      41.5,
+      67.0
+     ]
+    },
+    "real": {
+     "passed": 6,
+     "of": 16,
+     "percent": 37.5,
+     "interval95": [
+      18.5,
+      61.4
+     ]
+    },
+    "synthetic": {
+     "passed": 39,
+     "of": 59,
+     "percent": 66.1,
+     "interval95": [
+      53.4,
+      76.9
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 109,
+     "of": 157,
+     "percent": 69.4,
+     "interval95": [
+      61.8,
+      76.1
+     ]
+    },
+    "object_size_in_range": 84.7,
+    "all_other_checks_pass": 81.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 109,
+     "size_in_range": 133,
+     "other_checks_pass": 128
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 134,
+     "of": 160,
+     "percent": 83.8,
+     "interval95": [
+      77.3,
+      88.7
+     ]
+    },
+    "dev2": {
+     "passed": 45,
+     "of": 75,
+     "percent": 60.0,
+     "interval95": [
+      48.7,
+      70.3
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 257,
+    "help": 24,
+    "hurt": 34,
+    "same_verdict": 199,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "bottle": 3,
+     "fork": 2,
+     "chopstick": 2,
+     "eggplant": 2,
+     "carrot": 1,
+     "glass": 1,
+     "crayon": 1,
+     "zucchini": 1
+    },
+    "hurt_names": {
+     "pen": 10,
+     "chopstick": 4,
+     "toothpaste": 4,
+     "cube": 3,
+     "spoon": 2,
+     "spatula": 2,
+     "crayon": 2,
+     "remote": 1,
+     "pod": 1,
+     "bottle": 1,
+     "eggplant": 1,
+     "lighter": 1,
+     "milk": 1,
+     "soap": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 186,
+    "of": 257
+   },
+   "chain_steps": {}
+  },
+  "few-shot thinking where finished": {
+   "dev": {
+    "all": {
+     "passed": 121,
+     "of": 182,
+     "percent": 66.5,
+     "interval95": [
+      59.3,
+      72.9
+     ]
+    },
+    "seen_object": {
+     "passed": 28,
+     "of": 40,
+     "percent": 70.0,
+     "interval95": [
+      54.6,
+      81.9
+     ]
+    },
+    "unseen_object": {
+     "passed": 59,
+     "of": 82,
+     "percent": 72.0,
+     "interval95": [
+      61.4,
+      80.5
+     ]
+    },
+    "unseen_pair": {
+     "passed": 34,
+     "of": 60,
+     "percent": 56.7,
+     "interval95": [
+      44.1,
+      68.4
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 32,
+     "of": 75,
+     "percent": 42.7,
+     "interval95": [
+      32.1,
+      53.9
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 25,
+     "of": 55,
+     "percent": 45.5,
+     "interval95": [
+      33.0,
+      58.5
+     ]
+    },
+    "real": {
+     "passed": 5,
+     "of": 16,
+     "percent": 31.2,
+     "interval95": [
+      14.2,
+      55.6
+     ]
+    },
+    "synthetic": {
+     "passed": 27,
+     "of": 59,
+     "percent": 45.8,
+     "interval95": [
+      33.7,
+      58.3
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 91,
+     "of": 157,
+     "percent": 58.0,
+     "interval95": [
+      50.1,
+      65.4
+     ]
+    },
+    "object_size_in_range": 84.1,
+    "all_other_checks_pass": 66.9,
+    "counts": {
+     "tasks": 157,
+     "passed": 91,
+     "size_in_range": 132,
+     "other_checks_pass": 105
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 106,
+     "of": 160,
+     "percent": 66.2,
+     "interval95": [
+      58.6,
+      73.1
+     ]
+    },
+    "dev2": {
+     "passed": 32,
+     "of": 75,
+     "percent": 42.7,
+     "interval95": [
+      32.1,
+      53.9
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 257,
+    "help": 22,
+    "hurt": 65,
+    "same_verdict": 170,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "fork": 3,
+     "chopstick": 3,
+     "bottle": 3,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "spoon": 9,
+     "pen": 7,
+     "tape": 6,
+     "carrot": 4,
+     "cube": 4,
+     "lighter": 4,
+     "toothpaste": 4,
+     "milk": 3,
+     "strawberry": 2,
+     "remote": 2,
+     "spatula": 2,
+     "crayon": 2,
+     "cutter": 2,
+     "syringe": 2,
+     "fork": 1,
+     "lemon": 1,
+     "pod": 1,
+     "doll": 1,
+     "block": 1,
+     "bar": 1,
+     "scissors": 1,
+     "bottle": 1,
+     "avocado": 1,
+     "microphone": 1,
+     "teabag": 1,
+     "zucchini": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 153,
+    "of": 257
+   },
+   "chain_steps": {}
+  },
+  "v3u": {
+   "dev": {
+    "all": {
+     "passed": 145,
+     "of": 182,
+     "percent": 79.7,
+     "interval95": [
+      73.2,
+      84.9
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 52,
+     "of": 82,
+     "percent": 63.4,
+     "interval95": [
+      52.6,
+      73.0
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 51,
+     "of": 75,
+     "percent": 68.0,
+     "interval95": [
+      56.8,
+      77.5
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 34,
+     "of": 55,
+     "percent": 61.8,
+     "interval95": [
+      48.6,
+      73.5
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 42,
+     "of": 59,
+     "percent": 71.2,
+     "interval95": [
+      58.6,
+      81.2
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 103,
+     "of": 157,
+     "percent": 65.6,
+     "interval95": [
+      57.9,
+      72.6
+     ]
+    },
+    "object_size_in_range": 73.9,
+    "all_other_checks_pass": 88.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 103,
+     "size_in_range": 116,
+     "other_checks_pass": 139
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 126,
+     "of": 160,
+     "percent": 78.8,
+     "interval95": [
+      71.8,
+      84.4
+     ]
+    },
+    "dev2": {
+     "passed": 51,
+     "of": 75,
+     "percent": 68.0,
+     "interval95": [
+      56.8,
+      77.5
+     ]
+    }
+   },
+   "pooled_257": {
+    "passed": 196,
+    "of": 257
+   },
+   "chain_steps": {}
+  }
+ }
+}

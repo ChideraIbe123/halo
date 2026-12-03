@@ -9,7 +9,7 @@ the seed, so runs with different seeds give the same score; the seed is set and 
 
 The metric is the share of supported tasks whose answer passes checker stages 1 to 3 (strict JSON, geometry and
 real-size ranges, MuJoCo compile and settle). With --bootstrap_mujoco, pinned MuJoCo wheels are fetched into a
-temporary folder; if that fails the score covers stages 1 and 2 only and the output says so.
+temporary folder; if that fails the command stops with an error and scores nothing, unless --allow_no_stage3 is given.
 """
 import argparse
 import hashlib
@@ -136,7 +136,8 @@ def main():
     ap.add_argument("--sizes", default=str(SIZES))
     ap.add_argument("--batch_size", type=int, default=8)
     ap.add_argument("--max_new_tokens", type=int, default=256)
-    ap.add_argument("--bootstrap_mujoco", action="store_true", help="fetch pinned MuJoCo wheels into a temp folder for stage 3; on failure score stages 1 and 2")
+    ap.add_argument("--bootstrap_mujoco", action="store_true", help="fetch pinned MuJoCo wheels into a temp folder for stage 3; on failure stop with an error")
+    ap.add_argument("--allow_no_stage3", action="store_true", help="if the MuJoCo bootstrap fails, score stages 1 and 2 and say so, instead of stopping")
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"), help="use an installed MuJoCo with these Menagerie models instead of the bootstrap")
     ap.add_argument("--answers", help="score these saved answers ({'outputs': {id: {'greedy': text}}}) instead of running a model")
     ap.add_argument("--out", help="also write every task's result here")
@@ -161,7 +162,9 @@ def main():
             report = bootstrap_mujoco(folder)
             args.menagerie = bootstrap_menagerie(folder)["root"]
             note = f"bootstrapped mujoco {report['mujoco']} in {report['seconds']} s"
-        except Exception as error:      # any failure here means "no simulator": say so and score stages 1 and 2
+        except Exception as error:      # no simulator: stop, unless the caller asked for stages 1 and 2 in that case
+            if not args.allow_no_stage3:
+                sys.exit(f"stage 3 cannot run: the MuJoCo bootstrap failed ({type(error).__name__}: {error}). Nothing was scored. Pass --allow_no_stage3 to score stages 1 and 2 only.")
             note = f"bootstrap failed, stages 1 and 2 only: {type(error).__name__}: {error}"
     elif args.menagerie:
         note = "installed mujoco"

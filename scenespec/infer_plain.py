@@ -8,12 +8,21 @@ value (<out stem>_scale<value>.json). Scale 1.0 is the trained adapter.
 """
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
 from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt
 
 MODEL, REVISION = "google/gemma-4-26B-A4B-it", "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
+
+
+def answer_after_thinking(raw):
+    """The answer of a thinking-on generation: the text after the last thought channel, without special tokens; if a
+    JSON object starts in it, the text from that object on."""
+    text = re.sub(r"<[^<>\n]{1,24}>", "", raw.split("<channel|>")[-1]).strip()
+    start = text.find('{"version"')
+    return text[start:].strip() if start >= 0 else text
 
 
 def main():
@@ -33,6 +42,8 @@ def main():
     ap.add_argument("--shard", default="", help="k/n: only every n-th task, starting at task k")
     ap.add_argument("--batch_size", type=int, default=8)
     ap.add_argument("--max_new_tokens", type=int, default=256)
+    ap.add_argument("--view", default="", help="add the line 'view: <name>' to the prompt, for an adapter trained with views")
+    ap.add_argument("--thinking", action="store_true", help="render the chat template with thinking on; the answer is the text after the thought channel and the raw text is saved too")
     args = ap.parse_args()
     import torch      # noqa: PLC0415
     from huggingface_hub import snapshot_download      # noqa: PLC0415
@@ -48,7 +59,7 @@ def main():
     if args.hint:
         chats = [[{"role": "user", "content": build_hint_prompt(r["text"], r["contract"])}] for r in rows]
     else:
-        chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"])}] for r in rows]
+        chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"], view=args.view or None)}] for r in rows]
     path = snapshot_download(MODEL, revision=REVISION)
     tokenizer = AutoTokenizer.from_pretrained(path)
     tokenizer.padding_side = "left"
@@ -91,7 +102,7 @@ def main():
     def run():
         outputs = {}
         for first in range(0, len(rows), args.batch_size):
-            encoded = tokenizer.apply_chat_template(chats[first: first + args.batch_size], add_generation_prompt=True, enable_thinking=False, padding=True, return_tensors="pt",
+            encoded = tokenizer.apply_chat_template(chats[first: first + args.batch_size], add_generation_prompt=True, enable_thinking=args.thinking, padding=True, return_tensors="pt",
                                                     return_dict=True).to(model.device)
             width = encoded["input_ids"].shape[1]
             with torch.inference_mode():
@@ -100,6 +111,12 @@ def main():
             decode = lambda ids: tokenizer.decode(ids[width:], skip_special_tokens=True).strip()      # noqa: E731
             for k, (row, ids) in enumerate(zip(rows[first: first + args.batch_size], greedy)):
                 outputs[row["id"]] = dict(greedy=decode(ids), sampled=[decode(r) for r in sampled[k * args.samples: (k + 1) * args.samples]])
+                if args.thinking:
+                    raw = tokenizer.decode(ids[width:], skip_special_tokens=False)
+                    outputs[row["id"]].update(greedy=answer_after_thinking(raw), raw=raw, new_tokens=int((ids[width:] != tokenizer.pad_token_id).sum()))
+            if args.thinking:          # long batches: keep what is done
+                Path(args.out).with_suffix(".partial.json").write_text(json.dumps(dict(outputs=outputs)))
+                print(json.dumps(dict(done=len(outputs), of=len(rows), seconds=round(time.time() - loaded, 1))), flush=True)
             if args.samples and (first // args.batch_size) % 20 == 19:          # a long run keeps what it has if it is cut off
                 Path(args.out).with_suffix(".partial.json").write_text(json.dumps(dict(outputs=outputs)))
                 print(json.dumps(dict(done=len(outputs), of=len(rows), seconds=round(time.time() - loaded, 1))), flush=True)
@@ -115,7 +132,7 @@ def main():
         outputs = run()
         out = Path(args.out) if scale is None else Path(args.out).with_name(f"{Path(args.out).stem}_scale{scale:g}.json")
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapter=args.adapter, adapter_scale=scale, saved_scale=args.saved_scale, lora_layers_scaled=len(layers), fewshot=args.fewshot, batch_size=args.batch_size,
+        out.write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapter=args.adapter, adapter_scale=scale, saved_scale=args.saved_scale, lora_layers_scaled=len(layers), fewshot=args.fewshot, batch_size=args.batch_size, view=args.view, thinking=args.thinking,
                                        decoding="greedy", samples=args.samples, temperature=args.temperature if args.samples else None, top_p=0.95 if args.samples else None, seed=args.seed, shard=args.shard,
                                        max_new_tokens=args.max_new_tokens, tasks=len(rows), load_s=round(loaded - start, 1), generate_s=round(time.time() - began, 1),
                                        gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1), outputs=outputs), indent=1) + "\n")

@@ -1547,3 +1547,42 @@ Scored as v3u was: one greedy answer on the 257 dev tasks, stages 1 to 3 (`scene
 
 Rule (DECISIONS.md, logged first): mean of the two seeds 202 on the pooled 257, needed 204; second dev 50 and 44,
 needed 51. v7 does not replace v3u.
+
+## 2026-12-03, afternoon. v8 (one adapter, two views) and a thinking-on few-shot voter
+
+**v8.** Data `sft_v8` (`scenespec/build_training_set_v8.py`): the 7,767 v3u rows with a last prompt line
+"view: teacher", then the 6,511 v6b rows with "view: self"; 14,278 rows, 3,252 tasks (1,999 in both views), 246
+object names (146 teacher, 238 self), SHA-256 4091143ec8dd. `sft_v8_verified.jsonl` records view and source per
+row. Training: jobs `train-r` (seed 0, 2,367.1 s) and `train-s` (seed 1, 2,264.1 s), the v3u settings, 2 epochs,
+the usual start-of-run counts. Each job then answered the 257 dev tasks once per view (`infer_plain --view`).
+Self-vote: version C's rule with the teacher view as main and host, voters few-shot (saved answers), teacher view,
+self view; training names are the 246 names of `sft_v8`. Scores: tasks passed, one greedy answer, stages 1 to 3
+(`scenespec/results/v8_dev.json`).
+
+| Version | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| v6b | 134 | 34 | 59 | 41 | 38 | 172 | 124 | 117 |
+| C (few-shot, v3u, v6b) | 162 | 36 | 69 | 57 | 52 | 214 | 135 | 139 |
+| v8 seed 0, teacher view | 151 | 33 | 67 | 51 | 48 | 199 | 124 | 140 |
+| v8 seed 0, self view | 152 | 34 | 67 | 51 | 48 | 200 | 126 | 139 |
+| v8 seed 0, self-vote | 151 | 33 | 67 | 51 | 48 | 199 | 126 | 141 |
+| v8 seed 1, teacher view | 139 | 36 | 51 | 52 | 48 | 187 | 115 | 135 |
+| v8 seed 1, self view | 141 | 35 | 64 | 42 | 45 | 186 | 133 | 128 |
+| v8 seed 1, self-vote | 157 | 36 | 69 | 52 | 49 | 206 | 133 | 138 |
+
+- Seed 0 mostly ignores the view line: the two views give the same answer on 162 of 257 tasks and the same object
+  size on 212. Seed 1 separates them: every answer differs, the object size on 214 tasks.
+- Rule (logged first): self-vote mean 202.5, needed 204; second dev mean 48.5, needed 51; teacher view mean 193,
+  needed 190. Two of three conditions fail. **v8 does not become the official model.**
+- Both views lose unseen pairs against v3u (51 and 52 against 57 in the teacher view).
+
+**Thinking.** What the runs use today: every scored run of base Gemma, the few-shot prompt and the tuned
+adapters renders the chat template with `enable_thinking=False`. Thinking has never been on in a scored run.
+(The only other prompt form tried, on 2026-12-01, was the bare model turn Halo's SFT trains on.)
+Job `infer-t`: base Gemma, few-shot prompt, thinking on, one greedy answer, the 157 unseen dev tasks, batch 16,
+at most 1,536 new tokens, 974.6 s. Only 17 of 157 answers finished inside the token limit (median 1,406 tokens
+for those); the other 140 were still thinking at 1,536. On the 17 finished tasks the object size is in range for
+13, the same count as with thinking off. With the thinking answer used where it finished and the thinking-off
+answer elsewhere, size in range on the 157 is unchanged (132 by the checker) and the three-way vote is unchanged
+at 214. The run does not answer the question: it needs about three times the token budget.

@@ -1,0 +1,5945 @@
+{
+ "name": "web_size_pilot_v0",
+ "note": "Pilot on training names only. The reviewed ranges are used only to report agreement.",
+ "query": "{name} dimensions length width height cm",
+ "summary": {
+  "names": 146,
+  "searched": 146,
+  "coverage_all": {
+   "names": 72,
+   "inside": 32
+  },
+  "coverage_snippets_only": {
+   "names": 68,
+   "inside": 30
+  },
+  "names_with_two_or_more_sources": 34,
+  "pages_scraped": 122,
+  "credits_reported": {
+   "search": 292,
+   "pages": 128
+  },
+  "readings": 675,
+  "usd_reading": 1.54
+ },
+ "names": {
+  "adapter": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     2.5,
+     7.0
+    ],
+    [
+     4.5,
+     16.0
+    ]
+   ],
+   "source_list": []
+  },
+  "almond": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     0.6,
+     1.6
+    ],
+    [
+     1.0,
+     2.2
+    ],
+    [
+     1.8,
+     3.6
+    ]
+   ],
+   "source_list": []
+  },
+  "animal": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     12.0
+    ],
+    [
+     3.0,
+     15.0
+    ],
+    [
+     5.0,
+     25.0
+    ]
+   ],
+   "source_list": []
+  },
+  "apple": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     5.5,
+     8.0
+    ],
+    [
+     6.0,
+     8.5
+    ],
+    [
+     6.0,
+     8.5
+    ]
+   ],
+   "source_list": []
+  },
+  "apricot": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     3.0,
+     5.5
+    ],
+    [
+     3.5,
+     5.5
+    ],
+    [
+     3.5,
+     6.0
+    ]
+   ],
+   "source_list": []
+  },
+  "asparagus": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.6,
+     1.6,
+     22.43
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.6,
+     1.6,
+     22.43
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.6,
+     2.4
+    ],
+    [
+     0.6,
+     2.4
+    ],
+    [
+     15.0,
+     25.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://specialtyproduce.com/produce/Asparagus_15653.php",
+     "extents_cm": [
+      1.6,
+      1.6,
+      22.0
+     ],
+     "item": "asparagus spear"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://naturesproduce.com/encyclopedia/asparagus/",
+     "extents_cm": [
+      1.6,
+      1.6,
+      22.86
+     ],
+     "item": "one standard asparagus spear"
+    }
+   ]
+  },
+  "atomizer": {
+   "sources": 6,
+   "snippet_sources": 6,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     2.2,
+     2.2,
+     10.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     2.2,
+     2.2,
+     10.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     1.0,
+     4.0
+    ],
+    [
+     1.0,
+     6.0
+    ],
+    [
+     7.5,
+     14.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.sa/-/en/Perfume-Atomizer-Refillable-Distributor-Portable/dp/B09D7VMZ9Z",
+     "extents_cm": [
+      2.29,
+      2.29,
+      10.41
+     ],
+     "item": "one travel perfume atomizer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.boyupackaging.com/10ml-perfume-bottle-size-in-cm/",
+     "extents_cm": [
+      2.1,
+      2.1,
+      10.5
+     ],
+     "item": "10ml metal-shell travel atomizer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.ae/POTWPOT-Refillable-Atomizer-Atomiser-Perfume/dp/B0BVVQNBKV",
+     "extents_cm": [
+      1.8,
+      1.8,
+      8.8
+     ],
+     "item": "one refillable perfume atomizer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.beysis.com/en-us/products/perfume-atomiser",
+     "extents_cm": [
+      2.3,
+      2.3,
+      9.6
+     ],
+     "item": "personalized perfume atomizer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://organicblank.com/products/perfume-atomizer-bottle-10-ml-mizer-mo6697?srsltid=AY6E963KLXhJgORFu12X9BqnaPlR14vgH-8mQlM-HtD9py2yjNYGVYXc",
+     "extents_cm": [
+      2.0,
+      2.0,
+      8.5
+     ],
+     "item": "Bamboo perfume atomizer bottle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.gosupps.com/haorw-atomizer-transparent-plastic-perfume-atomizer-empty-spray-bottle-120ml.html",
+     "extents_cm": [
+      3.6,
+      3.6,
+      11.0
+     ],
+     "item": "120ml plastic perfume atomizer"
+    }
+   ]
+  },
+  "banana": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     3.5,
+     3.5,
+     20.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     3.5,
+     3.5,
+     20.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     2.8,
+     4.2
+    ],
+    [
+     3.0,
+     7.0
+    ],
+    [
+     12.0,
+     22.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://bananatower.com/banana/dimensions",
+     "extents_cm": [
+      3.5,
+      3.5,
+      20.0
+     ],
+     "item": "one standard Cavendish banana"
+    }
+   ]
+  },
+  "bar": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     50.0,
+     107.0,
+     120.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     50.0,
+     107.0,
+     120.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.0,
+     3.5
+    ],
+    [
+     2.5,
+     6.5
+    ],
+    [
+     8.0,
+     16.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/fb-answers/bar-counter-size-in-cm/",
+     "extents_cm": [
+      50.0,
+      107.0,
+      120.0
+     ],
+     "item": "bar counter"
+    }
+   ]
+  },
+  "barrette": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     3.0,
+     10.0,
+     16.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     3.0,
+     10.0,
+     16.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     0.5,
+     2.5
+    ],
+    [
+     0.8,
+     4.0
+    ],
+    [
+     4.0,
+     10.5
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.balmainhair.us/barrette-pour-cheveux-white.html",
+     "extents_cm": [
+      3.0,
+      10.0,
+      16.0
+     ],
+     "item": "large white hair barrette"
+    }
+   ]
+  },
+  "beeper": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     0.8,
+     1.4,
+     1.4
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     0.8,
+     1.4,
+     1.4
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.0,
+     2.2
+    ],
+    [
+     4.0,
+     5.8
+    ],
+    [
+     6.0,
+     10.5
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.mouser.com/datasheet/2/400/ef532_ps-13444.pdf",
+     "extents_cm": [
+      0.8,
+      1.4,
+      1.4
+     ],
+     "item": "piezoelectronic buzzer"
+    }
+   ]
+  },
+  "blackberry": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.4,
+     2.5
+    ],
+    [
+     1.5,
+     2.5
+    ],
+    [
+     1.8,
+     4.0
+    ]
+   ],
+   "source_list": []
+  },
+  "block": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     19.84,
+     19.84,
+     40.16
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     19.84,
+     19.84,
+     40.16
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.8,
+     5.0
+    ],
+    [
+     2.5,
+     5.0
+    ],
+    [
+     2.5,
+     8.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.homedepot.com/c/ab/standard-cinder-block-dimensions/9ba683603be9fa5395fab9012213e530",
+     "extents_cm": [
+      20.32,
+      20.32,
+      40.64
+     ],
+     "item": "one standard cinder block"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/cmu-regular",
+     "extents_cm": [
+      19.37,
+      19.37,
+      39.69
+     ],
+     "item": "regular concrete masonry block"
+    }
+   ]
+  },
+  "bobbin": {
+   "sources": 5,
+   "snippet_sources": 5,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.11,
+     2.06,
+     2.06
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.11,
+     2.06,
+     2.06
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.8,
+     1.3
+    ],
+    [
+     1.8,
+     2.6
+    ],
+    [
+     1.8,
+     2.6
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://prideandjoyquilting.com/blogs/news/lets-talk-about-bobbin-sizes-sewing-machines",
+     "extents_cm": [
+      1.17,
+      2.03,
+      2.03
+     ],
+     "item": "Class 15 bobbin"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://suepellanddesigns.com/wp-content/uploads/2020/03/WonderFil-Bobbin-Guide.pdf",
+     "extents_cm": [
+      0.9,
+      2.0,
+      2.0
+     ],
+     "item": "one Size L bobbin"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://sewingmachinesplus.com/blogs/news/bobbin-types-for-sewing-machines?srsltid=AY6E9606ilbYYrsCNvRMsGrchvHoAW92UvtSZ1D90jK8oPjH6VFFYtgS",
+     "extents_cm": [
+      1.11,
+      2.06,
+      2.06
+     ],
+     "item": "Class 15 sewing machine bobbin"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.wawak.com/globalassets/documents/waw_pim/bob1/bob1_par/bob1_parent/size-chart/?srsltid=AY6E9602XQOlPlOHVkVaxxvpKQSHWTa8_0ZRY-hlar9iPdUffoEAED9m",
+     "extents_cm": [
+      1.11,
+      2.06,
+      2.06
+     ],
+     "item": "BOB1 bobbin"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://help.singer.com/en-US/how-do-i-choose-the-right-singer-bobbin-389067",
+     "extents_cm": [
+      1.11,
+      2.06,
+      2.06
+     ],
+     "item": "one Singer sewing machine bobbin"
+    }
+   ]
+  },
+  "bottle": {
+   "sources": 6,
+   "snippet_sources": 6,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     7.15,
+     7.4,
+     20.56
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     7.15,
+     7.4,
+     20.56
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     3.0,
+     8.0
+    ],
+    [
+     3.0,
+     8.0
+    ],
+    [
+     10.0,
+     28.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/water-bottle-single-use",
+     "extents_cm": [
+      6.35,
+      6.35,
+      20.32
+     ],
+     "item": "single-use water bottle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://sizedimension.com/water-bottle-dimensions/",
+     "extents_cm": [
+      6.35,
+      6.35,
+      20.32
+     ],
+     "item": "one standard 16.9 oz water bottle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/soda-bottle-2-liter",
+     "extents_cm": [
+      11.0,
+      11.0,
+      31.5
+     ],
+     "item": "2-liter soda bottle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://dimensionsbase.com/water-bottle-dimensions/",
+     "extents_cm": [
+      7.5,
+      25.0,
+      25.0
+     ],
+     "item": "standard water bottle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://harzlabs.com/support/delivery/dimensions-of-goods/",
+     "extents_cm": [
+      8.0,
+      8.0,
+      18.0
+     ],
+     "item": "one 0.5 kg bottle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://exactdimensionz.com/water-bottle-dimensions/",
+     "extents_cm": [
+      6.81,
+      6.81,
+      20.8
+     ],
+     "item": "Greiner 500 mL water bottle"
+    }
+   ]
+  },
+  "brick": {
+   "sources": 5,
+   "snippet_sources": 5,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     6.5,
+     9.21,
+     19.37
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     6.5,
+     9.21,
+     19.37
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     0.9,
+     5.0
+    ],
+    [
+     1.5,
+     7.5
+    ],
+    [
+     3.0,
+     10.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/fb-answers/size-of-a-brick-in-inches/",
+     "extents_cm": [
+      5.71,
+      9.21,
+      19.37
+     ],
+     "item": "one US modular brick"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.probuildercalc.com/blog/standard-brick-sizes-and-mortar-math-masonry-guide",
+     "extents_cm": [
+      5.71,
+      9.21,
+      19.37
+     ],
+     "item": "standard modular brick"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.quora.com/What-are-the-dimensions-of-bricks-for-an-external-wall-How-much-cement-is-needed-per-square-meter-when-using-bricks",
+     "extents_cm": [
+      7.6,
+      11.0,
+      23.0
+     ],
+     "item": "standard Australian brick"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.jewson.co.uk/material-calculators/brick",
+     "extents_cm": [
+      6.5,
+      10.25,
+      21.5
+     ],
+     "item": "average house brick"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/civilengineeringqs/posts/standard-brick-size-httpscivilengineeringqscomimportant-information-about-civil-/1200878248713956/",
+     "extents_cm": [
+      9.0,
+      9.0,
+      19.0
+     ],
+     "item": "one standard modular brick without mortar"
+    }
+   ]
+  },
+  "brownie": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     8.0,
+     12.5,
+     17.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     8.0,
+     12.5,
+     17.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.8,
+     4.0
+    ],
+    [
+     4.0,
+     7.0
+    ],
+    [
+     5.0,
+     9.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.quora.com/How-many-brownies-does-a-box-make",
+     "extents_cm": [
+      2.0,
+      4.0,
+      6.0
+     ],
+     "item": "one brownie"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.researchgate.net/figure/S1s-answers-at-the-Identifying-Brownies-A-stage-S1-started-by-identifying-what-was-known_fig2_392513642",
+     "extents_cm": [
+      14.0,
+      21.0,
+      28.0
+     ],
+     "item": "brownie A"
+    }
+   ]
+  },
+  "brush": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     4.5,
+     5.75,
+     12.5
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     4.5,
+     5.75,
+     12.5
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     1.5,
+     6.0
+    ],
+    [
+     2.5,
+     8.0
+    ],
+    [
+     12.0,
+     30.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://tescomaonline.com/en/products/900782/900782-brush-with-handle",
+     "extents_cm": [
+      5.0,
+      6.5,
+      13.0
+     ],
+     "item": "brush with handle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.ebay.com/itm/275688492405",
+     "extents_cm": [
+      4.0,
+      5.0,
+      12.0
+     ],
+     "item": "one small plastic brush"
+    }
+   ]
+  },
+  "bung": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.5,
+     5.0
+    ],
+    [
+     1.5,
+     5.5
+    ],
+    [
+     2.0,
+     6.0
+    ]
+   ],
+   "source_list": []
+  },
+  "burger": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 0,
+   "reviewed_range_cm": [
+    [
+     3.5,
+     7.0
+    ],
+    [
+     6.0,
+     11.0
+    ],
+    [
+     6.0,
+     12.0
+    ]
+   ],
+   "source_list": []
+  },
+  "burrito": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     11.43,
+     12.7,
+     25.4
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     11.43,
+     12.7,
+     25.4
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     4.0,
+     7.5
+    ],
+    [
+     5.0,
+     9.0
+    ],
+    [
+     12.0,
+     25.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/groups/564668520363371/posts/1346516395511909/",
+     "extents_cm": [
+      11.43,
+      12.7,
+      25.4
+     ],
+     "item": "one burrito cut in half"
+    }
+   ]
+  },
+  "calculator": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     0.7,
+     2.5
+    ],
+    [
+     5.5,
+     10.0
+    ],
+    [
+     9.5,
+     18.5
+    ]
+   ],
+   "source_list": []
+  },
+  "camera": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     8.0
+    ],
+    [
+     5.5,
+     11.0
+    ],
+    [
+     9.5,
+     15.0
+    ]
+   ],
+   "source_list": []
+  },
+  "can": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     6.6,
+     6.6,
+     12.21
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     6.6,
+     6.6,
+     12.21
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     3.5,
+     8.5
+    ],
+    [
+     5.0,
+     8.5
+    ],
+    [
+     8.0,
+     20.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/beverage-can-12-oz",
+     "extents_cm": [
+      6.6,
+      6.6,
+      12.19
+     ],
+     "item": "one 12 oz beverage can"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://wellscan.ca/can-dimension-conversion-chart/",
+     "extents_cm": [
+      4.37,
+      4.37,
+      5.79
+     ],
+     "item": "metal tin can"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.aluminum-can.com/blog/aluminum-can-dimensions-chart.html",
+     "extents_cm": [
+      6.6,
+      6.6,
+      12.22
+     ],
+     "item": "standard beer can"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.quora.com/What-are-the-exact-dimensions-width-and-height-of-a-standard-soft-drink-can",
+     "extents_cm": [
+      6.6,
+      6.6,
+      12.27
+     ],
+     "item": "standard soft drink can"
+    }
+   ]
+  },
+  "candle": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     7.0,
+     7.0,
+     7.88
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     7.0,
+     7.0,
+     7.88
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     1.5,
+     8.0
+    ],
+    [
+     2.0,
+     8.0
+    ],
+    [
+     3.8,
+     26.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/groups/314552638726693/posts/3526943877487537/",
+     "extents_cm": [
+      13.5,
+      13.5,
+      15.0
+     ],
+     "item": "one handmade candle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://littlekarmaco.com/pages/size-guide",
+     "extents_cm": [
+      6.0,
+      6.0,
+      6.5
+     ],
+     "item": "one standard candle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://care.vimvigorcandle.com/article/33-dimenions-candle-size",
+     "extents_cm": [
+      8.0,
+      8.0,
+      8.26
+     ],
+     "item": "Medium Copper Candle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.nobunto.com/shapes-sizes-candles",
+     "extents_cm": [
+      5.0,
+      5.0,
+      7.5
+     ],
+     "item": "pillar candle"
+    }
+   ]
+  },
+  "candy": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.5,
+     6.5
+    ],
+    [
+     2.0,
+     16.0
+    ]
+   ],
+   "source_list": []
+  },
+  "capsule": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.5,
+     3.7
+    ],
+    [
+     3.3,
+     4.2
+    ],
+    [
+     3.5,
+     4.5
+    ]
+   ],
+   "source_list": []
+  },
+  "car": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     144.78,
+     177.8,
+     462.28
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     144.78,
+     177.8,
+     462.28
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     2.2,
+     6.0
+    ],
+    [
+     2.8,
+     7.0
+    ],
+    [
+     6.5,
+     16.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/fb-answers/how-many-meters-is-an-average-car/",
+     "extents_cm": [
+      144.78,
+      177.8,
+      462.28
+     ],
+     "item": "compact sedan"
+    }
+   ]
+  },
+  "cassette": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.27,
+     6.35,
+     10.16
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.27,
+     6.35,
+     10.16
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     1.0,
+     1.8
+    ],
+    [
+     6.0,
+     7.0
+    ],
+    [
+     10.0,
+     11.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://volt.fandom.com/wiki/Cassette_tapes",
+     "extents_cm": [
+      1.27,
+      6.35,
+      10.16
+     ],
+     "item": "one cassette tape"
+    }
+   ]
+  },
+  "charger": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     3.5
+    ],
+    [
+     2.5,
+     6.5
+    ],
+    [
+     2.8,
+     13.0
+    ]
+   ],
+   "source_list": []
+  },
+  "cherry": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.6,
+     2.8
+    ],
+    [
+     1.7,
+     3.0
+    ],
+    [
+     1.8,
+     3.2
+    ]
+   ],
+   "source_list": []
+  },
+  "chocolate": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.5,
+     5.5,
+     15.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.5,
+     5.5,
+     15.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.7,
+     2.5
+    ],
+    [
+     3.0,
+     8.0
+    ],
+    [
+     8.0,
+     17.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://homework.study.com/explanation/a-chocolate-bar-has-the-following-dimensions-width-5-5-cm-length-15-cm-height-1-5-cm-the-total-mass-of-the-bar-is-50-g-what-is-the-density-of-the-bar-in-g-cubic-cm.html",
+     "extents_cm": [
+      1.5,
+      5.5,
+      15.0
+     ],
+     "item": "one chocolate bar"
+    }
+   ]
+  },
+  "cigarette": {
+   "sources": 1,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "all": {
+    "median_cm": [
+     0.79,
+     0.79,
+     8.4
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.5,
+     0.9
+    ],
+    [
+     0.5,
+     0.9
+    ],
+    [
+     7.0,
+     10.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "page",
+     "url": "https://www.premiumcustomboxes.com/cigarette-size-chart-and-packaging-guide-that-every-brand-needs-to-know/?srsltid=AY6E9602J6kRAWeLhtOW9GrFxNEm1af_-unnWupP0cE3dqg992tTESrE",
+     "extents_cm": [
+      0.79,
+      0.79,
+      8.4
+     ],
+     "item": "one king-size cigarette"
+    }
+   ]
+  },
+  "clementine": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 0,
+   "reviewed_range_cm": [
+    [
+     3.5,
+     6.0
+    ],
+    [
+     4.3,
+     7.0
+    ],
+    [
+     4.5,
+     7.5
+    ]
+   ],
+   "source_list": []
+  },
+  "clip": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     0.8,
+     3.0
+    ],
+    [
+     1.5,
+     5.0
+    ],
+    [
+     2.5,
+     12.0
+    ]
+   ],
+   "source_list": []
+  },
+  "clock": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     5.0,
+     27.5,
+     27.5
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     5.0,
+     27.5,
+     27.5
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     3.0,
+     7.0
+    ],
+    [
+     6.0,
+     11.0
+    ],
+    [
+     8.0,
+     13.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.nl/-/en/Karlsson-Minimum-Clock-Steel-White/dp/B077SGGXXM",
+     "extents_cm": [
+      5.0,
+      27.5,
+      27.5
+     ],
+     "item": "Karlsson Minimum wall clock"
+    }
+   ]
+  },
+  "clothespin": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     0.93,
+     4.45,
+     7.73
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     0.93,
+     4.45,
+     7.73
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     0.8,
+     1.5
+    ],
+    [
+     1.0,
+     2.2
+    ],
+    [
+     5.5,
+     10.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.target.com/p/50pk-clothespins-light-brown-room-essentials-8482/-/A-75662261",
+     "extents_cm": [
+      0.95,
+      7.62,
+      8.26
+     ],
+     "item": "one wooden clothespin"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dollargeneral.com/p/true-living-wooden-clothespins-32-ct/430002328879",
+     "extents_cm": [
+      0.9,
+      1.27,
+      7.2
+     ],
+     "item": "one wooden clothespin"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.ebay.com/itm/227428923548",
+     "extents_cm": [
+      0.32,
+      0.64,
+      2.54
+     ],
+     "item": "one wooden mini clothespin"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.target.com/p/50pk-clothespins-light-brown-room-essentials-8482/-/A-75662261",
+     "extents_cm": [
+      0.95,
+      7.62,
+      8.26
+     ],
+     "item": "one wooden clothespin"
+    }
+   ]
+  },
+  "coke": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     6.6,
+     6.6,
+     12.14
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     6.6,
+     6.6,
+     12.14
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     5.3,
+     7.0
+    ],
+    [
+     5.3,
+     7.0
+    ],
+    [
+     9.0,
+     24.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://inchesguide.com/coke-can-size/",
+     "extents_cm": [
+      6.6,
+      6.6,
+      12.27
+     ],
+     "item": "one standard 12 oz Coca-Cola can"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://writingtexts.com/coke-can-dimensions-guide/",
+     "extents_cm": [
+      6.61,
+      6.61,
+      12.22
+     ],
+     "item": "standard 12 oz Coca-Cola can"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://dimensionsbase.com/coke-can-dimensions/",
+     "extents_cm": [
+      5.41,
+      5.41,
+      10.01
+     ],
+     "item": "one 250 ml Coke can"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://inchesfeets.com/coke-can-size-dimensions/",
+     "extents_cm": [
+      6.6,
+      6.6,
+      12.06
+     ],
+     "item": "one 330 ml Coke can"
+    }
+   ]
+  },
+  "compass": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     0.8,
+     2.5
+    ],
+    [
+     4.0,
+     7.0
+    ],
+    [
+     4.5,
+     12.0
+    ]
+   ],
+   "source_list": []
+  },
+  "cone": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     8.0
+    ],
+    [
+     4.0,
+     8.0
+    ],
+    [
+     7.0,
+     18.0
+    ]
+   ],
+   "source_list": []
+  },
+  "cookie": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     0.6,
+     1.8
+    ],
+    [
+     4.5,
+     9.0
+    ],
+    [
+     4.5,
+     10.2
+    ]
+   ],
+   "source_list": []
+  },
+  "corkscrew": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     0.9,
+     6.3,
+     11.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     0.9,
+     6.3,
+     11.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.2,
+     4.5
+    ],
+    [
+     2.0,
+     8.0
+    ],
+    [
+     10.0,
+     20.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.nordicnest.com/brands/dorre/vale-bottle-opener-corkscrew-11x64x1-cm/",
+     "extents_cm": [
+      0.9,
+      6.3,
+      11.0
+     ],
+     "item": "Vale bottle opener corkscrew"
+    }
+   ]
+  },
+  "cube": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     4.0,
+     4.0,
+     4.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     4.0,
+     4.0,
+     4.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     2.0,
+     5.0
+    ],
+    [
+     2.0,
+     5.0
+    ],
+    [
+     2.0,
+     5.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/fb-answers/cube-dimensions-example/",
+     "extents_cm": [
+      4.0,
+      4.0,
+      4.0
+     ],
+     "item": "example cube"
+    }
+   ]
+  },
+  "cup": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     9.0,
+     9.0,
+     11.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     9.0,
+     9.0,
+     11.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     5.5,
+     9.5
+    ],
+    [
+     6.0,
+     9.5
+    ],
+    [
+     6.5,
+     13.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://papercupbull.com/blog/paper-cup-dimensions/",
+     "extents_cm": [
+      9.0,
+      9.0,
+      11.0
+     ],
+     "item": "12 oz double-wall paper cup"
+    }
+   ]
+  },
+  "cupcake": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     7.5
+    ],
+    [
+     5.0,
+     8.0
+    ],
+    [
+     5.0,
+     8.0
+    ]
+   ],
+   "source_list": []
+  },
+  "dinosaur": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     10.0
+    ],
+    [
+     4.0,
+     15.0
+    ],
+    [
+     8.0,
+     30.0
+    ]
+   ],
+   "source_list": []
+  },
+  "dog": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     12.0
+    ],
+    [
+     6.0,
+     15.0
+    ],
+    [
+     10.0,
+     25.0
+    ]
+   ],
+   "source_list": []
+  },
+  "doll": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     6.0
+    ],
+    [
+     4.0,
+     10.0
+    ],
+    [
+     9.0,
+     32.0
+    ]
+   ],
+   "source_list": []
+  },
+  "dropper": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     0.8,
+     3.5
+    ],
+    [
+     1.0,
+     3.5
+    ],
+    [
+     6.0,
+     12.0
+    ]
+   ],
+   "source_list": []
+  },
+  "duck": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     7.5
+    ],
+    [
+     4.5,
+     8.0
+    ],
+    [
+     5.0,
+     10.0
+    ]
+   ],
+   "source_list": []
+  },
+  "eclair": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.5,
+     5.0
+    ],
+    [
+     3.0,
+     6.0
+    ],
+    [
+     9.0,
+     16.0
+    ]
+   ],
+   "source_list": []
+  },
+  "egg": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     4.8
+    ],
+    [
+     4.0,
+     4.8
+    ],
+    [
+     5.3,
+     6.5
+    ]
+   ],
+   "source_list": []
+  },
+  "elephant": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     10.0
+    ],
+    [
+     4.0,
+     15.0
+    ],
+    [
+     8.0,
+     28.0
+    ]
+   ],
+   "source_list": []
+  },
+  "escargot": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     4.0
+    ],
+    [
+     2.5,
+     4.5
+    ],
+    [
+     3.0,
+     9.0
+    ]
+   ],
+   "source_list": []
+  },
+  "figurine": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     7.0
+    ],
+    [
+     3.0,
+     9.0
+    ],
+    [
+     5.0,
+     20.0
+    ]
+   ],
+   "source_list": []
+  },
+  "flamingo": {
+   "sources": 1,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "all": {
+    "median_cm": [
+     23.5,
+     132.33,
+     132.33
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     2.0,
+     10.0
+    ],
+    [
+     4.0,
+     15.0
+    ],
+    [
+     10.0,
+     30.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "page",
+     "url": "https://www.dimensions.com/element/american-flamingo-phoenicopterus-ruber",
+     "extents_cm": [
+      23.5,
+      132.33,
+      132.33
+     ],
+     "item": "American flamingo"
+    }
+   ]
+  },
+  "flashlight": {
+   "sources": 8,
+   "snippet_sources": 8,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     3.55,
+     3.9,
+     14.45
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     3.55,
+     3.9,
+     14.45
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     2.0,
+     4.5
+    ],
+    [
+     2.0,
+     4.5
+    ],
+    [
+     9.0,
+     20.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.olight.com/blog/flashlight-size-chart",
+     "extents_cm": [
+      2.95,
+      2.95,
+      13.9
+     ],
+     "item": "Warrior 3S handheld flashlight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.elliottelectric.com/Media/56028-KLE",
+     "extents_cm": [
+      3.29,
+      3.53,
+      12.18
+     ],
+     "item": "LED flashlight with work light"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://comparesizes.com/comparison/Flashlight-size-comparison/1551171083564",
+     "extents_cm": [
+      8.6,
+      8.6,
+      18.8
+     ],
+     "item": "TK75 flashlight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.ladesupply.com/klein-tools-56040-rechargeable-focus-flashlight-with-laser-940565/p",
+     "extents_cm": [
+      2.44,
+      3.99,
+      15.19
+     ],
+     "item": "Klein Tools 56040 flashlight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.gmesupply.com/klein-tools-rechargeable-led-flashlight-with-worklight?srsltid=AY6E961UJq-_srMwbw-W7QM7eR4hG3lacZJciLv-v0xdozxFn2hD6YXQ",
+     "extents_cm": [
+      3.81,
+      3.81,
+      3.81
+     ],
+     "item": "Klein Tools rechargeable LED flashlight with worklight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.walterswholesale.com/klein-tools-56412-dustproof-rechargeable-led-flashlight-with-worklight-500-315-375-235-35-lumens-eco-worklight-mode-orange-1065047/p",
+     "extents_cm": [
+      3.81,
+      3.81,
+      3.81
+     ],
+     "item": "Klein Tools 56412 flashlight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/silverknight.ph/posts/silverknightproductoutdoor-flashlightmodel401materialaluminum-alloysize1545-cmzo/996377015848069/",
+     "extents_cm": [
+      4.5,
+      4.5,
+      15.0
+     ],
+     "item": "Model 401 outdoor flashlight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.testequity.com/product/10034486-56040",
+     "extents_cm": [
+      2.44,
+      3.99,
+      15.19
+     ],
+     "item": "Klein Tools 56040 flashlight"
+    }
+   ]
+  },
+  "floss": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     1.0,
+     2.2
+    ],
+    [
+     3.5,
+     5.5
+    ],
+    [
+     4.5,
+     8.0
+    ]
+   ],
+   "source_list": []
+  },
+  "freshener": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     4.85,
+     6.85,
+     11.76
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     4.85,
+     6.85,
+     11.76
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     4.0,
+     8.0
+    ],
+    [
+     5.0,
+     9.0
+    ],
+    [
+     10.0,
+     25.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/fb-answers/how-long-is-an-air-freshener-can-in-inches/",
+     "extents_cm": [
+      6.7,
+      6.7,
+      16.51
+     ],
+     "item": "aerosol air freshener can"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK579080/",
+     "extents_cm": [
+      1.0,
+      1.0,
+      2.0
+     ],
+     "item": "vacuum cleaner freshener stick"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://airspencer.com.au/what-is-air-spencer/?srsltid=AY6E960cn2nvg3dw7XD8MMOpdKOCO_0c9cL5unAmpjvXSReVh-4KU6Jl",
+     "extents_cm": [
+      3.0,
+      7.0,
+      7.0
+     ],
+     "item": "Air Spencer Cartridge freshener"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://dr-scent.net/en/products/aerosol-dispenser-led?srsltid=AY6E960t4-rne4__Kh_CUVGeik8EzF-uWYZJqP-TRB4awjI_oADZ6XUj",
+     "extents_cm": [
+      8.0,
+      8.2,
+      23.7
+     ],
+     "item": "LED aerosol freshener dispenser"
+    }
+   ]
+  },
+  "fry": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     0.7,
+     1.3
+    ],
+    [
+     0.7,
+     1.3
+    ],
+    [
+     4.0,
+     10.0
+    ]
+   ],
+   "source_list": []
+  },
+  "fudge": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.5,
+     3.5,
+     3.5
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.5,
+     3.5,
+     3.5
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     1.5,
+     3.0
+    ],
+    [
+     2.5,
+     5.0
+    ],
+    [
+     3.0,
+     6.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.instagram.com/p/DeotteWN0xF/",
+     "extents_cm": [
+      1.5,
+      3.5,
+      3.5
+     ],
+     "item": "Fudge Munch block"
+    }
+   ]
+  },
+  "funnel": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     23.62,
+     24.77,
+     26.91
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     23.62,
+     24.77,
+     26.91
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     5.0,
+     12.0
+    ],
+    [
+     5.0,
+     12.0
+    ],
+    [
+     6.0,
+     16.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.com/Plastic-Funnels-Filling-Essential-Perfumes/dp/B0B5RBWP54",
+     "extents_cm": [
+      6.5,
+      6.5,
+      7.01
+     ],
+     "item": "one small plastic funnel"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.derekhennen.com/blog/2021/10/2/berlese-funnel",
+     "extents_cm": [
+      28.57,
+      30.48,
+      30.48
+     ],
+     "item": "Berlese-Tullgren funnel"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://homebrew.rahrbsg.com/12-plastic-funnel",
+     "extents_cm": [
+      28.19,
+      30.48,
+      30.48
+     ],
+     "item": "12-inch plastic funnel"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.wirthco.com/3-quartpolyethylenedrumfunnel.html",
+     "extents_cm": [
+      19.05,
+      19.05,
+      23.34
+     ],
+     "item": "3-quart polyethylene drum funnel"
+    }
+   ]
+  },
+  "ginger": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     2.52,
+     7.17,
+     10.99
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     2.52,
+     7.17,
+     10.99
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     2.0,
+     5.0
+    ],
+    [
+     3.5,
+     8.5
+    ],
+    [
+     6.0,
+     15.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.researchgate.net/publication/334623814_PHYSICAL_PROPERTIES_OF_FRESH_GINGER_Zingiber_officinale_RHIZOMES",
+     "extents_cm": [
+      2.52,
+      7.17,
+      10.99
+     ],
+     "item": "one fresh ginger rhizome"
+    }
+   ]
+  },
+  "glasses": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     3.0,
+     5.5
+    ],
+    [
+     4.0,
+     6.0
+    ],
+    [
+     13.0,
+     15.5
+    ]
+   ],
+   "source_list": []
+  },
+  "glue": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.12,
+     1.12,
+     22.35
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.12,
+     1.12,
+     22.35
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.5,
+     4.0
+    ],
+    [
+     2.5,
+     6.5
+    ],
+    [
+     7.0,
+     17.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://nationalbookstore.com/products/best-buy-glue-hot-melt-112mmx88-inches-big-4s-cs0811011-school-office-supplies?variant=45247823675507&srsltid=AY6E960kjSrwQbvhFzmLSQj8tUybkgaNBbUaFBPtr-Mqnsn9QC2AJ42I",
+     "extents_cm": [
+      1.12,
+      1.12,
+      22.35
+     ],
+     "item": "one hot-melt glue stick"
+    }
+   ]
+  },
+  "grape": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     1.4,
+     7.0
+    ],
+    [
+     1.5,
+     8.0
+    ],
+    [
+     2.0,
+     15.0
+    ]
+   ],
+   "source_list": []
+  },
+  "hamburger": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     10.16,
+     10.16,
+     414.02
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     10.16,
+     10.16,
+     414.02
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     3.5,
+     7.0
+    ],
+    [
+     6.0,
+     11.0
+    ],
+    [
+     6.0,
+     12.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://brainly.com/question/16359531",
+     "extents_cm": [
+      10.16,
+      10.16,
+      414.02
+     ],
+     "item": "one Wendy's square hamburger"
+    }
+   ]
+  },
+  "hammer": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     4.0,
+     13.0,
+     36.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     4.0,
+     13.0,
+     36.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     2.0,
+     4.0
+    ],
+    [
+     5.0,
+     13.0
+    ],
+    [
+     15.0,
+     30.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://euromasterbg.com/uploads/products/presenters/B_013/240146_en-us.pdf",
+     "extents_cm": [
+      4.0,
+      13.0,
+      36.0
+     ],
+     "item": "one wooden-handle hammer"
+    }
+   ]
+  },
+  "honey": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     4.5,
+     8.5
+    ],
+    [
+     5.0,
+     9.0
+    ],
+    [
+     8.0,
+     20.0
+    ]
+   ],
+   "source_list": []
+  },
+  "inhaler": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     3.5
+    ],
+    [
+     3.0,
+     5.0
+    ],
+    [
+     6.5,
+     10.0
+    ]
+   ],
+   "source_list": []
+  },
+  "inkpad": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     4.0,
+     5.5,
+     9.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     4.0,
+     5.5,
+     9.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.2,
+     2.5
+    ],
+    [
+     3.5,
+     7.0
+    ],
+    [
+     3.5,
+     11.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.com.be/-/en/Connect-Colours-Black-Blue-Green/dp/B00WKM3BXY",
+     "extents_cm": [
+      4.0,
+      5.5,
+      9.0
+     ],
+     "item": "one Connect ink pad"
+    }
+   ]
+  },
+  "ipod": {
+   "sources": 3,
+   "snippet_sources": 3,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.04,
+     6.1,
+     10.41
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.04,
+     6.1,
+     10.41
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.5,
+     1.4
+    ],
+    [
+     3.8,
+     6.5
+    ],
+    [
+     7.5,
+     12.5
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://support.apple.com/en-us/112321",
+     "extents_cm": [
+      1.04,
+      6.1,
+      10.41
+     ],
+     "item": "iPod classic (120GB)"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/fb-answers/ipod-classic-sizes/",
+     "extents_cm": [
+      1.05,
+      6.18,
+      10.35
+     ],
+     "item": "iPod Classic"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.reddit.com/r/ipod/comments/15vaw37/what_model_of_ipod_is_this_i_got_it_in_2010_or/",
+     "extents_cm": [
+      1.0,
+      6.0,
+      11.0
+     ],
+     "item": "iPod touch"
+    }
+   ]
+  },
+  "jar": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     15.82,
+     15.82,
+     19.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     15.82,
+     15.82,
+     19.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     5.0,
+     10.0
+    ],
+    [
+     5.5,
+     10.0
+    ],
+    [
+     7.0,
+     18.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://jarsinmalaysia.com/ultimate-guide-1-jar-sizes/?srsltid=AY6E961Uj1WOO3ByBZbntSVt5z3loRNiRmLb5CFboFTLX9Rd4KC7MWnR",
+     "extents_cm": [
+      15.82,
+      15.82,
+      19.0
+     ],
+     "item": "big jar"
+    }
+   ]
+  },
+  "knife": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     4.14,
+     12.7,
+     28.57
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     4.14,
+     12.7,
+     28.57
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     0.5,
+     2.0
+    ],
+    [
+     1.5,
+     4.5
+    ],
+    [
+     15.0,
+     33.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-365-utility-knife",
+     "extents_cm": [
+      4.14,
+      12.7,
+      28.57
+     ],
+     "item": "IKEA 365+ Utility Knife"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-365-utility-knife",
+     "extents_cm": [
+      4.14,
+      12.7,
+      28.57
+     ],
+     "item": "IKEA 365+ Utility Knife"
+    }
+   ]
+  },
+  "ladle": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     13.5,
+     14.0,
+     14.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     13.5,
+     14.0,
+     14.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     4.0,
+     8.0
+    ],
+    [
+     7.0,
+     10.0
+    ],
+    [
+     25.0,
+     36.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.debuyer.com/en/ladle-heavy-duty-stainless-steel-492.html",
+     "extents_cm": [
+      13.5,
+      14.0,
+      14.0
+     ],
+     "item": "heavy-duty stainless steel ladle"
+    }
+   ]
+  },
+  "lamb-chop": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.5,
+     3.5
+    ],
+    [
+     5.0,
+     9.0
+    ],
+    [
+     8.0,
+     15.0
+    ]
+   ],
+   "source_list": []
+  },
+  "lego": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     0.96,
+     1.58,
+     3.18
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     0.96,
+     1.58,
+     3.18
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.8,
+     2.4
+    ],
+    [
+     0.8,
+     3.3
+    ],
+    [
+     1.5,
+     6.5
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://brickfact.com/blog/guidebooks/lego-brick-dimensions",
+     "extents_cm": [
+      0.96,
+      1.58,
+      3.18
+     ],
+     "item": "standard 2 \u00d7 4 Lego brick"
+    }
+   ]
+  },
+  "lime": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     3.0,
+     5.5
+    ],
+    [
+     3.5,
+     6.0
+    ],
+    [
+     4.0,
+     7.0
+    ]
+   ],
+   "source_list": []
+  },
+  "liner": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     57.47,
+     68.58,
+     114.3
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     57.47,
+     68.58,
+     114.3
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     2.5,
+     4.0
+    ],
+    [
+     4.5,
+     7.5
+    ],
+    [
+     4.5,
+     7.5
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.polybags.com/how-to-measure-for-a-box-liner/",
+     "extents_cm": [
+      111.76,
+      132.08,
+      223.52
+     ],
+     "item": "one box liner"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://foliay.com/blogs/baking-ideas/cupcake-liner-sizes-explained-mini-midi-standard?srsltid=AY6E960Po8OjDmVS_ZmHf4IUPDeQ5-CkRP85Ktg4wHLPi1lDr5VO2UFp",
+     "extents_cm": [
+      3.17,
+      5.08,
+      5.08
+     ],
+     "item": "one standard cupcake liner"
+    }
+   ]
+  },
+  "lock": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.2,
+     3.5
+    ],
+    [
+     3.0,
+     6.5
+    ],
+    [
+     4.5,
+     11.0
+    ]
+   ],
+   "source_list": []
+  },
+  "lollipop": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     7.5,
+     7.5,
+     19.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     7.5,
+     7.5,
+     19.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     0.8,
+     3.2
+    ],
+    [
+     1.8,
+     5.5
+    ],
+    [
+     7.0,
+     15.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.etsy.com/listing/1859086440/decorative-marshmallow-lollipop-in",
+     "extents_cm": [
+      7.5,
+      7.5,
+      19.0
+     ],
+     "item": "one decorative marshmallow lollipop"
+    }
+   ]
+  },
+  "magnet": {
+   "sources": 3,
+   "snippet_sources": 3,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     0.85,
+     1.2,
+     2.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     0.85,
+     1.2,
+     2.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.5,
+     2.5
+    ],
+    [
+     1.0,
+     6.0
+    ],
+    [
+     2.0,
+     10.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.reddit.com/r/Magnets/comments/1gxjp1g/magnet_size_change/",
+     "extents_cm": [
+      0.49,
+      2.67,
+      3.76
+     ],
+     "item": "block-style magnet"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.magnet-shop.com/datasheets/KM-1-S_EN_01_Datasheet.pdf",
+     "extents_cm": [
+      0.85,
+      0.85,
+      1.25
+     ],
+     "item": "one small cone magnet"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.hsmagnets.com/blog/sizes-planning-magnetic-discs/",
+     "extents_cm": [
+      1.2,
+      1.2,
+      2.0
+     ],
+     "item": "hook planning magnet"
+    }
+   ]
+  },
+  "marker": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.0,
+     2.0
+    ],
+    [
+     1.0,
+     2.0
+    ],
+    [
+     11.0,
+     15.0
+    ]
+   ],
+   "source_list": []
+  },
+  "measure": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     4.5
+    ],
+    [
+     5.0,
+     8.0
+    ],
+    [
+     5.5,
+     9.0
+    ]
+   ],
+   "source_list": []
+  },
+  "moose": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     12.0
+    ],
+    [
+     6.0,
+     15.0
+    ],
+    [
+     10.0,
+     25.0
+    ]
+   ],
+   "source_list": []
+  },
+  "mouse": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     4.1,
+     6.45,
+     11.9
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     4.1,
+     6.45,
+     11.9
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     2.8,
+     4.5
+    ],
+    [
+     5.5,
+     7.5
+    ],
+    [
+     9.0,
+     13.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.eloshapes.com/mouse/compare",
+     "extents_cm": [
+      4.1,
+      6.45,
+      11.9
+     ],
+     "item": "one computer mouse"
+    }
+   ]
+  },
+  "muffin": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     7.5
+    ],
+    [
+     5.5,
+     8.5
+    ],
+    [
+     5.5,
+     9.0
+    ]
+   ],
+   "source_list": []
+  },
+  "mushroom": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     5.0
+    ],
+    [
+     2.5,
+     6.0
+    ],
+    [
+     3.0,
+     8.0
+    ]
+   ],
+   "source_list": []
+  },
+  "nutcracker": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     10.0,
+     10.0,
+     63.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     10.0,
+     10.0,
+     63.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.0,
+     2.5
+    ],
+    [
+     3.0,
+     6.0
+    ],
+    [
+     13.0,
+     20.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.holyart.com/christmas/christmas-home-decorations/christmas-nutcracker-figurines/wooden-christmas-nutcracker-with-candy-cane-60x10x10-cm",
+     "extents_cm": [
+      10.0,
+      10.0,
+      63.0
+     ],
+     "item": "wooden Christmas nutcracker figurine"
+    }
+   ]
+  },
+  "oil": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     4.5,
+     9.0
+    ],
+    [
+     5.0,
+     9.0
+    ],
+    [
+     15.0,
+     30.0
+    ]
+   ],
+   "source_list": []
+  },
+  "onion": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     8.5
+    ],
+    [
+     5.0,
+     10.0
+    ],
+    [
+     5.0,
+     10.0
+    ]
+   ],
+   "source_list": []
+  },
+  "opener": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     0.8,
+     5.0
+    ],
+    [
+     3.0,
+     7.0
+    ],
+    [
+     10.0,
+     22.0
+    ]
+   ],
+   "source_list": []
+  },
+  "orange": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     5.0,
+     9.0
+    ],
+    [
+     5.5,
+     9.0
+    ],
+    [
+     5.5,
+     9.5
+    ]
+   ],
+   "source_list": []
+  },
+  "pacifier": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     5.7,
+     5.8,
+     6.5
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     5.7,
+     5.8,
+     6.5
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     2.8,
+     5.0
+    ],
+    [
+     3.5,
+     5.5
+    ],
+    [
+     4.5,
+     7.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.thedottydiapercompany.co.uk/product/yellow-adult-pacifier/",
+     "extents_cm": [
+      5.7,
+      5.8,
+      6.5
+     ],
+     "item": "one yellow adult pacifier"
+    }
+   ]
+  },
+  "padlock": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.5,
+     3.2
+    ],
+    [
+     3.0,
+     6.5
+    ],
+    [
+     4.5,
+     10.0
+    ]
+   ],
+   "source_list": []
+  },
+  "paperweight": {
+   "sources": 6,
+   "snippet_sources": 6,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     5.1,
+     6.42,
+     8.7
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     5.1,
+     6.42,
+     8.7
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     2.0,
+     6.0
+    ],
+    [
+     5.0,
+     9.0
+    ],
+    [
+     5.0,
+     11.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/groups/226281020878009/posts/1908935379279223/",
+     "extents_cm": [
+      4.7,
+      5.0,
+      5.0
+     ],
+     "item": "glass paperweight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://boijmans.nl/en/collection/artworks/paperweight-108033",
+     "extents_cm": [
+      5.5,
+      6.5,
+      6.5
+     ],
+     "item": "one paperweight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.ebay.com/itm/166720189675",
+     "extents_cm": [
+      8.5,
+      8.5,
+      8.5
+     ],
+     "item": "Totoro crystal paperweight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.glasstone.com/products/paperweight-crystal-ball",
+     "extents_cm": [
+      10.0,
+      10.0,
+      10.0
+     ],
+     "item": "medium crystal ball paperweight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.guptanovalties.com/paper-weight.html",
+     "extents_cm": [
+      3.81,
+      6.35,
+      8.89
+     ],
+     "item": "green acrylic paperweight"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.guptanovalties.com/paper-weight.html",
+     "extents_cm": [
+      3.81,
+      6.35,
+      8.89
+     ],
+     "item": "green acrylic paperweight"
+    }
+   ]
+  },
+  "peach": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     4.5,
+     7.5
+    ],
+    [
+     5.0,
+     8.0
+    ],
+    [
+     5.0,
+     8.5
+    ]
+   ],
+   "source_list": []
+  },
+  "peeler": {
+   "sources": 6,
+   "snippet_sources": 6,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.4,
+     6.5,
+     14.85
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.4,
+     6.5,
+     14.85
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.8,
+     2.5
+    ],
+    [
+     1.5,
+     7.5
+    ],
+    [
+     10.0,
+     20.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-vardagen-potato-peeler",
+     "extents_cm": [
+      2.79,
+      18.01,
+      200.66
+     ],
+     "item": "IKEA Vardagen Potato Peeler"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.sg/CC-1216-Peeler-Yellow-Length-Height/dp/B07P3L3VHC",
+     "extents_cm": [
+      2.03,
+      7.62,
+      17.02
+     ],
+     "item": "Pearl Metal CC-1216 peeler"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://tallulahs.myshopify.com/collections/gadgets/products/universal-peeler",
+     "extents_cm": [
+      1.0,
+      4.0,
+      17.0
+     ],
+     "item": "Universal Peeler"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dannyhome.co.za/product/nylon-peeler-12cm/",
+     "extents_cm": [
+      1.4,
+      6.5,
+      12.0
+     ],
+     "item": "nylon peeler"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.nordicnest.com/brands/dorre/suki-peeler-123x53-cm/",
+     "extents_cm": [
+      1.0,
+      5.5,
+      12.7
+     ],
+     "item": "Suki peeler"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dannyhome.co.za/product/nylon-peeler-12cm/",
+     "extents_cm": [
+      1.4,
+      6.5,
+      12.0
+     ],
+     "item": "nylon peeler"
+    }
+   ]
+  },
+  "peg": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.0,
+     1.0,
+     3.6
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.0,
+     1.0,
+     3.6
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.8,
+     3.0
+    ],
+    [
+     0.8,
+     3.0
+    ],
+    [
+     3.0,
+     15.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.reddit.com/r/Crokinole/comments/1e3pi3l/metric_peg_size/",
+     "extents_cm": [
+      1.0,
+      1.0,
+      3.6
+     ],
+     "item": "latex-covered Crokinole peg"
+    }
+   ]
+  },
+  "pen": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.3,
+     1.3,
+     13.7
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.3,
+     1.3,
+     13.7
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.7,
+     1.3
+    ],
+    [
+     0.7,
+     1.3
+    ],
+    [
+     12.0,
+     16.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.vintagepens.com/pen_measurements.shtml",
+     "extents_cm": [
+      1.3,
+      1.3,
+      13.7
+     ],
+     "item": "Lamy 2000 fountain pen"
+    }
+   ]
+  },
+  "pencil": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     0.66,
+     6.75,
+     15.84
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     0.66,
+     6.75,
+     15.84
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     0.6,
+     0.9
+    ],
+    [
+     0.6,
+     0.9
+    ],
+    [
+     9.0,
+     19.5
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.tombow.com/en/mamechishiki/p22/",
+     "extents_cm": [
+      0.8,
+      0.8,
+      17.2
+     ],
+     "item": "one pencil"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://comparesizes.com/comparison/Pencil-vs-Pencil-size-comparison/1792428723732",
+     "extents_cm": [
+      0.51,
+      12.7,
+      14.48
+     ],
+     "item": "one pencil (first variant)"
+    }
+   ]
+  },
+  "pepper": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     3.5,
+     10.0
+    ],
+    [
+     3.5,
+     10.0
+    ],
+    [
+     6.0,
+     14.0
+    ]
+   ],
+   "source_list": []
+  },
+  "persimmon": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 0,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     7.5
+    ],
+    [
+     5.0,
+     8.5
+    ],
+    [
+     5.0,
+     9.0
+    ]
+   ],
+   "source_list": []
+  },
+  "phone": {
+   "sources": 1,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "all": {
+    "median_cm": [
+     0.77,
+     7.45,
+     15.75
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.7,
+     1.3
+    ],
+    [
+     6.4,
+     8.0
+    ],
+    [
+     13.0,
+     17.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "page",
+     "url": "https://www.honor.com/sa-en/blog/phone-screen-size-dimensions/",
+     "extents_cm": [
+      0.77,
+      7.45,
+      15.75
+     ],
+     "item": "medium-sized smartphone"
+    }
+   ]
+  },
+  "pickle": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.8,
+     4.5
+    ],
+    [
+     2.0,
+     5.0
+    ],
+    [
+     5.0,
+     13.0
+    ]
+   ],
+   "source_list": []
+  },
+  "pinecone": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     3.0,
+     7.0
+    ],
+    [
+     3.0,
+     7.5
+    ],
+    [
+     4.0,
+     15.0
+    ]
+   ],
+   "source_list": []
+  },
+  "plush": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     13.0,
+     15.0,
+     21.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     13.0,
+     15.0,
+     21.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     4.0,
+     12.0
+    ],
+    [
+     6.0,
+     15.0
+    ],
+    [
+     10.0,
+     25.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.reddit.com/r/NoStupidQuestions/comments/a3x3le/i_cant_figure_out_the_size_of_a_plush_toy_i/",
+     "extents_cm": [
+      13.0,
+      15.0,
+      21.0
+     ],
+     "item": "one plush toy"
+    }
+   ]
+  },
+  "pod": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     10.16,
+     15.24,
+     25.4
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     10.16,
+     15.24,
+     25.4
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     2.5,
+     5.0
+    ],
+    [
+     3.3,
+     5.5
+    ],
+    [
+     3.7,
+     6.3
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.reddit.com/r/moving/comments/1jcurbz/pods_16_foot_container_full_interior_dimensions/",
+     "extents_cm": [
+      10.16,
+      15.24,
+      25.4
+     ],
+     "item": "interior of one PODS container"
+    }
+   ]
+  },
+  "popsicle": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 0,
+   "reviewed_range_cm": [
+    [
+     1.5,
+     2.8
+    ],
+    [
+     3.0,
+     5.0
+    ],
+    [
+     10.0,
+     17.0
+    ]
+   ],
+   "source_list": []
+  },
+  "prune": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.0,
+     2.2
+    ],
+    [
+     1.8,
+     3.2
+    ],
+    [
+     2.5,
+     4.5
+    ]
+   ],
+   "source_list": []
+  },
+  "puncher": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     6.5
+    ],
+    [
+     4.0,
+     10.0
+    ],
+    [
+     9.0,
+     16.0
+    ]
+   ],
+   "source_list": []
+  },
+  "rabbit": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     12.0
+    ],
+    [
+     6.0,
+     15.0
+    ],
+    [
+     10.0,
+     25.0
+    ]
+   ],
+   "source_list": []
+  },
+  "raspberry": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     1.2,
+     2.2
+    ],
+    [
+     1.4,
+     2.4
+    ],
+    [
+     1.5,
+     2.8
+    ]
+   ],
+   "source_list": []
+  },
+  "rod": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     0.8,
+     2.5
+    ],
+    [
+     0.8,
+     2.5
+    ],
+    [
+     10.0,
+     30.0
+    ]
+   ],
+   "source_list": []
+  },
+  "roller": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     6.0
+    ],
+    [
+     4.5,
+     6.5
+    ],
+    [
+     12.0,
+     25.0
+    ]
+   ],
+   "source_list": []
+  },
+  "salami": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     6.0,
+     6.0,
+     30.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     6.0,
+     6.0,
+     30.0
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     3.0,
+     8.0
+    ],
+    [
+     3.0,
+     8.0
+    ],
+    [
+     12.0,
+     30.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5778206/",
+     "extents_cm": [
+      6.0,
+      6.0,
+      30.0
+     ],
+     "item": "one Italian salami"
+    }
+   ]
+  },
+  "sausage": {
+   "sources": 1,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "all": {
+    "median_cm": [
+     1.0,
+     3.81,
+     15.24
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.8,
+     4.0
+    ],
+    [
+     1.8,
+     4.5
+    ],
+    [
+     8.0,
+     20.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "page",
+     "url": "https://www.scribd.com/document/532193232/Sausage-a-Country-by-Country",
+     "extents_cm": [
+      1.0,
+      3.81,
+      15.24
+     ],
+     "item": "one Landj\u00e4ger sausage"
+    }
+   ]
+  },
+  "scissors": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.55,
+     6.8,
+     15.65
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.55,
+     6.8,
+     15.65
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.8,
+     1.6
+    ],
+    [
+     5.0,
+     9.0
+    ],
+    [
+     12.0,
+     23.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.com.be/-/en/Precision-Scissors-11-Straight-Piece/dp/B0074GOX4W",
+     "extents_cm": [
+      2.0,
+      6.0,
+      11.0
+     ],
+     "item": "one pair of precision scissors"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.homecentre.com/ae/en/buy-essential-3-piece-scissors-set/p/163640846",
+     "extents_cm": [
+      1.1,
+      7.6,
+      20.3
+     ],
+     "item": "one pair of scissors"
+    }
+   ]
+  },
+  "scourer": {
+   "sources": 3,
+   "snippet_sources": 3,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     3.5,
+     8.38,
+     10.92
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     3.5,
+     8.38,
+     10.92
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     3.0,
+     6.0
+    ],
+    [
+     6.0,
+     9.0
+    ],
+    [
+     6.0,
+     10.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.sg/OHE-Kitchen-Scourer-Length-Keeping/dp/B0FDWPTT79",
+     "extents_cm": [
+      5.08,
+      8.38,
+      10.92
+     ],
+     "item": "one palm kitchen scourer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://filltofull.co/product/maxcare-sponge-scourers-6-pack/",
+     "extents_cm": [
+      1.6,
+      9.0,
+      13.5
+     ],
+     "item": "one sponge scourer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.broschdirect.com/cleaning/cleaning-equipment/cleaning-cloths-sponges/superbright-sponge-scourer-household-size?srsltid=AY6E963Y1wR_4EQoH0pGdGHcnx8eS54YFr5STOgzMVyfcZIqaig5e89V",
+     "extents_cm": [
+      3.5,
+      5.5,
+      8.5
+     ],
+     "item": "one Super Bright sponge scourer"
+    }
+   ]
+  },
+  "scraper": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     3.5,
+     10.0
+    ],
+    [
+     14.0,
+     28.0
+    ]
+   ],
+   "source_list": []
+  },
+  "screwdriver": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     3.8
+    ],
+    [
+     2.0,
+     3.8
+    ],
+    [
+     10.0,
+     27.0
+    ]
+   ],
+   "source_list": []
+  },
+  "seashell": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     0.8,
+     4.0
+    ],
+    [
+     2.0,
+     7.0
+    ],
+    [
+     3.0,
+     10.0
+    ]
+   ],
+   "source_list": []
+  },
+  "shaker": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     3.0,
+     3.0,
+     6.99
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     3.0,
+     3.0,
+     6.99
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     3.5,
+     6.0
+    ],
+    [
+     3.5,
+     6.0
+    ],
+    [
+     6.0,
+     16.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-plats-salt-pepper-shakers",
+     "extents_cm": [
+      3.0,
+      3.0,
+      6.99
+     ],
+     "item": "one IKEA Plats salt or pepper shaker"
+    }
+   ]
+  },
+  "sharpener": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.32,
+     4.11,
+     6.77
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.32,
+     4.11,
+     6.77
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.0,
+     4.0
+    ],
+    [
+     1.5,
+     4.5
+    ],
+    [
+     2.4,
+     6.5
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.jetpens.com/Dux-Brass-Sharpener-Double-Hole-Wedge/pd/29474?srsltid=AY6E961dHiKfUX2T7mQ4cEW2wvyO8g8_PwA9UYF0Rjq7vqu4DyAAmAZR",
+     "extents_cm": [
+      1.4,
+      2.5,
+      2.5
+     ],
+     "item": "Dux double-hole brass sharpener"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://en.wikipedia.org/wiki/Pencil_sharpener",
+     "extents_cm": [
+      1.11,
+      1.59,
+      2.54
+     ],
+     "item": "rectangular block pencil sharpener"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://us.maped.com/product/classic-1-hole-compact-metal-pencil-sharpener/",
+     "extents_cm": [
+      1.25,
+      5.75,
+      11.0
+     ],
+     "item": "compact metal pencil sharpener"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.mscdirect.com/product/details/32850406",
+     "extents_cm": [
+      1.91,
+      5.71,
+      24.13
+     ],
+     "item": "Klein Tools knife sharpener"
+    }
+   ]
+  },
+  "spatula": {
+   "sources": 5,
+   "snippet_sources": 5,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     3.0,
+     10.16,
+     40.64
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     3.0,
+     10.16,
+     40.64
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.0,
+     4.0
+    ],
+    [
+     4.0,
+     10.0
+    ],
+    [
+     20.0,
+     36.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.myntra.com/Spatula/Baskety/Baskety-Black-3-Pieces-Non-Scratch-Small-Spoon-Jar-Spatula-And-Basting-Brush-Spatula/32683268/buy",
+     "extents_cm": [
+      1.0,
+      4.5,
+      21.0
+     ],
+     "item": "mini spatula"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.com/Stainless-Professional-Turner-Spatula-Thailand/dp/B008X04KM8",
+     "extents_cm": [
+      3.0,
+      10.16,
+      40.64
+     ],
+     "item": "one stainless steel wok turner spatula"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.thetuscankitchen.com/products/copy-of-rosle-silicone-spatula-26cm-10-2",
+     "extents_cm": [
+      1.0,
+      5.0,
+      26.0
+     ],
+     "item": "R\u00f6sle silicone spatula, 26 cm variant"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-bakglad-rubber-spatula",
+     "extents_cm": [
+      5.0,
+      26.01,
+      99.06
+     ],
+     "item": "IKEA Bakglad Rubber Spatula"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.rostistore.com/eu/products/kitchen-utensils/rosti-classic-spatula-23783.html?dwvar_23783_color=s",
+     "extents_cm": [
+      5.5,
+      28.0,
+      47.5
+     ],
+     "item": "Rosti Classic Spatula, 26 cm variant"
+    }
+   ]
+  },
+  "spoon": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     0.8,
+     2.5
+    ],
+    [
+     2.5,
+     6.0
+    ],
+    [
+     13.0,
+     25.0
+    ]
+   ],
+   "source_list": []
+  },
+  "stopper": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     2.22,
+     2.22,
+     2.52
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     2.22,
+     2.22,
+     2.52
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     1.5,
+     4.5
+    ],
+    [
+     1.5,
+     5.0
+    ],
+    [
+     2.5,
+     8.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.sciencecompany.com/Black-Rubber-Stoppers-Size-Chart.aspx",
+     "extents_cm": [
+      2.54,
+      2.54,
+      2.54
+     ],
+     "item": "#4 black rubber stopper"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://etolrubber.com/rubber-stopper-sizes-chart-3/",
+     "extents_cm": [
+      1.9,
+      1.9,
+      2.5
+     ],
+     "item": "size 1 rubber stopper"
+    }
+   ]
+  },
+  "straw": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     0.64,
+     0.64,
+     21.84
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     0.64,
+     0.64,
+     21.84
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     0.5,
+     1.2
+    ],
+    [
+     0.5,
+     1.2
+    ],
+    [
+     13.0,
+     26.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.goodstartpackaging.com/content/Brochures/Straw_Size_Guide.pdf?srsltid=AY6E963Q7nwljECS8JAduQbr3bgbpj9d2bCJOCh1mCDz4jIGeCwKsiVK",
+     "extents_cm": [
+      0.63,
+      0.63,
+      19.68
+     ],
+     "item": "standard drinking straw"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-fornyande-drinking-straws",
+     "extents_cm": [
+      19.99,
+      60.96,
+      60.96
+     ],
+     "item": "one IKEA F\u00f6rnyande paper drinking straw"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://renouvo.net/biodegradable-compostable/drinking-straw-size-chart/",
+     "extents_cm": [
+      0.6,
+      0.6,
+      14.0
+     ],
+     "item": "cocktail straw"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/fb-answers/standard-straw-size/",
+     "extents_cm": [
+      0.64,
+      0.64,
+      24.0
+     ],
+     "item": "standard drinking straw"
+    }
+   ]
+  },
+  "sushi": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     4.0
+    ],
+    [
+     2.5,
+     5.0
+    ],
+    [
+     3.0,
+     7.5
+    ]
+   ],
+   "source_list": []
+  },
+  "sweet": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     1.0,
+     3.0
+    ],
+    [
+     1.5,
+     6.5
+    ],
+    [
+     2.0,
+     16.0
+    ]
+   ],
+   "source_list": []
+  },
+  "tachometer": {
+   "sources": 2,
+   "snippet_sources": 2,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     5.48,
+     7.08,
+     9.66
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     5.48,
+     7.08,
+     9.66
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     3.0,
+     4.0
+    ],
+    [
+     5.5,
+     7.5
+    ],
+    [
+     12.0,
+     21.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://manuals.plus/ae/1005007391782745",
+     "extents_cm": [
+      4.3,
+      7.5,
+      7.9
+     ],
+     "item": "tachometer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.racedom.com/en/autometer-gauge-tachometer-2-58-8k-rpm-pedestal-traditional-chrome",
+     "extents_cm": [
+      6.67,
+      6.67,
+      11.43
+     ],
+     "item": "pedestal tachometer"
+    }
+   ]
+  },
+  "taco": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     5.08,
+     10.16,
+     15.24
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     5.08,
+     10.16,
+     15.24
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     2.5,
+     6.0
+    ],
+    [
+     5.0,
+     9.0
+    ],
+    [
+     10.0,
+     17.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.quora.com/How-big-is-a-street-taco",
+     "extents_cm": [
+      5.08,
+      10.16,
+      15.24
+     ],
+     "item": "one street taco"
+    }
+   ]
+  },
+  "tape": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     1.2,
+     5.0
+    ],
+    [
+     4.0,
+     13.0
+    ],
+    [
+     4.0,
+     13.0
+    ]
+   ],
+   "source_list": []
+  },
+  "thermometer": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     2.29,
+     5.35,
+     14.26
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     2.29,
+     5.35,
+     14.26
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     0.6,
+     2.5
+    ],
+    [
+     1.0,
+     4.5
+    ],
+    [
+     10.0,
+     20.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.fishersci.com/shop/products/fisher-scientific-traceable-international-standards-extreme-accuracy-digital-thermometers-4/15078178",
+     "extents_cm": [
+      1.91,
+      6.99,
+      10.79
+     ],
+     "item": "digital thermometer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.farnell.com/datasheets/4537759.pdf",
+     "extents_cm": [
+      2.2,
+      5.5,
+      12.0
+     ],
+     "item": "Hama T-350 LCD thermometer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.gsh-med.fr/wp-content/uploads/2026/10/19/01/FT_SP3065_EN.pdf",
+     "extents_cm": [
+      5.0,
+      5.2,
+      17.5
+     ],
+     "item": "non-contact thermometer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.walterswholesale.com/digital-pocket-thermometer-klein-et05-pocket-thermometer-661451/p",
+     "extents_cm": [
+      2.39,
+      2.74,
+      16.51
+     ],
+     "item": "Klein ET05 digital pocket thermometer"
+    }
+   ]
+  },
+  "thimble": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     1.4,
+     2.2
+    ],
+    [
+     1.5,
+     2.3
+    ],
+    [
+     1.8,
+     3.0
+    ]
+   ],
+   "source_list": []
+  },
+  "tiger": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 0,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     12.0
+    ],
+    [
+     6.0,
+     15.0
+    ],
+    [
+     10.0,
+     25.0
+    ]
+   ],
+   "source_list": []
+  },
+  "timer": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     4.11,
+     8.25,
+     18.57
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     4.11,
+     8.25,
+     18.57
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     2.0,
+     7.0
+    ],
+    [
+     5.5,
+     8.5
+    ],
+    [
+     6.0,
+     9.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://lightboxshop.com/digital-timer-clock-206-12x4?srsltid=AY6E961yLaloW4E-362Z0HGoqgmlZm1j6KenU99Z57sNUaQL2Zo6CtX_",
+     "extents_cm": [
+      5.71,
+      10.16,
+      40.64
+     ],
+     "item": "LED timer clock"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.zoro.com/traceable-digital-timer-countdown-countup-100min-9876863/i/G910936823/",
+     "extents_cm": [
+      1.91,
+      6.35,
+      6.67
+     ],
+     "item": "digital timer"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://lightboxshop.com/industrial-digital-counter-display-206-102?srsltid=AY6E963M4yILdPLvr1Pr5yZfiAzOvbGxX6XL4fubIpwROCYeun5BhD8L",
+     "extents_cm": [
+      5.71,
+      10.16,
+      30.48
+     ],
+     "item": "digital timer display"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.com.be/-/en/Mechanical-Minutes-Practical-Friendly-Kitchen/dp/B0F7RH7D4Z",
+     "extents_cm": [
+      2.5,
+      6.0,
+      6.0
+     ],
+     "item": "mechanical egg timer"
+    }
+   ]
+  },
+  "tomato": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     4.0,
+     7.5
+    ],
+    [
+     5.0,
+     8.5
+    ],
+    [
+     5.0,
+     8.5
+    ]
+   ],
+   "source_list": []
+  },
+  "tong": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     77.47,
+     86.36,
+     130.81
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     77.47,
+     86.36,
+     130.81
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.5,
+     4.0
+    ],
+    [
+     2.5,
+     6.0
+    ],
+    [
+     18.0,
+     32.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://worldpetroleumsupply.com/mdse/power-tongs-m4500.php",
+     "extents_cm": [
+      66.04,
+      78.74,
+      109.22
+     ],
+     "item": "Westco M4500 hydraulic tubing tong"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-vardagen-tongs",
+     "extents_cm": [
+      3.0,
+      8.99,
+      30.48
+     ],
+     "item": "one IKEA Vardagen tong utensil"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.rigmanufacturing.com/us-power-tongs-13-58-casing-tongs/",
+     "extents_cm": [
+      88.9,
+      93.98,
+      152.4
+     ],
+     "item": "hydraulic casing tong"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.rigmanufacturing.com/us-power-tongs-13-58-casing-tongs/",
+     "extents_cm": [
+      88.9,
+      93.98,
+      152.4
+     ],
+     "item": "hydraulic casing tong"
+    }
+   ]
+  },
+  "tongs": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     10.16,
+     12.7,
+     81.28
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     10.16,
+     12.7,
+     81.28
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.5,
+     4.0
+    ],
+    [
+     2.5,
+     6.0
+    ],
+    [
+     18.0,
+     32.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://airandspace.si.edu/collection-objects/tongs-long/nasm_A19810704000",
+     "extents_cm": [
+      10.16,
+      12.7,
+      81.28
+     ],
+     "item": "long tongs"
+    }
+   ]
+  },
+  "torch": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.0,
+     4.5
+    ],
+    [
+     2.0,
+     4.5
+    ],
+    [
+     9.0,
+     20.0
+    ]
+   ],
+   "source_list": []
+  },
+  "tube": {
+   "sources": 1,
+   "snippet_sources": 1,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     0.12,
+     0.12,
+     350.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     0.12,
+     0.12,
+     350.0
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     1.0,
+     5.0
+    ],
+    [
+     1.2,
+     6.0
+    ],
+    [
+     7.5,
+     28.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.facebook.com/groups/619320193151911/posts/1671000951317158/",
+     "extents_cm": [
+      0.12,
+      0.12,
+      350.0
+     ],
+     "item": "refrigeration capillary tube"
+    }
+   ]
+  },
+  "webcam": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 2,
+   "reviewed_range_cm": [
+    [
+     2.5,
+     5.5
+    ],
+    [
+     3.0,
+     7.5
+    ],
+    [
+     5.5,
+     11.0
+    ]
+   ],
+   "source_list": []
+  },
+  "whisk": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     7.1,
+     7.1,
+     30.49
+    ],
+    "inside_reviewed_range": false
+   },
+   "snippets_only": {
+    "median_cm": [
+     7.1,
+     7.1,
+     30.49
+    ],
+    "inside_reviewed_range": false
+   },
+   "reviewed_range_cm": [
+    [
+     3.0,
+     7.5
+    ],
+    [
+     3.0,
+     7.5
+    ],
+    [
+     18.0,
+     30.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-koncis-whisk",
+     "extents_cm": [
+      8.0,
+      8.0,
+      30.48
+     ],
+     "item": "IKEA Koncis Whisk"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.dimensions.com/element/ikea-fullandad-whisk",
+     "extents_cm": [
+      5.0,
+      5.99,
+      27.94
+     ],
+     "item": "IKEA Full\u00e4ndad Whisk"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.sa/-/en/Westmark-Whisk-length-diameter-28682270/dp/B00CKOV1OS",
+     "extents_cm": [
+      7.2,
+      7.2,
+      31.0
+     ],
+     "item": "Westmark whisk"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://kitchenaidcentre.com/products/utility-whisk?srsltid=AY6E963e1ZjcYRjCiy-ehKxfGo-W2ZW6VTHc1a4CLg4WDFATUIgd_q4d",
+     "extents_cm": [
+      7.0,
+      7.0,
+      30.5
+     ],
+     "item": "Utility Whisk \u2013 Empire Red"
+    }
+   ]
+  },
+  "whistle": {
+   "sources": 4,
+   "snippet_sources": 4,
+   "searched": true,
+   "pages_scraped": 0,
+   "all": {
+    "median_cm": [
+     1.78,
+     1.99,
+     4.52
+    ],
+    "inside_reviewed_range": true
+   },
+   "snippets_only": {
+    "median_cm": [
+     1.78,
+     1.99,
+     4.52
+    ],
+    "inside_reviewed_range": true
+   },
+   "reviewed_range_cm": [
+    [
+     1.5,
+     2.5
+    ],
+    [
+     1.8,
+     3.0
+    ],
+    [
+     4.0,
+     7.0
+    ]
+   ],
+   "source_list": [
+    {
+     "kind": "snippet",
+     "url": "https://pillarsports.com/product/whistle/?srsltid=AY6E961h67HskW42lEC9abWim1yzdarmw0BDmeaQUfUoG15ziFzv-CUL",
+     "extents_cm": [
+      1.8,
+      2.1,
+      4.6
+     ],
+     "item": "whistle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.amazon.com/ACME-60-5-Thunderer-Professional-All-Rounder/dp/B00YO58ND8",
+     "extents_cm": [
+      1.7,
+      2.0,
+      4.4
+     ],
+     "item": "ACME Thunderer pea whistle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.citribel.com/products/guirnd-coach-whistle-4p-stainless-steel-coaches-whistle-with-lanyard-loud-crisp-sound-sport-metal-whistles-for-adults-referees-officials-emergency-outdoor/250136723/",
+     "extents_cm": [
+      1.78,
+      1.98,
+      4.52
+     ],
+     "item": "one stainless steel coach whistle"
+    },
+    {
+     "kind": "snippet",
+     "url": "https://www.ebay.com/itm/376884918332",
+     "extents_cm": [
+      1.78,
+      1.98,
+      4.52
+     ],
+     "item": "one stainless steel coach whistle"
+    }
+   ]
+  },
+  "wrench": {
+   "sources": 0,
+   "snippet_sources": 0,
+   "searched": true,
+   "pages_scraped": 1,
+   "reviewed_range_cm": [
+    [
+     0.5,
+     2.0
+    ],
+    [
+     2.0,
+     7.0
+    ],
+    [
+     12.0,
+     30.0
+    ]
+   ],
+   "source_list": []
+  }
+ }
+}

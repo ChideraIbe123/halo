@@ -39,6 +39,9 @@ where L, W and H are its typical length, width and height in centimetres."""
 HINT_CONTEXT = "Context: the object is a small household item or a toy on a table. A robot gripper that opens 7.5 cm picks it up. Animals and vehicles are toys."
 HINT_VERSION = 1          # which hint question the two-pass mode asks: 0 is the plain one, 1 adds HINT_CONTEXT
 HINT_LINE = "Size hint for the object, a first guess that may be wrong: {hint}"
+# One adapter, two views: the last line of the prompt says whose answers the row was trained on.
+VIEWS = ("teacher", "self")
+VIEW_LINE = "view: {view}"
 
 
 def build_hint_prompt(text, contract, version=None):
@@ -54,9 +57,12 @@ def clean_hint(answer):
     return lines[0][:80] if lines else ""
 
 
-def build_prompt(text, contract, hint=None):
+def build_prompt(text, contract, hint=None, view=None):
     """The user message for one task. `contract` has object, target and relation. With `hint`, the two-pass prompt:
-    the same message with the first pass's size guess as one more line under the goal."""
+    the same message with the first pass's size guess as one more line under the goal. With `view`, the same message
+    with a last line naming the view."""
+    if view:
+        return build_prompt(text, contract, hint) + "\n\n" + VIEW_LINE.format(view=view)
     if hint:
         return build_prompt(text, contract).replace("\n\nAnswer with one JSON object", "\n" + HINT_LINE.format(hint=hint) + "\n\nAnswer with one JSON object", 1)
     return TEMPLATE.format(text=text, object=contract["object"], target=contract["target"], relation_words=RELATION_WORDS[contract["relation"]], version=SPEC_VERSION,

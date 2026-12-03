@@ -673,3 +673,13 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - Consensus rule as fixed before scoring: among candidates passing the reference-free filter, the smallest mean of
   the worst-case log ratio to the other passing candidates; ties to the earlier candidate.
 - A Hugging Face token was given by the participant and is kept in the ignored `.env` file only.
+
+## 2026-12-02, late. Adoption rule for wrappers and strength settings (written before the next test)
+
+- Splice B is not the method. It loses on the second dev set, and that set is the better guide to the test: its
+  names were drawn at random after everything was built.
+- Adoption rule: a wrapper or a strength setting becomes a candidate only if it beats v3 on the unseen objects of
+  the first dev set, on the second dev set, and on the pooled 257 tasks. Otherwise v3 as trained stays.
+- If strength 0.75 wins, the released adapter would be v3 with its LoRA update scaled by 0.75, saved as an
+  adapter, so the method stays one pass. A saved, scaled adapter must reproduce the strength 0.75 answers.
+- One last free test is allowed, the median splice. After it, no more inference variants.

@@ -23,6 +23,9 @@ def main():
     ap.add_argument("--adapter", default="")
     ap.add_argument("--fewshot", default="")
     ap.add_argument("--scales", default="", help="comma-separated LoRA strengths; needs --adapter")
+    ap.add_argument("--saved_scale", type=float, default=0.0, help="write a copy of the adapter with its LoRA update scaled by this value (lora_alpha multiplied) and load that copy")
+    ap.add_argument("--saved_adapter_dir", default="", help="where the scaled copy is written")
+    ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--batch_size", type=int, default=8)
     ap.add_argument("--max_new_tokens", type=int, default=256)
     args = ap.parse_args()
@@ -32,6 +35,7 @@ def main():
 
     start = time.time()
     rows = [json.loads(line) for line in Path(args.tasks).read_text().splitlines() if line.strip()]
+    rows = rows[: args.limit] if args.limit else rows
     examples = [json.loads(line) for line in Path(args.fewshot).read_text().splitlines() if line.strip()] if args.fewshot else None
     chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"])}] for r in rows]
     path = snapshot_download(MODEL, revision=REVISION)
@@ -42,7 +46,20 @@ def main():
     if args.adapter:
         from peft import PeftModel      # noqa: PLC0415
 
-        model = PeftModel.from_pretrained(model, args.adapter)
+        adapter = args.adapter
+        if args.saved_scale:
+            # a scaled adapter as a saved artifact: the LoRA update is (lora_alpha / r) * B(A(x)), so multiplying
+            # lora_alpha scales the whole update and leaves the weights untouched
+            import shutil      # noqa: PLC0415
+
+            source = adapter if Path(adapter).exists() else snapshot_download(adapter)
+            target = Path(args.saved_adapter_dir)
+            shutil.copytree(source, target, dirs_exist_ok=True)
+            config = json.loads((target / "adapter_config.json").read_text())
+            config["lora_alpha"] = config["lora_alpha"] * args.saved_scale
+            (target / "adapter_config.json").write_text(json.dumps(config, indent=1))
+            adapter = str(target)
+        model = PeftModel.from_pretrained(model, adapter)
         layers = [(m, dict(m.scaling)) for m in model.modules() if isinstance(getattr(m, "scaling", None), dict) and m.scaling]
     model.eval()
     loaded = time.time()
@@ -69,7 +86,7 @@ def main():
         outputs = run()
         out = Path(args.out) if scale is None else Path(args.out).with_name(f"{Path(args.out).stem}_scale{scale:g}.json")
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapter=args.adapter, adapter_scale=scale, lora_layers_scaled=len(layers), fewshot=args.fewshot, batch_size=args.batch_size,
+        out.write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapter=args.adapter, adapter_scale=scale, saved_scale=args.saved_scale, lora_layers_scaled=len(layers), fewshot=args.fewshot, batch_size=args.batch_size,
                                        decoding="greedy", tasks=len(rows), load_s=round(loaded - start, 1), generate_s=round(time.time() - began, 1),
                                        gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1), outputs=outputs), indent=1) + "\n")
         print(json.dumps(dict(wrote=str(out), scale=scale, generate_s=round(time.time() - began, 1), lora_layers_scaled=len(layers))), flush=True)

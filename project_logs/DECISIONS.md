@@ -862,3 +862,23 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - Outcome of the vote test (GEMMA_LOG.md, `results/size_vote_v0.json`): pooled 257 is v3u 196, A 200, B 211,
   C 214, D 213. A does not meet the rule; B, C and D do. Second dev set: v3u 51, B, C and D 52. Not adopted yet:
   the participant decides. An eval command that runs it would need a live GPU check, which has not been run.
+
+## 2026-12-03, midday. Official entry is v3u alone; version C is an extra system result
+
+- Participant, after reading AGENTS.md and the manifest template: the manifest has one checkpoint, one recipe,
+  one training command and one dataset, so **the judged model is one adapter, v3u, and its score goes in
+  `result.value`.** The organisers are not asked.
+- Participant: **version C is adopted as our extra system result, not as the official entry.** C is plain v3u for
+  training names; for other names it is the three-way size vote (few-shot prompt, v3u, v6b) with the
+  reference-free check and the chain. It meets the adoption rule logged this morning. C over B because the vote
+  only loses on training names (seen objects 36 to 33) and v3u alone is already strong there.
+- C is reported as an extra measured point: in `result.points` with a clear label, in `notes` and in the writeup.
+  The one eval command prints both numbers, plain v3u first. The command's default stays plain v3u.
+- Caveats, on the record: C's lead on the second dev set is 1 task (52 against 51) where one seed moves that set
+  by 7; 12 of the 20 tasks it helps are two names, cellar (8) and toothbrush (4); the participant had seen size
+  counts for the vote on these dev tasks before setting the rule; the eval-command version has to bootstrap
+  MuJoCo for the reference-free check.
+- Next, in order: free checks on saved answers (main adapter swap, voter ablation, what is left); a second seed
+  of v6b; the vote in `scenespec.eval` behind a flag with one live run; an overlap audit of training against
+  dev, dev2 and test sentences (text only for test); a manifest draft with `final_review: false`. Hugging Face
+  cap for all of it: 10 dollars. No OpenAI calls.

@@ -942,3 +942,19 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   range; no fourth voter was scored, so the fourth-voter rule has not been applied.
 - The eval command now stops with an error when the MuJoCo bootstrap fails, unless `--allow_no_stage3` is given.
   The bootstrap tries a HuggingFace mirror first (`Chidera123/sim-bootstrap-files`, private for now).
+
+## 2026-12-03, afternoon. v9: advantage-conditioned training
+
+- Participant's idea, after the recipe of the pi-star-0.6 paper (arXiv 2511.14759), which labels good and bad
+  examples with a text line and asks for the good one at answer time; our checker plays the critic. We train only
+  on answers that pass and discard thousands that fail; failed answers labeled as failed may teach the model where
+  the range edge is.
+- Positives: the 7,767 v3u rows, each prompt ending with the line "Advantage: positive". Negatives: for the same
+  tasks, saved answers that failed stages 1 to 3, from the teacher and from base Gemma with the few-shot prompt;
+  parsable JSON only; at most 2 per task, different failure causes where possible, near misses first; prompt line
+  "Advantage: negative, " plus the first failed check.
+- Two seeds, the v3u settings. Scored on dev and dev2 with "Advantage: positive"; seed 0 once more with
+  "Advantage: negative, object size" as a sanity check.
+- **Rule, logged before any v9 score exists: v9 becomes the official model only if the mean of its two seeds
+  beats 196 on the pooled 257 by 8 or more (204 or more) and is not below 51 on the second dev set.**
+- Hugging Face cap 12 dollars; no OpenAI calls.

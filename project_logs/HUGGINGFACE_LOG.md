@@ -260,3 +260,18 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - Problems: none. Outputs in the private bucket: `runs/{v,w}_train.json`, `_train.log`, `v_dev_pos.json`,
   `v_dev_neg.json`, `w_dev_pos.json`, `adapters/run-v`, `adapters/run-w`.
 - Running total: all thirty jobs so far, about 67.0 dollars by my estimate. The billing page is the truth.
+
+### 2026-12-03, about 16:30 to 17:30 CST. `infer-x`, `infer-y`, `infer-z`, `eval-aa` (one h200 each)
+
+- Started by: Claude Code, on the participant's go (cap 13 dollars for this block). Estimates before: 1.95, 1.25,
+  2.10 and 0.90 dollars.
+- `infer-x`, job `6b11e551eac0109646acb8ba`: v3u at LoRA strength 0.5 on the 257 dev tasks and at 0.2, 0.3, 0.4,
+  0.6, 0.8 on the 157 unseen tasks. Running 1,261 s, 1.75 dollars.
+- `infer-y`, job `6b11e5519a452457e18638e0`: v7 seed 0, v7 seed 1 and v5 at strength 0.5 on the 157. Running 725 s,
+  1.01 dollars.
+- `infer-z`, job `6b11e617eac0109646acb95b`: v3u on the 514 reworded dev sentences; v3u and base Gemma on 360
+  regression prompts. Running 1,288 s, 1.79 dollars.
+- `eval-aa`, job `6b11e9c1eac0109646acbd63`: the eval command with `--self_splice` on the 257 dev tasks. Running
+  654 s, 0.91 dollars.
+- Cost: not read. Estimate for the four: 5.46 dollars. Problems: none.
+- Running total: all thirty-four jobs so far, about 72.5 dollars by my estimate. The billing page is the truth.

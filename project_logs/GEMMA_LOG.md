@@ -1639,3 +1639,59 @@ output tokens (14,966 reasoning), 10.55 dollars. Estimate before: about 14 dolla
 | v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
 | astra, plain prompt | 113 | 18 | 57 | 38 | 41 | 154 | 125 | 105 |
 | astra, few-shot v1 | 142 | 26 | 67 | 49 | 50 | 192 | 143 | 130 |
+
+## 2026-12-03, evening. Self-splice, voter sets, wording check, regression check
+
+**Self-splice** (`scenespec/analysis/self_splice.py`, `scenespec/vote.py: choose_self_splice`, `scenespec.eval
+--self_splice`). The object size the adapter writes at LoRA strength 0.5 goes into the scene it writes at strength
+1.0, rank for rank. Chain: the spliced scene if it passes the reference-free check, else the 0.5 answer as written
+if that passes, else the 1.0 answer. Tasks passed, stages 1 to 3.
+
+Saved v3 answers of 2026-12-02, 157 unseen tasks (`results/self_splice_v3.json`): v3 at 1.0 passes 100 (dev unseen
+50, dev2 50; size in range 113, other checks 139); v3 at 0.5 as written 95 (51, 44; 131, 111); splice without
+chain 110 (58, 52; 131, 134); splice with chain 112 (58, 54; 125, 140); the few-shot splice B of that day 112 (68,
+44; 129, 136). Chain helps chopstick 5, cellar 4, crayon 2, soap 2, remote, toothbrush, avocado; hurts fork 3,
+zucchini 1.
+
+v3u (`results/self_splice_v3u.json`; jobs `infer-x`, `infer-y` for the 0.5 answers):
+
+| Version | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| v3u at 0.5, as written | 114 | 22 | 50 | 42 | 48 | 162 | 130 | 116 |
+| Self-splice, rule version (non-training names) | 155 | 36 | 62 | 57 | 52 | 207 | 127 | 139 |
+| Self-splice without chain, non-training names | 153 | 36 | 60 | 57 | 49 | 202 | 129 | 130 |
+| Self-splice on every task (information) | 151 | 36 | 62 | 53 | 52 | 203 | 127 | 139 |
+
+- Rule (logged first): beats v3u on dev unseen objects (62 against 52), not below on the second dev set (52
+  against 51), ahead on the pooled 257 by 11. **The rule is met.** Helps 16 tasks (cellar 7, toothbrush 4,
+  chopstick 2, carrot, crayon, soap), hurts 5 (fork 3, toy, cutter). Chain: spliced scene 137, 0.5 answer 6, 1.0
+  answer kept 14, training name 100.
+- Robustness, same wrapper, own 0.5 answers on the 157: v5 198 to 208; v7 seed 0 205 to 208; v7 seed 1 199 to 200.
+- Live run, job `eval-aa`, `scenespec.eval --self_splice` with fresh generations: plain 196, self-splice 207 (dev
+  155, dev unseen 62, dev2 52). 13 of the 157 donor answers differ from the saved run and 5 final answers changed
+  (avocado_03, eggplant_03, eraser_03, toothpaste_01, toothpaste_04); the total did not. Seconds: load 50, answers
+  332, donor pass 190, checks and scoring 53; 625 in all.
+- Strength curve of v3u on the 157 unseen tasks (`results/strength_curve_v3u.json`), size in range / other checks /
+  passes: 0.2: 125 / 94 / 77; 0.3: 125 / 102 / 85; 0.4: 128 / 108 / 94; 0.5: 130 / 116 / 98; 0.6: 125 / 123 / 100;
+  0.8: 118 / 134 / 101; 1.0: 116 / 139 / 103.
+
+**Voter sets** on saved answers (`results/size_vote_voter_sets_v0.json`), version C's rule, v3u as host; an even
+number of voters takes the geometric mean of the two middle values. Pooled 257 / second dev: C (few-shot, v3u,
+v6b) 214 / 52; a (few-shot, v3u at 0.5, v6b) 214 / 53; b (few-shot, v3u at 0.5, v3u) 212 / 52; c (few-shot, v3u at
+0.5, v3u, v6b) 211 / 52; d (few-shot, v3u, v6b, v7 seed 0) 205 / 49. None beats 214 by 4: the three-way vote stays.
+
+**Wording check** (`scenespec/tasks/build_rewordings.py`, `scenespec/analysis/wording_check.py`,
+`results/wording_check_v0.json`). The teacher wrote 2 new sentences per dev task with the object phrase, target
+phrase and relation kept; a rule check accepted all 514 in the first round (0.16 dollars). v3u, plain single pass
+(job `infer-z`): originals 196 of 257; first rewording 199 (dev 145, dev2 54); second rewording 196 (dev 146, dev2
+50). Pass to fail on either rewording: 5 tasks (all unseen object: fork, carrot, crayon, lighter, milk), on both:
+1; fail to pass on either: 6. 272 of the 514 answers are identical to the original sentence's answer.
+
+**Regression check** (`scenespec/analysis/regression_check.py`, `results/regression_check_v0.json`; job
+`infer-z`). Base Gemma and v3u, the same chat template, no scene prompt, thinking off, at most 400 new tokens.
+MMLU, fixed random 200 of the test split, exact letter: base 175, v3u 171. GSM8K, fixed random 100 of the test
+split, exact final number: base 88, v3u 87. 60 everyday requests written by the teacher (10 each of facts,
+reasoning, code, writing, format, refusals), graded blind by `gpt-6.2-sol` in a random order per pair: tuned
+better 10, same 31, tuned worse 19 (code 5, writing 6, refusals 6, reasoning 1, format 1). No answer of either
+model is a scene spec (0 of 360). Many open answers of both models end at the token limit.

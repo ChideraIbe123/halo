@@ -983,3 +983,10 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - **The fresh set from 40 held-out names is scored once, at the end, for the final candidates only,** and not
   before the participant has approved its ranges.
 - Caps for this block: OpenAI 1,000 dollars, Hugging Face 13 dollars, Firecrawl 2,200 credits.
+- Outcomes (GEMMA_LOG.md). **The self-splice on v3u meets the wrapper rule: 207 of the pooled 257 against 196, 62
+  against 52 on dev unseen objects, 52 against 51 on the second dev set; a live run of the eval command confirms
+  207.** By the rule it becomes the official entry; the manifest has not been changed and waits for the
+  participant. Caveats: the second-dev lead is one task; 11 of the 16 helped tasks are cellar and toothbrush; on
+  v7 seed 1 the same wrapper adds 1 task. Voter sets: none replaces the three-way vote (best 214). Wording check:
+  196, 199 and 196 of 257. Regression check: MMLU 175 against 171, GSM8K 88 against 87, open requests graded
+  worse 19, same 31, better 10. Frontier line: `gpt-6.2-astra` at xhigh passes 154 plain and 192 with examples.

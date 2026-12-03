@@ -961,3 +961,25 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - Outcome (GEMMA_LOG.md): v9 passes 189 and 198 of the pooled 257 (mean 193.5) and 51 and 48 on the second dev
   set. With the negative line seed 0 falls to 139, so the label is read. The rule is not met; **v3u stays.**
   Guided decoding was not built.
+
+## 2026-12-03, evening. v8 and v9 closed; web table stopped; self-splice and the remaining checks
+
+- Participant: v9 is closed, v3u stays the official model, no guided decoding. v8 is closed and the thinking run
+  is dropped. The web size table is stopped; its pilot numbers stay in FIRECRAWL_LOG.md and go into the writeup
+  as a finding (raw web sizes were inside the reviewed range for 32 of 72 names, which is why the references use
+  reviewed evidence).
+- `builds_on` is confirmed with two edits: the participant's own earlier rl-gym code moves to `notes`, and each
+  item says whether the official model depends on it or only the experiments used it.
+- **Rule for the self-splice on v3u, logged before any score of it exists.** It is the wrapper rule of this
+  morning: the self-splice becomes the official entry only if it beats v3u on the first dev set's unseen objects,
+  is not below v3u on the second dev set, and is ahead on the pooled 257 by 8 or more. Fixed choices: the donor is
+  the same adapter at strength 0.5; its object size goes into the strength 1.0 scene rank for rank; if the spliced
+  scene fails a reference-free check the strength 0.5 answer as written is tried, and if that fails too the
+  strength 1.0 answer is kept; applied only to object names that are not in the v3u training list. One try.
+  Part 1 (the same wrapper on saved v3 answers, CPU only) is scored first, for information.
+- **Rule for voter sets, as logged this afternoon:** a set replaces the three-way vote only if it beats 214 by 4
+  or more on the pooled 257 and is not below 52 on the second dev set. With an even number of voters the voted
+  extent is the geometric mean of the two middle values.
+- **The fresh set from 40 held-out names is scored once, at the end, for the final candidates only,** and not
+  before the participant has approved its ranges.
+- Caps for this block: OpenAI 1,000 dollars, Hugging Face 13 dollars, Firecrawl 2,200 credits.

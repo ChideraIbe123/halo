@@ -1111,6 +1111,101 @@ estimates for every name), `sizes_auto_v5_sample50.csv` (50 random labels for a 
   and more often ambiguous, and the sources disagree more.
 - Not checked by a person. The sample of 50 is for the participant to check before any row is made.
 
+### Tuned v5 (2026-12-02, late night; Hugging Face Jobs): v3u's rows plus 114 hand-checked auto-labeled names
+
+Data `sft_v5`: the 7,767 v3u rows unchanged plus 2,706 new rows over 114 names, 10,473 rows, 260 object names,
+SHA-256 79723143...fa40dbe. The new names are the 115 left of the participant's hand review after the held-out
+check; one (mignon) got no row. Rows per new name: lowest 0, middle 25, highest 30; only mignon is under 5 (next
+lowest: 7, 10, 11, 11). The cap of 60 was never reached, because a task gives at most 3 rows and a name has 10 tasks.
+
+How the rows were made (1,150 tasks, 10 swapped sentences per name, the reviewed phrase in every sentence):
+
+| Proposer | Tasks asked | Answers | Answers passing stages 1 to 3 | Tasks with a pass | Rows kept |
+|---|---|---|---|---|---|
+| Teacher, 8 answers | 1,150 | 9,200 | 5,367 | 836 | 2,348 |
+| Teacher re-asked with the checker's rules, 8 answers | 314 | 2,512 | 541 | 120 | 284 |
+| Base Gemma, few-shot (strict examples), one greedy answer | 194 | 194 | 24 | 24 | 24 |
+| Tuned v3u, one greedy answer | 194 | 194 | 50 | 50 | 50 |
+
+A row passed stages 1 to 3 with the auto range as the object's size reference (targets use the reviewed ranges).
+2,579 of the 2,706 rows also pass stage 4; 127 pass stages 1 to 3 only. 1,017 of 1,150 tasks have a row. The most
+common failure of teacher answers is the target's size (1,667 answers), then the object's size (1,186).
+
+Training: job `train-i`, the settings of v3u, 2 epochs, 5,238 steps, 1,716.5 s. Start-of-run counts as for every
+run: 45,957,120 trainable parameters, 108 of 223 target modules excluded, 230 PEFT tensors. Scored as v3u was:
+one greedy answer on the 257 dev tasks in the same job, checked on the Mac through stages 1 to 3
+(`scenespec/results/v5_dev.json`; v3u rescored in the same run gives its saved 196).
+
+| Model | Dev all | Seen object | Unseen object | Unseen pair | Second dev | Pooled 257 |
+|---|---|---|---|---|---|---|
+| v3u | 145, 79.7 [73.2, 84.9] | 36, 90.0 | 52, 63.4 [52.6, 73.0] | 57, 95.0 | 51, 68.0 [56.8, 77.5] | 196 |
+| v5 | 150, 82.4 [76.2, 87.3] | 36, 90.0 | 57, 69.5 [58.9, 78.4] | 57, 95.0 | 48, 64.0 [52.7, 73.9] | 198 |
+
+Second dev set without reviewer_only names (55): v3u 34, v5 33. With stage 4: dev v3u 78.8, v5 80.0; second dev
+v3u 68.0, v5 62.7.
+
+The 26 unseen names pooled, 157 tasks:
+
+| Model | Passes | Object size inside its range | All other checks pass |
+|---|---|---|---|
+| v3u | 103, 65.6 [57.9, 72.6] | 73.9 | 88.5 |
+| v5 | 105, 66.9 [59.2, 73.8] | 73.9 | 89.8 |
+
+192 of 257 answers differ; 12 tasks pass that failed before and 10 fail that passed. Gains: cellar 6, chopstick 3,
+bottle, eggplant, zucchini. Losses: carrot 4, lighter 2, teabag 2, spatula, crayon.
+
+Per name, tasks passing and tasks with the object size inside its range:
+
+| Name | Tasks | v3u passes | v5 passes | v3u size in range | v5 size in range |
+|---|---|---|---|---|---|
+| avocado | 5 | 3 | 3 | 3 | 3 |
+| battery | 5 | 1 | 1 | 1 | 1 |
+| carrot | 8 | 7 | 3 | 7 | 3 |
+| case | 10 | 6 | 6 | 6 | 6 |
+| cellar | 10 | 1 | 7 | 1 | 7 |
+| chopstick | 7 | 4 | 7 | 5 | 7 |
+| crayon | 5 | 3 | 2 | 4 | 4 |
+| cutter | 5 | 3 | 3 | 4 | 4 |
+| eggplant | 5 | 2 | 3 | 5 | 5 |
+| eraser | 5 | 5 | 5 | 5 | 5 |
+| fork | 10 | 3 | 3 | 3 | 3 |
+| glass | 1 | 0 | 0 | 1 | 0 |
+| lemon | 7 | 7 | 7 | 7 | 7 |
+| lighter | 5 | 4 | 2 | 4 | 2 |
+| marshmallow | 5 | 4 | 4 | 4 | 4 |
+| microphone | 5 | 4 | 4 | 4 | 4 |
+| milk | 5 | 4 | 4 | 5 | 5 |
+| remote | 10 | 10 | 10 | 10 | 10 |
+| soap | 5 | 4 | 4 | 4 | 4 |
+| strawberry | 5 | 5 | 5 | 5 | 5 |
+| syringe | 5 | 5 | 5 | 5 | 5 |
+| teabag | 5 | 2 | 0 | 5 | 3 |
+| toothbrush | 4 | 0 | 0 | 0 | 0 |
+| toothpaste | 5 | 5 | 5 | 5 | 5 |
+| toy | 10 | 9 | 9 | 9 | 9 |
+| zucchini | 5 | 2 | 3 | 4 | 5 |
+
+What it shows: v5 is 2 tasks ahead on the pooled 257, well inside the intervals. The first dev set's unseen
+objects gain 5 tasks and the second dev set loses 3. The share of unseen-name answers with the size inside its
+range did not move (73.9); the gain on cellar and chopstick is matched by the loss on carrot, lighter and teabag.
+One run, one seed. Nothing is adopted here; the participant decides.
+
+Backups, both created private and checked private before the first upload:
+`Chidera123/scenespec-gemma4-26b-a4b-lora-v5` and `Chidera123/scenespec-sft-v5` (`gemma_sft_v5_backup.json`).
+
+### Second name pool (v6), labels only (2026-12-02, late night)
+
+- Candidates 830: 496 names cut only by the v5 frequency floor, and 334 two-word names from THINGS, LVIS and Open
+  Images. Sense question with the definition: 407 yes, 423 no. Same-object drops against held-out names: 15.
+  392 names, three swapped sentences each, 1,176 tasks; every source read "<phrase> (<definition>)".
+- Rule: the teacher plus at least one other source within 50 percent (chosen by the participant's criterion from
+  `label_rules_v0.json`, see DECISIONS.md). **296 of 392 names labeled (75.5 percent)**: all four sources in the
+  label on 110 names, three on 99, two on 87. The pool gave fewer than the 500 asked for.
+- By pool part: 226 from the frequency-floor names, 70 two-word names. By list: WordNet 222, THINGS 49, LVIS 23,
+  Open Images 2. For 8 labeled names the gripper cannot hold the labeled size (marked in the file).
+- File `scenespec/data/sizes_auto_v6_estimates.json`: the v5 format plus the definition, the sources in the label
+  and the range; names where all four sources agree come first, unlabeled names last. No rows are made from it.
+
 ### Training run `gemma-sft-v3` (2026-12-02)
 
 - Same script and LoRA settings as v2: r 64, alpha 128, q/k/v/o, lr 1e-4 cosine, batch 4, 2 epochs, seed 0.
@@ -1215,6 +1310,11 @@ estimates for every name), `sizes_auto_v5_sample50.csv` (50 random labels for a 
 None yet.
 
 ## Models that generated training data
+
+- `sft_v5` (10,473 rows, trains v5): the 7,767 rows of `sft_v3u`, plus 2,706 new rows: `openai: gpt-6.2-sol`
+  (2,632 rows), `google/gemma-4-26B-A4B-it` few-shot on Hugging Face Jobs (24 rows), the same model with our own
+  v3u adapter on Hugging Face Jobs (50 rows). The size ranges that filtered the new rows are auto-labels from
+  those same models, checked by hand by the participant.
 
 - `sft_v2` (5,065 rows, trains `gemma-sft-v2`): `openai: gpt-6.2-sol` (4,170 rows), `modal: google/gemma-4-26B-A4B-it`
   few-shot (353 rows), `modal: google/gemma-4-26B-A4B-it` with our own `gemma-sft-v1` adapter (542 rows). The

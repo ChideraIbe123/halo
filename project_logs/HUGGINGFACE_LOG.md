@@ -112,3 +112,44 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
   79.4 s), then v3u read from the private bucket, one greedy answer (1,176.7 s). Running 1,345 s.
 - Cost: not read. Estimate: 2.92 and 1.87 dollars, 4.78 together.
 - Results: `scenespec/results/hf/f_fewshot.json`, `f_hint.json`, `f_v3u.json`.
+
+### 2026-12-02, 22:20 to 22:42 CST. `infer-g1` and `infer-g2`: estimates for the second pool (one h200 each)
+
+- Started by: Claude Code, on the participant's go (stop and tell if this part passes 10 dollars). Estimate before: 2.50 and 1.50 dollars.
+- 1,176 tasks: three swapped sentences for each of 392 names, the object named with its definition. Same image,
+  secret, staging (no test set, no results) and private bucket; names say nothing about the project.
+- `infer-g1`, job `6b10ee0e2568543f63de95d9`, timeout 45 minutes: base Gemma with the earlier-examples few-shot
+  prompt, one greedy answer, batch 8. Running 1,272 s.
+- `infer-g2`, job `6b10ee0e2568543f63de95db`, timeout 30 minutes: the context hint from base Gemma (generation
+  87.8 s, batch 16), then v3u from the private bucket, one greedy answer (664.7 s, batch 16). Running 837 s.
+- Cost: not read. Estimate: 1.77 and 1.16 dollars, 2.93 together.
+- Results: `scenespec/results/hf/g_fewshot.json`, `g_hint.json`, `g_v3u.json`.
+
+### 2026-12-02, 22:54 to 23:02 CST. `infer-h`: proposers for the v5 rows (one h200)
+
+- Started by: Claude Code, on the participant's go. Estimate before: 0.60 dollars. Timeout 15 minutes.
+- Job `6b10f5f5219d723235d5cfb5`. 194 tasks that had no passing teacher answer: base Gemma with the strict
+  few-shot examples (batch 8), then v3u (batch 16), one greedy answer each. Running 445 s.
+- Cost: not read. Estimate: 0.62 dollars.
+- Results: `scenespec/results/hf/h_fewshot.json`, `h_v3u.json`.
+
+### 2026-12-02, 23:02 to 23:38 CST. `train-i`: v5 training, then scoring (one h200)
+
+- Started by: Claude Code, on the participant's go. Estimate before: 3.10 dollars. Timeout 60 minutes (at most 5.00).
+- Job `6b10f7d6219d723235d5d6ec`. `pip install whitehalo==1.3.0`, `scenespec/train_plain.py` on 10,473 rows for
+  2 epochs (5,238 steps, 1,716.5 s), then `scenespec/infer_plain.py` with the new adapter on the 257 dev tasks
+  (322.5 s). Running 2,138 s. The same settings and script as `train-d`.
+- Cost: not read. Estimate: 2.97 dollars.
+- Problems: none.
+- Outputs in the private bucket: `runs/i_train.json`, `runs/i_train.log`, `runs/i_dev.json`, `adapters/run-i/`.
+
+### 2026-12-02, 22:54 and 23:38 CST. Private Hub repos for v5
+
+- `hf repos create ... --private` for `Chidera123/scenespec-gemma4-26b-a4b-lora-v5` and
+  `Chidera123/scenespec-sft-v5` (dataset). Checked right after creation and again before each upload:
+  `private: true`, 401 without a token. Uploaded after that. No public exposure this time. No compute cost.
+
+### Running total, end of 2026-12-02
+
+- This session's four jobs: about 6.52 dollars (part 1: 3.59; part 2: 2.93). All twelve jobs so far: about 16.7
+  dollars by my estimate (running seconds at 5.00 dollars an hour). The billing page is the truth.

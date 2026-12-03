@@ -449,3 +449,6 @@ Unverified or weak:
 - OpenAI, later on the night of 2026-12-02, by token count: pool trim 0.28, teacher estimates for the pool 2.39.
   Estimated total about 78.1 dollars.
 - The THINGS concept file and the OpenSubtitles frequency list are kept outside the repo in `external_lists/`.
+- OpenAI, late on the night of 2026-12-02, by token count: teacher answers for the v5 rows 19.19, the re-ask
+  7.35, the v6 sense question 0.26, teacher estimates for the v6 pool 2.50; 29.30 together. Estimated total about
+  107.4 dollars. The dashboard is the truth.

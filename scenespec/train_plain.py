@@ -11,6 +11,8 @@ import re
 import time
 from pathlib import Path
 
+from scenespec.large_files import ensure
+
 MODEL = "google/gemma-4-26B-A4B-it"
 
 
@@ -24,7 +26,7 @@ def main():
     args = ap.parse_args()
     import whitehalo as wh      # noqa: PLC0415 - installed in the job
 
-    data, output = str(Path(args.data).resolve()), Path(args.out_dir) / args.name
+    data, output = str(ensure(Path(args.data).resolve())), Path(args.out_dir) / args.name          # a training set kept out of git is downloaded
     rows = sum(1 for line in Path(data).read_text().splitlines() if line.strip())
     os.chdir("/workspace")
     entries = dict(

@@ -474,3 +474,33 @@ stage 1 counts as a miss. Cells: size misses on the 157 / passes on the 157 / pa
   20 percent of the range edge and 32 within 35 percent. For v5, 26 of 41 are within 20 percent.
 - The few-shot prompt has fewer misses (25) and they are further out: 9 are within 20 percent.
 - The tolerance also widens the target ranges, so the pass counts move for both reasons.
+
+## 2026-12-03. Overlap audit: training sentences against dev, dev2 and test (text and names only)
+
+`python -m scenespec.analysis.overlap_audit --out scenespec/results/overlap_audit_v0.json`. One entry per
+training task (v3u 2,744 tasks, v6b 2,507). No model answer of an eval task is read and no set is changed.
+"Exact": same sentence after lowercasing and collapsing spaces. "Name only": same sentence once the object phrase
+is blanked on both sides. "Same triple": same object name, target name and relation as a training task.
+
+Against the v3u training tasks:
+
+| Set, bucket | Tasks | Exact | Name only | Same triple | None of the three |
+|---|---|---|---|---|---|
+| dev, seen object | 40 | 0 | 25 | 35 | 3 |
+| dev, unseen object | 82 | 0 | 53 | 0 | 29 |
+| dev, unseen pair | 60 | 0 | 35 | 0 | 25 |
+| dev2, real sentence | 16 | 0 | 10 | 0 | 6 |
+| dev2, swapped sentence | 59 | 0 | 56 | 0 | 3 |
+| test, seen object | 80 | 0 | 51 | 42 | 17 |
+| test, unseen object | 130 | 0 | 74 | 0 | 56 |
+| test, unseen pair | 90 | 0 | 46 | 0 | 44 |
+
+Against the v6b training tasks the pattern is the same: exact 0 everywhere; name only 23, 49, 34, 8, 52, 47, 70,
+44 in the same row order; same triple 32 (dev seen) and 37 (test seen), 0 elsewhere.
+
+- The seen-object bucket shares triples with training by design: it is the same object and target in another
+  sentence.
+- 30 of the 80 test tasks in the seen-object bucket, and 9 of the 90 in the unseen-pair bucket, have an object
+  name with no row in v3u. Most are names the checker does not support as objects (bowl, box, plate, mug and
+  others, too wide for the gripper or excluded); a few are supported names that have no training row (ball,
+  potato, scoop, teaspoon, corn, nut, pear, sponge). The split was made on the day-one name list.

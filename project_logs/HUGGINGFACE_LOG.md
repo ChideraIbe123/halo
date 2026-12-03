@@ -190,3 +190,25 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 
 - This request's seven jobs: about 24.14 dollars (generation 16.21, training and scoring 7.93). All nineteen jobs
   so far: about 40.8 dollars by my estimate (running seconds at 5.00 dollars an hour). The billing page is the truth.
+
+### 2026-12-03, 10:49 to 11:21 CST. `train-n` (twice) and `eval-o` (one h200 each); one new private repo
+
+- Started by: Claude Code, on the participant's go (cap 10 dollars for this request). Same image, secret,
+  staging (no test set, no results) and private bucket; names say nothing about the project.
+- `train-n`, first try, job `6b119d98eac0109646ac6a02`: failed after 5 s. whitehalo picked a read-only mount
+  (`/usr/local/nvidia`) as its scratch volume on that node. Cost about 0.01 dollars.
+- `train-n`, second try, job `6b119e9eeac0109646ac6b6d`, with `HALO_SCRATCH=/tmp/halo`: `sft_v6b`, seed 1, 2
+  epochs, training 1,094.0 s, then one greedy answer on the 257 dev tasks. Estimate before: 2.15 dollars, timeout
+  50 minutes. Running 1,475 s. Estimate: 2.05 dollars.
+- `eval-o`, job `6b119eb4eac0109646ac6b81`: the eval command three times on the 257 dev tasks (with `--vote`,
+  base, plain). Estimate before: 2.70 dollars, timeout 50 minutes. Running 1,585 s. Estimate: 2.20 dollars.
+- Cost: not read. Estimate for the three: 4.26 dollars.
+- Outputs in the private bucket: `runs/n_train.json`, `n_train.log`, `n_dev.json`, `adapters/run-n/`,
+  `runs/o_vote.json`, `o_base.json`, `o_plain.json` and their logs.
+- Repo: `hf repos create Chidera123/gemma4-26b-a4b-lora-main --private`; checked `private: true` and 401 without
+  a token before the upload and after it. Holds the v3u adapter at the root and the v6b adapter in `aux/`.
+
+### Running total, 2026-12-03 11:30 CST
+
+- All twenty-two jobs so far: about 45.1 dollars by my estimate (running seconds at 5.00 dollars an hour). The
+  billing page is the truth.

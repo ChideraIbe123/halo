@@ -1460,3 +1460,56 @@ v6b's 8, in the few-shot answer 8, plain v3u 10. C: 100 tasks have a training na
 / 8 for the rest. Against v3u, B helps 20 tasks and hurts 5; 12 of the 20 are two names (cellar 8, toothbrush 4).
 Adoption rule: A fails (second dev 49 against 51, pooled +4). B (+15), C (+18) and D (+17) meet it; on the second
 dev set each is ahead by one task, which is inside one seed's noise. Nothing is adopted; the participant decides.
+
+## 2026-12-03, midday. Version C: checks on saved answers, a second seed of the third voter, the vote in the eval command
+
+All scores: tasks passed, one greedy answer, real checker, stages 1 to 3, tolerance 0, the 257 dev tasks.
+Scripts: `scenespec/analysis/size_vote_checks.py`, `scenespec/vote.py`, `scenespec/eval.py --vote`.
+
+Saved answers only (`results/size_vote_checks_v0.json`, `size_vote_third_voter_v0.json`):
+
+| Version | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| C (few-shot, v3u, v6b) | 162 | 36 | 69 | 57 | 52 | 214 | 135 | 139 |
+| C, main adapter v5 (alone 198) | 163 | 36 | 70 | 57 | 50 | 213 | 132 | 140 |
+| C, main adapter v5 seed 1 (alone 194) | 160 | 35 | 69 | 56 | 51 | 211 | 132 | 141 |
+| C, voters few-shot + v3u | 146 | 36 | 53 | 57 | 46 | 192 | 112 | 140 |
+| C, voters few-shot + v6b | 159 | 36 | 66 | 57 | 45 | 204 | 124 | 139 |
+| C, voters v3u + v6b | 145 | 36 | 52 | 57 | 50 | 195 | 114 | 139 |
+| C, third voter v6b seed 1 | 163 | 36 | 70 | 57 | 51 | 214 | 135 | 139 |
+| v6b seed 1 alone (seed 0: 172) | 136 | 34 | 62 | 40 | 42 | 178 | 130 | 120 |
+
+- Main adapter swap: the swapped adapter is the host, the second voter and the source of the training-name list
+  (the same 100 tasks have a training name for v3u and v5). The lead over its own main adapter is 15 (v5) and 17
+  (v5 seed 1); v3u's is 18.
+- Two voters use the geometric mean of the two sorted sizes; the host is v3u and the chain tries only models that
+  voted. No pair comes near three voters: the best is 204, and two pairs are below plain v3u.
+- Second seed of v6b: job `train-n`, `sft_v6b`, seed 1, 3,256 steps in 1,094.0 s, the usual start-of-run counts
+  (45,957,120 trainable parameters, 108 of 223 excluded, 230 PEFT tensors). As the third voter it gives 214 again
+  (dev 163, second dev 51).
+- What is left in C: 36 of the 157 unseen tasks fail. By check: object size 20 (fork 5, battery 4, case 3),
+  target size 11, object does not fit 5 (teabag 3), out of bounds 2. For 17 of the 36, no saved answer of any
+  model or version passes under today's checker (13 to 67 saved answers per task were tried).
+
+The vote in the eval command: `--vote` prints the plain score first, then the vote's. The few-shot and
+second-adapter passes run only for tasks whose object name is not in `scenespec/data/train_names_v3u.json` (146
+names). On saved answers the command reproduces 196 and 214, also from a clean clone of commit b8a3b1ab.
+
+Live run, job `eval-o`, fresh generations, private repo `Chidera123/gemma4-26b-a4b-lora-main` (v3u at the root,
+v6b in `aux/`), MuJoCo bootstrapped in 1.6 to 1.8 s, stages 1 to 3 (`results/hf/o_vote.json`, `o_base.json`,
+`o_plain.json`):
+
+| Run | Passed of 257 | Seconds: load / main answers / few-shot / second adapter / checks and scoring | Total |
+|---|---|---|---|
+| Base Gemma | 75 (29.2) | 16 / 235 / - / - / 8 | 259 s |
+| Plain v3u | 196 (76.3) | 18 / 304 / - / - / 18 | 341 s |
+| Vote | 215 (83.7); plain line 196 | 47 / 328 / 315 / 185 / 50 | 925 s |
+
+- Plain v3u: all 257 answers identical to the saved run, twice.
+- Vote: 215 against 214 on saved answers (dev 162, second dev 53). Of the 157 voted tasks the few-shot answer
+  differs from the saved one on 27 and the second adapter's on 12, because the batches hold other tasks than in the
+  saved runs. 10 final answers changed: lemon (dev_v0_0081), avocado_02, crayon_01, lighter_03, microphone_01,
+  milk_03, syringe_00, toothpaste_04, zucchini_02, zucchini_03. Nine of the ten pass; lighter_03 fails.
+- Chain, live: voted size in v3u's answer 139, in the second adapter's 4, in the few-shot answer 7, plain 7,
+  training name 100.

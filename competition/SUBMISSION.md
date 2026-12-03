@@ -21,21 +21,32 @@ Gemma 4 reads a robot task label from DROID and writes a strict JSON scene spec:
 real-life sizes and positions. A fixed compiler builds a MuJoCo scene from the spec, and a staged checker verifies
 it. We fine-tune Gemma with Halo SFT and attention LoRA on answers that pass every checker stage, and compare it
 with base Gemma, a few-shot prompt, a lookup table and the teacher model. Nothing in `halo/` is changed; the
-project code is under `scenespec/`. Results are not filled in yet: the frozen test set is scored once, at the
-end. The draft of the full writeup, with dev numbers only, is `competition/WRITEUP_DRAFT.md`.
+project code is under `scenespec/`. The judged model is one LoRA adapter. The draft of the full writeup, with dev
+numbers only, is `competition/WRITEUP_DRAFT.md`.
 
 ## Result
 
 <!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
 count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
 
+Draft, `final_review: false`. The headline is the frozen test set, which has not been scored yet: `result.baseline`
+and `result.value` are empty. Metric: percent of tasks whose single greedy answer passes checker stages 1 to 3.
+Conditions: one H200, bf16, thinking off, batch 8, seed 0; greedy decoding does not depend on the seed.
+
+- Dev, both dev sets pooled, 257 tasks, tuned adapter alone: 29.2 for base Gemma, 76.3 with the adapter.
+- Dev, 257 tasks, extra system result, not the judged model: 83.7 with a size vote around the adapter (`--vote`).
+
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json \
+    --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+
+One GPU, measured on H200, about 7 minutes. Without `--adapter` the same command scores base Gemma. The command
+cannot run at `base_commit`, where `scenespec/` does not exist.
 
 ## What it builds on
 
@@ -46,7 +57,8 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 <!-- Where it does not help, what it costs, what you did not test. -->
 
 Every object is a box, and the size ranges the checker uses are reviewed estimates, not measurements. On object
-names seen in training a lookup table does as well as the tuned model. One training run and one seed per version.
+names seen in training a lookup table does as well as the tuned model. Two runs of one recipe with different seeds
+differ by up to 11 of 182 dev tasks, so differences between our tuned versions are inside chance.
 
 ## Acknowledgment
 

@@ -882,3 +882,11 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   of v6b; the vote in `scenespec.eval` behind a flag with one live run; an overlap audit of training against
   dev, dev2 and test sentences (text only for test); a manifest draft with `final_review: false`. Hugging Face
   cap for all of it: 10 dollars. No OpenAI calls.
+- Outcome of the checks on C (GEMMA_LOG.md): with v5 or the second v5 seed as main adapter C reaches 213 and 211;
+  no pair of voters comes near three voters (best 204); a second seed of v6b as third voter gives 214 again; the
+  live eval command with fresh generations gives 196 plain and 215 with the vote.
+- Overlap audit (NOTES.md): no exact sentence overlap between the v3u or v6b training tasks and dev, dev2 or
+  test. Many eval sentences share their wording with a training sentence and differ in the object name only.
+  No set was changed; the participant decides.
+- Manifest draft filled on the private branch with `final_review: false`; test numbers empty. The eval command
+  cannot run at `base_commit`, where `scenespec/` does not exist.

@@ -18,27 +18,40 @@ import json
 import os
 import sys
 import tempfile
+import time
 import warnings
 from pathlib import Path
 
 from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
-from scenespec.prompt import build_hint_prompt, build_prompt, clean_hint
+from scenespec.geometry import Contract
+from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt, clean_hint
 from scenespec.run_pilot import score_tasks, summarize
+from scenespec.vote import choose
 
 MODEL = "google/gemma-4-26B-A4B-it"
 REVISION = "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
-SIZES = Path(__file__).parent / "data" / "sizes_v3_reviewed.json"
+DATA = Path(__file__).parent / "data"
+SIZES = DATA / "sizes_v3_reviewed.json"
 # The frozen test set is scored only when the participant says so, with --frozen_test_ok.
 FROZEN_TEST_SHA256_PREFIX = "03c19164af0d"
 HINT_NEW_TOKENS = 40
+AUX_FOLDER = "aux"          # the second adapter of the size vote sits in this subfolder of the main adapter
 
 
-def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False):
-    """{task id: {"greedy": text}}: one greedy answer per task from the model on this machine's GPU. With `two_pass`,
-    the base model (adapter switched off) first says how big each task's object is, and the answer is then written
-    from the prompt with that hint; each entry also carries its "hint". No reference size is used in either pass."""
+def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False, vote=None):
+    """({task id: {"greedy": text}}, seconds per phase): one greedy answer per task from the model on this machine's
+    GPU. With `two_pass`, the base model (adapter switched off) first says how big each task's object is, and the
+    answer is then written from the prompt with that hint; each entry also carries its "hint". With `vote` (and an
+    adapter), tasks whose object name is not in vote["names"] also get "fewshot", the base model's answer to the
+    few-shot prompt, and "aux", the second adapter's answer. No reference size is used anywhere."""
     import torch      # noqa: PLC0415 - the scoring path must import without torch
     from transformers import AutoModelForImageTextToText, AutoTokenizer      # noqa: PLC0415
+
+    clock, seconds = time.time(), {}
+
+    def lap(name):
+        nonlocal clock
+        seconds[name], clock = round(time.time() - clock, 1), time.time()
 
     torch.manual_seed(seed)
     path = model_name
@@ -52,30 +65,65 @@ def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tok
     if adapter:
         from peft import PeftModel      # noqa: PLC0415
 
+        if not Path(adapter).exists():
+            from huggingface_hub import snapshot_download      # noqa: PLC0415
+
+            adapter = snapshot_download(adapter)
         model = PeftModel.from_pretrained(model, adapter)
     model.eval()
-    def answer(prompts, new_tokens):
-        """One greedy answer per prompt, in order."""
+    lap("load")
+
+    def answer(chats, new_tokens, batch=batch_size):
+        """One greedy answer per chat, in order."""
         texts = []
-        for first in range(0, len(prompts), batch_size):
-            chats = [[{"role": "user", "content": prompt}] for prompt in prompts[first: first + batch_size]]
-            encoded = tokenizer.apply_chat_template(chats, add_generation_prompt=True, enable_thinking=False, padding=True, return_tensors="pt", return_dict=True).to(model.device)
+        for first in range(0, len(chats), batch):
+            encoded = tokenizer.apply_chat_template(chats[first: first + batch], add_generation_prompt=True, enable_thinking=False, padding=True, return_tensors="pt", return_dict=True).to(model.device)
             width = encoded["input_ids"].shape[1]
             with torch.inference_mode():
                 rows = model.generate(**encoded, max_new_tokens=new_tokens, do_sample=False)
             texts += [tokenizer.decode(row[width:], skip_special_tokens=True).strip() for row in rows]
         return texts
 
+    one_turn = lambda prompts: [[{"role": "user", "content": prompt}] for prompt in prompts]      # noqa: E731
     hints = [None] * len(tasks)
     if two_pass:
-        questions = [build_hint_prompt(task["text"], task["contract"]) for task in tasks]
+        questions = one_turn([build_hint_prompt(task["text"], task["contract"]) for task in tasks])
         if adapter:
             with model.disable_adapter():          # the hint comes from the base model
                 hints = [clean_hint(text) for text in answer(questions, HINT_NEW_TOKENS)]
         else:
             hints = [clean_hint(text) for text in answer(questions, HINT_NEW_TOKENS)]
-    specs = answer([build_prompt(task["text"], task["contract"], hint) for task, hint in zip(tasks, hints)], max_new_tokens)
-    return {task["id"]: dict(greedy=spec, **({"hint": hint} if two_pass else {})) for task, spec, hint in zip(tasks, specs, hints)}
+    specs = answer(one_turn([build_prompt(task["text"], task["contract"], hint) for task, hint in zip(tasks, hints)]), max_new_tokens)
+    lap("answers")
+    out = {task["id"]: dict(greedy=spec, **({"hint": hint} if two_pass else {})) for task, spec, hint in zip(tasks, specs, hints)}
+    if vote and adapter:
+        todo = [task for task in tasks if task["object_name"] not in vote["names"]]
+        with model.disable_adapter():
+            fewshot = answer([build_fewshot_messages(task["text"], task["contract"], vote["examples"]) for task in todo], max_new_tokens, vote["fewshot_batch_size"])
+        lap("vote_fewshot")
+        model.load_adapter(vote["adapter"] or str(Path(adapter) / AUX_FOLDER), adapter_name="aux")
+        model.set_adapter("aux")
+        aux = answer(one_turn([build_prompt(task["text"], task["contract"]) for task in todo]), max_new_tokens)
+        lap("vote_aux")
+        for task, a, b in zip(todo, fewshot, aux):
+            out[task["id"]].update(fewshot=a, aux=b)
+    return out, seconds
+
+
+def voted_answers(tasks, answers, names, sim):
+    """({task id: {"greedy": text}}, steps): the size vote over saved or fresh answers. A task without "fewshot" and
+    "aux" answers, or with a training name, keeps its plain answer."""
+    out, steps = {}, {}
+    for task in tasks:
+        entry, step = answers[task["id"]], "training name: plain answer"
+        text = entry["greedy"]
+        if task["object_name"] not in names and "fewshot" in entry and "aux" in entry:
+            contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
+            text, k = choose([entry["greedy"], entry["aux"], entry["fewshot"]], [entry["fewshot"], entry["greedy"], entry["aux"]], contract, sim)
+            step = ("nothing passed the reference-free check: plain answer", "voted size in the adapter's answer", "voted size in the second adapter's answer", "voted size in the few-shot answer")[k]
+        out[task["id"]] = dict(greedy=text)
+        steps[step] = steps.get(step, 0) + 1
+    return out, steps
 
 
 def main():
@@ -93,6 +141,11 @@ def main():
     ap.add_argument("--answers", help="score these saved answers ({'outputs': {id: {'greedy': text}}}) instead of running a model")
     ap.add_argument("--out", help="also write every task's result here")
     ap.add_argument("--two_pass", action="store_true", help="first ask the base model how big the object is, then answer with that hint in the prompt (for a model trained that way)")
+    ap.add_argument("--vote", action="store_true", help="after the plain score, also score the size vote (scenespec/vote.py): an extra system result; needs --adapter")
+    ap.add_argument("--vote_adapter", default="", help=f"the vote's second adapter, a local folder; default: the '{AUX_FOLDER}' subfolder of --adapter")
+    ap.add_argument("--vote_fewshot", default=str(DATA / "fewshot_v0.jsonl"))
+    ap.add_argument("--vote_names", default=str(DATA / "train_names_v3u.json"), help="object names the adapter trained on; the vote leaves them alone")
+    ap.add_argument("--vote_fewshot_batch_size", type=int, default=4)
     ap.add_argument("--frozen_test_ok", action="store_true")
     args = ap.parse_args()
     warnings.filterwarnings("ignore")          # MuJoCo warns once per compiled scene about the gripper attachment
@@ -115,18 +168,37 @@ def main():
     if args.menagerie:
         simcheck = importlib.import_module("scenespec.simcheck")      # needs mujoco
         sim, stages = (lambda spec, relation: simcheck.check_sim(spec, relation, Path(args.menagerie))), "1-3"
+    names = set(json.loads(Path(args.vote_names).read_text())["names"])
+    seconds, began = {}, time.time()
     if args.answers:
         answers = json.loads(Path(args.answers).read_text())["outputs"]
     else:
-        answers = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass)
-    results = score_tasks(tasks, "greedy", sizes, generated=answers, sim=sim)
-    summary = summarize(results, "greedy", note, False)
+        vote = dict(adapter=args.vote_adapter, names=names, fewshot_batch_size=args.vote_fewshot_batch_size,
+                    examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.vote else None
+        answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote)
+    saved = {}
+
+    def score_and_print(generated, system, extra):
+        clock = time.time()
+        results = score_tasks(tasks, "greedy", sizes, generated=generated, sim=sim)
+        summary = summarize(results, "greedy", note, False)
+        seconds[f"score_{system}"] = round(time.time() - clock, 1)
+        saved[system] = dict(summary=summary, results=results, **extra)
+        rates = summary["rates"]
+        print(json.dumps(dict(metric="pass_rate_percent", value=rates["all"]["percent"], system=system, stages=stages, stage3=note, seed=args.seed, decoding="greedy, one try", passes=2 if args.two_pass else 1,
+                              model="saved answers: " + args.answers if args.answers else args.model, adapter=args.adapter or None, data=args.data, tasks=len(tasks), scored=summary["scored"],
+                              unsupported=sum(summary["unsupported"].values()), by_group={g: r for g, r in rates.items()}, **extra, seconds=dict(seconds, total=round(time.time() - began, 1)))), flush=True)
+
+    score_and_print(answers, "plain", {})
+    if args.vote and (args.adapter or args.answers):
+        clock = time.time()
+        voted, steps = voted_answers(tasks, answers, names, sim)
+        seconds["vote_check"] = round(time.time() - clock, 1)
+        score_and_print(voted, "size vote, extra system result", dict(vote_steps=steps, vote_outputs=voted) if args.out else dict(vote_steps=steps))
+    elif args.vote:
+        print(json.dumps(dict(system="size vote, extra system result", skipped="the vote wraps an adapter; none was given")), flush=True)
     if args.out:
-        Path(args.out).write_text(json.dumps(dict(summary=summary, results=results, outputs=answers), indent=1) + "\n")
-    rates = summary["rates"]
-    print(json.dumps(dict(metric="pass_rate_percent", value=rates["all"]["percent"], stages=stages, stage3=note, seed=args.seed, decoding="greedy, one try", passes=2 if args.two_pass else 1,
-                          model="saved answers: " + args.answers if args.answers else args.model, adapter=args.adapter or None, data=args.data, tasks=len(tasks), scored=summary["scored"],
-                          unsupported=sum(summary["unsupported"].values()), by_group={g: r for g, r in rates.items()})))
+        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), seconds=seconds), indent=1) + "\n")
 
 
 if __name__ == "__main__":

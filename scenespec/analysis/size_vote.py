@@ -19,9 +19,7 @@ Reference-free check: stage 1, every stage 2 check except the two size-plausibil
 import argparse
 import collections
 import json
-import math
 import os
-import statistics
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -29,62 +27,39 @@ from pathlib import Path
 from scenespec.analysis.pooled_unseen import failed, split
 from scenespec.analysis.variants import DATA, RESULTS, report, score
 from scenespec.geometry import Contract
-from scenespec.spec import SpecError, dump_spec, parse_spec
-
-SIZE_CHECKS = ("object_size_plausible", "target_size_plausible")
-
-
-def read_size(text):
-    """The sorted object size an answer wrote, or None. Lenient: the answer need not pass stage 1 as a whole."""
-    try:
-        size = json.loads(text)["object"]["size_m"]
-        ok = len(size) == 3 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0 and math.isfinite(v) for v in size)
-    except (ValueError, TypeError, KeyError, IndexError):
-        return None
-    return sorted(float(v) for v in size) if ok else None
-
-
-def vote(sizes):
-    """Per sorted extent: the median of three, the geometric mean of two, the single one, or None."""
-    readable = [s for s in sizes if s]
-    if len(readable) == 3:
-        return [statistics.median(s[k] for s in readable) for k in range(3)]
-    if len(readable) == 2:
-        return [round(math.sqrt(readable[0][k] * readable[1][k]), 4) for k in range(3)]
-    return readable[0] if readable else None
-
-
-def put_in(text, voted):
-    """The answer with the voted size, rank for rank on its own axes, as JSON text; None when the answer is unreadable."""
-    try:
-        spec = json.loads(dump_spec(parse_spec(text)))
-    except SpecError:
-        return None
-    order = sorted(range(3), key=lambda k: (spec["object"]["size_m"][k], k))
-    for rank, k in enumerate(order):
-        spec["object"]["size_m"][k] = voted[rank]
-    return json.dumps(spec)
-
+from scenespec.vote import passes_reference_free, put_in, read_size, vote
 
 def reference_free(job):
     """[passes] for each text of one task: stage 1, stage 2 without the two size-plausibility checks, stage 3."""
-    from scenespec import geometry, simcheck      # noqa: PLC0415 - imported in the worker
+    from scenespec import simcheck      # noqa: PLC0415 - imported in the worker
 
     warnings.filterwarnings("ignore")
-    out = []
-    for text in job["texts"]:
-        try:
-            spec = parse_spec(text or "")
-        except SpecError:
-            out.append(False)
-            continue
-        checks = geometry.check_geometry(spec, job["contract"], {"objects": {}, "targets": {}})      # empty references: no size reference is read
-        ok = all(value is True for name, value in checks.items() if name not in SIZE_CHECKS)
-        if ok:
-            sim, _ = simcheck.check_sim(spec, job["contract"].relation, Path(job["menagerie"]))
-            ok = all(sim.values())
-        out.append(ok)
-    return job["id"], out
+    sim = lambda spec, relation: simcheck.check_sim(spec, relation, Path(job["menagerie"]))      # noqa: E731
+    return job["id"], [passes_reference_free(text, job["contract"], sim) for text in job["texts"]]
+
+
+def chain_picks(tasks, answer, main, voters, hosts, trained, menagerie):
+    """Version C for one choice of models: ({task id: answer text}, Counter of chain steps). `voters` vote on the
+    size; `hosts` are tried in order with the voted size and the first that passes the reference-free check is
+    returned, else the main model's plain answer. A task whose object name is in `trained` gets the plain answer;
+    pass an empty set to vote on every task (version B)."""
+    voted = {t["id"]: vote([read_size(answer[m][t["id"]]) for m in voters]) for t in tasks}
+    todo = [t for t in tasks if t["object_name"] not in trained and voted[t["id"]]]
+    proposal = {t["id"]: [put_in(answer[m][t["id"]], voted[t["id"]]) for m in hosts] for t in todo}
+    with ProcessPoolExecutor(10) as pool:
+        ok = dict(pool.map(reference_free, [dict(id=t["id"], texts=proposal[t["id"]], contract=Contract(object_name=t["object_name"], target_name=t["target_name"], **t["contract"]), menagerie=menagerie) for t in todo], chunksize=4))
+    picks, steps = {}, collections.Counter()
+    for t in tasks:
+        key = t["id"]
+        if t["object_name"] in trained:
+            picks[key], step = answer[main][key], "0: training name, plain answer"
+        elif key not in ok or not any(ok[key]):
+            picks[key], step = answer[main][key], "4: plain answer of the main model"
+        else:
+            k = ok[key].index(True)
+            picks[key], step = proposal[key][k], f"{k + 1}: voted size in the answer of host {k + 1}"
+        steps[step] += 1
+    return picks, steps
 
 
 def main():

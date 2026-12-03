@@ -1,0 +1,1919 @@
+{
+ "note": "Report only. Saved greedy answers; real checker, stages 1 to 3, size tolerance 0; no reference size is used to build any version.",
+ "configs": {
+  "C": {
+   "main": "v3u",
+   "voters": [
+    "fewshot",
+    "v3u",
+    "v6b"
+   ],
+   "hosts": [
+    "v3u",
+    "v6b",
+    "fewshot"
+   ]
+  },
+  "C, main v5": {
+   "main": "v5",
+   "voters": [
+    "fewshot",
+    "v5",
+    "v6b"
+   ],
+   "hosts": [
+    "v5",
+    "v6b",
+    "fewshot"
+   ]
+  },
+  "C, main v5 seed 1": {
+   "main": "v5_seed1",
+   "voters": [
+    "fewshot",
+    "v5_seed1",
+    "v6b"
+   ],
+   "hosts": [
+    "v5_seed1",
+    "v6b",
+    "fewshot"
+   ]
+  },
+  "C, voters few-shot + v3u": {
+   "main": "v3u",
+   "voters": [
+    "fewshot",
+    "v3u"
+   ],
+   "hosts": [
+    "v3u",
+    "fewshot"
+   ]
+  },
+  "C, voters few-shot + v6b": {
+   "main": "v3u",
+   "voters": [
+    "fewshot",
+    "v6b"
+   ],
+   "hosts": [
+    "v3u",
+    "v6b",
+    "fewshot"
+   ]
+  },
+  "C, voters v3u + v6b": {
+   "main": "v3u",
+   "voters": [
+    "v3u",
+    "v6b"
+   ],
+   "hosts": [
+    "v3u",
+    "v6b"
+   ]
+  }
+ },
+ "versions": {
+  "v5": {
+   "dev": {
+    "all": {
+     "passed": 150,
+     "of": 182,
+     "percent": 82.4,
+     "interval95": [
+      76.2,
+      87.3
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 57,
+     "of": 82,
+     "percent": 69.5,
+     "interval95": [
+      58.9,
+      78.4
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 48,
+     "of": 75,
+     "percent": 64.0,
+     "interval95": [
+      52.7,
+      73.9
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 33,
+     "of": 55,
+     "percent": 60.0,
+     "interval95": [
+      46.8,
+      71.9
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 39,
+     "of": 59,
+     "percent": 66.1,
+     "interval95": [
+      53.4,
+      76.9
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 105,
+     "of": 157,
+     "percent": 66.9,
+     "interval95": [
+      59.2,
+      73.8
+     ]
+    },
+    "object_size_in_range": 73.9,
+    "all_other_checks_pass": 89.8,
+    "counts": {
+     "tasks": 157,
+     "passed": 105,
+     "size_in_range": 116,
+     "other_checks_pass": 141
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 128,
+     "of": 160,
+     "percent": 80.0,
+     "interval95": [
+      73.1,
+      85.5
+     ]
+    },
+    "dev2": {
+     "passed": 47,
+     "of": 75,
+     "percent": 62.7,
+     "interval95": [
+      51.4,
+      72.7
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 192,
+    "help": 12,
+    "hurt": 10,
+    "same_verdict": 170,
+    "help_names": {
+     "cellar": 6,
+     "chopstick": 3,
+     "bottle": 1,
+     "eggplant": 1,
+     "zucchini": 1
+    },
+    "hurt_names": {
+     "carrot": 4,
+     "lighter": 2,
+     "teabag": 2,
+     "spatula": 1,
+     "crayon": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 198,
+    "of": 257
+   },
+   "chain_steps": {}
+  },
+  "v5 seed 1": {
+   "dev": {
+    "all": {
+     "passed": 139,
+     "of": 182,
+     "percent": 76.4,
+     "interval95": [
+      69.7,
+      82.0
+     ]
+    },
+    "seen_object": {
+     "passed": 35,
+     "of": 40,
+     "percent": 87.5,
+     "interval95": [
+      73.9,
+      94.5
+     ]
+    },
+    "unseen_object": {
+     "passed": 48,
+     "of": 82,
+     "percent": 58.5,
+     "interval95": [
+      47.7,
+      68.6
+     ]
+    },
+    "unseen_pair": {
+     "passed": 56,
+     "of": 60,
+     "percent": 93.3,
+     "interval95": [
+      84.1,
+      97.4
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 55,
+     "of": 75,
+     "percent": 73.3,
+     "interval95": [
+      62.4,
+      82.0
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 37,
+     "of": 55,
+     "percent": 67.3,
+     "interval95": [
+      54.1,
+      78.2
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 46,
+     "of": 59,
+     "percent": 78.0,
+     "interval95": [
+      65.9,
+      86.6
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 103,
+     "of": 157,
+     "percent": 65.6,
+     "interval95": [
+      57.9,
+      72.6
+     ]
+    },
+    "object_size_in_range": 72.0,
+    "all_other_checks_pass": 90.4,
+    "counts": {
+     "tasks": 157,
+     "passed": 103,
+     "size_in_range": 113,
+     "other_checks_pass": 142
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 120,
+     "of": 160,
+     "percent": 75.0,
+     "interval95": [
+      67.8,
+      81.1
+     ]
+    },
+    "dev2": {
+     "passed": 55,
+     "of": 75,
+     "percent": 73.3,
+     "interval95": [
+      62.4,
+      82.0
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 208,
+    "help": 10,
+    "hurt": 12,
+    "same_verdict": 186,
+    "help_names": {
+     "battery": 4,
+     "chopstick": 1,
+     "tape": 1,
+     "bottle": 1,
+     "eggplant": 1,
+     "milk": 1,
+     "zucchini": 1
+    },
+    "hurt_names": {
+     "carrot": 4,
+     "crayon": 3,
+     "chopstick": 1,
+     "pod": 1,
+     "cube": 1,
+     "spoon": 1,
+     "bottle": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 194,
+    "of": 257
+   },
+   "chain_steps": {}
+  },
+  "C": {
+   "dev": {
+    "all": {
+     "passed": 162,
+     "of": 182,
+     "percent": 89.0,
+     "interval95": [
+      83.6,
+      92.8
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 69,
+     "of": 82,
+     "percent": 84.1,
+     "interval95": [
+      74.7,
+      90.5
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 52,
+     "of": 75,
+     "percent": 69.3,
+     "interval95": [
+      58.2,
+      78.6
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 36,
+     "of": 55,
+     "percent": 65.5,
+     "interval95": [
+      52.3,
+      76.6
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 43,
+     "of": 59,
+     "percent": 72.9,
+     "interval95": [
+      60.4,
+      82.6
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 121,
+     "of": 157,
+     "percent": 77.1,
+     "interval95": [
+      69.9,
+      83.0
+     ]
+    },
+    "object_size_in_range": 86.0,
+    "all_other_checks_pass": 88.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 121,
+     "size_in_range": 135,
+     "other_checks_pass": 139
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 140,
+     "of": 160,
+     "percent": 87.5,
+     "interval95": [
+      81.5,
+      91.8
+     ]
+    },
+    "dev2": {
+     "passed": 52,
+     "of": 75,
+     "percent": 69.3,
+     "interval95": [
+      58.2,
+      78.6
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 126,
+    "help": 20,
+    "hurt": 2,
+    "same_verdict": 104,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "chopstick": 3,
+     "fork": 2,
+     "carrot": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "strawberry": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 214,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 139,
+    "2: voted size in the answer of host 2": 4,
+    "3: voted size in the answer of host 3": 6,
+    "4: plain answer of the main model": 8
+   }
+  },
+  "C, main v5": {
+   "dev": {
+    "all": {
+     "passed": 163,
+     "of": 182,
+     "percent": 89.6,
+     "interval95": [
+      84.3,
+      93.2
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 70,
+     "of": 82,
+     "percent": 85.4,
+     "interval95": [
+      76.1,
+      91.4
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 50,
+     "of": 75,
+     "percent": 66.7,
+     "interval95": [
+      55.4,
+      76.3
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 36,
+     "of": 55,
+     "percent": 65.5,
+     "interval95": [
+      52.3,
+      76.6
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 41,
+     "of": 59,
+     "percent": 69.5,
+     "interval95": [
+      56.9,
+      79.7
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 120,
+     "of": 157,
+     "percent": 76.4,
+     "interval95": [
+      69.2,
+      82.4
+     ]
+    },
+    "object_size_in_range": 84.1,
+    "all_other_checks_pass": 89.2,
+    "counts": {
+     "tasks": 157,
+     "passed": 120,
+     "size_in_range": 132,
+     "other_checks_pass": 140
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 141,
+     "of": 160,
+     "percent": 88.1,
+     "interval95": [
+      82.2,
+      92.3
+     ]
+    },
+    "dev2": {
+     "passed": 49,
+     "of": 75,
+     "percent": 65.3,
+     "interval95": [
+      54.1,
+      75.1
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 210,
+    "help": 23,
+    "hurt": 6,
+    "same_verdict": 181,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "chopstick": 3,
+     "fork": 2,
+     "eggplant": 2,
+     "carrot": 1,
+     "glass": 1,
+     "bottle": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "lighter": 2,
+     "strawberry": 1,
+     "spatula": 1,
+     "crayon": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 213,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 142,
+    "2: voted size in the answer of host 2": 1,
+    "3: voted size in the answer of host 3": 6,
+    "4: plain answer of the main model": 8
+   },
+   "against_own_main": {
+    "main": "v5",
+    "help": 18,
+    "hurt": 3,
+    "pooled_lead": 15,
+    "help_names": {
+     "carrot": 5,
+     "toothbrush": 4,
+     "cellar": 2,
+     "fork": 2,
+     "teabag": 2,
+     "glass": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "strawberry": 1,
+     "milk": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "C, main v5 seed 1": {
+   "dev": {
+    "all": {
+     "passed": 160,
+     "of": 182,
+     "percent": 87.9,
+     "interval95": [
+      82.4,
+      91.9
+     ]
+    },
+    "seen_object": {
+     "passed": 35,
+     "of": 40,
+     "percent": 87.5,
+     "interval95": [
+      73.9,
+      94.5
+     ]
+    },
+    "unseen_object": {
+     "passed": 69,
+     "of": 82,
+     "percent": 84.1,
+     "interval95": [
+      74.7,
+      90.5
+     ]
+    },
+    "unseen_pair": {
+     "passed": 56,
+     "of": 60,
+     "percent": 93.3,
+     "interval95": [
+      84.1,
+      97.4
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 51,
+     "of": 75,
+     "percent": 68.0,
+     "interval95": [
+      56.8,
+      77.5
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 34,
+     "of": 55,
+     "percent": 61.8,
+     "interval95": [
+      48.6,
+      73.5
+     ]
+    },
+    "real": {
+     "passed": 8,
+     "of": 16,
+     "percent": 50.0,
+     "interval95": [
+      28.0,
+      72.0
+     ]
+    },
+    "synthetic": {
+     "passed": 43,
+     "of": 59,
+     "percent": 72.9,
+     "interval95": [
+      60.4,
+      82.6
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 120,
+     "of": 157,
+     "percent": 76.4,
+     "interval95": [
+      69.2,
+      82.4
+     ]
+    },
+    "object_size_in_range": 84.1,
+    "all_other_checks_pass": 89.8,
+    "counts": {
+     "tasks": 157,
+     "passed": 120,
+     "size_in_range": 132,
+     "other_checks_pass": 141
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 138,
+     "of": 160,
+     "percent": 86.2,
+     "interval95": [
+      80.1,
+      90.7
+     ]
+    },
+    "dev2": {
+     "passed": 51,
+     "of": 75,
+     "percent": 68.0,
+     "interval95": [
+      56.8,
+      77.5
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 219,
+    "help": 24,
+    "hurt": 9,
+    "same_verdict": 186,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "chopstick": 3,
+     "fork": 2,
+     "eggplant": 2,
+     "carrot": 1,
+     "tape": 1,
+     "bottle": 1,
+     "milk": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "crayon": 3,
+     "strawberry": 1,
+     "pod": 1,
+     "cube": 1,
+     "spoon": 1,
+     "bottle": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 211,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 140,
+    "2: voted size in the answer of host 2": 2,
+    "3: voted size in the answer of host 3": 8,
+    "4: plain answer of the main model": 7
+   },
+   "against_own_main": {
+    "main": "v5 seed 1",
+    "help": 24,
+    "hurt": 7,
+    "pooled_lead": 17,
+    "help_names": {
+     "cellar": 8,
+     "carrot": 5,
+     "toothbrush": 4,
+     "chopstick": 3,
+     "fork": 2,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "battery": 4,
+     "strawberry": 1,
+     "milk": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "C, voters few-shot + v3u": {
+   "dev": {
+    "all": {
+     "passed": 146,
+     "of": 182,
+     "percent": 80.2,
+     "interval95": [
+      73.8,
+      85.4
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 53,
+     "of": 82,
+     "percent": 64.6,
+     "interval95": [
+      53.8,
+      74.1
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 46,
+     "of": 75,
+     "percent": 61.3,
+     "interval95": [
+      50.0,
+      71.5
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 34,
+     "of": 55,
+     "percent": 61.8,
+     "interval95": [
+      48.6,
+      73.5
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 37,
+     "of": 59,
+     "percent": 62.7,
+     "interval95": [
+      50.0,
+      73.9
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 99,
+     "of": 157,
+     "percent": 63.1,
+     "interval95": [
+      55.3,
+      70.2
+     ]
+    },
+    "object_size_in_range": 71.3,
+    "all_other_checks_pass": 89.2,
+    "counts": {
+     "tasks": 157,
+     "passed": 99,
+     "size_in_range": 112,
+     "other_checks_pass": 140
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 126,
+     "of": 160,
+     "percent": 78.8,
+     "interval95": [
+      71.8,
+      84.4
+     ]
+    },
+    "dev2": {
+     "passed": 46,
+     "of": 75,
+     "percent": 61.3,
+     "interval95": [
+      50.0,
+      71.5
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 137,
+    "help": 6,
+    "hurt": 10,
+    "same_verdict": 121,
+    "help_names": {
+     "chopstick": 1,
+     "carrot": 1,
+     "fork": 1,
+     "toothbrush": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "lighter": 4,
+     "strawberry": 3,
+     "crayon": 2,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 192,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 141,
+    "2: voted size in the answer of host 2": 7,
+    "4: plain answer of the main model": 9
+   }
+  },
+  "C, voters few-shot + v6b": {
+   "dev": {
+    "all": {
+     "passed": 159,
+     "of": 182,
+     "percent": 87.4,
+     "interval95": [
+      81.8,
+      91.4
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 66,
+     "of": 82,
+     "percent": 80.5,
+     "interval95": [
+      70.6,
+      87.6
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 45,
+     "of": 75,
+     "percent": 60.0,
+     "interval95": [
+      48.7,
+      70.3
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 33,
+     "of": 55,
+     "percent": 60.0,
+     "interval95": [
+      46.8,
+      71.9
+     ]
+    },
+    "real": {
+     "passed": 8,
+     "of": 16,
+     "percent": 50.0,
+     "interval95": [
+      28.0,
+      72.0
+     ]
+    },
+    "synthetic": {
+     "passed": 37,
+     "of": 59,
+     "percent": 62.7,
+     "interval95": [
+      50.0,
+      73.9
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 111,
+     "of": 157,
+     "percent": 70.7,
+     "interval95": [
+      63.2,
+      77.3
+     ]
+    },
+    "object_size_in_range": 79.0,
+    "all_other_checks_pass": 88.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 111,
+     "size_in_range": 124,
+     "other_checks_pass": 139
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 137,
+     "of": 160,
+     "percent": 85.6,
+     "interval95": [
+      79.4,
+      90.2
+     ]
+    },
+    "dev2": {
+     "passed": 45,
+     "of": 75,
+     "percent": 60.0,
+     "interval95": [
+      48.7,
+      70.3
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 143,
+    "help": 21,
+    "hurt": 13,
+    "same_verdict": 109,
+    "help_names": {
+     "cellar": 8,
+     "toothbrush": 4,
+     "chopstick": 3,
+     "fork": 2,
+     "carrot": 1,
+     "case": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "lighter": 4,
+     "strawberry": 3,
+     "crayon": 3,
+     "toy": 1,
+     "fork": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 204,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 133,
+    "2: voted size in the answer of host 2": 9,
+    "3: voted size in the answer of host 3": 6,
+    "4: plain answer of the main model": 9
+   }
+  },
+  "C, voters v3u + v6b": {
+   "dev": {
+    "all": {
+     "passed": 145,
+     "of": 182,
+     "percent": 79.7,
+     "interval95": [
+      73.2,
+      84.9
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 52,
+     "of": 82,
+     "percent": 63.4,
+     "interval95": [
+      52.6,
+      73.0
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 50,
+     "of": 75,
+     "percent": 66.7,
+     "interval95": [
+      55.4,
+      76.3
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 34,
+     "of": 55,
+     "percent": 61.8,
+     "interval95": [
+      48.6,
+      73.5
+     ]
+    },
+    "real": {
+     "passed": 8,
+     "of": 16,
+     "percent": 50.0,
+     "interval95": [
+      28.0,
+      72.0
+     ]
+    },
+    "synthetic": {
+     "passed": 42,
+     "of": 59,
+     "percent": 71.2,
+     "interval95": [
+      58.6,
+      81.2
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 102,
+     "of": 157,
+     "percent": 65.0,
+     "interval95": [
+      57.2,
+      72.0
+     ]
+    },
+    "object_size_in_range": 72.6,
+    "all_other_checks_pass": 88.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 102,
+     "size_in_range": 114,
+     "other_checks_pass": 139
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 126,
+     "of": 160,
+     "percent": 78.8,
+     "interval95": [
+      71.8,
+      84.4
+     ]
+    },
+    "dev2": {
+     "passed": 50,
+     "of": 75,
+     "percent": 66.7,
+     "interval95": [
+      55.4,
+      76.3
+     ]
+    }
+   },
+   "against_greedy": {
+    "answers_that_differ": 140,
+    "help": 3,
+    "hurt": 4,
+    "same_verdict": 133,
+    "help_names": {
+     "carrot": 1,
+     "case": 1,
+     "eggplant": 1
+    },
+    "hurt_names": {
+     "toy": 1,
+     "strawberry": 1,
+     "crayon": 1,
+     "milk": 1
+    }
+   },
+   "pooled_257": {
+    "passed": 195,
+    "of": 257
+   },
+   "chain_steps": {
+    "0: training name, plain answer": 100,
+    "1: voted size in the answer of host 1": 143,
+    "2: voted size in the answer of host 2": 5,
+    "4: plain answer of the main model": 9
+   }
+  },
+  "v3u": {
+   "dev": {
+    "all": {
+     "passed": 145,
+     "of": 182,
+     "percent": 79.7,
+     "interval95": [
+      73.2,
+      84.9
+     ]
+    },
+    "seen_object": {
+     "passed": 36,
+     "of": 40,
+     "percent": 90.0,
+     "interval95": [
+      76.9,
+      96.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 52,
+     "of": 82,
+     "percent": 63.4,
+     "interval95": [
+      52.6,
+      73.0
+     ]
+    },
+    "unseen_pair": {
+     "passed": 57,
+     "of": 60,
+     "percent": 95.0,
+     "interval95": [
+      86.3,
+      98.3
+     ]
+    }
+   },
+   "dev2": {
+    "all": {
+     "passed": 51,
+     "of": 75,
+     "percent": 68.0,
+     "interval95": [
+      56.8,
+      77.5
+     ]
+    },
+    "without_reviewer_only": {
+     "passed": 34,
+     "of": 55,
+     "percent": 61.8,
+     "interval95": [
+      48.6,
+      73.5
+     ]
+    },
+    "real": {
+     "passed": 9,
+     "of": 16,
+     "percent": 56.2,
+     "interval95": [
+      33.2,
+      76.9
+     ]
+    },
+    "synthetic": {
+     "passed": 42,
+     "of": 59,
+     "percent": 71.2,
+     "interval95": [
+      58.6,
+      81.2
+     ]
+    }
+   },
+   "pooled_unseen": {
+    "passes": {
+     "passed": 103,
+     "of": 157,
+     "percent": 65.6,
+     "interval95": [
+      57.9,
+      72.6
+     ]
+    },
+    "object_size_in_range": 73.9,
+    "all_other_checks_pass": 88.5,
+    "counts": {
+     "tasks": 157,
+     "passed": 103,
+     "size_in_range": 116,
+     "other_checks_pass": 139
+    }
+   },
+   "stage4": {
+    "dev": {
+     "passed": 126,
+     "of": 160,
+     "percent": 78.8,
+     "interval95": [
+      71.8,
+      84.4
+     ]
+    },
+    "dev2": {
+     "passed": 51,
+     "of": 75,
+     "percent": 68.0,
+     "interval95": [
+      56.8,
+      77.5
+     ]
+    }
+   },
+   "pooled_257": {
+    "passed": 196,
+    "of": 257
+   },
+   "chain_steps": {}
+  }
+ },
+ "left_in_C": {
+  "failing": 36,
+  "never_passed_by_any_saved_answer": 17,
+  "by_check": {
+   "object size": {
+    "tasks": 20,
+    "never_passed": 5,
+    "names": {
+     "fork": 5,
+     "battery": 4,
+     "case": 3,
+     "toy": 1,
+     "cellar": 1,
+     "strawberry": 1,
+     "avocado": 1,
+     "crayon": 1,
+     "cutter": 1,
+     "milk": 1,
+     "zucchini": 1
+    }
+   },
+   "target size": {
+    "tasks": 11,
+    "never_passed": 7,
+    "names": {
+     "eggplant": 2,
+     "milk": 2,
+     "zucchini": 2,
+     "case": 1,
+     "glass": 1,
+     "crayon": 1,
+     "marshmallow": 1,
+     "microphone": 1
+    }
+   },
+   "does not fit": {
+    "tasks": 5,
+    "never_passed": 4,
+    "names": {
+     "teabag": 3,
+     "avocado": 1,
+     "cutter": 1
+    }
+   },
+   "out of bounds": {
+    "tasks": 2,
+    "never_passed": 2,
+    "names": {
+     "avocado": 1,
+     "lighter": 1
+    }
+   }
+  },
+  "tasks": [
+   {
+    "id": "dev_v0_0004",
+    "set": "dev",
+    "name": "fork",
+    "target": "mat",
+    "text": "put the fork on the mat on the table",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 56,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0005",
+    "set": "dev",
+    "name": "fork",
+    "target": "bowl",
+    "text": "put the fork inside the red bowl",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 66,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0006",
+    "set": "dev",
+    "name": "toy",
+    "target": "pan",
+    "text": "put the carrot plush toy on the pan",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 61,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0010",
+    "set": "dev",
+    "name": "fork",
+    "target": "bowl",
+    "text": "put the fork in the bowl",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 66,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0019",
+    "set": "dev",
+    "name": "fork",
+    "target": "box",
+    "text": "pick one fork and put it in the black box",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 58,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0031",
+    "set": "dev",
+    "name": "fork",
+    "target": "bowl",
+    "text": "place the fork in the white bowl",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 60,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0043",
+    "set": "dev",
+    "name": "case",
+    "target": "basket",
+    "text": "put the pillow case in the laundry basket",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 67,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev_v0_0058",
+    "set": "dev",
+    "name": "cellar",
+    "target": "cup",
+    "text": "put the white salt cellar inside the clear cup",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 60,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev_v0_0059",
+    "set": "dev",
+    "name": "glass",
+    "target": "lunchbox",
+    "text": "pick up the glass, then put it in the lunchbox",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 65,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0063",
+    "set": "dev",
+    "name": "strawberry",
+    "target": "box",
+    "text": "put the strawberry in the box",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 60,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0067",
+    "set": "dev",
+    "name": "case",
+    "target": "container",
+    "text": "put the earphone case on the blue-lidded container",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 58,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev_v0_0071",
+    "set": "dev",
+    "name": "case",
+    "target": "basket",
+    "text": "put the white pillow case onto the basket",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 66,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev_v0_0074",
+    "set": "dev",
+    "name": "case",
+    "target": "jar",
+    "text": "put the white case on top of the jar",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 62,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_avocado_00",
+    "set": "dev2",
+    "name": "avocado",
+    "target": "cup",
+    "text": "place the avocado in the white cup",
+    "failed": [
+     "does not fit",
+     "object size"
+    ],
+    "saved_answers": 20,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_avocado_01",
+    "set": "dev2",
+    "name": "avocado",
+    "target": "pen",
+    "text": "put the avocado into the pen",
+    "failed": [
+     "out of bounds"
+    ],
+    "saved_answers": 20,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_battery_00",
+    "set": "dev2",
+    "name": "battery",
+    "target": "box",
+    "text": "pick up the battery and place it inside the shoe box",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 28,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_battery_01",
+    "set": "dev2",
+    "name": "battery",
+    "target": "bin",
+    "text": "put the battery on top of the black bin",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 27,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_battery_03",
+    "set": "dev2",
+    "name": "battery",
+    "target": "bowl",
+    "text": "put the battery in the blue bowl",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 21,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_battery_04",
+    "set": "dev2",
+    "name": "battery",
+    "target": "container",
+    "text": "put the battery on the container",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 29,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_crayon_00",
+    "set": "dev2",
+    "name": "crayon",
+    "target": "box",
+    "text": "put the crayon in the crayon box",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 21,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_crayon_01",
+    "set": "dev2",
+    "name": "crayon",
+    "target": "cup",
+    "text": "place the crayon inside the clear cup",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 28,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_cutter_02",
+    "set": "dev2",
+    "name": "cutter",
+    "target": "cup",
+    "text": "put the cookie cutter into the cup",
+    "failed": [
+     "does not fit"
+    ],
+    "saved_answers": 17,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_cutter_03",
+    "set": "dev2",
+    "name": "cutter",
+    "target": "tray",
+    "text": "put one cutter on the wooden tray",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 22,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_eggplant_01",
+    "set": "dev2",
+    "name": "eggplant",
+    "target": "block",
+    "text": "put the eggplant inside the green block",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 25,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_eggplant_03",
+    "set": "dev2",
+    "name": "eggplant",
+    "target": "block",
+    "text": "put the eggplant on the green block",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 24,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_lighter_03",
+    "set": "dev2",
+    "name": "lighter",
+    "target": "pen",
+    "text": "put the lighter into the pen",
+    "failed": [
+     "out of bounds"
+    ],
+    "saved_answers": 21,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_marshmallow_04",
+    "set": "dev2",
+    "name": "marshmallow",
+    "target": "pen",
+    "text": "put the marshmallow into the pen",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 13,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_microphone_00",
+    "set": "dev2",
+    "name": "microphone",
+    "target": "can",
+    "text": "put the microphone into the can",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 26,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_milk_01",
+    "set": "dev2",
+    "name": "milk",
+    "target": "cup",
+    "text": "put the milk in the clear cup",
+    "failed": [
+     "object size",
+     "target size"
+    ],
+    "saved_answers": 22,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_milk_02",
+    "set": "dev2",
+    "name": "milk",
+    "target": "block",
+    "text": "put the milk on the cylindrical block",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 21,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_teabag_00",
+    "set": "dev2",
+    "name": "teabag",
+    "target": "mug",
+    "text": "pick up the teabag from the table and put it in the white mug",
+    "failed": [
+     "does not fit"
+    ],
+    "saved_answers": 18,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_teabag_01",
+    "set": "dev2",
+    "name": "teabag",
+    "target": "cup",
+    "text": "put the teabag in the white cup",
+    "failed": [
+     "does not fit"
+    ],
+    "saved_answers": 18,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_teabag_03",
+    "set": "dev2",
+    "name": "teabag",
+    "target": "mug",
+    "text": "put the teabag in the mug",
+    "failed": [
+     "does not fit"
+    ],
+    "saved_answers": 17,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_zucchini_00",
+    "set": "dev2",
+    "name": "zucchini",
+    "target": "plate",
+    "text": "put the cut zucchini on the green plate",
+    "failed": [
+     "object size"
+    ],
+    "saved_answers": 30,
+    "any_saved_answer_passes": true
+   },
+   {
+    "id": "dev2_v0_zucchini_01",
+    "set": "dev2",
+    "name": "zucchini",
+    "target": "block",
+    "text": "put the zucchini inside the green block",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 27,
+    "any_saved_answer_passes": false
+   },
+   {
+    "id": "dev2_v0_zucchini_04",
+    "set": "dev2",
+    "name": "zucchini",
+    "target": "jar",
+    "text": "put the zucchini inside the green jar",
+    "failed": [
+     "target size"
+    ],
+    "saved_answers": 28,
+    "any_saved_answer_passes": false
+   }
+  ]
+ }
+}

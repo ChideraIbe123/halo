@@ -1,0 +1,160 @@
+{
+ "v3u": {
+  "training_tasks": 2744,
+  "distinct_sentences": 2744,
+  "sets": {
+   "dev": {
+    "eval_seen": {
+     "tasks": 40,
+     "exact": 0,
+     "name_only": 25,
+     "same_triple": 35,
+     "object_name_in_training": 40,
+     "none_of_the_three": 3
+    },
+    "eval_unseen_object": {
+     "tasks": 82,
+     "exact": 0,
+     "name_only": 53,
+     "same_triple": 0,
+     "object_name_in_training": 0,
+     "none_of_the_three": 29
+    },
+    "eval_unseen_pair": {
+     "tasks": 60,
+     "exact": 0,
+     "name_only": 35,
+     "same_triple": 0,
+     "object_name_in_training": 60,
+     "none_of_the_three": 25
+    }
+   },
+   "dev_exact_examples": {},
+   "dev2": {
+    "eval_unseen_object, real sentence": {
+     "tasks": 16,
+     "exact": 0,
+     "name_only": 10,
+     "same_triple": 0,
+     "object_name_in_training": 0,
+     "none_of_the_three": 6
+    },
+    "eval_unseen_object, swapped sentence": {
+     "tasks": 59,
+     "exact": 0,
+     "name_only": 56,
+     "same_triple": 0,
+     "object_name_in_training": 0,
+     "none_of_the_three": 3
+    }
+   },
+   "dev2_exact_examples": {},
+   "test": {
+    "eval_seen": {
+     "tasks": 80,
+     "exact": 0,
+     "name_only": 51,
+     "same_triple": 42,
+     "object_name_in_training": 50,
+     "none_of_the_three": 17
+    },
+    "eval_unseen_object": {
+     "tasks": 130,
+     "exact": 0,
+     "name_only": 74,
+     "same_triple": 0,
+     "object_name_in_training": 0,
+     "none_of_the_three": 56
+    },
+    "eval_unseen_pair": {
+     "tasks": 90,
+     "exact": 0,
+     "name_only": 46,
+     "same_triple": 0,
+     "object_name_in_training": 81,
+     "none_of_the_three": 44
+    }
+   },
+   "test_exact_examples": {}
+  }
+ },
+ "v6b": {
+  "training_tasks": 2507,
+  "distinct_sentences": 2507,
+  "sets": {
+   "dev": {
+    "eval_seen": {
+     "tasks": 40,
+     "exact": 0,
+     "name_only": 23,
+     "same_triple": 32,
+     "object_name_in_training": 40,
+     "none_of_the_three": 5
+    },
+    "eval_unseen_object": {
+     "tasks": 82,
+     "exact": 0,
+     "name_only": 49,
+     "same_triple": 0,
+     "object_name_in_training": 0,
+     "none_of_the_three": 33
+    },
+    "eval_unseen_pair": {
+     "tasks": 60,
+     "exact": 0,
+     "name_only": 34,
+     "same_triple": 0,
+     "object_name_in_training": 60,
+     "none_of_the_three": 26
+    }
+   },
+   "dev_exact_examples": {},
+   "dev2": {
+    "eval_unseen_object, real sentence": {
+     "tasks": 16,
+     "exact": 0,
+     "name_only": 8,
+     "same_triple": 0,
+     "object_name_in_training": 0,
+     "none_of_the_three": 8
+    },
+    "eval_unseen_object, swapped sentence": {
+     "tasks": 59,
+     "exact": 0,
+     "name_only": 52,
+     "same_triple": 0,
+     "object_name_in_training": 0,
+     "none_of_the_three": 7
+    }
+   },
+   "dev2_exact_examples": {},
+   "test": {
+    "eval_seen": {
+     "tasks": 80,
+     "exact": 0,
+     "name_only": 47,
+     "same_triple": 37,
+     "object_name_in_training": 50,
+     "none_of_the_three": 21
+    },
+    "eval_unseen_object": {
+     "tasks": 130,
+     "exact": 0,
+     "name_only": 70,
+     "same_triple": 0,
+     "object_name_in_training": 0,
+     "none_of_the_three": 60
+    },
+    "eval_unseen_pair": {
+     "tasks": 90,
+     "exact": 0,
+     "name_only": 44,
+     "same_triple": 0,
+     "object_name_in_training": 81,
+     "none_of_the_three": 46
+    }
+   },
+   "test_exact_examples": {}
+  }
+ }
+}

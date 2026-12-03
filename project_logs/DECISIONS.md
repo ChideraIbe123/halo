@@ -906,3 +906,25 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - Two training runs with different seeds, the v3u settings; scored on dev and dev2 exactly as v3u was.
 - Outcome (GEMMA_LOG.md): v7 passes 205 and 199 of the pooled 257 (mean 202) and 50 and 44 on the second dev
   set. The rule needed a mean of 204 and no less than 51 on the second dev set. **v3u stays the official model.**
+
+## 2026-12-03, afternoon. The single model is not frozen: v8, a thinking voter, a web size table
+
+- Participant: change of plan. Three experiments, and two rules **logged here before any score of them exists**.
+- **Rule for v8:** v8 becomes the official model if, on the mean of two seeds, its self-vote beats 196 on the
+  pooled 257 by 8 or more (204 or more), is not below 51 on the second dev set, and its teacher view alone is 190
+  or more on the pooled 257.
+- **Rule for a fourth voter:** a fourth voter is added only if the four-way vote beats the three-way vote on the
+  pooled 257 by 4 or more and is not below it on the second dev set.
+- Experiment 1, v8, one adapter with two views: the 7,767 v3u rows with a line "view: teacher" added to the
+  prompt plus the 6,511 v6b rows with "view: self"; two seeds, the v3u settings. Scored per seed: teacher view
+  alone, self view alone, and the self-vote (voters: base Gemma with the few-shot prompt, the teacher view, the
+  self view; version C's rule: plain teacher view for training names, the median size with the reference-free
+  check and chain for other names).
+- Experiment 2: base Gemma with the few-shot prompt and thinking on as a voter, on the 157 unseen dev tasks.
+- Experiment 3, step 1 only: a pilot and an estimate for a public table of real object sizes from web pages, to
+  be looked up at answer time as a fourth voter. The vocabulary is chosen blind to dev, dev2 and test names.
+- Housekeeping: the eval command stays as `run.command` with its note; the eval fails loud when stage 3 cannot
+  load and a private mirror of the MuJoCo files is built; two extra test views are logged and their task lists
+  built before the test is scored; the recipe file is launched once; `builds_on` is drafted; the writeup draft is
+  updated.
+- Caps: Hugging Face 18 dollars, Firecrawl 600 credits; OpenAI reported.

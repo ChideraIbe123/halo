@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--batch_size", type=int, default=8)
     ap.add_argument("--max_new_tokens", type=int, default=256)
     ap.add_argument("--view", default="", help="add the line 'view: <name>' to the prompt, for an adapter trained with views")
+    ap.add_argument("--prompts", action="store_true", help="the task file holds rows {id, prompt}: each prompt is sent as it is, as one user turn")
     ap.add_argument("--last_line", default="", help="one more line at the end of the prompt, for example 'Advantage: positive'")
     ap.add_argument("--thinking", action="store_true", help="render the chat template with thinking on; the answer is the text after the thought channel and the raw text is saved too")
     args = ap.parse_args()
@@ -57,7 +58,9 @@ def main():
         part, parts = map(int, args.shard.split("/"))
         rows = rows[part::parts]
     examples = [json.loads(line) for line in Path(args.fewshot).read_text().splitlines() if line.strip()] if args.fewshot else None
-    if args.hint:
+    if args.prompts:
+        chats = [[{"role": "user", "content": r["prompt"]}] for r in rows]
+    elif args.hint:
         chats = [[{"role": "user", "content": build_hint_prompt(r["text"], r["contract"])}] for r in rows]
     else:
         chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"], view=args.view or None, last_line=args.last_line or None)}] for r in rows]

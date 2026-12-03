@@ -9,7 +9,6 @@ training name, the main adapter's plain answer is returned.
 """
 import json
 import math
-import statistics
 
 from scenespec.geometry import check_geometry
 from scenespec.spec import SpecError, dump_spec, parse_spec
@@ -28,13 +27,19 @@ def read_size(text):
 
 
 def vote(sizes):
-    """Per sorted extent: the median of three, the geometric mean of two, the single one, or None."""
+    """Per sorted extent, over the readable sizes: the median of an odd number, the geometric mean of the two middle
+    values of an even number, the single one, or None."""
     readable = [s for s in sizes if s]
-    if len(readable) == 3:
-        return [statistics.median(s[k] for s in readable) for k in range(3)]
-    if len(readable) == 2:
-        return [round(math.sqrt(readable[0][k] * readable[1][k]), 4) for k in range(3)]
-    return readable[0] if readable else None
+    if not readable:
+        return None
+    if len(readable) == 1:
+        return readable[0]
+    out = []
+    for k in range(3):
+        values = sorted(s[k] for s in readable)
+        middle = len(values) // 2
+        out.append(values[middle] if len(values) % 2 else round(math.sqrt(values[middle - 1] * values[middle]), 4))
+    return out
 
 
 def put_in(text, voted):
@@ -73,3 +78,19 @@ def choose(hosts, voters, contract, sim=None):
             if proposal and passes_reference_free(proposal, contract, sim):
                 return proposal, step
     return hosts[0], 0
+
+
+def choose_self_splice(main, donor, contract, sim=None):
+    """(answer text, step) for the self-splice: `main` is the adapter's answer at full strength, `donor` the same
+    adapter's answer at reduced strength. Step 1: the donor's object size in the main scene, rank for rank, if it
+    passes the reference-free check; 2: the donor's answer as written if that passes; 0: the main answer."""
+    try:
+        size = sorted(parse_spec(donor).object.size_m)
+    except SpecError:
+        size = None
+    proposal = put_in(main, size) if size else None
+    if proposal and passes_reference_free(proposal, contract, sim):
+        return proposal, 1
+    if passes_reference_free(donor, contract, sim):
+        return donor, 2
+    return main, 0

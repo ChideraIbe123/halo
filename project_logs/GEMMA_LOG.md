@@ -1625,3 +1625,17 @@ Size misses on the 157 unseen tasks at tolerance 0 / 10 / 20 percent (report onl
 - Sanity check: with the negative line the pass count falls from 189 to 139, so the model reads the line.
 - Rule (logged first): mean of the two seeds 193.5 on the pooled 257, needed 204; second dev 51 and 48, mean
   49.5, needed 51. **v9 does not become the official model.**
+
+## 2026-12-03, evening. Frontier line on dev: `openai: gpt-6.2-astra` at the highest reasoning effort
+
+`scenespec/teacher/frontier.py`, one answer per task on the 257 dev tasks, `reasoning_effort: xhigh` (the highest
+the API accepts; "max" is refused), model-default sampling, at most 32,000 completion tokens. Plain prompt: 106,036
+input and 55,699 output tokens (28,561 reasoning), 3.08 dollars. Few-shot prompt v1: 1,129,667 input and 37,909
+output tokens (14,966 reasoning), 10.55 dollars. Estimate before: about 14 dollars; spent 13.63 by token count at
+8 / 40 dollars per million. Real checker, stages 1 to 3 (`scenespec/results/frontier_dev.json`).
+
+| Method | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| astra, plain prompt | 113 | 18 | 57 | 38 | 41 | 154 | 125 | 105 |
+| astra, few-shot v1 | 142 | 26 | 67 | 49 | 50 | 192 | 143 | 130 |

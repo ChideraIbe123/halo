@@ -1,0 +1,646 @@
+{
+ "note": "Report only. Saved greedy answers; real checker, stages 1 to 3, size tolerance 0.",
+ "runs": [
+  "v3u, rule version|scenespec/results/hf/d_dev.json|scenespec/results/hf/x_d_all_scale0.5.json|scenespec/data/train_names_v3u.json",
+  "v3u, every task|scenespec/results/hf/d_dev.json|scenespec/results/hf/x_d_all_scale0.5.json|-",
+  "v7 seed 0|scenespec/results/hf/p_dev.json|scenespec/results/hf/x_p_unseen_scale0.5.json|-",
+  "v7 seed 1|scenespec/results/hf/q_dev.json|scenespec/results/hf/x_q_unseen_scale0.5.json|-",
+  "v5 seed 0|scenespec/results/hf/i_dev.json|scenespec/results/hf/x_i_unseen_scale0.5.json|-"
+ ],
+ "versions": {
+  "v3u, rule version: full strength": {
+   "tasks": 257,
+   "passed": 196,
+   "dev_all": 145,
+   "dev_seen": 36,
+   "dev_unseen_object": 52,
+   "dev_unseen_pair": 57,
+   "dev2": 51,
+   "unseen_tasks": 157,
+   "unseen_passed": 103,
+   "unseen_size_in_range": 116,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": null
+  },
+  "v3u, rule version: donor as written": {
+   "tasks": 257,
+   "passed": 162,
+   "dev_all": 114,
+   "dev_seen": 22,
+   "dev_unseen_object": 50,
+   "dev_unseen_pair": 42,
+   "dev2": 48,
+   "unseen_tasks": 157,
+   "unseen_passed": 98,
+   "unseen_size_in_range": 130,
+   "unseen_other_checks_pass": 116,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 15,
+    "hurt": 49,
+    "help_names": {
+     "cellar": 7,
+     "bottle": 2,
+     "carrot": 1,
+     "glass": 1,
+     "crayon": 1,
+     "eggplant": 1,
+     "milk": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "spoon": 8,
+     "marker": 5,
+     "chopstick": 4,
+     "pencil": 4,
+     "fork": 3,
+     "remote": 3,
+     "tape": 3,
+     "toothpaste": 3,
+     "block": 2,
+     "pen": 2,
+     "cube": 2,
+     "spatula": 2,
+     "bottle": 2,
+     "toy": 1,
+     "knife": 1,
+     "cutter": 1,
+     "milk": 1,
+     "syringe": 1,
+     "teabag": 1
+    }
+   }
+  },
+  "v3u, rule version: splice, no chain": {
+   "tasks": 257,
+   "passed": 202,
+   "dev_all": 153,
+   "dev_seen": 36,
+   "dev_unseen_object": 60,
+   "dev_unseen_pair": 57,
+   "dev2": 49,
+   "unseen_tasks": 157,
+   "unseen_passed": 109,
+   "unseen_size_in_range": 129,
+   "unseen_other_checks_pass": 130,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 16,
+    "hurt": 10,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "chopstick": 2,
+     "carrot": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "toy": 2,
+     "chopstick": 1,
+     "cutter": 1,
+     "milk": 1,
+     "toothpaste": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v3u, rule version: splice with chain": {
+   "tasks": 257,
+   "passed": 207,
+   "dev_all": 155,
+   "dev_seen": 36,
+   "dev_unseen_object": 62,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_tasks": 157,
+   "unseen_passed": 114,
+   "unseen_size_in_range": 127,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "0: not touched (training name or no donor answer)": 100,
+    "1: donor size in the full-strength scene": 137,
+    "2: donor answer as written": 6,
+    "3: full-strength answer kept": 14
+   },
+   "against_full_strength": {
+    "help": 16,
+    "hurt": 5,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "chopstick": 2,
+     "carrot": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "toy": 1,
+     "cutter": 1
+    }
+   }
+  },
+  "v3u, every task: full strength": {
+   "tasks": 257,
+   "passed": 196,
+   "dev_all": 145,
+   "dev_seen": 36,
+   "dev_unseen_object": 52,
+   "dev_unseen_pair": 57,
+   "dev2": 51,
+   "unseen_tasks": 157,
+   "unseen_passed": 103,
+   "unseen_size_in_range": 116,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": null
+  },
+  "v3u, every task: donor as written": {
+   "tasks": 257,
+   "passed": 162,
+   "dev_all": 114,
+   "dev_seen": 22,
+   "dev_unseen_object": 50,
+   "dev_unseen_pair": 42,
+   "dev2": 48,
+   "unseen_tasks": 157,
+   "unseen_passed": 98,
+   "unseen_size_in_range": 130,
+   "unseen_other_checks_pass": 116,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 15,
+    "hurt": 49,
+    "help_names": {
+     "cellar": 7,
+     "bottle": 2,
+     "carrot": 1,
+     "glass": 1,
+     "crayon": 1,
+     "eggplant": 1,
+     "milk": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "spoon": 8,
+     "marker": 5,
+     "chopstick": 4,
+     "pencil": 4,
+     "fork": 3,
+     "remote": 3,
+     "tape": 3,
+     "toothpaste": 3,
+     "block": 2,
+     "pen": 2,
+     "cube": 2,
+     "spatula": 2,
+     "bottle": 2,
+     "toy": 1,
+     "knife": 1,
+     "cutter": 1,
+     "milk": 1,
+     "syringe": 1,
+     "teabag": 1
+    }
+   }
+  },
+  "v3u, every task: splice, no chain": {
+   "tasks": 257,
+   "passed": 194,
+   "dev_all": 145,
+   "dev_seen": 33,
+   "dev_unseen_object": 60,
+   "dev_unseen_pair": 52,
+   "dev2": 49,
+   "unseen_tasks": 157,
+   "unseen_passed": 109,
+   "unseen_size_in_range": 129,
+   "unseen_other_checks_pass": 130,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 16,
+    "hurt": 18,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "chopstick": 2,
+     "carrot": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "tape": 4,
+     "fork": 3,
+     "toy": 2,
+     "spoon": 2,
+     "chopstick": 1,
+     "spatula": 1,
+     "bottle": 1,
+     "cutter": 1,
+     "milk": 1,
+     "toothpaste": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v3u, every task: splice with chain": {
+   "tasks": 257,
+   "passed": 203,
+   "dev_all": 151,
+   "dev_seen": 36,
+   "dev_unseen_object": 62,
+   "dev_unseen_pair": 53,
+   "dev2": 52,
+   "unseen_tasks": 157,
+   "unseen_passed": 114,
+   "unseen_size_in_range": 127,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "0: not touched (training name or no donor answer)": 0,
+    "1: donor size in the full-strength scene": 230,
+    "2: donor answer as written": 8,
+    "3: full-strength answer kept": 19
+   },
+   "against_full_strength": {
+    "help": 16,
+    "hurt": 9,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "chopstick": 2,
+     "carrot": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "tape": 3,
+     "toy": 1,
+     "spoon": 1,
+     "cutter": 1
+    }
+   }
+  },
+  "v7 seed 0: full strength": {
+   "tasks": 257,
+   "passed": 205,
+   "dev_all": 155,
+   "dev_seen": 38,
+   "dev_unseen_object": 59,
+   "dev_unseen_pair": 58,
+   "dev2": 50,
+   "unseen_tasks": 157,
+   "unseen_passed": 109,
+   "unseen_size_in_range": 120,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": null
+  },
+  "v7 seed 0: donor as written": {
+   "tasks": 257,
+   "passed": 193,
+   "dev_all": 151,
+   "dev_seen": 38,
+   "dev_unseen_object": 55,
+   "dev_unseen_pair": 58,
+   "dev2": 42,
+   "unseen_tasks": 157,
+   "unseen_passed": 97,
+   "unseen_size_in_range": 128,
+   "unseen_other_checks_pass": 118,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 5,
+    "hurt": 17,
+    "help_names": {
+     "toothbrush": 2,
+     "chopstick": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 4,
+     "remote": 3,
+     "lighter": 2,
+     "toothpaste": 2,
+     "battery": 1,
+     "crayon": 1,
+     "cutter": 1,
+     "milk": 1,
+     "syringe": 1,
+     "teabag": 1
+    }
+   }
+  },
+  "v7 seed 0: splice, no chain": {
+   "tasks": 257,
+   "passed": 204,
+   "dev_all": 159,
+   "dev_seen": 38,
+   "dev_unseen_object": 63,
+   "dev_unseen_pair": 58,
+   "dev2": 45,
+   "unseen_tasks": 157,
+   "unseen_passed": 108,
+   "unseen_size_in_range": 128,
+   "unseen_other_checks_pass": 132,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 8,
+    "hurt": 9,
+    "help_names": {
+     "chopstick": 4,
+     "toothbrush": 3,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "lighter": 2,
+     "toothpaste": 2,
+     "crayon": 1,
+     "cutter": 1
+    }
+   }
+  },
+  "v7 seed 0: splice with chain": {
+   "tasks": 257,
+   "passed": 208,
+   "dev_all": 159,
+   "dev_seen": 38,
+   "dev_unseen_object": 63,
+   "dev_unseen_pair": 58,
+   "dev2": 49,
+   "unseen_tasks": 157,
+   "unseen_passed": 112,
+   "unseen_size_in_range": 121,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": {
+    "0: not touched (training name or no donor answer)": 100,
+    "1: donor size in the full-strength scene": 137,
+    "2: donor answer as written": 2,
+    "3: full-strength answer kept": 18
+   },
+   "against_full_strength": {
+    "help": 9,
+    "hurt": 6,
+    "help_names": {
+     "chopstick": 4,
+     "toothbrush": 3,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "lighter": 2,
+     "crayon": 1
+    }
+   }
+  },
+  "v7 seed 1: full strength": {
+   "tasks": 257,
+   "passed": 199,
+   "dev_all": 155,
+   "dev_seen": 37,
+   "dev_unseen_object": 62,
+   "dev_unseen_pair": 56,
+   "dev2": 44,
+   "unseen_tasks": 157,
+   "unseen_passed": 106,
+   "unseen_size_in_range": 119,
+   "unseen_other_checks_pass": 137,
+   "chain_steps": null
+  },
+  "v7 seed 1: donor as written": {
+   "tasks": 257,
+   "passed": 183,
+   "dev_all": 143,
+   "dev_seen": 37,
+   "dev_unseen_object": 50,
+   "dev_unseen_pair": 56,
+   "dev2": 40,
+   "unseen_tasks": 157,
+   "unseen_passed": 90,
+   "unseen_size_in_range": 121,
+   "unseen_other_checks_pass": 113,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 7,
+    "hurt": 23,
+    "help_names": {
+     "soap": 2,
+     "toothpaste": 2,
+     "eggplant": 1,
+     "lighter": 1,
+     "milk": 1
+    },
+    "hurt_names": {
+     "fork": 5,
+     "toothbrush": 4,
+     "remote": 3,
+     "cutter": 3,
+     "syringe": 2,
+     "zucchini": 2,
+     "battery": 1,
+     "lighter": 1,
+     "milk": 1,
+     "toothpaste": 1
+    }
+   }
+  },
+  "v7 seed 1: splice, no chain": {
+   "tasks": 257,
+   "passed": 195,
+   "dev_all": 153,
+   "dev_seen": 37,
+   "dev_unseen_object": 60,
+   "dev_unseen_pair": 56,
+   "dev2": 42,
+   "unseen_tasks": 157,
+   "unseen_passed": 102,
+   "unseen_size_in_range": 119,
+   "unseen_other_checks_pass": 132,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 7,
+    "hurt": 11,
+    "help_names": {
+     "chopstick": 2,
+     "soap": 2,
+     "lighter": 1,
+     "milk": 1,
+     "teabag": 1
+    },
+    "hurt_names": {
+     "fork": 4,
+     "cutter": 3,
+     "lighter": 1,
+     "syringe": 1,
+     "toothpaste": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v7 seed 1: splice with chain": {
+   "tasks": 257,
+   "passed": 200,
+   "dev_all": 153,
+   "dev_seen": 37,
+   "dev_unseen_object": 60,
+   "dev_unseen_pair": 56,
+   "dev2": 47,
+   "unseen_tasks": 157,
+   "unseen_passed": 107,
+   "unseen_size_in_range": 118,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "0: not touched (training name or no donor answer)": 100,
+    "1: donor size in the full-strength scene": 134,
+    "2: donor answer as written": 4,
+    "3: full-strength answer kept": 19
+   },
+   "against_full_strength": {
+    "help": 10,
+    "hurt": 9,
+    "help_names": {
+     "chopstick": 2,
+     "soap": 2,
+     "toothpaste": 2,
+     "eggplant": 1,
+     "lighter": 1,
+     "milk": 1,
+     "teabag": 1
+    },
+    "hurt_names": {
+     "fork": 4,
+     "cutter": 3,
+     "lighter": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v5 seed 0: full strength": {
+   "tasks": 257,
+   "passed": 198,
+   "dev_all": 150,
+   "dev_seen": 36,
+   "dev_unseen_object": 57,
+   "dev_unseen_pair": 57,
+   "dev2": 48,
+   "unseen_tasks": 157,
+   "unseen_passed": 105,
+   "unseen_size_in_range": 116,
+   "unseen_other_checks_pass": 141,
+   "chain_steps": null
+  },
+  "v5 seed 0: donor as written": {
+   "tasks": 257,
+   "passed": 197,
+   "dev_all": 147,
+   "dev_seen": 36,
+   "dev_unseen_object": 54,
+   "dev_unseen_pair": 57,
+   "dev2": 50,
+   "unseen_tasks": 157,
+   "unseen_passed": 104,
+   "unseen_size_in_range": 130,
+   "unseen_other_checks_pass": 123,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 14,
+    "hurt": 15,
+    "help_names": {
+     "carrot": 5,
+     "lighter": 2,
+     "teabag": 2,
+     "toothbrush": 1,
+     "cellar": 1,
+     "glass": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "chopstick": 6,
+     "remote": 3,
+     "fork": 2,
+     "milk": 1,
+     "syringe": 1,
+     "toothpaste": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v5 seed 0: splice, no chain": {
+   "tasks": 257,
+   "passed": 204,
+   "dev_all": 155,
+   "dev_seen": 36,
+   "dev_unseen_object": 62,
+   "dev_unseen_pair": 57,
+   "dev2": 49,
+   "unseen_tasks": 157,
+   "unseen_passed": 111,
+   "unseen_size_in_range": 130,
+   "unseen_other_checks_pass": 133,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 14,
+    "hurt": 8,
+    "help_names": {
+     "carrot": 5,
+     "lighter": 2,
+     "teabag": 2,
+     "toothbrush": 1,
+     "cellar": 1,
+     "glass": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "toothpaste": 3,
+     "fork": 2,
+     "chopstick": 1,
+     "milk": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v5 seed 0: splice with chain": {
+   "tasks": 257,
+   "passed": 208,
+   "dev_all": 156,
+   "dev_seen": 36,
+   "dev_unseen_object": 63,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_tasks": 157,
+   "unseen_passed": 115,
+   "unseen_size_in_range": 127,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": {
+    "0: not touched (training name or no donor answer)": 100,
+    "1: donor size in the full-strength scene": 138,
+    "2: donor answer as written": 5,
+    "3: full-strength answer kept": 14
+   },
+   "against_full_strength": {
+    "help": 14,
+    "hurt": 4,
+    "help_names": {
+     "carrot": 5,
+     "lighter": 2,
+     "teabag": 2,
+     "toothbrush": 1,
+     "cellar": 1,
+     "glass": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 2,
+     "toothpaste": 1,
+     "zucchini": 1
+    }
+   }
+  }
+ }
+}

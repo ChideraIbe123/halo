@@ -1,0 +1,106 @@
+"""One answer per task from an OpenAI model at a chosen reasoning effort, for the frontier line on dev. Paid.
+
+Every answer is cached per (prompt kind, task id), so a rerun asks nothing twice. The run stops before it would
+pass --max_dollars, counting what the cache already cost. Standard library only; the key is read from
+OPENAI_API_KEY. It refuses the frozen test file.
+
+    python -m scenespec.teacher.frontier --tasks scenespec/data/dev_v0_plus_dev2_v0.jsonl --model gpt-6.2-astra --effort xhigh \
+        --usd_per_m_input 8 --usd_per_m_output 40 --max_dollars 95 --cache <file outside the repo> [--fewshot scenespec/data/fewshot_v1.jsonl] [--limit 6] --out <outputs.json>
+"""
+import argparse
+import json
+import os
+import threading
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from scenespec.prompt import build_fewshot_messages, build_prompt
+
+URL = "https://api.openai.com/v1/chat/completions"
+
+
+def ask(key, model, messages, effort, max_tokens):
+    body = json.dumps({"model": model, "messages": messages, "max_completion_tokens": max_tokens, "reasoning_effort": effort}).encode()
+    for attempt in range(10):
+        request = urllib.request.Request(URL, data=body, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(request, timeout=900) as response:
+                result = json.load(response)
+            return (result["choices"][0]["message"].get("content") or "").strip(), result["usage"]
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503) or attempt == 9:
+                raise RuntimeError(f"OpenAI returned {error.code}: {error.read().decode()[:300]}") from error
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 9:
+                raise RuntimeError(f"OpenAI unreachable: {error}") from error
+        time.sleep(min(60, 3 * 2 ** attempt))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    for name in ("tasks", "model", "effort", "cache", "out"):
+        ap.add_argument(f"--{name}", required=True)
+    for name in ("usd_per_m_input", "usd_per_m_output", "max_dollars"):
+        ap.add_argument(f"--{name}", type=float, required=True)
+    ap.add_argument("--fewshot", default="")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--max_tokens", type=int, default=32000)
+    ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--estimate_note", default="")
+    args = ap.parse_args()
+    if "test_v0" in args.tasks:
+        raise SystemExit("the frozen test set is not answered from here")
+    key, kind = os.environ["OPENAI_API_KEY"], "fewshot" if args.fewshot else "plain"
+    tasks = [json.loads(line) for line in Path(args.tasks).read_text().splitlines() if line.strip()]
+    tasks = tasks[: args.limit] if args.limit else tasks
+    examples = [json.loads(line) for line in Path(args.fewshot).read_text().splitlines() if line.strip()] if args.fewshot else None
+    cache = Path(args.cache).expanduser()
+    rows = [json.loads(line) for line in cache.read_text().splitlines()] if cache.exists() else []
+    done = {(r["kind"], r["id"]): r for r in rows if r["model"] == args.model and r["effort"] == args.effort}
+    lock, spent, stats = threading.Lock(), [sum(r["usd"] for r in rows)], dict(asked=0, failed=0, skipped_for_cap=0)
+
+    def one(task):
+        if (kind, task["id"]) in done:
+            return
+        with lock:
+            if spent[0] + 1.5 * args.workers >= args.max_dollars:          # room for the calls in flight
+                stats["skipped_for_cap"] += 1
+                return
+        messages = build_fewshot_messages(task["text"], task["contract"], examples) if examples else [{"role": "user", "content": build_prompt(task["text"], task["contract"])}]
+        try:
+            text, usage = ask(key, args.model, messages, args.effort, args.max_tokens)
+        except RuntimeError as error:
+            with lock:
+                stats["failed"] += 1
+            print("failed:", task["id"], str(error)[:200], flush=True)
+            return
+        cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
+        usd = ((usage["prompt_tokens"] - cached) * args.usd_per_m_input + cached * args.usd_per_m_input / 10 + usage["completion_tokens"] * args.usd_per_m_output) / 1e6
+        row = dict(kind=kind, id=task["id"], model=args.model, effort=args.effort, text=text, input_tokens=usage["prompt_tokens"], cached_input_tokens=cached, output_tokens=usage["completion_tokens"],
+                   reasoning_tokens=(usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0), usd=round(usd, 5))
+        with lock:
+            spent[0] += usd
+            stats["asked"] += 1
+            done[(kind, task["id"])] = row
+            with cache.open("a") as f:
+                f.write(json.dumps(row) + "\n")
+
+    start = time.time()
+    with ThreadPoolExecutor(args.workers) as pool:
+        list(pool.map(one, tasks))
+    mine = [done[(kind, t["id"])] for t in tasks if (kind, t["id"]) in done]
+    total = lambda key_: sum(r[key_] for r in mine)      # noqa: E731
+    result = dict(run=f"frontier-{args.model}", service="openai", model=args.model, reasoning_effort=args.effort, prompt=kind, fewshot=args.fewshot, max_tokens=args.max_tokens, sampling="model defaults",
+                  tasks=len(tasks), answered=len(mine), empty_answers=sum(not r["text"] for r in mine), usd_per_m_input=args.usd_per_m_input, usd_per_m_output=args.usd_per_m_output,
+                  input_tokens=total("input_tokens"), cached_input_tokens=total("cached_input_tokens"), output_tokens=total("output_tokens"), reasoning_tokens=total("reasoning_tokens"),
+                  dollars=round(total("usd"), 2), dollars_whole_cache=round(spent[0], 2), estimate_before_full_run=args.estimate_note, seconds_this_run=round(time.time() - start, 1), **stats,
+                  outputs={t["id"]: dict(greedy=done[(kind, t["id"])]["text"] if (kind, t["id"]) in done else "", sampled=[]) for t in tasks})
+    Path(args.out).write_text(json.dumps(result, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in result.items() if k != "outputs"}))
+
+
+if __name__ == "__main__":
+    main()

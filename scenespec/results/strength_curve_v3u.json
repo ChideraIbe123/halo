@@ -1,0 +1,229 @@
+{
+ "note": "Report only. Saved greedy answers; real checker, stages 1 to 3, size tolerance 0.",
+ "runs": [
+  "x|scenespec/results/hf/x_d_unseen_scale1.json|scenespec/results/hf/x_d_unseen_scale0.5.json|-"
+ ],
+ "versions": {
+  "x: full strength": {
+   "tasks": 157,
+   "passed": 103,
+   "dev_all": 52,
+   "dev_seen": 0,
+   "dev_unseen_object": 52,
+   "dev_unseen_pair": 0,
+   "dev2": 51,
+   "unseen_tasks": 157,
+   "unseen_passed": 103,
+   "unseen_size_in_range": 116,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": null
+  },
+  "x: donor as written": {
+   "tasks": 157,
+   "passed": 98,
+   "dev_all": 50,
+   "dev_seen": 0,
+   "dev_unseen_object": 50,
+   "dev_unseen_pair": 0,
+   "dev2": 48,
+   "unseen_tasks": 157,
+   "unseen_passed": 98,
+   "unseen_size_in_range": 130,
+   "unseen_other_checks_pass": 116,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 13,
+    "hurt": 18,
+    "help_names": {
+     "cellar": 7,
+     "carrot": 1,
+     "glass": 1,
+     "crayon": 1,
+     "eggplant": 1,
+     "milk": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "chopstick": 4,
+     "fork": 3,
+     "remote": 3,
+     "toothpaste": 3,
+     "toy": 1,
+     "cutter": 1,
+     "milk": 1,
+     "syringe": 1,
+     "teabag": 1
+    }
+   }
+  },
+  "x: splice, no chain": {
+   "tasks": 157,
+   "passed": 109,
+   "dev_all": 60,
+   "dev_seen": 0,
+   "dev_unseen_object": 60,
+   "dev_unseen_pair": 0,
+   "dev2": 49,
+   "unseen_tasks": 157,
+   "unseen_passed": 109,
+   "unseen_size_in_range": 129,
+   "unseen_other_checks_pass": 130,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 16,
+    "hurt": 10,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "chopstick": 2,
+     "carrot": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "toy": 2,
+     "chopstick": 1,
+     "cutter": 1,
+     "milk": 1,
+     "toothpaste": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "x: splice with chain": {
+   "tasks": 157,
+   "passed": 114,
+   "dev_all": 62,
+   "dev_seen": 0,
+   "dev_unseen_object": 62,
+   "dev_unseen_pair": 0,
+   "dev2": 52,
+   "unseen_tasks": 157,
+   "unseen_passed": 114,
+   "unseen_size_in_range": 127,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "0: not touched (training name or no donor answer)": 0,
+    "1: donor size in the full-strength scene": 137,
+    "2: donor answer as written": 6,
+    "3: full-strength answer kept": 14
+   },
+   "against_full_strength": {
+    "help": 16,
+    "hurt": 5,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 4,
+     "chopstick": 2,
+     "carrot": 1,
+     "crayon": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "toy": 1,
+     "cutter": 1
+    }
+   }
+  },
+  "0.2": {
+   "tasks": 157,
+   "passed": 77,
+   "dev_all": 45,
+   "dev_seen": 0,
+   "dev_unseen_object": 45,
+   "dev_unseen_pair": 0,
+   "dev2": 32,
+   "unseen_tasks": 157,
+   "unseen_passed": 77,
+   "unseen_size_in_range": 125,
+   "unseen_other_checks_pass": 94,
+   "chain_steps": null
+  },
+  "0.3": {
+   "tasks": 157,
+   "passed": 85,
+   "dev_all": 49,
+   "dev_seen": 0,
+   "dev_unseen_object": 49,
+   "dev_unseen_pair": 0,
+   "dev2": 36,
+   "unseen_tasks": 157,
+   "unseen_passed": 85,
+   "unseen_size_in_range": 125,
+   "unseen_other_checks_pass": 102,
+   "chain_steps": null
+  },
+  "0.4": {
+   "tasks": 157,
+   "passed": 94,
+   "dev_all": 51,
+   "dev_seen": 0,
+   "dev_unseen_object": 51,
+   "dev_unseen_pair": 0,
+   "dev2": 43,
+   "unseen_tasks": 157,
+   "unseen_passed": 94,
+   "unseen_size_in_range": 128,
+   "unseen_other_checks_pass": 108,
+   "chain_steps": null
+  },
+  "0.5": {
+   "tasks": 157,
+   "passed": 98,
+   "dev_all": 50,
+   "dev_seen": 0,
+   "dev_unseen_object": 50,
+   "dev_unseen_pair": 0,
+   "dev2": 48,
+   "unseen_tasks": 157,
+   "unseen_passed": 98,
+   "unseen_size_in_range": 130,
+   "unseen_other_checks_pass": 116,
+   "chain_steps": null
+  },
+  "0.6": {
+   "tasks": 157,
+   "passed": 100,
+   "dev_all": 50,
+   "dev_seen": 0,
+   "dev_unseen_object": 50,
+   "dev_unseen_pair": 0,
+   "dev2": 50,
+   "unseen_tasks": 157,
+   "unseen_passed": 100,
+   "unseen_size_in_range": 125,
+   "unseen_other_checks_pass": 123,
+   "chain_steps": null
+  },
+  "0.8": {
+   "tasks": 157,
+   "passed": 101,
+   "dev_all": 52,
+   "dev_seen": 0,
+   "dev_unseen_object": 52,
+   "dev_unseen_pair": 0,
+   "dev2": 49,
+   "unseen_tasks": 157,
+   "unseen_passed": 101,
+   "unseen_size_in_range": 118,
+   "unseen_other_checks_pass": 134,
+   "chain_steps": null
+  },
+  "1.0": {
+   "tasks": 157,
+   "passed": 103,
+   "dev_all": 52,
+   "dev_seen": 0,
+   "dev_unseen_object": 52,
+   "dev_unseen_pair": 0,
+   "dev2": 51,
+   "unseen_tasks": 157,
+   "unseen_passed": 103,
+   "unseen_size_in_range": 116,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": null
+  }
+ }
+}

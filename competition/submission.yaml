@@ -152,7 +152,18 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  - "google/gemma-4-26B-A4B-it (base model). Official model depends on it."
+  - "DROID robot dataset, episode metadata (task strings). Official model depends on it."
+  - "MuJoCo 3.17.0 (simulator for checker stages 3 and 4). Official model's data and eval depend on it."
+  - "MuJoCo Menagerie at commit 370c4396: Franka Panda and Robotiq 2F-85 models. Official model's data and eval depend on it."
+  - "LVIS v1 category list (object names for training tasks). Official model depends on it."
+  - "YCB object and model set, arXiv:1502.03143, Table II (published sizes used in the size references). Official eval depends on it."
+  - "THINGS concept list (object names). Experiments only."
+  - "Open Images boxable class list (object names). Experiments only."
+  - "WordNet 3.1 (object names and definitions). Experiments only."
+  - "pi-star-0.6, arXiv:2511.14759 (advantage-labeled training recipe). Experiments only."
+# template field:   builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
@@ -160,7 +171,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["project_logs/", "scenespec/results/"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-fable-5-2"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "The judged model is one adapter, at the root of the checkpoint repo; base Gemma is scored by the same eval command without --adapter. Extra system result, not the judged model: with --vote the eval command prints the plain score first and then the score of a size vote (scenespec/vote.py) that wraps the adapter, uses a second adapter from the aux folder of the same repo and the base model with a few-shot prompt, and reads no size reference. The second adapter was trained on base Gemma answers generated on Hugging Face Jobs. Training ran through whitehalo from scenespec/train_plain.py with an inline config; the recipe file holds the same keys. Stage 3 needs MuJoCo, which the eval command fetches as hash-pinned files into a temporary folder, first from our HuggingFace mirror and then from PyPI and GitHub; if that fails the command stops with an error and scores nothing. The command cannot run at base_commit, where scenespec/ does not exist."           # free form: anything else the judges should know
+notes: "The judged model is one adapter, at the root of the checkpoint repo; base Gemma is scored by the same eval command without --adapter. Extra system result, not the judged model: with --vote the eval command prints the plain score first and then the score of a size vote (scenespec/vote.py) that wraps the adapter, uses a second adapter from the aux folder of the same repo and the base model with a few-shot prompt, and reads no size reference. The second adapter was trained on base Gemma answers generated on Hugging Face Jobs. Training ran through whitehalo from scenespec/train_plain.py with an inline config; the recipe file holds the same keys. Stage 3 needs MuJoCo, which the eval command fetches as hash-pinned files into a temporary folder, first from our HuggingFace mirror and then from PyPI and GitHub; if that fails the command stops with an error and scores nothing. The command cannot run at base_commit, where scenespec/ does not exist. The files under scenespec/sim/ are the participant's own earlier simulator code (rl-gym), copied in one commit marked as pre-existing."           # free form: anything else the judges should know
 limitations: "Every object is a box. The size ranges the checker uses are reviewed estimates, not measurements. On object names seen in training a lookup table does as well as the tuned model. Two runs of one recipe with different seeds differ by up to 11 of 182 dev tasks, so differences between our tuned versions are inside chance."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

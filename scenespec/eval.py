@@ -26,7 +26,7 @@ from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
 from scenespec.geometry import Contract
 from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt, clean_hint
 from scenespec.run_pilot import score_tasks, summarize
-from scenespec.vote import choose
+from scenespec.vote import choose, choose_self_splice
 
 MODEL = "google/gemma-4-26B-A4B-it"
 REVISION = "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
@@ -38,7 +38,7 @@ HINT_NEW_TOKENS = 40
 AUX_FOLDER = "aux"          # the second adapter of the size vote sits in this subfolder of the main adapter
 
 
-def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False, vote=None):
+def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False, vote=None, self_splice=None):
     """({task id: {"greedy": text}}, seconds per phase): one greedy answer per task from the model on this machine's
     GPU. With `two_pass`, the base model (adapter switched off) first says how big each task's object is, and the
     answer is then written from the prompt with that hint; each entry also carries its "hint". With `vote` (and an
@@ -107,7 +107,38 @@ def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tok
         lap("vote_aux")
         for task, a, b in zip(todo, fewshot, aux):
             out[task["id"]].update(fewshot=a, aux=b)
+    if self_splice and adapter:
+        # the same adapter at reduced strength: the LoRA update is added as scaling * B(A(x)), so the scaling is multiplied
+        if vote:
+            model.set_adapter("default")
+        layers = [(m, dict(m.scaling)) for m in model.modules() if isinstance(getattr(m, "scaling", None), dict) and m.scaling]
+        for module, original in layers:
+            for name, value in original.items():
+                module.scaling[name] = value * self_splice["strength"]
+        todo = [task for task in tasks if task["object_name"] not in self_splice["names"]]
+        donors = answer(one_turn([build_prompt(task["text"], task["contract"]) for task in todo]), max_new_tokens)
+        for module, original in layers:
+            module.scaling.update(original)
+        lap("self_splice_donor")
+        for task, donor in zip(todo, donors):
+            out[task["id"]]["donor"] = donor
     return out, seconds
+
+
+def self_spliced_answers(tasks, answers, names, sim):
+    """({task id: {"greedy": text}}, steps): the self-splice over saved or fresh answers. A task without a "donor"
+    answer, or with a training name, keeps its plain answer."""
+    out, steps = {}, {}
+    for task in tasks:
+        entry, step = answers[task["id"]], "training name: plain answer"
+        text = entry["greedy"]
+        if task["object_name"] not in names and "donor" in entry:
+            contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
+            text, k = choose_self_splice(entry["greedy"], entry["donor"], contract, sim)
+            step = ("neither passed the reference-free check: plain answer", "reduced-strength size in the full-strength scene", "reduced-strength answer as written")[k]
+        out[task["id"]] = dict(greedy=text)
+        steps[step] = steps.get(step, 0) + 1
+    return out, steps
 
 
 def voted_answers(tasks, answers, names, sim):
@@ -142,6 +173,8 @@ def main():
     ap.add_argument("--answers", help="score these saved answers ({'outputs': {id: {'greedy': text}}}) instead of running a model")
     ap.add_argument("--out", help="also write every task's result here")
     ap.add_argument("--two_pass", action="store_true", help="first ask the base model how big the object is, then answer with that hint in the prompt (for a model trained that way)")
+    ap.add_argument("--self_splice", action="store_true", help="after the plain score, also score the self-splice (scenespec/vote.py): the adapter's own object size at reduced strength in its full-strength scene; needs --adapter")
+    ap.add_argument("--self_splice_strength", type=float, default=0.5)
     ap.add_argument("--vote", action="store_true", help="after the plain score, also score the size vote (scenespec/vote.py): an extra system result; needs --adapter")
     ap.add_argument("--vote_adapter", default="", help=f"the vote's second adapter, a local folder; default: the '{AUX_FOLDER}' subfolder of --adapter")
     ap.add_argument("--vote_fewshot", default=str(DATA / "fewshot_v0.jsonl"))
@@ -178,7 +211,8 @@ def main():
     else:
         vote = dict(adapter=args.vote_adapter, names=names, fewshot_batch_size=args.vote_fewshot_batch_size,
                     examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.vote else None
-        answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote)
+        splice = dict(strength=args.self_splice_strength, names=names) if args.self_splice else None
+        answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote, splice)
     saved = {}
 
     def score_and_print(generated, system, extra):
@@ -193,6 +227,13 @@ def main():
                               unsupported=sum(summary["unsupported"].values()), by_group={g: r for g, r in rates.items()}, **extra, seconds=dict(seconds, total=round(time.time() - began, 1)))), flush=True)
 
     score_and_print(answers, "plain", {})
+    if args.self_splice and (args.adapter or args.answers):
+        clock = time.time()
+        spliced, steps = self_spliced_answers(tasks, answers, names, sim)
+        seconds["self_splice_check"] = round(time.time() - clock, 1)
+        score_and_print(spliced, "self-splice", dict(self_splice_steps=steps, self_splice_outputs=spliced) if args.out else dict(self_splice_steps=steps))
+    elif args.self_splice:
+        print(json.dumps(dict(system="self-splice", skipped="the self-splice wraps an adapter; none was given, so the plain score stands")), flush=True)
     if args.vote and (args.adapter or args.answers):
         clock = time.time()
         voted, steps = voted_answers(tasks, answers, names, sim)
@@ -201,7 +242,7 @@ def main():
     elif args.vote:
         print(json.dumps(dict(system="size vote, extra system result", skipped="the vote wraps an adapter; none was given")), flush=True)
     if args.out:
-        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), seconds=seconds), indent=1) + "\n")
+        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), self_splice=saved.get("self-splice"), seconds=seconds), indent=1) + "\n")
 
 
 if __name__ == "__main__":

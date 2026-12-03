@@ -279,8 +279,10 @@ Step 1 only, a pilot. The idea is a public table of object sizes read from web p
 a fourth voter. The vocabulary was chosen blind to the eval names: 517 of the 2,479 names of LVIS, THINGS and Open
 Images pass the graspable filter. On the 146 training names, one search per name and a quote-checked reader gave
 a size for 72 names (49 percent), and 32 of those 72 medians lie inside the reviewed range on all three extents
-(44 percent), for 422 Firecrawl credits. Pages often describe another sense of the word or a larger variant. No
-fourth voter has been scored.
+(44 percent), for 422 Firecrawl credits. Pages often describe another sense of the word or a larger variant.
+This is the finding we keep: raw web sizes were inside the reviewed range for 32 of 72 names, which is why the
+checker's references use reviewed evidence and not scraped numbers as they come. The table was stopped there and
+no fourth voter was scored.
 
 ## v9: advantage-conditioned training
 
@@ -298,6 +300,8 @@ mean of two seeds at 204 or more on the pooled 257 and second dev not below 51.
 
 It did not meet the rule (mean 193.5). The model does read the label: asked for a negative answer it passes 50
 fewer tasks. Sizes on unseen names moved by 3 to 5 tasks, inside the seed spread. Guided decoding was not tried.
+Asked for a negative answer, seed 0 keeps the object size in range on 20 of the 40 seen tasks, down from 39, and on
+111 of the 157 unseen tasks, down from 119: the model can only miss on purpose where it has a stored size.
 
 ## Related work
 

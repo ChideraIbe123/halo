@@ -13,7 +13,7 @@ from pathlib import Path
 
 URL = "https://api.openai.com/v1/chat/completions"
 LEDGER = Path.home() / "Documents" / "Halo-Competition" / "broad_v10" / "ledger.json"
-USD_PER_M = {"gpt-6.2-sol": (2.0, 10.0)}          # input, output; cached input is a tenth of the input price
+USD_PER_M = {"gpt-6.2-sol": (2.0, 10.0), "gpt-6.2-astra": (8.0, 40.0)}          # input, output; cached input is a tenth of the input price
 
 
 class OverCap(RuntimeError):

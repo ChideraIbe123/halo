@@ -256,3 +256,9 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
 - Hand-check sample of the v10 labels, 60 names: 546 credits. 30 names have a three-size page; the web median is
   inside the label's range for 5 of them.
 - Total 883 credits. Balance 3,426. Raw pages outside the repo in `~/Documents/Halo-Competition/broad_v10/`.
+
+### 2026-12-04. Held-out set v1 evidence: not started
+
+- No Firecrawl call was made. The page reader needs the OpenAI key, which is rejected (401 token_invalidated).
+  Balance read: 3,426 credits. Plan when the key works: evidence only for names kept by the agreement rule,
+  `--max_credits 1400` (the fresh set cost about 8.4 credits per name).

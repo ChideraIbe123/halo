@@ -1084,3 +1084,14 @@ Everything in this entry is logged before any score it governs exists.
 - Modal: the spend limit stays 0 and no job may go past the credit; the balance is checked before any Modal job.
 - Caps for this block: Hugging Face 17 dollars, Modal 20 dollars once the credit shows, OpenAI 120 dollars,
   Firecrawl 2,000 credits.
+- Held-out set v1, Claude's choices (2026-12-04, before any reference exists): "every candidate" is every entry
+  that passed the pool's own object filter in the v5 pool (trimmed file) or the v6 pool; names with a row in
+  sft_v6b (the vote's second adapter) are removed as well as v3u names; the head-word and synset rule runs
+  against v3u, sft_v6b, dev, dev2, test and all 40 fresh names; parser-unreadable names are removed before the
+  draw. The frontier model gets the name with its definition. Agreement: a group of four or five estimates with
+  a common value on every extent, all five if they agree, else the group of four with the narrowest proposed
+  range. Targets come from the train_v1 target list (16 containers, 19 surfaces). Sentences are real training
+  sentences with the name swapped in. A task that cannot fit by the proposed range is flagged, not dropped. With
+  an odd count of kept names the last shuffled name goes to neither set.
+- Donor vote, one more fixed choice (before any score): the few-shot donor is the base model with the
+  `fewshot_v0` examples, the same answers the three-way vote uses.

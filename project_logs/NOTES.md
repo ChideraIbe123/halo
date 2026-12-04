@@ -564,3 +564,49 @@ Open points for the participant before the go:
     maps, the White Circle scorer (pacing, retries), VLM string content, the ReAct parser, tied-embedding LoRA
     saves, and Muse support on the branch.
   - Nothing in the diff touches the Gemma SFT LoRA path we train with, by the file list. Not merged.
+
+## 2026-12-04. Pack for the RL work; gallery and result files in the dataset repo
+
+- `scenespec/analysis/rl_pool.py` exports the rescored pool (the v9 candidates: every distinct parsable saved
+  answer of the teacher and of base Gemma with a few-shot prompt for the 2,744 v3u training tasks, rescored on
+  stages 1 to 3 against the references the rows were filtered with). `scenespec/results/rl_pool_v0.jsonl`: 29,942
+  rows, 20,169 pass and 9,773 fail (teacher 13,242 / 6,284, Gemma few-shot 6,927 / 3,489), 58.8 MB, not in git,
+  fetched with `python -m scenespec.large_files --fetch rl_pool`. Fields: id, prompt, answer, passed,
+  first_failed_check, object_size_m, failed_checks, source, object_name, target_name. First failed check: target
+  size 4,180, object size 4,052, fit 743, overlap at start 347, grasp width 259, out of bounds 175, wrong keys 15,
+  target kind 2. Training tasks only; dev answers are not in it (Claude's choice).
+- `project_logs/RL_HANDOFF.md`: the dev eval command with the self-splice, the file table, the rule for a new
+  adapter, and the two design points.
+- Decision 4: the gallery (`scenespec/media/gallery_v3u/`) and the result files that were not yet in the private
+  dataset repo are uploaded and listed in `scenespec/large_files.json`. The other result files over 200 KB were
+  already there.
+
+## 2026-12-04. Track scouting (read from files; nothing run)
+
+- `project_logs/TRACK_SCOUT.md`. Second post-training track: the cheapest two by estimate are Ministral 3 8B
+  (about 3.20 dollars; only the 14B has a LoRA recipe, and whether Ministral counts for `ft-mistral` is to be
+  confirmed) and Inkling-2-Mini (about 5.00 dollars; the only one-GPU LoRA recipe measured on an H200). Gemma
+  optimization track: rows, categories, how gain is measured and what must stay identical are in the note, with
+  three candidate changes. No optimization code is written.
+
+## 2026-12-04. Held-out set v1: names drawn; references blocked by a rejected OpenAI key (nothing scored)
+
+- Names (`scenespec/tasks/build_heldout_v1_names.py`, free): candidates are every entry of the v5 pool
+  (`name_pool_v5_trimmed.json`, 970 that passed its object filter) and the v6 pool (`name_pool_v6.json`, 103 new
+  with a yes on the one-hand question), 1,073 in all, whatever happened to them later. Removed 275: 86 training
+  names of the vote's second adapter, 71 the task parser cannot read, 65 sharing a head word and 37 a WordNet
+  synset with a v3u, sft_v6b, dev, dev2, test or fresh name, 16 fresh names. 798 remain; 200 drawn with seed
+  20261204 (`scenespec/data/heldout_v1_names.json`; WordNet 186, THINGS 7, DROID 5, LVIS 2). Many are rare or
+  vague words.
+- References, evidence, targets, tasks, split and review file: scripts written
+  (`scenespec/sizes/heldout_refs_v1.py`, `scenespec/tasks/build_heldout_v1.py`), not run. The OpenAI key in
+  `.env` returns 401 `token_invalidated` on every call, including `/v1/models`. The 10-name pilot made no
+  successful call. Spend: 0 dollars, 0 Firecrawl credits. The evidence step also needs the key (page reader).
+- No model answered any held-out task and nothing was scored. The held-out files are never staged into a job
+  (`NEVER_STAGED` in `scenespec/cloud/hf_job_eval.py`).
+
+## 2026-12-04. Modal
+
+- `modal billing summary`: metered cost this month 28.28 dollars, credits used 27.77, billed 0.00. The CLI shows
+  no balance, so the 200 dollar credit is not confirmed from here. No Modal job is started until the participant
+  reads the credit on the dashboard. This block's GPU work runs on Hugging Face Jobs.

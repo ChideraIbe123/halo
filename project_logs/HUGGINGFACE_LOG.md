@@ -301,3 +301,13 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - Cost: not read. Estimate for the four: 11.10 dollars of the 14 dollar cap. Outputs in the private bucket:
   `runs/{ac,ad}_train.json`, `_train.log`, `x_a*`, `adapters/run-ac`, `adapters/run-ad`.
 - Running total: all thirty-nine jobs so far, about 84.1 dollars by my estimate. The billing page is the truth.
+
+### 2026-12-04. Dataset repo: gallery, result files and the answer pool (no compute)
+
+- `hf upload Chidera123/gemma4-lora-main-files` (commit `1d2c823f`): 59 files, 65.8 MB. `scenespec/results/
+  rl_pool_v0.jsonl` (58.8 MB), `scenespec/media/gallery_v3u/` (51 files), and seven result files
+  (`hf/ab_clean.json`, `hf/x_ae_reg_base.json`, `hf/x_ae_reg_tuned.json`, `hf/x_af_clean.json`,
+  `self_splice_v3_picks.json`, `strength_curve_v3u_picks.json`, `v10_dev_picks.json`).
+- Checked before and after the upload: `private: true`, 401 without a token. The repo holds 231 files, 356.6 MB.
+  No test or fresh file is in it. Every uploaded file was searched for test, fresh and held-out task ids: none.
+- `scenespec/large_files.json` lists 230 files. One fetch tested against the original bytes. No compute cost.

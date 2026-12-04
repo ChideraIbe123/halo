@@ -721,3 +721,35 @@ Names by the midpoint of the reference range of the longest side (`scenespec/res
 | Set A | 70 | 7.3 | 20 | 27 | 18 | 5 |
 | Set B | 70 | 8.0 | 22 | 23 | 17 | 8 |
 | Dev unseen names | 26 | 11.1 | 2 | 9 | 14 | 1 |
+
+## 2026-12-04, evening. Contact sheet v1 (cosmetic; waits for the participant; comparison page not changed)
+
+- Textures: the YCB (google_16k `textured.obj` + `texture_map.png`) and Google Scanned Objects textures are now used.
+  `scenespec/analysis/mesh_prepare.py` (needs trimesh, pillow, pymeshlab; not in the scoring environment) joins a
+  source mesh into one mesh with one texture image, reduces it to about 20,000 faces when heavier (quadric edge
+  collapse with texture), caps the texture at 1024 pixels, and writes OBJ + PNG. `meshes.py` reads them and adds the
+  texture and a material through MjSpec; `look.Scene` leaves a textured mesh in its own colours. `mesh=` is still off
+  by default; compiler, checker and scorer untouched.
+- Third source: Objaverse 1.0, LVIS-labelled objects. Only CC BY objects were used (CC0 allowed, none picked).
+  Candidates were first looked at as Sketchfab thumbnails (licence-filtered list), 43 files downloaded (56 MB), each
+  prepared mesh rendered and looked at, 19 kept. uid, licence, author and page of each are in
+  `scenespec/data/mesh_table_v1.json` (and in `meshes_v1/NOTICE.txt`); rejected picks with reasons are in the table
+  under `rejected_after_thumbnail`.
+- Table v1: 34 of the 48 dev object names (v0: 15): 14 YCB, 1 Google Scanned Objects, 19 Objaverse. 182 of 257 dev
+  tasks have a name with a mesh. New: avocado, carrot, crayon, eggplant, eraser, egg, microphone, milk, pen, pencil,
+  remote, cellar, soap, syringe, toothbrush, toothpaste, zucchini, bar, brush. Still boxes (14): battery, block,
+  candy, case, chopstick, cutter, doll, glass, lighter, marshmallow, pod, sweet, teabag, toy.
+- Sheet `scenespec/media/mesh_sheet_v1.png` (1.5 MB; 24 dev scenes of the official v3u self-splice answers by the hash
+  rule 'mesh_sheet_v1:<task id>', one per object name). Per scene: box close up, mesh close up from the same camera,
+  wide view. Close camera: looks at the object, distance set so the longest side is 0.5 of the picture width.
+  15 of 24 show a mesh; 8 have no close mesh; 1 (spatula) stays a box by the stretch rule.
+- Claude's choices: stretch limit raised from 1.5 to 2.0 (at 1.5 the sheet had 11 of 24; fork, zucchini, cellar and
+  toothpaste were kept as boxes); "bar" (candy bar) uses a plain chocolate bar; "brush" uses a paint brush; "cellar"
+  uses a salt shaker; block is left a box (a block is a box); doll, toy, candy and sweet left out (character models
+  or branded packs); battery left out (scans with debris); glass left out (transparent material does not render).
+  A textured mesh shows its own colours, so a colour word in the sentence ("black pen") may not match the mesh.
+- Checks: looks-mode pose difference against the box scene 0.0; rescore of the 257 dev tasks from saved answers:
+  v3u self-splice 207, donor vote 215; v11 seed 0 alone 194, self-splice 204, donor vote 213. All unchanged.
+- Files outside git, uploaded to the private dataset repo (commit c4aa2593): `scenespec/media/meshes_v1/` (69 files,
+  33 MB) and the sheet; listed in `scenespec/large_files.json`; `.gitignore` has both paths.
+- Cost: 0. No GPU, no paid call.

@@ -6,13 +6,17 @@ mesh geom is added to the object's body afterwards.
                     shape and is hidden. Physics is the physics of the box scene.
   physical          the mesh's convex hull is the collision shape and the box stops colliding. For demo clips only.
 
-The table scenespec/data/mesh_table_v0.json maps an object name to a mesh; a name without a close match stays a box.
+The table scenespec/data/mesh_table_v1.json maps an object name to a mesh and its texture image; a name without a
+close match stays a box. Sources: YCB, Google Scanned Objects, and the LVIS-labelled part of Objaverse (CC BY and CC0
+objects only; id, licence and author of each are in the table). The files are written by scenespec/analysis/mesh_prepare.py.
+A textured mesh is drawn with its own texture, not the colour the picture code gives the object. (mesh_table_v0.json
+and the first sheet are kept as they were made: geometry only, 15 names.)
 Scale: the mesh's bounding-box sides and the predicted box's sides are sorted, each mesh axis is put on the box axis
 of the same rank and scaled so the two boxes are equal. If one axis needs more than MAX_STRETCH times the scale of
 another, the scene keeps its box.
 
-    python -m scenespec.analysis.meshes --prepare <folder of downloaded meshes>      # writes the meshes the table uses
-    python -m scenespec.analysis.meshes --sheet scenespec/media/mesh_sheet_v0.png     # 12 dev scenes, box beside mesh
+    python -m scenespec.analysis.meshes --sheet scenespec/media/mesh_sheet_v1.png     # 24 dev scenes: box, mesh, wide view
+    python -m scenespec.analysis.meshes --thumbs <folder>                              # one picture per mesh in the table
 """
 import argparse
 import hashlib
@@ -27,14 +31,14 @@ import numpy as np
 from scenespec.compile import OBJECT_BODY, OBJECT_GEOM, build_scene_spec
 
 ROOT = Path(__file__).resolve().parents[2]
-TABLE = ROOT / "scenespec" / "data" / "mesh_table_v0.json"
-MESH_DIR = ROOT / "scenespec" / "media" / "meshes_v0"
-MAX_STRETCH = 1.5
+TABLE = ROOT / "scenespec" / "data" / "mesh_table_v1.json"
+MESH_DIR = ROOT / "scenespec" / "media" / "meshes_v1"
+MAX_STRETCH = 2.0
 MESH_GEOM = "obj_mesh_geom"
 
 
 def read_mesh(path):
-    """(vertices [n, 3], faces [m, 3]) of a binary STL or an OBJ file."""
+    """(vertices [n, 3], faces [m, 3]) of a binary STL or an OBJ file (positions only)."""
     path = Path(path)
     if path.suffix.lower() == ".stl":
         data = path.read_bytes()
@@ -50,6 +54,19 @@ def read_mesh(path):
             corner = [int(p.split("/")[0]) - 1 for p in line.split()[1:]]
             faces += [[corner[0], corner[k], corner[k + 1]] for k in range(1, len(corner) - 1)]
     return np.array(vertices, float), np.array(faces, int)
+
+
+def read_textured(path):
+    """(vertices, faces, uv) of an OBJ written by mesh_prepare: vertex k and texture coordinate k belong together."""
+    v, vt, faces = [], [], []
+    for line in Path(path).read_text().splitlines():
+        if line.startswith("v "):
+            v.append([float(x) for x in line.split()[1:4]])
+        elif line.startswith("vt "):
+            vt.append([float(x) for x in line.split()[1:3]])
+        elif line.startswith("f "):
+            faces.append([int(p.split("/")[0]) - 1 for p in line.split()[1:4]])
+    return np.array(v, float), np.array(faces, int), np.array(vt, float)
 
 
 def write_stl(path, vertices, faces):
@@ -76,13 +93,13 @@ def table():
 
 
 def fitted(name, box_size):
-    """(vertices, faces) of the mesh for `name`, scaled axis by axis to a box of `box_size`, or None when the name has
-    no mesh, the mesh file is not on disk, or the stretch rule keeps the box."""
+    """(vertices, faces, uv, texture file) of the mesh for `name`, scaled axis by axis to a box of `box_size`, or None
+    when the name has no mesh, the mesh file is not on disk, or the stretch rule keeps the box."""
     entry = table()["names"].get(name)
     path = MESH_DIR / entry["file"] if entry else None
     if not entry or not path.exists():
         return None
-    vertices, faces = read_mesh(path)
+    vertices, faces, uv = read_textured(path)
     extent, box = vertices.max(0) - vertices.min(0), np.asarray(box_size, float)
     mesh_rank, box_rank = np.argsort(-extent), np.argsort(-box)
     scale = box[box_rank] / extent[mesh_rank]
@@ -98,7 +115,7 @@ def fitted(name, box_size):
     if entry.get("upside_down"):          # half a turn about the box's longest axis
         out[:, box_rank[1]] *= -1
         out[:, box_rank[2]] *= -1
-    return out, faces
+    return out, faces, uv, path.with_suffix(".png")
 
 
 def build(spec, task, menagerie, mode="looks"):
@@ -108,11 +125,17 @@ def build(spec, task, menagerie, mode="looks"):
     mesh = fitted(task["object_name"], 2 * np.asarray(box.size, float))
     if mesh is None:
         return scene.compile(), False
-    vertices, faces = mesh
+    vertices, faces, uv, image = mesh
     asset = scene.add_mesh(name="obj_mesh")
     asset.uservert, asset.userface = vertices.astype(np.float32).ravel().tolist(), faces.astype(np.int32).ravel().tolist()
+    asset.usertexcoord = np.column_stack([uv[:, 0], 1.0 - uv[:, 1]]).astype(np.float32).ravel().tolist()          # image rows run downwards
+    scene.add_texture(name="obj_mesh_tex", type=mujoco.mjtTexture.mjTEXTURE_2D, file=str(image))
+    material = scene.add_material(name="obj_mesh_mat")
+    textures = list(material.textures)
+    textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = "obj_mesh_tex"
+    material.textures = textures
     asset.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL
-    geom = scene.body(OBJECT_BODY).add_geom(name=MESH_GEOM, type=mujoco.mjtGeom.mjGEOM_MESH, meshname="obj_mesh", pos=list(box.pos), quat=list(box.quat), rgba=list(box.rgba))
+    geom = scene.body(OBJECT_BODY).add_geom(name=MESH_GEOM, type=mujoco.mjtGeom.mjGEOM_MESH, meshname="obj_mesh", material="obj_mesh_mat", pos=list(box.pos), quat=list(box.quat), rgba=[1, 1, 1, 1])
     geom.mass = 0.0          # the box keeps the object's mass and inertia in both modes
     if mode == "physical":
         geom.contype, geom.conaffinity, geom.friction, geom.condim = box.contype, box.conaffinity, list(box.friction), box.condim
@@ -123,17 +146,50 @@ def build(spec, task, menagerie, mode="looks"):
     return scene.compile(), True
 
 
-def prepare(folder):
-    """Write the table's meshes into MESH_DIR from a folder of downloaded source meshes."""
-    MESH_DIR.mkdir(parents=True, exist_ok=True)
+def thumbs(folder, menagerie=None, names=None):
+    """One picture per mesh in the table, two views side by side, for looking at a mesh before it is used."""
+    from PIL import Image      # noqa: PLC0415 - drawing only
+
+    Path(folder).mkdir(parents=True, exist_ok=True)
     for name, entry in table()["names"].items():
-        vertices, faces = aligned(*read_mesh(Path(folder) / entry["raw"]))
-        write_stl(MESH_DIR / entry["file"], vertices, faces)
-        print(name, entry["file"], len(faces), "faces, sides cm", np.round(100 * np.sort(vertices.max(0) - vertices.min(0))[::-1], 1).tolist())
+        path = MESH_DIR / entry["file"]
+        if (names and name not in names) or not path.exists():
+            continue
+        vertices, faces, uv = read_textured(path)
+        vertices = vertices / (vertices.max(0) - vertices.min(0)).max()
+        spec = mujoco.MjSpec()
+        spec.visual.global_.offwidth, spec.visual.global_.offheight = 640, 480
+        spec.visual.headlight.ambient, spec.visual.headlight.diffuse = [0.55, 0.55, 0.55], [0.6, 0.6, 0.6]
+        asset = spec.add_mesh(name="m")
+        asset.uservert, asset.userface = vertices.astype(np.float32).ravel().tolist(), faces.astype(np.int32).ravel().tolist()
+        asset.usertexcoord = np.column_stack([uv[:, 0], 1.0 - uv[:, 1]]).astype(np.float32).ravel().tolist()
+        spec.add_texture(name="t", type=mujoco.mjtTexture.mjTEXTURE_2D, file=str(path.with_suffix(".png")))
+        material = spec.add_material(name="mat")
+        textures = list(material.textures)
+        textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = "t"
+        material.textures = textures
+        spec.worldbody.add_geom(type=mujoco.mjtGeom.mjGEOM_MESH, meshname="m", material="mat")
+        model = spec.compile()
+        model.vis.map.znear = 0.01
+        data, renderer, views = mujoco.MjData(model), mujoco.Renderer(model, 240, 320), []
+        mujoco.mj_forward(model, data)
+        for azimuth, elevation in ((140, -35), (-50, -20)):
+            cam = mujoco.MjvCamera()
+            cam.lookat[:], cam.distance, cam.azimuth, cam.elevation = 0, 1.6, azimuth, elevation
+            renderer.update_scene(data, cam)
+            frame = renderer.render().astype(np.float32)
+            views.append(np.where(frame.sum(2, keepdims=True) == 0, 235.0, frame).astype(np.uint8))
+        renderer.close()
+        Image.fromarray(np.hstack(views)).save(Path(folder) / f"{name}.jpg", quality=85)
 
 
-def sheet(out, menagerie, count=12):
-    """Contact sheet: `count` dev scenes of the official method, the box version beside the mesh version."""
+SHEET_RULE = "SHA-256 of 'mesh_sheet_v1:<task id>' over the 257 dev tasks, in hash order, one task per object name, the first 24 whose official answer parses as a scene"
+FILL = 0.5          # the object's longest side as a share of the close picture's width
+
+
+def sheet(out, menagerie, count=24):
+    """Contact sheet: `count` dev scenes of the official method. Per scene: the box close up, the mesh close up from
+    the same camera, and the wide view of the mesh scene."""
     from PIL import Image, ImageDraw, ImageFont      # noqa: PLC0415 - drawing only
 
     from scenespec.analysis import look      # noqa: PLC0415
@@ -142,9 +198,9 @@ def sheet(out, menagerie, count=12):
     data = ROOT / "scenespec" / "data"
     tasks = [json.loads(line) for file in ("dev_v0.jsonl", "dev2_v0.jsonl") for line in (data / file).read_text().splitlines() if line.strip()]
     answers = json.loads((ROOT / "scenespec/results/self_splice_v3u_picks.json").read_text())["v3u, rule version: splice with chain"]
-    order = sorted(tasks, key=lambda t: hashlib.sha256(f"mesh_sheet_v0:{t['id']}".encode()).hexdigest())
+    order = sorted(tasks, key=lambda t: hashlib.sha256(f"mesh_sheet_v1:{t['id']}".encode()).hexdigest())
     chosen, names = [], set()
-    for task in order:          # hash order, one task per object name, answers that parse as a scene
+    for task in order:
         if task["object_name"] in names or len(chosen) == count:
             continue
         try:
@@ -153,33 +209,39 @@ def sheet(out, menagerie, count=12):
         except SpecError:
             continue
     font, small = ImageFont.truetype(look.FONT, 22), ImageFont.truetype(look.FONT, 17)
-    cell_w, cell_h, label = look.WIDTH // 2, look.HEIGHT // 2, 58
-    page = Image.new("RGB", (4 * cell_w + 3 * 12 + 24, 6 * (cell_h + label) + 70), (250, 250, 248))
+    cell_w, cell_h, label, gap = look.WIDTH // 2, look.HEIGHT // 2, 58, 6
+    block = 3 * cell_w + 2 * gap
+    page = Image.new("RGB", (2 * block + 24 + 24, (count // 2) * (cell_h + label) + 70), (250, 250, 248))
     draw, report = ImageDraw.Draw(page), []
-    draw.text((12, 14), "Each pair: the box the model wrote (left) and a real shape scaled to that box (right). Same scene, same camera.", font=small, fill=(40, 40, 40))
+    draw.text((12, 14), "Each scene: the box the model wrote, close up; a real shape scaled to that box, same camera; the wide view. The physics and the score use the box.", font=small, fill=(40, 40, 40))
+    blank = (np.zeros((look.HEIGHT, look.WIDTH, 3), np.float32), np.zeros((look.HEIGHT, look.WIDTH, 1), np.float32))          # no caption inside a small picture
+    tan_half_width = np.tan(np.radians(45.0) / 2) * look.WIDTH / look.HEIGHT          # the renderer's default vertical field of view is 45 degrees
     for k, (task, spec) in enumerate(chosen):
         pictures, used = [], False
-        for mode in (None, "looks"):
+        for mode, close in ((None, True), ("looks", True), ("looks", False)):
             scene = look.Scene(spec, task, menagerie, mesh=mode)
-            scene.shape, used = "box", scene.has_mesh          # the left picture is the plain box; without a mesh the right one is too
-            (ox, oy), (tx, ty) = spec.object.xy_m, spec.target.xy_m          # a closer camera than the page's, the same for both pictures
-            scene.cam.lookat[:] = (0.7 * ox + 0.3 * tx, 0.7 * oy + 0.3 * ty, 0.06)
-            scene.cam.distance = 0.5
-            scene.overlay = (np.zeros((look.HEIGHT, look.WIDTH, 3), np.float32), np.zeros((look.HEIGHT, look.WIDTH, 1), np.float32))          # no caption inside the small picture
+            scene.shape, used, scene.overlay = "box", scene.has_mesh, blank          # the first picture is the plain box; without a mesh the others are too
+            if close:          # the longest side fills FILL of the picture width
+                state = mujoco.MjData(scene.model)
+                mujoco.mj_forward(scene.model, state)
+                scene.model.vis.map.znear = 0.002
+                scene.cam.lookat[:] = state.xpos[scene.model.body(OBJECT_BODY).id]
+                scene.cam.distance = max(spec.object.size_m) / (2 * FILL * tan_half_width)
             pictures.append(Image.fromarray(scene.still()).resize((cell_w, cell_h), Image.LANCZOS))
             scene.close()
-        x, y = 12 + (k % 2) * (2 * cell_w + 24), 50 + (k // 2) * (cell_h + label)
-        page.paste(pictures[0], (x, y))
-        page.paste(pictures[1], (x + cell_w + 6, y))
+        x, y = 12 + (k % 2) * (block + 24), 50 + (k // 2) * (cell_h + label)
+        for j, picture in enumerate(pictures):
+            page.paste(picture, (x + j * (cell_w + gap), y))
         size = " x ".join(f"{100 * v:.1f}" for v in spec.object.size_m)
         entry = table()["names"].get(task["object_name"])
-        why = "mesh: " + entry["object"] if used else ("no close mesh: stays a box" if not entry else "stretch over 1.5: stays a box")
+        why = f"mesh: {entry['object']} ({entry['source']})" if used else ("no close mesh: stays a box" if not entry else f"stretch over {MAX_STRETCH:g}: stays a box")
         draw.text((x, y + cell_h + 4), f"{task['contract']['object']}  ({task['object_name']})   {size} cm", font=font, fill=(20, 20, 20))
-        draw.text((x, y + cell_h + 31), f"{task['id']}   {why}", font=small, fill=(30, 110, 60) if used else (150, 60, 40))
-        report.append(dict(id=task["id"], object_name=task["object_name"], phrase=task["contract"]["object"], size_cm=[round(100 * v, 1) for v in spec.object.size_m], mesh=entry["object"] if used else None, note=why))
+        draw.text((x, y + cell_h + 31), f"{task['id']}   {why}"[:95], font=small, fill=(30, 110, 60) if used else (150, 60, 40))
+        report.append(dict(id=task["id"], object_name=task["object_name"], phrase=task["contract"]["object"], size_cm=[round(100 * v, 1) for v in spec.object.size_m], mesh=entry["object"] if used else None,
+                           source=entry["source"] if used else None, note=why))
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     page.save(out, optimize=True)
-    Path(out).with_suffix(".json").write_text(json.dumps(dict(rule="SHA-256 of 'mesh_sheet_v0:<task id>' over the 257 dev tasks, in hash order, one task per object name, the first 12 whose official answer parses as a scene",
+    Path(out).with_suffix(".json").write_text(json.dumps(dict(rule=SHEET_RULE, close_camera=f"looks at the object; distance set so the object's longest side is {FILL} of the picture width",
                                                                with_mesh=sum(r["mesh"] is not None for r in report), scenes=report), indent=1) + "\n")
     print(json.dumps(dict(sheet=str(out), with_mesh=sum(r["mesh"] is not None for r in report), of=len(report))))
     for r in report:
@@ -188,12 +250,12 @@ def sheet(out, menagerie, count=12):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--prepare", default="")
+    ap.add_argument("--thumbs", default="")
     ap.add_argument("--sheet", default="")
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"))
     args = ap.parse_args()
-    if args.prepare:
-        prepare(args.prepare)
+    if args.thumbs:
+        thumbs(args.thumbs, Path(args.menagerie))
     if args.sheet:
         sheet(args.sheet, Path(args.menagerie))
 

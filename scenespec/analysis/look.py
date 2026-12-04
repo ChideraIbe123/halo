@@ -134,6 +134,8 @@ class Scene:
         self.spec, self.task = spec, task
         self.model, self.has_mesh = meshes.build(spec, task, menagerie, mesh) if mesh else (build_scene(spec, menagerie), False)
         obj, target = dress(self.model, task)
+        if self.has_mesh:          # a textured mesh keeps its own colours
+            self.model.geom_rgba[self.model.geom(meshes.MESH_GEOM).id, :3] = 1.0
         self.shape, self.geom = "box" if mesh else shape_of(task["object_name"]), self.model.geom("obj_geom").id          # with meshes on, a name without one stays a box
         legend = ((obj, task["contract"]["object"]), (target, task["contract"]["target"]))
         self.renderer, self.cam, self.overlay = mujoco.Renderer(self.model, HEIGHT, WIDTH), camera(spec), caption(task["text"], tag, tag_rgb, legend)

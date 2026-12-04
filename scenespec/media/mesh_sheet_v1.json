@@ -1,0 +1,319 @@
+{
+ "rule": "SHA-256 of 'mesh_sheet_v1:<task id>' over the 257 dev tasks, in hash order, one task per object name, the first 24 whose official answer parses as a scene",
+ "close_camera": "looks at the object; distance set so the object's longest side is 0.5 of the picture width",
+ "with_mesh": 15,
+ "scenes": [
+  {
+   "id": "dev_v0_0090",
+   "object_name": "spoon",
+   "phrase": "orange spoon",
+   "size_cm": [
+    3.2,
+    1.2,
+    15.0
+   ],
+   "mesh": "031_spoon",
+   "source": "ycb",
+   "note": "mesh: 031_spoon (ycb)"
+  },
+  {
+   "id": "dev_v0_0167",
+   "object_name": "block",
+   "phrase": "red block",
+   "size_cm": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "no close mesh: stays a box"
+  },
+  {
+   "id": "dev_v0_0018",
+   "object_name": "chopstick",
+   "phrase": "chopstick",
+   "size_cm": [
+    22.0,
+    0.6,
+    0.6
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "no close mesh: stays a box"
+  },
+  {
+   "id": "dev_v0_0005",
+   "object_name": "fork",
+   "phrase": "fork",
+   "size_cm": [
+    18.0,
+    3.5,
+    1.2
+   ],
+   "mesh": "030_fork",
+   "source": "ycb",
+   "note": "mesh: 030_fork (ycb)"
+  },
+  {
+   "id": "dev_v0_0081",
+   "object_name": "lemon",
+   "phrase": "yellow lemon",
+   "size_cm": [
+    8.0,
+    5.0,
+    5.5
+   ],
+   "mesh": "014_lemon",
+   "source": "ycb",
+   "note": "mesh: 014_lemon (ycb)"
+  },
+  {
+   "id": "dev_v0_0131",
+   "object_name": "egg",
+   "phrase": "egg",
+   "size_cm": [
+    5.8,
+    4.4,
+    4.4
+   ],
+   "mesh": "Egg",
+   "source": "objaverse",
+   "note": "mesh: Egg (objaverse)"
+  },
+  {
+   "id": "dev_v0_0102",
+   "object_name": "tape",
+   "phrase": "tape",
+   "size_cm": [
+    6.5,
+    6.5,
+    1.9
+   ],
+   "mesh": "3M_Vinyl_Tape_Green_1_x_36_yd",
+   "source": "gso",
+   "note": "mesh: 3M_Vinyl_Tape_Green_1_x_36_yd (gso)"
+  },
+  {
+   "id": "dev_v0_0144",
+   "object_name": "marker",
+   "phrase": "marker",
+   "size_cm": [
+    14.0,
+    1.6,
+    1.6
+   ],
+   "mesh": "040_large_marker",
+   "source": "ycb",
+   "note": "mesh: 040_large_marker (ycb)"
+  },
+  {
+   "id": "dev_v0_0040",
+   "object_name": "remote",
+   "phrase": "black remote control",
+   "size_cm": [
+    15.0,
+    4.0,
+    2.0
+   ],
+   "mesh": "Remote control",
+   "source": "objaverse",
+   "note": "mesh: Remote control (objaverse)"
+  },
+  {
+   "id": "dev_v0_0151",
+   "object_name": "pen",
+   "phrase": "black pen",
+   "size_cm": [
+    1.2,
+    1.0,
+    14.0
+   ],
+   "mesh": "Simple Pen",
+   "source": "objaverse",
+   "note": "mesh: Simple Pen (objaverse)"
+  },
+  {
+   "id": "dev2_v0_zucchini_01",
+   "object_name": "zucchini",
+   "phrase": "zucchini",
+   "size_cm": [
+    18.0,
+    6.0,
+    5.0
+   ],
+   "mesh": "Pickling Cucumber",
+   "source": "objaverse",
+   "note": "mesh: Pickling Cucumber (objaverse)"
+  },
+  {
+   "id": "dev2_v0_battery_02",
+   "object_name": "battery",
+   "phrase": "battery",
+   "size_cm": [
+    1.5,
+    1.5,
+    4.5
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "no close mesh: stays a box"
+  },
+  {
+   "id": "dev_v0_0089",
+   "object_name": "candy",
+   "phrase": "candy",
+   "size_cm": [
+    2.5,
+    1.5,
+    1.2
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "no close mesh: stays a box"
+  },
+  {
+   "id": "dev2_v0_marshmallow_01",
+   "object_name": "marshmallow",
+   "phrase": "marshmallow",
+   "size_cm": [
+    2.5,
+    3.2,
+    2.5
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "no close mesh: stays a box"
+  },
+  {
+   "id": "dev_v0_0135",
+   "object_name": "doll",
+   "phrase": "brown doll",
+   "size_cm": [
+    14.0,
+    6.0,
+    4.5
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "no close mesh: stays a box"
+  },
+  {
+   "id": "dev_v0_0079",
+   "object_name": "cellar",
+   "phrase": "salt cellar",
+   "size_cm": [
+    5.0,
+    5.0,
+    4.0
+   ],
+   "mesh": "Shaker",
+   "source": "objaverse",
+   "note": "mesh: Shaker (objaverse)"
+  },
+  {
+   "id": "dev2_v0_milk_02",
+   "object_name": "milk",
+   "phrase": "milk",
+   "size_cm": [
+    7.0,
+    7.0,
+    19.0
+   ],
+   "mesh": "Milk test",
+   "source": "objaverse",
+   "note": "mesh: Milk test (objaverse)"
+  },
+  {
+   "id": "dev_v0_0008",
+   "object_name": "toy",
+   "phrase": "plum plush toy",
+   "size_cm": [
+    12.0,
+    7.0,
+    8.0
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "no close mesh: stays a box"
+  },
+  {
+   "id": "dev2_v0_crayon_03",
+   "object_name": "crayon",
+   "phrase": "crayon",
+   "size_cm": [
+    9.0,
+    0.8,
+    0.8
+   ],
+   "mesh": "Green Crayon",
+   "source": "objaverse",
+   "note": "mesh: Green Crayon (objaverse)"
+  },
+  {
+   "id": "dev2_v0_teabag_01",
+   "object_name": "teabag",
+   "phrase": "teabag",
+   "size_cm": [
+    6.0,
+    4.5,
+    1.5
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "no close mesh: stays a box"
+  },
+  {
+   "id": "dev_v0_0154",
+   "object_name": "spatula",
+   "phrase": "spatula",
+   "size_cm": [
+    5.0,
+    1.2,
+    24.0
+   ],
+   "mesh": null,
+   "source": null,
+   "note": "stretch over 2: stays a box"
+  },
+  {
+   "id": "dev_v0_0159",
+   "object_name": "can",
+   "phrase": "can",
+   "size_cm": [
+    5.0,
+    5.0,
+    9.0
+   ],
+   "mesh": "005_tomato_soup_can",
+   "source": "ycb",
+   "note": "mesh: 005_tomato_soup_can (ycb)"
+  },
+  {
+   "id": "dev_v0_0013",
+   "object_name": "carrot",
+   "phrase": "carrot",
+   "size_cm": [
+    15.0,
+    2.5,
+    2.5
+   ],
+   "mesh": "Carrot",
+   "source": "objaverse",
+   "note": "mesh: Carrot (objaverse)"
+  },
+  {
+   "id": "dev2_v0_toothpaste_00",
+   "object_name": "toothpaste",
+   "phrase": "toothpaste",
+   "size_cm": [
+    3.5,
+    3.5,
+    18.0
+   ],
+   "mesh": "Paste Tube",
+   "source": "objaverse",
+   "note": "mesh: Paste Tube (objaverse)"
+  }
+ ]
+}

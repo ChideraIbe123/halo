@@ -1,0 +1,376 @@
+{
+ "note": "Object name to mesh and texture image, close matches only; a name not listed stays a box. Each mesh was looked at as a rendered thumbnail before it was listed. Meshes are joined to one texture image, reduced to about 20,000 faces when heavier, turned onto their principal axes and centred (scenespec/analysis/mesh_prepare.py); they live in scenespec/media/meshes_v1/, outside git, listed in scenespec/large_files.json. Cosmetic only: nothing that scores reads this file.",
+ "sources": {
+  "ycb": {
+   "name": "YCB Object and Model Set, google_16k meshes",
+   "url": "https://www.ycbbenchmarks.com/",
+   "files": "https://ycb-benchmarks.s3.amazonaws.com/data/google/<object>_google_16k.tgz",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "cite": "B. Calli, A. Singh, A. Walsman, S. Srinivasa, P. Abbeel, A. M. Dollar, The YCB Object and Model Set, ICAR 2015"
+  },
+  "gso": {
+   "name": "Google Scanned Objects",
+   "url": "https://fuel.gazebosim.org/1.0/GoogleResearch",
+   "files": "https://fuel.gazebosim.org/1.0/GoogleResearch/models/<object>/tip/<object>.zip",
+   "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licence_url": "http://creativecommons.org/licenses/by/4.0/",
+   "cite": "L. Downs et al., Google Scanned Objects: A High-Quality Dataset of 3D Scanned Household Items, ICRA 2022"
+  },
+  "objaverse": {
+   "name": "Objaverse 1.0, the objects with LVIS category labels",
+   "url": "https://objaverse.allenai.org/",
+   "files": "https://huggingface.co/datasets/allenai/objaverse (glbs/<shard>/<uid>.glb)",
+   "licence": "per object; only CC BY 4.0 and CC0 objects are used, each entry carries its uid, licence, author and Sketchfab page",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "cite": "M. Deitke et al., Objaverse: A Universe of Annotated 3D Objects, CVPR 2023"
+  }
+ },
+ "names": {
+  "fork": {
+   "file": "ycb_030_fork.obj",
+   "source": "ycb",
+   "object": "030_fork",
+   "raw": "030_fork/google_16k/textured.obj"
+  },
+  "spoon": {
+   "file": "ycb_031_spoon.obj",
+   "source": "ycb",
+   "object": "031_spoon",
+   "raw": "031_spoon/google_16k/textured.obj"
+  },
+  "knife": {
+   "file": "ycb_032_knife.obj",
+   "source": "ycb",
+   "object": "032_knife",
+   "raw": "032_knife/google_16k/textured.obj"
+  },
+  "spatula": {
+   "file": "ycb_033_spatula.obj",
+   "source": "ycb",
+   "object": "033_spatula",
+   "raw": "033_spatula/google_16k/textured.obj"
+  },
+  "marker": {
+   "file": "ycb_040_large_marker.obj",
+   "source": "ycb",
+   "object": "040_large_marker",
+   "raw": "040_large_marker/google_16k/textured.obj"
+  },
+  "scissors": {
+   "file": "ycb_037_scissors.obj",
+   "source": "ycb",
+   "object": "037_scissors",
+   "raw": "037_scissors/google_16k/textured.obj"
+  },
+  "screwdriver": {
+   "file": "ycb_043_phillips_screwdriver.obj",
+   "source": "ycb",
+   "object": "043_phillips_screwdriver",
+   "raw": "043_phillips_screwdriver/google_16k/textured.obj"
+  },
+  "apple": {
+   "file": "ycb_013_apple.obj",
+   "source": "ycb",
+   "object": "013_apple",
+   "raw": "013_apple/google_16k/textured.obj"
+  },
+  "lemon": {
+   "file": "ycb_014_lemon.obj",
+   "source": "ycb",
+   "object": "014_lemon",
+   "raw": "014_lemon/google_16k/textured.obj"
+  },
+  "strawberry": {
+   "file": "ycb_012_strawberry.obj",
+   "source": "ycb",
+   "object": "012_strawberry",
+   "raw": "012_strawberry/google_16k/textured.obj"
+  },
+  "bottle": {
+   "file": "ycb_006_mustard_bottle.obj",
+   "source": "ycb",
+   "object": "006_mustard_bottle",
+   "raw": "006_mustard_bottle/google_16k/textured.obj"
+  },
+  "can": {
+   "file": "ycb_005_tomato_soup_can.obj",
+   "source": "ycb",
+   "object": "005_tomato_soup_can",
+   "raw": "005_tomato_soup_can/google_16k/textured.obj"
+  },
+  "cup": {
+   "file": "ycb_065-a_cups.obj",
+   "source": "ycb",
+   "object": "065-a_cups",
+   "raw": "065-a_cups/google_16k/textured.obj"
+  },
+  "cube": {
+   "file": "ycb_077_rubiks_cube.obj",
+   "source": "ycb",
+   "object": "077_rubiks_cube",
+   "raw": "077_rubiks_cube/google_16k/textured.obj"
+  },
+  "tape": {
+   "file": "gso_3M_Vinyl_Tape_Green_1_x_36_yd.obj",
+   "source": "gso",
+   "object": "3M_Vinyl_Tape_Green_1_x_36_yd",
+   "raw": "gso_tape/meshes/model.obj"
+  },
+  "avocado": {
+   "file": "objaverse_avocado_52bde706.obj",
+   "source": "objaverse",
+   "object": "avocado LP",
+   "uid": "52bde7061ab94d8ea04e9f7c3141d433",
+   "licence": "CC BY 4.0",
+   "author": "LeonZ",
+   "author_name": "LeonZ",
+   "url": "https://sketchfab.com/3d-models/52bde7061ab94d8ea04e9f7c3141d433",
+   "source_faces": 432,
+   "raw": "obja/52bde7061ab94d8ea04e9f7c3141d433.glb"
+  },
+  "carrot": {
+   "file": "objaverse_carrot_4cfcef5d.obj",
+   "source": "objaverse",
+   "object": "Carrot",
+   "uid": "4cfcef5d26834657a0e1204d2ff32523",
+   "licence": "CC BY 4.0",
+   "author": "meerschaumdigital",
+   "author_name": "Meerschaum Digital",
+   "url": "https://sketchfab.com/3d-models/4cfcef5d26834657a0e1204d2ff32523",
+   "source_faces": 1920,
+   "raw": "obja/4cfcef5d26834657a0e1204d2ff32523.glb"
+  },
+  "crayon": {
+   "file": "objaverse_crayon_86be36d0.obj",
+   "source": "objaverse",
+   "object": "Green Crayon",
+   "uid": "86be36d0171146c2b1bf0f45b36f867a",
+   "licence": "CC BY 4.0",
+   "author": "MaggaModels",
+   "author_name": "MaggaModels",
+   "url": "https://sketchfab.com/3d-models/86be36d0171146c2b1bf0f45b36f867a",
+   "source_faces": 1980,
+   "raw": "obja/86be36d0171146c2b1bf0f45b36f867a.glb"
+  },
+  "eggplant": {
+   "file": "objaverse_eggplant_5d35a6a8.obj",
+   "source": "objaverse",
+   "object": "Eggplant - Material Study",
+   "uid": "5d35a6a8e39b4c0a89b53be0bfb57ecb",
+   "licence": "CC BY 4.0",
+   "author": "buttr_toes",
+   "author_name": "buttr_toes",
+   "url": "https://sketchfab.com/3d-models/5d35a6a8e39b4c0a89b53be0bfb57ecb",
+   "source_faces": 964,
+   "raw": "obja/5d35a6a8e39b4c0a89b53be0bfb57ecb.glb"
+  },
+  "eraser": {
+   "file": "objaverse_eraser_6732042e.obj",
+   "source": "objaverse",
+   "object": "some eraser",
+   "uid": "6732042e258b469a84262c07ec5b86a8",
+   "licence": "CC BY 4.0",
+   "author": "Artieee",
+   "author_name": "Artieee",
+   "url": "https://sketchfab.com/3d-models/6732042e258b469a84262c07ec5b86a8",
+   "source_faces": 372,
+   "raw": "obja/6732042e258b469a84262c07ec5b86a8.glb"
+  },
+  "egg": {
+   "file": "objaverse_egg_0d6f1b3b.obj",
+   "source": "objaverse",
+   "object": "Egg",
+   "uid": "0d6f1b3b07174a169d518ad12f6e2c0b",
+   "licence": "CC BY 4.0",
+   "author": "dizaynxana.com",
+   "author_name": "Dizaynxana",
+   "url": "https://sketchfab.com/3d-models/0d6f1b3b07174a169d518ad12f6e2c0b",
+   "source_faces": 960,
+   "raw": "obja/0d6f1b3b07174a169d518ad12f6e2c0b.glb"
+  },
+  "microphone": {
+   "file": "objaverse_microphone_c056df51.obj",
+   "source": "objaverse",
+   "object": "coyote mic 1 redo texture 3",
+   "uid": "c056df51fcab48cb8aae366b178c9537",
+   "licence": "CC BY 4.0",
+   "author": "shaylastewart",
+   "author_name": "shaylastewart",
+   "url": "https://sketchfab.com/3d-models/c056df51fcab48cb8aae366b178c9537",
+   "source_faces": 316,
+   "raw": "obja/c056df51fcab48cb8aae366b178c9537.glb"
+  },
+  "milk": {
+   "file": "objaverse_milk_4f8003c3.obj",
+   "source": "objaverse",
+   "object": "Milk test",
+   "uid": "4f8003c35c13451eaf176ba3e44de20b",
+   "licence": "CC BY 4.0",
+   "author": "eyes360vr",
+   "author_name": "eyes360vr",
+   "url": "https://sketchfab.com/3d-models/4f8003c35c13451eaf176ba3e44de20b",
+   "source_faces": 3417,
+   "raw": "obja/4f8003c35c13451eaf176ba3e44de20b.glb"
+  },
+  "pen": {
+   "file": "objaverse_pen_be6e3308.obj",
+   "source": "objaverse",
+   "object": "Simple Pen",
+   "uid": "be6e3308c49841778c4de0cabf36432e",
+   "licence": "CC BY 4.0",
+   "author": "Blender3D",
+   "author_name": "Blender3D",
+   "url": "https://sketchfab.com/3d-models/be6e3308c49841778c4de0cabf36432e",
+   "source_faces": 1488,
+   "raw": "obja/be6e3308c49841778c4de0cabf36432e.glb"
+  },
+  "pencil": {
+   "file": "objaverse_pencil_c04011a9.obj",
+   "source": "objaverse",
+   "object": "Pencil",
+   "uid": "c04011a970de41cdbdf153814e538e28",
+   "licence": "CC BY 4.0",
+   "author": "Ivanmelnikov",
+   "author_name": "Ivanmelnikov",
+   "url": "https://sketchfab.com/3d-models/c04011a970de41cdbdf153814e538e28",
+   "source_faces": 1036,
+   "raw": "obja/c04011a970de41cdbdf153814e538e28.glb"
+  },
+  "remote": {
+   "file": "objaverse_remote_212d33f6.obj",
+   "source": "objaverse",
+   "object": "Remote control",
+   "uid": "212d33f6b5904bed965a87b018325b26",
+   "licence": "CC BY 4.0",
+   "author": "craazyy",
+   "author_name": "Bastien FLORIAN",
+   "url": "https://sketchfab.com/3d-models/212d33f6b5904bed965a87b018325b26",
+   "source_faces": 39236,
+   "raw": "obja/212d33f6b5904bed965a87b018325b26.glb"
+  },
+  "cellar": {
+   "file": "objaverse_cellar_5ba5959e.obj",
+   "source": "objaverse",
+   "object": "Shaker",
+   "uid": "5ba5959ecc044c5fa44dded4c75ea25a",
+   "licence": "CC BY 4.0",
+   "author": "downrev",
+   "author_name": "DownRev",
+   "url": "https://sketchfab.com/3d-models/5ba5959ecc044c5fa44dded4c75ea25a",
+   "source_faces": 668,
+   "raw": "obja/5ba5959ecc044c5fa44dded4c75ea25a.glb"
+  },
+  "soap": {
+   "file": "objaverse_soap_62a95ec9.obj",
+   "source": "objaverse",
+   "object": "Stone Block _ 3Daily 2017",
+   "uid": "62a95ec9e7c84be79a66ac19f0f59a42",
+   "licence": "CC BY 4.0",
+   "author": "forest_cat",
+   "author_name": "forest_cat",
+   "url": "https://sketchfab.com/3d-models/62a95ec9e7c84be79a66ac19f0f59a42",
+   "source_faces": 556,
+   "raw": "obja/62a95ec9e7c84be79a66ac19f0f59a42.glb"
+  },
+  "syringe": {
+   "file": "objaverse_syringe_4bbfe825.obj",
+   "source": "objaverse",
+   "object": "Syringe",
+   "uid": "4bbfe825b5de47599316e1cd010e16ab",
+   "licence": "CC BY 4.0",
+   "author": "artificialorange",
+   "author_name": "artificialorange",
+   "url": "https://sketchfab.com/3d-models/4bbfe825b5de47599316e1cd010e16ab",
+   "source_faces": 500,
+   "raw": "obja/4bbfe825b5de47599316e1cd010e16ab.glb"
+  },
+  "toothbrush": {
+   "file": "objaverse_toothbrush_0c1dd562.obj",
+   "source": "objaverse",
+   "object": "Toothbrush from Poly by Google",
+   "uid": "0c1dd562535f4ef48d9e040332f12a9c",
+   "licence": "CC BY 4.0",
+   "author": "ie-niels",
+   "author_name": "IronEqual",
+   "url": "https://sketchfab.com/3d-models/0c1dd562535f4ef48d9e040332f12a9c",
+   "source_faces": 8404,
+   "raw": "obja/0c1dd562535f4ef48d9e040332f12a9c.glb"
+  },
+  "toothpaste": {
+   "file": "objaverse_toothpaste_9db99430.obj",
+   "source": "objaverse",
+   "object": "Paste Tube",
+   "uid": "9db9943054454fa19fcb2ed29cf26a68",
+   "licence": "CC BY 4.0",
+   "author": "token_tu",
+   "author_name": "token_tu",
+   "url": "https://sketchfab.com/3d-models/9db9943054454fa19fcb2ed29cf26a68",
+   "source_faces": 198,
+   "raw": "obja/9db9943054454fa19fcb2ed29cf26a68.glb"
+  },
+  "zucchini": {
+   "file": "objaverse_zucchini_2f0743a1.obj",
+   "source": "objaverse",
+   "object": "Pickling Cucumber",
+   "uid": "2f0743a1d27345269d1444a8becfce59",
+   "licence": "CC BY 4.0",
+   "author": "chapmanecodesign",
+   "author_name": "chapmanecodesign",
+   "url": "https://sketchfab.com/3d-models/2f0743a1d27345269d1444a8becfce59",
+   "source_faces": 3300,
+   "raw": "obja/2f0743a1d27345269d1444a8becfce59.glb"
+  },
+  "bar": {
+   "file": "objaverse_bar_6e9c67e3.obj",
+   "source": "objaverse",
+   "object": "Simple Chocolate Bar",
+   "uid": "6e9c67e3adc345a4b12d0e4f825851a2",
+   "licence": "CC BY 4.0",
+   "author": "Blender3D",
+   "author_name": "Blender3D",
+   "url": "https://sketchfab.com/3d-models/6e9c67e3adc345a4b12d0e4f825851a2",
+   "source_faces": 1304,
+   "raw": "obja/6e9c67e3adc345a4b12d0e4f825851a2.glb"
+  },
+  "brush": {
+   "file": "objaverse_brush_81e1c64f.obj",
+   "source": "objaverse",
+   "object": "Escoba / Pincel",
+   "uid": "81e1c64fa7834f588bb03c3084ddf450",
+   "licence": "CC BY 4.0",
+   "author": "C.Daniel.Orantes",
+   "author_name": "C_Dan_O",
+   "url": "https://sketchfab.com/3d-models/81e1c64fa7834f588bb03c3084ddf450",
+   "source_faces": 956,
+   "raw": "obja/81e1c64fa7834f588bb03c3084ddf450.glb"
+  }
+ },
+ "rejected_after_thumbnail": {
+  "chopstick__0": "two sticks splayed in a V, grey, reads badly",
+  "glass__0": "transparent material, invisible in the renderer",
+  "glass__1": "renders black",
+  "glass__2": "file has no usable texture layout (conversion failed)",
+  "microphone__0": "the file is mostly a ground plane",
+  "bar__0": "conversion failed (no usable texture layout)",
+  "eggplant__0": "kept as second choice: long thin variety, less typical",
+  "cellar__1": "grey scan with broken faces",
+  "soap__1": "photo scan, looks like bread",
+  "milk__1": "stretched cartoon carton",
+  "milk__2": "low detail",
+  "remote__0": "no buttons visible",
+  "remote__2": "no buttons visible",
+  "pen__1": "plain grey",
+  "pencil__1": "fine, second choice",
+  "carrot__1": "leaves are flat cards",
+  "crayon__1": "label texture garbled",
+  "egg__1": "fine, second choice",
+  "avocado__1": "fine, second choice",
+  "syringe__1": "fine, second choice (needle very thin)",
+  "toothbrush__1": "fine, second choice",
+  "toothbrush__2": "fine, second choice",
+  "zucchini__1": "fine, second choice",
+  "battery (all 5 CC BY candidates)": "scans with background debris or not a household battery; not downloaded",
+  "doll, toy, candy, sweet": "looked at source thumbnails only: character models or branded packs, no close match; not downloaded"
+ }
+}

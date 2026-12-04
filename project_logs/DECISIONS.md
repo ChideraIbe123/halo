@@ -1112,3 +1112,79 @@ Everything in this entry is logged before any score it governs exists.
   against 169 for base (-1.0 point), tool use 168 against 166 (+1.0). MMLU and GSM8K on seed 0 and all four checks
   on seed 1 are not run, because the Hugging Face cap of 17 dollars is used up (about 16.45). **The v11 rule is
   undecided; v3u stays the adapter.**
+
+## 2026-12-04, afternoon. Participant's reply to the report at e325d191: decisions and rules for the next block
+
+Everything here is logged before any score or answer it governs exists, except where a line says otherwise.
+
+- **Donor vote:** the result stands as recorded (215 of 257, 70 on dev unseen objects, 52 on dev2, rule met at the
+  bar). The manifest stays on the self-splice until set A decides.
+- **The three-way vote is closed as a candidate for the official entry.** Reason: the donor vote reaches the same
+  count with one trained adapter, and the organizers retrain from the training command. Its row stays in the
+  tables as an extra.
+- Because of that, names that only `sft_v6b` or v10 trained on are allowed in the held-out set. The training list
+  that matters is the v3u list, which v11 shares.
+- **Rule for the official method on set A (no set A answer exists).** Adapter: whichever stands after the v11
+  rule. One GPU job on set A saves every answer: the adapter at strength 1.0 and at 0.5, few-shot, the direct
+  question, the thinking question. Both methods are computed from those saved answers. Score: tasks passing
+  stages 1 to 3, as on dev. The donor vote becomes official only if it beats the self-splice on set A by 2 percent
+  of the set A tasks or more, rounded up (6 with 300 tasks). Otherwise the self-splice is official, because it
+  costs about a third as much per scene. One try. No change to prompts, donors or thresholds after set A is seen.
+  Set A is scored only after the participant approves the references, and not in this block. Set B and the fresh
+  set are scored once at the end with the test set, using the chosen method plus the plain adapter, base Gemma and
+  the few-shot row.
+- **Set A and set B names and references never enter any training set and are not passed to the RL work.**
+- In this block nothing is scored on the test set, the fresh set, set A or set B, and no model answer is generated
+  for a set A or set B task.
+- **Second rule for v11, added today, written after v11 seed 0 was seen on IFEval (167 against 169 for base) and
+  tool use (168 against 166), and before any other general-check number of v11 exists.** If v11 misses the rule
+  logged this morning, it still replaces v3u when both seeds have tool use within 1 point of base or better and no
+  other check more than 2 points below base. The miss then goes into `limitations` with the numbers. If either
+  rule passes, v11 seed 0 is the adapter. If neither passes, v3u stays and the tool-use gap stays in limitations.
+  The donor vote with v11 in place of v3u, from saved answers, is report only and decides nothing.
+- **Held-out set v2.** The v1 files stay. v2 holds only objects a robot arm could pick and place on a table. Every
+  name is put to the OpenAI model (`gpt-6.2-astra`, xhigh) and to the strongest xAI model listed for the key
+  (`grok-4.7`), separately, with the name and its definition; yes only when both say yes. The question, written
+  once before any answer:
+
+      Object name: {name}
+      Definition: {definition}
+
+      Decide whether this is an everyday tabletop object that a robot arm could pick and place. Answer yes only
+      if ALL of these hold:
+      1. A typical adult knows the word without looking it up.
+      2. It is a physical object a person can pick up with one hand.
+      3. It would plausibly sit on a table, counter, desk or workbench.
+      4. Its usual longest side is between 1 cm and 30 cm.
+      5. A Franka robot arm with a gripper that opens 8 cm could pick it up and place it: the object usually has a
+         side of 8 cm or less that the gripper can close on.
+      6. It is one solid item: not a liquid, a powder, a pile, or a thing fixed in place.
+      7. It is not a weapon, a drug or a living animal.
+
+      Reply with one JSON object and nothing else:
+      {"known_word": true|false, "one_hand": true|false, "tabletop": true|false, "size_1_to_30_cm": true|false,
+       "gripper_can_hold": true|false, "one_solid_item": true|false, "not_weapon_drug_animal": true|false,
+       "everyday_tabletop": "yes"|"no", "reason": "<one short sentence>"}
+      "everyday_tabletop" is "yes" only when all seven are true.
+
+  v1 names that pass keep their set and their references. A v1 name that fails only because the word is rare goes
+  to `heldout_rare_v1` (unscored). Names that fail the gripper or solid-item condition are dropped and listed with
+  the reason. Refill to 100 names per set: first v5-pool or v6-pool names not in the v3u list, most common first,
+  then category names from public object lists (LVIS, Objects365). Every candidate passes the head-word and synset
+  rule against v3u, dev, dev2, test, all 40 fresh names and the names already in v2, counts as unseen under the
+  eval command's own test, and passes the question above. References for new names as in v1 with the OpenAI
+  model; the xAI model answers the same size question five times and its range is built the same way. A name is
+  dropped when the two ranges do not overlap on at least one extent, and flagged when the xAI middle value is
+  outside the OpenAI range on any extent; the same check runs on the v1 names that passed. The final range is the
+  OpenAI range. Only names where the gripper rule is supported go into a set. New names are assigned at random
+  with seed 20261204, keeping the sets equal. Three tasks per name (v1 names keep sentences 1 to 3). If fewer than
+  100 per set pass, the count stands; the filter is not loosened. Known limit: the references come from two labs,
+  so those labs' own rows on this set are flattered.
+- Claude's readings for v2, fixed before any answer: a v1 name is "rare only" when, in both models' answers,
+  every condition marked false is condition 1; a name with any other condition false in either model's answer is
+  dropped and listed with those conditions (not only the gripper and solid-item ones); "the xAI middle value" is
+  the midpoint of the xAI range on that extent; "most common first" uses the pool's own frequency rank.
+- **Real shapes in pictures and clips** are cosmetic: the spec format, the checker and every score stay as they
+  are. The comparison page is not changed until the participant approves the contact sheet.
+- Caps for this block: Hugging Face raised from 17 to 20.50 dollars (only the v11 checks), Modal 0 (the dashboard
+  shows 2.23 dollars; the credit has not landed), OpenAI 30 dollars, xAI 40 dollars, Firecrawl none.

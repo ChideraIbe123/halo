@@ -1810,3 +1810,8 @@ its dev form with `--self_splice`: 196 plain (76.3) and **207 with the self-spli
 **Gallery.** The four clips are re-rendered from the official method's scenes (`scenespec/analysis/gallery.py`); the
 arm completes all four. On these four tasks the official method's answer is the same as v3u alone (three training
 names, and one unseen name where the splice changed nothing), so no clip shows a spliced size.
+
+Clean branch, third build (no GPU): `submission-rehearsal` rebuilt from work `fa48d82b` so it holds the logs,
+writeup and result summaries of this block (428 files). Against the tree that `eval-af` ran, the code under
+`scenespec/` differs only in two report scripts (`analysis/regression_check.py`, `analysis/wording_check.py`); the
+eval path is unchanged.

@@ -1246,3 +1246,36 @@ Written before any set A answer exists and before any Modal job of this block.
 - 2026-12-04, evening, outcome. **The parity check gave 203 against the expected 204, so no set A job was started
   and no set A answer exists** (not from Gemma, not from the frontier models). The changed task and the measured
   cause are in NOTES.md. The participant decides how to go on.
+
+## 2026-12-04, night. Parity decision, headline rule, set A goes ahead
+
+Written before any set A answer exists and before the donor vote's eval-command run on dev.
+
+- **203 is the eval command's own number for v11 seed 0 with the self-splice on the 257 dev tasks. It is accepted.
+  The eval command is not changed.**
+- **Headline rule, from now on:** every headline number in the manifest, the tables and the page comes from the
+  eval command itself. Numbers computed from saved answers made with other batches are labeled as such and are
+  never a headline.
+- **Known limit:** answers depend slightly on which tasks share a batch. Between the eval command's batches and
+  the saved-answer batches 15 of 157 strength 0.5 answers changed and 1 task changed between pass and fail.
+  Between Modal and Hugging Face 1 of 257 full-strength answers differs, with no change in pass or fail.
+- The eval command with `--donor_vote` runs on the 257 dev tasks with v11 seed 0 on Modal. Its count is the eval
+  command's own dev number for the donor vote and replaces 213 in the tables.
+- **Set A rule, restated, unchanged:** the donor vote becomes official only if it beats the self-splice on set A
+  by 5 tasks or more out of 210. Otherwise the self-splice is official. One try. No change to prompts, donors or
+  thresholds after set A is seen. One GPU job with v11 seed 0 through `scenespec/save_answers.py` (the eval
+  command's own generation path; no reference on the GPU machine); scoring on the Mac with
+  `sizes_heldout_v2.json`. v11 seed 1 on set A is report only. Frontier rows on set A (astra and grok, plain and
+  few-shot v1) are marked as flattered by the references. An error in how the references were applied is fixed,
+  logged and rescored from saved answers; the GPU job is not rerun and no reference changes for another reason.
+- Claude's readings, fixed before any set A answer: "Gemma few-shot" on set A is the base model's few-shot v0
+  answer saved by the donor-vote path (the same prompt as the dev row); the seed 1 extra uses seed 1's own
+  answers at 1.0 and 0.5 and, for its donor vote, the base-model donors saved by the seed 0 job (they do not
+  depend on the adapter); the two methods "disagree" on a task when their final answers differ, and the count of
+  tasks where pass or fail differs is given next to it.
+- **Second model trial (Ministral 3 8B)** starts only after the entry has moved and is pushed. Trial only: no
+  branch, no manifest, no change to any Gemma file. Time box: two failed GPU attempts or 12 dollars.
+- **Contact sheet v1 is approved with two fixes** (a named colour that the mesh does not show: texture dropped,
+  mesh tinted; a better mesh for cellar or the box). Then the meshes go on the comparison page and the gallery
+  clips are rendered again in looks-only mode, with a line that the physics and the score use the box.
+- Caps for this block: Modal 35 dollars, OpenAI 15 dollars, xAI 10 dollars. Hugging Face 0.

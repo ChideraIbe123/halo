@@ -1931,3 +1931,28 @@ answers cut at the 512-token limit (223 instruction, 15 format). No replay answe
 rows carry the call as `tool_calls` and the declarations in a `tools` column (`tools_field`). Loaded with
 `datasets` and rendered through Gemma's template on this machine: all 8,729 rows render as written, the longest is
 620 tokens.
+
+## 2026-12-04. Donor vote, live run of the eval command
+
+`python -m scenespec.eval --data scenespec/data/dev_v0_plus_dev2_v0.jsonl --seed 0 --bootstrap_mujoco --self_splice
+--donor_vote --adapter <v3u>` (job `eval-ai`; the flag `--donor_vote` is off by default; the manifest is not
+changed). The command prints the plain score, the self-splice and the donor vote. Rescored on the pooled 257 with
+the dev reference file (`scenespec/results/donor_vote_live.json`):
+
+| System, live | Pooled 257 | Dev unseen object | Second dev | Seen | Unseen pair | 157 unseen: size in range |
+|---|---|---|---|---|---|---|
+| v3u alone | 196 | 52 | 51 | 36 | 57 | 116 |
+| self-splice | 207 | 62 | 52 | 36 | 57 | 127 |
+| **donor vote** | **215** | **70** | **52** | 36 | 57 | 135 |
+| the same command with no adapter (base Gemma) | 75 | 25 | 21 | 11 | 18 | 129 |
+
+- **The live run confirms the saved-answer result: 215.** Chain steps are the same (voted size 133, strength 0.5
+  answer as written 9, full-strength answer kept 15). The live answers are not all the saved ones: the adapter's
+  full-strength answers and both size-question donors are identical on every task, the strength 0.5 answers differ
+  on 13 of 157 and the few-shot answers on 27 of 157 (the saved few-shot answers were generated on Modal with
+  another batch size). 3 thinking answers did not close inside 4,096 tokens, as in the saved run.
+- With no adapter the flag does nothing: the command prints that the self-splice and the donor vote are skipped and
+  then the plain score, 75 of 257.
+- Run time of the command with the adapter: 2,228 s (load 58, answers 312, strength 0.5 pass 165, few-shot 275,
+  direct question 10, thinking question 1,331, scoring and checks 72). With no adapter: 253 s. At 5 dollars an hour
+  the donor vote costs about 0.012 dollars per scene, against 0.0035 for the self-splice.

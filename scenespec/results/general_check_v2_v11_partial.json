@@ -1,0 +1,26 @@
+{
+ "note": "IFEval 200 and tool use 200 only; MMLU and GSM8K were not run for v11.",
+ "models": {
+  "base": {
+   "ifeval": 169,
+   "tool": 166,
+   "made_one_call": 198,
+   "cut": 2,
+   "scene_specs": 0
+  },
+  "v3u": {
+   "ifeval": 173,
+   "tool": 153,
+   "made_one_call": 197,
+   "cut": 3,
+   "scene_specs": 0
+  },
+  "v11 seed 0": {
+   "ifeval": 167,
+   "tool": 168,
+   "made_one_call": 199,
+   "cut": 2,
+   "scene_specs": 0
+  }
+ }
+}

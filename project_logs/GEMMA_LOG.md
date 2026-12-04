@@ -1976,3 +1976,19 @@ parameters, 108 of 223 excluded, 230 PEFT tensors). Then the 257 dev tasks at st
 - Rule, second condition (logged first): with the self-splice the mean of the two seeds must be 203 or more on the
   pooled 257 and 50 or more on dev2. Mean 205.5 and 52.5. **Met.** The first condition (each of the four general
   checks within 1 point of base) is not decided yet: see below.
+
+**v11 seed 0 on two of the four checks** (job `infer-al`; `scenespec/results/general_check_v2_v11_partial.json`).
+The Hugging Face cap left room for the IFEval and tool-use half on one seed only.
+
+| Check | Base Gemma | v3u | v11 seed 0 | v11 seed 0 against base, points |
+|---|---|---|---|---|
+| Instruction following, IFEval prompts | 169 of 200 | 173 | 167 | -1.0 |
+| Tool use, exact call | 166 of 200 | 153 | 168 | +1.0 |
+| Knowledge, MMLU 1,000 | 820 | 808 | not run | |
+| Math, GSM8K 300 | 293 | 290 | not run | |
+
+- On tool use the replay rows close the gap: 168 against 153 for v3u and 166 for base. IFEval is 1.0 point under
+  base, at the edge of the rule. No answer is a scene spec; 2 answers were cut at the limit.
+- **The v11 rule is not decided:** MMLU and GSM8K on seed 0 and all four checks on seed 1 are not run. They cost
+  about 3.30 dollars (seed 0: 1,360 prompts, about 1.10; seed 1: 1,760 prompts, about 2.20) and wait for a cap.
+  v3u stays the adapter until then. Adapters are in the private bucket (`adapters/run-aj`, `adapters/run-ak`).

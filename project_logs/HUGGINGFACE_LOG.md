@@ -311,3 +311,28 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - Checked before and after the upload: `private: true`, 401 without a token. The repo holds 231 files, 356.6 MB.
   No test or fresh file is in it. Every uploaded file was searched for test, fresh and held-out task ids: none.
 - `scenespec/large_files.json` lists 230 files. One fetch tested against the original bytes. No compute cost.
+
+### 2026-12-04, 11:08 to 12:53 CST. `infer-ag`, `infer-ah`, `eval-ai`, `train-aj`, `train-ak`, `infer-al` (one h200 each)
+
+- Started by: Claude Code, on the participant's block of 2026-12-04 (cap 17 dollars). Same image, token as a
+  secret, private bucket `runs-private`, names that say nothing about the project. Staging now also leaves out the
+  new held-out files, the answer pool, the media folder and two files that name test or fresh objects.
+- `infer-ag`, job `6b12f393dccc34da944e5aa9`: base Gemma, the size question on the 157 unseen tasks, thinking off
+  and thinking on (4,096 tokens, batch 32). Estimate before: 1.00 dollar, timeout 30 minutes. Running about 1,475
+  s. Estimate: 2.05 dollars. **Over the estimate by about 1.05 dollars:** the thinking pass took 1,376 s because a
+  batch runs until its longest answer ends, and 3 answers ran to the limit.
+- `infer-ah`, job `6b12f4e75f905d9800564e03`: base Gemma and v3u on the 400 new check prompts (655 and 716 s), base
+  Gemma on the 1,200 replay prompts (1,048 s). Estimate before: 2.90 dollars, timeout 50 minutes. Running about
+  2,520 s. Estimate: 3.50 dollars. **Over the estimate by about 0.60 dollars.**
+- `eval-ai`, job `6b12faa95f905d9800565d97`: the eval command with `--self_splice --donor_vote` on the 257 dev
+  tasks with the v3u adapter (2,228 s) and with no adapter (253 s). Estimate before: 3.90 dollars, timeout 60
+  minutes. Running about 2,500 s. Estimate: 3.45 dollars.
+- `train-aj` and `train-ak`, jobs `6b12ff38dccc34da944e7dda` and `6b12ff395f905d9800566d0e`: `sft_v11`, 8,729 rows,
+  seeds 0 and 1, 2 epochs (1,501.0 and 1,462.9 s), then the 257 dev tasks at strength 1.0 and 0.5. Estimate
+  before: 3.15 dollars each, timeout 55 minutes. Running about 2,343 and 2,271 s. Estimate: 3.25 and 3.15 dollars.
+- `infer-al`, job `6b1308f8dccc34da944ea1ce`: v11 seed 0 on the 400 new check prompts (665 s). Estimate before:
+  1.10 dollars, timeout 18 minutes. Running about 750 s. Estimate: 1.05 dollars.
+- Cost: not read. Estimate for the six: about 16.45 dollars of the 17 dollar cap. Problems: none besides the two
+  estimates. Outputs in the private bucket: `runs/ag_*`, `ah_*`, `ai_*`, `aj_*`, `ak_*`, `x_aj_*`, `x_ak_*`,
+  `al_*`, `adapters/run-aj`, `adapters/run-ak`.
+- Running total: all forty-five jobs so far, about 100.6 dollars by my estimate. The billing page is the truth.

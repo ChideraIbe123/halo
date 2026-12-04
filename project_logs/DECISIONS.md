@@ -1105,3 +1105,10 @@ Everything in this entry is logged before any score it governs exists.
   `glaiveai/glaive-function-calling-v2` (the xlam set is gated for this account); check and replay rows come from
   the same public set with no prompt in common; the format-following replay prompts are Alpaca instructions with a
   format constraint from a list of twelve written by Claude.
+- 2026-12-04, later outcomes (GEMMA_LOG.md). **Donor vote, live run of the eval command with `--donor_vote`
+  (off by default): 215 of 257, the same as on saved answers; with no adapter the command scores 75.** v11, two
+  seeds: with the self-splice 204 and 207 on the pooled 257 (mean 205.5, needed 203) and 52 and 53 on dev2 (needed
+  50), so the second condition of its rule is met. First condition, measured so far on seed 0 only: IFEval 167
+  against 169 for base (-1.0 point), tool use 168 against 166 (+1.0). MMLU and GSM8K on seed 0 and all four checks
+  on seed 1 are not run, because the Hugging Face cap of 17 dollars is used up (about 16.45). **The v11 rule is
+  undecided; v3u stays the adapter.**

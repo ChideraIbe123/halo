@@ -504,3 +504,34 @@ Against the v6b training tasks the pattern is the same: exact 0 everywhere; name
   name with no row in v3u. Most are names the checker does not support as objects (bowl, box, plate, mug and
   others, too wide for the gripper or excluded); a few are supported names that have no training row (ball,
   potato, scoop, teaspoon, corn, nut, pear, sponge). The split was made on the day-one name list.
+
+## 2026-12-03, night. Test run plan (nothing scored; waits for the participant's go)
+
+Written by Claude Code on the participant's request. The frozen test set has 300 tasks; the fresh set has 69.
+Every GPU job is one H200 on Hugging Face Jobs (5 dollars an hour), stock Halo image, token as a secret, outputs
+to the private bucket, neutral job names. The staged checkout holds the test files for these jobs only. No model
+output for a test task is printed in a log or a report; only counts are.
+
+| # | Job | What it runs | Estimate |
+|---|---|---|---|
+| 1 | GPU `test-a` | From a fresh clone of the clean branch: the judged command as written, seeds 0, 1 and 2, with the adapter. Each run prints the adapter alone first and the self-splice last. About 730 s a run | 40 min, 3.30 dollars, timeout 55 min |
+| 2 | GPU `test-b` | The same clone: the judged command without `--adapter` (base Gemma), seeds 0, 1 and 2. About 300 s a run | 18 min, 1.50 dollars, timeout 30 min |
+| 3 | GPU `test-c` | `infer_plain` on the test set: base with few-shot prompt v0, base with few-shot prompt v1, tuned v2 (`Chidera123/scenespec-gemma4-26b-a4b-lora-v2`); then `eval --vote` with the adapter (the extra system result); then on the fresh set: base plain, both few-shot prompts, v2, and `eval --self_splice --vote` with the adapter | 45 min, 3.75 dollars, timeout 60 min |
+| 4 | OpenAI | Teacher `gpt-6.2-sol`, one answer, plain prompt and few-shot prompt, 300 test and 69 fresh tasks (738 calls) | about 3 dollars, cap 5 |
+| 5 | OpenAI | Frontier `gpt-6.2-astra` at xhigh, plain and few-shot v1, test and fresh. Scaled from dev: test 3.60 and 12.30 dollars, fresh 0.85 and 2.85 | about 19.60 dollars, cap 24 |
+| 6 | CPU | Lookup table (`sft_v3u_lookup.json`) and the two hybrids (lookup if the name is in training, else base; else few-shot), from the answers of jobs 2 and 3 | 0 |
+| 7 | CPU | Median splice as a labelled extra row, from the answers of jobs 1 and 3 | 0 |
+| 8 | CPU | The two extra test views (`test_views_v0.json`: tasks with no name-only twin in training; tasks by number of training rows), for every method, from saved answers | 0 |
+| 9 | CPU | Fresh set table (rare objects check) for every method, with `sizes_fresh_v0_reviewed.json` | 0 |
+
+Totals: Hugging Face about 8.55 dollars over three jobs; OpenAI about 22.60 dollars.
+
+Order: jobs 1 and 2 first. Their numbers fill `result.baseline`, `result.value` and `result.repeats` (3). Then jobs
+3 to 9. Every score is taken once; a job that fails for an infrastructure reason before printing a score is rerun
+and logged.
+
+Open points for the participant before the go:
+- If a v10 adapter is adopted, job 1 uses it and v3u moves to job 3.
+- Jobs 1 and 2 need the clean branch to hold the final code; the checkpoint repo stays private until submission
+  day, so the jobs pass the token. The judges' run has no token, so the repos must be public by then.
+- The frontier few-shot run on the test set is the most expensive single item (12.30 dollars). It can be dropped.

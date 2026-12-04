@@ -2,6 +2,7 @@
 Standard library only.
 """
 import json
+import re
 
 from scenespec.geometry import FIT_CLEARANCE_M, GRIPPER_MAX_WIDTH_M
 from scenespec.spec import SIZE_M, SPEC_VERSION, TARGET_HALF_M, TARGET_HEIGHT_M, X_M, Y_M, YAW_RAD
@@ -45,6 +46,31 @@ VIEW_LINE = "view: {view}"
 # Advantage-conditioned training: passing answers carry the first line, failed ones the second with their first failed check.
 ADVANTAGE_POSITIVE = "Advantage: positive"
 ADVANTAGE_NEGATIVE = "Advantage: negative, {cause}"
+
+
+# The direct size question of the donor vote. Written once on 2026-12-04, before any score of it existed; it names no
+# object and gives no example size. It gets the object phrase only, not the sentence.
+SIZE_QUESTION = """What is the typical real-life size of this object: {object}
+
+It is a small item on a table that a robot arm picks up. If it is an animal or a vehicle, it is a toy.
+
+Answer with one line and nothing else, in this form:
+L x W x H cm
+where L, W and H are its length, width and height in centimetres, as numbers."""
+_SIZE_LINE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:cm)?\s*[x×*]\s*(\d+(?:\.\d+)?)\s*(?:cm)?\s*[x×*]\s*(\d+(?:\.\d+)?)")
+
+
+def build_size_question(object_phrase):
+    return SIZE_QUESTION.format(object=object_phrase)
+
+
+def read_size_line(answer):
+    """The sorted size in metres from an answer to the size question: the last "L x W x H" in it, or None."""
+    found = _SIZE_LINE.findall(answer or "")
+    if not found:
+        return None
+    size = sorted(float(v) / 100.0 for v in found[-1])
+    return size if size[0] > 0 else None
 
 
 def build_hint_prompt(text, contract, version=None):

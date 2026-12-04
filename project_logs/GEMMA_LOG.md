@@ -1898,3 +1898,36 @@ so those labs are not scored.
 Cost basis: the frontier model by token count (3.08 and 10.55 dollars for 257 tasks); ours by h200 seconds at 5
 dollars an hour for a whole run of 257 tasks, load included (388 s plain, 654 s with the self-splice). Gemma
 few-shot v1 and the earlier teacher have answers on the first dev set only and are left out.
+
+## 2026-12-04. General ability in four areas: base Gemma and v3u; training set v11
+
+**Check** (`scenespec/tasks/build_general_sets.py`, `scenespec/analysis/general_check.py`,
+`scenespec/results/general_check_v2.json`). MMLU 1,000 and GSM8K 300 are the answers of job `infer-ae`. New, job
+`infer-ah`: 200 IFEval prompts (seed 20261204 of the 541; lm_eval 0.4.13's strict checkers; a prompt counts when
+every instruction in it is followed) and 200 function-calling prompts from `glaiveai/glaive-function-calling-v2`
+(a single user turn whose reference reply is one function call; the functions go through Gemma's own chat template
+and the answer must be one call with the same name and the same arguments). One greedy answer, thinking off, at
+most 1,200 new tokens, no grader model.
+
+| Check | Base Gemma | v3u | v3u against base, points |
+|---|---|---|---|
+| Knowledge, MMLU | 820 of 1,000 (82.0) | 808 (80.8) | -1.2 |
+| Math, GSM8K | 293 of 300 (97.7) | 290 (96.7) | -1.0 |
+| Instruction following, IFEval prompts | 169 of 200 (84.5) | 173 (86.5) | +2.0 |
+| Tool use, exact call | 166 of 200 (83.0) | 153 (76.5) | -6.5 |
+
+- IFEval by instruction: 271 and 276 of 305. Tool use: both models make exactly one call to the right function on
+  198 and 197 of 200; the difference is in the arguments. Answers cut at the limit: 2 and 3. No answer of either
+  model is a scene spec.
+- **v3u is more than 1 point below base on MMLU and on tool use, and exactly 1.0 below on GSM8K.**
+
+**Training set v11** (`scenespec/build_training_set_v11.py`, summary `scenespec/data/sft_v11_summary.json`,
+SHA-256 1cf953fbb89c). The 7,767 v3u rows plus 962 replay rows: a public prompt with base Gemma's own greedy answer
+(job `infer-ah`, at most 512 new tokens). Prompts (`scenespec/data/replay_prompts_v11.jsonl`, 1,200): 400 Alpaca
+instructions with no input, 300 GSM8K train questions, 300 function-calling prompts from the same public set as the
+check with no prompt in common, 200 other Alpaca instructions with one of twelve format constraints appended
+(Claude's list). Kept: tool 300 (all with a tool call), math 300, format 185, instruction 177. Dropped: 238
+answers cut at the 512-token limit (223 instruction, 15 format). No replay answer looks like a scene spec. Tool
+rows carry the call as `tool_calls` and the declarations in a `tools` column (`tools_field`). Loaded with
+`datasets` and rendered through Gemma's template on this machine: all 8,729 rows render as written, the longest is
+620 tokens.

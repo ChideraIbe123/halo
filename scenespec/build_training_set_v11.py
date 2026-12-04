@@ -5,6 +5,7 @@ to leave the base model's general behaviour where it is. CPU only; no model is r
 A replay answer is dropped when it was cut at the token limit, is empty, looks like a scene spec, or holds a tool
 call that cannot be read. A tool call is stored as the assistant turn's `tool_calls` (arguments as JSON text) and the
 row's function declarations as JSON text in the `tools` column, which the trainer reads through `tools_field`.
+Every message carries the same keys and the tool-call rows are written first, so the file loads with one schema.
 
     python -m scenespec.build_training_set_v11 --answers <base answers to replay_prompts_v11.jsonl> [--token_limit 512]
 """
@@ -26,8 +27,8 @@ def main():
     args = ap.parse_args()
     answers = json.loads(Path(args.answers).read_text())["outputs"]
     prompts = [json.loads(line) for line in (DATA / "replay_prompts_v11.jsonl").read_text().splitlines() if line.strip()]
-    rows = [dict(prompt=json.loads(line)["prompt"], tools=None) for line in (DATA / "sft_v3u.jsonl").read_text().splitlines() if line.strip()]
-    scene_rows, kept, dropped, with_call = len(rows), collections.Counter(), collections.Counter(), 0
+    scene = [dict(prompt=[dict(m, tool_calls=None) for m in json.loads(line)["prompt"]], tools=None) for line in (DATA / "sft_v3u.jsonl").read_text().splitlines() if line.strip()]
+    rows, scene_rows, kept, dropped, with_call = [], len(scene), collections.Counter(), collections.Counter(), 0
     for p in prompts:
         a = answers.get(p["id"])
         calls = tool_calls(a.get("raw", "")) if a and p.get("tools") else []
@@ -40,9 +41,11 @@ def main():
             reply = dict(role="assistant", content="", tool_calls=[dict(type="function", function=dict(name=name, arguments=json.dumps(arguments))) for name, arguments in calls])
             with_call += 1
         else:
-            reply = dict(role="assistant", content=a["greedy"].strip())
-        rows.append(dict(prompt=[dict(role="user", content=p["prompt"]), reply], tools=json.dumps(p["tools"]) if p.get("tools") else None))
+            reply = dict(role="assistant", content=a["greedy"].strip(), tool_calls=None)
+        rows.append(dict(prompt=[dict(role="user", content=p["prompt"], tool_calls=None), reply], tools=json.dumps(p["tools"]) if p.get("tools") else None))
         kept[p["kind"]] += 1
+    # rows with a tool call come first, so a loader that reads the column types from the head of the file sees them
+    rows = sorted(rows, key=lambda r: r["prompt"][1]["tool_calls"] is None) + scene
     text = "".join(json.dumps(r) + "\n" for r in rows)
     (DATA / "sft_v11.jsonl").write_text(text)
     summary = dict(rows=len(rows), scene_rows=scene_rows, replay_rows=sum(kept.values()), replay_by_kind=dict(kept), replay_rows_with_a_tool_call=with_call, dropped=dict(dropped), token_limit=args.token_limit,

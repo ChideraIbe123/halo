@@ -1,0 +1,19 @@
+{
+ "rows": 8729,
+ "scene_rows": 7767,
+ "replay_rows": 962,
+ "replay_by_kind": {
+  "tool": 300,
+  "instruction": 177,
+  "format": 185,
+  "math": 300
+ },
+ "replay_rows_with_a_tool_call": 300,
+ "dropped": {
+  "instruction: cut at the token limit": 223,
+  "format: cut at the token limit": 15
+ },
+ "token_limit": 512,
+ "answers": "scenespec/results/hf/ah_replay_base.json",
+ "sha256": "1cf953fbb89c82db615c5cc1891fb4f7c1a397fa2cc6b0ae4961b0eef4f6c214"
+}

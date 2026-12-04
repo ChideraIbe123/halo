@@ -1095,3 +1095,13 @@ Everything in this entry is logged before any score it governs exists.
   an odd count of kept names the last shuffled name goes to neither set.
 - Donor vote, one more fixed choice (before any score): the few-shot donor is the base model with the
   `fewshot_v0` examples, the same answers the three-way vote uses.
+- 2026-12-04, outcomes so far (GEMMA_LOG.md). **Donor vote on saved answers: 215 of the pooled 257, 70 on dev
+  unseen objects, 52 on dev2. The rule is met, at the bar on the pooled count and on dev2.** By the rule it would
+  replace the self-splice; the manifest is not touched and the official method is chosen on set A by the
+  participant's rule. General checks: v3u against base is -1.2 points on MMLU, -1.0 on GSM8K, +2.0 on IFEval and
+  -6.5 on tool use. v11 is built with 962 replay rows, not about 1,200: 238 base answers were cut at the 512-token
+  limit and dropped (Claude's choice of limit, made before any v11 score).
+- Claude's choices for the general check, made before any score: the tool-use set is
+  `glaiveai/glaive-function-calling-v2` (the xlam set is gated for this account); check and replay rows come from
+  the same public set with no prompt in common; the format-following replay prompts are Alpaca instructions with a
+  format constraint from a list of twelve written by Claude.

@@ -1,5 +1,6 @@
 """One shell script on one Modal H200 in the stock Halo image, with the checkout copied in and the volume mounted.
-The base model comes from the volume's cache (the Hub is switched off); adapters are folders on the volume.
+The base model comes from the volume's cache (the Hub is switched off); adapters are folders on the volume. With
+JOB_ONLINE=1 the Hub is on and the job gets the Modal secret with the Hugging Face token, for an adapter named by repo.
 The staged checkout holds no test, fresh or held-out file, except files named in JOB_EXTRA (repo paths, comma
 separated), which is how the set A task file gets in. Costs money: estimate first, log in project_logs/MODAL_LOG.md.
 
@@ -18,10 +19,11 @@ import modal
 
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 MOUNT = "/mnt/halo"
+ONLINE = os.environ.get("JOB_ONLINE", "") == "1"
 FORBIDDEN = ("test_v0", "fresh_v0", "heldout_v1", "heldout_v2", "heldout_rare", "rl_pool")
 
 app = modal.App("gpu-job")
-image = modal.Image.from_registry(HALO_IMAGE).entrypoint([]).env({"HF_HOME": f"{MOUNT}/hf", "HF_HUB_OFFLINE": "1", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
+image = modal.Image.from_registry(HALO_IMAGE).entrypoint([]).env({"HF_HOME": f"{MOUNT}/hf", "HF_HUB_OFFLINE": "0" if ONLINE else "1", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"})
 if modal.is_local():
     from scenespec.cloud.hf_job_eval import REPO, stage
 
@@ -36,7 +38,8 @@ if modal.is_local():
 volume = modal.Volume.from_name("halo-runs", version=2)
 
 
-@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, timeout=int(os.environ.get("JOB_TIMEOUT_S", "1500")), retries=0)
+@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, timeout=int(os.environ.get("JOB_TIMEOUT_S", "1500")), retries=0,
+              secrets=[modal.Secret.from_name("huggingface-secret")] if ONLINE else [])
 def run(script: str, name: str) -> dict:
     out = Path(MOUNT) / "runs"
     out.mkdir(parents=True, exist_ok=True)

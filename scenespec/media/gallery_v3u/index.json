@@ -420,9 +420,65 @@
   }
  ],
  "clips": [
-  "clips/seen_object_dev_v0_0144.mp4",
-  "clips/unseen_object_dev_v0_0057.mp4",
-  "clips/unseen_pair_dev_v0_0098.mp4",
-  "clips/seen_object_dev_v0_0150.mp4"
+  {
+   "file": "clips/seen_object_dev_v0_0144.mp4",
+   "id": "dev_v0_0144",
+   "text": "put the marker inside the bowl",
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "frames": 217,
+   "same_answer_as_v3u_alone": true
+  },
+  {
+   "file": "clips/unseen_object_dev_v0_0057.mp4",
+   "id": "dev_v0_0057",
+   "text": "put the spectacle case in the box",
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "frames": 217,
+   "same_answer_as_v3u_alone": true
+  },
+  {
+   "file": "clips/unseen_pair_dev_v0_0098.mp4",
+   "id": "dev_v0_0098",
+   "text": "put the wooden spoon on the pink plate",
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "frames": 217,
+   "same_answer_as_v3u_alone": true
+  },
+  {
+   "file": "clips/seen_object_dev_v0_0150.mp4",
+   "id": "dev_v0_0150",
+   "text": "place the black marker inside the coffee cup",
+   "stage4_checks": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "frames": 217,
+   "same_answer_as_v3u_alone": true
+  }
  ]
 }

@@ -55,6 +55,25 @@ def settled(spec, menagerie):
     return model, data
 
 
+def clip(spec, relation, menagerie, file):
+    """Write a clip of about nine seconds of the scripted arm doing the task in this scene: (stage 4 checks, frames written)."""
+    model = build_scene(spec, menagerie)
+    renderer, cam, frames = mujoco.Renderer(model, HEIGHT, WIDTH), camera(), []
+
+    def grab(m, d):
+        renderer.update_scene(d, cam)
+        frames.append(renderer.render().copy())
+
+    checks, _ = run_controller(model, spec, relation, on_frame=grab)
+    renderer.close()
+    step = max(1, round(len(frames) / (CLIP_FPS * 9)))
+    writer = cv2.VideoWriter(str(file), cv2.VideoWriter_fourcc(*"mp4v"), CLIP_FPS, (WIDTH, HEIGHT))
+    for frame in frames[::step]:
+        writer.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
+    writer.release()
+    return checks, len(frames[::step])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
@@ -93,22 +112,9 @@ def main():
     picks = [next((c for c in candidates if c[1]["group"] == g), None) for g in GROUPS]
     picks = [c for c in picks if c] + [c for c in candidates if c not in picks]
     for key, v3, _, specs in picks[:4]:
-        model = build_scene(specs[0], menagerie)
-        renderer, cam, frames = mujoco.Renderer(model, HEIGHT, WIDTH), camera(), []
-
-        def grab(m, d, renderer=renderer, cam=cam, frames=frames):
-            renderer.update_scene(d, cam)
-            frames.append(renderer.render().copy())
-
-        checks, _ = run_controller(model, specs[0], v3["text"] and json.loads(json.dumps(next(t for t in TASKS if t["id"] == key)["contract"]["relation"])), on_frame=grab)
-        renderer.close()
-        step = max(1, round(len(frames) / (CLIP_FPS * 9)))          # about nine seconds
         name = f"clips/{v3['group']}_{key}.mp4"
-        writer = cv2.VideoWriter(str(out / name), cv2.VideoWriter_fourcc(*"mp4v"), CLIP_FPS, (WIDTH, HEIGHT))
-        for frame in frames[::step]:
-            writer.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
-        writer.release()
-        clips.append(dict(file=name, id=key, group=v3["group"], text=v3["text"], stage4_checks=checks, frames=len(frames[::step])))
+        checks, frames = clip(specs[0], next(t for t in TASKS if t["id"] == key)["contract"]["relation"], menagerie, out / name)
+        clips.append(dict(file=name, id=key, group=v3["group"], text=v3["text"], stage4_checks=checks, frames=frames))
     (out / "index.json").write_text(json.dumps(dict(rule="see scenespec/analysis/media.py", pictures=index, clips=clips), indent=1) + "\n")
     print(json.dumps(dict(pictures=len(index), clips=[(c["file"], all(c["stage4_checks"].values())) for c in clips])))
 

@@ -1,7 +1,8 @@
 """Demo gallery for the writeup, made on this machine from saved answers. No model is run, nothing is published.
 
 For 24 dev tasks, the compiled scene of base Gemma's answer beside v3u's, with the checker's verdict (stages 1 to
-3) for both, on one static HTML page with the four existing clips and the dev results table.
+3) for both, on one static HTML page with four clips and the dev results table. The clips show the scripted arm in the scene
+of the official method (v3u with the self-splice) for the four tasks of scenespec/media.
 Rule for the 24: the dev_v0 tasks in order of the SHA-256 of "gallery_v0:<task id>", the first 8 of each bucket
 (seen object, unseen object, unseen pair). The outcome plays no part: an answer that cannot be built gets a
 "no scene" tile.
@@ -13,13 +14,12 @@ import hashlib
 import html
 import json
 import os
-import shutil
 import warnings
 from pathlib import Path
 
 import cv2
 
-from scenespec.analysis.media import WORDS, camera, settled
+from scenespec.analysis.media import WORDS, camera, clip, settled
 from scenespec.analysis.variants import DATA, RESULTS, score
 from scenespec.spec import SpecError, parse_spec
 
@@ -28,6 +28,7 @@ import mujoco
 BUCKETS = {"eval_seen": "Seen object", "eval_unseen_object": "Unseen object", "eval_unseen_pair": "Unseen pair"}
 MODELS = (("base", "Base Gemma", "hf/o_base.json"), ("v3u", "Tuned v3u", "hf/d_dev.json"))
 WIDTH, HEIGHT = 480, 360
+OFFICIAL = "v3u, rule version: splice with chain"
 MORE_WORDS = {"stage1": "not a valid spec"}
 
 
@@ -93,13 +94,17 @@ def main():
             tiles.append(f'<figure>{body}<figcaption><b>{html.escape(label)}</b> <span class="{"ok" if passed else "bad"}">{html.escape(words)}</span></figcaption></figure>')
         index.append(entry)
         cards[task["bucket"]].append(f'<div class="card"><p class="task">&ldquo;{html.escape(task["text"])}&rdquo; <span class="id">{task["id"]}</span></p><div class="pair">{"".join(tiles)}</div></div>')
-    media = Path(__file__).parents[1] / "media"
-    clips = json.loads((media / "index.json").read_text())["clips"]
-    clip_html = []
-    for clip in clips:
-        shutil.copy(media / clip["file"], out / clip["file"])
-        clip_html.append(f'<figure><video src="{clip["file"]}" controls muted loop preload="metadata" width="{WIDTH}"></video><figcaption>&ldquo;{html.escape(clip["text"])}&rdquo; '
-                         f'<span class="id">{clip["id"]}</span><br>the scripted arm in tuned v3\'s scene (an earlier adapter); <a href="{clip["file"]}">open the file</a> if it does not play here</figcaption></figure>')
+    # The four clips: the same four tasks as scenespec/media, in the scene of the official method (v3u with the self-splice).
+    official = json.loads((RESULTS / "self_splice_v3u_picks.json").read_text())[OFFICIAL]
+    by_id = {t["id"]: t for t in tasks}
+    clips, clip_html = [], []
+    for old in json.loads((Path(__file__).parents[1] / "media" / "index.json").read_text())["clips"]:
+        task = by_id[old["id"]]
+        checks, frames = clip(parse_spec(official[task["id"]]), task["contract"]["relation"], menagerie, out / old["file"])
+        clips.append(dict(file=old["file"], id=task["id"], text=task["text"], stage4_checks=checks, frames=frames, same_answer_as_v3u_alone=official[task["id"]] == answers["v3u"][task["id"]]["greedy"]))
+        done = "the arm completes the task" if all(checks.values()) else "the arm does not complete the task (" + ", ".join(k.replace("_", " ") for k, v in checks.items() if not v) + ")"
+        clip_html.append(f'<figure><video src="{old["file"]}" controls muted loop preload="metadata" width="{WIDTH}"></video><figcaption>&ldquo;{html.escape(task["text"])}&rdquo; '
+                         f'<span class="id">{task["id"]}</span><br>the scripted arm in the official method\'s scene (v3u with the self-splice): {done}; <a href="{old["file"]}">open the file</a> if it does not play here</figcaption></figure>')
     counts = {key: sum(rows[key][t["id"]]["passed"] is True for t in chosen) for key, _, _ in MODELS}
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -134,7 +139,7 @@ Of these 24, base Gemma passes {counts["base"]} and v3u passes {counts["v3u"]}.<
 """
     (out / "index.html").write_text(page)
     (out / "index.json").write_text(json.dumps(dict(rule='dev_v0 tasks in order of the SHA-256 of "gallery_v0:<task id>", the first 8 of each bucket; the outcome plays no part',
-                                                      answers={key: file for key, _, file in MODELS}, passed_of_24=counts, tiles_with_a_picture=pictures, tasks=index, clips=[c["file"] for c in clips]), indent=1) + "\n")
+                                                      answers={key: file for key, _, file in MODELS}, passed_of_24=counts, tiles_with_a_picture=pictures, tasks=index, clips=clips), indent=1) + "\n")
     size = sum(f.stat().st_size for f in out.rglob("*") if f.is_file())
     print(json.dumps(dict(tasks=len(chosen), tiles_with_a_picture=pictures, passed_of_24=counts, bytes=size, largest=max((f.stat().st_size, f.name) for f in out.rglob("*") if f.is_file()))))
 

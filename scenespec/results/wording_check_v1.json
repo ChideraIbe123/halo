@@ -1,0 +1,86 @@
+{
+ "original sentences": {
+  "dev_all": 145,
+  "seen": 36,
+  "unseen_object": 52,
+  "unseen_pair": 57,
+  "dev2": 51,
+  "pooled": 196,
+  "unseen_size_in_range": 116,
+  "unseen_other_checks_pass": 139
+ },
+ "rewording 1": {
+  "dev_all": 145,
+  "seen": 36,
+  "unseen_object": 52,
+  "unseen_pair": 57,
+  "dev2": 54,
+  "pooled": 199,
+  "unseen_size_in_range": 116,
+  "unseen_other_checks_pass": 142
+ },
+ "rewording 2": {
+  "dev_all": 146,
+  "seen": 36,
+  "unseen_object": 52,
+  "unseen_pair": 58,
+  "dev2": 50,
+  "pooled": 196,
+  "unseen_size_in_range": 112,
+  "unseen_other_checks_pass": 140
+ },
+ "original sentences, self-splice": {
+  "dev_all": 155,
+  "seen": 36,
+  "unseen_object": 62,
+  "unseen_pair": 57,
+  "dev2": 52,
+  "pooled": 207,
+  "unseen_size_in_range": 127,
+  "unseen_other_checks_pass": 139
+ },
+ "rewording 1, self-splice": {
+  "dev_all": 156,
+  "seen": 36,
+  "unseen_object": 63,
+  "unseen_pair": 57,
+  "dev2": 53,
+  "pooled": 209,
+  "unseen_size_in_range": 126,
+  "unseen_other_checks_pass": 142
+ },
+ "rewording 2, self-splice": {
+  "dev_all": 155,
+  "seen": 36,
+  "unseen_object": 61,
+  "unseen_pair": 58,
+  "dev2": 51,
+  "pooled": 206,
+  "unseen_size_in_range": 122,
+  "unseen_other_checks_pass": 140
+ },
+ "self_splice_steps": {
+  "spliced scene": 280,
+  "full-strength answer kept": 26,
+  "donor answer as written": 8,
+  "not_touched": 200
+ },
+ "changes": {
+  "tasks": 257,
+  "pass_to_fail_on_either_rewording": 5,
+  "pass_to_fail_on_both": 1,
+  "fail_to_pass_on_either_rewording": 6,
+  "answers_identical_to_the_original_answer": 272,
+  "reworded_sentences": 514,
+  "pass_to_fail_by_group": {
+   "unseen_object": 5
+  },
+  "pass_to_fail_names": {
+   "fork": 1,
+   "carrot": 1,
+   "crayon": 1,
+   "lighter": 1,
+   "milk": 1
+  }
+ }
+}

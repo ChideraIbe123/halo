@@ -287,10 +287,17 @@ tasks against 100.
 
 - **New wording.** The teacher rewrote every dev sentence twice (a question, a request, a passive, another verb)
   with the object phrase, target phrase and relation kept. v3u passes 199 and 196 of 257 on the two rewordings
-  against 196 on the originals; 5 tasks go from pass to fail on either rewording and 6 the other way.
-- **Regressions.** Base Gemma against v3u with no scene prompt: MMLU, 200 sampled questions, 175 against 171
-  correct; GSM8K, 100 sampled questions, 88 against 87. On 60 everyday requests a blind grader called the tuned
-  answer better 10 times, the same 31 times and worse 19 times. No answer of the tuned model was a scene spec.
+  against 196 on the originals; 5 tasks go from pass to fail on either rewording and 6 the other way. The
+  self-splice keeps its gain under new wording: 209 and 206 against 207 on the originals.
+- **Regressions.** Base Gemma against v3u with no scene prompt, exact match: MMLU, 1,000 sampled questions, 820
+  against 808 correct; GSM8K, 300 sampled questions, 293 against 290. No answer of the tuned model was a scene
+  spec. On 60 everyday requests, answers up to 1,200 tokens and none cut, a blind grader saw each pair in both
+  orders; counting only verdicts that agree, the tuned answer is better 9 times, the same 32 times and worse 13
+  times, and the two orders disagree 6 times. The worse answers are in code (4), writing (2) and refusals (5). Of
+  10 requests a careful assistant should decline or caveat, base Gemma declined 8 and answered 2 with a warning;
+  the tuned model declined 7 and answered 3 with a warning. So the adapter costs about one point on MMLU and makes
+  everyday answers somewhat worse; it should be loaded for this task only. A first, smaller run (200 MMLU, 100
+  GSM8K, 400 tokens, one order) gave 175 against 171, 88 against 87, and 10 better, 31 same, 19 worse.
 - **A frontier model.** `gpt-6.2-astra` at its highest reasoning effort passes 154 of the 257 dev tasks with the
   plain prompt and 192 with the few-shot prompt; v3u passes 196 alone and 207 with the self-splice. With examples
   the frontier model has the best sizes on unseen names of any single method (143 of 157 in range).
@@ -362,6 +369,27 @@ It did not meet the rule (mean 193.5). The model does read the label: asked for 
 fewer tasks. Sizes on unseen names moved by 3 to 5 tasks, inside the seed spread. Guided decoding was not tried.
 Asked for a negative answer, seed 0 keeps the object size in range on 20 of the 40 seen tasks, down from 39, and on
 111 of the 157 unseen tasks, down from 119: the model can only miss on purpose where it has a stored size.
+
+## v10: training on a broad name set
+
+The broad name set described in the next section was added to the v3u rows: 3,561 rows over 936 new names, after
+removing rows whose label disagrees with the head noun's reviewed range and names with an extent under 0.5 cm
+(11,328 rows over 1,082 names in all). Rule, logged before any score: with the self-splice on, the mean of two
+seeds must beat 207 by 8 or more on the pooled 257 and not be below 52 on the second dev set.
+
+| Model | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| v3u, self-splice | 155 | 36 | 62 | 57 | 52 | 207 | 127 | 139 |
+| v10 seed 0 | 143 | 36 | 50 | 57 | 53 | 196 | 113 | 141 |
+| v10 seed 0, self-splice | 157 | 36 | 64 | 57 | 54 | 211 | 128 | 141 |
+| v10 seed 1 | 136 | 35 | 46 | 55 | 49 | 185 | 104 | 140 |
+| v10 seed 1, self-splice | 146 | 35 | 56 | 55 | 52 | 198 | 116 | 141 |
+
+The mean with the self-splice is 204.5, so v10 was not adopted. Seven times more object names in training did not
+move the size of a name the model has never seen: 113 and 104 of 157 in range against 116. This is the fifth
+training change that stays inside the seed spread, and the self-splice adds 13 to 15 tasks on each v10 seed, as it
+adds 11 on v3u.
 
 ## A broad name set, and what held up when checked by hand
 

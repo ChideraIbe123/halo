@@ -66,6 +66,8 @@ cannot run at `base_commit`, where `scenespec/` does not exist.
 Every object is a box, and the size ranges the checker uses are reviewed estimates, not measurements. On object
 names seen in training a lookup table does as well as the tuned model. Two runs of one recipe with different seeds
 differ by up to 11 of 182 dev tasks, so differences between our tuned versions are inside chance.
+With no scene prompt the adapter is slightly worse than base Gemma: 808 against 820 of 1,000 MMLU questions, 290
+against 293 of 300 GSM8K questions, and somewhat worse answers to everyday requests. Load it for this task only.
 
 ## Acknowledgment
 

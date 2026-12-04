@@ -283,3 +283,21 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 - Repo: `hf repos create Chidera123/gemma4-lora-main-files --type dataset --private`; `private: true` and 401
   without a token checked before the upload and after it. 171 files, 291 MB.
 - Running total: all thirty-five jobs so far, about 73.0 dollars by my estimate. The billing page is the truth.
+
+### 2026-12-03, 21:40 to 22:22 CST. `train-ac`, `train-ad`, `infer-ae`, `eval-af` (one h200 each)
+
+- Started by: Claude Code, on the participant's go (cap 14 dollars for this block).
+- `train-ac` and `train-ad`, jobs `6b123634eac0109646ad343b` and `6b1236349a452457e186a95b`: `sft_v10`, 11,328
+  rows, seeds 0 and 1, the v3u settings, 2 epochs (1,815.4 and 1,800.2 s), then the 257 dev tasks at strength 1.0
+  and 0.5. Estimate before: 3.70 dollars each, timeout 60 minutes. Running 2,492 and 2,490 s. Estimate: 3.46 each.
+- `infer-ae`, job `6b12367deac0109646ad34d1`: v3u at strength 0.5 on the 514 reworded sentences; 1,360 regression
+  prompts on v3u and on base Gemma, batch 32, at most 1,200 new tokens. Estimate before: 1.95 dollars, timeout 40
+  minutes. Running 2,350 s. Estimate: 3.26 dollars. **Over the estimate by 1.31 dollars and within a minute of the
+  timeout:** the regression passes took 788 and 881 s, where I had counted about 300 each, and the strength 0.5
+  pass took 568 s.
+- `eval-af`, job `6b1237b2eac0109646ad3662`: the judged command in its dev form with `--self_splice` from a fresh
+  clone of the rebuilt clean branch. Estimate before: 1.00 dollar, timeout 20 minutes. Running 659 s. Estimate:
+  0.92 dollars. Result 196 plain and 207 with the self-splice.
+- Cost: not read. Estimate for the four: 11.10 dollars of the 14 dollar cap. Outputs in the private bucket:
+  `runs/{ac,ad}_train.json`, `_train.log`, `x_a*`, `adapters/run-ac`, `adapters/run-ad`.
+- Running total: all thirty-nine jobs so far, about 84.1 dollars by my estimate. The billing page is the truth.

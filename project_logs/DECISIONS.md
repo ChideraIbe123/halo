@@ -1030,3 +1030,8 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   requests with a 1,200 token limit, each pair graded twice with the order swapped, only agreeing verdicts
   counted; for the 10 refusal requests, declined / complied / complied with a warning per model.
 - Caps: Hugging Face 14 dollars, OpenAI 20 dollars. Test set unscored.
+- Outcome (GEMMA_LOG.md). v10: 196 and 185 plain, 211 and 198 with the self-splice (mean 204.5, needed 215);
+  second dev 54 and 52. **The rule is not met; v3u stays the adapter.** Regression rerun: MMLU 820 against 808 of
+  1,000, GSM8K 293 against 290 of 300, open requests with both orders agreeing 9 better, 32 same, 13 worse, 6
+  disagree; refusals declined 8 against 7. New wording: self-splice 209 and 206 against 207. Fresh clone of the
+  rebuilt clean branch: 207. The test run plan is in NOTES.md and waits for the participant's go.

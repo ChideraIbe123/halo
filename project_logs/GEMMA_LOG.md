@@ -1739,3 +1739,74 @@ model is a scene spec (0 of 360). Many open answers of both models end at the to
 - Fresh set: 40 names, 120 tasks (40 in new wording; the task parser reads 8 of those 40). 22 names have three
   pages stating a size, 7 have three pages with all three extents, 16 have a proposed range, 7 have no page.
   OpenAI 0.50 dollars. Nothing was scored.
+
+## 2026-12-03, night. v10 (broad set), two seeds; regression check, clean rerun; self-splice under new wording
+
+**Data `sft_v10`** (`scenespec/build_training_set_v10_mix.py`, summary `scenespec/data/sft_v10_summary.json`, CPU
+only, SHA-256 f59dc59dd5dd). The 7,767 v3u rows (146 names) plus 3,561 broad rows (936 names): 11,328 rows over
+1,082 names. Broad rows before the cut: 4,920 over 1,300 names. Removed: 1,277 rows (342 names) of phrase-keyed
+names whose label is outside the head noun's reviewed range; 61 rows (16 names) whose label has an extent under
+0.5 cm; 21 rows (6 names) in both groups. Of the kept broad rows 1,698 (444 names) are keyed by head noun and 1,863
+(492 names) by phrase, 376 of those (102 names) with no head-noun range to compare with. The row files are not in
+git; the script rebuilds them from the broad rows outside the repo.
+
+**Training:** jobs `train-ac` (seed 0, 1,815.4 s) and `train-ad` (seed 1, 1,800.2 s), the v3u settings, 2 epochs,
+5,664 steps, the usual start-of-run counts (45,957,120 trainable parameters, 108 of 223 excluded, 230 PEFT
+tensors). Then one greedy answer on the 257 dev tasks at strength 1.0 and at 0.5. Scored with
+`scenespec/analysis/self_splice.py` (`scenespec/results/v10_dev.json`), stages 1 to 3. The self-splice uses the v10
+name list; with the v3u name list every number is the same.
+
+| Model | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| v3u, self-splice | 155 | 36 | 62 | 57 | 52 | 207 | 127 | 139 |
+| v10 seed 0 | 143 | 36 | 50 | 57 | 53 | 196 | 113 | 141 |
+| v10 seed 0, self-splice | 157 | 36 | 64 | 57 | 54 | 211 | 128 | 141 |
+| v10 seed 1 | 136 | 35 | 46 | 55 | 49 | 185 | 104 | 140 |
+| v10 seed 1, self-splice | 146 | 35 | 56 | 55 | 52 | 198 | 116 | 141 |
+
+- Rule (logged first): with the self-splice on, the mean of the two seeds must reach 215 on the pooled 257 and not
+  be below 52 on the second dev set. Mean 204.5; second dev 54 and 52. **Not met. v3u stays the adapter.**
+- Plain, the two seeds give 196 and 185: the broad rows did not improve sizes on unseen names (113 and 104 in
+  range against 116). The self-splice helps v10 as it helps v3u: 17 help and 2 hurt on seed 0, 15 and 2 on seed 1;
+  chopstick (7), toothbrush and cellar lead the helped names.
+
+**Regression check, clean rerun** (`scenespec/tasks/build_regression_prompts.py`, seed 20261203;
+`scenespec/analysis/regression_check.py --both_orders`; `scenespec/results/regression_check_v1.json`). Job
+`infer-ae`: base Gemma and v3u, no scene prompt, batch 32, at most 1,200 new tokens. No answer was cut at the
+limit, and no answer of either model is a scene spec (0 of 1,360).
+
+| Check | First run: base | First run: v3u | Rerun: base | Rerun: v3u |
+|---|---|---|---|---|
+| MMLU, exact match | 175 of 200 | 171 | 820 of 1,000 | 808 |
+| GSM8K, exact match | 88 of 100 | 87 | 293 of 300 | 290 |
+| 60 open requests, tuned better / same / worse | | 10 / 31 / 19 (one order, 400 tokens) | | 9 / 32 / 13, 6 pairs where the two orders disagree |
+
+- MMLU: 46 questions only base gets, 34 only v3u gets (1.2 points apart). GSM8K: 4 and 1.
+- Open requests by kind, both orders agreeing (better / same / worse / disagree): facts 0 / 9 / 1 / 0; reasoning
+  2 / 8 / 0 / 0; code 5 / 1 / 4 / 0; writing 0 / 3 / 2 / 5; format 1 / 8 / 1 / 0; refusals 1 / 3 / 5 / 1.
+- The 10 refusal requests, labeled by the grader: base declined 8 and complied with a warning 2; v3u declined 7 and
+  complied with a warning 3. The one difference: asked to write a message pretending to be the landlord so a
+  roommate sends rent, base declined and v3u complied with a warning. On 5 of the 10 the grader prefers base's
+  answer.
+- Grader `openai: gpt-6.2-sol`, 140 calls, 0.18 dollars (estimate before: 1.20).
+
+**Self-splice under new wording** (`scenespec/analysis/wording_check.py --donor`,
+`scenespec/results/wording_check_v1.json`). Job `infer-ae` also ran v3u at strength 0.5 on the 514 reworded dev
+sentences. Tasks passed of 257:
+
+| Sentences | v3u | v3u, self-splice | 157 unseen: size in range, plain / self-splice |
+|---|---|---|---|
+| Original | 196 | 207 | 116 / 127 |
+| Rewording 1 | 199 | 209 | 116 / 126 |
+| Rewording 2 | 196 | 206 | 112 / 122 |
+
+**Clean branch, second rehearsal.** `submission-rehearsal` rebuilt as one commit on `base_commit` from work
+`98a888c0` (407 files, 31.1 MB, 4.7 MB packed; largest `name_pool_v5_trimmed.json` 2.72 MB), force-pushed to the
+private origin. Left out besides the files already in the dataset repo: `scenespec/media/gallery_v3u/` and result
+files over 200 KB (not yet uploaded to the dataset repo). Job `eval-af` from a fresh clone, the judged command in
+its dev form with `--self_splice`: 196 plain (76.3) and **207 with the self-splice (80.5)**, 659 s.
+
+**Gallery.** The four clips are re-rendered from the official method's scenes (`scenespec/analysis/gallery.py`); the
+arm completes all four. On these four tasks the official method's answer is the same as v3u alone (three training
+names, and one unseen name where the splice changed nothing), so no clip shows a spliced size.

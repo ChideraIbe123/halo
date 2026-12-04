@@ -35,6 +35,42 @@
   "dollars_per_scene": 0.0411,
   "cost_basis": "10.55 dollars by token count for 257 tasks"
  },
+ "grok-4.7, plain prompt": {
+  "passed": 172,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 144,
+  "dollars_per_scene": 0.0234,
+  "cost_basis": "6.01 dollars by token count for 257 tasks, reasoning tokens billed as output"
+ },
+ "grok-4.7, few-shot v0": {
+  "passed": 205,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 144,
+  "dollars_per_scene": 0.0122,
+  "cost_basis": "3.14 dollars by token count for 257 tasks"
+ },
+ "grok-4.7, few-shot v1": {
+  "passed": 210,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 142,
+  "dollars_per_scene": 0.0126,
+  "cost_basis": "3.23 dollars by token count for 257 tasks"
+ },
+ "Ours: v3u with the donor vote, live run": {
+  "passed": 215,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 135,
+  "dollars_per_scene": 0.012,
+  "cost_basis": "2,228 s at 5 dollars an hour for 257 tasks (job eval-ai)"
+ },
  "Ours: v3u adapter alone": {
   "passed": 196,
   "of": 257,

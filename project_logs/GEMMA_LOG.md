@@ -1992,3 +1992,39 @@ The Hugging Face cap left room for the IFEval and tool-use half on one seed only
 - **The v11 rule is not decided:** MMLU and GSM8K on seed 0 and all four checks on seed 1 are not run. They cost
   about 3.30 dollars (seed 0: 1,360 prompts, about 1.10; seed 1: 1,760 prompts, about 2.20) and wait for a cap.
   v3u stays the adapter until then. Adapters are in the private bucket (`adapters/run-aj`, `adapters/run-ak`).
+
+## 2026-12-04, afternoon. Leaderboard with the xAI rows; donor vote with v11
+
+**Leaderboard on the 257 dev tasks** (`scenespec/results/leaderboard_dev_v0.json`; stages 1 to 3). xAI:
+`grok-4.7`, the strongest model listed for the key, default reasoning effort, model-default sampling, the same
+prompts as the astra rows (`scenespec/teacher/frontier.py --url https://api.x.ai/v1/chat/completions`). The block
+names the `fewshot_v0` examples and the astra row used `fewshot_v1`, so both were run. xAI reports reasoning tokens
+outside the completion count and bills them as output; the cost counts them.
+
+| Model | Passed of 257 | 157 unseen: object size in range | Dollars per scene |
+|---|---|---|---|
+| Gemma 4 26B, plain prompt | 75 | 129 | 0.0021 |
+| Gemma 4 26B, few-shot v0 | 152 | 132 | not timed alone |
+| gpt-6.2-astra xhigh, plain prompt | 154 | 125 | 0.0120 |
+| gpt-6.2-astra xhigh, few-shot v1 | 192 | 143 | 0.0411 |
+| grok-4.7, plain prompt | 172 | 144 | 0.0234 |
+| grok-4.7, few-shot v0 | 205 | 144 | 0.0122 |
+| grok-4.7, few-shot v1 | 210 | 142 | 0.0126 |
+| Ours: v3u adapter alone | 196 | 116 | 0.0021 |
+| Ours: v3u with the self-splice (official entry) | 207 | 127 | 0.0035 |
+| Ours: three-way size vote (extra, closed as a candidate) | 214 | 135 | not timed alone |
+| Ours: v3u with the donor vote, live run | 215 | 135 | 0.0120 |
+
+- xAI spend by token count: plain 6.01 dollars (921,195 reasoning tokens), few-shot v0 3.14, few-shot v1 3.23;
+  12.38 in all. No empty answer, no failed call.
+- **`grok-4.7` with the few-shot v1 prompt passes 210, above the self-splice (207) and below the donor vote (215).**
+
+**Donor vote with v11 in place of v3u** (saved answers, CPU, report only; `scenespec/results/donor_vote_v11_seed0.json`,
+`_seed1.json`). The strength 0.5 donor and the chain step are the v11 seed's own; the three base-model donors are
+the saved ones.
+
+| Adapter | Alone | Self-splice | Donor vote (four donors) | Dev unseen object | Second dev | Four donors plus full strength |
+|---|---|---|---|---|---|---|
+| v3u | 196 | 207 | 215 | 70 | 52 | 219 |
+| v11 seed 0 | 194 | 204 | 213 | 69 | 53 | 216 |
+| v11 seed 1 | 199 | 207 | 215 | 70 | 54 | 218 |

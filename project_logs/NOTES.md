@@ -703,3 +703,21 @@ Open points for the participant before the go:
   word. Both models also passed a few adult or hygiene items (dildo, vibrator, douche, tampon, nipple).
 - Spend of the afternoon block: Hugging Face 3.12 dollars (the day 19.57 of the 20.50 cap), OpenAI 18.87 of 30,
   xAI 28.57 of 40 (leaderboard 12.38, held-out 16.19), Modal 0, Firecrawl 0.
+
+## 2026-12-04, evening. Held-out v2 after the participant's hand review (nothing scored)
+
+`scenespec/tasks/apply_heldout_v2_review.py`, rules in DECISIONS.md. 60 names dropped by the review; 140 kept; 32
+with the participant's own ranges, 108 with the lower low end and higher high end of the OpenAI and xAI ranges (no
+kept name is without an xAI range once the overrides are in). The supported test on the final ranges dropped no
+name. After the drops set A had 72 names and set B 68; `shortcake` and `awl` moved from A to B (seed 20261204).
+Final: set A 70 names and 210 tasks, set B 70 names and 210 tasks. Reference file for the scorer:
+`scenespec/data/sizes_heldout_v2.json` (targets copied from the dev reference file). Known limits: the set leans
+toward small food items; the references come from two labs plus the participant's hand review.
+
+Names by the midpoint of the reference range of the longest side (`scenespec/results/heldout_v2_longest_side.json`):
+
+| | Names | Median, cm | Under 5 cm | 5 to 10 cm | 10 to 20 cm | 20 cm and over |
+|---|---|---|---|---|---|---|
+| Set A | 70 | 7.3 | 20 | 27 | 18 | 5 |
+| Set B | 70 | 8.0 | 22 | 23 | 17 | 8 |
+| Dev unseen names | 26 | 11.1 | 2 | 9 | 14 | 1 |

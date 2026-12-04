@@ -1193,3 +1193,50 @@ Everything here is logged before any score or answer it governs exists, except w
   this morning is missed (seed 1, GSM8K). The second rule passes. v11 seed 0 is the adapter;** the manifest is not
   touched yet. On the pooled 257 it scores 194 alone, 204 with the self-splice and 213 with the donor vote, against
   196, 207 and 215 for v3u. The miss goes into limitations with the numbers.
+
+## 2026-12-04, evening. Decisions, the hand review of held-out v2, set A rule restated, Modal
+
+Written before any set A answer exists and before any Modal job of this block.
+
+- **v11 seed 0 is the adapter, by the second rule.** Recorded cost on the 257 dev tasks: 204 with the self-splice
+  and 213 with the donor vote (v3u: 207 and 215).
+- **The xAI rows stand as recorded.** `grok-4.7` with few-shot v1 at 210 of 257 is the frontier row to beat.
+- **The contact sheet v0 is not approved** for the comparison page. A sheet v1 is made (textures, a third mesh
+  source, closer camera); the comparison page stays as it is until a sheet is approved.
+- **Held-out v2: the participant reviewed all 200 names of `heldout_v2_review.csv` by hand.** The references are
+  approved once the following is applied exactly (`scenespec/tasks/apply_heldout_v2_review.py`):
+  1. 60 names are dropped, in five reason groups (adult or hygiene item, 6; the word in the sentence points to a
+     different thing or to nothing clear, 27; vague word with no typical size, 18; too small, too thin or usually
+     a pile, 8; explosive, 1). The lists are in the script.
+  2. **Range rule, the participant's hand review decision; it replaces the earlier line that the xAI range cannot
+     change a range.** For each extent the final range runs from the lower of the two low ends to the higher of
+     the two high ends of the OpenAI and xAI ranges.
+  3. 32 names then get the participant's own ranges (in the script, smallest, middle, largest in cm).
+  4. The scorer's supported test runs again on the final ranges; a name no longer supported is dropped and listed.
+  5. After the drops set A has 72 names and set B 68. Two names move from set A to set B, picked at random with
+     seed 20261204, so each set has 70 names and 210 tasks. If step 4 drops a name the sets are balanced again
+     the same way.
+  6. Sentences stay as they are. The commit that holds the rebuilt task files is the freeze of set A and set B.
+- Claude's readings, fixed before the script ran: a name with no agreeing xAI range keeps its OpenAI range unless
+  it has an override; "picked at random with seed 20261204" is `random.Random(20261204).sample(sorted(names of
+  the larger set), k)`; "supported" is the same function the v2 builder used (`build_heldout_v2.supported`), and
+  every task is also put through `geometry.unsupported_reason`; if balancing needs an odd move, the extra name of
+  the larger set (picked the same way) goes to neither set.
+- **Known limits of held-out v2:** the set leans toward small food items, and the references come from two labs
+  plus the participant's hand review, so those labs' rows on it are flattered.
+- **Set A rule, restated.** The donor vote becomes official only if it beats the self-splice on set A by 2 percent
+  of the tasks or more, rounded up: with 210 tasks, by 5 or more. Otherwise the self-splice is official. One try.
+  No change to prompts, donors or thresholds after set A is seen. The adapter is v11 seed 0; "names not in the
+  training list" uses the v11 training names. v11 seed 1 on set A is report only. If an error is found in how the
+  review was applied, it is fixed, logged and rescored from saved answers; the GPU job is not rerun and no
+  reference changes for another reason. Set B, the fresh set and the test set stay unscored and no model answers
+  a set B task.
+- **Frontier rows on set A** (astra plain and few-shot v1, grok plain and few-shot v1, the dev prompts) are marked
+  as flattered by the references.
+- **Modal.** GPU jobs run on Modal from now on. The participant read the balance at 202.23 dollars; the spend
+  limit is 0 and stays 0; no job may go past the credit; the balance is checked before each job. Before set A, a
+  parity check: the eval command with the self-splice on the 257 dev tasks with v11 seed 0, expected 204. If the
+  count differs, work stops and the changed tasks are reported before any set A job. Hugging Face: 0 new spend
+  (the 31.71 dollars are the reserve for December 10); if Modal fails, Hugging Face under a cap of 6 dollars, and
+  the participant is told.
+- Caps for this block: Modal 25 dollars, OpenAI 15 dollars, xAI 10 dollars.

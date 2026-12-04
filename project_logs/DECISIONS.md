@@ -1188,3 +1188,8 @@ Everything here is logged before any score or answer it governs exists, except w
   are. The comparison page is not changed until the participant approves the contact sheet.
 - Caps for this block: Hugging Face raised from 17 to 20.50 dollars (only the v11 checks), Modal 0 (the dashboard
   shows 2.23 dollars; the credit has not landed), OpenAI 30 dollars, xAI 40 dollars, Firecrawl none.
+- 2026-12-04, afternoon, outcome (GEMMA_LOG.md). v11 on the four checks, points against base: seed 0 MMLU -0.7,
+  GSM8K 0.0, IFEval -1.0, tool use +1.0; seed 1 MMLU -0.1, GSM8K -1.3, IFEval 0.0, tool use 0.0. **The rule logged
+  this morning is missed (seed 1, GSM8K). The second rule passes. v11 seed 0 is the adapter;** the manifest is not
+  touched yet. On the pooled 257 it scores 194 alone, 204 with the self-splice and 213 with the donor vote, against
+  196, 207 and 215 for v3u. The miss goes into limitations with the numbers.

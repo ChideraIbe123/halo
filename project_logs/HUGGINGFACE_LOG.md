@@ -344,3 +344,13 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
   `scenespec/media/mesh_sheet_v0.png`.
 - Checked before and after: `private: true`, 401 without a token. The repo holds 248 files.
 - `scenespec/large_files.json` lists 247 files. One fetch tested against the original bytes. No compute cost.
+
+### 2026-12-04, 13:56 to 14:21 CST. `infer-am`, `infer-an` (one h200 each)
+
+- Started by: Claude Code, on the participant's afternoon block (cap raised to 20.50 dollars; only these jobs).
+- `infer-am`, job `6b131af85f905d980056e443`: v11 seed 0 on MMLU 1,000 and GSM8K 300 (715 s). Estimate before:
+  1.00 dollar, timeout 17 minutes. Running about 800 s. Estimate: 1.11 dollars.
+- `infer-an`, job `6b131afc5f905d980056e44c`: v11 seed 1 on the 400 check prompts (657 s) and on MMLU and GSM8K
+  (707 s). Estimate before: 2.10 dollars, timeout 30 minutes. Running about 1,450 s. Estimate: 2.01 dollars.
+- Cost: not read. Estimate for the two: 3.12 dollars. This day's eight jobs: about 19.57 dollars of the 20.50 cap.
+- Running total: all forty-seven jobs so far, about 103.7 dollars by my estimate. The billing page is the truth.

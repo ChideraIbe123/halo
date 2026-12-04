@@ -78,7 +78,10 @@ def tool_correct(row, raw):
 
 def ifeval_followed(row, text):
     """[followed] per instruction of an IFEval row, strict."""
-    import instructions_registry      # noqa: PLC0415 - the IFEval checker files of lm_eval, on the path given by IFEVAL_CHECKERS
+    import instructions_registry      # noqa: PLC0415 - the IFEval checker files of lm_eval, in a folder on PYTHONPATH
+    import langdetect      # noqa: PLC0415
+
+    langdetect.DetectorFactory.seed = 0          # the language checker samples; without a seed a borderline answer can flip between runs
 
     out = []
     for name, kwargs in zip(row["instruction_id_list"], row["kwargs"]):

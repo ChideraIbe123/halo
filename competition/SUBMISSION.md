@@ -21,7 +21,9 @@ Gemma 4 reads a robot task label from DROID and writes a strict JSON scene spec:
 real-life sizes and positions. A fixed compiler builds a MuJoCo scene from the spec, and a staged checker verifies
 it. We fine-tune Gemma with Halo SFT and attention LoRA on answers that pass every checker stage, and compare it
 with base Gemma, a few-shot prompt, a lookup table and the teacher model. Nothing in `halo/` is changed; the
-project code is under `scenespec/`. The judged model is one LoRA adapter. The draft of the full writeup, with dev
+project code is under `scenespec/`. The judged entry is one LoRA adapter run with the self-splice: the scene comes
+from the adapter at full strength and the object size from the same adapter at LoRA strength 0.5, only for object
+names that are not in the training list, with no other model. With no adapter it does nothing. The draft of the full writeup, with dev
 numbers only, is `competition/WRITEUP_DRAFT.md`.
 
 ## Result
@@ -33,19 +35,24 @@ Draft, `final_review: false`. The headline is the frozen test set, which has not
 and `result.value` are empty. Metric: percent of tasks whose single greedy answer passes checker stages 1 to 3.
 Conditions: one H200, bf16, thinking off, batch 8, seed 0; greedy decoding does not depend on the seed.
 
-- Dev, both dev sets pooled, 257 tasks, tuned adapter alone: 29.2 for base Gemma, 76.3 with the adapter.
-- Dev, 257 tasks, extra system result, not the judged model: 83.7 with a size vote around the adapter (`--vote`).
+- Dev, both dev sets pooled, 257 tasks, the official entry (adapter with `--self_splice`): 29.2 for base Gemma, 80.5.
+- Dev, 257 tasks, the same adapter alone: 76.3.
+- Dev, 257 tasks, extra system result, not the judged entry: 83.7 with a three-way size vote (`--vote`).
+
+Two caveats: 11 of the 16 tasks the self-splice helps are two object names, cellar and toothbrush, and on the
+second dev set its lead over the adapter alone is one task.
 
 ## How to reproduce
 
 ```bash
 python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json \
-    --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main
+    --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
 
-One GPU, measured on H200, about 7 minutes. Without `--adapter` the same command scores base Gemma. The command
+One GPU, measured on H200, about 13 minutes. It prints the score of the adapter alone first and the self-splice
+score last; the last line is the judged score. Without `--adapter` the same command scores base Gemma. The command
 cannot run at `base_commit`, where `scenespec/` does not exist.
 
 ## What it builds on

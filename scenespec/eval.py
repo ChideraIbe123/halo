@@ -173,7 +173,7 @@ def main():
     ap.add_argument("--answers", help="score these saved answers ({'outputs': {id: {'greedy': text}}}) instead of running a model")
     ap.add_argument("--out", help="also write every task's result here")
     ap.add_argument("--two_pass", action="store_true", help="first ask the base model how big the object is, then answer with that hint in the prompt (for a model trained that way)")
-    ap.add_argument("--self_splice", action="store_true", help="after the plain score, also score the self-splice (scenespec/vote.py): the adapter's own object size at reduced strength in its full-strength scene; needs --adapter")
+    ap.add_argument("--self_splice", action="store_true", help="after the plain score, also score the self-splice (scenespec/vote.py): the adapter's own object size at reduced strength in its full-strength scene; without --adapter it does nothing and the plain score stands")
     ap.add_argument("--self_splice_strength", type=float, default=0.5)
     ap.add_argument("--vote", action="store_true", help="after the plain score, also score the size vote (scenespec/vote.py): an extra system result; needs --adapter")
     ap.add_argument("--vote_adapter", default="", help=f"the vote's second adapter, a local folder; default: the '{AUX_FOLDER}' subfolder of --adapter")
@@ -226,14 +226,14 @@ def main():
                               model="saved answers: " + args.answers if args.answers else args.model, adapter=args.adapter or None, data=args.data, tasks=len(tasks), scored=summary["scored"],
                               unsupported=sum(summary["unsupported"].values()), by_group={g: r for g, r in rates.items()}, **extra, seconds=dict(seconds, total=round(time.time() - began, 1)))), flush=True)
 
+    if args.self_splice and not (args.adapter or args.answers):          # said first, so the plain line stays the last line printed
+        print(json.dumps(dict(system="self-splice", skipped="the self-splice wraps an adapter; none was given, so the plain score stands")), flush=True)
     score_and_print(answers, "plain", {})
     if args.self_splice and (args.adapter or args.answers):
         clock = time.time()
         spliced, steps = self_spliced_answers(tasks, answers, names, sim)
         seconds["self_splice_check"] = round(time.time() - clock, 1)
         score_and_print(spliced, "self-splice", dict(self_splice_steps=steps, self_splice_outputs=spliced) if args.out else dict(self_splice_steps=steps))
-    elif args.self_splice:
-        print(json.dumps(dict(system="self-splice", skipped="the self-splice wraps an adapter; none was given, so the plain score stands")), flush=True)
     if args.vote and (args.adapter or args.answers):
         clock = time.time()
         voted, steps = voted_answers(tasks, answers, names, sim)

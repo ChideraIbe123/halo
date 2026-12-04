@@ -54,11 +54,11 @@ base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main"       # ONE command that reproduces your result
+  command: "python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 7     # how long the command takes on that hardware
+  minutes: 13    # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -80,8 +80,9 @@ result:
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "dev, both dev sets pooled, 257 tasks: tuned adapter alone", baseline: 29.2, value: 76.3}
-    - {label: "dev, 257 tasks, EXTRA SYSTEM RESULT, not the judged model: size vote around the adapter (--vote)", baseline: 29.2, value: 83.7}
+    - {label: "dev, both dev sets pooled, 257 tasks: the official entry, the adapter with the self-splice (--self_splice)", baseline: 29.2, value: 80.5}
+    - {label: "dev, 257 tasks: the same adapter alone, no self-splice (first line the command prints)", baseline: 29.2, value: 76.3}
+    - {label: "dev, 257 tasks, EXTRA SYSTEM RESULT, not the judged entry: three-way size vote around the adapter (--vote)", baseline: 29.2, value: 83.7}
   # template example: - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
@@ -112,7 +113,7 @@ finetune:
   dataset: "https://huggingface.co/datasets/Chidera123/scenespec-sft-v3u"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "scenespec/build_training_set_v3.py"      # path of the code that generated it
   generated_with: ["openai: gpt-6.2-sol", "modal: google/gemma-4-26B-A4B-it", "modal: google/gemma-4-26B-A4B-it with our own LoRA adapters v1 and v2", "huggingface: google/gemma-4-26B-A4B-it"]    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "scenespec/data/test_v0.jsonl"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -171,7 +172,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["project_logs/", "scenespec/results/"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-fable-5-2"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "The judged model is one adapter, at the root of the checkpoint repo; base Gemma is scored by the same eval command without --adapter. Extra system result, not the judged model: with --vote the eval command prints the plain score first and then the score of a size vote (scenespec/vote.py) that wraps the adapter, uses a second adapter from the aux folder of the same repo and the base model with a few-shot prompt, and reads no size reference. The second adapter was trained on base Gemma answers generated on Hugging Face Jobs. Training ran through whitehalo from scenespec/train_plain.py with an inline config; the recipe file holds the same keys. Stage 3 needs MuJoCo, which the eval command fetches as hash-pinned files into a temporary folder, first from our HuggingFace mirror and then from PyPI and GitHub; if that fails the command stops with an error and scores nothing. The command cannot run at base_commit, where scenespec/ does not exist. The files under scenespec/sim/ are the participant's own earlier simulator code (rl-gym), copied in one commit marked as pre-existing."           # free form: anything else the judges should know
+notes: "The judged entry is one adapter, at the root of the checkpoint repo, run with the self-splice (--self_splice, scenespec/vote.py). The self-splice uses that one adapter at two strengths: the scene comes from the adapter at full strength and the object size from the same adapter at LoRA strength 0.5, put in rank for rank. It is applied only to object names that are not in the training list (scenespec/data/train_names_v3u.json), uses no other model and reads no size reference. A spliced scene is kept only if it passes a reference-free check; otherwise the strength 0.5 answer as written is tried, and otherwise the full-strength answer stands. The command prints the score of the adapter alone first and the self-splice score last; the last line is the judged score. Base Gemma is scored by the same command without --adapter: with no adapter the self-splice does nothing and the plain score is the only score printed. The self-splice was adopted by a rule logged before it was scored (project_logs/DECISIONS.md). Two caveats on the dev numbers: 11 of the 16 tasks it helps are two object names, cellar and toothbrush, and on the second dev set its lead over the adapter alone is one task. Extra system result, not the judged entry: with --vote the eval command prints the plain score first and then the score of a size vote (scenespec/vote.py) that wraps the adapter, uses a second adapter from the aux folder of the same repo and the base model with a few-shot prompt, and reads no size reference. The second adapter was trained on base Gemma answers generated on Hugging Face Jobs. Training ran through whitehalo from scenespec/train_plain.py with an inline config; the recipe file holds the same keys. Stage 3 needs MuJoCo, which the eval command fetches as hash-pinned files into a temporary folder, first from our HuggingFace mirror and then from PyPI and GitHub; if that fails the command stops with an error and scores nothing. The command cannot run at base_commit, where scenespec/ does not exist. The files under scenespec/sim/ are the participant's own earlier simulator code (rl-gym), copied in one commit marked as pre-existing."           # free form: anything else the judges should know
 limitations: "Every object is a box. The size ranges the checker uses are reviewed estimates, not measurements. On object names seen in training a lookup table does as well as the tuned model. Two runs of one recipe with different seeds differ by up to 11 of 182 dev tasks, so differences between our tuned versions are inside chance."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

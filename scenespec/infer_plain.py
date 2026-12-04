@@ -115,6 +115,8 @@ def main():
             decode = lambda ids: tokenizer.decode(ids[width:], skip_special_tokens=True).strip()      # noqa: E731
             for k, (row, ids) in enumerate(zip(rows[first: first + args.batch_size], greedy)):
                 outputs[row["id"]] = dict(greedy=decode(ids), sampled=[decode(r) for r in sampled[k * args.samples: (k + 1) * args.samples]])
+                if args.prompts:          # lets a report count answers cut at the token limit
+                    outputs[row["id"]]["new_tokens"] = int((ids[width:] != tokenizer.pad_token_id).sum())
                 if args.thinking:
                     raw = tokenizer.decode(ids[width:], skip_special_tokens=False)
                     outputs[row["id"]].update(greedy=answer_after_thinking(raw), raw=raw, new_tokens=int((ids[width:] != tokenizer.pad_token_id).sum()))

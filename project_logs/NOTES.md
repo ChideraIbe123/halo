@@ -535,3 +535,11 @@ Open points for the participant before the go:
 - Jobs 1 and 2 need the clean branch to hold the final code; the checkpoint repo stays private until submission
   day, so the jobs pass the token. The judges' run has no token, so the repos must be public by then.
 - The frontier few-shot run on the test set is the most expensive single item (12.30 dollars). It can be dropped.
+
+## 2026-12-04: comparison page and video (local only)
+
+- `scenespec/analysis/compare.py` builds `scenespec/media/compare_v0/` (git-ignored): `index.html` and `comparison.mp4`. Plain Gemma (`hf/o_base.json`) beside the official method (self-splice on v3u). CPU only, saved dev answers, nothing published.
+- `scenespec/analysis/look.py` holds the cosmetic look: colours from colour words, brighter headlight, closer camera, sentence on each frame. It changes only render attributes on the model `build_scene` returns. Compiler and checker are untouched.
+- Rescored on the 257 dev tasks: 75 and 207. Failed tasks by reason (plain, ours): not a valid scene 12, 3; object size 43, 29; target size 82, 10; does not fit 91, 9; starts in or on the target 25, 1; wrong kind of target 4, 0; simulator 0, 0.
+- 12 rule tasks: SHA-256 of "compare_v0:<task id>", first 4 per bucket; plain passes 2, ours 11. Four hand-picked tasks are labelled as such; the video uses three of them.
+- Folder size 12.5 MB, video 30.8 s. Test set and fresh set not read or scored.

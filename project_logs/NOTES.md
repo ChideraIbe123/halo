@@ -753,3 +753,24 @@ Names by the midpoint of the reference range of the longest side (`scenespec/res
 - Files outside git, uploaded to the private dataset repo (commit c4aa2593): `scenespec/media/meshes_v1/` (69 files,
   33 MB) and the sheet; listed in `scenespec/large_files.json`; `.gitignore` has both paths.
 - Cost: 0. No GPU, no paid call.
+
+## 2026-12-04, evening. Modal parity check: 203 against 204; set A not started
+
+- The eval command with the self-splice, v11 seed 0, 257 dev tasks, on Modal: alone 194, self-splice 203. The
+  expected 204 came from saved answers made by `scenespec.infer_plain` on Hugging Face.
+- One task changed: `dev2_v0_toothpaste_00` (pass with the saved answers, fail in the Modal run). Its full-strength
+  answer is the same; its strength 0.5 answer differs (object 6 x 3.5 x 18 cm against 3.5 x 3.5 x 18 cm), and the
+  spliced scene takes that size. 9 final answers differ in all; only this one changes pass or fail.
+- Cause, measured with a second job: the same script on Modal gives the same strength 0.5 answers as on Hugging
+  Face for all 257 tasks, and 204. So the platform is not the cause of the missing task. The eval command runs
+  the strength 0.5 pass on the 157 unseen-name tasks only, in batches of 8; the saved answers were made over all
+  257 tasks in batches of 8. A task then sits in a batch with other tasks and other padding, and 15 of 157
+  strength 0.5 answers come out different. The same thing is in the saved files for v3u, both made on Hugging
+  Face: the live eval command and the script differ on 13 of 157 strength 0.5 answers (0 at full strength); there
+  the count stayed 207 by chance.
+- One platform difference exists: at full strength 1 of 257 answers differs between Modal and Hugging Face
+  (`dev2_v0_zucchini_04`); pass or fail is unchanged (194 on both).
+- So the eval command's own number for v11 seed 0 with the self-splice is 203 on Modal. The 204 and the 213
+  recorded earlier are from saved answers and have not been produced by the eval command itself.
+- Not done, waiting for the participant: the set A job, the seed 1 run, the frontier rows on set A, the rule, the
+  move of the entry to v11 seed 0, the clean-branch rerun, and the new December 10 estimates.

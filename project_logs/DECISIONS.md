@@ -1240,3 +1240,9 @@ Written before any set A answer exists and before any Modal job of this block.
   (the 31.71 dollars are the reserve for December 10); if Modal fails, Hugging Face under a cap of 6 dollars, and
   the participant is told.
 - Caps for this block: Modal 25 dollars, OpenAI 15 dollars, xAI 10 dollars.
+- 2026-12-04, evening, outcome. Held-out v2 after the hand review is frozen at commit `e175b82a`: set A 70 names
+  and 210 tasks, set B the same; the supported test dropped no name; `shortcake` and `awl` moved from A to B.
+  The training-name list used for v11 is `train_names_v3u.json` (v11 adds no object name).
+- 2026-12-04, evening, outcome. **The parity check gave 203 against the expected 204, so no set A job was started
+  and no set A answer exists** (not from Gemma, not from the frontier models). The changed task and the measured
+  cause are in NOTES.md. The participant decides how to go on.

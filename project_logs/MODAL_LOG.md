@@ -332,3 +332,22 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
 - Cost: not read. Estimate: about 1.48 dollars. Estimated balance about 1.95 dollars.
 - Result: `scenespec/results/gemma_sft_v3_dev_v0_plus_dev2_samples5_outputs.json`. Filter, picks and scoring ran
   on the Mac.
+
+### 2026-12-04, evening: first jobs on the 200 dollar credit (app `gpu-job`, `scenespec/cloud/modal_job.py`)
+
+- Balance read by the participant: 202.23 dollars; spend limit 0. `modal billing summary` before the first job:
+  27.77 dollars of ephemeral apps this month (230 minus 27.77 is 202.23). Cap for the block: 25 dollars.
+- Adapters `run-aj` (v11 seed 0) and `run-ak` (v11 seed 1) copied from the private Hugging Face bucket to the
+  volume (`/adapters/`), 88 MB each. Base model from the volume's cache, revision 4d7ae498, Hub switched off.
+  Stock Halo image `hopper-1.3.0`, same as the Hugging Face jobs. The staged checkout holds no test, fresh or
+  held-out file.
+- Job 1, `m_parity`, one H200: the eval command with `--self_splice` on the 257 dev tasks, v11 seed 0, seed 0,
+  batch 8. Estimate before: 1.00 dollar. 573.5 s in the function (load 50.2, answers 302.5, reduced-strength pass
+  168.4, scoring and check about 38). Billing after: 28.88, so 1.11 dollars.
+  Result: adapter alone 194, **self-splice 203 of 257; expected 204.** Work on set A stopped as the rule says.
+- Job 2, `m_same`, one H200, diagnostic: the script that made the saved answers (`scenespec.infer_plain`, all 257
+  tasks, strengths 1 and 0.5, batch 8). Estimate before: 1.15 dollars. 515.7 s. Billing after: 29.60, so 0.72
+  dollars (the summary may lag).
+  Result: at strength 0.5 all 257 answers are identical to the Hugging Face ones; at full strength 256 are, and
+  one differs (`dev2_v0_zucchini_04`). Scored: alone 194, self-splice 204, on both platforms.
+- Spend so far in this block: 1.83 dollars by the billing summary. Balance by the same reading: about 200.40.

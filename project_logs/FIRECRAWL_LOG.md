@@ -262,3 +262,18 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
 - No Firecrawl call was made. The page reader needs the OpenAI key, which is rejected (401 token_invalidated).
   Balance read: 3,426 credits. Plan when the key works: evidence only for names kept by the agreement rule,
   `--max_credits 1400` (the fresh set cost about 8.4 credits per name).
+
+### 2026-12-04. Held-out set v1 evidence
+
+- Started by Claude Code within the participant's cap for this block (2,000 credits; 1,400 set for this part).
+- `scenespec.sizes.fresh_refs` on the names kept by the agreement rule: one search per name (2 credits), then up
+  to ten scrapes. Pilot on 10 names: 108 credits (10.8 a name), so all 187 would need about 2,020. Run for as many
+  names as fit, in a seeded random order: 154 names searched, 1,031 pages scraped, 33 names not searched.
+- Credits: 3,426 before, 2,003 after, 1,423 used. That is 23 over the 1,400 set for this part: the script counts
+  one credit per scrape as a guess, and five processes ran side by side with split caps.
+- Problems: the first pilot stopped its page reader early because the dollar cap was set on the budget line that
+  already held the reference calls; rerun on its own line from the cached pages. Firecrawl answered slowly (about
+  1.5 names a minute).
+- Result: 52 names with at least one page stating three sizes, 48 with a partial page only, 54 with none; 341
+  pages were about a different thing. Raw pages and readings are outside the repo
+  (`~/Documents/Halo-Competition/heldout_v1/pages`).

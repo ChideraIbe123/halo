@@ -610,3 +610,26 @@ Open points for the participant before the go:
 - `modal billing summary`: metered cost this month 28.28 dollars, credits used 27.77, billed 0.00. The CLI shows
   no balance, so the 200 dollar credit is not confirmed from here. No Modal job is started until the participant
   reads the credit on the dashboard. This block's GPU work runs on Hugging Face Jobs.
+
+## 2026-12-04. Held-out set v1 built (nothing scored; waits for the participant's review)
+
+- References (`scenespec/sizes/heldout_refs_v1.py`): `gpt-6.2-astra` at xhigh, five separate calls per name, 1,000
+  calls, 12.35 dollars (pilot of 10 names: 0.62). 187 of the 200 drawn names are kept by the agreement rule, 171
+  with all five estimates agreeing. Dropped: beater, cam, connection, doubler, drug, finder, interface, lens,
+  microfilm, resonator, shiv, torpedo, whizbang. No Gemma answer was used.
+- Targets and tasks (`scenespec/tasks/build_heldout_v1.py`): 187 target-pick calls, 1.05 dollars. 748 tasks, four
+  per name (two containers, two surfaces from the training target list, 18 targets used), every sentence read by
+  the parser. 16 tasks do not fit by the proposed range and are flagged, not dropped.
+- Split, seed 20261204: set A 93 names and 372 tasks, set B 93 names and 372 tasks; one name (quarrel) is in
+  neither. Files `scenespec/data/heldout_v1_set_a.jsonl`, `_set_b.jsonl`, `_split.json`.
+- Evidence (`scenespec/sizes/fresh_refs.py`, `scenespec/data/heldout_v1_evidence.json`): 154 of the 187 kept names
+  searched, 33 not searched (credit cap). 52 names have at least one page stating three sizes (12 with three, 11
+  with two, 29 with one), 48 more only a partial page, 54 nothing. 341 of 1,031 scraped pages were about a
+  different thing: the search uses the bare name and rare words hit other senses. Page reader 1.88 dollars.
+- Review file: `scenespec/data/heldout_v1_review.csv`, 200 rows: name, definition, the five ranges and reasons,
+  the proposed range, gripper rule, the four sentences, evidence links, sizes and quotes, empty correction columns.
+- Spend: OpenAI 15.27 dollars, Firecrawl 1,423 credits. No model answered a held-out task; nothing was scored.
+- The references come from the frontier model, so its own score on this set is flattered.
+- Claude's note: many drawn names are rare dictionary words, vague words, electronic parts, fish and fruit
+  varieties, drug brand names, or adult and weapon items. The set does not look like the tabletop objects of the
+  training and dev sets.

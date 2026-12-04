@@ -1,4 +1,4 @@
-"""One answer per task from an OpenAI model at a chosen reasoning effort, for the frontier line on dev. Paid.
+"""One answer per task from an OpenAI model (or an OpenAI-compatible service, with --url and --key_env) at a chosen reasoning effort ("default" sends none), for the frontier line on dev. Paid.
 
 Every answer is cached per (prompt kind, task id), so a rerun asks nothing twice. The run stops before it would
 pass --max_dollars, counting what the cache already cost. Standard library only; the key is read from
@@ -22,10 +22,10 @@ from scenespec.prompt import build_fewshot_messages, build_prompt
 URL = "https://api.openai.com/v1/chat/completions"
 
 
-def ask(key, model, messages, effort, max_tokens):
-    body = json.dumps({"model": model, "messages": messages, "max_completion_tokens": max_tokens, "reasoning_effort": effort}).encode()
+def ask(key, model, messages, effort, max_tokens, url=URL):
+    body = json.dumps({"model": model, "messages": messages, "max_completion_tokens": max_tokens, **({} if effort == "default" else {"reasoning_effort": effort})}).encode()
     for attempt in range(10):
-        request = urllib.request.Request(URL, data=body, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        request = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "python-client"})
         try:
             with urllib.request.urlopen(request, timeout=900) as response:
                 result = json.load(response)
@@ -50,10 +50,13 @@ def main():
     ap.add_argument("--max_tokens", type=int, default=32000)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--estimate_note", default="")
+    ap.add_argument("--url", default=URL, help="chat completions endpoint of an OpenAI-compatible service")
+    ap.add_argument("--key_env", default="OPENAI_API_KEY")
+    ap.add_argument("--service", default="openai")
     args = ap.parse_args()
     if "test_v0" in args.tasks:
         raise SystemExit("the frozen test set is not answered from here")
-    key, kind = os.environ["OPENAI_API_KEY"], "fewshot" if args.fewshot else "plain"
+    key, kind = os.environ[args.key_env], "fewshot" if args.fewshot else "plain"
     tasks = [json.loads(line) for line in Path(args.tasks).read_text().splitlines() if line.strip()]
     tasks = tasks[: args.limit] if args.limit else tasks
     examples = [json.loads(line) for line in Path(args.fewshot).read_text().splitlines() if line.strip()] if args.fewshot else None
@@ -71,16 +74,18 @@ def main():
                 return
         messages = build_fewshot_messages(task["text"], task["contract"], examples) if examples else [{"role": "user", "content": build_prompt(task["text"], task["contract"])}]
         try:
-            text, usage = ask(key, args.model, messages, args.effort, args.max_tokens)
+            text, usage = ask(key, args.model, messages, args.effort, args.max_tokens, args.url)
         except RuntimeError as error:
             with lock:
                 stats["failed"] += 1
             print("failed:", task["id"], str(error)[:200], flush=True)
             return
         cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
-        usd = ((usage["prompt_tokens"] - cached) * args.usd_per_m_input + cached * args.usd_per_m_input / 10 + usage["completion_tokens"] * args.usd_per_m_output) / 1e6
+        reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
+        billed_output = usage["completion_tokens"] + (reasoning if args.service == "xai" else 0)          # xAI reports reasoning tokens outside completion_tokens and bills them as output
+        usd = ((usage["prompt_tokens"] - cached) * args.usd_per_m_input + cached * args.usd_per_m_input / 10 + billed_output * args.usd_per_m_output) / 1e6
         row = dict(kind=kind, id=task["id"], model=args.model, effort=args.effort, text=text, input_tokens=usage["prompt_tokens"], cached_input_tokens=cached, output_tokens=usage["completion_tokens"],
-                   reasoning_tokens=(usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0), usd=round(usd, 5))
+                   reasoning_tokens=reasoning, usd=round(usd, 5))
         with lock:
             spent[0] += usd
             stats["asked"] += 1
@@ -93,7 +98,7 @@ def main():
         list(pool.map(one, tasks))
     mine = [done[(kind, t["id"])] for t in tasks if (kind, t["id"]) in done]
     total = lambda key_: sum(r[key_] for r in mine)      # noqa: E731
-    result = dict(run=f"frontier-{args.model}", service="openai", model=args.model, reasoning_effort=args.effort, prompt=kind, fewshot=args.fewshot, max_tokens=args.max_tokens, sampling="model defaults",
+    result = dict(run=f"frontier-{args.model}", service=args.service, model=args.model, reasoning_effort=args.effort, prompt=kind, fewshot=args.fewshot, max_tokens=args.max_tokens, sampling="model defaults",
                   tasks=len(tasks), answered=len(mine), empty_answers=sum(not r["text"] for r in mine), usd_per_m_input=args.usd_per_m_input, usd_per_m_output=args.usd_per_m_output,
                   input_tokens=total("input_tokens"), cached_input_tokens=total("cached_input_tokens"), output_tokens=total("output_tokens"), reasoning_tokens=total("reasoning_tokens"),
                   dollars=round(total("usd"), 2), dollars_whole_cache=round(spent[0], 2), estimate_before_full_run=args.estimate_note, seconds_this_run=round(time.time() - start, 1), **stats,

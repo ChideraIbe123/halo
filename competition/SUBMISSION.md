@@ -21,9 +21,11 @@ Gemma 4 reads a robot task label from DROID and writes a strict JSON scene spec:
 real-life sizes and positions. A fixed compiler builds a MuJoCo scene from the spec, and a staged checker verifies
 it. We fine-tune Gemma with Halo SFT and attention LoRA on answers that pass every checker stage, and compare it
 with base Gemma, a few-shot prompt, a lookup table and the teacher model. Nothing in `halo/` is changed; the
-project code is under `scenespec/`. The judged entry is one LoRA adapter run with the self-splice: the scene comes
-from the adapter at full strength and the object size from the same adapter at LoRA strength 0.5, only for object
-names that are not in the training list, with no other model. With no adapter it does nothing. The draft of the full writeup, with dev
+project code is under `scenespec/`. The judged entry is one LoRA adapter (training set v11, seed 0) run with the donor vote: the scene comes
+from the adapter at full strength, and for object names that are not in the training list the object size is the
+median of four size answers: the same adapter at LoRA strength 0.5, base Gemma with a few-shot prompt, and base
+Gemma's answers to a direct size question with thinking off and on. No other model and no size reference is used.
+With no adapter it does nothing. The draft of the full writeup, with dev
 numbers only, is `competition/WRITEUP_DRAFT.md`.
 
 ## Result
@@ -35,24 +37,24 @@ Draft, `final_review: false`. The headline is the frozen test set, which has not
 and `result.value` are empty. Metric: percent of tasks whose single greedy answer passes checker stages 1 to 3.
 Conditions: one H200, bf16, thinking off, batch 8, seed 0; greedy decoding does not depend on the seed.
 
-- Dev, both dev sets pooled, 257 tasks, the official entry (adapter with `--self_splice`): 29.2 for base Gemma, 80.5.
-- Dev, 257 tasks, the same adapter alone: 76.3.
-- Dev, 257 tasks, extra system result, not the judged entry: 83.7 with a three-way size vote (`--vote`).
+- Dev, both dev sets pooled, 257 tasks, the official entry (adapter with `--donor_vote`): 29.2 for base Gemma, 82.9.
+- Dev, 257 tasks, the same adapter with the self-splice only: 79.0. The same adapter alone: 75.5.
+- Held-out set A, 210 tasks, scored once to choose the method: 28.1 for base Gemma, 74.8 with the donor vote,
+  70.0 with the self-splice only, 70.0 for the adapter alone.
 
-Two caveats: 11 of the 16 tasks the self-splice helps are two object names, cellar and toothbrush, and on the
-second dev set its lead over the adapter alone is one task.
+The donor vote was chosen by a rule logged before set A was scored: 157 of 210 tasks against 147, with 5 needed.
 
 ## How to reproduce
 
 ```bash
 python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json \
-    --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice
+    --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
 
-One GPU, measured on H200, about 13 minutes. It prints the score of the adapter alone first and the self-splice
-score last; the last line is the judged score. Without `--adapter` the same command scores base Gemma. The command
+One GPU, measured on H200, about 39 minutes. It prints the score of the adapter alone first, then the self-splice,
+and the donor vote last; the last line is the judged score. Without `--adapter` the same command scores base Gemma. The command
 cannot run at `base_commit`, where `scenespec/` does not exist.
 
 ## What it builds on
@@ -66,8 +68,12 @@ cannot run at `base_commit`, where `scenespec/` does not exist.
 Every object is a box, and the size ranges the checker uses are reviewed estimates, not measurements. On object
 names seen in training a lookup table does as well as the tuned model. Two runs of one recipe with different seeds
 differ by up to 11 of 182 dev tasks, so differences between our tuned versions are inside chance.
-With no scene prompt the adapter is slightly worse than base Gemma: 808 against 820 of 1,000 MMLU questions, 290
-against 293 of 300 GSM8K questions, and somewhat worse answers to everyday requests. Load it for this task only.
+With no scene prompt the adapter stays near base Gemma: 813 against 820 of 1,000 MMLU questions, 293 against 293 of
+300 GSM8K questions, 167 against 169 of 200 IFEval prompts, 168 against 166 of 200 tool-call prompts. A second seed
+was 1.3 points under base on GSM8K. On set A the second seed scores 126 of 210 alone against 147, and the
+self-splice alone adds nothing (147 and 147). Answers depend slightly on which tasks share a batch: 1 dev task
+changed between pass and fail between two batchings. The donor vote costs about 3.7 times the GPU time of the
+adapter alone. Set A leans toward small food items, and its size ranges come from two model labs and a hand review.
 
 ## Acknowledgment
 

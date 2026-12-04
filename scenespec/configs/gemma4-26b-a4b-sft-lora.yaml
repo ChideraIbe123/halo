@@ -7,9 +7,10 @@
 model_name_or_path: google/gemma-4-26B-A4B-it
 moe_balancing: none
 
-# --- Dataset: rows of {"prompt": [user, assistant]} ---
+# --- Dataset: rows of {"prompt": [user, assistant]}; replay rows with a tool call carry their declarations in `tools` ---
 dataset:
-- scenespec/data/sft_v3u.jsonl
+- scenespec/data/sft_v11.jsonl
+tools_field: tools
 
 # --- Parallelism ---
 expert_parallel_size: 1

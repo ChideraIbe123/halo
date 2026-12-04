@@ -838,3 +838,18 @@ voted size, 6 strength 0.5 answer as written, 1 plain answer kept. The seed 1 do
 donors saved by the seed 0 job.
 
 Paid calls for the frontier rows, by token count: OpenAI 2.19 + 8.48 = 10.67 dollars; xAI 4.10 + 3.24 = 7.34.
+
+## 2026-12-04, night. The entry moved to v11 seed 0 with the donor vote (final_review stays false)
+
+| Where | Before | Now |
+|---|---|---|
+| Eval command (`run.command`, `finetune.eval_command`) | `... --self_splice` | `... --self_splice --donor_vote` (prints alone, self-splice, donor vote; the last line is judged) |
+| Training command | `--data scenespec/data/sft_v3u.jsonl --name run-d` | `--data scenespec/data/sft_v11.jsonl --tools_field tools --name run-aj ... --seed 0` |
+| Recipe `scenespec/configs/gemma4-26b-a4b-sft-lora.yaml` | `sft_v3u.jsonl` | `sft_v11.jsonl`, `tools_field: tools` |
+| Checkpoint repo (private) root | v3u adapter | v11 seed 0 adapter (`run-aj`, SHA-256 a1110cb5...); v3u adapter copied to `v3u/`; `aux/` untouched and unused |
+| Training data | dataset repo of v3u | `scenespec/data/sft_v11.jsonl` in the private files repo, pinned in `scenespec/large_files.json` (15,374,093 bytes) |
+| `finetune.dataset`, `dataset_code` | v3u repo, `build_training_set_v3.py` | the files repo, `build_training_set_v11.py` |
+| `run.minutes` | 13 | 39 (estimate for the 300 test tasks, 169 with a name outside the training list) |
+| `result.points` | 80.5, 76.3, 83.7 (v3u; saved-answer batches) | dev from the eval command: 82.9 donor vote, 79.0 self-splice, 75.5 alone, base 29.2; set A: 74.8, 70.0, 70.0, base 28.1. The `--vote` point is removed (not measured with v11) |
+| `notes`, `limitations`, `builds_on`, `partner.used` | v3u and the self-splice | the donor vote, the set A rule, the four-check numbers of v11, the batch limit; three `builds_on` lines added (replay prompt sets, check sets, mesh sources) |
+| `competition/SUBMISSION.md` | in step with the old manifest | in step with the new one |

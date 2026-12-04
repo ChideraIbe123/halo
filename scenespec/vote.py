@@ -94,3 +94,16 @@ def choose_self_splice(main, donor, contract, sim=None):
     if passes_reference_free(donor, contract, sim):
         return donor, 2
     return main, 0
+
+
+def choose_donor_vote(main, half, sizes, contract, sim=None):
+    """(answer text, step) for the donor vote: `sizes` are the sorted object sizes of the donors that finished (None
+    for one that did not). Step 1: the voted size in the main scene, rank for rank, if it passes the reference-free
+    check; 2: the reduced-strength answer `half` as written if that passes; 0: the main answer."""
+    voted = vote(sizes)
+    proposal = put_in(main, voted) if voted else None
+    if proposal and passes_reference_free(proposal, contract, sim):
+        return proposal, 1
+    if passes_reference_free(half, contract, sim):
+        return half, 2
+    return main, 0

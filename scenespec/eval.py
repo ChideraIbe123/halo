@@ -24,9 +24,11 @@ from pathlib import Path
 
 from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
 from scenespec.geometry import Contract
-from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt, clean_hint
+from scenespec.infer_plain import answer_after_thinking
+from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt, build_size_question, clean_hint, read_size_line
 from scenespec.run_pilot import score_tasks, summarize
-from scenespec.vote import choose, choose_self_splice
+from scenespec.spec import SpecError, parse_spec
+from scenespec.vote import choose, choose_donor_vote, choose_self_splice
 
 MODEL = "google/gemma-4-26B-A4B-it"
 REVISION = "4d7ae4984b7db7de8f8457170b3f1a419ee76d52"
@@ -35,10 +37,11 @@ SIZES = DATA / "sizes_v3_reviewed.json"
 # The frozen test set is scored only when the participant says so, with --frozen_test_ok.
 FROZEN_TEST_SHA256_PREFIX = "03c19164af0d"
 HINT_NEW_TOKENS = 40
+DONOR_DIRECT_TOKENS, DONOR_BATCH = 64, 32          # the donor vote's size question: token limit with thinking off, and batch size
 AUX_FOLDER = "aux"          # the second adapter of the size vote sits in this subfolder of the main adapter
 
 
-def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False, vote=None, self_splice=None):
+def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False, vote=None, self_splice=None, donor_vote=None):
     """({task id: {"greedy": text}}, seconds per phase): one greedy answer per task from the model on this machine's
     GPU. With `two_pass`, the base model (adapter switched off) first says how big each task's object is, and the
     answer is then written from the prompt with that hint; each entry also carries its "hint". With `vote` (and an
@@ -122,7 +125,53 @@ def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tok
         lap("self_splice_donor")
         for task, donor in zip(todo, donors):
             out[task["id"]]["donor"] = donor
+    if donor_vote and adapter:
+        # three more donors from the base model: the few-shot prompt, and the size question with thinking off and on
+        todo = [task for task in tasks if task["object_name"] not in donor_vote["names"]]
+        questions = one_turn([build_size_question(task["contract"]["object"]) for task in todo])
+        with model.disable_adapter():
+            if not vote:
+                for task, text in zip(todo, answer([build_fewshot_messages(task["text"], task["contract"], donor_vote["examples"]) for task in todo], max_new_tokens, donor_vote["fewshot_batch_size"])):
+                    out[task["id"]]["fewshot"] = text
+                lap("donor_vote_fewshot")
+            direct = answer(questions, DONOR_DIRECT_TOKENS, DONOR_BATCH)
+            lap("donor_vote_direct")
+            thought = []
+            for first in range(0, len(questions), DONOR_BATCH):
+                encoded = tokenizer.apply_chat_template(questions[first: first + DONOR_BATCH], add_generation_prompt=True, enable_thinking=True, padding=True, return_tensors="pt", return_dict=True).to(model.device)
+                width = encoded["input_ids"].shape[1]
+                with torch.inference_mode():
+                    rows = model.generate(**encoded, max_new_tokens=donor_vote["think_tokens"], do_sample=False)
+                for row in rows:
+                    raw, used = tokenizer.decode(row[width:], skip_special_tokens=False), int((row[width:] != tokenizer.pad_token_id).sum())
+                    thought.append(answer_after_thinking(raw) if "<channel|>" in raw and used < donor_vote["think_tokens"] else None)          # None: the thought did not close inside the limit
+            lap("donor_vote_think")
+        for task, a, b in zip(todo, direct, thought):
+            out[task["id"]].update(size_direct=a, size_think=b)
     return out, seconds
+
+
+def donor_voted_answers(tasks, answers, names, sim):
+    """({task id: {"greedy": text}}, steps): the donor vote over saved or fresh answers. A task with a training name,
+    or without the donors' answers, keeps its plain answer."""
+    def scene_size(text):
+        try:
+            return sorted(parse_spec(text or "").object.size_m)
+        except SpecError:
+            return None
+
+    out, steps = {}, {}
+    for task in tasks:
+        entry, step = answers[task["id"]], "training name: plain answer"
+        text = entry["greedy"]
+        if task["object_name"] not in names and "donor" in entry and "size_direct" in entry:
+            contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
+            sizes = [scene_size(entry.get("fewshot")), scene_size(entry["donor"]), read_size_line(entry["size_direct"]), read_size_line(entry["size_think"])]
+            text, k = choose_donor_vote(entry["greedy"], entry["donor"], sizes, contract, sim)
+            step = ("neither passed the reference-free check: plain answer", "voted size in the full-strength scene", "reduced-strength answer as written")[k]
+        out[task["id"]] = dict(greedy=text)
+        steps[step] = steps.get(step, 0) + 1
+    return out, steps
 
 
 def self_spliced_answers(tasks, answers, names, sim):
@@ -175,6 +224,8 @@ def main():
     ap.add_argument("--two_pass", action="store_true", help="first ask the base model how big the object is, then answer with that hint in the prompt (for a model trained that way)")
     ap.add_argument("--self_splice", action="store_true", help="after the plain score, also score the self-splice (scenespec/vote.py): the adapter's own object size at reduced strength in its full-strength scene; without --adapter it does nothing and the plain score stands")
     ap.add_argument("--self_splice_strength", type=float, default=0.5)
+    ap.add_argument("--donor_vote", action="store_true", help="off by default. After the plain score and the self-splice, also score the donor vote: the object size is the median over the few-shot answer, the adapter at reduced strength, and the base model's answers to a direct size question with thinking off and on; without --adapter it does nothing")
+    ap.add_argument("--donor_vote_think_tokens", type=int, default=4096)
     ap.add_argument("--vote", action="store_true", help="after the plain score, also score the size vote (scenespec/vote.py): an extra system result; needs --adapter")
     ap.add_argument("--vote_adapter", default="", help=f"the vote's second adapter, a local folder; default: the '{AUX_FOLDER}' subfolder of --adapter")
     ap.add_argument("--vote_fewshot", default=str(DATA / "fewshot_v0.jsonl"))
@@ -211,8 +262,10 @@ def main():
     else:
         vote = dict(adapter=args.vote_adapter, names=names, fewshot_batch_size=args.vote_fewshot_batch_size,
                     examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.vote else None
-        splice = dict(strength=args.self_splice_strength, names=names) if args.self_splice else None
-        answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote, splice)
+        splice = dict(strength=args.self_splice_strength, names=names) if args.self_splice or args.donor_vote else None
+        donors = dict(names=names, think_tokens=args.donor_vote_think_tokens, fewshot_batch_size=args.vote_fewshot_batch_size,
+                      examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.donor_vote else None
+        answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote, splice, donors)
     saved = {}
 
     def score_and_print(generated, system, extra):
@@ -228,12 +281,20 @@ def main():
 
     if args.self_splice and not (args.adapter or args.answers):          # said first, so the plain line stays the last line printed
         print(json.dumps(dict(system="self-splice", skipped="the self-splice wraps an adapter; none was given, so the plain score stands")), flush=True)
+    if args.donor_vote and not (args.adapter or args.answers):
+        print(json.dumps(dict(system="donor vote", skipped="the donor vote wraps an adapter; none was given, so the plain score stands")), flush=True)
     score_and_print(answers, "plain", {})
     if args.self_splice and (args.adapter or args.answers):
         clock = time.time()
         spliced, steps = self_spliced_answers(tasks, answers, names, sim)
         seconds["self_splice_check"] = round(time.time() - clock, 1)
         score_and_print(spliced, "self-splice", dict(self_splice_steps=steps, self_splice_outputs=spliced) if args.out else dict(self_splice_steps=steps))
+    if args.donor_vote and (args.adapter or args.answers):
+        clock = time.time()
+        voted, steps = donor_voted_answers(tasks, answers, names, sim)
+        seconds["donor_vote_check"] = round(time.time() - clock, 1)
+        saved_donor = dict(donor_vote_steps=steps, donor_vote_outputs=voted)
+        score_and_print(voted, "donor vote", saved_donor if args.out else dict(donor_vote_steps=steps))
     if args.vote and (args.adapter or args.answers):
         clock = time.time()
         voted, steps = voted_answers(tasks, answers, names, sim)
@@ -242,7 +303,7 @@ def main():
     elif args.vote:
         print(json.dumps(dict(system="size vote, extra system result", skipped="the vote wraps an adapter; none was given")), flush=True)
     if args.out:
-        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), self_splice=saved.get("self-splice"), seconds=seconds), indent=1) + "\n")
+        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), self_splice=saved.get("self-splice"), donor_vote=saved.get("donor vote"), seconds=seconds), indent=1) + "\n")
 
 
 if __name__ == "__main__":

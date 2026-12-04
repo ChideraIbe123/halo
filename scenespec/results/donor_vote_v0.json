@@ -1,0 +1,306 @@
+{
+ "note": "Report only. Saved greedy answers; real checker, stages 1 to 3; no reference size is used to build any version.",
+ "official": {
+  "dev_unseen_object": 62,
+  "dev2": 52,
+  "pooled": 207
+ },
+ "rule": {
+  "beats_official_on_dev_unseen_object": true,
+  "not_below_official_on_dev2": true,
+  "ahead_on_pooled_by": 8,
+  "meets_rule": true
+ },
+ "donors_alone_on_unseen_tasks": {
+  "fewshot": {
+   "tasks": 157,
+   "finished": 155,
+   "size_in_range": 132
+  },
+  "half": {
+   "tasks": 157,
+   "finished": 155,
+   "size_in_range": 130
+  },
+  "direct": {
+   "tasks": 157,
+   "finished": 156,
+   "size_in_range": 116
+  },
+  "think": {
+   "tasks": 157,
+   "finished": 154,
+   "size_in_range": 134
+  },
+  "full": {
+   "tasks": 157,
+   "finished": 154,
+   "size_in_range": 116
+  },
+  "median of the four": {
+   "tasks": 157,
+   "finished": 157,
+   "size_in_range": 141
+  }
+ },
+ "thinking": {
+  "tasks": 157,
+  "finished": 154,
+  "with_three_sizes": 154,
+  "median_new_tokens": 383,
+  "limit": 4096
+ },
+ "versions": {
+  "v3u": {
+   "pooled": 196,
+   "dev_all": 145,
+   "dev_seen": 36,
+   "dev_unseen_object": 52,
+   "dev_unseen_pair": 57,
+   "dev2": 51,
+   "unseen_size_in_range": 116,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": null
+  },
+  "fewshot": {
+   "pooled": 208,
+   "dev_all": 163,
+   "dev_seen": 36,
+   "dev_unseen_object": 70,
+   "dev_unseen_pair": 57,
+   "dev2": 45,
+   "unseen_size_in_range": 128,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 132,
+    "2: strength 0.5 answer as written": 9,
+    "3: full-strength answer kept": 16
+   }
+  },
+  "half": {
+   "pooled": 207,
+   "dev_all": 155,
+   "dev_seen": 36,
+   "dev_unseen_object": 62,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_size_in_range": 127,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 137,
+    "2: strength 0.5 answer as written": 6,
+    "3: full-strength answer kept": 14
+   }
+  },
+  "direct": {
+   "pooled": 203,
+   "dev_all": 161,
+   "dev_seen": 36,
+   "dev_unseen_object": 68,
+   "dev_unseen_pair": 57,
+   "dev2": 42,
+   "unseen_size_in_range": 121,
+   "unseen_other_checks_pass": 141,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 119,
+    "2: strength 0.5 answer as written": 17,
+    "3: full-strength answer kept": 21
+   }
+  },
+  "think": {
+   "pooled": 216,
+   "dev_all": 159,
+   "dev_seen": 36,
+   "dev_unseen_object": 66,
+   "dev_unseen_pair": 57,
+   "dev2": 57,
+   "unseen_size_in_range": 135,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 121,
+    "2: strength 0.5 answer as written": 19,
+    "3: full-strength answer kept": 17
+   }
+  },
+  "fewshot+half": {
+   "pooled": 202,
+   "dev_all": 154,
+   "dev_seen": 36,
+   "dev_unseen_object": 61,
+   "dev_unseen_pair": 57,
+   "dev2": 48,
+   "unseen_size_in_range": 123,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 137,
+    "2: strength 0.5 answer as written": 6,
+    "3: full-strength answer kept": 14
+   }
+  },
+  "fewshot+direct": {
+   "pooled": 204,
+   "dev_all": 156,
+   "dev_seen": 36,
+   "dev_unseen_object": 63,
+   "dev_unseen_pair": 57,
+   "dev2": 48,
+   "unseen_size_in_range": 124,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 127,
+    "2: strength 0.5 answer as written": 13,
+    "3: full-strength answer kept": 17
+   }
+  },
+  "fewshot+think": {
+   "pooled": 210,
+   "dev_all": 160,
+   "dev_seen": 36,
+   "dev_unseen_object": 67,
+   "dev_unseen_pair": 57,
+   "dev2": 50,
+   "unseen_size_in_range": 129,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 127,
+    "2: strength 0.5 answer as written": 15,
+    "3: full-strength answer kept": 15
+   }
+  },
+  "half+direct": {
+   "pooled": 196,
+   "dev_all": 153,
+   "dev_seen": 36,
+   "dev_unseen_object": 60,
+   "dev_unseen_pair": 57,
+   "dev2": 43,
+   "unseen_size_in_range": 116,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 133,
+    "2: strength 0.5 answer as written": 8,
+    "3: full-strength answer kept": 16
+   }
+  },
+  "half+think": {
+   "pooled": 210,
+   "dev_all": 153,
+   "dev_seen": 36,
+   "dev_unseen_object": 60,
+   "dev_unseen_pair": 57,
+   "dev2": 57,
+   "unseen_size_in_range": 129,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 131,
+    "2: strength 0.5 answer as written": 12,
+    "3: full-strength answer kept": 14
+   }
+  },
+  "direct+think": {
+   "pooled": 212,
+   "dev_all": 160,
+   "dev_seen": 36,
+   "dev_unseen_object": 67,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_size_in_range": 131,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 128,
+    "2: strength 0.5 answer as written": 14,
+    "3: full-strength answer kept": 15
+   }
+  },
+  "fewshot+half+direct": {
+   "pooled": 219,
+   "dev_all": 167,
+   "dev_seen": 36,
+   "dev_unseen_object": 74,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_size_in_range": 139,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 135,
+    "2: strength 0.5 answer as written": 7,
+    "3: full-strength answer kept": 15
+   }
+  },
+  "fewshot+half+think": {
+   "pooled": 219,
+   "dev_all": 167,
+   "dev_seen": 36,
+   "dev_unseen_object": 74,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_size_in_range": 139,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 137,
+    "2: strength 0.5 answer as written": 5,
+    "3: full-strength answer kept": 15
+   }
+  },
+  "fewshot+direct+think": {
+   "pooled": 214,
+   "dev_all": 161,
+   "dev_seen": 36,
+   "dev_unseen_object": 68,
+   "dev_unseen_pair": 57,
+   "dev2": 53,
+   "unseen_size_in_range": 133,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 128,
+    "2: strength 0.5 answer as written": 14,
+    "3: full-strength answer kept": 15
+   }
+  },
+  "half+direct+think": {
+   "pooled": 214,
+   "dev_all": 161,
+   "dev_seen": 36,
+   "dev_unseen_object": 68,
+   "dev_unseen_pair": 57,
+   "dev2": 53,
+   "unseen_size_in_range": 133,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 128,
+    "2: strength 0.5 answer as written": 14,
+    "3: full-strength answer kept": 15
+   }
+  },
+  "fewshot+half+direct+think": {
+   "pooled": 215,
+   "dev_all": 163,
+   "dev_seen": 36,
+   "dev_unseen_object": 70,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_size_in_range": 135,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 133,
+    "2: strength 0.5 answer as written": 9,
+    "3: full-strength answer kept": 15
+   }
+  },
+  "fewshot+half+direct+think+full": {
+   "pooled": 219,
+   "dev_all": 167,
+   "dev_seen": 36,
+   "dev_unseen_object": 74,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_size_in_range": 139,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "1: voted size in the full-strength scene": 139,
+    "2: strength 0.5 answer as written": 3,
+    "3: full-strength answer kept": 15
+   }
+  }
+ }
+}

@@ -64,6 +64,7 @@ def main():
         chats = [[{"role": "user", "content": build_hint_prompt(r["text"], r["contract"])}] for r in rows]
     else:
         chats = [build_fewshot_messages(r["text"], r["contract"], examples) if examples else [{"role": "user", "content": build_prompt(r["text"], r["contract"], view=args.view or None, last_line=args.last_line or None)}] for r in rows]
+    has_tools = args.prompts and any(r.get("tools") for r in rows)
     path = snapshot_download(MODEL, revision=REVISION)
     tokenizer = AutoTokenizer.from_pretrained(path)
     tokenizer.padding_side = "left"
@@ -106,8 +107,13 @@ def main():
     def run():
         outputs = {}
         for first in range(0, len(rows), args.batch_size):
-            encoded = tokenizer.apply_chat_template(chats[first: first + args.batch_size], add_generation_prompt=True, enable_thinking=args.thinking, padding=True, return_tensors="pt",
-                                                    return_dict=True).to(model.device)
+            if has_tools:          # tool declarations differ per row: each chat is rendered on its own, then the batch is tokenized
+                texts = [tokenizer.apply_chat_template(chat, tools=row.get("tools") or None, add_generation_prompt=True, enable_thinking=args.thinking, tokenize=False)
+                         for chat, row in zip(chats[first: first + args.batch_size], rows[first: first + args.batch_size])]
+                encoded = tokenizer(texts, padding=True, return_tensors="pt", add_special_tokens=False).to(model.device)
+            else:
+                encoded = tokenizer.apply_chat_template(chats[first: first + args.batch_size], add_generation_prompt=True, enable_thinking=args.thinking, padding=True, return_tensors="pt",
+                                                        return_dict=True).to(model.device)
             width = encoded["input_ids"].shape[1]
             with torch.inference_mode():
                 greedy = model.generate(**encoded, max_new_tokens=args.max_new_tokens, do_sample=False)
@@ -117,6 +123,8 @@ def main():
                 outputs[row["id"]] = dict(greedy=decode(ids), sampled=[decode(r) for r in sampled[k * args.samples: (k + 1) * args.samples]])
                 if args.prompts:          # lets a report count answers cut at the token limit
                     outputs[row["id"]]["new_tokens"] = int((ids[width:] != tokenizer.pad_token_id).sum())
+                if row.get("tools"):          # a tool call is written in special tokens: keep the raw text
+                    outputs[row["id"]]["raw"] = tokenizer.decode(ids[width:], skip_special_tokens=False).replace(tokenizer.pad_token, "")
                 if args.thinking:
                     raw = tokenizer.decode(ids[width:], skip_special_tokens=False)
                     outputs[row["id"]].update(greedy=answer_after_thinking(raw), raw=raw, new_tokens=int((ids[width:] != tokenizer.pad_token_id).sum()))

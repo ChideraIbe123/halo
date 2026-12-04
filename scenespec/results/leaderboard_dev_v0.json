@@ -1,0 +1,65 @@
+{
+ "Gemma 4 26B, plain prompt": {
+  "passed": 75,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 129,
+  "dollars_per_scene": 0.0021,
+  "cost_basis": "one h200 pass of 257 tasks, 388 s at 5 dollars an hour (job eval-ab)"
+ },
+ "Gemma 4 26B, few-shot v0": {
+  "passed": 152,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 132,
+  "dollars_per_scene": null,
+  "cost_basis": "not timed on its own"
+ },
+ "gpt-6.2-astra xhigh, plain prompt": {
+  "passed": 154,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 125,
+  "dollars_per_scene": 0.012,
+  "cost_basis": "3.08 dollars by token count for 257 tasks"
+ },
+ "gpt-6.2-astra xhigh, few-shot v1": {
+  "passed": 192,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 143,
+  "dollars_per_scene": 0.0411,
+  "cost_basis": "10.55 dollars by token count for 257 tasks"
+ },
+ "Ours: v3u adapter alone": {
+  "passed": 196,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 116,
+  "dollars_per_scene": 0.0021,
+  "cost_basis": "one h200 pass of 257 tasks, 388 s at 5 dollars an hour (job eval-ab)"
+ },
+ "Ours: v3u with the self-splice (official entry)": {
+  "passed": 207,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 127,
+  "dollars_per_scene": 0.0035,
+  "cost_basis": "654 s at 5 dollars an hour for 257 tasks (job eval-aa)"
+ },
+ "Ours: three-way size vote (extra system result)": {
+  "passed": 214,
+  "of": 257,
+  "missing": 0,
+  "unseen_tasks": 157,
+  "unseen_size_in_range": 135,
+  "dollars_per_scene": null,
+  "cost_basis": "not timed on its own"
+ }
+}

@@ -1,0 +1,811 @@
+{
+ "model": "google/gemma-4-26B-A4B-it",
+ "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+ "adapter": "",
+ "adapter_scale": null,
+ "saved_scale": 0.0,
+ "lora_layers_scaled": 0,
+ "fewshot": "",
+ "batch_size": 32,
+ "view": "",
+ "last_line": "",
+ "thinking": false,
+ "decoding": "greedy",
+ "samples": 0,
+ "temperature": null,
+ "top_p": null,
+ "seed": 0,
+ "shard": "",
+ "max_new_tokens": 64,
+ "tasks": 157,
+ "load_s": 41.1,
+ "generate_s": 16.4,
+ "gpu_peak_gb": 55.6,
+ "outputs": {
+  "dev_v0_0000": {
+   "greedy": "10 x 8 x 8 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0001": {
+   "greedy": "10 x 10 x 12 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0002": {
+   "greedy": "5 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0003": {
+   "greedy": "10 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0004": {
+   "greedy": "18 x 3 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0005": {
+   "greedy": "18 x 3 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0006": {
+   "greedy": "15 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0007": {
+   "greedy": "7 x 7 x 7 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0008": {
+   "greedy": "7 x 7 x 8 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0009": {
+   "greedy": "15 x 10 x 10 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0010": {
+   "greedy": "18 x 3 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0011": {
+   "greedy": "5 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0012": {
+   "greedy": "15 x 10 x 10 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0013": {
+   "greedy": "15 x 3 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0014": {
+   "greedy": "24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev_v0_0015": {
+   "greedy": "15 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0016": {
+   "greedy": "5 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0017": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0018": {
+   "greedy": "24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev_v0_0019": {
+   "greedy": "18 x 3 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0020": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0021": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0022": {
+   "greedy": "6 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0023": {
+   "greedy": "15 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0024": {
+   "greedy": "24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev_v0_0025": {
+   "greedy": "6 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0026": {
+   "greedy": "15 x 3 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0027": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0028": {
+   "greedy": "18 x 3 x 1 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0029": {
+   "greedy": "15 x 3 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0030": {
+   "greedy": "18 x 3 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0031": {
+   "greedy": "18 x 3 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0032": {
+   "greedy": "4 x 2.5 x 2.5 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev_v0_0033": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0034": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0035": {
+   "greedy": "15 x 3 x 3 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0036": {
+   "greedy": "18 x 3 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0037": {
+   "greedy": "18 x 3 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0038": {
+   "greedy": "6 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0039": {
+   "greedy": "18 x 3 x 1 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0040": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0041": {
+   "greedy": "3 x 2 x 2 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0042": {
+   "greedy": "15 x 6 x 3 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0043": {
+   "greedy": "50 x 75 x 1 cm",
+   "sampled": [],
+   "new_tokens": 11
+  },
+  "dev_v0_0044": {
+   "greedy": "6 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0045": {
+   "greedy": "6 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0046": {
+   "greedy": "5 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev_v0_0047": {
+   "greedy": "18 x 2 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0048": {
+   "greedy": "15 x 3 x 3 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0049": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0050": {
+   "greedy": "24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev_v0_0051": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0052": {
+   "greedy": "24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev_v0_0053": {
+   "greedy": "6 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0054": {
+   "greedy": "3 x 2 x 2 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0055": {
+   "greedy": "15 x 5 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0056": {
+   "greedy": "18 x 2 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0057": {
+   "greedy": "15 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0058": {
+   "greedy": "6 x 6 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0059": {
+   "greedy": "8 x 8 x 12 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0060": {
+   "greedy": "6 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0061": {
+   "greedy": "This object is not a physical item that can be placed on a table; a cellar is a room or underground space.",
+   "sampled": [],
+   "new_tokens": 25
+  },
+  "dev_v0_0062": {
+   "greedy": "6 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0063": {
+   "greedy": "4 x 2.5 x 2.5 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev_v0_0064": {
+   "greedy": "4 x 2.5 x 2.5 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev_v0_0065": {
+   "greedy": "15 x 3 x 3 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0066": {
+   "greedy": "18 x 2 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0067": {
+   "greedy": "6 x 5 x 2.5 cm",
+   "sampled": [],
+   "new_tokens": 11
+  },
+  "dev_v0_0068": {
+   "greedy": "24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev_v0_0069": {
+   "greedy": "5 x 1.5 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev_v0_0070": {
+   "greedy": "15 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0071": {
+   "greedy": "50 x 75 x 1 cm",
+   "sampled": [],
+   "new_tokens": 11
+  },
+  "dev_v0_0072": {
+   "greedy": "6 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0073": {
+   "greedy": "15 x 6 x 3 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0074": {
+   "greedy": "10 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev_v0_0075": {
+   "greedy": "5 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0076": {
+   "greedy": "6 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0077": {
+   "greedy": "24 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev_v0_0078": {
+   "greedy": "6 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0079": {
+   "greedy": "6 x 6 x 4 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev_v0_0080": {
+   "greedy": "18 x 2 x 1.5 cm",
+   "sampled": [],
+   "new_tokens": 12
+  },
+  "dev_v0_0081": {
+   "greedy": "6 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_avocado_00": {
+   "greedy": "12 x 7 x 7 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_avocado_01": {
+   "greedy": "12 x 7 x 7 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_avocado_02": {
+   "greedy": "12 x 7 x 7 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_avocado_03": {
+   "greedy": "12 x 7 x 7 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_avocado_04": {
+   "greedy": "12 x 7 x 7 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_battery_00": {
+   "greedy": "6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "new_tokens": 15
+  },
+  "dev2_v0_battery_01": {
+   "greedy": "6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "new_tokens": 15
+  },
+  "dev2_v0_battery_02": {
+   "greedy": "6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "new_tokens": 15
+  },
+  "dev2_v0_battery_03": {
+   "greedy": "6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "new_tokens": 15
+  },
+  "dev2_v0_battery_04": {
+   "greedy": "6.5 x 1.7 x 1.7 cm",
+   "sampled": [],
+   "new_tokens": 15
+  },
+  "dev2_v0_crayon_00": {
+   "greedy": "9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev2_v0_crayon_01": {
+   "greedy": "9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev2_v0_crayon_02": {
+   "greedy": "9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev2_v0_crayon_03": {
+   "greedy": "9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev2_v0_crayon_04": {
+   "greedy": "9 x 0.8 x 0.8 cm",
+   "sampled": [],
+   "new_tokens": 13
+  },
+  "dev2_v0_cutter_00": {
+   "greedy": "8 x 7 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_cutter_01": {
+   "greedy": "10 x 8 x 1 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_cutter_02": {
+   "greedy": "10 x 8 x 1 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_cutter_03": {
+   "greedy": "15 x 3 x 2 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_cutter_04": {
+   "greedy": "10 x 8 x 1 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_eggplant_00": {
+   "greedy": "15 x 8 x 8 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_eggplant_01": {
+   "greedy": "15 x 8 x 8 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_eggplant_02": {
+   "greedy": "15 x 8 x 8 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_eggplant_03": {
+   "greedy": "15 x 8 x 8 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_eggplant_04": {
+   "greedy": "15 x 8 x 8 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_eraser_00": {
+   "greedy": "5 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_eraser_01": {
+   "greedy": "5 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_eraser_02": {
+   "greedy": "5 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_eraser_03": {
+   "greedy": "5 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_eraser_04": {
+   "greedy": "5 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_lighter_00": {
+   "greedy": "6 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_lighter_01": {
+   "greedy": "6 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_lighter_02": {
+   "greedy": "6 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_lighter_03": {
+   "greedy": "6 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_lighter_04": {
+   "greedy": "6 x 2 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_marshmallow_00": {
+   "greedy": "3 x 3 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_marshmallow_01": {
+   "greedy": "3 x 3 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_marshmallow_02": {
+   "greedy": "3 x 3 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_marshmallow_03": {
+   "greedy": "3 x 3 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_marshmallow_04": {
+   "greedy": "3 x 3 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_microphone_00": {
+   "greedy": "15 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_microphone_01": {
+   "greedy": "15 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_microphone_02": {
+   "greedy": "15 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_microphone_03": {
+   "greedy": "15 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_microphone_04": {
+   "greedy": "15 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_milk_00": {
+   "greedy": "7 x 7 x 18 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_milk_01": {
+   "greedy": "7 x 7 x 18 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_milk_02": {
+   "greedy": "7 x 7 x 18 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_milk_03": {
+   "greedy": "7 x 7 x 18 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_milk_04": {
+   "greedy": "7 x 7 x 18 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_soap_00": {
+   "greedy": "9 x 6 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_soap_01": {
+   "greedy": "9 x 6 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_soap_02": {
+   "greedy": "9 x 6 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_soap_03": {
+   "greedy": "9 x 6 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_soap_04": {
+   "greedy": "9 x 6 x 3 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_syringe_00": {
+   "greedy": "15 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev2_v0_syringe_01": {
+   "greedy": "15 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev2_v0_syringe_02": {
+   "greedy": "15 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev2_v0_syringe_03": {
+   "greedy": "15 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev2_v0_syringe_04": {
+   "greedy": "15 x 0.5 x 0.5 cm",
+   "sampled": [],
+   "new_tokens": 14
+  },
+  "dev2_v0_teabag_00": {
+   "greedy": "6 x 5 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_teabag_01": {
+   "greedy": "6 x 5 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_teabag_02": {
+   "greedy": "6 x 5 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_teabag_03": {
+   "greedy": "6 x 5 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_teabag_04": {
+   "greedy": "6 x 5 x 1 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_toothpaste_00": {
+   "greedy": "19 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_toothpaste_01": {
+   "greedy": "19 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_toothpaste_02": {
+   "greedy": "19 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_toothpaste_03": {
+   "greedy": "19 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_toothpaste_04": {
+   "greedy": "19 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_zucchini_00": {
+   "greedy": "5 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 9
+  },
+  "dev2_v0_zucchini_01": {
+   "greedy": "20 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_zucchini_02": {
+   "greedy": "20 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_zucchini_03": {
+   "greedy": "20 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  },
+  "dev2_v0_zucchini_04": {
+   "greedy": "20 x 5 x 5 cm",
+   "sampled": [],
+   "new_tokens": 10
+  }
+ }
+}

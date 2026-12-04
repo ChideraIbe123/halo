@@ -1815,3 +1815,86 @@ Clean branch, third build (no GPU): `submission-rehearsal` rebuilt from work `fa
 writeup and result summaries of this block (428 files). Against the tree that `eval-af` ran, the code under
 `scenespec/` differs only in two report scripts (`analysis/regression_check.py`, `analysis/wording_check.py`); the
 eval path is unchanged.
+
+## 2026-12-04. Self-splice gain on six adapters; donor vote on saved answers; leaderboard
+
+**Self-splice on six adapters** (`scenespec/results/self_splice_six_adapters.json`, saved answers, CPU; each adapter
+at strength 0.5 is its own donor; names not in that adapter's training list only). Tasks passed of the pooled 257,
+stages 1 to 3.
+
+| Adapter | Alone | With the self-splice | Gain | Dev unseen object, alone / spliced | Second dev, alone / spliced | 157 unseen: size in range, alone / spliced |
+|---|---|---|---|---|---|---|
+| v3u | 196 | 207 | +11 | 52 / 62 | 51 / 52 | 116 / 127 |
+| v5 seed 0 | 198 | 208 | +10 | 57 / 63 | 48 / 52 | 116 / 127 |
+| v7 seed 0 | 205 | 208 | +3 | 59 / 63 | 50 / 49 | 120 / 121 |
+| v7 seed 1 | 199 | 200 | +1 | 62 / 60 | 44 / 47 | 119 / 118 |
+| v10 seed 0 | 196 | 211 | +15 | 50 / 64 | 53 / 54 | 113 / 128 |
+| v10 seed 1 | 185 | 198 | +13 | 46 / 56 | 49 / 52 | 104 / 116 |
+
+v10 is closed: the broad set has seven times more names (1,082 against 146) and sizes on unseen names did not
+improve (113 and 104 in range against 116 for v3u).
+
+**Donor vote** (`scenespec/analysis/donor_vote.py`, `scenespec/results/donor_vote_v0.json`). Job `infer-ag`: base
+Gemma, no adapter, on the 157 unseen tasks, the size question of `scenespec/prompt.py` (`SIZE_QUESTION`, written
+once before any score; object phrase only), thinking off (64 tokens) and thinking on (4,096 tokens). Thinking on:
+154 of 157 closed the thought inside the limit, all 154 with three sizes; median 383 new tokens; 3 ran to the limit.
+
+Object size in range on the 157 unseen tasks, each donor alone (the size as that donor wrote it):
+
+| Donor | Finished | Size in range |
+|---|---|---|
+| Few-shot v0 prompt, base model | 155 | 132 |
+| v3u at strength 0.5 | 155 | 130 |
+| Direct question, thinking off | 156 | 116 |
+| Direct question, thinking on | 154 | 134 |
+| v3u at full strength | 154 | 116 |
+| Median of the four donors | 157 | 141 |
+
+Scores, tasks passed (stages 1 to 3), v3u scene, chain as in the self-splice, names not in the training list:
+
+| Donors | Pooled 257 | Dev unseen object | Second dev | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|
+| none (v3u alone) | 196 | 52 | 51 | 116 | 139 |
+| v3u at 0.5 (the self-splice, official) | 207 | 62 | 52 | 127 | 139 |
+| few-shot | 208 | 70 | 45 | 128 | 139 |
+| direct | 203 | 68 | 42 | 121 | 141 |
+| thinking | 216 | 66 | 57 | 135 | 140 |
+| few-shot, 0.5 | 202 | 61 | 48 | 123 | 139 |
+| few-shot, direct | 204 | 63 | 48 | 124 | 139 |
+| few-shot, thinking | 210 | 67 | 50 | 129 | 140 |
+| 0.5, direct | 196 | 60 | 43 | 116 | 139 |
+| 0.5, thinking | 210 | 60 | 57 | 129 | 140 |
+| direct, thinking | 212 | 67 | 52 | 131 | 140 |
+| few-shot, 0.5, direct | 219 | 74 | 52 | 139 | 139 |
+| few-shot, 0.5, thinking | 219 | 74 | 52 | 139 | 139 |
+| few-shot, direct, thinking | 214 | 68 | 53 | 133 | 140 |
+| 0.5, direct, thinking | 214 | 68 | 53 | 133 | 140 |
+| **few-shot, 0.5, direct, thinking (the rule version)** | **215** | **70** | **52** | **135** | **139** |
+| the four plus v3u at full strength (information) | 219 | 74 | 52 | 139 | 139 |
+
+- Rule (logged first): beat 62 on dev unseen objects, not below 52 on dev2, 215 or more on the pooled 257. The
+  rule version gives 70, 52 and 215. **The rule is met, at the bar on two of the three conditions.** Seen objects
+  (36) and unseen pairs (57) are untouched in every row. Chain steps of the rule version: voted size 133, strength
+  0.5 answer as written 9, full-strength answer kept 15.
+- The rows that scored the same are different answer sets: the two 219 rows differ on 61 tasks and the two 214 rows
+  on 58.
+- Every subset row is for information; only the rule version was a try.
+
+**Leaderboard on the 257 dev tasks** (`scenespec/analysis/leaderboard.py`,
+`scenespec/results/leaderboard_dev_v0.json`; saved answers, stages 1 to 3). No Mistral or Meta key is in `.env`,
+so those labs are not scored.
+
+| Model | Passed of 257 | 157 unseen: object size in range | Dollars per scene |
+|---|---|---|---|
+| Gemma 4 26B, plain prompt | 75 | 129 | 0.0021 |
+| Gemma 4 26B, few-shot v0 | 152 | 132 | not timed alone |
+| gpt-6.2-astra xhigh, plain prompt | 154 | 125 | 0.0120 |
+| gpt-6.2-astra xhigh, few-shot v1 | 192 | 143 | 0.0411 |
+| Ours: v3u adapter alone | 196 | 116 | 0.0021 |
+| Ours: v3u with the self-splice (official entry) | 207 | 127 | 0.0035 |
+| Ours: three-way size vote (extra system result) | 214 | 135 | not timed alone |
+| Ours: donor vote, saved answers | 215 | 135 | see the live run |
+
+Cost basis: the frontier model by token count (3.08 and 10.55 dollars for 257 tasks); ours by h200 seconds at 5
+dollars an hour for a whole run of 257 tasks, load included (388 s plain, 654 s with the self-splice). Gemma
+few-shot v1 and the earlier teacher have answers on the first dev set only and are left out.

@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--epochs", type=float, default=2.0)
     ap.add_argument("--max_steps", type=int, default=0)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--tools_field", default="", help="column of tool declarations (JSON text), for a set with tool-call rows")
     args = ap.parse_args()
     import whitehalo as wh      # noqa: PLC0415 - installed in the job
 
@@ -37,6 +38,8 @@ def main():
         save_strategy="epoch", save_total_limit=1, save_only_model=True,
     )
     entries.update(dict(max_steps=args.max_steps) if args.max_steps > 0 else dict(num_train_epochs=args.epochs))
+    if args.tools_field:
+        entries["tools_field"] = args.tools_field
     config = wh.InlineConfig(model_name_or_path=MODEL, output_dir=output, dataset=(data,), extra=tuple(wh.ConfigEntry(key=k, value=v) for k, v in entries.items()))
     start = time.time()
     result = wh.sft(config)

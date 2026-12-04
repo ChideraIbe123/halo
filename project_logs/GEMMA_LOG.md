@@ -1956,3 +1956,23 @@ the dev reference file (`scenespec/results/donor_vote_live.json`):
 - Run time of the command with the adapter: 2,228 s (load 58, answers 312, strength 0.5 pass 165, few-shot 275,
   direct question 10, thinking question 1,331, scoring and checks 72). With no adapter: 253 s. At 5 dollars an hour
   the donor vote costs about 0.012 dollars per scene, against 0.0035 for the self-splice.
+
+## 2026-12-04. v11 (replay rows), two seeds
+
+Jobs `train-aj` (seed 0, 1,501.0 s) and `train-ak` (seed 1, 1,462.9 s): `sft_v11`, 8,729 rows, the v3u settings,
+`tools_field: tools`, 2 epochs, 4,366 steps, no row dropped, the usual start-of-run counts (45,957,120 trainable
+parameters, 108 of 223 excluded, 230 PEFT tensors). Then the 257 dev tasks at strength 1.0 and 0.5
+(`scenespec/results/v11_dev.json`), stages 1 to 3, self-splice with the v3u name list.
+
+| Model | Dev all | Seen | Unseen object | Unseen pair | Second dev | Pooled 257 | 157 unseen: size in range | other checks |
+|---|---|---|---|---|---|---|---|---|
+| v3u | 145 | 36 | 52 | 57 | 51 | 196 | 116 | 139 |
+| v3u, self-splice | 155 | 36 | 62 | 57 | 52 | 207 | 127 | 139 |
+| v11 seed 0 | 142 | 34 | 51 | 57 | 52 | 194 | 116 | 138 |
+| v11 seed 0, self-splice | 152 | 34 | 61 | 57 | 52 | 204 | 125 | 139 |
+| v11 seed 1 | 146 | 37 | 55 | 54 | 53 | 199 | 122 | 140 |
+| v11 seed 1, self-splice | 154 | 37 | 63 | 54 | 53 | 207 | 129 | 141 |
+
+- Rule, second condition (logged first): with the self-splice the mean of the two seeds must be 203 or more on the
+  pooled 257 and 50 or more on dev2. Mean 205.5 and 52.5. **Met.** The first condition (each of the four general
+  checks within 1 point of base) is not decided yet: see below.

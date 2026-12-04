@@ -1,0 +1,287 @@
+{
+ "note": "Report only. Saved greedy answers; real checker, stages 1 to 3, size tolerance 0.",
+ "runs": [
+  "v11 seed 0|scenespec/results/hf/x_aj_dev.json|scenespec/results/hf/x_aj_dev_half_scale0.5.json|scenespec/data/train_names_v3u.json",
+  "v11 seed 1|scenespec/results/hf/x_ak_dev.json|scenespec/results/hf/x_ak_dev_half_scale0.5.json|scenespec/data/train_names_v3u.json"
+ ],
+ "versions": {
+  "v11 seed 0: full strength": {
+   "tasks": 257,
+   "passed": 194,
+   "dev_all": 142,
+   "dev_seen": 34,
+   "dev_unseen_object": 51,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_tasks": 157,
+   "unseen_passed": 103,
+   "unseen_size_in_range": 116,
+   "unseen_other_checks_pass": 138,
+   "chain_steps": null
+  },
+  "v11 seed 0: donor as written": {
+   "tasks": 257,
+   "passed": 160,
+   "dev_all": 114,
+   "dev_seen": 22,
+   "dev_unseen_object": 51,
+   "dev_unseen_pair": 41,
+   "dev2": 46,
+   "unseen_tasks": 157,
+   "unseen_passed": 97,
+   "unseen_size_in_range": 130,
+   "unseen_other_checks_pass": 113,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 11,
+    "hurt": 45,
+    "help_names": {
+     "cellar": 7,
+     "glass": 1,
+     "bottle": 1,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "spoon": 7,
+     "fork": 5,
+     "marker": 5,
+     "pencil": 4,
+     "pen": 3,
+     "block": 2,
+     "tape": 2,
+     "cube": 2,
+     "remote": 1,
+     "chopstick": 1,
+     "case": 1,
+     "pod": 1,
+     "spatula": 1,
+     "bottle": 1,
+     "knife": 1,
+     "battery": 1,
+     "crayon": 1,
+     "cutter": 1,
+     "eraser": 1,
+     "syringe": 1,
+     "teabag": 1,
+     "toothpaste": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v11 seed 0: splice, no chain": {
+   "tasks": 257,
+   "passed": 196,
+   "dev_all": 150,
+   "dev_seen": 34,
+   "dev_unseen_object": 59,
+   "dev_unseen_pair": 57,
+   "dev2": 46,
+   "unseen_tasks": 157,
+   "unseen_passed": 105,
+   "unseen_size_in_range": 129,
+   "unseen_other_checks_pass": 128,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 16,
+    "hurt": 14,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 3,
+     "chopstick": 3,
+     "remote": 2,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 4,
+     "toothpaste": 3,
+     "zucchini": 2,
+     "toy": 1,
+     "chopstick": 1,
+     "case": 1,
+     "battery": 1,
+     "cutter": 1
+    }
+   }
+  },
+  "v11 seed 0: splice with chain": {
+   "tasks": 257,
+   "passed": 204,
+   "dev_all": 152,
+   "dev_seen": 34,
+   "dev_unseen_object": 61,
+   "dev_unseen_pair": 57,
+   "dev2": 52,
+   "unseen_tasks": 157,
+   "unseen_passed": 113,
+   "unseen_size_in_range": 125,
+   "unseen_other_checks_pass": 139,
+   "chain_steps": {
+    "0: not touched (training name or no donor answer)": 100,
+    "1: donor size in the full-strength scene": 134,
+    "2: donor answer as written": 8,
+    "3: full-strength answer kept": 15
+   },
+   "against_full_strength": {
+    "help": 17,
+    "hurt": 7,
+    "help_names": {
+     "cellar": 7,
+     "toothbrush": 3,
+     "chopstick": 3,
+     "remote": 2,
+     "eggplant": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 4,
+     "case": 1,
+     "battery": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v11 seed 1: full strength": {
+   "tasks": 257,
+   "passed": 199,
+   "dev_all": 146,
+   "dev_seen": 37,
+   "dev_unseen_object": 55,
+   "dev_unseen_pair": 54,
+   "dev2": 53,
+   "unseen_tasks": 157,
+   "unseen_passed": 108,
+   "unseen_size_in_range": 122,
+   "unseen_other_checks_pass": 140,
+   "chain_steps": null
+  },
+  "v11 seed 1: donor as written": {
+   "tasks": 257,
+   "passed": 155,
+   "dev_all": 111,
+   "dev_seen": 23,
+   "dev_unseen_object": 50,
+   "dev_unseen_pair": 38,
+   "dev2": 44,
+   "unseen_tasks": 157,
+   "unseen_passed": 94,
+   "unseen_size_in_range": 130,
+   "unseen_other_checks_pass": 112,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 10,
+    "hurt": 54,
+    "help_names": {
+     "cellar": 4,
+     "toy": 1,
+     "carrot": 1,
+     "bottle": 1,
+     "eggplant": 1,
+     "lighter": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "spoon": 7,
+     "marker": 5,
+     "chopstick": 4,
+     "block": 4,
+     "pencil": 4,
+     "fork": 3,
+     "remote": 3,
+     "bottle": 3,
+     "tape": 2,
+     "pen": 2,
+     "spatula": 2,
+     "crayon": 2,
+     "syringe": 2,
+     "toothpaste": 2,
+     "case": 1,
+     "cube": 1,
+     "knife": 1,
+     "avocado": 1,
+     "battery": 1,
+     "cutter": 1,
+     "milk": 1,
+     "teabag": 1,
+     "zucchini": 1
+    }
+   }
+  },
+  "v11 seed 1: splice, no chain": {
+   "tasks": 257,
+   "passed": 203,
+   "dev_all": 154,
+   "dev_seen": 37,
+   "dev_unseen_object": 63,
+   "dev_unseen_pair": 54,
+   "dev2": 49,
+   "unseen_tasks": 157,
+   "unseen_passed": 112,
+   "unseen_size_in_range": 131,
+   "unseen_other_checks_pass": 134,
+   "chain_steps": null,
+   "against_full_strength": {
+    "help": 14,
+    "hurt": 10,
+    "help_names": {
+     "cellar": 5,
+     "toothbrush": 4,
+     "toy": 1,
+     "carrot": 1,
+     "chopstick": 1,
+     "lighter": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "zucchini": 2,
+     "case": 1,
+     "battery": 1,
+     "cutter": 1,
+     "milk": 1,
+     "toothpaste": 1
+    }
+   }
+  },
+  "v11 seed 1: splice with chain": {
+   "tasks": 257,
+   "passed": 207,
+   "dev_all": 154,
+   "dev_seen": 37,
+   "dev_unseen_object": 63,
+   "dev_unseen_pair": 54,
+   "dev2": 53,
+   "unseen_tasks": 157,
+   "unseen_passed": 116,
+   "unseen_size_in_range": 129,
+   "unseen_other_checks_pass": 141,
+   "chain_steps": {
+    "0: not touched (training name or no donor answer)": 100,
+    "1: donor size in the full-strength scene": 139,
+    "2: donor answer as written": 4,
+    "3: full-strength answer kept": 14
+   },
+   "against_full_strength": {
+    "help": 15,
+    "hurt": 7,
+    "help_names": {
+     "cellar": 5,
+     "toothbrush": 4,
+     "toy": 1,
+     "carrot": 1,
+     "chopstick": 1,
+     "eggplant": 1,
+     "lighter": 1,
+     "soap": 1
+    },
+    "hurt_names": {
+     "fork": 3,
+     "case": 1,
+     "battery": 1,
+     "cutter": 1,
+     "zucchini": 1
+    }
+   }
+  }
+ }
+}

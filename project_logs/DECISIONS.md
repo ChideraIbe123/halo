@@ -999,3 +999,34 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
 - The fresh set (`scenespec/data/fresh_v0.jsonl`, 120 tasks over the 40 held-out names) is scored once, at the
   end, for the final candidates only, and not before the participant approves its ranges
   (`scenespec/data/fresh_v0_review.csv`). Its files are never staged into a job.
+
+## 2026-12-03, night. Self-splice is the official entry; fresh set frozen; v10 rule
+
+- Participant, after the report at `dab66ded`:
+  1. **Official entry: the self-splice on v3u, by the rule.** `eval_command` and `run.command` use it. Plain v3u
+     and the three-way vote go in `result.points`. `final_review` stays false. Both caveats go in the notes and
+     the writeup: 11 of the 16 helped tasks are cellar and toothbrush, and the second-dev lead is one task.
+  2. The three-way vote stays the extra system result at 214. Voter set b (one adapter plus the few-shot prompt,
+     212) goes in the writeup as a point.
+  3. The frontier line goes in the writeup with cost per scene for the frontier model and for ours.
+  4. Broad labels: the participant checked the 60 by hand. 53 fine; 4 under the size bound (emerald, sapphire,
+     zircon, optocoupler); 3 doubtful (ethernet adapter, line clip, caviar spoon). The labels held up and the web
+     medians did not; noted in the writeup.
+  5. Fresh set: the participant reviewed all 40 names. 23 stay with the participant's ranges, 17 go
+     (`scenespec/sizes/freeze_fresh_v0.py` holds ranges, notes and reasons as given). The scorer is not changed.
+     Every kept sentence the parser could not read is rewritten into a form it reads, same object, target and
+     relation (16 sentences, by Claude, each checked with the parser). **The set is scored once, at the end, and
+     is reported as a rare objects check, not a headline. The 17 dropped names stay out of training too.**
+     Claude's choices: the gripper rule is "supported" for all 23 (every low middle extent is 8 cm or less);
+     targets are copied unchanged from the dev references.
+  6. Gallery: the four clips are re-rendered from the official method's scenes.
+- **Rule for v10, logged before any v10 score exists: v10 replaces v3u as the adapter only if, with the
+  self-splice on, the mean of its two seeds beats 207 by 8 or more on the pooled 257 (215 or more) and is not
+  below 52 on the second dev set.** Rows: the v3u rows plus the broad rows, minus phrase-keyed rows whose label
+  is outside the head noun's reviewed range, minus every name whose label has an extent under 0.5 cm. Two seeds,
+  v3u settings. The self-splice for a v10 adapter uses the v10 training names as its training list (Claude's
+  reading: "names not in the training list" means the list of the adapter being wrapped).
+- Regression check, clean rerun: MMLU 1,000 and GSM8K 300 with a fixed seed and exact match; the same 60 open
+  requests with a 1,200 token limit, each pair graded twice with the order swapped, only agreeing verdicts
+  counted; for the 10 refusal requests, declined / complied / complied with a warning per model.
+- Caps: Hugging Face 14 dollars, OpenAI 20 dollars. Test set unscored.

@@ -209,17 +209,76 @@ def wrote(row):
     return f"object {cm(ref['object_sorted_m'])} cm, target {200 * ref['target_half_m']:g} cm across and {100 * ref['target_height_m']:g} cm tall" if ref else "nothing that can be built"
 
 
-def card(task, rows, media, sizes):
+def gauges(task, rows, sizes):
+    """Each size the models wrote, on one line per quantity: the real-world range as a green band, plain Gemma's value
+    as a diamond and ours as a dot. A value outside the band is marked with a cross."""
+    obj, target = sizes["objects"][task["object_name"]], sizes["targets"][task["target_name"]]
+    refs = {side: rows[side][task["id"]]["against_reference"] for side, _, _ in SIDES}
+    value = lambda ref, k: None if ref is None else ref["object_sorted_m"][k] if k < 3 else 2 * ref["target_half_m"] if k == 3 else ref["target_height_m"]      # noqa: E731
+    lines = [(f"{task['object_name']}: {word} side", obj["low"][k], obj["high"][k], k) for k, word in ((2, "longest"), (1, "middle"), (0, "shortest"))]
+    lines += [(f"{task['target_name']}: width", 2 * target["half_m"][0], 2 * target["half_m"][1], 3), (f"{task['target_name']}: height", target["height_m"][0], target["height_m"][1], 4)]
+    out = []
+    for label, low, high, k in lines:
+        values = {side: value(refs[side], k) for side in refs}
+        top = 1.3 * max([high] + [v for v in values.values() if v is not None])
+        x = lambda v: 8 + 584 * v / top      # noqa: E731,B023
+        marks = ""
+        for side, y in (("base", 13), ("ours", 31)):
+            v = values[side]
+            if v is None:
+                continue
+            bad = not low - 1e-9 <= v <= high + 1e-9
+            shape = (f'<rect x="{x(v) - 6:.1f}" y="{y - 6}" width="12" height="12" transform="rotate(45 {x(v):.1f} {y})" class="m base{" off" if bad else ""}"/>' if side == "base"
+                     else f'<circle cx="{x(v):.1f}" cy="{y}" r="7" class="m ours{" off" if bad else ""}"/>')
+            anchor, dx = ("end", -12) if x(v) > 520 else ("start", 12)
+            marks += shape + f'<text x="{x(v) + dx:.1f}" y="{y + 4}" text-anchor="{anchor}" class="{"offt" if bad else "t"}">{100 * v:g} cm{" ✗" if bad else ""}</text>'
+        out.append(f'<div class="glabel">{html.escape(label)}<br><span>real: {100 * low:g} to {100 * high:g} cm</span></div>'
+                   f'<svg viewBox="0 0 600 44" role="img" aria-label="{html.escape(label)}"><rect x="8" y="21" width="584" height="2" class="axis"/>'
+                   f'<rect x="{x(low):.1f}" y="2" width="{max(3, x(high) - x(low)):.1f}" height="40" rx="4" class="band"/>{marks}</svg>')
+    missing = [label for side, label, _ in SIDES if refs[side] is None]
+    note = f'<p class="small">{missing[0]} wrote nothing that can be built, so it has no marks.</p>' if missing else ""
+    return ('<p class="gkey"><span class="k band"></span>real-world range <span class="k d"></span>plain Gemma <span class="k c"></span>ours &nbsp; ✗ = outside the range</p>'
+            f'<div class="gauges">{"".join(out)}</div>{note}')
+
+
+def top_view(task, answer, row):
+    """The table from above, to scale: the object and the target where the model put them."""
+    try:
+        spec = parse_spec(answer)
+    except SpecError:
+        return '<div class="tv none">no scene</div>'
+    o, t = spec.object, spec.target
+    failed = set(reasons(row))
+    cx, cy = 100 * (o.xy_m[0] + t.xy_m[0]) / 2, 100 * (o.xy_m[1] + t.xy_m[1]) / 2
+    px = lambda x, y: (150 - (100 * y - cy) * 3.2, 105 - (100 * x - cx) * 3.2)      # noqa: E731 - robot at the bottom, its forward direction up
+    (ox, oy), (tx, ty) = px(*o.xy_m), px(*t.xy_m)
+    half = 320 * t.half_m
+    cls = "tgt" + (" bad" if 2 in failed else "")
+    target = f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="{half:.1f}" class="{cls}"/>' if t.footprint == "round" else f'<rect x="{tx - half:.1f}" y="{ty - half:.1f}" width="{2 * half:.1f}" height="{2 * half:.1f}" class="{cls}"/>'
+    lx, ly = 320 * o.size_m[0], 320 * o.size_m[1]
+    cls = "obj" + (" bad" if failed & {1, 3, 4} else "")
+    obj = f'<rect x="{ox - ly / 2:.1f}" y="{oy - lx / 2:.1f}" width="{ly:.1f}" height="{lx:.1f}" transform="rotate({-np.degrees(o.yaw_rad):.1f} {ox:.1f} {oy:.1f})" class="{cls}"/>'
+    grid = "".join(f'<line x1="{k}" y1="0" x2="{k}" y2="210" class="grid"/>' for k in range(22, 300, 32)) + "".join(f'<line x1="0" y1="{k}" x2="300" y2="{k}" class="grid"/>' for k in range(9, 210, 32))
+    return f'<svg class="tv" viewBox="0 0 300 210" role="img" aria-label="top view">{grid}{target}{obj}<text x="6" y="204" class="t">from above, to scale; grid 10 cm</text></svg>'
+
+
+def waffle(rows, tasks):
+    """One square per task, in task order: green passes, red fails."""
+    return '<div class="waffle">' + "".join(f'<i class="{"p" if rows[t["id"]]["passed"] is True else "f"}" title="{html.escape(t["text"])}"></i>' for t in tasks) + "</div>"
+
+
+def card(task, rows, media, sizes, answers):
     m, cols = media[task["id"]], []
     for side, _, _ in SIDES:
         row = rows[side][task["id"]]
         ok = row["passed"] is True
         why = "".join(f"<li>{html.escape(x[0].upper() + x[1:])}.</li>" for x in explain(row, task, sizes))
-        cols.append(f'''<div class="col {side}"><div class="verdict"><span class="badge {"ok" if ok else "bad"}">{"PASS" if ok else "FAIL"}</span>
+        cols.append(f'''<div class="col {side}">{top_view(task, answers[side][task["id"]], row)}<div class="verdict"><span class="badge {"ok" if ok else "bad"}">{"PASS" if ok else "FAIL"}</span>
 <span class="who">{"Plain Gemma" if side == "base" else "Ours"}</span></div><ul>{why}</ul>
 <p class="small">It wrote: {html.escape(wrote(row))}.<br>Arm clip: {html.escape(arm_words(m[side].get("arm")))}.</p></div>''')
     return (f'<div class="card"><p class="task">&ldquo;{html.escape(task["text"])}&rdquo; <span class="id">{task["id"]}</span></p>'
-            f'<video src="{m["clip"]}" poster="{m["poster"]}" muted loop playsinline controls preload="none" class="auto"></video><div class="pair">{"".join(cols)}</div></div>')
+            f'{gauges(task, rows, sizes)}<div class="pair">{"".join(cols)}</div>'
+            f'<details open><summary>The arm trying the task in each scene</summary><video src="{m["clip"]}" poster="{m["poster"]}" muted loop playsinline controls preload="none" class="auto"></video></details></div>')
 
 
 CSS = """
@@ -251,6 +310,17 @@ video { width: 100%; height: auto; display: block; border-radius: 8px; backgroun
 .badge { display: inline-block; font-weight: 750; font-size: .95rem; padding: 2px 12px; border-radius: 6px; color: #fff; letter-spacing: .03em; } .badge.ok { background: #1d7a43; } .badge.bad { background: #b3261e; }
 .col ul { margin: 8px 0 6px; padding-left: 20px; font-size: .95rem; } .small { margin: 0; color: var(--muted); font-size: .85rem; }
 pre { white-space: pre-wrap; word-break: break-word; font: .85rem/1.5 ui-monospace, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 8px 0; }
+.gauges { display: grid; grid-template-columns: minmax(120px, 210px) 1fr; gap: 4px 12px; align-items: center; margin: 4px 0 6px; }
+.glabel { font-size: .9rem; font-weight: 600; line-height: 1.25; } .glabel span { font-weight: 400; color: var(--muted); font-size: .8rem; }
+.gauges svg { width: 100%; height: auto; display: block; overflow: visible; } .axis { fill: var(--line); } .band { fill: #37a35f; opacity: .28; }
+.m.base { fill: var(--base); } .m.ours { fill: var(--ours); } .m.off { stroke: var(--bad); stroke-width: 3; } svg text { font: 13px system-ui, sans-serif; fill: var(--fg); } svg text.offt { fill: var(--bad); font-weight: 700; }
+.gkey { font-size: .82rem; color: var(--muted); margin: 0 0 6px; max-width: none; } .k { display: inline-block; width: 12px; height: 12px; margin: 0 5px 0 12px; vertical-align: -1px; }
+.k.band { opacity: .45; border-radius: 2px; margin-left: 0; } .k.d { background: var(--base); transform: rotate(45deg) scale(.8); } .k.c { background: var(--ours); border-radius: 50%; }
+.tv { width: 100%; height: auto; display: block; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; margin-bottom: 10px; } .tv.none { aspect-ratio: 300 / 210; display: flex; align-items: center; justify-content: center; color: var(--bad); font-weight: 650; }
+.grid { stroke: var(--line); stroke-width: 1; } .tgt { fill: #6f9fb3; fill-opacity: .35; stroke: #3f7890; stroke-width: 2; } .obj { fill: #f08c1e; fill-opacity: .85; stroke: #9a5200; stroke-width: 1.5; }
+.tgt.bad, .obj.bad { stroke: var(--bad); stroke-width: 3; stroke-dasharray: 5 3; }
+details { margin-top: 12px; } summary { cursor: pointer; font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
+.waffle { display: grid; grid-template-columns: repeat(26, 1fr); gap: 2px; margin-top: 14px; } .waffle i { aspect-ratio: 1; border-radius: 2px; } .waffle .p { background: #2f9e5b; } .waffle .f { background: #d9534a; opacity: .75; }
 mark { background: var(--mark); color: var(--markfg); border-radius: 3px; padding: 0 2px; }
 """
 
@@ -283,11 +353,11 @@ def main():
     failing = [[sum(k in reasons(r) for r in rows[side].values()) for side, _, _ in SIDES] for k in range(len(REASONS))]
     left, right = spec_diff(answers["base"][worked], answers["ours"][worked])
     w = by_id[worked]
-    rule_cards = "".join(f"<h3>{label}</h3>" + "".join(card(by_id[k], rows, media, sizes) for k in ruled[g]) for g, label in GROUPS.items())
+    rule_cards = "".join(f"<h3>{label}</h3>" + "".join(card(by_id[k], rows, media, sizes, answers) for k in ruled[g]) for g, label in GROUPS.items())
     ruled_passed = {side: sum(rows[side][k]["passed"] is True for ks in ruled.values() for k in ks) for side in rows}
     pct = {side: 100 * passed[side] / len(tasks) for side in passed}
     stats = "".join(f'<div class="stat {side}"><div class="label">{label}</div><div class="big">{passed[side]}<span class="of"> of {len(tasks)} tasks pass ({pct[side]:.0f}%)</span></div>'
-                    f'<div class="track"><span class="fill {side}" style="width:{pct[side]:.1f}%"></span></div></div>'
+                    f'{waffle(rows[side], tasks)}</div>'
                     for side, label in (("base", "Plain Gemma, no adapter"), ("ours", "Ours: fine-tuned Gemma with the self-splice")))
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -295,7 +365,7 @@ def main():
 <h1>Give a model one sentence. Does it write a robot scene that makes sense?</h1>
 <p class="lead">Plain Gemma gets {passed["base"]} of {len(tasks)} scenes right. Our method gets {passed["ours"]}.</p>
 <div class="hero">{stats}</div>
-<p class="note">Private draft, local only. Dev tasks only; the test set and the fresh set are not scored.</p>
+<p class="note">Each square is one task: green passes, red fails. Same {len(tasks)} tasks, same order, on both sides. Private draft, local only. Dev tasks only; the test set and the fresh set are not scored.</p>
 <h2>See it in 30 seconds</h2>
 <p class="note">Same sentence, both models. Left is plain Gemma, right is ours. The same scripted arm tries the task in each scene, then the checker's verdict appears. These three tasks were picked by hand.</p>
 <video src="comparison.mp4" poster="pictures/{HAND[0]}.jpg" controls muted playsinline preload="metadata"></video>
@@ -306,6 +376,7 @@ def main():
 <li>A fixed checker asks whether the scene is fair and realistic: real-world sizes, the object fits, and it does not start already in place.</li>
 <li>PASS or FAIL is that verdict. The arm clip is an illustration and is not part of the score.</li>
 </ol>
+<p class="note">On each task below, the green bands are the real-world size ranges the checker uses. A model does well when its marks land inside the bands. The small drawings show the table from above, to scale, with anything the checker rejected outlined in red dashes.</p>
 <p class="note">About the pictures: the scene format has one object shape, a box, so every object is a box in the physics. For reading, the pictures draw a rounder shape inside the same box where the name suggests one
 (a bottle as a cylinder, a lemon as an ellipsoid), take colours from colour words in the sentence, and use a close camera. Sizes, positions and verdicts are exactly what the model wrote and the checker decided.</p>
 <h2>What goes wrong</h2>
@@ -325,7 +396,7 @@ Of these twelve, plain Gemma passes {ruled_passed["base"]} and ours passes {rule
 </div>
 <h2>Four tasks picked by hand</h2>
 <p class="note">These four were picked by hand because they show the difference most clearly. They are not a sample. The video at the top uses the first three.</p>
-{"".join(card(by_id[k], rows, media, sizes) for k in HAND)}
+{"".join(card(by_id[k], rows, media, sizes, answers) for k in HAND)}
 <script>
 const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {{}}) : e.target.pause()), {{threshold: 0.6}});
 document.querySelectorAll('video.auto').forEach(v => seen.observe(v));

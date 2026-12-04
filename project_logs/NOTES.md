@@ -545,3 +545,22 @@ Open points for the participant before the go:
 - Folder size 12.5 MB, video 30.8 s. Test set and fresh set not read or scored.
 - Second pass the same day, after the participant found the page unclear and asked why every object is a block: one side-by-side clip per task, a short "how to read this page" section, the video at the top, a legend of object and target on each frame, and render-only rounder shapes by object name (cylinder, ellipsoid, capsule drawn inside the same box). The scene format has one shape, a box, and the physics still uses it; the page says so.
 - Third pass: the participant found the improvement hard to see. Added a pass/fail grid of all 257 tasks per model at the top, and on each task a gauge per size (real-world range as a band, each model's value as a mark; agrees with the checker on all 499 buildable answers) and a to-scale top view with rejected items outlined.
+
+## 2026-12-04. Organizers' news and the upstream competition branch (fetched, not merged)
+
+- News as given by the participant from Discord and its FAQ of December 3: the eight points are in DECISIONS.md
+  (deadline December 13; several models allowed; general-ability check on instruction following, knowledge, math
+  and tool use; one entry per team per track, a second track possible with the same method on another model; eval
+  up to 2 hours; top five retrained from the training command; writeup on a Space or Lovable, prose by the
+  participant; trajectories needed for the best overall prizes).
+- `git fetch halo`: `halo/competition` is at `f872dce7`; our last merge is `db5cca3f`, which is also
+  `base_commit` in the manifest. 113 files changed, 8,601 lines added, 535 removed.
+  - `AGENTS.md`: one sentence added. Rows listed in `competition/relaxed_repeats.py` (four Muse rows) may be
+    measured twice per side through that script. Nothing else changed.
+  - `competition/submission.yaml` (the template): no change. Its comment still gives December 10 as the deadline.
+  - `competition/relaxed_repeats.py`: new, for those four optimization rows only.
+  - `README.md`: change notes of December 3 and 4. Each says no file the reference benchmarks hash changed and a
+    merge is not required; a merge moves `base_commit` to the tip. Fixes are in offline and online GRPO dataset
+    maps, the White Circle scorer (pacing, retries), VLM string content, the ReAct parser, tied-embedding LoRA
+    saves, and Muse support on the branch.
+  - Nothing in the diff touches the Gemma SFT LoRA path we train with, by the file list. Not merged.

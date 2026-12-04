@@ -1035,3 +1035,52 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   1,000, GSM8K 293 against 290 of 300, open requests with both orders agreeing 9 better, 32 same, 13 worse, 6
   disagree; refusals declined 8 against 7. New wording: self-splice 209 and 206 against 207. Fresh clone of the
   rebuilt clean branch: 207. The test run plan is in NOTES.md and waits for the participant's go.
+
+## 2026-12-04. Organizers' news; decisions after the report at 06e5a802; rules for the next block
+
+Everything in this entry is logged before any score it governs exists.
+
+- **News from the organizers** (source: the participant, from Discord and the Discord FAQ updated December 3; not
+  read by Claude). (1) The deadline moved to December 13. (2) A submission may train and use several models, as
+  long as the trained model is the track's model. (3) A fine-tune that gets worse at general tasks loses points;
+  their check covers instruction following, general knowledge, math and tool use, with private sets. (4) One
+  submission per team per track is judged; the same method on a different model may go to a second post-training
+  track as its own branch, manifest and writeup. (5) The eval may take up to 2 hours; they prefer an eval that
+  calls a vLLM server but run the command as written. (6) They retrain the top five entries from the training
+  command. (7) The writeup must be on a Hugging Face Space or Lovable; text generated in one go costs points, so
+  the participant writes the prose. **Claude writes no writeup prose from here on: figures, tables and data
+  only.** (8) Trajectories are needed to be eligible for the best overall prizes.
+- **Decisions.** (1) Test run: not now. The plan is Thursday December 10, on the participant's go. **Nothing is
+  scored on the test set, the fresh set or set B before that.** (2) v10 is closed and v3u stays the adapter.
+  Result as recorded: seven times more names did not improve sizes on unseen names. (3) The regression numbers
+  stay in `limitations` for now. (4) Gallery and large result files go into the private dataset repo so the clean
+  branch can fetch them. (5) The broad data is kept for release as an extra dataset. (6) The three-way vote is a
+  candidate for the official entry again, because several models are allowed; no change now. The official method
+  will be chosen on set A (below), by a rule the participant sends before any set A score. (7) RL is the
+  teammate's work; Claude starts no GRPO run.
+- **Rule for the donor vote.** It replaces the self-splice as the official entry only if it beats it on dev
+  unseen objects (62), is not below it on dev2 (52), and is ahead on the pooled 257 by 8 or more (215). Fixed
+  choices: the object size is the per-rank median of every finished donor among the few-shot prompt, v3u at
+  strength 0.5, the direct question and the thinking question; with an even count, the geometric mean of the
+  middle two. Then the same splice, check and chain as the self-splice, for names not in the training list only.
+  One try. Every subset of the four donors, and the version with v3u at full strength as a fifth voter, are
+  scored for information only. The direct-question prompt is written once (`scenespec/prompt.py`,
+  `build_size_question`), before any score, with no example from a held-out name, and is not tuned. The thinking
+  donor is the same question with thinking on and a 4,096 token limit. Claude's readings, fixed here: a donor is
+  "finished" on a task when its answer yields three positive sizes (for the two scene donors, when the answer
+  parses as a scene); "per-rank" means each donor's three sizes are sorted first, as in the self-splice; the
+  chain's second step stays the v3u strength 0.5 answer as written.
+- **Rule for v11 (replay of general rows).** v11 replaces v3u only if both hold: on each of the four general
+  checks (MMLU 1,000, GSM8K 300, 200 IFEval prompts, 200 function-calling prompts) it is within 1 point of base
+  or better; and with the self-splice on, the mean of its two seeds on the pooled 257 is 203 or more and its mean
+  on dev2 is 50 or more. If it passes, seed 0 is the adapter. Claude's reading: "1 point" is one percentage
+  point of that check's score, and each seed must meet the first condition.
+- **Bigger held-out set.** Built now; nothing on it is scored until the participant has approved the references.
+  It is split by name with a fixed seed into set A and set B of equal size. **Set A is for decisions from now on.
+  Set B is sealed and is scored once, at the end, with the test set.** Its references come from the frontier
+  model, so that model's own score on this set is flattered. The split seed is 20261204.
+- **Rule for a new adapter from the RL work.** It replaces v3u only if, with the official wrapper on, the mean of
+  two seeds beats the official entry by 8 or more on the pooled 257 and is not below it on dev2.
+- Modal: the spend limit stays 0 and no job may go past the credit; the balance is checked before any Modal job.
+- Caps for this block: Hugging Face 17 dollars, Modal 20 dollars once the credit shows, OpenAI 120 dollars,
+  Firecrawl 2,000 credits.

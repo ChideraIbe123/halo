@@ -74,36 +74,57 @@ def explain(row, task, sizes):
     return out
 
 
+def no_scene_panel(tag, tag_rgb, why, answer):
+    """A frame-sized card for an answer the compiler cannot build."""
+    layer = Image.new("RGB", (WIDTH, HEIGHT), (38, 30, 32))
+    d, big, mid, mono = ImageDraw.Draw(layer), ImageFont.truetype(FONT, 34), ImageFont.truetype(FONT, 18), ImageFont.truetype("/System/Library/Fonts/Menlo.ttc", 14)
+    width = d.textlength(tag, font=mid)
+    d.rounded_rectangle([10, 10, 26 + width, 40], 8, fill=tag_rgb)
+    d.text((18, 15), tag, font=mid, fill=(255, 255, 255))
+    d.text((28, 84), "No scene", font=big, fill=(255, 150, 140))
+    d.text((28, 132), "This answer cannot be built into a scene:", font=mid, fill=(235, 235, 235))
+    d.text((28, 158), why[:66], font=mid, fill=(235, 235, 235))
+    d.text((28, 204), "What it wrote:", font=mid, fill=(170, 176, 186))
+    for k in range(0, min(len(answer), 62 * 12), 62):
+        d.text((28, 232 + 18 * (k // 62)), answer[k: k + 62], font=mono, fill=(210, 214, 220))
+    return np.asarray(layer)
+
+
 def render_job(job):
-    """One side of one task: a picture and a clip of the arm, or the reason no scene exists."""
+    """One task, both sides: a side-by-side poster and clip of the arm in each scene; a card where no scene exists."""
     warnings.filterwarnings("ignore")
-    out, name = Path(job["out"]), f"{job['id']}_{job['side']}"
-    try:
-        spec = parse_spec(job["answer"])
-    except SpecError as error:
-        return dict(id=job["id"], side=job["side"], no_scene=str(error))
-    try:
-        scene = Scene(spec, job["task"], Path(job["menagerie"]), job["tag"], tuple(job["tag_rgb"]))
-    except Exception as error:      # noqa: BLE001 - a spec the compiler refuses still gets a card
-        return dict(id=job["id"], side=job["side"], no_scene=f"the compiler refused it: {error}")
-    still = scene.still()
-    cv2.imwrite(str(out / "pictures" / f"{name}.jpg"), cv2.cvtColor(still, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 86])
-    checks, frames = scene.attempt()
-    scene.close()
-    clip = None
-    if frames:
-        clip = f"clips/{name}.mp4"
-        writer = cv2.VideoWriter(str(out / clip), cv2.VideoWriter_fourcc(*"avc1"), CLIP_FPS, (WIDTH, HEIGHT))
-        for frame in [still] * 12 + frames + [frames[-1]] * 30:
-            writer.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
-        writer.release()
-        cv2.imwrite(str(out / "pictures" / f"{name}_end.jpg"), cv2.cvtColor(frames[-1], cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 86])
-        if job["keep_frames"]:
-            np.save(out / "clips" / f"{name}.npy", np.stack([still] + frames))
-    return dict(id=job["id"], side=job["side"], picture=f"pictures/{name}.jpg", clip=clip, arm=checks, colour_words=scene.words)
+    out, result, sides = Path(job["out"]), dict(id=job["id"]), []
+    for side, tag, rgb in SIDES:
+        try:
+            scene = Scene(parse_spec(job["answers"][side]), job["task"], Path(job["menagerie"]), tag, rgb)
+        except SpecError as error:
+            result[side] = dict(no_scene=str(error).split(": ", 1)[-1])
+        except Exception as error:      # noqa: BLE001 - a spec the compiler refuses still gets a card
+            result[side] = dict(no_scene=f"the compiler refused it: {error}")
+        else:
+            still = scene.still()
+            checks, frames = scene.attempt()
+            scene.close()
+            result[side] = dict(arm=checks)
+            sides.append([still] * 15 + (frames or [still]))
+            continue
+        sides.append([no_scene_panel(tag, rgb, result[side]["no_scene"], job["answers"][side])])
+    steps = max(len(f) for f in sides)
+    both = [np.hstack([f[min(k, len(f) - 1)] for f in sides]) for k in range(steps)]
+    result["poster"], result["clip"] = f"pictures/{job['id']}.jpg", f"clips/{job['id']}.mp4"
+    cv2.imwrite(str(out / result["poster"]), cv2.cvtColor(both[0], cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
+    writer = cv2.VideoWriter(str(out / result["clip"]), cv2.VideoWriter_fourcc(*"avc1"), CLIP_FPS, (2 * WIDTH, HEIGHT))
+    for frame in both + [both[-1]] * 45:
+        writer.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
+    writer.release()
+    if job["keep_frames"]:
+        np.save(out / "clips" / f"{job['id']}.npy", np.stack(both))
+    return result
 
 
 def arm_words(checks):
+    if checks is None:
+        return "no scene, so nothing for the arm to try"
     failed = [ARM[k] for k, ok in checks.items() if not ok]
     return "the arm completes the task" if not failed else failed[0]
 
@@ -120,8 +141,8 @@ def video(tasks, rows, media, out, file):
     writer = cv2.VideoWriter(str(file), cv2.VideoWriter_fourcc(*"avc1"), CLIP_FPS, (1280, 720))
     total = 0
     for number, task in enumerate(tasks, 1):
-        frames = {side: np.load(out / "clips" / f"{task['id']}_{side}.npy") for side, _, _ in SIDES}
-        steps = max(len(f) for f in frames.values())
+        frames = np.load(out / "clips" / f"{task['id']}.npy")
+        steps = len(frames)
 
         def top(d):
             d.text((20, 14), f"Same sentence, two scene writers   ({number} of {len(tasks)})", font=small, fill=(170, 176, 186))
@@ -140,15 +161,13 @@ def video(tasks, rows, media, out, file):
                         d.text((x + 16, 54), "PASS" if ok else "FAIL", font=mid, fill=(255, 255, 255))
                         words = "scene passes every check" if ok else REASONS[min(reasons(row), key=(0, 4, 3, 1, 2, 5, 6).index)].lower()
                         d.text((x + 106, 46), words[:48], font=small, fill=(235, 238, 242))
-                        d.text((x + 106, 68), arm_words(media[task["id"], side]["arm"])[:48], font=small, fill=(170, 176, 186))
+                        d.text((x + 106, 68), arm_words(media[task["id"]][side].get("arm"))[:48], font=small, fill=(170, 176, 186))
                     else:
                         d.text((x, 50), "the same scripted arm tries the task in the scene it wrote", font=small, fill=(170, 176, 186))
             return text_layer((1280, 150), draw)
         running, verdict = bottom(False), bottom(True)
-        for step in [0] * 24 + list(range(steps)) + [steps - 1] * 66:
-            panels = np.hstack([frames[side][min(step, len(frames[side]) - 1)] for side, _, _ in SIDES])
-            last = step == steps - 1
-            writer.write(cv2.cvtColor(np.vstack([header, panels, verdict if last else running]), cv2.COLOR_RGB2BGR))
+        for step in [0] * 10 + list(range(steps)) + [steps - 1] * 66:
+            writer.write(cv2.cvtColor(np.vstack([header, frames[step], verdict if step == steps - 1 else running]), cv2.COLOR_RGB2BGR))
             total += 1
     writer.release()
     return total / CLIP_FPS
@@ -185,50 +204,53 @@ def bars(counts, total, labels):
     return "".join(out)
 
 
-def card(task, rows, media, sizes, note=""):
-    cols = []
-    for side, label, _ in SIDES:
-        row, m = rows[side][task["id"]], media[task["id"], side]
+def wrote(row):
+    ref = row["against_reference"]
+    return f"object {cm(ref['object_sorted_m'])} cm, target {200 * ref['target_half_m']:g} cm across and {100 * ref['target_height_m']:g} cm tall" if ref else "nothing that can be built"
+
+
+def card(task, rows, media, sizes):
+    m, cols = media[task["id"]], []
+    for side, _, _ in SIDES:
+        row = rows[side][task["id"]]
         ok = row["passed"] is True
-        why = "; ".join(explain(row, task, sizes))
-        head = f'<div class="who {side}">{"Plain Gemma (no adapter)" if side == "base" else "Ours (v3u with the self-splice)"}</div>'
-        verdict = f'<p class="verdict"><span class="badge {"ok" if ok else "bad"}">{"PASS" if ok else "FAIL"}</span> {html.escape(why)}</p>'
-        if m.get("no_scene"):
-            body = (f'<div class="none"><b>No scene.</b> The compiler cannot build this answer: {html.escape(m["no_scene"])}.<br>What it wrote:<pre>{html.escape(rows[side][task["id"]]["output"])}</pre></div>')
-        else:
-            body = f'<img src="{m["picture"]}" alt="{html.escape(label)} scene" loading="lazy">'
-            if m["clip"]:
-                body += (f'<p class="arm">Clip: the arm tries the task (the still shows how it ends).</p><video src="{m["clip"]}" poster="{m["picture"][:-4]}_end.jpg" muted loop playsinline controls preload="none"></video>'
-                         f'<p class="arm">Arm in this scene: {html.escape(arm_words(m["arm"]))}.</p>')
-            else:
-                body += f'<p class="arm">No clip: {html.escape(arm_words(m["arm"]))}.</p>'
-        cols.append(f'<div class="col">{head}{body}{verdict}</div>')
-    return (f'<div class="card"><p class="task">&ldquo;{html.escape(task["text"])}&rdquo; <span class="id">{task["id"]}{note}</span> '
-            f'<button class="play" type="button">Play both clips</button></p><div class="pair">{"".join(cols)}</div></div>')
+        why = "".join(f"<li>{html.escape(x[0].upper() + x[1:])}.</li>" for x in explain(row, task, sizes))
+        cols.append(f'''<div class="col {side}"><div class="verdict"><span class="badge {"ok" if ok else "bad"}">{"PASS" if ok else "FAIL"}</span>
+<span class="who">{"Plain Gemma" if side == "base" else "Ours"}</span></div><ul>{why}</ul>
+<p class="small">It wrote: {html.escape(wrote(row))}.<br>Arm clip: {html.escape(arm_words(m[side].get("arm")))}.</p></div>''')
+    return (f'<div class="card"><p class="task">&ldquo;{html.escape(task["text"])}&rdquo; <span class="id">{task["id"]}</span></p>'
+            f'<video src="{m["clip"]}" poster="{m["poster"]}" muted loop playsinline controls preload="none" class="auto"></video><div class="pair">{"".join(cols)}</div></div>')
 
 
 CSS = """
-:root { --bg:#f6f6f2; --fg:#1b1c1e; --muted:#62656b; --line:#d8d8d0; --card:#fff; --ok:#1d7a43; --bad:#b3261e; --base:#8b9099; --ours:#1c68be; --mark:#ffe08a; --markfg:#3a2a00; }
-@media (prefers-color-scheme: dark) { :root { --bg:#15161a; --fg:#ececea; --muted:#a2a5ab; --line:#33363c; --card:#1e2025; --ok:#5fcf8a; --bad:#f28b82; --base:#9aa0aa; --ours:#5aa2f0; --mark:#806400; --markfg:#fff3c4; } }
+:root { --bg:#f5f4ef; --fg:#18191b; --muted:#5f636a; --line:#dcdbd3; --card:#fff; --ok:#1d7a43; --bad:#b3261e; --base:#8b9099; --ours:#1c68be; --mark:#ffe08a; --markfg:#3a2a00; --tint-ok:#eaf5ee; --tint-bad:#fbeceb; }
+@media (prefers-color-scheme: dark) { :root { --bg:#141518; --fg:#ededeb; --muted:#a3a6ad; --line:#32353b; --card:#1d1f24; --ok:#5fcf8a; --bad:#f28b82; --base:#9aa0aa; --ours:#5aa2f0; --mark:#806400; --markfg:#fff3c4; --tint-ok:#17281e; --tint-bad:#2c1a19; } }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; margin: 0 auto; max-width: 1120px; padding: 28px 16px 60px; }
-h1 { font-size: 1.7rem; margin: 0 0 6px; } h2 { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); } h3 { font-size: 1rem; margin: 22px 0 8px; color: var(--muted); }
-p.note { color: var(--muted); margin: 4px 0 10px; max-width: 78ch; }
-.barrow { display: grid; grid-template-columns: minmax(120px, 250px) 1fr; gap: 12px; align-items: center; margin: 8px 0; }
-.barlabel { font-size: .95rem; } .bar { display: flex; align-items: center; gap: 8px; height: 20px; margin: 2px 0; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.55 system-ui, sans-serif; margin: 0 auto; max-width: 1040px; padding: 36px 18px 72px; }
+h1 { font-size: 2.1rem; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: 1.4rem; margin: 56px 0 6px; } h3 { font-size: .85rem; margin: 30px 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+p { max-width: 70ch; } p.note { color: var(--muted); margin: 4px 0 14px; font-size: .95rem; } p.lead { font-size: 1.1rem; margin: 0 0 6px; }
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 26px 0 8px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.stat .big { font-size: 3.2rem; font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums; } .stat .of { font-size: 1.1rem; color: var(--muted); font-weight: 500; }
+.stat .label { font-weight: 650; margin-bottom: 8px; } .stat.base .big, .stat.base .label { color: var(--base); } .stat.ours .big, .stat.ours .label { color: var(--ours); }
+.track { height: 12px; background: var(--line); border-radius: 6px; margin-top: 12px; overflow: hidden; } .track span { display: block; height: 100%; border-radius: 6px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font-size: .95rem; counter-increment: s; }
+.steps li::before { content: counter(s); display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: .8rem; font-weight: 700; margin-right: 8px; }
+.barrow { display: grid; grid-template-columns: minmax(130px, 270px) 1fr; gap: 14px; align-items: center; margin: 10px 0; }
+.bar { display: flex; align-items: center; gap: 8px; height: 18px; margin: 3px 0; }
 .fill { display: block; height: 100%; border-radius: 3px; min-width: 2px; } .fill.base { background: var(--base); } .fill.ours { background: var(--ours); } .n { font-variant-numeric: tabular-nums; font-size: .9rem; }
-.score .bar { height: 34px; } .score .n { font-size: 1.3rem; font-weight: 700; }
-.legend span { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 5px 0 14px; vertical-align: -1px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin: 0 0 16px; }
-.task { margin: 0 0 10px; font-weight: 650; font-size: 1.05rem; } .id { color: var(--muted); font-weight: 400; font-size: .8rem; }
-.play { float: right; font: inherit; font-size: .85rem; padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--fg); cursor: pointer; }
-.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-.who { font-weight: 650; font-size: .9rem; margin-bottom: 6px; } .who.base { color: var(--base); } .who.ours { color: var(--ours); }
-img, video { width: 100%; height: auto; display: block; border-radius: 6px; background: #000; margin-bottom: 6px; }
-.none { border: 1px dashed var(--bad); border-radius: 6px; padding: 12px; font-size: .92rem; min-height: 200px; }
-pre { white-space: pre-wrap; word-break: break-word; font: .82rem/1.45 ui-monospace, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 8px 0 0; }
-.verdict { margin: 6px 0 0; font-size: .93rem; } .arm { margin: 0; color: var(--muted); font-size: .88rem; }
-.badge { display: inline-block; font-weight: 700; font-size: .78rem; padding: 1px 8px; border-radius: 5px; color: #fff; } .badge.ok { background: #1d7a43; } .badge.bad { background: #b3261e; }
+.legend span { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin: 0 6px 0 16px; vertical-align: -1px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0 0 20px; }
+.task { margin: 0 0 12px; font-weight: 650; font-size: 1.2rem; max-width: none; } .id { color: var(--muted); font-weight: 400; font-size: .75rem; }
+video { width: 100%; height: auto; display: block; border-radius: 8px; background: #000; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; } @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+.col { border-radius: 8px; padding: 10px 12px; border: 1px solid var(--line); min-width: 0; }
+.verdict { display: flex; align-items: center; gap: 10px; } .who { font-weight: 650; } .col.base .who { color: var(--base); } .col.ours .who { color: var(--ours); }
+.badge { display: inline-block; font-weight: 750; font-size: .95rem; padding: 2px 12px; border-radius: 6px; color: #fff; letter-spacing: .03em; } .badge.ok { background: #1d7a43; } .badge.bad { background: #b3261e; }
+.col ul { margin: 8px 0 6px; padding-left: 20px; font-size: .95rem; } .small { margin: 0; color: var(--muted); font-size: .85rem; }
+pre { white-space: pre-wrap; word-break: break-word; font: .85rem/1.5 ui-monospace, Menlo, monospace; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; margin: 8px 0; }
 mark { background: var(--mark); color: var(--markfg); border-radius: 3px; padding: 0 2px; }
 """
 
@@ -252,9 +274,9 @@ def main():
     ruled = {g: [k for k in order if rows["base"][k]["group"] == g][:4] for g in GROUPS}
     worked = next(k for k in order if rows["ours"][k]["passed"] is True and rows["base"][k]["passed"] is not True and rows["base"][k]["stage1"])
     shown = [k for ks in ruled.values() for k in ks] + [k for k in HAND if k not in sum(ruled.values(), [])]
-    jobs = [dict(id=k, side=side, task=by_id[k], answer=answers[side][k], tag=label, tag_rgb=rgb, out=str(out), menagerie=args.menagerie, keep_frames=k in HAND[:3]) for k in shown for side, label, rgb in SIDES]
+    jobs = [dict(id=k, task=by_id[k], answers={side: answers[side][k] for side in answers}, out=str(out), menagerie=args.menagerie, keep_frames=k in HAND[:3]) for k in shown]
     with ProcessPoolExecutor(6) as pool:
-        media = {(m["id"], m["side"]): m for m in pool.map(render_job, jobs)}
+        media = {m["id"]: m for m in pool.map(render_job, jobs)}
     seconds = video([by_id[k] for k in HAND[:3]], rows, media, out, out / "comparison.mp4")
     for file in (out / "clips").glob("*.npy"):
         file.unlink()
@@ -263,56 +285,61 @@ def main():
     w = by_id[worked]
     rule_cards = "".join(f"<h3>{label}</h3>" + "".join(card(by_id[k], rows, media, sizes) for k in ruled[g]) for g, label in GROUPS.items())
     ruled_passed = {side: sum(rows[side][k]["passed"] is True for ks in ruled.values() for k in ks) for side in rows}
+    pct = {side: 100 * passed[side] / len(tasks) for side in passed}
+    stats = "".join(f'<div class="stat {side}"><div class="label">{label}</div><div class="big">{passed[side]}<span class="of"> of {len(tasks)} tasks pass ({pct[side]:.0f}%)</span></div>'
+                    f'<div class="track"><span class="fill {side}" style="width:{pct[side]:.1f}%"></span></div></div>'
+                    for side, label in (("base", "Plain Gemma, no adapter"), ("ours", "Ours: fine-tuned Gemma with the self-splice")))
     page = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plain Gemma vs ours</title><style>{CSS}</style></head><body>
-<h1>One sentence in, one robot scene out: plain Gemma beside our method</h1>
-<p class="note">A model reads a robot task such as &ldquo;put the spoon in the mug&rdquo; and writes a short description of a scene: how big the object and the target are and where they sit.
-A fixed compiler builds that scene in a physics simulator and a fixed checker decides whether it is a fair, realistic version of the task.
-Left is plain Gemma with no adapter. Right is our official method: fine-tuned Gemma (v3u) with the self-splice.</p>
-<p class="note">Private draft, local only. Dev tasks only; the test set and the fresh set are not scored. One answer per task, checker stages 1 to 3.
-The pictures are restyled for reading (brighter light, closer camera, colours from the colour words in the sentence); the scenes and verdicts are untouched.</p>
-<h2>Score on the {len(tasks)} dev tasks</h2>
-<div class="score">{"".join(f'<div class="barrow"><div class="barlabel">{label}</div><div class="bar"><span class="fill {side}" style="width:{100 * passed[side] / len(tasks):.1f}%"></span><span class="n">{passed[side]}</span></div></div>' for side, label, _ in SIDES)}</div>
-<p class="note">Tasks passed out of {len(tasks)}: plain Gemma {passed["base"]} ({100 * passed["base"] / len(tasks):.1f}%), ours {passed["ours"]} ({100 * passed["ours"] / len(tasks):.1f}%).</p>
+<h1>Give a model one sentence. Does it write a robot scene that makes sense?</h1>
+<p class="lead">Plain Gemma gets {passed["base"]} of {len(tasks)} scenes right. Our method gets {passed["ours"]}.</p>
+<div class="hero">{stats}</div>
+<p class="note">Private draft, local only. Dev tasks only; the test set and the fresh set are not scored.</p>
+<h2>See it in 30 seconds</h2>
+<p class="note">Same sentence, both models. Left is plain Gemma, right is ours. The same scripted arm tries the task in each scene, then the checker's verdict appears. These three tasks were picked by hand.</p>
+<video src="comparison.mp4" poster="pictures/{HAND[0]}.jpg" controls muted playsinline preload="metadata"></video>
+<h2>How to read this page</h2>
+<ol class="steps">
+<li>The model reads a task sentence and writes a few numbers: how big the object and the target are, and where they sit on the table.</li>
+<li>A fixed compiler builds that scene in a physics simulator. The model cannot change the robot or the rules.</li>
+<li>A fixed checker asks whether the scene is fair and realistic: real-world sizes, the object fits, and it does not start already in place.</li>
+<li>PASS or FAIL is that verdict. The arm clip is an illustration and is not part of the score.</li>
+</ol>
+<p class="note">About the pictures: the scene format has one object shape, a box, so every object is a box in the physics. For reading, the pictures draw a rounder shape inside the same box where the name suggests one
+(a bottle as a cylinder, a lemon as an ellipsoid), take colours from colour words in the sentence, and use a close camera. Sizes, positions and verdicts are exactly what the model wrote and the checker decided.</p>
 <h2>What goes wrong</h2>
-<p class="note">Failed tasks by reason. A task can fail for more than one reason, so the bars add up to more than the failures
-({len(tasks) - passed["base"]} for plain Gemma, {len(tasks) - passed["ours"]} for ours).
+<p class="note">Failed tasks by reason. A task can fail for more than one reason, so the bars add up to more than the failures ({len(tasks) - passed["base"]} for plain Gemma, {len(tasks) - passed["ours"]} for ours).
 The simulator check only runs on scenes that pass the earlier checks, and every scene that got that far held together.</p>
 <p class="legend"><span style="background:var(--base);margin-left:0"></span>Plain Gemma<span style="background:var(--ours)"></span>Ours</p>
 {bars(failing, max(max(p) for p in failing), REASONS)}
 <h2>Twelve tasks picked by a fixed rule, not by hand</h2>
-<p class="note">The {len(tasks)} dev tasks were put in order of a hash of the task id (SHA-256 of &ldquo;compare_v0:&lt;task id&gt;&rdquo;) and the first four of each bucket were taken. The outcome played no part.
-Of these twelve, plain Gemma passes {ruled_passed["base"]} and ours passes {ruled_passed["ours"]}.
-PASS and FAIL are the checker's verdict on the scene. The clip shows the same scripted arm trying the task in that scene; it is an illustration and not part of the score, so an arm can finish the job in a scene the checker rejects as unrealistic.</p>
+<p class="note">The {len(tasks)} dev tasks were put in order of a hash of the task id (SHA-256 of &ldquo;compare_v0:&lt;task id&gt;&rdquo;) and the first four of each group were taken. The outcome played no part.
+Of these twelve, plain Gemma passes {ruled_passed["base"]} and ours passes {ruled_passed["ours"]}. Clips play when they scroll into view. An arm can finish the job in a scene the checker rejects as unrealistic.</p>
 {rule_cards}
-<h2>One worked example</h2>
+<h2>One worked example: the text each model wrote</h2>
 <p class="note">&ldquo;{html.escape(w["text"])}&rdquo; <span class="id">{worked}</span>. The first task in the same hash order where plain Gemma's answer builds a scene but fails and ours passes. Sizes are in metres; values that differ are marked.</p>
 <div class="pair">
-<div class="col"><div class="who base">Plain Gemma wrote</div><pre>{left}</pre><p class="verdict"><span class="badge bad">FAIL</span> {html.escape("; ".join(explain(rows["base"][worked], w, sizes)))}</p></div>
-<div class="col"><div class="who ours">Ours wrote</div><pre>{right}</pre><p class="verdict"><span class="badge ok">PASS</span> passes every check</p></div>
+<div class="col base"><div class="verdict"><span class="badge bad">FAIL</span><span class="who">Plain Gemma wrote</span></div><pre>{left}</pre><p class="small">{html.escape("; ".join(explain(rows["base"][worked], w, sizes)))}.</p></div>
+<div class="col ours"><div class="verdict"><span class="badge ok">PASS</span><span class="who">Ours wrote</span></div><pre>{right}</pre><p class="small">Passes every check.</p></div>
 </div>
 <h2>Four tasks picked by hand</h2>
-<p class="note">These four were picked by hand because they show the difference most clearly. They are not a sample. The video uses the first three.</p>
+<p class="note">These four were picked by hand because they show the difference most clearly. They are not a sample. The video at the top uses the first three.</p>
 {"".join(card(by_id[k], rows, media, sizes) for k in HAND)}
-<h2>Video</h2>
-<p class="note">Three of the hand-picked tasks, both arms moving at once, about {seconds:.0f} seconds.</p>
-<video src="comparison.mp4" controls muted playsinline preload="metadata"></video>
 <script>
-document.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => {{
-  b.closest('.card').querySelectorAll('video').forEach(v => {{ v.currentTime = 0; v.play(); }});
-}}));
+const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {{}}) : e.target.pause()), {{threshold: 0.6}});
+document.querySelectorAll('video.auto').forEach(v => seen.observe(v));
 </script>
 </body></html>
 """
     (out / "index.html").write_text(page)
     index = dict(rule='257 dev tasks in order of the SHA-256 of "compare_v0:<task id>", the first 4 of each bucket; the outcome plays no part', passed=passed, failure_reasons=dict(zip(REASONS, failing)),
                  rule_tasks=ruled, rule_tasks_passed=ruled_passed, worked_example=worked, hand_picked=list(HAND), video_tasks=list(HAND[:3]), video_seconds=round(seconds, 1),
-                 media={f"{k}:{side}": {x: v for x, v in m.items() if x not in ("id", "side")} for (k, side), m in media.items()})
+                 media=media)
     (out / "index.json").write_text(json.dumps(index, indent=1) + "\n")
     files = sorted(((f.stat().st_size, str(f.relative_to(out))) for f in out.rglob("*") if f.is_file()), reverse=True)
     print(json.dumps(dict(passed=passed, failure_reasons=index["failure_reasons"], video_seconds=index["video_seconds"], files=len(files), bytes=sum(s for s, _ in files), largest=files[:3],
-                          arm={f"{k}:{side}": arm_words(m["arm"]) if "arm" in m else "no scene" for (k, side), m in media.items()}), indent=1))
+                          arm={f"{k}:{side}": arm_words(m[side].get("arm")) for k, m in media.items() for side, _, _ in SIDES}), indent=1))
 
 
 if __name__ == "__main__":

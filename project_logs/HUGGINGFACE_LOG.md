@@ -336,3 +336,11 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
   estimates. Outputs in the private bucket: `runs/ag_*`, `ah_*`, `ai_*`, `aj_*`, `ak_*`, `x_aj_*`, `x_ak_*`,
   `al_*`, `adapters/run-aj`, `adapters/run-ak`.
 - Running total: all forty-five jobs so far, about 100.6 dollars by my estimate. The billing page is the truth.
+
+### 2026-12-04. Dataset repo: display meshes and the mesh contact sheet (no compute)
+
+- `hf upload Chidera123/gemma4-lora-main-files` (commit `0d74e737`): 17 files, 12.4 MB. `scenespec/media/meshes_v0/`
+  (15 STL meshes from YCB and Google Scanned Objects, CC BY 4.0, and `NOTICE.txt`) and
+  `scenespec/media/mesh_sheet_v0.png`.
+- Checked before and after: `private: true`, 401 without a token. The repo holds 248 files.
+- `scenespec/large_files.json` lists 247 files. One fetch tested against the original bytes. No compute cost.

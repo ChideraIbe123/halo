@@ -26,7 +26,7 @@ from pathlib import Path
 
 IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 REPO = Path(__file__).resolve().parents[2]
-NEVER_STAGED = ("*heldout_v1*", "freeze_fresh_v0.py", "size_queries_test_v0.json", "media", "rl_pool*", "test_v0.jsonl", "test_views_v0.json", "fresh_v0.jsonl", "fresh_v0_names.json", "fresh_v0_evidence.json", "fresh_v0_review.csv", "sizes_fresh_v0_reviewed.json", "broad_v10_names.json", "sizes_v3_test_reviewed.json", "sizes_test_v0_review.csv", "sizes_test_v0_sources.csv")
+NEVER_STAGED = ("*heldout_v1*", "*heldout_v2*", "heldout_rare*", "mesh*", "freeze_fresh_v0.py", "size_queries_test_v0.json", "media", "rl_pool*", "test_v0.jsonl", "test_views_v0.json", "fresh_v0.jsonl", "fresh_v0_names.json", "fresh_v0_evidence.json", "fresh_v0_review.csv", "sizes_fresh_v0_reviewed.json", "broad_v10_names.json", "sizes_v3_test_reviewed.json", "sizes_test_v0_review.csv", "sizes_test_v0_sources.csv")
 
 
 def stage(folder):

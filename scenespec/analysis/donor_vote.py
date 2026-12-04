@@ -42,6 +42,8 @@ def main():
     ap.add_argument("--direct", required=True)
     ap.add_argument("--think", required=True)
     ap.add_argument("--think_limit", type=int, default=4096)
+    ap.add_argument("--main", default="hf/d_dev.json", help="the adapter's full-strength answers, under scenespec/results")
+    ap.add_argument("--half", default="hf/x_d_all_scale0.5.json", help="the same adapter's answers at strength 0.5")
     ap.add_argument("--out", required=True)
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"))
     args = ap.parse_args()
@@ -50,7 +52,7 @@ def main():
     by_id = {t["id"]: t for t in tasks}
     outputs = lambda path: json.loads(Path(path).read_text())["outputs"]      # noqa: E731
     greedy = lambda *names: {k: v["greedy"] for name in names for k, v in outputs(RESULTS / name).items()}      # noqa: E731
-    main_answers, half = greedy("hf/d_dev.json"), greedy("hf/x_d_all_scale0.5.json")
+    main_answers, half = greedy(args.main), greedy(args.half)
     fewshot = greedy("gemma_base_fewshot_dev_v0_outputs.json", "gemma_base_fewshot_v0_dev2_v0_outputs.json")
     direct, think = outputs(args.direct), outputs(args.think)
     finished = {k: "<channel|>" in v.get("raw", "") and v.get("new_tokens", 0) < args.think_limit for k, v in think.items()}
@@ -65,7 +67,7 @@ def main():
     contract = lambda t: Contract(object_name=t["object_name"], target_name=t["target_name"], **t["contract"])      # noqa: E731
     with ProcessPoolExecutor(10) as pool:
         ok = {key: dict(zip(texts[key], flags)) for key, flags in pool.map(reference_free, [dict(id=t["id"], texts=texts[t["id"]], contract=contract(t), menagerie=args.menagerie) for t in todo], chunksize=4)}
-    picks, steps = {"v3u": dict(main_answers)}, {}
+    picks, steps = {"adapter alone": dict(main_answers)}, {}
     for s in subsets:
         chosen, count = dict(main_answers), collections.Counter()
         for key in donor:

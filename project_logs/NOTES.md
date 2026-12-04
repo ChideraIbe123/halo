@@ -633,3 +633,21 @@ Open points for the participant before the go:
 - Claude's note: many drawn names are rare dictionary words, vague words, electronic parts, fish and fruit
   varieties, drug brand names, or adult and weapon items. The set does not look like the tabletop objects of the
   training and dev sets.
+
+## 2026-12-04. Real shapes for pictures and clips (cosmetic; contact sheet waits for the participant)
+
+- `scenespec/analysis/meshes.py`: a scene is built by the usual compiler and a mesh geom is added to the object's
+  body afterwards. Looks mode (default when meshes are asked for): no contact, no mass, the box stays the collision
+  shape and is hidden; the object pose after 600 steps equals the box scene's (difference 0.0 on one scene).
+  Physical mode: the mesh hull collides, for demo clips only; it compiles and no clip was run with it. No scoring
+  path imports the module. Off unless `look.Scene(..., mesh=...)` is passed; the comparison page is not changed.
+- Table `scenespec/data/mesh_table_v0.json`: 15 of the 48 dev object names (80 of 257 tasks). YCB google_16k meshes
+  for fork, spoon, knife, spatula, marker, scissors, screwdriver, apple, lemon, strawberry, bottle, can, cup, cube;
+  Google Scanned Objects for tape. Both CC BY 4.0. Geometry only. Left out for want of a close match (Claude's
+  choice): block, case, toy, doll, candy, crayon and every name with no scan.
+- Scale: sorted mesh sides on sorted box sides, per axis; a scene keeps its box when one axis needs more than 1.5
+  times the scale of another.
+- Contact sheet `scenespec/media/mesh_sheet_v0.png` (12 dev scenes of the official method by a hash rule, one per
+  object name): 4 with a mesh (strawberry, spoon, cube, marker), 7 with no close mesh, 1 kept as a box by the
+  stretch rule (tape, 1.52).
+- Rescore of the 257 dev tasks from saved answers: self-splice 207, donor vote 215, unchanged.

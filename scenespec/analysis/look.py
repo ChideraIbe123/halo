@@ -6,6 +6,7 @@ import mujoco
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+from scenespec.analysis import meshes
 from scenespec.compile import OBJECT_BODY, TABLE_GEOM, TARGET_BODY, build_scene
 from scenespec.controller import run_controller
 
@@ -127,11 +128,13 @@ def finish(frame, overlay):
 class Scene:
     """One compiled scene, dressed, with its renderer."""
 
-    def __init__(self, spec, task, menagerie, tag="", tag_rgb=(40, 40, 40)):
+    def __init__(self, spec, task, menagerie, tag="", tag_rgb=(40, 40, 40), mesh=None):
+        """`mesh` is off by default. "looks": a real shape is drawn where the table has one (scenespec/analysis/meshes.py)
+        and the box stays the collision shape; "physical": the shape's convex hull collides, for demo clips only."""
         self.spec, self.task = spec, task
-        self.model = build_scene(spec, menagerie)
+        self.model, self.has_mesh = meshes.build(spec, task, menagerie, mesh) if mesh else (build_scene(spec, menagerie), False)
         obj, target = dress(self.model, task)
-        self.shape, self.geom = shape_of(task["object_name"]), self.model.geom("obj_geom").id
+        self.shape, self.geom = "box" if mesh else shape_of(task["object_name"]), self.model.geom("obj_geom").id          # with meshes on, a name without one stays a box
         legend = ((obj, task["contract"]["object"]), (target, task["contract"]["target"]))
         self.renderer, self.cam, self.overlay = mujoco.Renderer(self.model, HEIGHT, WIDTH), camera(spec), caption(task["text"], tag, tag_rgb, legend)
 

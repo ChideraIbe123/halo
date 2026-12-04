@@ -651,3 +651,23 @@ Open points for the participant before the go:
   object name): 4 with a mesh (strawberry, spoon, cube, marker), 7 with no close mesh, 1 kept as a box by the
   stretch rule (tape, 1.52).
 - Rescore of the 257 dev tasks from saved answers: self-splice 207, donor vote 215, unchanged.
+
+## 2026-12-04. If v11 seed 0 replaces v3u in the submission: what changes (nothing changed yet)
+
+| Where | Now | With v11 seed 0 |
+|---|---|---|
+| Training command (`run.command` in the manifest) | `python -m scenespec.train_plain --data scenespec/data/sft_v3u.jsonl --name run-d ... --epochs 2` | the same with `--data scenespec/data/sft_v11.jsonl --tools_field tools --name run-aj --seed 0` |
+| Recipe file `scenespec/configs/gemma4-26b-a4b-sft-lora.yaml` | dataset `sft_v3u`, no tools column | dataset `sft_v11`, `tools_field: tools` |
+| Training data | `sft_v3u.jsonl`, 7,767 rows | `sft_v11.jsonl`, 8,729 rows, 15.0 MB, not in git: goes into the private dataset repo and `scenespec/large_files.json`. The 962 replay rows hold base Gemma's own answers (job `infer-ah`), so a retrain from the command needs this file as it is |
+| Checkpoint repo root (`Chidera123/gemma4-26b-a4b-lora-main`) | the v3u adapter | the adapter in the bucket at `adapters/run-aj`; the v3u adapter can move to a subfolder |
+| Training name list (`train_names_v3u.json`) | used by the self-splice | unchanged: v11 trains on the same scene rows |
+| Manifest numbers on dev | 76.3 alone, 80.5 with the self-splice (196 and 207 of 257) | 75.5 and 79.4 (194 and 204 of 257); donor vote 213 against 215 |
+| Manifest notes, limitations | regression numbers of v3u | the four-check table; the logged rule was missed by seed 1 on GSM8K |
+| Training record, seconds, rows | `d_train.json` | `aj_train.json` (1,501.0 s, 8,729 rows) |
+| Clean branch | built from v3u files | rebuilt once, with the replay builder, the general-check sets and scorer, and `sft_v11_summary.json` |
+| Gallery clips | rendered from v3u scenes | re-rendered from the new adapter's scenes (CPU) |
+
+- Not yet measured for v11 seed 0: a live run of the eval command (the scores above are from saved answers of the
+  training job), stage 4, and the wording check.
+- Cost estimate for one clean-branch rerun on Hugging Face: about 0.95 dollars with `--self_splice` (660 s for
+  v3u), or about 3.45 dollars with `--donor_vote` as well (2,500 s). The uploads cost nothing.

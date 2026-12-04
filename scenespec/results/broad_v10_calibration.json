@@ -1,0 +1,8619 @@
+{
+ "name": "broad_v10_calibration",
+ "note": "The labeler of the broad name set on names with a reviewed range. Report only; no reference is changed.",
+ "model": "openai: gpt-6.2-sol, reasoning effort high",
+ "rule": "4 of 5 estimates within 1.5 times on every extent; label = median of the agreeing ones",
+ "dollars_this_run": 0.92,
+ "dollars_per_name": 0.0054,
+ "summary": {
+  "training": {
+   "names": 146,
+   "labeled": 138,
+   "inside": 124,
+   "percent_of_labeled_inside": 89.9
+  },
+  "dev": {
+   "names": 26,
+   "labeled": 25,
+   "inside": 24,
+   "percent_of_labeled_inside": 96.0
+  },
+  "all": {
+   "names": 172,
+   "labeled": 163,
+   "inside": 148,
+   "percent_of_labeled_inside": 90.8
+  }
+ },
+ "gate_90_percent_passed": true,
+ "outside": [
+  "brick",
+  "capsule",
+  "clip",
+  "coke",
+  "dog",
+  "fry",
+  "hammer",
+  "lego",
+  "liner",
+  "pen",
+  "rod",
+  "scourer",
+  "tiger",
+  "torch",
+  "cutter"
+ ],
+ "unlabeled": [
+  "block",
+  "cone",
+  "corkscrew",
+  "floss",
+  "measure",
+  "rabbit",
+  "roller",
+  "tachometer",
+  "milk"
+ ],
+ "names": [
+  {
+   "name": "adapter",
+   "group": "training",
+   "phrase": "adapter",
+   "definition": "device that enables something to be used in a way different from that for which it was intended or makes different pieces of apparatus compatible",
+   "estimates_cm": [
+    [
+     3.0,
+     4.0,
+     5.5
+    ],
+    [
+     3.0,
+     4.0,
+     5.0
+    ],
+    [
+     3.0,
+     4.5,
+     6.0
+    ],
+    [
+     3.0,
+     4.0,
+     5.0
+    ],
+    [
+     3.0,
+     4.0,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    4.0,
+    5.5
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    2.5,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    7.0,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "almond",
+   "group": "training",
+   "phrase": "almond",
+   "definition": "oval-shaped edible seed of the almond tree",
+   "estimates_cm": [
+    [
+     0.7,
+     1.2,
+     2.2
+    ],
+    [
+     0.8,
+     1.3,
+     2.3
+    ],
+    [
+     0.8,
+     1.3,
+     2.4
+    ],
+    [
+     0.7,
+     1.2,
+     2.4
+    ],
+    [
+     0.8,
+     1.3,
+     2.2
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.8,
+    1.3,
+    2.3
+   ],
+   "reviewed_low_cm": [
+    0.6,
+    1.0,
+    1.8
+   ],
+   "reviewed_high_cm": [
+    1.6,
+    2.2,
+    3.6
+   ],
+   "inside": true
+  },
+  {
+   "name": "animal",
+   "group": "training",
+   "phrase": "small stuffed animal",
+   "definition": "",
+   "estimates_cm": [
+    [
+     10.0,
+     15.0,
+     20.0
+    ],
+    [
+     8.0,
+     12.0,
+     18.0
+    ],
+    [
+     8.0,
+     12.0,
+     17.0
+    ],
+    [
+     9.0,
+     12.0,
+     16.0
+    ],
+    [
+     8.0,
+     12.0,
+     18.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    8.0,
+    12.0,
+    18.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    3.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    12.0,
+    15.0,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "apple",
+   "group": "training",
+   "phrase": "apple fruit",
+   "definition": "",
+   "estimates_cm": [
+    [
+     7.5,
+     8.0,
+     8.0
+    ],
+    [
+     7.0,
+     8.0,
+     8.0
+    ],
+    [
+     7.0,
+     8.0,
+     8.0
+    ],
+    [
+     7.0,
+     8.0,
+     8.0
+    ],
+    [
+     7.0,
+     8.0,
+     8.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    7.0,
+    8.0,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    5.5,
+    6.0,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    8.5,
+    8.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "apricot",
+   "group": "training",
+   "phrase": "apricot",
+   "definition": "downy yellow to rosy-colored fruit resembling a small peach",
+   "estimates_cm": [
+    [
+     4.0,
+     4.5,
+     5.0
+    ],
+    [
+     4.0,
+     4.3,
+     4.7
+    ],
+    [
+     3.8,
+     4.2,
+     4.7
+    ],
+    [
+     4.0,
+     4.0,
+     4.5
+    ],
+    [
+     4.0,
+     4.0,
+     4.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.0,
+    4.2,
+    4.7
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    3.5,
+    3.5
+   ],
+   "reviewed_high_cm": [
+    5.5,
+    5.5,
+    6.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "asparagus",
+   "group": "training",
+   "phrase": "asparagus",
+   "definition": "edible young shoots of the asparagus plant",
+   "estimates_cm": [
+    [
+     1.2,
+     1.3,
+     19.0
+    ],
+    [
+     1.2,
+     1.2,
+     20.0
+    ],
+    [
+     0.9,
+     1.1,
+     20.0
+    ],
+    [
+     1.1,
+     1.1,
+     20.0
+    ],
+    [
+     1.0,
+     1.0,
+     20.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.1,
+    1.1,
+    20.0
+   ],
+   "reviewed_low_cm": [
+    0.6,
+    0.6,
+    15.0
+   ],
+   "reviewed_high_cm": [
+    2.4,
+    2.4,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "atomizer",
+   "group": "training",
+   "phrase": "atomizer",
+   "definition": "a dispenser that turns a liquid (such as perfume) into a fine mist",
+   "estimates_cm": [
+    [
+     2.5,
+     3.5,
+     9.0
+    ],
+    [
+     3.5,
+     3.5,
+     10.0
+    ],
+    [
+     3.0,
+     4.0,
+     10.0
+    ],
+    [
+     3.0,
+     4.0,
+     10.0
+    ],
+    [
+     2.5,
+     2.5,
+     9.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    3.0,
+    3.75,
+    10.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.0,
+    7.5
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    6.0,
+    14.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "banana",
+   "group": "training",
+   "phrase": "banana",
+   "definition": "elongated crescent-shaped yellow fruit with soft sweet flesh",
+   "estimates_cm": [
+    [
+     3.5,
+     7.0,
+     19.0
+    ],
+    [
+     3.5,
+     6.0,
+     19.0
+    ],
+    [
+     3.5,
+     7.0,
+     19.0
+    ],
+    [
+     3.5,
+     7.0,
+     19.0
+    ],
+    [
+     3.5,
+     7.0,
+     18.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.5,
+    7.0,
+    19.0
+   ],
+   "reviewed_low_cm": [
+    2.8,
+    3.0,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    4.2,
+    7.0,
+    22.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "bar",
+   "group": "training",
+   "phrase": "candy bar",
+   "definition": "a candy shaped as a bar",
+   "estimates_cm": [
+    [
+     1.5,
+     3.5,
+     12.0
+    ],
+    [
+     1.5,
+     3.5,
+     11.0
+    ],
+    [
+     1.5,
+     3.0,
+     11.0
+    ],
+    [
+     1.5,
+     3.5,
+     12.0
+    ],
+    [
+     1.5,
+     3.5,
+     11.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    3.5,
+    11.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    2.5,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    3.5,
+    6.5,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "barrette",
+   "group": "training",
+   "phrase": "barrette",
+   "definition": "a pin for holding women's hair in place",
+   "estimates_cm": [
+    [
+     0.8,
+     1.5,
+     6.0
+    ],
+    [
+     0.7,
+     1.5,
+     6.0
+    ],
+    [
+     0.7,
+     1.5,
+     7.0
+    ],
+    [
+     0.9,
+     1.5,
+     7.5
+    ],
+    [
+     0.8,
+     1.5,
+     7.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.8,
+    1.5,
+    7.0
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    0.8,
+    4.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    4.0,
+    10.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "beeper",
+   "group": "training",
+   "phrase": "beeper",
+   "definition": "an device that beeps when the person carrying it is being paged",
+   "estimates_cm": [
+    [
+     2.0,
+     5.0,
+     7.0
+    ],
+    [
+     2.0,
+     4.5,
+     7.0
+    ],
+    [
+     2.0,
+     4.5,
+     6.5
+    ],
+    [
+     2.0,
+     4.5,
+     6.5
+    ],
+    [
+     2.0,
+     4.5,
+     7.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    4.5,
+    7.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    4.0,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    2.2,
+    5.8,
+    10.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "blackberry",
+   "group": "training",
+   "phrase": "blackberry",
+   "definition": "large sweet black or very dark purple edible aggregate fruit",
+   "estimates_cm": [
+    [
+     1.6,
+     1.8,
+     2.5
+    ],
+    [
+     1.6,
+     1.8,
+     2.4
+    ],
+    [
+     1.7,
+     1.8,
+     2.5
+    ],
+    [
+     1.5,
+     1.8,
+     2.5
+    ],
+    [
+     1.7,
+     1.8,
+     2.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.6,
+    1.8,
+    2.5
+   ],
+   "reviewed_low_cm": [
+    1.4,
+    1.5,
+    1.8
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    2.5,
+    4.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "block",
+   "group": "training",
+   "phrase": "toy building block",
+   "definition": "",
+   "estimates_cm": [
+    [
+     1.1,
+     1.6,
+     3.2
+    ],
+    [
+     4.0,
+     4.0,
+     4.0
+    ],
+    [
+     3.0,
+     3.0,
+     3.0
+    ],
+    [
+     1.1,
+     1.6,
+     3.2
+    ],
+    [
+     1.2,
+     1.6,
+     3.2
+    ]
+   ],
+   "agreeing": 3,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    1.8,
+    2.5,
+    2.5
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    5.0,
+    8.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "bobbin",
+   "group": "training",
+   "phrase": "bobbin",
+   "definition": "a thing around which thread/tape/film or other flexible materials can be wound",
+   "estimates_cm": [
+    [
+     1.1,
+     2.0,
+     2.0
+    ],
+    [
+     1.1,
+     2.0,
+     2.0
+    ],
+    [
+     1.1,
+     2.0,
+     2.0
+    ],
+    [
+     1.0,
+     2.0,
+     2.0
+    ],
+    [
+     1.0,
+     2.0,
+     2.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.1,
+    2.0,
+    2.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    1.8,
+    1.8
+   ],
+   "reviewed_high_cm": [
+    1.3,
+    2.6,
+    2.6
+   ],
+   "inside": true
+  },
+  {
+   "name": "bottle",
+   "group": "training",
+   "phrase": "plastic water bottle 500ml",
+   "definition": "",
+   "estimates_cm": [
+    [
+     6.5,
+     6.5,
+     21.0
+    ],
+    [
+     6.5,
+     6.5,
+     21.0
+    ],
+    [
+     6.5,
+     6.5,
+     21.0
+    ],
+    [
+     6.5,
+     6.5,
+     21.0
+    ],
+    [
+     6.5,
+     6.5,
+     21.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.5,
+    6.5,
+    21.0
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    3.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    8.0,
+    28.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "brick",
+   "group": "training",
+   "phrase": "brick",
+   "definition": "rectangular block of clay baked by the sun or in a kiln; used as a building or paving material",
+   "estimates_cm": [
+    [
+     6.0,
+     10.0,
+     20.0
+    ],
+    [
+     5.7,
+     9.2,
+     19.4
+    ],
+    [
+     6.0,
+     10.0,
+     20.0
+    ],
+    [
+     6.0,
+     10.0,
+     20.0
+    ],
+    [
+     6.0,
+     10.0,
+     20.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    10.0,
+    20.0
+   ],
+   "reviewed_low_cm": [
+    0.9,
+    1.5,
+    3.0
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    7.5,
+    10.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "brownie",
+   "group": "training",
+   "phrase": "brownie",
+   "definition": "square or bar of very rich chocolate cake usually with nuts",
+   "estimates_cm": [
+    [
+     2.5,
+     5.0,
+     5.0
+    ],
+    [
+     2.8,
+     5.0,
+     5.0
+    ],
+    [
+     2.5,
+     5.0,
+     5.0
+    ],
+    [
+     3.0,
+     5.0,
+     5.0
+    ],
+    [
+     2.5,
+     5.0,
+     5.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    5.0,
+    5.0
+   ],
+   "reviewed_low_cm": [
+    1.8,
+    4.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    7.0,
+    9.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "brush",
+   "group": "training",
+   "phrase": "dish brush",
+   "definition": "",
+   "estimates_cm": [
+    [
+     4.0,
+     6.0,
+     26.0
+    ],
+    [
+     4.5,
+     6.0,
+     25.0
+    ],
+    [
+     4.0,
+     6.0,
+     25.0
+    ],
+    [
+     4.0,
+     6.0,
+     26.0
+    ],
+    [
+     4.0,
+     6.0,
+     26.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.0,
+    6.0,
+    26.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    2.5,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    8.0,
+    30.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "bung",
+   "group": "training",
+   "phrase": "bung",
+   "definition": "a plug used to close a hole in a barrel or flask",
+   "estimates_cm": [
+    [
+     3.0,
+     3.0,
+     3.5
+    ],
+    [
+     2.5,
+     3.0,
+     3.0
+    ],
+    [
+     2.5,
+     3.0,
+     3.0
+    ],
+    [
+     3.0,
+     4.0,
+     4.0
+    ],
+    [
+     2.5,
+     3.0,
+     3.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    3.0,
+    3.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    1.5,
+    2.0
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    5.5,
+    6.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "burger",
+   "group": "training",
+   "phrase": "burger",
+   "definition": "a sandwich consisting of a fried cake of minced beef served on a bun, often with other ingredients",
+   "estimates_cm": [
+    [
+     6.0,
+     11.0,
+     11.0
+    ],
+    [
+     6.0,
+     10.0,
+     10.0
+    ],
+    [
+     6.0,
+     10.0,
+     10.0
+    ],
+    [
+     6.0,
+     11.0,
+     11.0
+    ],
+    [
+     6.0,
+     11.0,
+     11.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    11.0,
+    11.0
+   ],
+   "reviewed_low_cm": [
+    3.5,
+    6.0,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    11.0,
+    12.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "burrito",
+   "group": "training",
+   "phrase": "burrito",
+   "definition": "a flour tortilla folded around a filling",
+   "estimates_cm": [
+    [
+     6.0,
+     7.0,
+     18.0
+    ],
+    [
+     5.0,
+     6.0,
+     17.0
+    ],
+    [
+     5.0,
+     6.0,
+     17.0
+    ],
+    [
+     5.0,
+     6.0,
+     17.0
+    ],
+    [
+     5.0,
+     6.0,
+     17.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    6.0,
+    17.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    5.0,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    7.5,
+    9.0,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "calculator",
+   "group": "training",
+   "phrase": "pocket calculator",
+   "definition": "a calculator small enough to hold in the hand or carry in a pocket",
+   "estimates_cm": [
+    [
+     0.9,
+     6.0,
+     10.5
+    ],
+    [
+     1.0,
+     6.0,
+     10.0
+    ],
+    [
+     1.0,
+     6.0,
+     11.0
+    ],
+    [
+     1.0,
+     6.0,
+     10.5
+    ],
+    [
+     0.9,
+     6.5,
+     11.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.0,
+    6.0,
+    10.5
+   ],
+   "reviewed_low_cm": [
+    0.7,
+    5.5,
+    9.5
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    10.0,
+    18.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "camera",
+   "group": "training",
+   "phrase": "camera",
+   "definition": "equipment for taking photographs",
+   "estimates_cm": [
+    [
+     3.0,
+     6.0,
+     10.0
+    ],
+    [
+     3.0,
+     6.0,
+     10.0
+    ],
+    [
+     3.0,
+     6.0,
+     10.0
+    ],
+    [
+     3.0,
+     6.0,
+     10.0
+    ],
+    [
+     3.0,
+     6.0,
+     10.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    6.0,
+    10.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    5.5,
+    9.5
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    11.0,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "can",
+   "group": "training",
+   "phrase": "soda can",
+   "definition": "a can for holding soft drinks",
+   "estimates_cm": [
+    [
+     6.6,
+     6.6,
+     12.2
+    ],
+    [
+     6.6,
+     6.6,
+     12.2
+    ],
+    [
+     6.6,
+     6.6,
+     12.2
+    ],
+    [
+     6.6,
+     6.6,
+     12.2
+    ],
+    [
+     6.6,
+     6.6,
+     12.2
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.6,
+    6.6,
+    12.2
+   ],
+   "reviewed_low_cm": [
+    3.5,
+    5.0,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    8.5,
+    8.5,
+    20.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "candle",
+   "group": "training",
+   "phrase": "candle",
+   "definition": "stick of wax with a wick in the middle",
+   "estimates_cm": [
+    [
+     2.0,
+     2.0,
+     20.0
+    ],
+    [
+     2.0,
+     2.0,
+     20.0
+    ],
+    [
+     2.0,
+     2.0,
+     20.0
+    ],
+    [
+     2.0,
+     2.0,
+     22.0
+    ],
+    [
+     2.0,
+     2.0,
+     20.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    2.0,
+    20.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    2.0,
+    3.8
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    8.0,
+    26.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "candy",
+   "group": "training",
+   "phrase": "candy piece",
+   "definition": "",
+   "estimates_cm": [
+    [
+     1.0,
+     2.0,
+     2.5
+    ],
+    [
+     1.2,
+     2.0,
+     2.5
+    ],
+    [
+     1.2,
+     2.0,
+     2.5
+    ],
+    [
+     1.0,
+     1.5,
+     2.0
+    ],
+    [
+     1.2,
+     2.0,
+     2.7
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.2,
+    2.0,
+    2.5
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.5,
+    2.0
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    6.5,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "capsule",
+   "group": "training",
+   "phrase": "capsule",
+   "definition": "a pill in the form of a small rounded gelatinous container with medicine inside",
+   "estimates_cm": [
+    [
+     0.7,
+     0.7,
+     2.0
+    ],
+    [
+     0.7,
+     0.7,
+     2.0
+    ],
+    [
+     0.7,
+     0.7,
+     2.0
+    ],
+    [
+     0.7,
+     0.7,
+     2.0
+    ],
+    [
+     0.7,
+     0.7,
+     2.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.7,
+    0.7,
+    2.0
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    3.3,
+    3.5
+   ],
+   "reviewed_high_cm": [
+    3.7,
+    4.2,
+    4.5
+   ],
+   "inside": false
+  },
+  {
+   "name": "car",
+   "group": "training",
+   "phrase": "toy car",
+   "definition": "",
+   "estimates_cm": [
+    [
+     2.5,
+     3.0,
+     7.5
+    ],
+    [
+     3.0,
+     3.5,
+     7.5
+    ],
+    [
+     2.0,
+     3.0,
+     7.5
+    ],
+    [
+     2.0,
+     3.0,
+     7.0
+    ],
+    [
+     2.5,
+     3.0,
+     7.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    3.0,
+    7.5
+   ],
+   "reviewed_low_cm": [
+    2.2,
+    2.8,
+    6.5
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    7.0,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "cassette",
+   "group": "training",
+   "phrase": "cassette",
+   "definition": "a container that holds a magnetic tape used for recording or playing sound or video",
+   "estimates_cm": [
+    [
+     1.2,
+     6.4,
+     10.2
+    ],
+    [
+     0.85,
+     6.4,
+     10.0
+    ],
+    [
+     1.2,
+     6.4,
+     10.0
+    ],
+    [
+     1.2,
+     6.4,
+     10.2
+    ],
+    [
+     1.2,
+     6.4,
+     10.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.2,
+    6.4,
+    10.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    6.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    1.8,
+    7.0,
+    11.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "charger",
+   "group": "training",
+   "phrase": "charger",
+   "definition": "a device for charging or recharging batteries",
+   "estimates_cm": [
+    [
+     2.5,
+     4.0,
+     5.5
+    ],
+    [
+     2.5,
+     4.0,
+     5.5
+    ],
+    [
+     3.0,
+     4.5,
+     6.0
+    ],
+    [
+     2.7,
+     4.0,
+     5.5
+    ],
+    [
+     2.8,
+     4.0,
+     5.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.7,
+    4.0,
+    5.5
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.5,
+    2.8
+   ],
+   "reviewed_high_cm": [
+    3.5,
+    6.5,
+    13.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "cherry",
+   "group": "training",
+   "phrase": "cherry",
+   "definition": "a red fruit with a single hard stone",
+   "estimates_cm": [
+    [
+     2.0,
+     2.3,
+     2.5
+    ],
+    [
+     2.0,
+     2.3,
+     2.5
+    ],
+    [
+     2.0,
+     2.3,
+     2.5
+    ],
+    [
+     2.0,
+     2.3,
+     2.5
+    ],
+    [
+     2.0,
+     2.3,
+     2.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    2.3,
+    2.5
+   ],
+   "reviewed_low_cm": [
+    1.6,
+    1.7,
+    1.8
+   ],
+   "reviewed_high_cm": [
+    2.8,
+    3.0,
+    3.2
+   ],
+   "inside": true
+  },
+  {
+   "name": "chocolate",
+   "group": "training",
+   "phrase": "chocolate",
+   "definition": "a food made from roasted ground cacao beans",
+   "estimates_cm": [
+    [
+     1.5,
+     2.8,
+     3.2
+    ],
+    [
+     1.0,
+     7.0,
+     15.0
+    ],
+    [
+     1.0,
+     6.5,
+     14.0
+    ],
+    [
+     0.9,
+     7.0,
+     15.0
+    ],
+    [
+     1.0,
+     7.0,
+     15.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    1.0,
+    7.0,
+    15.0
+   ],
+   "reviewed_low_cm": [
+    0.7,
+    3.0,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    8.0,
+    17.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "cigarette",
+   "group": "training",
+   "phrase": "cigarette",
+   "definition": "finely ground tobacco wrapped in paper; for smoking",
+   "estimates_cm": [
+    [
+     0.8,
+     0.8,
+     8.4
+    ],
+    [
+     0.8,
+     0.8,
+     8.4
+    ],
+    [
+     0.8,
+     0.8,
+     8.4
+    ],
+    [
+     0.8,
+     0.8,
+     8.4
+    ],
+    [
+     0.8,
+     0.8,
+     8.4
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.8,
+    0.8,
+    8.4
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    0.5,
+    7.0
+   ],
+   "reviewed_high_cm": [
+    0.9,
+    0.9,
+    10.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "clementine",
+   "group": "training",
+   "phrase": "clementine",
+   "definition": "a variety of mandarin orange",
+   "estimates_cm": [
+    [
+     4.5,
+     5.5,
+     5.5
+    ],
+    [
+     4.5,
+     5.5,
+     5.5
+    ],
+    [
+     4.5,
+     6.0,
+     6.0
+    ],
+    [
+     4.5,
+     5.5,
+     5.5
+    ],
+    [
+     4.5,
+     5.5,
+     5.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.5,
+    5.5,
+    5.5
+   ],
+   "reviewed_low_cm": [
+    3.5,
+    4.3,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    7.0,
+    7.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "clip",
+   "group": "training",
+   "phrase": "clip",
+   "definition": "any of various small fasteners used to hold loose articles together",
+   "estimates_cm": [
+    [
+     0.1,
+     0.8,
+     3.0
+    ],
+    [
+     0.1,
+     0.8,
+     3.2
+    ],
+    [
+     0.1,
+     0.9,
+     3.0
+    ],
+    [
+     0.1,
+     0.8,
+     3.2
+    ],
+    [
+     0.1,
+     0.9,
+     3.2
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.1,
+    0.8,
+    3.2
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    1.5,
+    2.5
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    5.0,
+    12.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "clock",
+   "group": "training",
+   "phrase": "clock",
+   "definition": "a timepiece that shows the time of day",
+   "estimates_cm": [
+    [
+     5.0,
+     10.0,
+     12.0
+    ],
+    [
+     5.0,
+     10.0,
+     12.0
+    ],
+    [
+     5.0,
+     10.0,
+     12.0
+    ],
+    [
+     5.0,
+     10.0,
+     12.0
+    ],
+    [
+     5.0,
+     12.0,
+     14.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    10.0,
+    12.0
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    6.0,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    11.0,
+    13.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "clothespin",
+   "group": "training",
+   "phrase": "clothespin",
+   "definition": "wood or plastic fastener; for holding clothes on a clothesline",
+   "estimates_cm": [
+    [
+     1.0,
+     1.5,
+     7.5
+    ],
+    [
+     0.9,
+     1.5,
+     7.5
+    ],
+    [
+     1.0,
+     1.5,
+     7.5
+    ],
+    [
+     1.0,
+     1.5,
+     7.5
+    ],
+    [
+     1.0,
+     1.5,
+     7.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.0,
+    1.5,
+    7.5
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    1.0,
+    5.5
+   ],
+   "reviewed_high_cm": [
+    1.5,
+    2.2,
+    10.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "coke",
+   "group": "training",
+   "phrase": "coke",
+   "definition": "street names for cocaine",
+   "estimates_cm": [
+    [
+     0.4,
+     2.5,
+     3.5
+    ],
+    [
+     0.5,
+     3.0,
+     4.0
+    ],
+    [
+     0.5,
+     3.0,
+     4.0
+    ],
+    [
+     0.3,
+     2.0,
+     3.0
+    ],
+    [
+     0.5,
+     3.0,
+     4.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    0.5,
+    3.0,
+    4.0
+   ],
+   "reviewed_low_cm": [
+    5.3,
+    5.3,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    7.0,
+    24.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "compass",
+   "group": "training",
+   "phrase": "compass",
+   "definition": "navigational instrument for finding directions",
+   "estimates_cm": [
+    [
+     1.4,
+     5.5,
+     6.0
+    ],
+    [
+     1.5,
+     5.0,
+     5.5
+    ],
+    [
+     1.5,
+     5.0,
+     6.0
+    ],
+    [
+     1.5,
+     5.0,
+     6.0
+    ],
+    [
+     1.5,
+     5.5,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    5.0,
+    6.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    4.0,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    7.0,
+    12.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "cone",
+   "group": "training",
+   "phrase": "cone",
+   "definition": "a cone-shaped object used to direct traffic",
+   "estimates_cm": [
+    [
+     7.5,
+     7.5,
+     12.0
+    ],
+    [
+     15.0,
+     15.0,
+     23.0
+    ],
+    [
+     20.0,
+     20.0,
+     30.0
+    ],
+    [
+     8.0,
+     8.0,
+     12.0
+    ],
+    [
+     22.0,
+     22.0,
+     30.0
+    ]
+   ],
+   "agreeing": 3,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    4.0,
+    4.0,
+    7.0
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    8.0,
+    18.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "cookie",
+   "group": "training",
+   "phrase": "cookie",
+   "definition": "any of various small flat sweet cakes (`biscuit' is the British term)",
+   "estimates_cm": [
+    [
+     1.0,
+     6.0,
+     6.0
+    ],
+    [
+     0.9,
+     7.0,
+     7.0
+    ],
+    [
+     1.0,
+     6.0,
+     6.0
+    ],
+    [
+     1.0,
+     6.0,
+     6.0
+    ],
+    [
+     1.0,
+     6.0,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.0,
+    6.0,
+    6.0
+   ],
+   "reviewed_low_cm": [
+    0.6,
+    4.5,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    1.8,
+    9.0,
+    10.2
+   ],
+   "inside": true
+  },
+  {
+   "name": "corkscrew",
+   "group": "training",
+   "phrase": "corkscrew",
+   "definition": "a bottle opener that pulls corks",
+   "estimates_cm": [
+    [
+     4.0,
+     6.0,
+     17.0
+    ],
+    [
+     1.5,
+     3.0,
+     12.0
+    ],
+    [
+     2.5,
+     6.0,
+     17.0
+    ],
+    [
+     2.0,
+     4.0,
+     12.0
+    ],
+    [
+     1.5,
+     3.0,
+     12.0
+    ]
+   ],
+   "agreeing": 3,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    1.2,
+    2.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    8.0,
+    20.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "cube",
+   "group": "training",
+   "phrase": "wooden toy cube block",
+   "definition": "",
+   "estimates_cm": [
+    [
+     3.5,
+     3.5,
+     3.5
+    ],
+    [
+     4.0,
+     4.0,
+     4.0
+    ],
+    [
+     4.0,
+     4.0,
+     4.0
+    ],
+    [
+     3.5,
+     3.5,
+     3.5
+    ],
+    [
+     4.0,
+     4.0,
+     4.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.0,
+    4.0,
+    4.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.0,
+    2.0
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "cup",
+   "group": "training",
+   "phrase": "coffee cup",
+   "definition": "a cup from which coffee is drunk",
+   "estimates_cm": [
+    [
+     8.0,
+     9.0,
+     12.0
+    ],
+    [
+     8.0,
+     9.0,
+     12.0
+    ],
+    [
+     8.0,
+     9.0,
+     11.5
+    ],
+    [
+     8.5,
+     9.5,
+     12.5
+    ],
+    [
+     8.0,
+     9.0,
+     12.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    8.0,
+    9.0,
+    12.0
+   ],
+   "reviewed_low_cm": [
+    5.5,
+    6.0,
+    6.5
+   ],
+   "reviewed_high_cm": [
+    9.5,
+    9.5,
+    13.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "cupcake",
+   "group": "training",
+   "phrase": "cupcake",
+   "definition": "small cake baked in a muffin tin",
+   "estimates_cm": [
+    [
+     5.0,
+     6.0,
+     6.0
+    ],
+    [
+     5.0,
+     6.0,
+     6.0
+    ],
+    [
+     5.0,
+     6.0,
+     6.0
+    ],
+    [
+     5.0,
+     6.0,
+     6.0
+    ],
+    [
+     5.0,
+     7.0,
+     7.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    6.0,
+    6.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    5.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    7.5,
+    8.0,
+    8.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "dinosaur",
+   "group": "training",
+   "phrase": "dinosaur",
+   "definition": "any of numerous extinct terrestrial reptiles of the Mesozoic era",
+   "estimates_cm": [
+    [
+     5.0,
+     10.0,
+     17.0
+    ],
+    [
+     4.0,
+     9.0,
+     16.0
+    ],
+    [
+     5.0,
+     10.0,
+     18.0
+    ],
+    [
+     4.0,
+     9.0,
+     16.0
+    ],
+    [
+     5.0,
+     10.0,
+     18.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    10.0,
+    17.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    4.0,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    10.0,
+    15.0,
+    30.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "dog",
+   "group": "training",
+   "phrase": "dog",
+   "definition": "a common domesticated dog",
+   "estimates_cm": [
+    [
+     3.0,
+     6.0,
+     9.0
+    ],
+    [
+     3.5,
+     7.0,
+     10.0
+    ],
+    [
+     3.0,
+     6.0,
+     8.0
+    ],
+    [
+     3.0,
+     5.0,
+     8.0
+    ],
+    [
+     3.0,
+     6.0,
+     9.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    6.0,
+    9.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    6.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    12.0,
+    15.0,
+    25.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "doll",
+   "group": "training",
+   "phrase": "small doll toy",
+   "definition": "",
+   "estimates_cm": [
+    [
+     4.0,
+     7.0,
+     15.0
+    ],
+    [
+     3.5,
+     6.0,
+     14.0
+    ],
+    [
+     3.0,
+     6.0,
+     13.0
+    ],
+    [
+     4.0,
+     7.0,
+     15.0
+    ],
+    [
+     3.0,
+     6.0,
+     15.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.5,
+    6.0,
+    15.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    4.0,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    10.0,
+    32.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "dropper",
+   "group": "training",
+   "phrase": "dropper",
+   "definition": "pipet consisting of a small tube with a vacuum bulb at one end for drawing liquid in and releasing it a drop at a time",
+   "estimates_cm": [
+    [
+     1.2,
+     1.2,
+     8.0
+    ],
+    [
+     1.3,
+     1.3,
+     8.5
+    ],
+    [
+     1.5,
+     1.5,
+     8.0
+    ],
+    [
+     1.5,
+     1.5,
+     8.0
+    ],
+    [
+     1.3,
+     1.3,
+     8.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.3,
+    1.3,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    1.0,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    3.5,
+    3.5,
+    12.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "duck",
+   "group": "training",
+   "phrase": "rubber duck",
+   "definition": "",
+   "estimates_cm": [
+    [
+     6.0,
+     7.0,
+     8.0
+    ],
+    [
+     6.0,
+     7.0,
+     8.0
+    ],
+    [
+     6.0,
+     7.0,
+     8.0
+    ],
+    [
+     6.0,
+     7.0,
+     8.0
+    ],
+    [
+     6.0,
+     7.0,
+     8.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    7.0,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    4.5,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    7.5,
+    8.0,
+    10.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "eclair",
+   "group": "training",
+   "phrase": "eclair",
+   "definition": "oblong cream puff",
+   "estimates_cm": [
+    [
+     3.5,
+     4.0,
+     13.0
+    ],
+    [
+     3.0,
+     4.0,
+     13.0
+    ],
+    [
+     4.0,
+     4.5,
+     13.0
+    ],
+    [
+     3.5,
+     4.0,
+     13.0
+    ],
+    [
+     3.5,
+     4.0,
+     13.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.5,
+    4.0,
+    13.0
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    3.0,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    6.0,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "egg",
+   "group": "training",
+   "phrase": "chicken egg",
+   "definition": "",
+   "estimates_cm": [
+    [
+     4.3,
+     4.3,
+     5.8
+    ],
+    [
+     4.3,
+     4.3,
+     5.8
+    ],
+    [
+     4.3,
+     4.3,
+     5.8
+    ],
+    [
+     4.3,
+     4.3,
+     5.7
+    ],
+    [
+     4.3,
+     4.3,
+     5.8
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.3,
+    4.3,
+    5.8
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    4.0,
+    5.3
+   ],
+   "reviewed_high_cm": [
+    4.8,
+    4.8,
+    6.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "elephant",
+   "group": "training",
+   "phrase": "elephant",
+   "definition": "a common elephant",
+   "estimates_cm": [
+    [
+     5.0,
+     9.0,
+     14.0
+    ],
+    [
+     5.0,
+     9.0,
+     12.0
+    ],
+    [
+     5.0,
+     9.0,
+     14.0
+    ],
+    [
+     5.0,
+     10.0,
+     14.0
+    ],
+    [
+     5.0,
+     9.0,
+     14.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    9.0,
+    14.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    4.0,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    10.0,
+    15.0,
+    28.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "escargot",
+   "group": "training",
+   "phrase": "escargot",
+   "definition": "edible snail usually served in the shell with a sauce of melted butter and garlic",
+   "estimates_cm": [
+    [
+     3.0,
+     3.5,
+     4.0
+    ],
+    [
+     2.5,
+     3.0,
+     3.5
+    ],
+    [
+     3.0,
+     3.5,
+     4.0
+    ],
+    [
+     2.5,
+     3.0,
+     3.5
+    ],
+    [
+     2.5,
+     3.5,
+     4.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    3.5,
+    4.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.5,
+    3.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    4.5,
+    9.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "figurine",
+   "group": "training",
+   "phrase": "figurine",
+   "definition": "a small carved or molded figure",
+   "estimates_cm": [
+    [
+     3.0,
+     4.0,
+     9.0
+    ],
+    [
+     3.0,
+     5.0,
+     9.0
+    ],
+    [
+     4.0,
+     5.0,
+     9.0
+    ],
+    [
+     3.0,
+     5.0,
+     10.0
+    ],
+    [
+     3.0,
+     5.0,
+     10.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    5.0,
+    9.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    3.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    9.0,
+    20.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "flamingo",
+   "group": "training",
+   "phrase": "flamingo",
+   "definition": "large pink web-footed bird with down-bent bill",
+   "estimates_cm": [
+    [
+     3.0,
+     8.0,
+     12.0
+    ],
+    [
+     3.0,
+     7.0,
+     11.0
+    ],
+    [
+     3.5,
+     6.0,
+     10.0
+    ],
+    [
+     3.0,
+     8.0,
+     10.0
+    ],
+    [
+     3.5,
+     8.0,
+     11.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    8.0,
+    11.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    4.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    10.0,
+    15.0,
+    30.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "flashlight",
+   "group": "training",
+   "phrase": "flashlight",
+   "definition": "a small portable battery-powered electric lamp",
+   "estimates_cm": [
+    [
+     3.3,
+     3.3,
+     14.0
+    ],
+    [
+     3.5,
+     3.5,
+     14.0
+    ],
+    [
+     3.5,
+     3.5,
+     15.0
+    ],
+    [
+     3.5,
+     3.5,
+     15.0
+    ],
+    [
+     3.5,
+     3.5,
+     15.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.5,
+    3.5,
+    15.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.0,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    4.5,
+    20.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "floss",
+   "group": "training",
+   "phrase": "floss",
+   "definition": "a soft thread for cleaning the spaces between the teeth",
+   "estimates_cm": [
+    [
+     0.02,
+     0.03,
+     45.0
+    ],
+    [
+     0.02,
+     0.05,
+     45.0
+    ],
+    [
+     0.02,
+     0.04,
+     45.0
+    ],
+    [
+     0.02,
+     0.02,
+     45.0
+    ],
+    [
+     1.5,
+     4.0,
+     5.0
+    ]
+   ],
+   "agreeing": 2,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    1.0,
+    3.5,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    2.2,
+    5.5,
+    8.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "freshener",
+   "group": "training",
+   "phrase": "freshener",
+   "definition": "anything that freshens air by removing or covering odor",
+   "estimates_cm": [
+    [
+     5.0,
+     5.0,
+     15.0
+    ],
+    [
+     5.5,
+     5.5,
+     22.0
+    ],
+    [
+     5.0,
+     7.0,
+     10.0
+    ],
+    [
+     4.0,
+     6.0,
+     12.0
+    ],
+    [
+     6.0,
+     6.0,
+     12.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    5.0,
+    6.0,
+    12.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    5.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    9.0,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "fry",
+   "group": "training",
+   "phrase": "fry",
+   "definition": "a young person of either sex",
+   "estimates_cm": [
+    [
+     2.0,
+     3.0,
+     7.0
+    ],
+    [
+     2.5,
+     4.0,
+     8.0
+    ],
+    [
+     2.5,
+     3.5,
+     8.0
+    ],
+    [
+     2.5,
+     4.0,
+     8.0
+    ],
+    [
+     2.5,
+     4.0,
+     8.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    4.0,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    0.7,
+    0.7,
+    4.0
+   ],
+   "reviewed_high_cm": [
+    1.3,
+    1.3,
+    10.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "fudge",
+   "group": "training",
+   "phrase": "fudge",
+   "definition": "soft creamy candy",
+   "estimates_cm": [
+    [
+     2.5,
+     3.0,
+     3.0
+    ],
+    [
+     2.5,
+     3.0,
+     3.0
+    ],
+    [
+     2.5,
+     3.0,
+     3.0
+    ],
+    [
+     2.5,
+     2.5,
+     2.5
+    ],
+    [
+     2.0,
+     2.5,
+     2.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    3.0,
+    3.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    2.5,
+    3.0
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    5.0,
+    6.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "funnel",
+   "group": "training",
+   "phrase": "funnel",
+   "definition": "a cone-shaped utensil used to channel a substance into a container with a small mouth",
+   "estimates_cm": [
+    [
+     9.0,
+     10.0,
+     10.0
+    ],
+    [
+     10.0,
+     10.0,
+     12.0
+    ],
+    [
+     10.0,
+     10.0,
+     12.0
+    ],
+    [
+     10.0,
+     10.0,
+     11.0
+    ],
+    [
+     10.0,
+     10.0,
+     11.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    10.0,
+    10.0,
+    11.0
+   ],
+   "reviewed_low_cm": [
+    5.0,
+    5.0,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    12.0,
+    12.0,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "ginger",
+   "group": "training",
+   "phrase": "ginger",
+   "definition": "the root of the common ginger plant; used fresh as a seasoning",
+   "estimates_cm": [
+    [
+     3.0,
+     6.0,
+     10.0
+    ],
+    [
+     3.5,
+     6.0,
+     9.0
+    ],
+    [
+     3.0,
+     6.0,
+     10.0
+    ],
+    [
+     3.0,
+     5.0,
+     8.0
+    ],
+    [
+     3.0,
+     5.0,
+     9.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    6.0,
+    9.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    3.5,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    8.5,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "glasses",
+   "group": "training",
+   "phrase": "eyeglasses",
+   "definition": "(plural) optical instrument consisting of a frame that holds a pair of lenses for correcting defective vision",
+   "estimates_cm": [
+    [
+     3.0,
+     4.5,
+     14.0
+    ],
+    [
+     3.0,
+     5.0,
+     14.0
+    ],
+    [
+     3.5,
+     5.0,
+     14.0
+    ],
+    [
+     3.0,
+     5.0,
+     14.0
+    ],
+    [
+     3.0,
+     5.0,
+     14.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    5.0,
+    14.0
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    4.0,
+    13.0
+   ],
+   "reviewed_high_cm": [
+    5.5,
+    6.0,
+    15.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "glue",
+   "group": "training",
+   "phrase": "glue bottle",
+   "definition": "",
+   "estimates_cm": [
+    [
+     3.0,
+     6.0,
+     13.0
+    ],
+    [
+     3.0,
+     6.0,
+     13.0
+    ],
+    [
+     3.0,
+     6.0,
+     14.0
+    ],
+    [
+     3.2,
+     6.2,
+     14.0
+    ],
+    [
+     3.0,
+     5.0,
+     12.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    6.0,
+    13.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    2.5,
+    7.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    6.5,
+    17.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "grape",
+   "group": "training",
+   "phrase": "grape",
+   "definition": "any of various juicy fruit with green or purple skins; grow in clusters",
+   "estimates_cm": [
+    [
+     1.7,
+     1.8,
+     2.4
+    ],
+    [
+     1.8,
+     2.0,
+     2.5
+    ],
+    [
+     1.6,
+     1.7,
+     2.2
+    ],
+    [
+     1.7,
+     1.8,
+     2.3
+    ],
+    [
+     1.7,
+     1.8,
+     2.2
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.7,
+    1.8,
+    2.3
+   ],
+   "reviewed_low_cm": [
+    1.4,
+    1.5,
+    2.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    8.0,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "hamburger",
+   "group": "training",
+   "phrase": "hamburger",
+   "definition": "a sandwich consisting of a patty of minced beef served on a bun",
+   "estimates_cm": [
+    [
+     6.0,
+     10.0,
+     10.0
+    ],
+    [
+     6.0,
+     11.0,
+     11.0
+    ],
+    [
+     6.0,
+     10.0,
+     10.0
+    ],
+    [
+     6.0,
+     10.0,
+     10.0
+    ],
+    [
+     6.0,
+     10.0,
+     10.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    10.0,
+    10.0
+   ],
+   "reviewed_low_cm": [
+    3.5,
+    6.0,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    11.0,
+    12.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "hammer",
+   "group": "training",
+   "phrase": "hammer",
+   "definition": "a hand tool with a heavy head and a handle; used to deliver an impulsive force by striking",
+   "estimates_cm": [
+    [
+     3.0,
+     12.0,
+     32.0
+    ],
+    [
+     3.0,
+     12.0,
+     30.0
+    ],
+    [
+     3.0,
+     12.0,
+     32.0
+    ],
+    [
+     3.0,
+     12.0,
+     32.0
+    ],
+    [
+     3.0,
+     13.0,
+     32.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    12.0,
+    32.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    5.0,
+    15.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    13.0,
+    30.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "honey",
+   "group": "training",
+   "phrase": "honey",
+   "definition": "a sweet yellow liquid produced by bees",
+   "estimates_cm": [
+    [
+     6.0,
+     6.0,
+     11.0
+    ],
+    [
+     6.5,
+     6.5,
+     11.0
+    ],
+    [
+     6.0,
+     6.0,
+     12.0
+    ],
+    [
+     6.0,
+     8.0,
+     13.0
+    ],
+    [
+     6.0,
+     7.0,
+     12.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    6.5,
+    12.0
+   ],
+   "reviewed_low_cm": [
+    4.5,
+    5.0,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    8.5,
+    9.0,
+    20.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "inhaler",
+   "group": "training",
+   "phrase": "inhaler",
+   "definition": "a dispenser that produces a chemical vapor to be inhaled through mouth or nose",
+   "estimates_cm": [
+    [
+     2.5,
+     4.0,
+     8.0
+    ],
+    [
+     2.5,
+     4.0,
+     8.5
+    ],
+    [
+     2.5,
+     4.0,
+     8.5
+    ],
+    [
+     2.5,
+     4.0,
+     8.0
+    ],
+    [
+     2.5,
+     4.0,
+     8.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    4.0,
+    8.5
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    3.0,
+    6.5
+   ],
+   "reviewed_high_cm": [
+    3.5,
+    5.0,
+    10.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "inkpad",
+   "group": "training",
+   "phrase": "inkpad",
+   "definition": "absorbent material saturated with ink used to transfer ink evenly to a rubber stamp",
+   "estimates_cm": [
+    [
+     1.5,
+     6.0,
+     9.0
+    ],
+    [
+     1.5,
+     6.0,
+     9.0
+    ],
+    [
+     1.5,
+     6.0,
+     9.0
+    ],
+    [
+     1.5,
+     5.0,
+     8.0
+    ],
+    [
+     1.5,
+     6.0,
+     9.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    6.0,
+    9.0
+   ],
+   "reviewed_low_cm": [
+    1.2,
+    3.5,
+    3.5
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    7.0,
+    11.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "ipod",
+   "group": "training",
+   "phrase": "ipod",
+   "definition": "a pocket-sized device used to play music files",
+   "estimates_cm": [
+    [
+     1.0,
+     6.2,
+     10.4
+    ],
+    [
+     1.0,
+     6.2,
+     10.3
+    ],
+    [
+     1.0,
+     6.2,
+     10.3
+    ],
+    [
+     1.0,
+     6.0,
+     10.5
+    ],
+    [
+     1.0,
+     6.2,
+     10.3
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.0,
+    6.2,
+    10.3
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    3.8,
+    7.5
+   ],
+   "reviewed_high_cm": [
+    1.4,
+    6.5,
+    12.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "jar",
+   "group": "training",
+   "phrase": "glass jar",
+   "definition": "",
+   "estimates_cm": [
+    [
+     7.5,
+     7.5,
+     12.0
+    ],
+    [
+     8.0,
+     8.0,
+     12.0
+    ],
+    [
+     8.0,
+     8.0,
+     12.0
+    ],
+    [
+     8.0,
+     8.0,
+     12.0
+    ],
+    [
+     8.0,
+     8.0,
+     12.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    8.0,
+    8.0,
+    12.0
+   ],
+   "reviewed_low_cm": [
+    5.0,
+    5.5,
+    7.0
+   ],
+   "reviewed_high_cm": [
+    10.0,
+    10.0,
+    18.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "knife",
+   "group": "training",
+   "phrase": "table knife",
+   "definition": "a knife used for eating at dining table",
+   "estimates_cm": [
+    [
+     0.7,
+     2.0,
+     22.0
+    ],
+    [
+     0.7,
+     2.0,
+     22.0
+    ],
+    [
+     0.6,
+     2.0,
+     22.0
+    ],
+    [
+     0.6,
+     2.0,
+     22.0
+    ],
+    [
+     0.6,
+     2.0,
+     22.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.6,
+    2.0,
+    22.0
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    1.5,
+    15.0
+   ],
+   "reviewed_high_cm": [
+    2.0,
+    4.5,
+    33.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "ladle",
+   "group": "training",
+   "phrase": "soup ladle",
+   "definition": "a ladle for serving soup",
+   "estimates_cm": [
+    [
+     5.0,
+     9.0,
+     30.0
+    ],
+    [
+     6.0,
+     9.0,
+     30.0
+    ],
+    [
+     6.0,
+     9.0,
+     30.0
+    ],
+    [
+     5.0,
+     9.0,
+     30.0
+    ],
+    [
+     6.0,
+     9.0,
+     30.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    9.0,
+    30.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    7.0,
+    25.0
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    10.0,
+    36.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "lamb-chop",
+   "group": "training",
+   "phrase": "lamb-chop",
+   "definition": "chop cut from a lamb",
+   "estimates_cm": [
+    [
+     2.5,
+     7.0,
+     11.0
+    ],
+    [
+     2.5,
+     7.0,
+     11.0
+    ],
+    [
+     2.5,
+     7.0,
+     11.0
+    ],
+    [
+     2.5,
+     7.0,
+     11.0
+    ],
+    [
+     2.5,
+     7.0,
+     12.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    7.0,
+    11.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    5.0,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    3.5,
+    9.0,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "lego",
+   "group": "training",
+   "phrase": "lego",
+   "definition": "a child's plastic construction set for making models from blocks",
+   "estimates_cm": [
+    [
+     4.5,
+     14.0,
+     19.0
+    ],
+    [
+     5.0,
+     14.0,
+     19.0
+    ],
+    [
+     5.0,
+     14.0,
+     19.0
+    ],
+    [
+     5.0,
+     15.0,
+     20.0
+    ],
+    [
+     4.5,
+     14.0,
+     19.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    14.0,
+    19.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    0.8,
+    1.5
+   ],
+   "reviewed_high_cm": [
+    2.4,
+    3.3,
+    6.5
+   ],
+   "inside": false
+  },
+  {
+   "name": "lime",
+   "group": "training",
+   "phrase": "lime",
+   "definition": "the green acidic fruit of any of various lime trees",
+   "estimates_cm": [
+    [
+     4.5,
+     4.5,
+     5.5
+    ],
+    [
+     4.5,
+     4.5,
+     5.5
+    ],
+    [
+     4.5,
+     4.5,
+     5.5
+    ],
+    [
+     4.5,
+     4.5,
+     5.5
+    ],
+    [
+     4.5,
+     5.0,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.5,
+    4.5,
+    5.5
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    3.5,
+    4.0
+   ],
+   "reviewed_high_cm": [
+    5.5,
+    6.0,
+    7.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "liner",
+   "group": "training",
+   "phrase": "liner",
+   "definition": "(baseball) a hit that flies straight out from the batter",
+   "estimates_cm": [
+    [
+     7.3,
+     7.3,
+     7.3
+    ],
+    [
+     7.4,
+     7.4,
+     7.4
+    ],
+    [
+     7.4,
+     7.4,
+     7.4
+    ],
+    [
+     7.4,
+     7.4,
+     7.4
+    ],
+    [
+     7.4,
+     7.4,
+     7.4
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    7.4,
+    7.4,
+    7.4
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    4.5,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    7.5,
+    7.5
+   ],
+   "inside": false
+  },
+  {
+   "name": "lock",
+   "group": "training",
+   "phrase": "lock",
+   "definition": "a fastener fitted to a door or drawer to keep it firmly closed",
+   "estimates_cm": [
+    [
+     2.0,
+     6.0,
+     8.0
+    ],
+    [
+     2.0,
+     4.0,
+     6.0
+    ],
+    [
+     2.0,
+     5.0,
+     7.5
+    ],
+    [
+     1.6,
+     4.0,
+     6.2
+    ],
+    [
+     1.6,
+     4.0,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    4.0,
+    6.2
+   ],
+   "reviewed_low_cm": [
+    1.2,
+    3.0,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    3.5,
+    6.5,
+    11.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "lollipop",
+   "group": "training",
+   "phrase": "lollipop",
+   "definition": "hard candy on a stick",
+   "estimates_cm": [
+    [
+     1.0,
+     3.0,
+     10.0
+    ],
+    [
+     1.5,
+     3.0,
+     10.0
+    ],
+    [
+     1.5,
+     3.0,
+     10.0
+    ],
+    [
+     1.8,
+     3.0,
+     10.0
+    ],
+    [
+     2.0,
+     3.0,
+     10.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    1.65,
+    3.0,
+    10.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    1.8,
+    7.0
+   ],
+   "reviewed_high_cm": [
+    3.2,
+    5.5,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "magnet",
+   "group": "training",
+   "phrase": "magnet",
+   "definition": "a device that attracts iron and produces a magnetic field",
+   "estimates_cm": [
+    [
+     0.5,
+     3.0,
+     4.0
+    ],
+    [
+     0.5,
+     2.5,
+     2.5
+    ],
+    [
+     0.5,
+     3.0,
+     4.0
+    ],
+    [
+     0.5,
+     3.0,
+     4.0
+    ],
+    [
+     0.5,
+     3.0,
+     4.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    0.5,
+    3.0,
+    4.0
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    6.0,
+    10.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "marker",
+   "group": "training",
+   "phrase": "dry erase marker",
+   "definition": "",
+   "estimates_cm": [
+    [
+     1.8,
+     1.8,
+     13.5
+    ],
+    [
+     1.7,
+     1.8,
+     14.0
+    ],
+    [
+     1.6,
+     1.6,
+     14.0
+    ],
+    [
+     2.0,
+     2.0,
+     13.5
+    ],
+    [
+     1.7,
+     2.0,
+     14.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.7,
+    1.8,
+    14.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.0,
+    11.0
+   ],
+   "reviewed_high_cm": [
+    2.0,
+    2.0,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "measure",
+   "group": "training",
+   "phrase": "measure",
+   "definition": "how much there is or how many there are of something that you can quantify",
+   "estimates_cm": [
+    [
+     7.0,
+     9.0,
+     14.0
+    ],
+    [
+     7.0,
+     9.0,
+     15.0
+    ],
+    [
+     4.0,
+     4.0,
+     5.0
+    ],
+    [
+     4.0,
+     5.0,
+     10.0
+    ],
+    null
+   ],
+   "agreeing": 2,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    2.0,
+    5.0,
+    5.5
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    8.0,
+    9.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "moose",
+   "group": "training",
+   "phrase": "moose",
+   "definition": "large northern deer with enormous flattened antlers in the male; called `elk' in Europe and `moose' in North America",
+   "estimates_cm": [
+    [
+     6.0,
+     11.0,
+     13.0
+    ],
+    [
+     5.0,
+     10.0,
+     12.0
+    ],
+    [
+     5.0,
+     10.0,
+     13.0
+    ],
+    [
+     7.0,
+     12.0,
+     15.0
+    ],
+    [
+     6.0,
+     11.0,
+     13.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    11.0,
+    13.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    6.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    12.0,
+    15.0,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "mouse",
+   "group": "training",
+   "phrase": "mouse",
+   "definition": "a computer input device that controls an on-screen pointer (does not include trackpads / touchpads)",
+   "estimates_cm": [
+    [
+     3.8,
+     6.5,
+     11.5
+    ],
+    [
+     4.0,
+     6.5,
+     11.0
+    ],
+    [
+     4.0,
+     6.0,
+     11.0
+    ],
+    [
+     3.8,
+     6.0,
+     11.5
+    ],
+    [
+     3.8,
+     6.3,
+     11.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.8,
+    6.3,
+    11.5
+   ],
+   "reviewed_low_cm": [
+    2.8,
+    5.5,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    7.5,
+    13.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "muffin",
+   "group": "training",
+   "phrase": "muffin",
+   "definition": "a sweet quick bread baked in a cup-shaped pan",
+   "estimates_cm": [
+    [
+     5.0,
+     7.0,
+     7.0
+    ],
+    [
+     5.5,
+     7.0,
+     7.0
+    ],
+    [
+     5.0,
+     7.0,
+     7.0
+    ],
+    [
+     5.5,
+     7.0,
+     7.0
+    ],
+    [
+     5.0,
+     7.0,
+     7.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    7.0,
+    7.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    5.5,
+    5.5
+   ],
+   "reviewed_high_cm": [
+    7.5,
+    8.5,
+    9.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "mushroom",
+   "group": "training",
+   "phrase": "mushroom",
+   "definition": "a common mushroom",
+   "estimates_cm": [
+    [
+     3.5,
+     4.0,
+     4.0
+    ],
+    [
+     3.0,
+     4.0,
+     4.0
+    ],
+    [
+     4.0,
+     4.5,
+     4.5
+    ],
+    [
+     3.0,
+     4.0,
+     4.0
+    ],
+    [
+     3.5,
+     4.0,
+     4.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.5,
+    4.0,
+    4.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.5,
+    3.0
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    6.0,
+    8.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "nutcracker",
+   "group": "training",
+   "phrase": "nutcracker",
+   "definition": "a hand tool used to crack nuts open",
+   "estimates_cm": [
+    [
+     2.0,
+     5.0,
+     16.0
+    ],
+    [
+     2.0,
+     5.0,
+     16.0
+    ],
+    [
+     2.0,
+     5.0,
+     16.0
+    ],
+    [
+     2.0,
+     5.0,
+     16.0
+    ],
+    [
+     2.0,
+     5.0,
+     16.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    5.0,
+    16.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    3.0,
+    13.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    6.0,
+    20.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "oil",
+   "group": "training",
+   "phrase": "oil",
+   "definition": "any of a group of liquid edible fats that are obtained from plants",
+   "estimates_cm": [
+    [
+     6.0,
+     7.0,
+     23.0
+    ],
+    [
+     6.0,
+     8.0,
+     23.0
+    ],
+    [
+     6.0,
+     8.0,
+     22.0
+    ],
+    [
+     6.0,
+     8.0,
+     24.0
+    ],
+    [
+     6.0,
+     7.0,
+     23.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    8.0,
+    23.0
+   ],
+   "reviewed_low_cm": [
+    4.5,
+    5.0,
+    15.0
+   ],
+   "reviewed_high_cm": [
+    9.0,
+    9.0,
+    30.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "onion",
+   "group": "training",
+   "phrase": "onion",
+   "definition": "the bulb of an onion plant",
+   "estimates_cm": [
+    [
+     6.0,
+     7.0,
+     7.0
+    ],
+    [
+     6.5,
+     7.0,
+     7.5
+    ],
+    [
+     6.5,
+     7.5,
+     7.5
+    ],
+    [
+     7.0,
+     7.5,
+     8.0
+    ],
+    [
+     6.0,
+     7.0,
+     7.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.5,
+    7.0,
+    7.5
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    5.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    8.5,
+    10.0,
+    10.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "opener",
+   "group": "training",
+   "phrase": "opener",
+   "definition": "a hand tool used for opening sealed containers (bottles or cans)",
+   "estimates_cm": [
+    [
+     0.8,
+     3.5,
+     12.0
+    ],
+    [
+     1.0,
+     4.0,
+     14.0
+    ],
+    [
+     1.0,
+     4.0,
+     12.0
+    ],
+    [
+     0.6,
+     3.5,
+     13.0
+    ],
+    [
+     1.0,
+     4.0,
+     12.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    1.0,
+    4.0,
+    12.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    3.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    7.0,
+    22.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "orange",
+   "group": "training",
+   "phrase": "orange fruit",
+   "definition": "",
+   "estimates_cm": [
+    [
+     7.0,
+     7.5,
+     7.5
+    ],
+    [
+     7.0,
+     7.5,
+     7.5
+    ],
+    [
+     7.0,
+     7.5,
+     7.5
+    ],
+    [
+     7.0,
+     7.5,
+     7.5
+    ],
+    [
+     7.0,
+     7.5,
+     7.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    7.0,
+    7.5,
+    7.5
+   ],
+   "reviewed_low_cm": [
+    5.0,
+    5.5,
+    5.5
+   ],
+   "reviewed_high_cm": [
+    9.0,
+    9.0,
+    9.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "pacifier",
+   "group": "training",
+   "phrase": "pacifier",
+   "definition": "device used for an infant to suck or bite on",
+   "estimates_cm": [
+    [
+     4.0,
+     4.5,
+     5.5
+    ],
+    [
+     3.5,
+     4.0,
+     5.0
+    ],
+    [
+     3.5,
+     4.5,
+     5.5
+    ],
+    [
+     3.5,
+     4.5,
+     5.5
+    ],
+    [
+     3.5,
+     4.5,
+     5.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.5,
+    4.5,
+    5.5
+   ],
+   "reviewed_low_cm": [
+    2.8,
+    3.5,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    5.5,
+    7.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "padlock",
+   "group": "training",
+   "phrase": "padlock",
+   "definition": "a detachable, portable lock",
+   "estimates_cm": [
+    [
+     1.7,
+     4.0,
+     6.0
+    ],
+    [
+     1.8,
+     4.0,
+     6.5
+    ],
+    [
+     1.7,
+     4.0,
+     6.5
+    ],
+    [
+     1.8,
+     4.0,
+     6.5
+    ],
+    [
+     1.5,
+     4.0,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.7,
+    4.0,
+    6.5
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    3.0,
+    4.5
+   ],
+   "reviewed_high_cm": [
+    3.2,
+    6.5,
+    10.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "paperweight",
+   "group": "training",
+   "phrase": "paperweight",
+   "definition": "a weight used to hold down a stack of papers",
+   "estimates_cm": [
+    [
+     3.5,
+     7.0,
+     7.0
+    ],
+    [
+     4.0,
+     7.0,
+     7.0
+    ],
+    [
+     4.0,
+     7.0,
+     7.0
+    ],
+    [
+     4.0,
+     7.0,
+     7.0
+    ],
+    [
+     3.0,
+     7.0,
+     7.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.0,
+    7.0,
+    7.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    5.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    9.0,
+    11.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "peach",
+   "group": "training",
+   "phrase": "peach",
+   "definition": "downy juicy fruit with sweet yellowish or whitish flesh",
+   "estimates_cm": [
+    [
+     6.5,
+     7.0,
+     7.0
+    ],
+    [
+     6.5,
+     7.0,
+     7.0
+    ],
+    [
+     6.0,
+     7.0,
+     7.0
+    ],
+    [
+     6.5,
+     7.0,
+     7.0
+    ],
+    [
+     6.0,
+     7.0,
+     7.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.5,
+    7.0,
+    7.0
+   ],
+   "reviewed_low_cm": [
+    4.5,
+    5.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    7.5,
+    8.0,
+    8.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "peeler",
+   "group": "training",
+   "phrase": "peeler",
+   "definition": "a device for peeling vegetables or fruits",
+   "estimates_cm": [
+    [
+     1.5,
+     6.0,
+     15.0
+    ],
+    [
+     2.0,
+     5.0,
+     15.0
+    ],
+    [
+     1.5,
+     5.0,
+     15.0
+    ],
+    [
+     2.0,
+     5.0,
+     15.0
+    ],
+    [
+     2.0,
+     6.0,
+     15.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    5.0,
+    15.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    1.5,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    7.5,
+    20.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "peg",
+   "group": "training",
+   "phrase": "peg",
+   "definition": "a wooden pin pushed or driven into a surface",
+   "estimates_cm": [
+    [
+     0.8,
+     0.8,
+     4.0
+    ],
+    [
+     0.8,
+     0.8,
+     4.0
+    ],
+    [
+     1.0,
+     1.0,
+     5.0
+    ],
+    [
+     0.8,
+     0.8,
+     4.0
+    ],
+    [
+     0.8,
+     0.8,
+     4.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.8,
+    0.8,
+    4.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    0.8,
+    3.0
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    3.0,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "pen",
+   "group": "training",
+   "phrase": "ballpoint pen",
+   "definition": "a pen that has a small metal ball as the point of transfer of ink to paper",
+   "estimates_cm": [
+    [
+     1.0,
+     1.2,
+     14.0
+    ],
+    [
+     1.0,
+     1.3,
+     14.0
+    ],
+    [
+     1.0,
+     1.3,
+     14.0
+    ],
+    [
+     1.0,
+     1.3,
+     14.0
+    ],
+    [
+     1.0,
+     1.3,
+     14.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.0,
+    1.3,
+    14.0
+   ],
+   "reviewed_low_cm": [
+    0.7,
+    0.7,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    1.3,
+    1.3,
+    16.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "pencil",
+   "group": "training",
+   "phrase": "pencil",
+   "definition": "a thin cylindrical pointed writing implement made of wood and graphite",
+   "estimates_cm": [
+    [
+     0.7,
+     0.7,
+     19.0
+    ],
+    [
+     0.7,
+     0.7,
+     19.0
+    ],
+    [
+     0.7,
+     0.7,
+     19.0
+    ],
+    [
+     0.7,
+     0.7,
+     19.0
+    ],
+    [
+     0.7,
+     0.7,
+     19.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.7,
+    0.7,
+    19.0
+   ],
+   "reviewed_low_cm": [
+    0.6,
+    0.6,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    0.9,
+    0.9,
+    19.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "pepper",
+   "group": "training",
+   "phrase": "bell pepper",
+   "definition": "large bell-shaped sweet pepper in green or red or yellow or orange or black varieties",
+   "estimates_cm": [
+    [
+     7.0,
+     8.0,
+     10.0
+    ],
+    [
+     8.0,
+     8.0,
+     10.0
+    ],
+    [
+     7.0,
+     8.0,
+     10.0
+    ],
+    [
+     7.0,
+     8.0,
+     10.0
+    ],
+    [
+     7.0,
+     8.0,
+     10.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    7.0,
+    8.0,
+    10.0
+   ],
+   "reviewed_low_cm": [
+    3.5,
+    3.5,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    10.0,
+    10.0,
+    14.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "persimmon",
+   "group": "training",
+   "phrase": "persimmon",
+   "definition": "orange fruit resembling a plum; edible when fully ripe",
+   "estimates_cm": [
+    [
+     5.0,
+     7.0,
+     7.0
+    ],
+    [
+     5.5,
+     7.0,
+     7.0
+    ],
+    [
+     5.0,
+     7.0,
+     7.0
+    ],
+    [
+     5.0,
+     7.0,
+     7.0
+    ],
+    [
+     5.5,
+     7.0,
+     7.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    7.0,
+    7.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    5.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    7.5,
+    8.5,
+    9.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "phone",
+   "group": "training",
+   "phrase": "phone",
+   "definition": "electronic equipment that converts sound into electrical signals that can be transmitted over distances and then converts received signals back into sounds",
+   "estimates_cm": [
+    [
+     0.9,
+     7.3,
+     15.0
+    ],
+    [
+     0.8,
+     7.3,
+     15.2
+    ],
+    [
+     0.8,
+     7.3,
+     15.5
+    ],
+    [
+     0.9,
+     7.5,
+     15.0
+    ],
+    [
+     0.9,
+     7.4,
+     15.4
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.9,
+    7.3,
+    15.2
+   ],
+   "reviewed_low_cm": [
+    0.7,
+    6.4,
+    13.0
+   ],
+   "reviewed_high_cm": [
+    1.3,
+    8.0,
+    17.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "pickle",
+   "group": "training",
+   "phrase": "pickle",
+   "definition": "vegetables (especially cucumbers) preserved in brine or vinegar",
+   "estimates_cm": [
+    [
+     3.0,
+     3.0,
+     9.0
+    ],
+    [
+     3.5,
+     3.5,
+     10.0
+    ],
+    [
+     3.0,
+     3.0,
+     10.0
+    ],
+    [
+     3.5,
+     3.5,
+     10.0
+    ],
+    [
+     3.5,
+     3.5,
+     10.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.5,
+    3.5,
+    10.0
+   ],
+   "reviewed_low_cm": [
+    1.8,
+    2.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    5.0,
+    13.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "pinecone",
+   "group": "training",
+   "phrase": "pinecone",
+   "definition": "the seed-producing cone of a pine tree",
+   "estimates_cm": [
+    [
+     4.0,
+     4.0,
+     7.0
+    ],
+    [
+     4.5,
+     5.0,
+     8.0
+    ],
+    [
+     5.0,
+     5.0,
+     8.0
+    ],
+    [
+     5.0,
+     5.0,
+     9.0
+    ],
+    [
+     5.0,
+     5.0,
+     9.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    5.0,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    3.0,
+    4.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    7.5,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "plush",
+   "group": "training",
+   "phrase": "small plush toy",
+   "definition": "",
+   "estimates_cm": [
+    [
+     7.0,
+     10.0,
+     15.0
+    ],
+    [
+     7.0,
+     10.0,
+     15.0
+    ],
+    [
+     8.0,
+     12.0,
+     17.0
+    ],
+    [
+     8.0,
+     12.0,
+     17.0
+    ],
+    [
+     7.0,
+     10.0,
+     15.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    7.0,
+    10.0,
+    15.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    6.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    12.0,
+    15.0,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "pod",
+   "group": "training",
+   "phrase": "coffee pod k-cup",
+   "definition": "",
+   "estimates_cm": [
+    [
+     4.4,
+     5.1,
+     5.1
+    ],
+    [
+     4.4,
+     5.1,
+     5.1
+    ],
+    [
+     4.4,
+     5.1,
+     5.1
+    ],
+    [
+     4.0,
+     5.1,
+     5.1
+    ],
+    [
+     4.0,
+     5.0,
+     5.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.4,
+    5.1,
+    5.1
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    3.3,
+    3.7
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    5.5,
+    6.3
+   ],
+   "inside": true
+  },
+  {
+   "name": "popsicle",
+   "group": "training",
+   "phrase": "popsicle",
+   "definition": "ice cream or water ice on a small wooden stick",
+   "estimates_cm": [
+    [
+     2.0,
+     4.0,
+     14.0
+    ],
+    [
+     2.0,
+     4.5,
+     14.0
+    ],
+    [
+     2.0,
+     4.0,
+     14.0
+    ],
+    [
+     2.0,
+     4.0,
+     15.0
+    ],
+    [
+     2.0,
+     4.5,
+     13.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    4.0,
+    14.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    3.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    2.8,
+    5.0,
+    17.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "prune",
+   "group": "training",
+   "phrase": "prune",
+   "definition": "dried plum",
+   "estimates_cm": [
+    [
+     1.5,
+     2.5,
+     3.5
+    ],
+    [
+     1.5,
+     2.3,
+     3.4
+    ],
+    [
+     1.5,
+     2.5,
+     3.5
+    ],
+    [
+     1.5,
+     2.5,
+     3.5
+    ],
+    [
+     1.5,
+     2.5,
+     3.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    2.5,
+    3.5
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.8,
+    2.5
+   ],
+   "reviewed_high_cm": [
+    2.2,
+    3.2,
+    4.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "puncher",
+   "group": "training",
+   "phrase": "puncher",
+   "definition": "a tool for making holes or indentations",
+   "estimates_cm": [
+    [
+     5.0,
+     6.0,
+     11.0
+    ],
+    [
+     5.0,
+     7.0,
+     11.0
+    ],
+    [
+     5.0,
+     7.0,
+     11.0
+    ],
+    [
+     5.0,
+     6.0,
+     11.0
+    ],
+    [
+     5.0,
+     6.0,
+     11.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    6.0,
+    11.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    4.0,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    6.5,
+    10.0,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "rabbit",
+   "group": "training",
+   "phrase": "rabbit",
+   "definition": "any of various burrowing animals of the family Leporidae having long ears and short tails",
+   "estimates_cm": [
+    [
+     5.0,
+     8.0,
+     11.0
+    ],
+    [
+     7.0,
+     10.0,
+     15.0
+    ],
+    [
+     3.5,
+     6.0,
+     8.0
+    ],
+    [
+     4.0,
+     6.0,
+     9.0
+    ],
+    [
+     6.0,
+     10.0,
+     14.0
+    ]
+   ],
+   "agreeing": 3,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    4.0,
+    6.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    12.0,
+    15.0,
+    25.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "raspberry",
+   "group": "training",
+   "phrase": "raspberry",
+   "definition": "red or black edible aggregate berries usually smaller than the related blackberries",
+   "estimates_cm": [
+    [
+     1.5,
+     1.7,
+     2.0
+    ],
+    [
+     1.5,
+     1.7,
+     2.0
+    ],
+    [
+     1.7,
+     1.8,
+     2.0
+    ],
+    [
+     1.5,
+     1.7,
+     2.0
+    ],
+    [
+     1.5,
+     1.8,
+     2.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    1.7,
+    2.0
+   ],
+   "reviewed_low_cm": [
+    1.2,
+    1.4,
+    1.5
+   ],
+   "reviewed_high_cm": [
+    2.2,
+    2.4,
+    2.8
+   ],
+   "inside": true
+  },
+  {
+   "name": "rod",
+   "group": "training",
+   "phrase": "rod",
+   "definition": "any rod-shaped bacterium",
+   "estimates_cm": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    0.8,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    2.5,
+    30.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "roller",
+   "group": "training",
+   "phrase": "roller",
+   "definition": "a cylinder that revolves",
+   "estimates_cm": [
+    [
+     4.0,
+     4.0,
+     10.0
+    ],
+    [
+     3.0,
+     3.0,
+     10.0
+    ],
+    [
+     5.0,
+     5.0,
+     15.0
+    ],
+    [
+     4.5,
+     4.5,
+     18.0
+    ],
+    [
+     5.0,
+     5.0,
+     18.0
+    ]
+   ],
+   "agreeing": 3,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    4.0,
+    4.5,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    6.5,
+    25.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "salami",
+   "group": "training",
+   "phrase": "salami",
+   "definition": "highly seasoned fatty sausage of pork and beef usually dried",
+   "estimates_cm": [
+    [
+     5.0,
+     5.0,
+     25.0
+    ],
+    [
+     6.0,
+     6.0,
+     25.0
+    ],
+    [
+     5.0,
+     5.0,
+     24.0
+    ],
+    [
+     5.5,
+     5.5,
+     23.0
+    ],
+    [
+     5.0,
+     5.0,
+     25.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    5.0,
+    25.0
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    3.0,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    8.0,
+    30.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "sausage",
+   "group": "training",
+   "phrase": "sausage",
+   "definition": "highly seasoned minced meat stuffed in casings",
+   "estimates_cm": [
+    [
+     3.0,
+     3.0,
+     12.0
+    ],
+    [
+     2.5,
+     2.5,
+     13.0
+    ],
+    [
+     2.8,
+     3.0,
+     13.0
+    ],
+    [
+     2.8,
+     2.8,
+     12.0
+    ],
+    [
+     2.5,
+     2.5,
+     13.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.8,
+    2.8,
+    13.0
+   ],
+   "reviewed_low_cm": [
+    1.8,
+    1.8,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    4.5,
+    20.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "scissors",
+   "group": "training",
+   "phrase": "scissors",
+   "definition": "a tool having two crossed pivoting blades with looped handles",
+   "estimates_cm": [
+    [
+     0.9,
+     7.0,
+     18.0
+    ],
+    [
+     1.0,
+     7.0,
+     18.0
+    ],
+    [
+     1.2,
+     7.0,
+     20.0
+    ],
+    [
+     1.0,
+     7.0,
+     18.0
+    ],
+    [
+     1.0,
+     7.0,
+     19.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.0,
+    7.0,
+    18.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    5.0,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    1.6,
+    9.0,
+    23.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "scourer",
+   "group": "training",
+   "phrase": "scourer",
+   "definition": "someone who travels widely and energetically",
+   "estimates_cm": [
+    [
+     2.0,
+     3.0,
+     7.0
+    ],
+    [
+     2.5,
+     5.0,
+     9.0
+    ],
+    [
+     2.5,
+     3.5,
+     8.0
+    ],
+    [
+     2.5,
+     4.0,
+     9.0
+    ],
+    [
+     2.5,
+     4.0,
+     10.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    2.5,
+    3.75,
+    8.5
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    6.0,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    9.0,
+    10.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "scraper",
+   "group": "training",
+   "phrase": "scraper",
+   "definition": "any of various hand tools for scraping",
+   "estimates_cm": [
+    [
+     2.0,
+     8.0,
+     17.0
+    ],
+    [
+     2.0,
+     6.0,
+     17.0
+    ],
+    [
+     2.0,
+     6.0,
+     18.0
+    ],
+    [
+     2.0,
+     7.0,
+     18.0
+    ],
+    [
+     2.0,
+     7.0,
+     18.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    7.0,
+    18.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    3.5,
+    14.0
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    10.0,
+    28.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "screwdriver",
+   "group": "training",
+   "phrase": "screwdriver",
+   "definition": "a hand tool for driving screws; has a tip that fits into the head of a screw",
+   "estimates_cm": [
+    [
+     2.5,
+     2.5,
+     18.0
+    ],
+    [
+     2.5,
+     2.5,
+     18.0
+    ],
+    [
+     3.0,
+     3.0,
+     20.0
+    ],
+    [
+     3.0,
+     3.0,
+     20.0
+    ],
+    [
+     3.0,
+     3.0,
+     20.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    3.0,
+    20.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    3.8,
+    3.8,
+    27.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "seashell",
+   "group": "training",
+   "phrase": "seashell",
+   "definition": "the shell of a marine organism",
+   "estimates_cm": [
+    [
+     2.0,
+     4.0,
+     5.0
+    ],
+    [
+     2.0,
+     4.0,
+     6.0
+    ],
+    [
+     2.0,
+     4.0,
+     6.0
+    ],
+    [
+     2.0,
+     4.0,
+     5.0
+    ],
+    [
+     2.5,
+     5.0,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    4.0,
+    6.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    2.0,
+    3.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    7.0,
+    10.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "shaker",
+   "group": "training",
+   "phrase": "salt shaker",
+   "definition": "a shaker with a perforated top for sprinkling salt",
+   "estimates_cm": [
+    [
+     4.0,
+     4.0,
+     8.0
+    ],
+    [
+     4.0,
+     4.0,
+     8.0
+    ],
+    [
+     4.5,
+     4.5,
+     9.0
+    ],
+    [
+     4.0,
+     4.0,
+     8.0
+    ],
+    [
+     4.5,
+     4.5,
+     8.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.0,
+    4.0,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    3.5,
+    3.5,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    6.0,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "sharpener",
+   "group": "training",
+   "phrase": "sharpener",
+   "definition": "any implement that is used to make something (an edge or a point) sharper",
+   "estimates_cm": [
+    [
+     1.2,
+     1.7,
+     2.6
+    ],
+    [
+     1.2,
+     1.8,
+     2.8
+    ],
+    [
+     1.2,
+     1.7,
+     2.5
+    ],
+    [
+     1.2,
+     1.8,
+     2.5
+    ],
+    [
+     1.2,
+     1.8,
+     2.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.2,
+    1.8,
+    2.5
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.5,
+    2.4
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    4.5,
+    6.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "spatula",
+   "group": "training",
+   "phrase": "kitchen spatula",
+   "definition": "",
+   "estimates_cm": [
+    [
+     3.0,
+     8.0,
+     30.0
+    ],
+    [
+     2.5,
+     8.0,
+     30.0
+    ],
+    [
+     2.0,
+     8.0,
+     30.0
+    ],
+    [
+     2.0,
+     8.0,
+     30.0
+    ],
+    [
+     3.0,
+     8.0,
+     30.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    8.0,
+    30.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    4.0,
+    20.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    10.0,
+    36.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "spoon",
+   "group": "training",
+   "phrase": "tablespoon cutlery",
+   "definition": "",
+   "estimates_cm": [
+    [
+     2.0,
+     4.0,
+     18.0
+    ],
+    [
+     2.0,
+     4.0,
+     19.0
+    ],
+    [
+     2.0,
+     4.0,
+     19.0
+    ],
+    [
+     1.5,
+     4.0,
+     19.0
+    ],
+    [
+     2.0,
+     4.0,
+     19.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    4.0,
+    19.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    2.5,
+    13.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    6.0,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "stopper",
+   "group": "training",
+   "phrase": "stopper",
+   "definition": "blockage consisting of an object designed to fill a hole tightly",
+   "estimates_cm": [
+    [
+     2.2,
+     2.2,
+     3.0
+    ],
+    [
+     2.3,
+     2.3,
+     4.4
+    ],
+    [
+     2.5,
+     3.5,
+     3.5
+    ],
+    [
+     2.5,
+     3.0,
+     3.0
+    ],
+    [
+     2.4,
+     2.4,
+     4.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    2.35,
+    2.35,
+    3.5
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    1.5,
+    2.5
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    5.0,
+    8.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "straw",
+   "group": "training",
+   "phrase": "drinking straw",
+   "definition": "a thin paper or plastic tube used to suck liquids into the mouth",
+   "estimates_cm": [
+    [
+     0.6,
+     0.6,
+     20.0
+    ],
+    [
+     0.6,
+     0.6,
+     21.0
+    ],
+    [
+     0.6,
+     0.6,
+     20.0
+    ],
+    [
+     0.6,
+     0.6,
+     20.0
+    ],
+    [
+     0.6,
+     0.6,
+     20.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.6,
+    0.6,
+    20.0
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    0.5,
+    13.0
+   ],
+   "reviewed_high_cm": [
+    1.2,
+    1.2,
+    26.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "sushi",
+   "group": "training",
+   "phrase": "sushi",
+   "definition": "rice (with raw fish) wrapped in seaweed",
+   "estimates_cm": [
+    [
+     2.5,
+     3.5,
+     3.5
+    ],
+    [
+     2.5,
+     4.0,
+     4.0
+    ],
+    [
+     2.5,
+     4.0,
+     4.0
+    ],
+    [
+     2.5,
+     4.0,
+     4.0
+    ],
+    [
+     2.5,
+     4.0,
+     4.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    4.0,
+    4.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.5,
+    3.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    5.0,
+    7.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "sweet",
+   "group": "training",
+   "phrase": "wrapped hard candy",
+   "definition": "",
+   "estimates_cm": [
+    [
+     1.5,
+     2.5,
+     5.0
+    ],
+    [
+     1.5,
+     2.5,
+     5.0
+    ],
+    [
+     1.4,
+     2.2,
+     5.0
+    ],
+    [
+     1.3,
+     2.5,
+     5.0
+    ],
+    [
+     1.3,
+     2.0,
+     5.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.4,
+    2.5,
+    5.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.5,
+    2.0
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    6.5,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "tachometer",
+   "group": "training",
+   "phrase": "tachometer",
+   "definition": "measuring instrument for indicating speed of rotation",
+   "estimates_cm": [
+    [
+     4.0,
+     8.0,
+     8.0
+    ],
+    [
+     3.0,
+     7.0,
+     15.0
+    ],
+    [
+     3.5,
+     7.0,
+     15.0
+    ],
+    [
+     5.0,
+     8.5,
+     8.5
+    ],
+    [
+     5.0,
+     8.0,
+     8.0
+    ]
+   ],
+   "agreeing": 3,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    3.0,
+    5.5,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    7.5,
+    21.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "taco",
+   "group": "training",
+   "phrase": "taco",
+   "definition": "a small tortilla cupped around a filling",
+   "estimates_cm": [
+    [
+     4.0,
+     8.0,
+     14.0
+    ],
+    [
+     4.0,
+     7.0,
+     15.0
+    ],
+    [
+     4.0,
+     7.0,
+     14.0
+    ],
+    [
+     4.0,
+     7.0,
+     13.0
+    ],
+    [
+     4.0,
+     7.0,
+     14.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.0,
+    7.0,
+    14.0
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    5.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    9.0,
+    17.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "tape",
+   "group": "training",
+   "phrase": "masking tape roll",
+   "definition": "",
+   "estimates_cm": [
+    [
+     2.5,
+     10.0,
+     10.0
+    ],
+    [
+     2.5,
+     10.5,
+     10.5
+    ],
+    [
+     2.5,
+     10.0,
+     10.0
+    ],
+    [
+     2.5,
+     10.0,
+     10.0
+    ],
+    [
+     2.5,
+     10.0,
+     10.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    10.0,
+    10.0
+   ],
+   "reviewed_low_cm": [
+    1.2,
+    4.0,
+    4.0
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    13.0,
+    13.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "thermometer",
+   "group": "training",
+   "phrase": "thermometer",
+   "definition": "measuring instrument for measuring temperature",
+   "estimates_cm": [
+    [
+     1.0,
+     2.0,
+     13.0
+    ],
+    [
+     1.0,
+     2.0,
+     13.0
+    ],
+    [
+     1.0,
+     2.0,
+     13.0
+    ],
+    [
+     1.0,
+     2.0,
+     13.0
+    ],
+    [
+     1.0,
+     2.0,
+     13.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.0,
+    2.0,
+    13.0
+   ],
+   "reviewed_low_cm": [
+    0.6,
+    1.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    4.5,
+    20.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "thimble",
+   "group": "training",
+   "phrase": "thimble",
+   "definition": "a small metal cap to protect the finger while sewing; can be used as a small container",
+   "estimates_cm": [
+    [
+     1.7,
+     1.7,
+     2.2
+    ],
+    [
+     1.7,
+     1.7,
+     2.2
+    ],
+    [
+     1.7,
+     1.7,
+     2.3
+    ],
+    [
+     1.8,
+     1.8,
+     2.4
+    ],
+    [
+     1.7,
+     1.7,
+     2.2
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.7,
+    1.7,
+    2.2
+   ],
+   "reviewed_low_cm": [
+    1.4,
+    1.5,
+    1.8
+   ],
+   "reviewed_high_cm": [
+    2.2,
+    2.3,
+    3.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "tiger",
+   "group": "training",
+   "phrase": "tiger",
+   "definition": "large feline of forests in most of Asia having a tawny coat with black stripes",
+   "estimates_cm": [
+    [
+     4.0,
+     7.0,
+     15.0
+    ],
+    [
+     3.5,
+     6.0,
+     12.0
+    ],
+    [
+     3.5,
+     7.0,
+     13.0
+    ],
+    [
+     3.5,
+     7.0,
+     14.0
+    ],
+    [
+     4.0,
+     8.0,
+     15.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.5,
+    7.0,
+    14.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    6.0,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    12.0,
+    15.0,
+    25.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "timer",
+   "group": "training",
+   "phrase": "timer",
+   "definition": "a timepiece that measures a time interval and signals its end",
+   "estimates_cm": [
+    [
+     4.0,
+     6.0,
+     7.0
+    ],
+    [
+     3.0,
+     6.0,
+     7.0
+    ],
+    [
+     3.0,
+     6.0,
+     7.0
+    ],
+    [
+     3.0,
+     7.0,
+     7.0
+    ],
+    [
+     2.5,
+     6.0,
+     7.0
+    ]
+   ],
+   "agreeing": 4,
+   "label_cm": [
+    3.0,
+    6.0,
+    7.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    5.5,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    8.5,
+    9.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "tomato",
+   "group": "training",
+   "phrase": "tomato",
+   "definition": "mildly acid red or yellow pulpy fruit eaten as a vegetable",
+   "estimates_cm": [
+    [
+     5.5,
+     7.0,
+     7.5
+    ],
+    [
+     5.5,
+     7.0,
+     7.0
+    ],
+    [
+     5.5,
+     7.0,
+     7.0
+    ],
+    [
+     5.0,
+     6.0,
+     7.0
+    ],
+    [
+     5.5,
+     7.0,
+     7.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.5,
+    7.0,
+    7.0
+   ],
+   "reviewed_low_cm": [
+    4.0,
+    5.0,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    7.5,
+    8.5,
+    8.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "tong",
+   "group": "training",
+   "phrase": "tong",
+   "definition": "",
+   "estimates_cm": [
+    [
+     3.0,
+     5.0,
+     25.0
+    ],
+    [
+     2.5,
+     5.0,
+     20.0
+    ],
+    [
+     3.0,
+     5.0,
+     25.0
+    ],
+    [
+     3.0,
+     5.0,
+     27.0
+    ],
+    [
+     3.0,
+     5.0,
+     26.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    5.0,
+    25.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    2.5,
+    18.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    6.0,
+    32.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "tongs",
+   "group": "training",
+   "phrase": "kitchen tongs",
+   "definition": "",
+   "estimates_cm": [
+    [
+     3.0,
+     4.0,
+     28.0
+    ],
+    [
+     3.0,
+     6.0,
+     28.0
+    ],
+    [
+     3.0,
+     4.0,
+     28.0
+    ],
+    [
+     3.0,
+     4.0,
+     28.0
+    ],
+    [
+     3.0,
+     5.0,
+     28.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    4.0,
+    28.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    2.5,
+    18.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    6.0,
+    32.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "torch",
+   "group": "training",
+   "phrase": "torch",
+   "definition": "a light usually carried in the hand; consists of some flammable substance",
+   "estimates_cm": [
+    [
+     6.0,
+     6.0,
+     40.0
+    ],
+    [
+     4.0,
+     5.0,
+     30.0
+    ],
+    [
+     5.0,
+     5.0,
+     35.0
+    ],
+    [
+     5.0,
+     5.0,
+     30.0
+    ],
+    [
+     5.0,
+     5.0,
+     40.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    5.0,
+    35.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.0,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    4.5,
+    20.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "tube",
+   "group": "training",
+   "phrase": "tube",
+   "definition": "an electric railway operating below the surface of the ground (usually in a city)",
+   "estimates_cm": [
+    [
+     3.5,
+     4.5,
+     15.0
+    ],
+    [
+     3.0,
+     4.0,
+     15.0
+    ],
+    [
+     3.0,
+     4.0,
+     17.0
+    ],
+    [
+     3.0,
+     4.0,
+     16.0
+    ],
+    [
+     3.0,
+     4.0,
+     14.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    4.0,
+    15.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.2,
+    7.5
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    6.0,
+    28.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "webcam",
+   "group": "training",
+   "phrase": "webcam",
+   "definition": "a digital camera designed to take digital photographs and transmit them over the internet",
+   "estimates_cm": [
+    [
+     4.0,
+     5.0,
+     8.0
+    ],
+    [
+     3.0,
+     4.5,
+     8.0
+    ],
+    [
+     4.0,
+     5.0,
+     8.0
+    ],
+    [
+     3.0,
+     4.5,
+     9.0
+    ],
+    [
+     3.0,
+     5.0,
+     8.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    5.0,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    3.0,
+    5.5
+   ],
+   "reviewed_high_cm": [
+    5.5,
+    7.5,
+    11.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "whisk",
+   "group": "training",
+   "phrase": "whisk",
+   "definition": "a mixer incorporating a coil of wires; used for whipping eggs or cream",
+   "estimates_cm": [
+    [
+     6.0,
+     6.0,
+     28.0
+    ],
+    [
+     6.0,
+     6.0,
+     28.0
+    ],
+    [
+     6.0,
+     6.0,
+     28.0
+    ],
+    [
+     6.0,
+     6.0,
+     28.0
+    ],
+    [
+     6.0,
+     6.0,
+     28.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.0,
+    6.0,
+    28.0
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    3.0,
+    18.0
+   ],
+   "reviewed_high_cm": [
+    7.5,
+    7.5,
+    30.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "whistle",
+   "group": "training",
+   "phrase": "whistle",
+   "definition": "a small wind instrument that produces a whistling sound by blowing into it",
+   "estimates_cm": [
+    [
+     1.5,
+     2.0,
+     5.0
+    ],
+    [
+     1.8,
+     2.2,
+     5.0
+    ],
+    [
+     1.7,
+     2.0,
+     5.0
+    ],
+    [
+     1.5,
+     2.0,
+     5.0
+    ],
+    [
+     2.0,
+     2.2,
+     5.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.7,
+    2.0,
+    5.0
+   ],
+   "reviewed_low_cm": [
+    1.5,
+    1.8,
+    4.0
+   ],
+   "reviewed_high_cm": [
+    2.5,
+    3.0,
+    7.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "wrench",
+   "group": "training",
+   "phrase": "combination wrench",
+   "definition": "",
+   "estimates_cm": [
+    [
+     0.7,
+     2.8,
+     17.0
+    ],
+    [
+     0.8,
+     2.5,
+     16.0
+    ],
+    [
+     0.7,
+     2.5,
+     17.0
+    ],
+    [
+     0.7,
+     3.0,
+     17.0
+    ],
+    [
+     0.8,
+     3.0,
+     17.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.7,
+    2.8,
+    17.0
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    2.0,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    2.0,
+    7.0,
+    30.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "avocado",
+   "group": "dev",
+   "phrase": "avocado",
+   "definition": "a pear-shaped fruit with green or blackish skin and rich yellowish pulp enclosing a single large seed",
+   "estimates_cm": [
+    [
+     6.0,
+     7.0,
+     11.0
+    ],
+    [
+     6.0,
+     7.0,
+     11.0
+    ],
+    [
+     6.5,
+     7.0,
+     11.0
+    ],
+    [
+     6.5,
+     7.0,
+     11.0
+    ],
+    [
+     6.5,
+     7.0,
+     11.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    6.5,
+    7.0,
+    11.0
+   ],
+   "reviewed_low_cm": [
+    5.0,
+    5.0,
+    7.0
+   ],
+   "reviewed_high_cm": [
+    8.0,
+    8.5,
+    13.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "battery",
+   "group": "dev",
+   "phrase": "battery",
+   "definition": "a portable device that produces electricity",
+   "estimates_cm": [
+    [
+     1.45,
+     1.45,
+     5.05
+    ],
+    [
+     1.45,
+     1.45,
+     5.05
+    ],
+    [
+     1.4,
+     1.4,
+     5.0
+    ],
+    [
+     1.45,
+     1.45,
+     5.05
+    ],
+    [
+     1.45,
+     1.45,
+     5.05
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.45,
+    1.45,
+    5.05
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.0,
+    4.4
+   ],
+   "reviewed_high_cm": [
+    3.5,
+    3.5,
+    6.2
+   ],
+   "inside": true
+  },
+  {
+   "name": "carrot",
+   "group": "dev",
+   "phrase": "carrot",
+   "definition": "deep orange edible root of the cultivated carrot plant",
+   "estimates_cm": [
+    [
+     3.0,
+     3.0,
+     18.0
+    ],
+    [
+     3.0,
+     3.0,
+     18.0
+    ],
+    [
+     3.0,
+     3.0,
+     18.0
+    ],
+    [
+     3.0,
+     3.5,
+     18.0
+    ],
+    [
+     3.0,
+     3.5,
+     17.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    3.0,
+    18.0
+   ],
+   "reviewed_low_cm": [
+    1.8,
+    1.8,
+    8.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    4.0,
+    21.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "case",
+   "group": "dev",
+   "phrase": "eyeglasses case",
+   "definition": "",
+   "estimates_cm": [
+    [
+     4.0,
+     6.5,
+     16.0
+    ],
+    [
+     4.0,
+     6.0,
+     16.0
+    ],
+    [
+     4.0,
+     7.0,
+     16.0
+    ],
+    [
+     4.0,
+     6.5,
+     16.0
+    ],
+    [
+     4.0,
+     7.0,
+     16.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.0,
+    6.5,
+    16.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    4.0,
+    13.0
+   ],
+   "reviewed_high_cm": [
+    6.0,
+    9.0,
+    23.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "cellar",
+   "group": "dev",
+   "phrase": "salt cellar shaker",
+   "definition": "",
+   "estimates_cm": [
+    [
+     4.5,
+     4.5,
+     8.0
+    ],
+    [
+     4.5,
+     4.5,
+     8.0
+    ],
+    [
+     4.0,
+     4.0,
+     8.0
+    ],
+    [
+     4.5,
+     4.5,
+     8.0
+    ],
+    [
+     4.5,
+     4.5,
+     8.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.5,
+    4.5,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    3.0,
+    3.5,
+    5.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    8.0,
+    14.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "chopstick",
+   "group": "dev",
+   "phrase": "chopstick",
+   "definition": "one of a pair of slender sticks used as oriental tableware to eat food with",
+   "estimates_cm": [
+    [
+     0.6,
+     0.6,
+     23.0
+    ],
+    [
+     0.7,
+     0.7,
+     23.0
+    ],
+    [
+     0.7,
+     0.7,
+     23.0
+    ],
+    [
+     0.7,
+     0.7,
+     23.0
+    ],
+    [
+     0.7,
+     0.7,
+     23.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.7,
+    0.7,
+    23.0
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    0.5,
+    18.0
+   ],
+   "reviewed_high_cm": [
+    0.8,
+    0.8,
+    27.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "crayon",
+   "group": "dev",
+   "phrase": "crayon",
+   "definition": "writing or drawing implement made of a colored stick of composition wax",
+   "estimates_cm": [
+    [
+     0.8,
+     0.8,
+     8.9
+    ],
+    [
+     0.8,
+     0.8,
+     9.0
+    ],
+    [
+     0.8,
+     0.8,
+     9.0
+    ],
+    [
+     0.8,
+     0.8,
+     9.0
+    ],
+    [
+     0.8,
+     0.8,
+     9.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.8,
+    0.8,
+    9.0
+   ],
+   "reviewed_low_cm": [
+    0.7,
+    0.7,
+    8.5
+   ],
+   "reviewed_high_cm": [
+    1.4,
+    1.4,
+    12.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "cutter",
+   "group": "dev",
+   "phrase": "cutter",
+   "definition": "a cutting implement",
+   "estimates_cm": [
+    [
+     1.5,
+     3.0,
+     15.0
+    ],
+    [
+     1.8,
+     3.5,
+     15.0
+    ],
+    [
+     1.5,
+     3.0,
+     15.0
+    ],
+    [
+     1.5,
+     3.0,
+     15.0
+    ],
+    [
+     1.5,
+     3.0,
+     15.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    3.0,
+    15.0
+   ],
+   "reviewed_low_cm": [
+    1.2,
+    5.0,
+    6.0
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    10.0,
+    13.0
+   ],
+   "inside": false
+  },
+  {
+   "name": "eggplant",
+   "group": "dev",
+   "phrase": "eggplant",
+   "definition": "egg-shaped vegetable having a shiny skin typically dark purple",
+   "estimates_cm": [
+    [
+     7.0,
+     8.0,
+     20.0
+    ],
+    [
+     8.0,
+     9.0,
+     18.0
+    ],
+    [
+     8.0,
+     9.0,
+     20.0
+    ],
+    [
+     7.0,
+     8.0,
+     20.0
+    ],
+    [
+     8.0,
+     9.0,
+     20.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    8.0,
+    9.0,
+    20.0
+   ],
+   "reviewed_low_cm": [
+    3.5,
+    3.5,
+    10.0
+   ],
+   "reviewed_high_cm": [
+    9.0,
+    9.0,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "eraser",
+   "group": "dev",
+   "phrase": "eraser",
+   "definition": "an implement used to erase something",
+   "estimates_cm": [
+    [
+     1.0,
+     2.0,
+     4.5
+    ],
+    [
+     1.0,
+     2.0,
+     5.0
+    ],
+    [
+     1.0,
+     2.0,
+     5.0
+    ],
+    [
+     1.0,
+     2.3,
+     5.0
+    ],
+    [
+     1.0,
+     2.0,
+     4.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.0,
+    2.0,
+    5.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    1.5,
+    3.5
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    6.5,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "fork",
+   "group": "dev",
+   "phrase": "dinner fork",
+   "definition": "",
+   "estimates_cm": [
+    [
+     2.0,
+     2.5,
+     20.0
+    ],
+    [
+     1.5,
+     2.5,
+     19.0
+    ],
+    [
+     1.5,
+     2.5,
+     20.0
+    ],
+    [
+     1.5,
+     2.5,
+     20.0
+    ],
+    [
+     1.5,
+     2.5,
+     19.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    2.5,
+    20.0
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    2.0,
+    15.0
+   ],
+   "reviewed_high_cm": [
+    2.0,
+    3.0,
+    21.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "glass",
+   "group": "dev",
+   "phrase": "drinking glass",
+   "definition": "a container made of glass for holding liquids while drinking",
+   "estimates_cm": [
+    [
+     7.0,
+     7.0,
+     12.0
+    ],
+    [
+     7.0,
+     7.0,
+     12.0
+    ],
+    [
+     7.5,
+     7.5,
+     12.0
+    ],
+    [
+     7.0,
+     7.0,
+     11.0
+    ],
+    [
+     7.5,
+     7.5,
+     12.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    7.0,
+    7.0,
+    12.0
+   ],
+   "reviewed_low_cm": [
+    6.0,
+    6.0,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    9.0,
+    9.0,
+    16.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "lemon",
+   "group": "dev",
+   "phrase": "lemon fruit",
+   "definition": "",
+   "estimates_cm": [
+    [
+     5.0,
+     5.5,
+     8.0
+    ],
+    [
+     5.0,
+     5.5,
+     8.0
+    ],
+    [
+     5.5,
+     5.5,
+     8.0
+    ],
+    [
+     5.5,
+     5.5,
+     8.0
+    ],
+    [
+     5.0,
+     5.0,
+     7.5
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    5.5,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    4.5,
+    4.5,
+    5.5
+   ],
+   "reviewed_high_cm": [
+    6.5,
+    6.5,
+    9.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "lighter",
+   "group": "dev",
+   "phrase": "lighter",
+   "definition": "a device for lighting or igniting fuel or charges or fires",
+   "estimates_cm": [
+    [
+     1.3,
+     2.5,
+     8.0
+    ],
+    [
+     1.2,
+     2.5,
+     8.0
+    ],
+    [
+     1.3,
+     2.5,
+     8.0
+    ],
+    [
+     1.3,
+     2.5,
+     8.0
+    ],
+    [
+     1.5,
+     2.5,
+     8.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.3,
+    2.5,
+    8.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    2.2,
+    5.5
+   ],
+   "reviewed_high_cm": [
+    1.6,
+    4.0,
+    8.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "marshmallow",
+   "group": "dev",
+   "phrase": "marshmallow",
+   "definition": "spongy confection made of gelatin and sugar and corn syrup and dusted with powdered sugar",
+   "estimates_cm": [
+    [
+     2.5,
+     2.5,
+     3.0
+    ],
+    [
+     2.5,
+     3.0,
+     3.0
+    ],
+    [
+     2.5,
+     3.0,
+     3.0
+    ],
+    [
+     2.5,
+     2.5,
+     3.0
+    ],
+    [
+     2.5,
+     2.5,
+     3.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    2.5,
+    3.0
+   ],
+   "reviewed_low_cm": [
+    2.2,
+    2.5,
+    2.5
+   ],
+   "reviewed_high_cm": [
+    5.0,
+    5.0,
+    5.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "microphone",
+   "group": "dev",
+   "phrase": "microphone",
+   "definition": "device for converting sound waves into electrical energy",
+   "estimates_cm": [
+    [
+     5.0,
+     5.0,
+     18.0
+    ],
+    [
+     5.0,
+     5.0,
+     19.0
+    ],
+    [
+     5.0,
+     5.0,
+     18.0
+    ],
+    [
+     5.0,
+     5.0,
+     19.0
+    ],
+    [
+     5.0,
+     5.0,
+     18.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    5.0,
+    5.0,
+    18.0
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    3.0,
+    14.0
+   ],
+   "reviewed_high_cm": [
+    5.5,
+    5.5,
+    25.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "milk",
+   "group": "dev",
+   "phrase": "milk",
+   "definition": "a white nutritious liquid secreted by mammals and used as food by human beings",
+   "estimates_cm": [
+    [
+     5.0,
+     6.0,
+     10.0
+    ],
+    [
+     7.0,
+     7.0,
+     21.0
+    ],
+    [
+     5.0,
+     6.0,
+     12.0
+    ],
+    [
+     7.0,
+     7.0,
+     21.0
+    ],
+    [
+     5.0,
+     5.0,
+     10.0
+    ]
+   ],
+   "agreeing": 3,
+   "label_cm": null,
+   "reviewed_low_cm": [
+    4.0,
+    5.0,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    9.5,
+    9.5,
+    26.0
+   ],
+   "inside": null
+  },
+  {
+   "name": "remote",
+   "group": "dev",
+   "phrase": "tv remote control",
+   "definition": "",
+   "estimates_cm": [
+    [
+     2.0,
+     5.0,
+     18.0
+    ],
+    [
+     2.0,
+     5.0,
+     17.0
+    ],
+    [
+     2.0,
+     5.0,
+     19.0
+    ],
+    [
+     2.0,
+     4.5,
+     18.0
+    ],
+    [
+     2.0,
+     5.0,
+     18.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    5.0,
+    18.0
+   ],
+   "reviewed_low_cm": [
+    0.9,
+    3.5,
+    13.0
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    5.5,
+    24.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "soap",
+   "group": "dev",
+   "phrase": "soap",
+   "definition": "a cleansing agent made from the salts of vegetable or animal fats",
+   "estimates_cm": [
+    [
+     2.5,
+     5.5,
+     9.0
+    ],
+    [
+     2.5,
+     5.5,
+     9.0
+    ],
+    [
+     2.5,
+     5.5,
+     8.5
+    ],
+    [
+     2.5,
+     5.5,
+     9.0
+    ],
+    [
+     2.5,
+     5.5,
+     9.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    5.5,
+    9.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    5.0,
+    7.5
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    7.5,
+    10.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "strawberry",
+   "group": "dev",
+   "phrase": "strawberry",
+   "definition": "sweet fleshy red fruit",
+   "estimates_cm": [
+    [
+     2.5,
+     3.0,
+     4.0
+    ],
+    [
+     2.5,
+     3.0,
+     4.0
+    ],
+    [
+     2.5,
+     3.0,
+     4.0
+    ],
+    [
+     2.5,
+     3.0,
+     4.0
+    ],
+    [
+     2.5,
+     3.0,
+     4.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.5,
+    3.0,
+    4.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    2.5,
+    3.0
+   ],
+   "reviewed_high_cm": [
+    4.0,
+    4.5,
+    5.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "syringe",
+   "group": "dev",
+   "phrase": "syringe",
+   "definition": "a medical instrument used to inject or withdraw fluids",
+   "estimates_cm": [
+    [
+     1.5,
+     2.5,
+     12.0
+    ],
+    [
+     1.3,
+     2.5,
+     12.0
+    ],
+    [
+     1.5,
+     2.5,
+     13.0
+    ],
+    [
+     1.5,
+     2.5,
+     12.0
+    ],
+    [
+     1.5,
+     2.5,
+     12.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    2.5,
+    12.0
+   ],
+   "reviewed_low_cm": [
+    0.8,
+    1.0,
+    7.0
+   ],
+   "reviewed_high_cm": [
+    3.0,
+    4.0,
+    17.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "teabag",
+   "group": "dev",
+   "phrase": "teabag",
+   "definition": "small paper bag holding a measure of tea",
+   "estimates_cm": [
+    [
+     0.5,
+     5.0,
+     6.0
+    ],
+    [
+     0.5,
+     5.0,
+     6.0
+    ],
+    [
+     0.5,
+     5.0,
+     6.0
+    ],
+    [
+     0.5,
+     5.0,
+     6.0
+    ],
+    [
+     0.5,
+     5.0,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    0.5,
+    5.0,
+    6.0
+   ],
+   "reviewed_low_cm": [
+    0.5,
+    4.0,
+    5.5
+   ],
+   "reviewed_high_cm": [
+    1.5,
+    7.0,
+    8.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "toothbrush",
+   "group": "dev",
+   "phrase": "toothbrush",
+   "definition": "small brush; has long handle; used to clean teeth",
+   "estimates_cm": [
+    [
+     1.5,
+     2.0,
+     19.0
+    ],
+    [
+     1.3,
+     1.6,
+     19.0
+    ],
+    [
+     1.5,
+     1.7,
+     19.0
+    ],
+    [
+     1.4,
+     1.8,
+     18.5
+    ],
+    [
+     1.5,
+     1.8,
+     19.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    1.5,
+    1.8,
+    19.0
+   ],
+   "reviewed_low_cm": [
+    1.0,
+    1.2,
+    14.0
+   ],
+   "reviewed_high_cm": [
+    2.0,
+    2.0,
+    20.5
+   ],
+   "inside": true
+  },
+  {
+   "name": "toothpaste",
+   "group": "dev",
+   "phrase": "toothpaste",
+   "definition": "a dentifrice in the form of a paste",
+   "estimates_cm": [
+    [
+     3.5,
+     5.5,
+     17.0
+    ],
+    [
+     3.0,
+     5.0,
+     17.0
+    ],
+    [
+     3.5,
+     5.0,
+     16.0
+    ],
+    [
+     3.0,
+     5.0,
+     17.0
+    ],
+    [
+     3.0,
+     5.0,
+     17.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    3.0,
+    5.0,
+    17.0
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    3.5,
+    9.0
+   ],
+   "reviewed_high_cm": [
+    4.5,
+    6.0,
+    21.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "toy",
+   "group": "dev",
+   "phrase": "small plastic toy figure",
+   "definition": "",
+   "estimates_cm": [
+    [
+     2.0,
+     3.0,
+     6.0
+    ],
+    [
+     2.0,
+     3.0,
+     6.0
+    ],
+    [
+     2.0,
+     3.0,
+     6.0
+    ],
+    [
+     2.0,
+     4.0,
+     8.0
+    ],
+    [
+     2.0,
+     3.0,
+     6.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    2.0,
+    3.0,
+    6.0
+   ],
+   "reviewed_low_cm": [
+    2.0,
+    3.0,
+    4.0
+   ],
+   "reviewed_high_cm": [
+    7.0,
+    9.0,
+    15.0
+   ],
+   "inside": true
+  },
+  {
+   "name": "zucchini",
+   "group": "dev",
+   "phrase": "zucchini",
+   "definition": "small cucumber-shaped vegetable marrow; typically dark green",
+   "estimates_cm": [
+    [
+     4.0,
+     4.0,
+     18.0
+    ],
+    [
+     4.5,
+     4.5,
+     19.0
+    ],
+    [
+     4.5,
+     4.5,
+     18.0
+    ],
+    [
+     4.5,
+     4.5,
+     19.0
+    ],
+    [
+     4.5,
+     4.5,
+     19.0
+    ]
+   ],
+   "agreeing": 5,
+   "label_cm": [
+    4.5,
+    4.5,
+    19.0
+   ],
+   "reviewed_low_cm": [
+    2.5,
+    2.5,
+    12.0
+   ],
+   "reviewed_high_cm": [
+    6.5,
+    6.5,
+    25.0
+   ],
+   "inside": true
+  }
+ ]
+}

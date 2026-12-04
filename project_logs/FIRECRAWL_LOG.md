@@ -247,3 +247,12 @@ Object names to cover come from `scenespec/data/split_v0.json`. Only the 20 pilo
   "block", a storage pod for "pod", a chef's knife's handle height for "knife") or mix units ("hamburger").
 - Estimate for the full vocabulary of 517 names at the pilot's rates: about 1,500 credits (1,034 for searches,
   about 450 for pages) and about 5.60 dollars of OpenAI reading. Not run. Stopped here as instructed.
+
+### 2026-12-03, evening. Evidence pages for the fresh set and the v10 hand-check sample
+
+- Started by: Claude Code, on the participant's instruction (cap 2,200 credits for the block).
+- Fresh set, 40 held-out names: about 337 credits (balance 4,309 to 3,972). 22 names have three pages stating a
+  size; 65 pages were rejected by the reader as a different thing with the same name.
+- Hand-check sample of the v10 labels, 60 names: 546 credits. 30 names have a three-size page; the web median is
+  inside the label's range for 5 of them.
+- Total 883 credits. Balance 3,426. Raw pages outside the repo in `~/Documents/Halo-Competition/broad_v10/`.

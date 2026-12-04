@@ -1,0 +1,44 @@
+{
+ "tasks": 5517,
+ "names_with_tasks": 1839,
+ "answers": 16551,
+ "stages_1_to_3": 7328,
+ "all_judged_stages": 6566,
+ "rows": 4920,
+ "tasks_with_a_row": 2726,
+ "names_with_a_row": 1300,
+ "names_without_a_row": 539,
+ "rows_per_name": {
+  "lowest": 1,
+  "median": 4,
+  "highest": 6,
+  "distribution": {
+   "1": 128,
+   "2": 251,
+   "3": 115,
+   "4": 384,
+   "5": 123,
+   "6": 299
+  }
+ },
+ "rows_in_new_wording": 1625,
+ "rows_by_checked_stages": {
+  "1-4": 4920
+ },
+ "failed_answers_by_first_reason": {
+  "stage2:object_size_plausible": 6261,
+  "stage2:target_size_plausible": 2133,
+  "stage4:object_lifted": 736,
+  "stage2:not_in_goal_at_start": 414,
+  "stage1:out_of_bounds": 369,
+  "stage2:object_fits_target": 43,
+  "stage4:object_carried": 24,
+  "stage1:wrong_keys": 3,
+  "stage4:goal_reached": 2
+ },
+ "files": [
+  "/Users/chideraibe/Documents/Halo-Competition/broad_v10/sft_broad_v10.jsonl",
+  "/Users/chideraibe/Documents/Halo-Competition/broad_v10/sft_broad_v10_verified.jsonl"
+ ],
+ "sha256": "9acb2631179fa487a7ba64f10b3ec2dd06a7877fd8a347637f2094bea05d64f2"
+}

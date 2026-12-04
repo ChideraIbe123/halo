@@ -1711,3 +1711,31 @@ model is a scene spec (0 of 360). Many open answers of both models end at the to
   --sizes scenespec/data/sizes_v3_names_reviewed.json --seed 0 --bootstrap_mujoco --adapter
   Chidera123/gemma4-26b-a4b-lora-main` gives 196 of 257 (76.3 percent), MuJoCo from the mirror in 5.2 s. Running
   388 s, about 0.54 dollars.
+
+## 2026-12-03, evening. Broad name set v10 (build only) and the fresh set of 40 held-out names (references only)
+
+- Scripts: `scenespec/tasks/build_name_pool_v10.py`, `build_sentences_v10.py`, `scenespec/sizes/label_names_v10.py`,
+  `fresh_refs.py`, `review_csv_v10.py`, `scenespec/build_training_set_v10.py`, `scenespec/teacher/paid.py`. Data:
+  `scenespec/data/broad_v10_*`, `scenespec/data/fresh_v0*`, `scenespec/results/broad_v10_calibration.json`; the
+  training rows (`sft_broad_v10.jsonl`, 8.9 MB) and raw files are outside the repo in
+  `~/Documents/Halo-Competition/broad_v10/`.
+- Names kept: 1,940 of an aim of 3,000 (teacher room lists 1,371, WordNet 465, THINGS 60, LVIS 37, Open Images 7;
+  100 room lists). 1,887 for training, 40 held out, 13 near a held-out name. 713 are keyed by head noun and 1,227
+  by the whole phrase.
+- Calibration of the labeler on reviewed names: inside the reviewed range for 148 of 163 labeled names (90.8
+  percent): training names 124 of 138 (89.9), dev names 24 of 25 (96.0); 9 of the 172 got no label. The stop
+  gate at 90 percent did not fire.
+- Labels: 1,839 of 1,887 names (97.5 percent); five of five estimates agree for 1,644, four for 195.
+- Sentences: 5,517, three per name, one rewritten by the teacher; the task parser reads 362 of the 1,839 rewrites.
+- Scenes: 16,551 teacher answers checked on stages 1 to 4; 4,920 rows over 1,300 names and 2,726 sentences (1 to
+  6 rows a name, median 4); 539 labeled names have no row. Main failures: object size 6,261, target size 2,133,
+  stage 4 lift 736.
+- Of 1,019 phrase-keyed labels whose head noun has a reviewed range, 482 lie inside it; 1,298 rows belong to
+  names outside it.
+- Hand-check sample: 60 names in `scenespec/data/broad_v10_handcheck60.csv`; 30 have a web page with three sizes
+  and the web median is inside the label's range for 5 of them.
+- Cost: OpenAI 54.23 dollars of the 750 cap (label step estimate 10.19, spent 5.76; scene step estimate 34.79,
+  spent 35.07). No training was run.
+- Fresh set: 40 names, 120 tasks (40 in new wording; the task parser reads 8 of those 40). 22 names have three
+  pages stating a size, 7 have three pages with all three extents, 16 have a proposed range, 7 have no page.
+  OpenAI 0.50 dollars. Nothing was scored.

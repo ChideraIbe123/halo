@@ -990,3 +990,12 @@ The participant asked for a fixed rule, not names I write myself. The rule, as c
   v7 seed 1 the same wrapper adds 1 task. Voter sets: none replaces the three-way vote (best 214). Wording check:
   196, 199 and 196 of 257. Regression check: MMLU 175 against 171, GSM8K 88 against 87, open requests graded
   worse 19, same 31, better 10. Frontier line: `gpt-6.2-astra` at xhigh passes 154 plain and 192 with examples.
+- Broad name set v10, build only, no training (GEMMA_LOG.md). Names are keyed by head noun, plus phrase-keyed
+  names where the head noun is already a training name (Claude's choice, to get past about 700 names; each such
+  label is flagged against the head noun's range). Held-out removal: unseen-object names of dev, dev2 and test,
+  the split's held-out lists, eval object names with no training row, and anything sharing a head word or WordNet
+  synset. 40 names were held out with seed 20261203; a first draw was discarded before any label because the keep
+  filter lacked the sense question. The v10 labels filter training rows only and are no scoring reference.
+- The fresh set (`scenespec/data/fresh_v0.jsonl`, 120 tasks over the 40 held-out names) is scored once, at the
+  end, for the final candidates only, and not before the participant approves its ranges
+  (`scenespec/data/fresh_v0_review.csv`). Its files are never staged into a job.

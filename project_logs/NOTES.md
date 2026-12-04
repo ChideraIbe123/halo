@@ -806,3 +806,35 @@ Names by the midpoint of the reference range of the longest side (`scenespec/res
   updated (old cellar entries removed). The two old cellar files are still in the dataset repo (the delete command
   failed); nothing lists them.
 - Cost: 0.
+
+## 2026-12-04, night. Dev donor vote from the eval command; set A scored once
+
+Dev, 257 tasks, v11 seed 0, the eval command with `--self_splice --donor_vote` on Modal (job `m_dev_dv`, 2,138.9 s):
+alone 194, self-splice 203, donor vote 213. These replace the saved-answer numbers 204 and 213 in the tables.
+
+Set A of held-out v2, 210 tasks, stages 1 to 3, references `sizes_heldout_v2.json`, scored once on the Mac from
+answers saved on Modal (`scenespec/analysis/set_a.py`, result `scenespec/results/set_a_v0.json`). No task is
+unsupported and no answer is missing. The thinking question finished on 207 of 210 tasks.
+
+| Row | Passed of 210 | Size in range | Other checks pass |
+|---|---|---|---|
+| Gemma 4 26B, plain prompt | 59 | 107 | 110 |
+| Gemma 4 26B, few-shot v0 | 109 | 145 | 157 |
+| v11 seed 0 alone | 147 | 150 | 207 |
+| v11 seed 0, self-splice | 147 | 149 | 207 |
+| v11 seed 0, donor vote | 157 | 159 | 207 |
+| v11 seed 1 alone (report only) | 126 | 129 | 207 |
+| v11 seed 1, self-splice (report only) | 143 | 146 | 207 |
+| v11 seed 1, donor vote (report only) | 151 | 154 | 207 |
+| gpt-6.2-astra xhigh, plain prompt (flattered by the references) | 144 | 193 | 151 |
+| gpt-6.2-astra xhigh, few-shot v1 (flattered by the references) | 158 | 205 | 163 |
+| grok-4.7, plain prompt (flattered by the references) | 166 | 199 | 177 |
+| grok-4.7, few-shot v1 (flattered by the references) | 179 | 192 | 195 |
+
+Rule: donor vote 157 against self-splice 147, a lead of 10 with 5 needed: the donor vote is official. Final answers
+differ on 198 of 210 tasks; pass or fail differs on 26 (18 only the donor vote passes, 8 only the self-splice).
+Chain steps, self-splice: 204 spliced, 3 strength 0.5 answer as written, 3 plain answer kept; donor vote: 203
+voted size, 6 strength 0.5 answer as written, 1 plain answer kept. The seed 1 donor vote uses the base-model
+donors saved by the seed 0 job.
+
+Paid calls for the frontier rows, by token count: OpenAI 2.19 + 8.48 = 10.67 dollars; xAI 4.10 + 3.24 = 7.34.

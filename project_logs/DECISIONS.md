@@ -1279,3 +1279,11 @@ Written before any set A answer exists and before the donor vote's eval-command 
   mesh tinted; a better mesh for cellar or the box). Then the meshes go on the comparison page and the gallery
   clips are rendered again in looks-only mode, with a line that the physics and the score use the box.
 - Caps for this block: Modal 35 dollars, OpenAI 15 dollars, xAI 10 dollars. Hugging Face 0.
+- 2026-12-04, night, outcome. The eval command with `--donor_vote` on the 257 dev tasks, v11 seed 0, on Modal:
+  alone 194, self-splice 203, **donor vote 213**. This is the eval command's own dev number for the donor vote.
+- 2026-12-04, night, outcome. **Set A, scored once (`scenespec/results/set_a_v0.json`): self-splice 147 of 210,
+  donor vote 157 of 210. The donor vote leads by 10, the rule asks for 5 or more: the donor vote is the official
+  method.** v11 seed 0 alone scores 147, so the self-splice adds nothing on set A. The two methods' final answers
+  differ on 198 tasks; pass or fail differs on 26 (18 pass only with the donor vote, 8 only with the
+  self-splice). Report only: v11 seed 1 scores 126 alone, 143 with the self-splice, 151 with the donor vote.
+  No error was found in how the references were applied.

@@ -1,0 +1,142 @@
+{
+ "note": "Set A, scored once. Saved greedy answers; real checker, stages 1 to 3.",
+ "tasks": 210,
+ "rule": {
+  "self_splice": 147,
+  "donor_vote": 157,
+  "donor_vote_lead": 10,
+  "margin_needed": 5,
+  "official": "donor vote",
+  "final_answers_differ_on": 198,
+  "pass_or_fail_differs_on": 26,
+  "only_donor_vote_passes": 18,
+  "only_self_splice_passes": 8
+ },
+ "table": {
+  "Gemma 4 26B, plain prompt": {
+   "passed": 59,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 107,
+   "other_checks_pass": 110,
+   "steps": null
+  },
+  "Gemma 4 26B, few-shot v0": {
+   "passed": 109,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 145,
+   "other_checks_pass": 157,
+   "steps": null
+  },
+  "v11 seed 0 alone": {
+   "passed": 147,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 150,
+   "other_checks_pass": 207,
+   "steps": null
+  },
+  "v11 seed 0, self-splice": {
+   "passed": 147,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 149,
+   "other_checks_pass": 207,
+   "steps": {
+    "reduced-strength size in the full-strength scene": 204,
+    "neither passed the reference-free check: plain answer": 3,
+    "reduced-strength answer as written": 3
+   }
+  },
+  "v11 seed 0, donor vote": {
+   "passed": 157,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 159,
+   "other_checks_pass": 207,
+   "steps": {
+    "voted size in the full-strength scene": 203,
+    "reduced-strength answer as written": 6,
+    "neither passed the reference-free check: plain answer": 1
+   }
+  },
+  "v11 seed 1 alone (report only)": {
+   "passed": 126,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 129,
+   "other_checks_pass": 207,
+   "steps": null
+  },
+  "v11 seed 1, self-splice (report only)": {
+   "passed": 143,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 146,
+   "other_checks_pass": 207,
+   "steps": {
+    "reduced-strength size in the full-strength scene": 206,
+    "neither passed the reference-free check: plain answer": 1,
+    "reduced-strength answer as written": 3
+   }
+  },
+  "v11 seed 1, donor vote (report only)": {
+   "passed": 151,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 154,
+   "other_checks_pass": 207,
+   "steps": {
+    "voted size in the full-strength scene": 202,
+    "reduced-strength answer as written": 7,
+    "neither passed the reference-free check: plain answer": 1
+   }
+  },
+  "gpt-6.2-astra xhigh, plain prompt (flattered by the references)": {
+   "passed": 144,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 193,
+   "other_checks_pass": 151,
+   "steps": null
+  },
+  "gpt-6.2-astra xhigh, few-shot v1 (flattered by the references)": {
+   "passed": 158,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 205,
+   "other_checks_pass": 163,
+   "steps": null
+  },
+  "grok-4.7, plain prompt (flattered by the references)": {
+   "passed": 166,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 199,
+   "other_checks_pass": 177,
+   "steps": null
+  },
+  "grok-4.7, few-shot v1 (flattered by the references)": {
+   "passed": 179,
+   "of": 210,
+   "unsupported": 0,
+   "no_answer": 0,
+   "size_in_range": 192,
+   "other_checks_pass": 195,
+   "steps": null
+  }
+ },
+ "thinking_finished": 207
+}

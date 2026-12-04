@@ -774,3 +774,35 @@ Names by the midpoint of the reference range of the longest side (`scenespec/res
   recorded earlier are from saved answers and have not been produced by the eval command itself.
 - Not done, waiting for the participant: the set A job, the seed 1 run, the frontier rows on set A, the rule, the
   move of the entry to v11 seed 0, the clean-branch rerun, and the new December 10 estimates.
+
+## 2026-12-04, night. Sheet v1 fixes and meshes on the comparison page (cosmetic; scores unchanged)
+
+- Colour rule (`meshes.build`, `TINT_DISTANCE = 0.35`): when the object phrase holds a colour word, the mesh's shown
+  colour is measured as the mean of its texture read at the middle of every face, weighted by face area. If the
+  RGB distance (0 to 1 a channel) to the named colour is over 0.35, the texture is left out and the mesh is drawn
+  in the named colour. Otherwise the texture stays. On dev: the black pen, orange and white spoon, silver fork,
+  red marker, blue cup and 16 more name and colour pairs are tinted; black remote, yellow lemon, white cellar,
+  black spoon, black knife and orange bottle keep their texture.
+- Cellar: the "Shaker" mesh (uid 5ba5959e, DownRev) is replaced by "Salt Shaker" by KatH10, CC BY 4.0, uid
+  05308bf4da874a63b040399dca39489b (https://sketchfab.com/3d-models/05308bf4da874a63b040399dca39489b), 19,680
+  faces, picked from the licence-filtered thumbnails of the LVIS categories saltshaker, shaker and pepper_mill and
+  looked at in my own render. Two new table options, used for cellar only: `upright` (the mesh's longest axis goes
+  on the box's vertical axis when the stretch rule allows it, otherwise the usual rank rule) and `end_to_end` (half
+  a turn so the cap faces the camera when the shaker lies down). The old pick is listed under
+  `rejected_after_thumbnail`.
+- Sheet rebuilt: `scenespec/media/mesh_sheet_v1.png`, still 15 of 24 with a mesh; 34 of 48 dev names in the table.
+- Comparison page: `scenespec/media/compare_v0/index.html` (local only, git-ignored, as before), rebuilt with
+  `python -m scenespec.analysis.compare --out scenespec/media/compare_v0`. Every poster, the 16 clips and
+  `comparison.mp4` are rendered again with `mesh="looks"`: the mesh is drawn, the box stays the collision shape. A
+  scene with no fitting mesh keeps the rounder drawn shape or the box. The note under "How to read this" now
+  starts "About the pictures: the physics and the score use the box." The legend swatch of a textured mesh shows
+  the mesh's own colour. `index.json` (verdicts, arm outcomes, counts) is byte-for-byte equal in content to the
+  one before the change.
+- Not changed: the older gallery page `scenespec/media/gallery_v3u` (its four clips come from `media.clip`, a
+  different picture path with no colours or meshes).
+- Checks: rescore of the 257 dev tasks from saved answers: v3u self-splice 207, donor vote 215; v11 seed 0 saved
+  answers 194, 204, 213. All unchanged. Looks-mode pose difference against the box scene after 600 steps: 0.0.
+- Large files: new cellar mesh, NOTICE and the sheet uploaded to the private dataset repo; `large_files.json`
+  updated (old cellar entries removed). The two old cellar files are still in the dataset repo (the delete command
+  failed); nothing lists them.
+- Cost: 0.

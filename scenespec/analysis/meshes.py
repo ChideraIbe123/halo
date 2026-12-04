@@ -9,7 +9,8 @@ mesh geom is added to the object's body afterwards.
 The table scenespec/data/mesh_table_v1.json maps an object name to a mesh and its texture image; a name without a
 close match stays a box. Sources: YCB, Google Scanned Objects, and the LVIS-labelled part of Objaverse (CC BY and CC0
 objects only; id, licence and author of each are in the table). The files are written by scenespec/analysis/mesh_prepare.py.
-A textured mesh is drawn with its own texture, not the colour the picture code gives the object. (mesh_table_v0.json
+A textured mesh is drawn with its own texture, unless the sentence names a colour the mesh does not show: then the
+texture is left out and the mesh takes the named colour (build, TINT_DISTANCE). (mesh_table_v0.json
 and the first sheet are kept as they were made: geometry only, 15 names.)
 Scale: the mesh's bounding-box sides and the predicted box's sides are sorted, each mesh axis is put on the box axis
 of the same rank and scaled so the two boxes are equal. If one axis needs more than MAX_STRETCH times the scale of
@@ -103,6 +104,11 @@ def fitted(name, box_size):
     extent, box = vertices.max(0) - vertices.min(0), np.asarray(box_size, float)
     mesh_rank, box_rank = np.argsort(-extent), np.argsort(-box)
     scale = box[box_rank] / extent[mesh_rank]
+    if entry.get("upright"):          # a thing that stands: its longest axis goes on the box's vertical axis when the stretch rule allows it
+        flat = sorted((0, 1), key=lambda k: -box[k])
+        standing = np.array([2, *flat])
+        if (box[standing] / extent[mesh_rank]).max() / (box[standing] / extent[mesh_rank]).min() <= MAX_STRETCH:
+            box_rank, scale = standing, box[standing] / extent[mesh_rank]
     if scale.max() / scale.min() > MAX_STRETCH:
         return None
     out = np.zeros_like(vertices)
@@ -112,14 +118,43 @@ def fitted(name, box_size):
     permutation[box_rank, mesh_rank] = 1
     if np.linalg.det(permutation) < 0:          # an odd swap of axes mirrors the mesh: turn it back with one more flip
         out[:, box_rank[1]] *= -1
-    if entry.get("upside_down"):          # half a turn about the box's longest axis
+    if entry.get("upside_down"):          # half a turn about the axis the mesh's longest side lies on
         out[:, box_rank[1]] *= -1
         out[:, box_rank[2]] *= -1
+    if entry.get("end_to_end"):          # half a turn that swaps the two ends of the longest side
+        out[:, box_rank[0]] *= -1
+        out[:, box_rank[1]] *= -1
     return out, faces, uv, path.with_suffix(".png")
 
 
-def build(spec, task, menagerie, mode="looks"):
-    """(compiled model, whether a mesh is in it). Without a fitting mesh the model is the plain box scene."""
+TINT_DISTANCE = 0.35          # RGB distance (0 to 1 a channel) between the named colour and the mesh's shown colour above which the texture is dropped
+
+
+def shown_colour(image, vertices, faces, uv):
+    """The mean colour (RGB, 0 to 1) the mesh shows: its texture read at the middle of every face, weighted by the
+    face's area."""
+    from PIL import Image      # noqa: PLC0415 - drawing only
+
+    pixels = np.asarray(Image.open(image).convert("RGB"), float) / 255.0
+    rows, cols = pixels.shape[:2]
+    middle = uv[faces].mean(1) % 1.0
+    tri = vertices[faces]
+    area = np.linalg.norm(np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]), axis=1)
+    colour = pixels[np.minimum(((1.0 - middle[:, 1]) * rows).astype(int), rows - 1), np.minimum((middle[:, 0] * cols).astype(int), cols - 1)]
+    return (colour * area[:, None]).sum(0) / max(area.sum(), 1e-12)
+
+
+def mesh_colour(name):
+    """The colour the textured mesh for `name` shows (shown_colour), for a legend swatch."""
+    entry = table()["names"][name]
+    vertices, faces, uv = read_textured(MESH_DIR / entry["file"])
+    return tuple(float(v) for v in shown_colour((MESH_DIR / entry["file"]).with_suffix(".png"), vertices, faces, uv))
+
+
+def build(spec, task, menagerie, mode="looks", named_rgb=None):
+    """(compiled model, whether a mesh is in it). Without a fitting mesh the model is the plain box scene. `named_rgb`
+    is the colour the sentence names for the object, if it names one: when the mesh's shown colour is further than
+    TINT_DISTANCE from it, the texture is left out and the mesh is one plain colour (set by the caller)."""
     scene = build_scene_spec(spec, menagerie)
     box = next(g for g in scene.body(OBJECT_BODY).geoms if g.name == OBJECT_GEOM)
     mesh = fitted(task["object_name"], 2 * np.asarray(box.size, float))
@@ -129,13 +164,15 @@ def build(spec, task, menagerie, mode="looks"):
     asset = scene.add_mesh(name="obj_mesh")
     asset.uservert, asset.userface = vertices.astype(np.float32).ravel().tolist(), faces.astype(np.int32).ravel().tolist()
     asset.usertexcoord = np.column_stack([uv[:, 0], 1.0 - uv[:, 1]]).astype(np.float32).ravel().tolist()          # image rows run downwards
-    scene.add_texture(name="obj_mesh_tex", type=mujoco.mjtTexture.mjTEXTURE_2D, file=str(image))
-    material = scene.add_material(name="obj_mesh_mat")
-    textures = list(material.textures)
-    textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = "obj_mesh_tex"
-    material.textures = textures
+    textured = named_rgb is None or float(np.linalg.norm(shown_colour(image, vertices, faces, uv) - np.asarray(named_rgb, float))) <= TINT_DISTANCE
+    if textured:
+        scene.add_texture(name="obj_mesh_tex", type=mujoco.mjtTexture.mjTEXTURE_2D, file=str(image))
+        material = scene.add_material(name="obj_mesh_mat")
+        textures = list(material.textures)
+        textures[mujoco.mjtTextureRole.mjTEXROLE_RGB] = "obj_mesh_tex"
+        material.textures = textures
     asset.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL
-    geom = scene.body(OBJECT_BODY).add_geom(name=MESH_GEOM, type=mujoco.mjtGeom.mjGEOM_MESH, meshname="obj_mesh", material="obj_mesh_mat", pos=list(box.pos), quat=list(box.quat), rgba=[1, 1, 1, 1])
+    geom = scene.body(OBJECT_BODY).add_geom(name=MESH_GEOM, type=mujoco.mjtGeom.mjGEOM_MESH, meshname="obj_mesh", pos=list(box.pos), quat=list(box.quat), rgba=[1, 1, 1, 1], **(dict(material="obj_mesh_mat") if textured else {}))
     geom.mass = 0.0          # the box keeps the object's mass and inertia in both modes
     if mode == "physical":
         geom.contype, geom.conaffinity, geom.friction, geom.condim = box.contype, box.conaffinity, list(box.friction), box.condim

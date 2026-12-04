@@ -1,6 +1,7 @@
 """Comparison page and video: plain Gemma (no adapter) beside the official method (v3u with the self-splice). Made on
 this machine from saved dev answers. No model is run, nothing is published, and the look is cosmetic only
-(scenespec/analysis/look.py); scenes come from the unchanged compiler and verdicts from the unchanged checker.
+(scenespec/analysis/look.py, with real shapes from scenespec/analysis/meshes.py drawn in looks-only mode: the box stays
+the collision shape); scenes come from the unchanged compiler and verdicts from the unchanged checker.
 
 The 12 rule tasks: the 257 dev tasks in order of the SHA-256 of "compare_v0:<task id>", the first 4 of each bucket
 (seen object, unseen object, unseen pair). The outcome plays no part. The worked example is the first task in the
@@ -96,7 +97,7 @@ def render_job(job):
     out, result, sides = Path(job["out"]), dict(id=job["id"]), []
     for side, tag, rgb in SIDES:
         try:
-            scene = Scene(parse_spec(job["answers"][side]), job["task"], Path(job["menagerie"]), tag, rgb)
+            scene = Scene(parse_spec(job["answers"][side]), job["task"], Path(job["menagerie"]), tag, rgb, mesh="looks")
         except SpecError as error:
             result[side] = dict(no_scene=str(error).split(": ", 1)[-1])
         except Exception as error:      # noqa: BLE001 - a spec the compiler refuses still gets a card
@@ -377,8 +378,8 @@ def main():
 <li>PASS or FAIL is that verdict. The arm clip is an illustration and is not part of the score.</li>
 </ol>
 <p class="note">On each task below, the green bands are the real-world size ranges the checker uses. A model does well when its marks land inside the bands. The small drawings show the table from above, to scale, with anything the checker rejected outlined in red dashes.</p>
-<p class="note">About the pictures: the scene format has one object shape, a box, so every object is a box in the physics. For reading, the pictures draw a rounder shape inside the same box where the name suggests one
-(a bottle as a cylinder, a lemon as an ellipsoid), take colours from colour words in the sentence, and use a close camera. Sizes, positions and verdicts are exactly what the model wrote and the checker decided.</p>
+<p class="note">About the pictures: the physics and the score use the box. The scene format has one object shape, a box, so every object is a box for the simulator, the arm and the checker.
+For reading, the pictures draw a real 3D shape scaled to that box where we have one for the object's name (a rounder plain shape or the box itself where we do not), take colours from colour words in the sentence, and use a close camera. Sizes, positions and verdicts are exactly what the model wrote and the checker decided.</p>
 <h2>What goes wrong</h2>
 <p class="note">Failed tasks by reason. A task can fail for more than one reason, so the bars add up to more than the failures ({len(tasks) - passed["base"]} for plain Gemma, {len(tasks) - passed["ours"]} for ours).
 The simulator check only runs on scenes that pass the earlier checks, and every scene that got that far held together.</p>

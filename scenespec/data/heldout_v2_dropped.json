@@ -1,0 +1,4171 @@
+{
+ "name": "heldout_v2_dropped",
+ "v1_names": [
+  {
+   "name": "altimeter",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "tabletop",
+     "one_solid_item"
+    ],
+    "xai": []
+   }
+  },
+  {
+   "name": "autoinjector",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "bamboo",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "beater",
+   "reason": "passed the question; no agreeing reference in v1"
+  },
+  {
+   "name": "bitewing",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop"
+    ]
+   }
+  },
+  {
+   "name": "blowgun",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "bluefish",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [],
+    "xai": [
+     "size_1_to_30_cm",
+     "gripper_can_hold"
+    ]
+   }
+  },
+  {
+   "name": "bullion",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "gripper_can_hold"
+    ],
+    "xai": []
+   }
+  },
+  {
+   "name": "cachou",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word"
+    ]
+   }
+  },
+  {
+   "name": "cam",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop"
+    ]
+   }
+  },
+  {
+   "name": "cathode",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "one_hand",
+     "tabletop",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "club",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "tabletop",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "connection",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "counterfeit",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "cudgel",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "currant",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "cutoff",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "dart",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "dimmer",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "tabletop",
+     "one_solid_item"
+    ],
+    "xai": [
+     "tabletop",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "diode",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "drug",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "one_hand",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "dumdum",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "elderberry",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "emerald",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "energizer",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "gripper_can_hold"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold"
+    ]
+   }
+  },
+  {
+   "name": "escapement",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "one_solid_item"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop"
+    ]
+   }
+  },
+  {
+   "name": "eudiometer",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "fettuccine",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "finder",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop"
+    ]
+   }
+  },
+  {
+   "name": "float",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "heaver",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "illumination",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "indicator",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "interface",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "jimmy",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "kirpan",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "latchkey",
+   "reason": "passed the question; not a supported task by the v1 range (gripper width or spec size limits)"
+  },
+  {
+   "name": "lens",
+   "reason": "passed the question; no agreeing reference in v1"
+  },
+  {
+   "name": "linguine",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "loestrin",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "match",
+   "reason": "passed the question; not a supported task by the v1 range (gripper width or spec size limits)"
+  },
+  {
+   "name": "microdot",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "gripper_can_hold"
+    ],
+    "xai": [
+     "known_word",
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold"
+    ]
+   }
+  },
+  {
+   "name": "microfilm",
+   "reason": "passed the question; no agreeing reference in v1"
+  },
+  {
+   "name": "modicon",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "mount",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "negative",
+   "reason": "passed the question; not a supported task by the v1 range (gripper width or spec size limits)"
+  },
+  {
+   "name": "norinyl",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "oat",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "ovocon",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "picket",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm",
+     "one_solid_item"
+    ],
+    "xai": [
+     "tabletop",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "piezometer",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "pivot",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_solid_item"
+    ],
+    "xai": [
+     "tabletop",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "poniard",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "quarrel",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "readout",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "remover",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "resistor",
+   "reason": "passed the question; not a supported task by the v1 range (gripper width or spec size limits)"
+  },
+  {
+   "name": "resonator",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "known_word",
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "root",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "rowel",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop"
+    ]
+   }
+  },
+  {
+   "name": "ruby",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "shiv",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "snap",
+   "reason": "passed the question; not a supported task by the v1 range (gripper width or spec size limits)"
+  },
+  {
+   "name": "soy",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "spit",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "tabletop",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "spline",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "staple",
+   "reason": "passed the question; not a supported task by the v1 range (gripper width or spec size limits)"
+  },
+  {
+   "name": "steel",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "strickle",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "strip",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [],
+    "xai": [
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "stump",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "tabletop",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "tabletop",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "sugarberry",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "supplejack",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "tabletop",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "suppressor",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold"
+    ]
+   }
+  },
+  {
+   "name": "take-up",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "tabletop",
+     "one_solid_item"
+    ],
+    "xai": [
+     "known_word",
+     "one_hand",
+     "tabletop",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "tenterhook",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "thorn",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "tabletop",
+     "size_1_to_30_cm",
+     "one_solid_item"
+    ],
+    "xai": [
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "timepiece",
+   "reason": "passed the question; not a supported task by the v1 range (gripper width or spec size limits)"
+  },
+  {
+   "name": "tine",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "gripper_can_hold",
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "torpedo",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "tabletop"
+    ],
+    "xai": [
+     "tabletop",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "transformer",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold",
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_hand",
+     "tabletop",
+     "size_1_to_30_cm",
+     "gripper_can_hold"
+    ]
+   }
+  },
+  {
+   "name": "treenail",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "vermicelli",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "one_solid_item"
+    ],
+    "xai": [
+     "one_solid_item"
+    ]
+   }
+  },
+  {
+   "name": "wand",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "size_1_to_30_cm"
+    ]
+   }
+  },
+  {
+   "name": "warmer",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [],
+    "xai": [
+     "gripper_can_hold"
+    ]
+   }
+  },
+  {
+   "name": "waveguide",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "size_1_to_30_cm"
+    ],
+    "xai": [
+     "known_word"
+    ]
+   }
+  },
+  {
+   "name": "whizbang",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [
+     "known_word",
+     "tabletop",
+     "not_weapon_drug_animal"
+    ],
+    "xai": [
+     "known_word",
+     "tabletop",
+     "not_weapon_drug_animal"
+    ]
+   }
+  },
+  {
+   "name": "windfall",
+   "reason": "failed the question",
+   "conditions_false": {
+    "openai": [],
+    "xai": [
+     "one_solid_item"
+    ]
+   }
+  }
+ ],
+ "refill": [
+  {
+   "name": "pull",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'wrench'"
+  },
+  {
+   "name": "frank",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'dog'"
+  },
+  {
+   "name": "ice",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'glass'"
+  },
+  {
+   "name": "type",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'case'"
+  },
+  {
+   "name": "stone",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'rock'"
+  },
+  {
+   "name": "teeth",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'teeth'"
+  },
+  {
+   "name": "soldier",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'toy'"
+  },
+  {
+   "name": "assistant",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'organizer'"
+  },
+  {
+   "name": "cellphone",
+   "source": "v5 pool (things)",
+   "reason": "not asked: shares a WordNet synset with 'cell'"
+  },
+  {
+   "name": "gum",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'glue'"
+  },
+  {
+   "name": "stamp",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'impression'"
+  },
+  {
+   "name": "notion",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'impression'"
+  },
+  {
+   "name": "stripper",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'peeler'"
+  },
+  {
+   "name": "tab",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'pill'"
+  },
+  {
+   "name": "claw",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'pincer'"
+  },
+  {
+   "name": "scope",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'compass'"
+  },
+  {
+   "name": "mic",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'microphone'"
+  },
+  {
+   "name": "biscuit",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'cookie'"
+  },
+  {
+   "name": "stem",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'bow'"
+  },
+  {
+   "name": "chalk",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'glass'"
+  },
+  {
+   "name": "buff",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'caramel'"
+  },
+  {
+   "name": "bit",
+   "source": "v5 pool (droid)",
+   "reason": "no agreeing OpenAI reference"
+  },
+  {
+   "name": "four",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pick",
+   "source": "v5 pool (droid)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "control",
+   "source": "v5 pool (lvis)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "jack",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "catch",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_solid_item)"
+  },
+  {
+   "name": "round",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "rock",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "lead",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "cell",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: xAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "upset",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "push",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "foot",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "level",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "memory",
+   "source": "v5 pool (wordnet)",
+   "reason": "no agreeing OpenAI reference"
+  },
+  {
+   "name": "note",
+   "source": "v5 pool (droid)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "spoke",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (tabletop, size_1_to_30_cm, one_solid_item)"
+  },
+  {
+   "name": "fake",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "turning",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "bullet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "switch",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "golden",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "drove",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "bone",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "penny",
+   "source": "v5 pool (lvis)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "emperor",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "sharp",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "empire",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "advance",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "guide",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "impression",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (known_word)"
+  },
+  {
+   "name": "diamond",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "crystal",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "trigger",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "brad",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "stake",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "jonathan",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "host",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pulse",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "tooth",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "pill",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "poker",
+   "source": "v5 pool (lvis)",
+   "reason": "failed the question: OpenAI model says no (tabletop, size_1_to_30_cm)"
+  },
+  {
+   "name": "shooter",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "arrow",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "grip",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_solid_item)"
+  },
+  {
+   "name": "spike",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "dial",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "blank",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "graduate",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "reed",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "drain",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "sector",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "laser",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "seed",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "label",
+   "source": "v5 pool (droid)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "leaf",
+   "source": "v5 pool (droid)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on middle_cm"
+  },
+  {
+   "name": "circuit",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "dynamite",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: OpenAI model says no (tabletop, not_weapon_drug_animal)"
+  },
+  {
+   "name": "cue",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "loop",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "objective",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cigar",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "napoleon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "choke",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "jaw",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "baba",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "spaghetti",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_solid_item)"
+  },
+  {
+   "name": "feather",
+   "source": "v5 pool (things)",
+   "reason": "no agreeing OpenAI reference"
+  },
+  {
+   "name": "horizon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, one_solid_item)"
+  },
+  {
+   "name": "ammunition",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_solid_item, not_weapon_drug_animal)"
+  },
+  {
+   "name": "probe",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "grenade",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "gag",
+   "source": "v5 pool (lvis)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "rib",
+   "source": "v5 pool (lvis)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on middle_cm, largest_cm"
+  },
+  {
+   "name": "flute",
+   "source": "v5 pool (open_images)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "stud",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "berry",
+   "source": "v5 pool (wordnet)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on smallest_cm, middle_cm, largest_cm"
+  },
+  {
+   "name": "conductor",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "detector",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, one_solid_item)"
+  },
+  {
+   "name": "noodle",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "relay",
+   "source": "v5 pool (wordnet)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on smallest_cm, middle_cm, largest_cm"
+  },
+  {
+   "name": "reset",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "bumper",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "flare",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "fossil",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: xAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "override",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "pea",
+   "source": "v5 pool (lvis)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "tee",
+   "source": "v5 pool (droid)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on middle_cm, largest_cm"
+  },
+  {
+   "name": "insert",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "pedal",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "scalpel",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "splinter",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "lever",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "miniature",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'toy'"
+  },
+  {
+   "name": "baton",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'ton'"
+  },
+  {
+   "name": "caramel",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'caramel'"
+  },
+  {
+   "name": "swab",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'swab'"
+  },
+  {
+   "name": "germ",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'bug'"
+  },
+  {
+   "name": "lolly",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'bread'"
+  },
+  {
+   "name": "prod",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'rod'"
+  },
+  {
+   "name": "banger",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'firecracker'"
+  },
+  {
+   "name": "sheath",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'case'"
+  },
+  {
+   "name": "hotdog",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'dog'"
+  },
+  {
+   "name": "dirk",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "cling",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "relic",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "fragment",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "detonator",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "implant",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "segment",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "rung",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, size_1_to_30_cm, one_solid_item)"
+  },
+  {
+   "name": "cramp",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "incense",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: xAI model says no (one_solid_item)"
+  },
+  {
+   "name": "attachment",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "roulette",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "blackjack",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "bugle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "clockwork",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "implement",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "pepperoni",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "machete",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "birch",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "mackerel",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "malt",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "barley",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "quad",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "lug",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "bolo",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "mousse",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "cocoon",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: OpenAI model says no (tabletop)"
+  },
+  {
+   "name": "sapphire",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "dumpling",
+   "source": "v5 pool (wordnet)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on largest_cm"
+  },
+  {
+   "name": "cartridge",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "bling",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_solid_item)"
+  },
+  {
+   "name": "prima",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "strut",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "generic",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "garnish",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (one_solid_item)"
+  },
+  {
+   "name": "bayonet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "piccolo",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "emblem",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "divinity",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "caper",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "striker",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_solid_item)"
+  },
+  {
+   "name": "sable",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pacemaker",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, one_solid_item)"
+  },
+  {
+   "name": "axle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "rhubarb",
+   "source": "v5 pool (things)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "dainty",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "fife",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "harpoon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "venison",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "sardine",
+   "source": "v5 pool (wordnet)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on middle_cm"
+  },
+  {
+   "name": "ballast",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "mullet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "tracer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pointer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "hookup",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "nozzle",
+   "source": "v5 pool (droid)",
+   "reason": "no agreeing OpenAI reference"
+  },
+  {
+   "name": "citrus",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (gripper_can_hold)"
+  },
+  {
+   "name": "pave",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "molding",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "morsel",
+   "source": "v5 pool (wordnet)",
+   "reason": "no agreeing OpenAI reference"
+  },
+  {
+   "name": "pinhead",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "fillet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "quince",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (gripper_can_hold)"
+  },
+  {
+   "name": "pollack",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "briar",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "huckleberry",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "scone",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'cone'"
+  },
+  {
+   "name": "shaver",
+   "source": "v5 pool (lvis)",
+   "reason": "not asked: shares a WordNet synset with 'fry'"
+  },
+  {
+   "name": "okra",
+   "source": "v5 pool (things)",
+   "reason": "not asked: shares a WordNet synset with 'gumbo'"
+  },
+  {
+   "name": "icicle",
+   "source": "v5 pool (things)",
+   "reason": "not asked: shares a head word with 'icicle'"
+  },
+  {
+   "name": "retractor",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'retractor'"
+  },
+  {
+   "name": "rind",
+   "source": "v5 pool (things)",
+   "reason": "not asked: shares a head word with 'orange'"
+  },
+  {
+   "name": "spool",
+   "source": "v5 pool (things)",
+   "reason": "not asked: shares a WordNet synset with 'bobbin'"
+  },
+  {
+   "name": "tumbler",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'roller'"
+  },
+  {
+   "name": "doornail",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'doornail'"
+  },
+  {
+   "name": "beetroot",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'beet'"
+  },
+  {
+   "name": "ramrod",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'rod'"
+  },
+  {
+   "name": "spindle",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'mandrel'"
+  },
+  {
+   "name": "interlock",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'lock'"
+  },
+  {
+   "name": "pincer",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'pincer'"
+  },
+  {
+   "name": "acerola",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'acerola'"
+  },
+  {
+   "name": "adaptor",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a WordNet synset with 'adapter'"
+  },
+  {
+   "name": "air pump",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "audiocassette",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'cassette'"
+  },
+  {
+   "name": "backscratcher",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'scratcher'"
+  },
+  {
+   "name": "ballet skirt",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "banana peel",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'banana'"
+  },
+  {
+   "name": "band aid",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'aid'"
+  },
+  {
+   "name": "baseball bat",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "bath mat",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'mat'"
+  },
+  {
+   "name": "biltong",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'tong'"
+  },
+  {
+   "name": "biprism",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'prism'"
+  },
+  {
+   "name": "birthday card",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "jumble",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "whiting",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "tiller",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, size_1_to_30_cm, one_solid_item)"
+  },
+  {
+   "name": "oboe",
+   "source": "v5 pool (open_images)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "damper",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, one_solid_item)"
+  },
+  {
+   "name": "echelon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "crayfish",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "transistor",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "crucible",
+   "source": "v5 pool (wordnet)",
+   "reason": "no agreeing OpenAI reference"
+  },
+  {
+   "name": "tiramisu",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (gripper_can_hold)"
+  },
+  {
+   "name": "leek",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "millet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "fob",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "javelin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "stent",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop)"
+  },
+  {
+   "name": "sugarcane",
+   "source": "v5 pool (lvis)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "poppet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "stiletto",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "switchblade",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "wafer",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "pippin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "caster",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "lentil",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "capacitor",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "contraceptive",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (not_weapon_drug_animal)"
+  },
+  {
+   "name": "doughboy",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "scabbard",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "injector",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "whisker",
+   "source": "v5 pool (droid)",
+   "reason": "failed the question: OpenAI model says no (tabletop, gripper_can_hold)"
+  },
+  {
+   "name": "sorrel",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "electrode",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "ejector",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, one_solid_item)"
+  },
+  {
+   "name": "nougat",
+   "source": "v5 pool (wordnet)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on largest_cm"
+  },
+  {
+   "name": "rounder",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "truncheon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "passkey",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "baklava",
+   "source": "v5 pool (wordnet)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on middle_cm, largest_cm"
+  },
+  {
+   "name": "wintergreen",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "cartouche",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, not_weapon_drug_animal)"
+  },
+  {
+   "name": "filament",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "clapper",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, one_solid_item)"
+  },
+  {
+   "name": "bludgeon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "flasher",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "dibble",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "bedpost",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "vert",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "bur",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "scratcher",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "absorber",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "actuator",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "adornment",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "aglet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "aigrette",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "algometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "alpenstock",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, size_1_to_30_cm)"
+  },
+  {
+   "name": "amarelle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "anode",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "armature",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "arthroscope",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "assegai",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "attenuator",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "banderilla",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "barley-sugar",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "bastinado",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "bilberry",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "biochip",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "blintz",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "bloater",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "blowtube",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'tube'"
+  },
+  {
+   "name": "blue jay",
+   "source": "v6 pool (open_images)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "bobby pin",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "bok choy",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "bradawl",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'awl'"
+  },
+  {
+   "name": "brass plaque",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "business card",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "camera lens",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'camera'"
+  },
+  {
+   "name": "candle holder",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'candle'"
+  },
+  {
+   "name": "candy cane",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'candy'"
+  },
+  {
+   "name": "cd player",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "cellular telephone",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: ends in 'phone'"
+  },
+  {
+   "name": "choc-ice",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'choc'"
+  },
+  {
+   "name": "chopping board",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "christmas card",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "cigar box",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'box'"
+  },
+  {
+   "name": "cigarette butt",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'cigarette'"
+  },
+  {
+   "name": "cigarette holder",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'cigarette'"
+  },
+  {
+   "name": "clip-on",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'clip'"
+  },
+  {
+   "name": "coat hanger",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "coffee bean",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "coffee filter",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "coffee pot",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "common sunflower",
+   "source": "v6 pool (open_images)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "contact lens",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "cotter",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'cotter'"
+  },
+  {
+   "name": "cream pitcher",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "credit card",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "crescent roll",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'roll'"
+  },
+  {
+   "name": "curler",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'roller'"
+  },
+  {
+   "name": "curling iron",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "cutting board",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "denture",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'plate'"
+  },
+  {
+   "name": "dictaphone",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'phone'"
+  },
+  {
+   "name": "dog collar",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'dog'"
+  },
+  {
+   "name": "edible corn",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'corn'"
+  },
+  {
+   "name": "egg roll",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'egg'"
+  },
+  {
+   "name": "electromagnet",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'magnet'"
+  },
+  {
+   "name": "eye patch",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "eyedropper",
+   "source": "v5 pool (things)",
+   "reason": "not asked: ends in 'dropper'"
+  },
+  {
+   "name": "ferrule",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'collet'"
+  },
+  {
+   "name": "ferule",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'rule'"
+  },
+  {
+   "name": "fire alarm",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "fire extinguisher",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "first-aid kit",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'aid'"
+  },
+  {
+   "name": "fishing pole",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "flintlock",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'lock'"
+  },
+  {
+   "name": "frech-fry",
+   "source": "v5 pool (droid)",
+   "reason": "not asked: shares a head word with 'fry'"
+  },
+  {
+   "name": "frying pan",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "garambulla",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'bulla'"
+  },
+  {
+   "name": "golf club",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "gunlock",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'lock'"
+  },
+  {
+   "name": "hair curler",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a WordNet synset with 'roller'"
+  },
+  {
+   "name": "hair dryer",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "ice pack",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "ice skate",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "identity card",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "jaboticaba",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'jaboticaba'"
+  },
+  {
+   "name": "jawbreaker",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'breaker'"
+  },
+  {
+   "name": "jelly bean",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "jujube",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'jujube'"
+  },
+  {
+   "name": "kabob",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'kebab'"
+  },
+  {
+   "name": "bluefin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold)"
+  },
+  {
+   "name": "bluepoint",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, not_weapon_drug_animal)"
+  },
+  {
+   "name": "bodkin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "brandysnap",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "brochette",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "bulla",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "bullnose",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "burette",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "bushing",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "buttonhook",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cachet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, one_hand, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "camshaft",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "candlepin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, size_1_to_30_cm)"
+  },
+  {
+   "name": "canistel",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cannikin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cannula",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "capulin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cardoon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "catawba",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "catling",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cautery",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "ceriman",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "chive",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (size_1_to_30_cm, one_solid_item)"
+  },
+  {
+   "name": "choc",
+   "source": "v5 pool (wordnet)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on middle_cm, largest_cm"
+  },
+  {
+   "name": "citrange",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cleat",
+   "source": "v5 pool (lvis)",
+   "reason": "failed the question: OpenAI model says no (one_solid_item)"
+  },
+  {
+   "name": "clinometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cocozelle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "collet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "collimator",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "comfit",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "commutator",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "counterbore",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "crampon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cringle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "crookneck",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "crotchet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cryometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "culdoscope",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "curette",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "cyclostyle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "damson",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "dash-pot",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "demitasse",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "demulen",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "depressor",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (known_word)"
+  },
+  {
+   "name": "dialyzer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "dilator",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "dipole",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "distaff",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "dogtooth",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "dosemeter",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "dragee",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "embellishment",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, size_1_to_30_cm, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "enovid",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "eolith",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "esophagoscope",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "farfalle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "fastnacht",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "fedelline",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, one_solid_item)"
+  },
+  {
+   "name": "feijoa",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "filature",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "filigree",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "fingerboard",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, one_solid_item)"
+  },
+  {
+   "name": "fipple",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "fishhook",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "flageolet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "folderal",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "four-spot",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "free-reed",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "freestone",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "friedcake",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "frontlet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "genip",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "genipap",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "giblet",
+   "source": "v5 pool (wordnet)",
+   "reason": "dropped by the xAI size check: ranges do not overlap on middle_cm, largest_cm"
+  },
+  {
+   "name": "gobbet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "granadilla",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "gunsight",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (one_solid_item)"
+  },
+  {
+   "name": "handspike",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "hardbake",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "hasp",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, one_solid_item)"
+  },
+  {
+   "name": "hemostat",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "hobnail",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "horehound",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "hornpipe",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "horsewhip",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "huitre",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "hydrometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "hygrometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "inductor",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "instillator",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "intaglio",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "interrupter",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "jampot",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "khukuri",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "kishke",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "kiwi fruit",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'fruit'"
+  },
+  {
+   "name": "knee pad",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "knitting needle",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "lamb chop",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a WordNet synset with 'lamb-chop'"
+  },
+  {
+   "name": "laptop computer",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "laser pointer",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "lightning bug",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'bug'"
+  },
+  {
+   "name": "limburger",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'burger'"
+  },
+  {
+   "name": "limiter",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'clipper'"
+  },
+  {
+   "name": "magnifier",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'magnifier'"
+  },
+  {
+   "name": "mangosteen",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'mangosteen'"
+  },
+  {
+   "name": "metal detector",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "monkey-wrench",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'wrench'"
+  },
+  {
+   "name": "music box",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'box'"
+  },
+  {
+   "name": "nail file",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "oil lamp",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'oil'"
+  },
+  {
+   "name": "orange rind",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'orange'"
+  },
+  {
+   "name": "paper plate",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'plate'"
+  },
+  {
+   "name": "paperclip",
+   "source": "v5 pool (things)",
+   "reason": "not asked: ends in 'clip'"
+  },
+  {
+   "name": "paramagnet",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'magnet'"
+  },
+  {
+   "name": "pawl",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'awl'"
+  },
+  {
+   "name": "pencil box",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'box'"
+  },
+  {
+   "name": "pennywhistle",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'whistle'"
+  },
+  {
+   "name": "pepper mill",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'pepper'"
+  },
+  {
+   "name": "phonograph record",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a WordNet synset with 'disc'"
+  },
+  {
+   "name": "picture frame",
+   "source": "v6 pool (open_images)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "piggy bank",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "pine needle",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "pinion",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'quill'"
+  },
+  {
+   "name": "place mat",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'mat'"
+  },
+  {
+   "name": "playing card",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "pocket watch",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "pocketcomb",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'comb'"
+  },
+  {
+   "name": "poker chip",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "powderpuff",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'puff'"
+  },
+  {
+   "name": "pyx",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'pyx'"
+  },
+  {
+   "name": "radio receiver",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "radiotelephone",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'phone'"
+  },
+  {
+   "name": "rain gauge",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "razor blade",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'razor'"
+  },
+  {
+   "name": "ringlet",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a WordNet synset with 'lock'"
+  },
+  {
+   "name": "rissole",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'sole'"
+  },
+  {
+   "name": "road map",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "roll-on",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'roll'"
+  },
+  {
+   "name": "roller skate",
+   "source": "v6 pool (lvis)",
+   "reason": "not asked: shares a head word with 'roller'"
+  },
+  {
+   "name": "rolling pin",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "rubber band",
+   "source": "v6 pool (things)",
+   "reason": "not asked: shares a head word with 'band'"
+  },
+  {
+   "name": "safety pin",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "schrod",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: ends in 'rod'"
+  },
+  {
+   "name": "sclerometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "not asked: shares a head word with 'sclerometer'"
+  },
+  {
+   "name": "sea urchin",
+   "source": "v6 pool (things)",
+   "reason": "not asked: the task parser cannot read it"
+  },
+  {
+   "name": "knackwurst",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "knobble",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "knobkerrie",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "lamella",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "lancet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "lanseh",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "laparoscope",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "lath",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "lathi",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "lavaliere",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "liederkranz",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "lingonberry",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "linguica",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "linstock",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, size_1_to_30_cm)"
+  },
+  {
+   "name": "lodestone",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "loganberry",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "longanberry",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "loquat",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "loupe",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "lutefisk",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "macoun",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "makeweight",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "marlinespike",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "medlar",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "meerschaum",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "micrometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "micronor",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "milliammeter",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "mombin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "mostaccioli",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "multiplexer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "multiplier",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "muscadine",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "nailhead",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "neolith",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "nicad",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "nonpareil",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "nor-q-d",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "norlestrin",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "nosepiece",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "obturator",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "ocarina",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "oilstone",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "one-spot",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "ophthalmoscope",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "orthoscope",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "ovral",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "ovrette",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "ovulen",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "paleolith",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "parang",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "pearmain",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pentode",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "petcock",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "photocathode",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, one_hand, tabletop, gripper_can_hold, one_solid_item)"
+  },
+  {
+   "name": "pickerel",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pieplant",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, size_1_to_30_cm)"
+  },
+  {
+   "name": "pikestaff",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "pinger",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pintle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pipet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm)"
+  },
+  {
+   "name": "pirogi",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "planchet",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pleximeter",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "plexor",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "plumcot",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pothook",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pricket",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "proctoscope",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "profiterole",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "protractor",
+   "source": "v5 pool (wordnet)",
+   "reason": "not a supported task by its range (gripper width or spec size limits)"
+  },
+  {
+   "name": "psychrometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pulasan",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "pyrometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "quandong",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "quarterstaff",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "rambutan",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "rattan",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (size_1_to_30_cm, not_weapon_drug_animal)"
+  },
+  {
+   "name": "rectifier",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "refractometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "rheostat",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "rhinoscope",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "ribier",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "rigger",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "roquefort",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: xAI model says no (gripper_can_hold)"
+  },
+  {
+   "name": "rundle",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word, tabletop, size_1_to_30_cm, one_solid_item)"
+  },
+  {
+   "name": "rushlight",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "salinometer",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "salsify",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "saskatoon",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "saveloy",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "scorzonera",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "scriber",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "scrimshaw",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "scuppernong",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "seedless",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (known_word)"
+  },
+  {
+   "name": "selector",
+   "source": "v5 pool (wordnet)",
+   "reason": "failed the question: OpenAI model says no (tabletop, one_solid_item)"
+  }
+ ],
+ "v1_dropped_by_xai_size_check": [
+  {
+   "name": "bream",
+   "reason": "ranges do not overlap on smallest_cm, largest_cm"
+  },
+  {
+   "name": "fondant",
+   "reason": "ranges do not overlap on middle_cm, largest_cm"
+  },
+  {
+   "name": "noisemaker",
+   "reason": "ranges do not overlap on largest_cm"
+  },
+  {
+   "name": "sparerib",
+   "reason": "ranges do not overlap on middle_cm, largest_cm"
+  },
+  {
+   "name": "teacake",
+   "reason": "ranges do not overlap on smallest_cm, middle_cm, largest_cm"
+  }
+ ]
+}

@@ -671,3 +671,35 @@ Open points for the participant before the go:
   training job), stage 4, and the wording check.
 - Cost estimate for one clean-branch rerun on Hugging Face: about 0.95 dollars with `--self_splice` (660 s for
   v3u), or about 3.45 dollars with `--donor_vote` as well (2,500 s). The uploads cost nothing.
+
+## 2026-12-04. Held-out set v2 built: filter, refill, xAI size check (nothing scored)
+
+- `scenespec/tasks/build_heldout_v2.py`. Filter: the question logged in DECISIONS.md, to `gpt-6.2-astra` (xhigh) and
+  `grok-4.7` (default effort), with name and definition; yes only when both say yes.
+- v1 names: 200 asked, 56 pass the question, 46 of them with a v1 reference and a supported range. 66 fail only on
+  the rare-word condition and go to `scenespec/data/heldout_rare_v1.json` (unscored). 88 dropped
+  (`heldout_v2_dropped.json`): 78 fail the question (37 with the gripper or solid-item condition false, 41 on
+  other conditions only), 3 pass but have no agreeing v1 reference, 7 pass but are not a supported task by their
+  range. xAI size check on the 46: 28 ok, 11 flagged, 5 dropped (bream, fondant, noisemaker, sparerib, teacake),
+  2 with no agreeing xAI range (kept, flagged). 41 v1 names stay, 21 in set A and 20 in set B.
+- Refill, most common first: 767 candidates reached (686 v5 pool, 81 v6 pool; LVIS and Open Images not needed).
+  171 not asked (parser cannot read 51, head word 48, synset 41, rest "ends in" a blocked name), 596 asked of the
+  OpenAI model, 231 of those of the xAI model. 391 fail the question, 6 no agreeing OpenAI reference, 13 not a
+  supported task, 11 dropped by the xAI size check, 175 accepted. 159 used (115 ok, 39 flagged, 5 no xAI range), all
+  from the v5 pool; 16 spare, in no set.
+- Sets, seed 20261204: set A 100 names and 300 tasks, set B 100 names and 300 tasks, three tasks per name, every
+  sentence read by the parser as a name outside the v3u list, every task fits by its range. 50 names carry the xAI
+  flag and 7 have no xAI range. Files `scenespec/data/heldout_v2_set_a.jsonl`, `_set_b.jsonl`, `_split.json`,
+  `_estimates.json`, `_filter.json`, `_names.json`; review file `heldout_v2_review.csv` (200 rows, flagged first).
+- Claude's choices: the xAI model is asked the filter question for a refill candidate only after an OpenAI yes;
+  "supported" is the scorer's own test (middle low at most 7.5 cm, smallest high at least 0.5 cm, largest low at
+  most 30 cm); a name with no agreeing xAI range is kept and flagged; commonness is the OpenSubtitles rank the
+  pool's frequency floor used; new names are assigned to the smaller set after a seeded shuffle; for new names
+  four sentences are made as in v1 and the first three kept.
+- Spend: OpenAI 18.87 dollars (2,006 calls), xAI 16.19 dollars (1,616 calls). No Firecrawl. No model answered a
+  held-out task; nothing was scored.
+- Known limit: the references come from two labs, so those labs' own rows on this set are flattered. Several
+  accepted names are everyday words in a narrow sense (chess pieces, watch parts), and the sentence shows only the
+  word. Both models also passed a few adult or hygiene items (dildo, vibrator, douche, tampon, nipple).
+- Spend of the afternoon block: Hugging Face 3.12 dollars (the day 19.57 of the 20.50 cap), OpenAI 18.87 of 30,
+  xAI 28.57 of 40 (leaderboard 12.38, held-out 16.19), Modal 0, Firecrawl 0.

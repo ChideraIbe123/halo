@@ -46,13 +46,15 @@ there is no tolerance.
 - Frozen test set: 300 tasks, fixed on the first day. Its size ranges were reviewed blind, before any model
   output existed. Not scored yet.
 - Training rows are model answers that pass checker stages 1 to 3; each row records who wrote it and whether it
-  also passes stage 4. The training set of the official model, `sft_v3u`, has 7,767 rows over 2,744 tasks and 146
+  also passes stage 4. The training set of the official adapter, `sft_v3u`, has 7,767 rows over 2,744 tasks and 146
   object names: 6,744 rows written by `openai: gpt-6.2-sol` (the teacher) and 1,023 by Gemma (542 by our first
   adapter, 388 by base Gemma with a few-shot prompt, 93 by our second adapter).
 
 ## Method
 
-The official model is one LoRA adapter, called v3u in our logs. Halo 1.3.0 supervised fine-tuning with LoRA on the
+The official entry is one LoRA adapter, called v3u in our logs, run with the self-splice described below: the
+scene comes from the adapter at full strength and the object size from the same adapter at LoRA strength 0.5, for
+object names outside its training list only. No other model is involved. Halo 1.3.0 supervised fine-tuning with LoRA on the
 attention projections (rank 64, alpha 128, q/k/v/o), one H200, batch 4, 2 epochs, learning rate 1e-4 with cosine
 decay, seed 0. Versions v1 to v4 were trained on Modal; v3u and every later version on Hugging Face Jobs, in the
 stock Halo image.
@@ -65,7 +67,8 @@ Tasks passed, one greedy answer, stages 1 to 3, size tolerance zero. Percent in 
 |---|---|---|---|---|---|---|
 | Base Gemma | | | | | | 75 (29.2) |
 | Base Gemma, few-shot prompt | 120 (65.9) | 28 | 58 | 34 | 32 (42.7) | 152 |
-| **v3u, the official model** | **145 (79.7)** | 36 | 52 | 57 | **51 (68.0)** | **196 (76.3)** |
+| **v3u with the self-splice, the official entry** | **155 (85.2)** | 36 | 62 | 57 | **52 (69.3)** | **207 (80.5)** |
+| v3u alone, the official adapter | 145 (79.7) | 36 | 52 | 57 | 51 (68.0) | 196 (76.3) |
 | v5, seed 0 | 150 (82.4) | 36 | 57 | 57 | 48 (64.0) | 198 |
 | v5, seed 1 | 139 (76.4) | 35 | 48 | 56 | 55 (73.3) | 194 |
 | v6a | 143 (78.6) | 38 | 58 | 47 | 46 (61.3) | 189 |
@@ -126,9 +129,9 @@ A gap between two tuned versions has to be read against this spread.
   137 on the other checks) and sizes moved a little (120 and 119 in range). Pooled 257: 205 and 199, a mean of
   202. The rule set before scoring needed a mean of 204 and at least 51 on the second dev set (it got 50 and 44).
 
-## The size vote: an extra system result, not the judged model
+## The size vote: an extra system result, not the judged entry
 
-The judged model is the v3u adapter alone. The size vote (`scenespec/vote.py`, switched on with `--vote` in the
+The judged entry is the v3u adapter with the self-splice. The size vote (`scenespec/vote.py`, switched on with `--vote` in the
 eval command) is a wrapper around it that uses no size reference:
 
 - For a task whose object name is one of the adapter's 146 training names, the adapter's plain answer is returned.
@@ -185,6 +188,10 @@ Caveats:
 - On the second dev set C leads v3u by one task (52 against 51), where one seed moves that set by 7.
 - C helps 20 tasks and hurts 2 against v3u; 12 of the 20 are two names, cellar (8) and toothbrush (4).
 - The participant had seen size-in-range counts for the vote on these dev tasks before setting the rule.
+
+One adapter is nearly enough for the vote. With the voters few-shot base Gemma, v3u at strength 0.5 and v3u at full
+strength (set b in our logs), so one adapter plus the few-shot prompt and no second adapter, the vote passes 212 of
+the 257 and 52 on the second dev set, against 214 and 52 for the three-way vote with the second adapter.
 
 ## Near misses
 
@@ -245,7 +252,10 @@ Text and names only; no model answer of an eval task was read. Against the 2,744
 - 30 of the 80 test tasks in the seen-object bucket have an object name with no training row. Most are names the
   checker does not support as objects; a few are supported names that got no row.
 
-## The self-splice: one adapter, two strengths
+## The self-splice: one adapter, two strengths (the official entry)
+
+By the rule below the self-splice on v3u is the official entry: the judged command runs the adapter with
+`--self_splice`.
 
 Lowering the strength of the LoRA update trades scene quality for size quality on unseen names. v3u on the 157
 unseen dev tasks:
@@ -282,8 +292,18 @@ tasks against 100.
   correct; GSM8K, 100 sampled questions, 88 against 87. On 60 everyday requests a blind grader called the tuned
   answer better 10 times, the same 31 times and worse 19 times. No answer of the tuned model was a scene spec.
 - **A frontier model.** `gpt-6.2-astra` at its highest reasoning effort passes 154 of the 257 dev tasks with the
-  plain prompt and 192 with the few-shot prompt; v3u passes 196. With examples it has the best sizes on unseen
-  names of any single method (143 of 157 in range).
+  plain prompt and 192 with the few-shot prompt; v3u passes 196 alone and 207 with the self-splice. With examples
+  the frontier model has the best sizes on unseen names of any single method (143 of 157 in range).
+
+  | Method | Passed of 257 | Cost of the 257 scenes | Cost per scene |
+  |---|---|---|---|
+  | `gpt-6.2-astra`, plain prompt | 154 | 3.08 dollars | 1.2 cents |
+  | `gpt-6.2-astra`, few-shot prompt | 192 | 10.55 dollars | 4.1 cents |
+  | v3u alone, one rented H200 | 196 | 0.47 dollars (341 s) | 0.18 cents |
+  | v3u with the self-splice, one rented H200 | 207 | 0.87 dollars (625 s) | 0.34 cents |
+
+  The frontier cost is token usage at 8 and 40 dollars per million. Ours is the whole run at 5 dollars per GPU
+  hour, model loading included, batch 8; a longer run spreads the loading time over more scenes.
 
 ## v8: one adapter with two views
 
@@ -343,6 +363,17 @@ fewer tasks. Sizes on unseen names moved by 3 to 5 tasks, inside the seed spread
 Asked for a negative answer, seed 0 keeps the object size in range on 20 of the 40 seen tasks, down from 39, and on
 111 of the 157 unseen tasks, down from 119: the model can only miss on purpose where it has a stored size.
 
+## A broad name set, and what held up when checked by hand
+
+For a later training set the teacher proposed household object names by room and use; with WordNet, THINGS, LVIS
+and Open Images that gave 1,940 names after filtering. Each name got five teacher size estimates and a label
+where they agree. On names with a reviewed range the label is inside it for 148 of 163 (90.8 percent). The
+participant then checked 60 labels by hand: 53 are fine, 4 are under the 0.5 cm size bound of the spec (emerald,
+sapphire, zircon, optocoupler) and 3 are doubtful (ethernet adapter, line clip, caviar spoon). That matches the
+calibration. The web did not hold up the same way: only 30 of the 60 names have a page stating three sizes, and
+the median of the web sizes agrees with the label for 5 of them. Model estimates that agree with each other were
+a better label source than raw web numbers, as in the web size table above.
+
 ## Related work
 
 - Physical Intelligence, "pi-star-0.6: a VLA That Learns From Experience", arXiv:2511.14759. Its training recipe
@@ -398,7 +429,9 @@ reproduce a paper.
 
 ## Test results
 
-Empty. The test set is scored once, at the end.
+Empty. The test set is scored once, at the end. A rare objects check is scored with it, also once: 69 tasks over
+23 object names held out of every training set (acerola, pyx, sclerometer, triomino and others), with size ranges
+the participant set from web evidence. It is a side check, not a headline.
 
 ## How to reproduce
 

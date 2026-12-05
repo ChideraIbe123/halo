@@ -18,7 +18,7 @@ app = modal.App("gpu-job-b")
 image = (modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.0").entrypoint([])
          .run_commands("pip install --upgrade 'typing_extensions>=4.14' 'aiohttp>=3.12' 'whitehalo==1.3.0'")
          .env({"PYTHONPATH": "/workspace:/checkout", "CUDA_DEVICE_MAX_CONNECTIONS": "1", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "HF_HOME": f"{MOUNT}/hf",
-               "HF_DATASETS_CACHE": "/tmp/hf_datasets", "HALO_DATA_ROOT": "/tmp/halo", "HALO_IN_CONTAINER": "1"}))
+               "HF_DATASETS_CACHE": "/tmp/hf_datasets", "HALO_DATA_ROOT": "/tmp/halo", "HALO_SCRATCH": "/tmp/halo", "HALO_IN_CONTAINER": "1"}))
 if modal.is_local():
     from scenespec.cloud.hf_job_eval import stage
 

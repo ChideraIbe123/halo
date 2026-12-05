@@ -1330,3 +1330,24 @@ Written before any number of this block exists.
 - **Second model trial, third attempt approved:** the one variable fix, then the same plan. Stop after one more
   failed GPU attempt or 8 dollars.
 - Caps for this block: Modal 20 dollars, OpenAI 60 dollars, xAI 60 dollars. Hugging Face 0. Firecrawl none.
+- 2026-12-05, fixed before any neighbors answer or score exists (Claude's readings and choices):
+  - **Exclusions.** Removed from the table: the object names of dev, dev2, the test set, set A, set B and the 40
+    fresh names that are not v3u training names, and every candidate that shares a head word or a WordNet synset
+    with one of them. The v3u training names (some are dev and test names of seen objects) go in with their
+    training sizes, as the rule says: per rank, the median over the name's v3u training rows.
+  - **Filter model:** grok-4.7 answers the one-hand question in batches of 50. Sizes: astra and grok, batches of
+    25, one question text for both (`scenespec/tasks/build_size_table.py`). The effort for astra is chosen from
+    a pilot so that the whole list fits the caps; it is recorded with the table.
+  - **Embedding model:** `sentence-transformers/all-MiniLM-L6-v2` at revision `1110a243` (Apache 2.0, public, 90
+    MB), run through transformers on CPU with mean pooling; nothing is installed. Table names are embedded at
+    run time, so no embedding file is stored.
+  - **What is embedded for a task:** the object phrase of the task's contract, as written (for example "salt
+    cellar"), not the head noun alone.
+  - **Prompt** (`scenespec/neighbors.py`, `NEIGHBORS_QUESTION`): one line of introduction, the 8 neighbors
+    nearest first as "name: L x W x H cm" with the typical size largest first, then the direct size question
+    unchanged. Thinking off, 64 new tokens, batch 32, as the direct donor.
+  - **Reference row:** per rank, the median of the 8 neighbors' typical sizes; scored as that size spliced into
+    the adapter's full-strength scene with the same check and chain, and its size in range is reported alone.
+  - **Saved answers used for the rule:** dev is the eval command's own run (`m_dev_dv.json`, 213); set A is the
+    job that gave 157 (`m_a_s0.json`). The neighbors donor is one new Modal job over the dev unseen-name tasks
+    and set A; the five donor vote is scored from saved answers on the Mac.

@@ -39,7 +39,7 @@ volume = modal.Volume.from_name("halo-runs", version=2)
 
 
 @app.function(image=image, gpu="H200", volumes={MOUNT: volume}, timeout=int(os.environ.get("JOB_TIMEOUT_S", "1500")), retries=0,
-              secrets=[modal.Secret.from_name("huggingface-secret")] if ONLINE else [])
+              secrets=[modal.Secret.from_name("huggingface-secret")])          # always attached: the container must see the same objects
 def run(script: str, name: str) -> dict:
     out = Path(MOUNT) / "runs"
     out.mkdir(parents=True, exist_ok=True)

@@ -1287,3 +1287,7 @@ Written before any set A answer exists and before the donor vote's eval-command 
   differ on 198 tasks; pass or fail differs on 26 (18 pass only with the donor vote, 8 only with the
   self-splice). Report only: v11 seed 1 scores 126 alone, 143 with the self-splice, 151 with the donor vote.
   No error was found in how the references were applied.
+- 2026-12-04, night, outcome. The entry moved to v11 seed 0 with the donor vote (manifest, recipe, training
+  command, checkpoint repo root, large files, clean branch; `final_review` false). Clean-branch rerun from a fresh
+  clone on Modal: 194 alone, 203 with the self-splice, 213 with the donor vote, 2,103 s; the same counts as the
+  eval command from the work tree.

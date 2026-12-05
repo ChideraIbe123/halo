@@ -362,3 +362,16 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
   Estimate 4.30 dollars. 1,913.4 s (thinking 791 s). No reference file was on the machine.
 - `m_a_s1`: `scenespec.save_answers` on set A, v11 seed 1 at 1.0 and 0.5. Estimate 0.75 dollars. 643.0 s.
 - Billing summary after: 36.84, so 7.20 dollars for the three jobs (estimate 8.50). Balance about 193.16.
+
+### 2026-12-04, night: clean-branch rerun (app `gpu-job`, one H200)
+
+- First launch (17:46 CST) never started: the job script attached the token secret only when `JOB_ONLINE=1` was
+  set, the container did not see that variable, and Modal refused to start the function ("Function has 2
+  dependencies but container got 3 object ids"). It retried for an hour without a GPU; the billing summary moved
+  from 36.57 to 36.63. App stopped by hand. Fix: the secret is always attached.
+- `m_clean`, from a fresh clone of `submission-rehearsal` at 6ba3edb0 (cut at work bee894fd): the judged command
+  in its dev form, `--adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote`, the adapter
+  downloaded from the private checkpoint repo. Estimate 3.30 dollars. 2,103.0 s. Billing 36.63 to 39.90: 3.27.
+  Result: alone 194, self-splice 203, donor vote 213, the same as `m_dev_dv`. Against that run 1 of 257
+  full-strength answers differs and no donor answer differs; no count changes.
+- Spend in the night block so far: 10.26 dollars (29.64 to 39.90). Balance about 190.10.

@@ -853,3 +853,36 @@ Paid calls for the frontier rows, by token count: OpenAI 2.19 + 8.48 = 10.67 dol
 | `result.points` | 80.5, 76.3, 83.7 (v3u; saved-answer batches) | dev from the eval command: 82.9 donor vote, 79.0 self-splice, 75.5 alone, base 29.2; set A: 74.8, 70.0, 70.0, base 28.1. The `--vote` point is removed (not measured with v11) |
 | `notes`, `limitations`, `builds_on`, `partner.used` | v3u and the self-splice | the donor vote, the set A rule, the four-check numbers of v11, the batch limit; three `builds_on` lines added (replay prompt sets, check sets, mesh sources) |
 | `competition/SUBMISSION.md` | in step with the old manifest | in step with the new one |
+
+## 2026-12-04, night. Clean-branch rerun and the December 10 plan on Modal (nothing scored on test, fresh or set B)
+
+Clean branch `submission-rehearsal` rebuilt as one commit on `base_commit` (6ba3edb0, cut at work bee894fd; 222
+tracked files left out: those in `large_files.json`, `scenespec/media/`, result files over 200 KB). Fresh clone,
+Modal job `m_clean`, the judged command in its dev form with the adapter from the checkpoint repo: **alone 194,
+self-splice 203, donor vote 213 of 257, 2,103 s** (load 37, answers 300, strength 0.5 pass 173, few-shot 290,
+direct 8, thinking about 1,230, scoring and checks about 60). Same counts as the run from the work tree.
+
+**Test run plan for December 10, on Modal** (replaces the Hugging Face plan of 2026-12-03 for the GPU jobs; the
+CPU rows 6 to 9 of that plan stay). One H200 per job at about 0.00156 dollars a second as billed today. Estimates
+scale today's dev and set A timings by task counts: test 300 tasks (169 names outside the training list), fresh 69
+(all outside), set B 210 (all outside). Every job runs from a fresh clone of the clean branch with the eval command
+itself; each score is taken once.
+
+| # | Job | What it runs | Seconds | Dollars |
+|---|---|---|---|---|
+| 1 | `t1a`, `t1b`, `t1c` (side by side) | The judged command as written on the test set, seeds 0, 1 and 2: alone, self-splice, donor vote | 3 x 2,320 | 10.90 |
+| 2 | `t2` | The judged command without `--adapter` (base Gemma) on the test set, seeds 0, 1 and 2 | 3 x 300 | 1.40 |
+| 3 | `t3` | Set B: the eval command with the donor vote and with no adapter, references `sizes_heldout_v2.json` | 1,750 + 230 | 3.10 |
+| 4 | `t4` | Fresh set: the same two runs, references `sizes_fresh_v0_reviewed.json` | 620 + 120 | 1.20 |
+| 5 | `t5` | Few-shot v0 row on all test tasks (`infer_plain`), scored on the Mac | 350 | 0.55 |
+| | Total | about 3.1 GPU hours; about 45 minutes of wall time with jobs 1 to 5 side by side | 11,200 | about 17.20 |
+
+Optional paid rows, scaled from dev and set A: frontier on test, astra 3.60 + 12.30 and grok 7.00 + 3.80 dollars;
+on set B, astra 10.70 and grok 7.35; on fresh, astra 3.70 and grok 2.45.
+
+Open points for the participant:
+- One run of the judged command on the test set is about 39 minutes with the adapter and about 5 without. Three
+  seeds of both come to about 2 hours 15 minutes if the organizers run them one after another, against their
+  stated limit of 2 hours. Greedy decoding gives the same answers for every seed.
+- The checkpoint repo and the files repo are private; the judges' run needs them public by submission day.
+- Not measured for v11 seed 0: stage 4 and the wording check.

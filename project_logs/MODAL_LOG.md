@@ -392,3 +392,15 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
   (about 1 s of function time plus two container starts). No model was downloaded, nothing trained, no number.
 - Billing summary at the end of the block: 39.74 dollars of ephemeral apps (readings in the last hour moved between
   39.66 and 40.12). Night block: about 10.10 dollars against a cap of 35. Balance about 190.26.
+
+### 2026-12-05: second-model trial, third attempt; neighbors donor
+
+Billing summary before the block: 39.71 dollars of ephemeral apps (balance about 190.29). Cap for the block: 20.
+
+| Job | App, GPU | What | Estimate | Seconds | Result |
+|---|---|---|---|---|---|
+| `t_smoke3` | `gpu-job-b`, H100 | Ministral 3 8B: 20 training steps, 8 dev answers, strength check; `HALO_SCRATCH=/tmp/halo` set | 0.70 | 260.5 | return code 0; 136 LoRA layers scaled, 8 of 8 answers at 0.5 differ from 1.0 |
+| `t_full` | `gpu-job-b`, H100 | training on the v3u scene rows (7,767 rows, 2 epochs, 3,884 steps, seed 0), then 257 dev answers in four versions | 3.60 | 2,847.4 | return code 0; training 2,195 s; adapter on the volume at `/adapters/run-t1` |
+| `m_near` | `gpu-job`, H200 | neighbors donor on the 157 dev unseen-name tasks and the 210 set A tasks; import check for vllm | 0.60 | 120.5 | return code 0; no vllm, no sglang in the image |
+
+Billing summary after: 44.09 dollars. This block: 4.38 dollars against a cap of 20. Balance about 185.91.

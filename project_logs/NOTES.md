@@ -1064,3 +1064,30 @@ Subsets with the neighbors donor, information only (passed, stages 1 to 3):
 Neighbors job on Modal (`m_near`, 120.5 s): embedding the table and the task phrases on CPU 19 to 21 s, model load
 16 to 28 s, answers 14 s for 157 tasks and 12 s for 210. The live stock image has no `vllm` and no `sglang`
 package (import check in the same job); torch 2.11.0, transformers 5.24.1.
+
+## 2026-12-05. Second-model trial: Ministral 3 8B (`scenespec/results/trial_second_v0.json`). Trial only
+
+Model `mistralai/Ministral-3-8B-Instruct-2512-BF16`, LoRA r 64, alpha 128 on q, k, v, o of the language model,
+lr 1e-4 cosine, batch 4, 2 epochs, seed 0, the 7,767 v3u scene rows. One H100 on Modal. Greedy answers, the eval
+command's prompts and checker, stages 1 to 3, the 257 pooled dev tasks.
+
+| Row | Passed /257 | Unseen names passed /157 | Size in range /157 | Other checks pass /157 |
+|---|---|---|---|---|
+| Base, plain prompt | 0 | 0 | 0 | 0 |
+| Base, few-shot v0 | 0 | 0 | 0 | 0 |
+| Tuned alone | 159 | 65 | 71 | 145 |
+| Tuned, self-splice at 0.5 | 171 | 77 | 83 | 144 |
+| Base, plain prompt, code fence removed (information) | 24 | 14 | 52 | 28 |
+| Base, few-shot v0, code fence removed (information) | 55 | 28 | 64 | 75 |
+| Gemma 4 26B v11 seed 0 alone, for comparison | 194 | | | |
+| Gemma 4 26B v11 seed 0, self-splice, for comparison | 203 | | | |
+
+The base model wraps every answer in a code fence, which the strict JSON stage rejects.
+
+| | |
+|---|---|
+| Training time | 2,195 s (36.6 minutes), 3,884 steps, 57.9 M trainable parameters |
+| Answers | base plain 135 s, base few-shot 248 s, tuned 154 s, tuned at 0.5 (157 tasks) 96 s |
+| GPU memory peak at inference | 21.7 GB |
+| Strength 0.5 | 136 LoRA layers scaled; 149 of 157 answers at 0.5 differ from those at 1.0; logits restored exactly afterwards |
+| Cost | smoke 260 s and full job 2,847 s on one H100: about 3.70 dollars |

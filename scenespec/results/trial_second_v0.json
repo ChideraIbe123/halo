@@ -1,0 +1,78 @@
+{
+ "note": "Trial only. Saved greedy answers; real checker, stages 1 to 3.",
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "seconds": {
+  "load": 6.5,
+  "base_plain": 135.0,
+  "base_fewshot": 248.1,
+  "adapter_full": 154.4,
+  "adapter_half": 96.4
+ },
+ "scaling_check": {
+  "lora_layers_scaled": 136,
+  "logits_base_to_full": 495.176,
+  "logits_base_to_half": 423.845,
+  "logits_half_to_full": 143.921,
+  "restored": 0.0,
+  "half_answers": 157,
+  "half_answers_differing_from_full": 149,
+  "prompt_tokens_first_task": 969
+ },
+ "gpu_peak_gb": 21.7,
+ "self_splice_steps": {
+  "reduced-strength size in the full-strength scene": 135,
+  "reduced-strength answer as written": 3,
+  "training name: plain answer": 100,
+  "neither passed the reference-free check: plain answer": 19
+ },
+ "table": {
+  "base, plain prompt": {
+   "passed": 0,
+   "of": 257,
+   "unseen_object_passed": 0,
+   "unseen_object_tasks": 157,
+   "unseen_size_in_range": 0,
+   "unseen_other_checks_pass": 0
+  },
+  "base, few-shot v0": {
+   "passed": 0,
+   "of": 257,
+   "unseen_object_passed": 0,
+   "unseen_object_tasks": 157,
+   "unseen_size_in_range": 0,
+   "unseen_other_checks_pass": 0
+  },
+  "tuned alone": {
+   "passed": 159,
+   "of": 257,
+   "unseen_object_passed": 65,
+   "unseen_object_tasks": 157,
+   "unseen_size_in_range": 71,
+   "unseen_other_checks_pass": 145
+  },
+  "tuned, self-splice": {
+   "passed": 171,
+   "of": 257,
+   "unseen_object_passed": 77,
+   "unseen_object_tasks": 157,
+   "unseen_size_in_range": 83,
+   "unseen_other_checks_pass": 144
+  },
+  "base, plain prompt, code fence removed (information)": {
+   "passed": 24,
+   "of": 257,
+   "unseen_object_passed": 14,
+   "unseen_object_tasks": 157,
+   "unseen_size_in_range": 52,
+   "unseen_other_checks_pass": 28
+  },
+  "base, few-shot v0, code fence removed (information)": {
+   "passed": 55,
+   "of": 257,
+   "unseen_object_passed": 28,
+   "unseen_object_tasks": 157,
+   "unseen_size_in_range": 64,
+   "unseen_other_checks_pass": 75
+  }
+ }
+}

@@ -1361,3 +1361,10 @@ Written before any number of this block exists.
   14 batches at its default effort); astra (xhigh) and grok (low) agreed on 7,629; with the 146 v3u training
   names the table has 7,775 names. 60 names for the hand check: `scenespec/data/size_table_v1_handcheck60.csv`.
 - 2026-12-05, outcome. Second-model trial, third attempt: the smoke job passed with `HALO_SCRATCH` set.
+- 2026-12-05, outcome. Second-model trial (Ministral 3 8B, trial only): base plain 0 and base few-shot 0 of 257
+  (every base answer is wrapped in a code fence that the strict JSON stage rejects; with the fence removed, 24
+  and 55, information only), tuned alone 159, tuned with the self-splice 171. Training 36.6 minutes on one H100;
+  about 3.70 dollars for both jobs. No branch, no manifest, no Gemma file changed.
+- 2026-12-05, money for the block. Modal 4.38 (cap 20), balance about 185.91. OpenAI 31.88 by the ledger (cap
+  60). xAI 17.04 by the ledger (cap 60), plus at most about 0.80 for 16 calls that were in flight when the first,
+  slow filter run was stopped and so were billed but not written to the ledger. Hugging Face 0. Firecrawl 0.

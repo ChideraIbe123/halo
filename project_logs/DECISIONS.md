@@ -1291,3 +1291,6 @@ Written before any set A answer exists and before the donor vote's eval-command 
   command, checkpoint repo root, large files, clean branch; `final_review` false). Clean-branch rerun from a fresh
   clone on Modal: 194 alone, 203 with the self-splice, 213 with the donor vote, 2,103 s; the same counts as the
   eval command from the work tree.
+- 2026-12-04, night, outcome. The second-model trial stopped at its time box after two failed GPU attempts
+  (launcher configuration, under 0.25 dollars); no model was trained and no number exists. The participant
+  decides whether a third attempt runs.

@@ -886,3 +886,19 @@ Open points for the participant:
   stated limit of 2 hours. Greedy decoding gives the same answers for every seed.
 - The checkpoint repo and the files repo are private; the judges' run needs them public by submission day.
 - Not measured for v11 seed 0: stage 4 and the wording check.
+
+## 2026-12-04, night. Second-model trial (Ministral 3 8B): stopped by the time box, no number
+
+- Files, all new, no Gemma file touched: `scenespec/trial/ministral3-8b-sft-lora.yaml` (from the 14B LoRA recipe:
+  r 64, alpha 128, attention q, k, v, o of the language model by regex, learning rate 1e-4 cosine, batch 4,
+  2 epochs, `[/INST]` as the completion marker, max length 2,048 because the hub template adds a system prompt),
+  `train_second.py`, `answers_second.py` (base plain, base few-shot v0, adapter at 1.0 and at 0.5, and a check
+  that scaling changes the logits), `modal_trial.py`.
+- The model is not gated. Two smoke jobs on one H100 failed within a second each, before the model was touched:
+  whitehalo staged its config on a read-only Modal mount because `HALO_SCRATCH` was not set. The fix is one
+  environment variable and has not been run: the time box (two failed GPU attempts) stopped the trial.
+- The four dev numbers, the training time and the strength check do not exist. Cost: under 0.25 dollars.
+
+Money, night block: Modal about 10.10 dollars (dev donor vote, set A, set A seed 1: 7.20; clean rerun 3.27; the
+rest container starts and the two failed trial jobs), balance about 190.26. OpenAI 10.67 dollars and xAI 7.34 by
+token count (frontier rows on set A). Hugging Face 0.

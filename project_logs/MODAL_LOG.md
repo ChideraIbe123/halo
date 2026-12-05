@@ -375,3 +375,20 @@ answers (3,800). About 29,800 answers checked through stage 4 in all. Estimated 
   Result: alone 194, self-splice 203, donor vote 213, the same as `m_dev_dv`. Against that run 1 of 257
   full-strength answers differs and no donor answer differs; no count changes.
 - Spend in the night block so far: 10.26 dollars (29.64 to 39.90). Balance about 190.10.
+
+### 2026-12-04, night: second-model trial (app `gpu-job-b`, one H100, `scenespec/trial/modal_trial.py`)
+
+- Model `mistralai/Ministral-3-8B-Instruct-2512-BF16` (not gated, Apache 2.0, 35.7 GB, revision fb3313d2). GPU
+  choice: H100 at 4.29 dollars an hour, the cheapest type the stock Hopper image is built for.
+- `t_smoke`: smoke job (20 training steps, then 8 dev answers with the strength check). Estimate 0.70 dollars.
+  Failed after 0.6 s, before the model was touched: `OSError: Read-only file system: '/__modal/.debug_shell/tmp'`
+  when whitehalo wrote its staged config. Failed attempt 1.
+- `t_smoke2`: the same with `TMPDIR` set to a writable folder. Failed the same way after 0.5 s. Failed attempt 2.
+- Cause, read from the whitehalo 1.3.0 source after the second failure (no GPU): the launcher stages its config
+  under its scratch volume; with `HALO_SCRATCH` unset it picks the largest non-root mount over 20 GB by `findmnt`,
+  which on Modal is the read-only `/__modal/.debug_shell`. The Hugging Face jobs set `HALO_SCRATCH=/tmp/halo`;
+  the trial script set `HALO_DATA_ROOT` only. Fix not yet run: add `HALO_SCRATCH` to the image environment.
+- **Stopped by the time box (two failed GPU attempts).** Cost of both: under 0.25 dollars by the billing summary
+  (about 1 s of function time plus two container starts). No model was downloaded, nothing trained, no number.
+- Billing summary at the end of the block: 39.74 dollars of ephemeral apps (readings in the last hour moved between
+  39.66 and 40.12). Night block: about 10.10 dollars against a cap of 35. Balance about 190.26.

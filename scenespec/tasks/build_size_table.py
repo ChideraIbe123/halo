@@ -22,9 +22,15 @@ import collections
 import csv
 import json
 import math
+import os
 import random
 import re
 import statistics
+import threading
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from scenespec.tasks import build_heldout_v2 as H
@@ -36,6 +42,7 @@ CACHE = Path.home() / "Documents" / "Halo-Competition" / "size_table"
 LISTS = Path.home() / "Documents" / "Halo-Competition" / "external_lists"
 SEED, FILTER_BATCH, SIZE_BATCH, SAMPLE = 20261205, 50, 25, 60
 KEYS = ("smallest_cm", "middle_cm", "largest_cm")
+XAI_EFFORT, THREADS = "", 48
 FILTER_QUESTION = """For each named thing below, with a definition where there is one, answer one question:
 Is it one solid physical object that a person can pick up with one hand?
 
@@ -130,7 +137,7 @@ def lines(batch):
 def ask_batches(kind, provider, names, size, question):
     """{phrase: the model's entry} over batches; a batch is one cached call keyed by its phrases."""
     batches = [names[k: k + size] for k in range(0, len(names), size)]
-    answers = H.ask_all(kind, provider, [("|".join(c["phrase"] for c in batch), question.format(names=lines(batch))) for batch in batches])
+    answers = ask_all(kind, provider, [("|".join(c["phrase"] for c in batch), question.format(names=lines(batch))) for batch in batches])
     out = {}
     for batch in batches:
         items = (answers.get("|".join(c["phrase"] for c in batch)) or {}).get("items") or []
@@ -139,7 +146,73 @@ def ask_batches(kind, provider, names, size, question):
     return out
 
 
+def xai_chat(content):
+    """(text, dollars) of one grok answer, as build_heldout_v2.xai_chat, with the reasoning effort this module was started with."""
+    if H.paid.spent(H.BUDGET["xai"]) >= H.caps["xai"]:
+        raise H.paid.OverCap(f"xai: {H.paid.spent(H.BUDGET['xai']):.2f} of {H.caps['xai']} dollars spent")
+    body = {"model": H.XAI, "messages": [{"role": "user", "content": content}], "max_completion_tokens": 32000}
+    if XAI_EFFORT:
+        body["reasoning_effort"] = XAI_EFFORT
+    data = json.dumps(body).encode()
+    for attempt in range(8):
+        request = urllib.request.Request(H.XAI_URL, data=data, headers={"Authorization": f"Bearer {os.environ['XAI_API_KEY']}", "Content-Type": "application/json", "User-Agent": "python-client"})
+        try:
+            with urllib.request.urlopen(request, timeout=900) as response:
+                result = json.load(response)
+            usage = result["usage"]
+            cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens", 0)
+            output = usage["completion_tokens"] + (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
+            dollars = ((usage["prompt_tokens"] - cached) * H.XAI_USD_PER_M[0] + cached * H.XAI_USD_PER_M[0] / 10 + output * H.XAI_USD_PER_M[1]) / 1e6
+            H.paid._add(H.BUDGET["xai"], dollars)
+            return (result["choices"][0]["message"].get("content") or "").strip(), dollars
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503) or attempt == 7:
+                raise RuntimeError(f"xAI returned {error.code}: {error.read().decode()[:300]}") from error
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 7:
+                raise RuntimeError(f"xAI unreachable: {error}") from error
+        time.sleep(min(60, 3 * 2 ** attempt))
+    raise RuntimeError("unreachable")
+
+
+def ask_all(kind, provider, jobs):
+    """As build_heldout_v2.ask_all ({key: answer}, cached in `<kind>_<provider>.jsonl`), with this module's thread count."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    file, done, stopped, lock = CACHE / f"{kind}_{provider}.jsonl", {}, [], threading.Lock()
+    if file.exists():
+        for line in file.read_text().splitlines():
+            row = json.loads(line)
+            done[row["key"]] = row
+
+    def one(job):
+        key, prompt = job
+        if key in done or stopped:
+            return
+        try:
+            text, usd = H.paid.chat(H.OPENAI, prompt, H.BUDGET["openai"], H.caps["openai"], max_tokens=32000, effort=H.OPENAI_EFFORT) if provider == "openai" else xai_chat(prompt)
+            answer = H.as_json(text)
+        except H.paid.OverCap as error:
+            if not stopped:
+                print("cap:", error, flush=True)
+            stopped.append(key)
+            return
+        except (RuntimeError, ValueError) as error:
+            print("failed:", provider, key[:60], str(error)[:160], flush=True)
+            return
+        row = dict(key=key, answer=answer, usd=round(usd, 5), effort=H.OPENAI_EFFORT if provider == "openai" else XAI_EFFORT or "default")
+        with lock:
+            done[key] = row
+            with file.open("a") as f:
+                f.write(json.dumps(row) + "\n")
+
+    with ThreadPoolExecutor(THREADS) as pool:
+        list(pool.map(one, jobs))
+    return {key: done[key]["answer"] for key, _ in jobs if key in done}
+
+
 def setup(args):
+    global XAI_EFFORT, THREADS
+    XAI_EFFORT, THREADS = args.xai_effort, args.threads
     H.CACHE, H.BUDGET = CACHE, dict(openai="size_table_openai", xai="size_table_xai")
     H.caps.update(openai=getattr(args, "openai_cap", 0.0), xai=getattr(args, "xai_cap", 0.0))
     if getattr(args, "effort", ""):
@@ -233,7 +306,9 @@ def main():
     ap.add_argument("--openai_cap", type=float, default=0.0)
     ap.add_argument("--xai_cap", type=float, default=0.0)
     ap.add_argument("--limit", type=int, default=0, help="batches, for a pilot")
-    ap.add_argument("--effort", default="")
+    ap.add_argument("--effort", default="", help="reasoning effort of the OpenAI model")
+    ap.add_argument("--xai_effort", default="", help="reasoning effort of the xAI model; empty: its default")
+    ap.add_argument("--threads", type=int, default=48)
     ap.add_argument("--providers", default="openai,xai")
     args = ap.parse_args()
     setup(args)

@@ -1351,3 +1351,13 @@ Written before any number of this block exists.
   - **Saved answers used for the rule:** dev is the eval command's own run (`m_dev_dv.json`, 213); set A is the
     job that gave 157 (`m_a_s0.json`). The neighbors donor is one new Modal job over the dev unseen-name tasks
     and set A; the five donor vote is scored from saved answers on the Mac.
+- 2026-12-05, outcome. **Five donor rule: not met. The donor vote with v11 seed 0 stays the official entry.**
+  Scored once from saved answers (`scenespec/results/five_donor_v0.json`): the five donor vote passes 166 of 210
+  on set A (165 needed, donor vote 157) and 211 of 257 on dev (213 needed, donor vote 213). No flag was added,
+  the eval command was not run again and the manifest was not touched. Subset scores are in NOTES.md, for
+  information only.
+- 2026-12-05, outcome. Size table v1 (`scenespec/data/size_table_v1.json`): 15,989 candidate names after 3,309
+  were removed by the exclusions; 8,595 passed the one-hand question (grok-4.7, low reasoning effort; the first
+  14 batches at its default effort); astra (xhigh) and grok (low) agreed on 7,629; with the 146 v3u training
+  names the table has 7,775 names. 60 names for the hand check: `scenespec/data/size_table_v1_handcheck60.csv`.
+- 2026-12-05, outcome. Second-model trial, third attempt: the smoke job passed with `HALO_SCRATCH` set.

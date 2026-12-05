@@ -1011,3 +1011,56 @@ rate (3.76 s a task) to the dev thinking rate (8.0 s a task).
 The thinking step ran at 8.0 s a task on dev (251 s per batch of 32) and at 3.76 s a task on set A (113 s per
 batch); with the set A rate the total is 26.9 minutes. Inside 25 minutes: every subset without the thinking donor
 (11.0 to 16.3 minutes). Not safely inside: every subset with it.
+
+## 2026-12-05. Size table v1 and the neighbors donor (`scenespec/results/five_donor_v0.json`)
+
+| Size table v1 | Names |
+|---|---|
+| Candidate phrases after the exclusions | 15,989 |
+| Removed by the exclusions (an eval name 1,665; shares a head word 934; shares a WordNet synset 710) | 3,309 |
+| Eval names blocked (dev 11, dev2 15, test 64, set A 70, set B 70, fresh 40; training names excepted) | 259 |
+| Passed the one-hand question (grok-4.7) | 8,595 |
+| astra and grok ranges overlap on all three extents | 7,629 |
+| Ranges do not overlap on some extent | 910 |
+| No readable range from one of the two | 56 |
+| v3u training names, with training sizes | 146 |
+| Table | 7,775 |
+
+| Object size in range, alone | dev unseen (157) | set A (210) |
+|---|---|---|
+| Neighbors donor (base Gemma, 8 neighbors in the prompt) | 116 | 144 |
+| Direct question, for comparison | 116 | 153 |
+| Reference row: median of the 8 neighbors, no model | 28 | 15 |
+
+| Rule | set A /210 | dev /257 |
+|---|---|---|
+| Donor vote (official) | 157 | 213 |
+| Five donor vote | 166 | 211 |
+| Needed | 165 | 213 |
+| Outcome | met | **not met: the entry does not change** |
+
+Subsets with the neighbors donor, information only (passed, stages 1 to 3):
+
+| Voters | set A /210 | dev /257 |
+|---|---|---|
+| neighbors | 144 | 196 |
+| few-shot + neighbors | 140 | 189 |
+| 0.5 + neighbors | 152 | 194 |
+| direct + neighbors | 140 | 194 |
+| thinking + neighbors | 142 | 201 |
+| few-shot + 0.5 + neighbors | 160 | 212 |
+| few-shot + direct + neighbors | 164 | 210 |
+| few-shot + thinking + neighbors | 165 | 212 |
+| 0.5 + direct + neighbors | 166 | 206 |
+| 0.5 + thinking + neighbors | 164 | 208 |
+| direct + thinking + neighbors | 169 | 209 |
+| few-shot + 0.5 + direct + neighbors | 162 | 210 |
+| few-shot + 0.5 + thinking + neighbors | 161 | 211 |
+| few-shot + direct + thinking + neighbors | 160 | 210 |
+| 0.5 + direct + thinking + neighbors | 157 | 207 |
+| all five | 166 | 211 |
+| reference row spliced in, no model | 96 | 139 |
+
+Neighbors job on Modal (`m_near`, 120.5 s): embedding the table and the task phrases on CPU 19 to 21 s, model load
+16 to 28 s, answers 14 s for 157 tasks and 12 s for 210. The live stock image has no `vllm` and no `sglang`
+package (import check in the same job); torch 2.11.0, transformers 5.24.1.

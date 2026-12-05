@@ -1,0 +1,11630 @@
+{
+ "data": "scenespec/data/dev_v0_plus_dev2_v0.jsonl",
+ "tasks": 157,
+ "seconds": {
+  "neighbors": 20.5,
+  "load": 27.9,
+  "answers": 14.0
+ },
+ "prompt_example": "Typical real-life sizes of some other objects, for comparison (length x width x height in centimetres):\n- plush: 12 x 7 x 6 cm\n- doll pacifier: 3.4 x 2 x 1.4 cm\n- plush tiger: 32.2 x 17.7 x 12.3 cm\n- nesting doll: 10.9 x 5.5 x 5.2 cm\n- doll: 12 x 6 x 4.5 cm\n- fur-piece: 57.5 x 12.7 x 3 cm\n- paper doll: 17.3 x 6.9 x 0 cm\n- chocolate bunny: 14.1 x 7.8 x 4.6 cm\n\nWhat is the typical real-life size of this object: white plush toy\n\nIt is a small item on a table that a robot arm picks up. If it is an animal or a vehicle, it is a toy.\n\nAnswer with one line and nothing else, in this form:\nL x W x H cm\nwhere L, W and H are its length, width and height in centimetres, as numbers.",
+ "outputs": {
+  "dev_v0_0000": {
+   "size_neighbors": "12 x 7 x 6 cm",
+   "neighbors": [
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ],
+    [
+     "doll pacifier",
+     [
+      1.41,
+      1.96,
+      3.35
+     ]
+    ],
+    [
+     "plush tiger",
+     [
+      12.33,
+      17.66,
+      32.17
+     ]
+    ],
+    [
+     "nesting doll",
+     [
+      5.2,
+      5.48,
+      10.95
+     ]
+    ],
+    [
+     "doll",
+     [
+      4.5,
+      6.0,
+      12.0
+     ]
+    ],
+    [
+     "fur-piece",
+     [
+      3.0,
+      12.65,
+      57.45
+     ]
+    ],
+    [
+     "paper doll",
+     [
+      0.02,
+      6.93,
+      17.32
+     ]
+    ],
+    [
+     "chocolate bunny",
+     [
+      4.58,
+      7.75,
+      14.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0454,
+    0.0697,
+    0.1303
+   ]
+  },
+  "dev_v0_0001": {
+   "size_neighbors": "31.8 x 14.1 x 12.2 cm",
+   "neighbors": [
+    [
+     "pineapple",
+     [
+      12.25,
+      14.07,
+      31.75
+     ]
+    ],
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "watermelon cube",
+     [
+      2.29,
+      2.29,
+      2.83
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "doll pacifier",
+     [
+      1.41,
+      1.96,
+      3.35
+     ]
+    ],
+    [
+     "candy pearl",
+     [
+      0.49,
+      0.49,
+      0.55
+     ]
+    ],
+    [
+     "stuffed mushroom",
+     [
+      3.0,
+      4.77,
+      5.66
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0249,
+    0.0265,
+    0.0325
+   ]
+  },
+  "dev_v0_0002": {
+   "size_neighbors": "5.0 x 4.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "purple onion",
+     [
+      5.66,
+      8.12,
+      8.83
+     ]
+    ],
+    [
+     "lego",
+     [
+      1.13,
+      1.6,
+      3.2
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "orange",
+     [
+      7.0,
+      7.2,
+      7.4
+     ]
+    ],
+    [
+     "turquoise",
+     [
+      0.49,
+      1.12,
+      1.58
+     ]
+    ],
+    [
+     "rainbow ornament",
+     [
+      1.41,
+      12.25,
+      20.0
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "candy pearl",
+     [
+      0.49,
+      0.49,
+      0.55
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0127,
+    0.0263,
+    0.037
+   ]
+  },
+  "dev_v0_0003": {
+   "size_neighbors": "14 x 7 x 6 cm",
+   "neighbors": [
+    [
+     "doll",
+     [
+      4.5,
+      6.0,
+      12.0
+     ]
+    ],
+    [
+     "lego",
+     [
+      1.13,
+      1.6,
+      3.2
+     ]
+    ],
+    [
+     "animal",
+     [
+      6.0,
+      7.0,
+      14.0
+     ]
+    ],
+    [
+     "car",
+     [
+      2.6,
+      3.2,
+      7.5
+     ]
+    ],
+    [
+     "doll pacifier",
+     [
+      1.41,
+      1.96,
+      3.35
+     ]
+    ],
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ],
+    [
+     "dog",
+     [
+      5.0,
+      8.0,
+      12.0
+     ]
+    ],
+    [
+     "paper doll",
+     [
+      0.02,
+      6.93,
+      17.32
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0355,
+    0.0646,
+    0.12
+   ]
+  },
+  "dev_v0_0004": {
+   "size_neighbors": "18.0 x 3.0 x 1.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "forklift key",
+     [
+      0.3,
+      2.01,
+      5.66
+     ]
+    ],
+    [
+     "shaker cap",
+     [
+      1.41,
+      4.42,
+      4.42
+     ]
+    ],
+    [
+     "blasting cap",
+     [
+      0.7,
+      0.7,
+      4.9
+     ]
+    ],
+    [
+     "switch cap",
+     [
+      0.69,
+      0.95,
+      1.58
+     ]
+    ],
+    [
+     "cap",
+     [
+      13.04,
+      18.76,
+      23.24
+     ]
+    ],
+    [
+     "end cap",
+     [
+      2.19,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0445,
+    0.0533
+   ]
+  },
+  "dev_v0_0005": {
+   "size_neighbors": "18.0 x 3.0 x 1.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "forklift key",
+     [
+      0.3,
+      2.01,
+      5.66
+     ]
+    ],
+    [
+     "shaker cap",
+     [
+      1.41,
+      4.42,
+      4.42
+     ]
+    ],
+    [
+     "blasting cap",
+     [
+      0.7,
+      0.7,
+      4.9
+     ]
+    ],
+    [
+     "switch cap",
+     [
+      0.69,
+      0.95,
+      1.58
+     ]
+    ],
+    [
+     "cap",
+     [
+      13.04,
+      18.76,
+      23.24
+     ]
+    ],
+    [
+     "end cap",
+     [
+      2.19,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0445,
+    0.0533
+   ]
+  },
+  "dev_v0_0006": {
+   "size_neighbors": "20 x 5 x 5 cm",
+   "neighbors": [
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ],
+    [
+     "plush tiger",
+     [
+      12.33,
+      17.66,
+      32.17
+     ]
+    ],
+    [
+     "doll pacifier",
+     [
+      1.41,
+      1.96,
+      3.35
+     ]
+    ],
+    [
+     "dragonfruit cube",
+     [
+      1.73,
+      1.94,
+      2.05
+     ]
+    ],
+    [
+     "fidget cube",
+     [
+      3.35,
+      3.46,
+      3.67
+     ]
+    ],
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "pumpkin cube",
+     [
+      0.77,
+      0.87,
+      1.0
+     ]
+    ],
+    [
+     "chocolate bunny",
+     [
+      4.58,
+      7.75,
+      14.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0396,
+    0.0523,
+    0.0784
+   ]
+  },
+  "dev_v0_0007": {
+   "size_neighbors": "12 x 7 x 6 cm",
+   "neighbors": [
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ],
+    [
+     "candy apple",
+     [
+      7.75,
+      7.75,
+      16.91
+     ]
+    ],
+    [
+     "doll pacifier",
+     [
+      1.41,
+      1.96,
+      3.35
+     ]
+    ],
+    [
+     "apple",
+     [
+      6.9,
+      7.2,
+      7.4
+     ]
+    ],
+    [
+     "plush tiger",
+     [
+      12.33,
+      17.66,
+      32.17
+     ]
+    ],
+    [
+     "ipod",
+     [
+      1.1,
+      6.2,
+      10.4
+     ]
+    ],
+    [
+     "apple wedge",
+     [
+      1.9,
+      3.0,
+      6.71
+     ]
+    ],
+    [
+     "doll",
+     [
+      4.5,
+      6.0,
+      12.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0525,
+    0.066,
+    0.112
+   ]
+  },
+  "dev_v0_0008": {
+   "size_neighbors": "12 x 7 x 6 cm",
+   "neighbors": [
+    [
+     "plumcot",
+     [
+      4.51,
+      5.1,
+      5.81
+     ]
+    ],
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ],
+    [
+     "plumb level",
+     [
+      3.16,
+      14.49,
+      60.0
+     ]
+    ],
+    [
+     "plumb line",
+     [
+      3.0,
+      3.0,
+      316.23
+     ]
+    ],
+    [
+     "plush tiger",
+     [
+      12.33,
+      17.66,
+      32.17
+     ]
+    ],
+    [
+     "plumb rule",
+     [
+      2.29,
+      9.17,
+      88.32
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "doll pacifier",
+     [
+      1.41,
+      1.96,
+      3.35
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0308,
+    0.0605,
+    0.2209
+   ]
+  },
+  "dev_v0_0009": {
+   "size_neighbors": "12 x 7 x 6 cm",
+   "neighbors": [
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ],
+    [
+     "doll pacifier",
+     [
+      1.41,
+      1.96,
+      3.35
+     ]
+    ],
+    [
+     "plush tiger",
+     [
+      12.33,
+      17.66,
+      32.17
+     ]
+    ],
+    [
+     "doll",
+     [
+      4.5,
+      6.0,
+      12.0
+     ]
+    ],
+    [
+     "nesting doll",
+     [
+      5.2,
+      5.48,
+      10.95
+     ]
+    ],
+    [
+     "paper doll",
+     [
+      0.02,
+      6.93,
+      17.32
+     ]
+    ],
+    [
+     "diaper",
+     [
+      0.6,
+      37.08,
+      49.75
+     ]
+    ],
+    [
+     "chocolate bunny",
+     [
+      4.58,
+      7.75,
+      14.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0454,
+    0.0697,
+    0.1303
+   ]
+  },
+  "dev_v0_0010": {
+   "size_neighbors": "18.0 x 3.0 x 1.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "forklift key",
+     [
+      0.3,
+      2.01,
+      5.66
+     ]
+    ],
+    [
+     "shaker cap",
+     [
+      1.41,
+      4.42,
+      4.42
+     ]
+    ],
+    [
+     "blasting cap",
+     [
+      0.7,
+      0.7,
+      4.9
+     ]
+    ],
+    [
+     "switch cap",
+     [
+      0.69,
+      0.95,
+      1.58
+     ]
+    ],
+    [
+     "cap",
+     [
+      13.04,
+      18.76,
+      23.24
+     ]
+    ],
+    [
+     "end cap",
+     [
+      2.19,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0445,
+    0.0533
+   ]
+  },
+  "dev_v0_0011": {
+   "size_neighbors": "5.0 x 4.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "purple onion",
+     [
+      5.66,
+      8.12,
+      8.83
+     ]
+    ],
+    [
+     "lego",
+     [
+      1.13,
+      1.6,
+      3.2
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "orange",
+     [
+      7.0,
+      7.2,
+      7.4
+     ]
+    ],
+    [
+     "turquoise",
+     [
+      0.49,
+      1.12,
+      1.58
+     ]
+    ],
+    [
+     "rainbow ornament",
+     [
+      1.41,
+      12.25,
+      20.0
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "candy pearl",
+     [
+      0.49,
+      0.49,
+      0.55
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0127,
+    0.0263,
+    0.037
+   ]
+  },
+  "dev_v0_0012": {
+   "size_neighbors": "12 x 7 x 6 cm",
+   "neighbors": [
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ],
+    [
+     "doll pacifier",
+     [
+      1.41,
+      1.96,
+      3.35
+     ]
+    ],
+    [
+     "plush tiger",
+     [
+      12.33,
+      17.66,
+      32.17
+     ]
+    ],
+    [
+     "doll",
+     [
+      4.5,
+      6.0,
+      12.0
+     ]
+    ],
+    [
+     "nesting doll",
+     [
+      5.2,
+      5.48,
+      10.95
+     ]
+    ],
+    [
+     "paper doll",
+     [
+      0.02,
+      6.93,
+      17.32
+     ]
+    ],
+    [
+     "diaper",
+     [
+      0.6,
+      37.08,
+      49.75
+     ]
+    ],
+    [
+     "chocolate bunny",
+     [
+      4.58,
+      7.75,
+      14.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0454,
+    0.0697,
+    0.1303
+   ]
+  },
+  "dev_v0_0013": {
+   "size_neighbors": "15 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "root vegetable",
+     [
+      4.0,
+      6.0,
+      12.96
+     ]
+    ],
+    [
+     "tomato",
+     [
+      6.0,
+      6.5,
+      7.0
+     ]
+    ],
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "vegetable peeler",
+     [
+      1.9,
+      3.87,
+      15.49
+     ]
+    ],
+    [
+     "raw vegetable",
+     [
+      2.45,
+      2.6,
+      16.25
+     ]
+    ],
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0334,
+    0.0494,
+    0.13
+   ]
+  },
+  "dev_v0_0014": {
+   "size_neighbors": "24 x 0.5 x 0.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "chopping board",
+     [
+      2.45,
+      25.3,
+      37.15
+     ]
+    ],
+    [
+     "pork chop",
+     [
+      2.29,
+      9.17,
+      14.07
+     ]
+    ],
+    [
+     "mutton chop",
+     [
+      2.29,
+      7.75,
+      12.0
+     ]
+    ],
+    [
+     "wooden spoon",
+     [
+      1.22,
+      5.29,
+      30.0
+     ]
+    ],
+    [
+     "chopping block",
+     [
+      6.93,
+      31.62,
+      40.62
+     ]
+    ],
+    [
+     "jigging spoon",
+     [
+      0.55,
+      1.87,
+      7.48
+     ]
+    ],
+    [
+     "boning knife",
+     [
+      1.8,
+      3.22,
+      27.75
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0846,
+    0.2094
+   ]
+  },
+  "dev_v0_0015": {
+   "size_neighbors": "16.0 x 6.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "glasses",
+     [
+      3.5,
+      5.35,
+      14.5
+     ]
+    ],
+    [
+     "eyeglass frame",
+     [
+      4.06,
+      13.42,
+      14.42
+     ]
+    ],
+    [
+     "eyeglass screwdriver",
+     [
+      0.55,
+      0.84,
+      7.75
+     ]
+    ],
+    [
+     "spectacle lens",
+     [
+      0.35,
+      3.67,
+      5.22
+     ]
+    ],
+    [
+     "lens holder",
+     [
+      1.41,
+      3.87,
+      5.61
+     ]
+    ],
+    [
+     "eye cup",
+     [
+      2.65,
+      4.39,
+      5.1
+     ]
+    ],
+    [
+     "blackheart",
+     [
+      1.86,
+      1.94,
+      2.24
+     ]
+    ],
+    [
+     "eye shield",
+     [
+      2.13,
+      5.81,
+      7.65
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.02,
+    0.0413,
+    0.0663
+   ]
+  },
+  "dev_v0_0016": {
+   "size_neighbors": "5.0 x 4.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "citrus juicer",
+     [
+      5.66,
+      9.17,
+      21.17
+     ]
+    ],
+    [
+     "citrus zester",
+     [
+      1.5,
+      2.6,
+      19.6
+     ]
+    ],
+    [
+     "citrus peeler",
+     [
+      0.89,
+      1.9,
+      14.07
+     ]
+    ],
+    [
+     "citrus reamer",
+     [
+      4.24,
+      5.29,
+      15.49
+     ]
+    ],
+    [
+     "banana",
+     [
+      4.0,
+      6.5,
+      19.0
+     ]
+    ],
+    [
+     "peanut cup",
+     [
+      1.58,
+      4.06,
+      4.06
+     ]
+    ],
+    [
+     "candy pearl",
+     [
+      0.49,
+      0.49,
+      0.55
+     ]
+    ],
+    [
+     "baby banana",
+     [
+      2.65,
+      3.16,
+      10.2
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0212,
+    0.0361,
+    0.1478
+   ]
+  },
+  "dev_v0_0017": {
+   "size_neighbors": "15 x 5 x 2 cm",
+   "neighbors": [
+    [
+     "server",
+     [
+      1.41,
+      5.66,
+      27.75
+     ]
+    ],
+    [
+     "opener",
+     [
+      3.5,
+      5.5,
+      16.5
+     ]
+    ],
+    [
+     "phone",
+     [
+      0.8,
+      7.2,
+      15.0
+     ]
+    ],
+    [
+     "robot",
+     [
+      2.45,
+      3.16,
+      5.2
+     ]
+    ],
+    [
+     "cable",
+     [
+      0.67,
+      0.67,
+      154.92
+     ]
+    ],
+    [
+     "camera",
+     [
+      4.0,
+      6.0,
+      10.5
+     ]
+    ],
+    [
+     "host",
+     [
+      0.12,
+      3.35,
+      3.35
+     ]
+    ],
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0193,
+    0.0558,
+    0.135
+   ]
+  },
+  "dev_v0_0018": {
+   "size_neighbors": "24 x 0.5 x 0.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "chopping board",
+     [
+      2.45,
+      25.3,
+      37.15
+     ]
+    ],
+    [
+     "pork chop",
+     [
+      2.29,
+      9.17,
+      14.07
+     ]
+    ],
+    [
+     "mutton chop",
+     [
+      2.29,
+      7.75,
+      12.0
+     ]
+    ],
+    [
+     "wooden spoon",
+     [
+      1.22,
+      5.29,
+      30.0
+     ]
+    ],
+    [
+     "chopping block",
+     [
+      6.93,
+      31.62,
+      40.62
+     ]
+    ],
+    [
+     "jigging spoon",
+     [
+      0.55,
+      1.87,
+      7.48
+     ]
+    ],
+    [
+     "boning knife",
+     [
+      1.8,
+      3.22,
+      27.75
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0846,
+    0.2094
+   ]
+  },
+  "dev_v0_0019": {
+   "size_neighbors": "18.0 x 3.0 x 1.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "forklift key",
+     [
+      0.3,
+      2.01,
+      5.66
+     ]
+    ],
+    [
+     "shaker cap",
+     [
+      1.41,
+      4.42,
+      4.42
+     ]
+    ],
+    [
+     "blasting cap",
+     [
+      0.7,
+      0.7,
+      4.9
+     ]
+    ],
+    [
+     "switch cap",
+     [
+      0.69,
+      0.95,
+      1.58
+     ]
+    ],
+    [
+     "cap",
+     [
+      13.04,
+      18.76,
+      23.24
+     ]
+    ],
+    [
+     "end cap",
+     [
+      2.19,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0445,
+    0.0533
+   ]
+  },
+  "dev_v0_0020": {
+   "size_neighbors": "15.0 x 5.0 x 2.0 cm",
+   "neighbors": [
+    [
+     "black bean",
+     [
+      0.46,
+      0.63,
+      1.06
+     ]
+    ],
+    [
+     "black mustard",
+     [
+      0.13,
+      0.14,
+      0.17
+     ]
+    ],
+    [
+     "blackcurrant",
+     [
+      0.95,
+      1.06,
+      1.16
+     ]
+    ],
+    [
+     "black flag",
+     [
+      0.12,
+      77.46,
+      120.0
+     ]
+    ],
+    [
+     "black and white",
+     [
+      0.02,
+      10.51,
+      14.7
+     ]
+    ],
+    [
+     "black tie",
+     [
+      2.0,
+      5.29,
+      11.22
+     ]
+    ],
+    [
+     "cam key",
+     [
+      0.24,
+      1.73,
+      4.77
+     ]
+    ],
+    [
+     "clarion",
+     [
+      8.83,
+      11.31,
+      61.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0035,
+    0.0351,
+    0.08
+   ]
+  },
+  "dev_v0_0021": {
+   "size_neighbors": "15.0 x 5.0 x 2.0 cm",
+   "neighbors": [
+    [
+     "black bean",
+     [
+      0.46,
+      0.63,
+      1.06
+     ]
+    ],
+    [
+     "black mustard",
+     [
+      0.13,
+      0.14,
+      0.17
+     ]
+    ],
+    [
+     "blackcurrant",
+     [
+      0.95,
+      1.06,
+      1.16
+     ]
+    ],
+    [
+     "black flag",
+     [
+      0.12,
+      77.46,
+      120.0
+     ]
+    ],
+    [
+     "black and white",
+     [
+      0.02,
+      10.51,
+      14.7
+     ]
+    ],
+    [
+     "black tie",
+     [
+      2.0,
+      5.29,
+      11.22
+     ]
+    ],
+    [
+     "cam key",
+     [
+      0.24,
+      1.73,
+      4.77
+     ]
+    ],
+    [
+     "clarion",
+     [
+      8.83,
+      11.31,
+      61.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0035,
+    0.0351,
+    0.08
+   ]
+  },
+  "dev_v0_0022": {
+   "size_neighbors": "6.0 x 6.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0023": {
+   "size_neighbors": "16.0 x 6.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "eyeglass frame",
+     [
+      4.06,
+      13.42,
+      14.42
+     ]
+    ],
+    [
+     "eyeglass screwdriver",
+     [
+      0.55,
+      0.84,
+      7.75
+     ]
+    ],
+    [
+     "glasses",
+     [
+      3.5,
+      5.35,
+      14.5
+     ]
+    ],
+    [
+     "eye shield",
+     [
+      2.13,
+      5.81,
+      7.65
+     ]
+    ],
+    [
+     "spectacle lens",
+     [
+      0.35,
+      3.67,
+      5.22
+     ]
+    ],
+    [
+     "eye cup",
+     [
+      2.65,
+      4.39,
+      5.1
+     ]
+    ],
+    [
+     "lens holder",
+     [
+      1.41,
+      3.87,
+      5.61
+     ]
+    ],
+    [
+     "lens protector",
+     [
+      0.09,
+      1.06,
+      1.13
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0413,
+    0.0663
+   ]
+  },
+  "dev_v0_0024": {
+   "size_neighbors": "24 x 0.5 x 0.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "chopping board",
+     [
+      2.45,
+      25.3,
+      37.15
+     ]
+    ],
+    [
+     "pork chop",
+     [
+      2.29,
+      9.17,
+      14.07
+     ]
+    ],
+    [
+     "mutton chop",
+     [
+      2.29,
+      7.75,
+      12.0
+     ]
+    ],
+    [
+     "wooden spoon",
+     [
+      1.22,
+      5.29,
+      30.0
+     ]
+    ],
+    [
+     "chopping block",
+     [
+      6.93,
+      31.62,
+      40.62
+     ]
+    ],
+    [
+     "jigging spoon",
+     [
+      0.55,
+      1.87,
+      7.48
+     ]
+    ],
+    [
+     "boning knife",
+     [
+      1.8,
+      3.22,
+      27.75
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0846,
+    0.2094
+   ]
+  },
+  "dev_v0_0025": {
+   "size_neighbors": "6.0 x 6.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0026": {
+   "size_neighbors": "15 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "root vegetable",
+     [
+      4.0,
+      6.0,
+      12.96
+     ]
+    ],
+    [
+     "tomato",
+     [
+      6.0,
+      6.5,
+      7.0
+     ]
+    ],
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "vegetable peeler",
+     [
+      1.9,
+      3.87,
+      15.49
+     ]
+    ],
+    [
+     "raw vegetable",
+     [
+      2.45,
+      2.6,
+      16.25
+     ]
+    ],
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0334,
+    0.0494,
+    0.13
+   ]
+  },
+  "dev_v0_0027": {
+   "size_neighbors": "15.0 x 5.0 x 2.0 cm",
+   "neighbors": [
+    [
+     "black bean",
+     [
+      0.46,
+      0.63,
+      1.06
+     ]
+    ],
+    [
+     "black mustard",
+     [
+      0.13,
+      0.14,
+      0.17
+     ]
+    ],
+    [
+     "blackcurrant",
+     [
+      0.95,
+      1.06,
+      1.16
+     ]
+    ],
+    [
+     "black flag",
+     [
+      0.12,
+      77.46,
+      120.0
+     ]
+    ],
+    [
+     "black and white",
+     [
+      0.02,
+      10.51,
+      14.7
+     ]
+    ],
+    [
+     "black tie",
+     [
+      2.0,
+      5.29,
+      11.22
+     ]
+    ],
+    [
+     "cam key",
+     [
+      0.24,
+      1.73,
+      4.77
+     ]
+    ],
+    [
+     "clarion",
+     [
+      8.83,
+      11.31,
+      61.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0035,
+    0.0351,
+    0.08
+   ]
+  },
+  "dev_v0_0028": {
+   "size_neighbors": "18.0 x 3.0 x 1.5 cm",
+   "neighbors": [
+    [
+     "silver coin",
+     [
+      0.24,
+      2.4,
+      2.51
+     ]
+    ],
+    [
+     "silver eagle",
+     [
+      0.3,
+      4.05,
+      4.05
+     ]
+    ],
+    [
+     "silverpoint",
+     [
+      0.03,
+      16.25,
+      23.32
+     ]
+    ],
+    [
+     "gold coin",
+     [
+      0.24,
+      2.51,
+      2.83
+     ]
+    ],
+    [
+     "coin tongs",
+     [
+      0.77,
+      1.73,
+      12.65
+     ]
+    ],
+    [
+     "crown",
+     [
+      12.65,
+      18.57,
+      20.78
+     ]
+    ],
+    [
+     "coin",
+     [
+      0.17,
+      2.19,
+      2.26
+     ]
+    ],
+    [
+     "brass hammer",
+     [
+      3.16,
+      8.49,
+      30.82
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0027,
+    0.0328,
+    0.0835
+   ]
+  },
+  "dev_v0_0029": {
+   "size_neighbors": "15 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "root vegetable",
+     [
+      4.0,
+      6.0,
+      12.96
+     ]
+    ],
+    [
+     "tomato",
+     [
+      6.0,
+      6.5,
+      7.0
+     ]
+    ],
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "vegetable peeler",
+     [
+      1.9,
+      3.87,
+      15.49
+     ]
+    ],
+    [
+     "raw vegetable",
+     [
+      2.45,
+      2.6,
+      16.25
+     ]
+    ],
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0334,
+    0.0494,
+    0.13
+   ]
+  },
+  "dev_v0_0030": {
+   "size_neighbors": "18.0 x 3.0 x 1.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "forklift key",
+     [
+      0.3,
+      2.01,
+      5.66
+     ]
+    ],
+    [
+     "shaker cap",
+     [
+      1.41,
+      4.42,
+      4.42
+     ]
+    ],
+    [
+     "blasting cap",
+     [
+      0.7,
+      0.7,
+      4.9
+     ]
+    ],
+    [
+     "switch cap",
+     [
+      0.69,
+      0.95,
+      1.58
+     ]
+    ],
+    [
+     "cap",
+     [
+      13.04,
+      18.76,
+      23.24
+     ]
+    ],
+    [
+     "end cap",
+     [
+      2.19,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0445,
+    0.0533
+   ]
+  },
+  "dev_v0_0031": {
+   "size_neighbors": "18.0 x 3.0 x 1.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "forklift key",
+     [
+      0.3,
+      2.01,
+      5.66
+     ]
+    ],
+    [
+     "shaker cap",
+     [
+      1.41,
+      4.42,
+      4.42
+     ]
+    ],
+    [
+     "blasting cap",
+     [
+      0.7,
+      0.7,
+      4.9
+     ]
+    ],
+    [
+     "switch cap",
+     [
+      0.69,
+      0.95,
+      1.58
+     ]
+    ],
+    [
+     "cap",
+     [
+      13.04,
+      18.76,
+      23.24
+     ]
+    ],
+    [
+     "end cap",
+     [
+      2.19,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0445,
+    0.0533
+   ]
+  },
+  "dev_v0_0032": {
+   "size_neighbors": "4 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "berry",
+     [
+      0.98,
+      1.26,
+      1.61
+     ]
+    ],
+    [
+     "wheat berry",
+     [
+      0.26,
+      0.34,
+      0.61
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ],
+    [
+     "blueberry",
+     [
+      0.99,
+      1.2,
+      1.31
+     ]
+    ],
+    [
+     "dewberry",
+     [
+      1.34,
+      1.56,
+      2.05
+     ]
+    ],
+    [
+     "rye berry",
+     [
+      0.2,
+      0.26,
+      0.67
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "allspice berry",
+     [
+      0.53,
+      0.53,
+      0.57
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0067,
+    0.0068,
+    0.0076
+   ]
+  },
+  "dev_v0_0033": {
+   "size_neighbors": "15.0 x 5.0 x 2.0 cm",
+   "neighbors": [
+    [
+     "flight controller",
+     [
+      0.87,
+      3.16,
+      3.35
+     ]
+    ],
+    [
+     "game controller",
+     [
+      5.29,
+      10.82,
+      15.87
+     ]
+    ],
+    [
+     "video transmitter",
+     [
+      1.32,
+      3.0,
+      4.47
+     ]
+    ],
+    [
+     "webcam",
+     [
+      4.5,
+      5.5,
+      9.0
+     ]
+    ],
+    [
+     "microcontroller",
+     [
+      0.2,
+      0.8,
+      1.41
+     ]
+    ],
+    [
+     "fan controller",
+     [
+      2.32,
+      5.92,
+      9.8
+     ]
+    ],
+    [
+     "robot",
+     [
+      2.45,
+      3.16,
+      5.2
+     ]
+    ],
+    [
+     "video receiver",
+     [
+      2.83,
+      7.07,
+      12.37
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0238,
+    0.0433,
+    0.071
+   ]
+  },
+  "dev_v0_0034": {
+   "size_neighbors": "15.0 x 5.0 x 2.0 cm",
+   "neighbors": [
+    [
+     "black bean",
+     [
+      0.46,
+      0.63,
+      1.06
+     ]
+    ],
+    [
+     "black mustard",
+     [
+      0.13,
+      0.14,
+      0.17
+     ]
+    ],
+    [
+     "blackcurrant",
+     [
+      0.95,
+      1.06,
+      1.16
+     ]
+    ],
+    [
+     "black flag",
+     [
+      0.12,
+      77.46,
+      120.0
+     ]
+    ],
+    [
+     "black and white",
+     [
+      0.02,
+      10.51,
+      14.7
+     ]
+    ],
+    [
+     "black tie",
+     [
+      2.0,
+      5.29,
+      11.22
+     ]
+    ],
+    [
+     "cam key",
+     [
+      0.24,
+      1.73,
+      4.77
+     ]
+    ],
+    [
+     "clarion",
+     [
+      8.83,
+      11.31,
+      61.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0035,
+    0.0351,
+    0.08
+   ]
+  },
+  "dev_v0_0035": {
+   "size_neighbors": "15 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "root vegetable",
+     [
+      4.0,
+      6.0,
+      12.96
+     ]
+    ],
+    [
+     "tomato",
+     [
+      6.0,
+      6.5,
+      7.0
+     ]
+    ],
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "vegetable peeler",
+     [
+      1.9,
+      3.87,
+      15.49
+     ]
+    ],
+    [
+     "raw vegetable",
+     [
+      2.45,
+      2.6,
+      16.25
+     ]
+    ],
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0334,
+    0.0494,
+    0.13
+   ]
+  },
+  "dev_v0_0036": {
+   "size_neighbors": "21.0 x 3.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "forklift key",
+     [
+      0.3,
+      2.01,
+      5.66
+     ]
+    ],
+    [
+     "shaker cap",
+     [
+      1.41,
+      4.42,
+      4.42
+     ]
+    ],
+    [
+     "blasting cap",
+     [
+      0.7,
+      0.7,
+      4.9
+     ]
+    ],
+    [
+     "switch cap",
+     [
+      0.69,
+      0.95,
+      1.58
+     ]
+    ],
+    [
+     "cap",
+     [
+      13.04,
+      18.76,
+      23.24
+     ]
+    ],
+    [
+     "end cap",
+     [
+      2.19,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0445,
+    0.0533
+   ]
+  },
+  "dev_v0_0037": {
+   "size_neighbors": "21.0 x 3.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "forklift key",
+     [
+      0.3,
+      2.01,
+      5.66
+     ]
+    ],
+    [
+     "shaker cap",
+     [
+      1.41,
+      4.42,
+      4.42
+     ]
+    ],
+    [
+     "blasting cap",
+     [
+      0.7,
+      0.7,
+      4.9
+     ]
+    ],
+    [
+     "switch cap",
+     [
+      0.69,
+      0.95,
+      1.58
+     ]
+    ],
+    [
+     "cap",
+     [
+      13.04,
+      18.76,
+      23.24
+     ]
+    ],
+    [
+     "end cap",
+     [
+      2.19,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0445,
+    0.0533
+   ]
+  },
+  "dev_v0_0038": {
+   "size_neighbors": "6.0 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "citrus juicer",
+     [
+      5.66,
+      9.17,
+      21.17
+     ]
+    ],
+    [
+     "citrus peeler",
+     [
+      0.89,
+      1.9,
+      14.07
+     ]
+    ],
+    [
+     "citrus zester",
+     [
+      1.5,
+      2.6,
+      19.6
+     ]
+    ],
+    [
+     "citrus reamer",
+     [
+      4.24,
+      5.29,
+      15.49
+     ]
+    ],
+    [
+     "citrus press",
+     [
+      5.66,
+      8.49,
+      21.21
+     ]
+    ],
+    [
+     "grape",
+     [
+      1.9,
+      1.9,
+      2.4
+     ]
+    ],
+    [
+     "lime leaf",
+     [
+      0.1,
+      3.16,
+      6.32
+     ]
+    ],
+    [
+     "lime",
+     [
+      5.0,
+      5.0,
+      6.35
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0307,
+    0.0408,
+    0.1478
+   ]
+  },
+  "dev_v0_0039": {
+   "size_neighbors": "18.0 x 3.0 x 1.5 cm",
+   "neighbors": [
+    [
+     "silver coin",
+     [
+      0.24,
+      2.4,
+      2.51
+     ]
+    ],
+    [
+     "silver eagle",
+     [
+      0.3,
+      4.05,
+      4.05
+     ]
+    ],
+    [
+     "silverpoint",
+     [
+      0.03,
+      16.25,
+      23.32
+     ]
+    ],
+    [
+     "gold coin",
+     [
+      0.24,
+      2.51,
+      2.83
+     ]
+    ],
+    [
+     "coin tongs",
+     [
+      0.77,
+      1.73,
+      12.65
+     ]
+    ],
+    [
+     "crown",
+     [
+      12.65,
+      18.57,
+      20.78
+     ]
+    ],
+    [
+     "coin",
+     [
+      0.17,
+      2.19,
+      2.26
+     ]
+    ],
+    [
+     "brass hammer",
+     [
+      3.16,
+      8.49,
+      30.82
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0027,
+    0.0328,
+    0.0835
+   ]
+  },
+  "dev_v0_0040": {
+   "size_neighbors": "15.0 x 5.0 x 2.0 cm",
+   "neighbors": [
+    [
+     "game controller",
+     [
+      5.29,
+      10.82,
+      15.87
+     ]
+    ],
+    [
+     "flight controller",
+     [
+      0.87,
+      3.16,
+      3.35
+     ]
+    ],
+    [
+     "fan controller",
+     [
+      2.32,
+      5.92,
+      9.8
+     ]
+    ],
+    [
+     "blackcurrant",
+     [
+      0.95,
+      1.06,
+      1.16
+     ]
+    ],
+    [
+     "black mustard",
+     [
+      0.13,
+      0.14,
+      0.17
+     ]
+    ],
+    [
+     "black bean",
+     [
+      0.46,
+      0.63,
+      1.06
+     ]
+    ],
+    [
+     "control horn",
+     [
+      0.33,
+      1.41,
+      2.45
+     ]
+    ],
+    [
+     "black flag",
+     [
+      0.12,
+      77.46,
+      120.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0067,
+    0.0229,
+    0.029
+   ]
+  },
+  "dev_v0_0041": {
+   "size_neighbors": "3.5 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ],
+    [
+     "candied cherry",
+     [
+      1.61,
+      1.86,
+      2.0
+     ]
+    ],
+    [
+     "candy pearl",
+     [
+      0.49,
+      0.49,
+      0.55
+     ]
+    ],
+    [
+     "sugar pearl",
+     [
+      0.4,
+      0.4,
+      0.4
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "dewberry",
+     [
+      1.34,
+      1.56,
+      2.05
+     ]
+    ],
+    [
+     "bubble bottle",
+     [
+      3.54,
+      3.87,
+      10.25
+     ]
+    ],
+    [
+     "watermelon cube",
+     [
+      2.29,
+      2.29,
+      2.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0102,
+    0.0115,
+    0.0143
+   ]
+  },
+  "dev_v0_0042": {
+   "size_neighbors": "16.0 x 6.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "glasses",
+     [
+      3.5,
+      5.35,
+      14.5
+     ]
+    ],
+    [
+     "eyeglass frame",
+     [
+      4.06,
+      13.42,
+      14.42
+     ]
+    ],
+    [
+     "eyeglass screwdriver",
+     [
+      0.55,
+      0.84,
+      7.75
+     ]
+    ],
+    [
+     "spectacle lens",
+     [
+      0.35,
+      3.67,
+      5.22
+     ]
+    ],
+    [
+     "lens holder",
+     [
+      1.41,
+      3.87,
+      5.61
+     ]
+    ],
+    [
+     "eye cup",
+     [
+      2.65,
+      4.39,
+      5.1
+     ]
+    ],
+    [
+     "blackheart",
+     [
+      1.86,
+      1.94,
+      2.24
+     ]
+    ],
+    [
+     "eye shield",
+     [
+      2.13,
+      5.81,
+      7.65
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.02,
+    0.0413,
+    0.0663
+   ]
+  },
+  "dev_v0_0043": {
+   "size_neighbors": "72.1 x 49.8 x 0.5 cm",
+   "neighbors": [
+    [
+     "pillow",
+     [
+      12.0,
+      49.75,
+      72.11
+     ]
+    ],
+    [
+     "bed pillow",
+     [
+      14.14,
+      49.75,
+      72.11
+     ]
+    ],
+    [
+     "pillow block",
+     [
+      4.9,
+      7.07,
+      12.0
+     ]
+    ],
+    [
+     "pillow sham",
+     [
+      0.39,
+      52.39,
+      73.48
+     ]
+    ],
+    [
+     "throw pillow",
+     [
+      12.65,
+      38.73,
+      43.87
+     ]
+    ],
+    [
+     "cushion",
+     [
+      12.0,
+      41.83,
+      46.9
+     ]
+    ],
+    [
+     "cover",
+     [
+      0.87,
+      8.66,
+      10.0
+     ]
+    ],
+    [
+     "mattress cover",
+     [
+      24.49,
+      131.8,
+      203.37
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.12,
+    0.4579,
+    0.595
+   ]
+  },
+  "dev_v0_0044": {
+   "size_neighbors": "6.0 x 6.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0045": {
+   "size_neighbors": "6.0 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "citrus juicer",
+     [
+      5.66,
+      9.17,
+      21.17
+     ]
+    ],
+    [
+     "citrus peeler",
+     [
+      0.89,
+      1.9,
+      14.07
+     ]
+    ],
+    [
+     "citrus zester",
+     [
+      1.5,
+      2.6,
+      19.6
+     ]
+    ],
+    [
+     "citrus reamer",
+     [
+      4.24,
+      5.29,
+      15.49
+     ]
+    ],
+    [
+     "citrus press",
+     [
+      5.66,
+      8.49,
+      21.21
+     ]
+    ],
+    [
+     "grape",
+     [
+      1.9,
+      1.9,
+      2.4
+     ]
+    ],
+    [
+     "lime leaf",
+     [
+      0.1,
+      3.16,
+      6.32
+     ]
+    ],
+    [
+     "lime",
+     [
+      5.0,
+      5.0,
+      6.35
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0307,
+    0.0408,
+    0.1478
+   ]
+  },
+  "dev_v0_0046": {
+   "size_neighbors": "6.0 x 1.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "pumpkin cube",
+     [
+      0.77,
+      0.87,
+      1.0
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "chocolate bunny",
+     [
+      4.58,
+      7.75,
+      14.07
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ],
+    [
+     "baby octopus",
+     [
+      3.16,
+      6.93,
+      8.94
+     ]
+    ],
+    [
+     "raw vegetable",
+     [
+      2.45,
+      2.6,
+      16.25
+     ]
+    ],
+    [
+     "baby banana",
+     [
+      2.65,
+      3.16,
+      10.2
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0255,
+    0.0341,
+    0.0957
+   ]
+  },
+  "dev_v0_0047": {
+   "size_neighbors": "18 x 2 x 1.5 cm",
+   "neighbors": [
+    [
+     "hairbrush",
+     [
+      3.87,
+      6.32,
+      21.02
+     ]
+    ],
+    [
+     "drybrush",
+     [
+      0.67,
+      1.1,
+      15.49
+     ]
+    ],
+    [
+     "brush",
+     [
+      2.1,
+      3.75,
+      16.0
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "nailbrush",
+     [
+      2.83,
+      3.87,
+      9.17
+     ]
+    ],
+    [
+     "clothesbrush",
+     [
+      3.16,
+      5.66,
+      18.71
+     ]
+    ],
+    [
+     "cleansing brush",
+     [
+      3.16,
+      4.58,
+      13.42
+     ]
+    ],
+    [
+     "mouthpiece brush",
+     [
+      1.05,
+      1.48,
+      10.95
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0381,
+    0.1478
+   ]
+  },
+  "dev_v0_0048": {
+   "size_neighbors": "15 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "root vegetable",
+     [
+      4.0,
+      6.0,
+      12.96
+     ]
+    ],
+    [
+     "tomato",
+     [
+      6.0,
+      6.5,
+      7.0
+     ]
+    ],
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "vegetable peeler",
+     [
+      1.9,
+      3.87,
+      15.49
+     ]
+    ],
+    [
+     "raw vegetable",
+     [
+      2.45,
+      2.6,
+      16.25
+     ]
+    ],
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0334,
+    0.0494,
+    0.13
+   ]
+  },
+  "dev_v0_0049": {
+   "size_neighbors": "15 x 5 x 2 cm",
+   "neighbors": [
+    [
+     "server",
+     [
+      1.41,
+      5.66,
+      27.75
+     ]
+    ],
+    [
+     "opener",
+     [
+      3.5,
+      5.5,
+      16.5
+     ]
+    ],
+    [
+     "phone",
+     [
+      0.8,
+      7.2,
+      15.0
+     ]
+    ],
+    [
+     "robot",
+     [
+      2.45,
+      3.16,
+      5.2
+     ]
+    ],
+    [
+     "cable",
+     [
+      0.67,
+      0.67,
+      154.92
+     ]
+    ],
+    [
+     "camera",
+     [
+      4.0,
+      6.0,
+      10.5
+     ]
+    ],
+    [
+     "host",
+     [
+      0.12,
+      3.35,
+      3.35
+     ]
+    ],
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0193,
+    0.0558,
+    0.135
+   ]
+  },
+  "dev_v0_0050": {
+   "size_neighbors": "24 x 0.5 x 0.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "chopping board",
+     [
+      2.45,
+      25.3,
+      37.15
+     ]
+    ],
+    [
+     "pork chop",
+     [
+      2.29,
+      9.17,
+      14.07
+     ]
+    ],
+    [
+     "mutton chop",
+     [
+      2.29,
+      7.75,
+      12.0
+     ]
+    ],
+    [
+     "wooden spoon",
+     [
+      1.22,
+      5.29,
+      30.0
+     ]
+    ],
+    [
+     "chopping block",
+     [
+      6.93,
+      31.62,
+      40.62
+     ]
+    ],
+    [
+     "jigging spoon",
+     [
+      0.55,
+      1.87,
+      7.48
+     ]
+    ],
+    [
+     "boning knife",
+     [
+      1.8,
+      3.22,
+      27.75
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0846,
+    0.2094
+   ]
+  },
+  "dev_v0_0051": {
+   "size_neighbors": "15.0 x 5.0 x 2.0 cm",
+   "neighbors": [
+    [
+     "black bean",
+     [
+      0.46,
+      0.63,
+      1.06
+     ]
+    ],
+    [
+     "black mustard",
+     [
+      0.13,
+      0.14,
+      0.17
+     ]
+    ],
+    [
+     "blackcurrant",
+     [
+      0.95,
+      1.06,
+      1.16
+     ]
+    ],
+    [
+     "black flag",
+     [
+      0.12,
+      77.46,
+      120.0
+     ]
+    ],
+    [
+     "black and white",
+     [
+      0.02,
+      10.51,
+      14.7
+     ]
+    ],
+    [
+     "black tie",
+     [
+      2.0,
+      5.29,
+      11.22
+     ]
+    ],
+    [
+     "cam key",
+     [
+      0.24,
+      1.73,
+      4.77
+     ]
+    ],
+    [
+     "clarion",
+     [
+      8.83,
+      11.31,
+      61.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0035,
+    0.0351,
+    0.08
+   ]
+  },
+  "dev_v0_0052": {
+   "size_neighbors": "24 x 0.5 x 0.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "chopping board",
+     [
+      2.45,
+      25.3,
+      37.15
+     ]
+    ],
+    [
+     "pork chop",
+     [
+      2.29,
+      9.17,
+      14.07
+     ]
+    ],
+    [
+     "mutton chop",
+     [
+      2.29,
+      7.75,
+      12.0
+     ]
+    ],
+    [
+     "wooden spoon",
+     [
+      1.22,
+      5.29,
+      30.0
+     ]
+    ],
+    [
+     "chopping block",
+     [
+      6.93,
+      31.62,
+      40.62
+     ]
+    ],
+    [
+     "jigging spoon",
+     [
+      0.55,
+      1.87,
+      7.48
+     ]
+    ],
+    [
+     "boning knife",
+     [
+      1.8,
+      3.22,
+      27.75
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0846,
+    0.2094
+   ]
+  },
+  "dev_v0_0053": {
+   "size_neighbors": "6.0 x 6.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0054": {
+   "size_neighbors": "3.0 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "candy pearl",
+     [
+      0.49,
+      0.49,
+      0.55
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "candy apple",
+     [
+      7.75,
+      7.75,
+      16.91
+     ]
+    ],
+    [
+     "berry",
+     [
+      0.98,
+      1.26,
+      1.61
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ],
+    [
+     "wheat berry",
+     [
+      0.26,
+      0.34,
+      0.61
+     ]
+    ],
+    [
+     "blueberry",
+     [
+      0.99,
+      1.2,
+      1.31
+     ]
+    ],
+    [
+     "watermelon cube",
+     [
+      2.29,
+      2.29,
+      2.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0084,
+    0.0097,
+    0.0108
+   ]
+  },
+  "dev_v0_0055": {
+   "size_neighbors": "15 x 5 x 2 cm",
+   "neighbors": [
+    [
+     "server",
+     [
+      1.41,
+      5.66,
+      27.75
+     ]
+    ],
+    [
+     "opener",
+     [
+      3.5,
+      5.5,
+      16.5
+     ]
+    ],
+    [
+     "phone",
+     [
+      0.8,
+      7.2,
+      15.0
+     ]
+    ],
+    [
+     "robot",
+     [
+      2.45,
+      3.16,
+      5.2
+     ]
+    ],
+    [
+     "cable",
+     [
+      0.67,
+      0.67,
+      154.92
+     ]
+    ],
+    [
+     "camera",
+     [
+      4.0,
+      6.0,
+      10.5
+     ]
+    ],
+    [
+     "host",
+     [
+      0.12,
+      3.35,
+      3.35
+     ]
+    ],
+    [
+     "plush",
+     [
+      6.0,
+      7.0,
+      12.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0193,
+    0.0558,
+    0.135
+   ]
+  },
+  "dev_v0_0056": {
+   "size_neighbors": "18 x 2 x 1.5 cm",
+   "neighbors": [
+    [
+     "hairbrush",
+     [
+      3.87,
+      6.32,
+      21.02
+     ]
+    ],
+    [
+     "drybrush",
+     [
+      0.67,
+      1.1,
+      15.49
+     ]
+    ],
+    [
+     "brush",
+     [
+      2.1,
+      3.75,
+      16.0
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "nailbrush",
+     [
+      2.83,
+      3.87,
+      9.17
+     ]
+    ],
+    [
+     "clothesbrush",
+     [
+      3.16,
+      5.66,
+      18.71
+     ]
+    ],
+    [
+     "cleansing brush",
+     [
+      3.16,
+      4.58,
+      13.42
+     ]
+    ],
+    [
+     "mouthpiece brush",
+     [
+      1.05,
+      1.48,
+      10.95
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0381,
+    0.1478
+   ]
+  },
+  "dev_v0_0057": {
+   "size_neighbors": "15.0 x 6.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "spectacle lens",
+     [
+      0.35,
+      3.67,
+      5.22
+     ]
+    ],
+    [
+     "glasses",
+     [
+      3.5,
+      5.35,
+      14.5
+     ]
+    ],
+    [
+     "lens holder",
+     [
+      1.41,
+      3.87,
+      5.61
+     ]
+    ],
+    [
+     "eyeglass frame",
+     [
+      4.06,
+      13.42,
+      14.42
+     ]
+    ],
+    [
+     "lens",
+     [
+      0.77,
+      4.47,
+      5.0
+     ]
+    ],
+    [
+     "eye cup",
+     [
+      2.65,
+      4.39,
+      5.1
+     ]
+    ],
+    [
+     "binoculars",
+     [
+      5.66,
+      12.25,
+      15.1
+     ]
+    ],
+    [
+     "objective lens",
+     [
+      2.12,
+      2.4,
+      3.87
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0238,
+    0.0443,
+    0.0542
+   ]
+  },
+  "dev_v0_0058": {
+   "size_neighbors": "5.0 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0059": {
+   "size_neighbors": "14.5 x 5.3 x 3.5 cm",
+   "neighbors": [
+    [
+     "glasses",
+     [
+      3.5,
+      5.35,
+      14.5
+     ]
+    ],
+    [
+     "beaker",
+     [
+      7.35,
+      7.75,
+      10.58
+     ]
+    ],
+    [
+     "crystal",
+     [
+      0.19,
+      3.02,
+      3.3
+     ]
+    ],
+    [
+     "bubble bottle",
+     [
+      3.54,
+      3.87,
+      10.25
+     ]
+    ],
+    [
+     "window",
+     [
+      0.49,
+      3.87,
+      6.0
+     ]
+    ],
+    [
+     "wine bottle",
+     [
+      7.94,
+      7.94,
+      30.4
+     ]
+    ],
+    [
+     "glassine envelope",
+     [
+      0.03,
+      6.0,
+      9.54
+     ]
+    ],
+    [
+     "eye cup",
+     [
+      2.65,
+      4.39,
+      5.1
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0308,
+    0.0487,
+    0.0989
+   ]
+  },
+  "dev_v0_0060": {
+   "size_neighbors": "6.0 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "citrus juicer",
+     [
+      5.66,
+      9.17,
+      21.17
+     ]
+    ],
+    [
+     "citrus peeler",
+     [
+      0.89,
+      1.9,
+      14.07
+     ]
+    ],
+    [
+     "citrus zester",
+     [
+      1.5,
+      2.6,
+      19.6
+     ]
+    ],
+    [
+     "citrus reamer",
+     [
+      4.24,
+      5.29,
+      15.49
+     ]
+    ],
+    [
+     "citrus press",
+     [
+      5.66,
+      8.49,
+      21.21
+     ]
+    ],
+    [
+     "grape",
+     [
+      1.9,
+      1.9,
+      2.4
+     ]
+    ],
+    [
+     "lime leaf",
+     [
+      0.1,
+      3.16,
+      6.32
+     ]
+    ],
+    [
+     "lime",
+     [
+      5.0,
+      5.0,
+      6.35
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0307,
+    0.0408,
+    0.1478
+   ]
+  },
+  "dev_v0_0061": {
+   "size_neighbors": "15.0 x 15.0 x 15.0 cm",
+   "neighbors": [
+    [
+     "canteen",
+     [
+      6.71,
+      12.65,
+      20.2
+     ]
+    ],
+    [
+     "beer bottle",
+     [
+      6.42,
+      6.81,
+      20.4
+     ]
+    ],
+    [
+     "wine bucket",
+     [
+      16.25,
+      17.32,
+      22.85
+     ]
+    ],
+    [
+     "shelf",
+     [
+      2.45,
+      26.83,
+      73.48
+     ]
+    ],
+    [
+     "chamberpot",
+     [
+      15.49,
+      23.24,
+      23.62
+     ]
+    ],
+    [
+     "pot",
+     [
+      12.65,
+      19.08,
+      30.4
+     ]
+    ],
+    [
+     "wine rack",
+     [
+      21.21,
+      32.86,
+      45.83
+     ]
+    ],
+    [
+     "whiskey bottle",
+     [
+      7.75,
+      8.77,
+      27.55
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.102,
+    0.182,
+    0.2559
+   ]
+  },
+  "dev_v0_0062": {
+   "size_neighbors": "6.0 x 6.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0063": {
+   "size_neighbors": "4 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "berry",
+     [
+      0.98,
+      1.26,
+      1.61
+     ]
+    ],
+    [
+     "wheat berry",
+     [
+      0.26,
+      0.34,
+      0.61
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ],
+    [
+     "blueberry",
+     [
+      0.99,
+      1.2,
+      1.31
+     ]
+    ],
+    [
+     "dewberry",
+     [
+      1.34,
+      1.56,
+      2.05
+     ]
+    ],
+    [
+     "rye berry",
+     [
+      0.2,
+      0.26,
+      0.67
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "allspice berry",
+     [
+      0.53,
+      0.53,
+      0.57
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0067,
+    0.0068,
+    0.0076
+   ]
+  },
+  "dev_v0_0064": {
+   "size_neighbors": "4 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "berry",
+     [
+      0.98,
+      1.26,
+      1.61
+     ]
+    ],
+    [
+     "wheat berry",
+     [
+      0.26,
+      0.34,
+      0.61
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ],
+    [
+     "blueberry",
+     [
+      0.99,
+      1.2,
+      1.31
+     ]
+    ],
+    [
+     "dewberry",
+     [
+      1.34,
+      1.56,
+      2.05
+     ]
+    ],
+    [
+     "rye berry",
+     [
+      0.2,
+      0.26,
+      0.67
+     ]
+    ],
+    [
+     "chocolate pearl",
+     [
+      0.62,
+      0.62,
+      0.62
+     ]
+    ],
+    [
+     "allspice berry",
+     [
+      0.53,
+      0.53,
+      0.57
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0067,
+    0.0068,
+    0.0076
+   ]
+  },
+  "dev_v0_0065": {
+   "size_neighbors": "15 x 3 x 3 cm",
+   "neighbors": [
+    [
+     "root vegetable",
+     [
+      4.0,
+      6.0,
+      12.96
+     ]
+    ],
+    [
+     "tomato",
+     [
+      6.0,
+      6.5,
+      7.0
+     ]
+    ],
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "vegetable peeler",
+     [
+      1.9,
+      3.87,
+      15.49
+     ]
+    ],
+    [
+     "raw vegetable",
+     [
+      2.45,
+      2.6,
+      16.25
+     ]
+    ],
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0334,
+    0.0494,
+    0.13
+   ]
+  },
+  "dev_v0_0066": {
+   "size_neighbors": "18 x 2 x 1.5 cm",
+   "neighbors": [
+    [
+     "hairbrush",
+     [
+      3.87,
+      6.32,
+      21.02
+     ]
+    ],
+    [
+     "drybrush",
+     [
+      0.67,
+      1.1,
+      15.49
+     ]
+    ],
+    [
+     "brush",
+     [
+      2.1,
+      3.75,
+      16.0
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "nailbrush",
+     [
+      2.83,
+      3.87,
+      9.17
+     ]
+    ],
+    [
+     "clothesbrush",
+     [
+      3.16,
+      5.66,
+      18.71
+     ]
+    ],
+    [
+     "cleansing brush",
+     [
+      3.16,
+      4.58,
+      13.42
+     ]
+    ],
+    [
+     "mouthpiece brush",
+     [
+      1.05,
+      1.48,
+      10.95
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0381,
+    0.1478
+   ]
+  },
+  "dev_v0_0067": {
+   "size_neighbors": "6 x 4.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "earphone",
+     [
+      1.56,
+      1.97,
+      2.76
+     ]
+    ],
+    [
+     "ear clip",
+     [
+      0.63,
+      0.98,
+      1.66
+     ]
+    ],
+    [
+     "earring stand",
+     [
+      4.9,
+      7.48,
+      10.95
+     ]
+    ],
+    [
+     "earring card",
+     [
+      0.09,
+      4.95,
+      7.07
+     ]
+    ],
+    [
+     "headphones",
+     [
+      8.12,
+      16.73,
+      19.6
+     ]
+    ],
+    [
+     "earmold",
+     [
+      1.13,
+      1.66,
+      2.4
+     ]
+    ],
+    [
+     "earring back",
+     [
+      0.35,
+      0.49,
+      0.64
+     ]
+    ],
+    [
+     "ear dropper",
+     [
+      1.04,
+      1.58,
+      8.49
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0109,
+    0.0181,
+    0.0491
+   ]
+  },
+  "dev_v0_0068": {
+   "size_neighbors": "24 x 0.5 x 0.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "chopping board",
+     [
+      2.45,
+      25.3,
+      37.15
+     ]
+    ],
+    [
+     "pork chop",
+     [
+      2.29,
+      9.17,
+      14.07
+     ]
+    ],
+    [
+     "mutton chop",
+     [
+      2.29,
+      7.75,
+      12.0
+     ]
+    ],
+    [
+     "wooden spoon",
+     [
+      1.22,
+      5.29,
+      30.0
+     ]
+    ],
+    [
+     "chopping block",
+     [
+      6.93,
+      31.62,
+      40.62
+     ]
+    ],
+    [
+     "jigging spoon",
+     [
+      0.55,
+      1.87,
+      7.48
+     ]
+    ],
+    [
+     "boning knife",
+     [
+      1.8,
+      3.22,
+      27.75
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0846,
+    0.2094
+   ]
+  },
+  "dev_v0_0069": {
+   "size_neighbors": "5.0 x 1.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "cabbage wedge",
+     [
+      5.29,
+      8.83,
+      13.04
+     ]
+    ],
+    [
+     "pumpkin cube",
+     [
+      0.77,
+      0.87,
+      1.0
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "chocolate bunny",
+     [
+      4.58,
+      7.75,
+      14.07
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ],
+    [
+     "baby octopus",
+     [
+      3.16,
+      6.93,
+      8.94
+     ]
+    ],
+    [
+     "raw vegetable",
+     [
+      2.45,
+      2.6,
+      16.25
+     ]
+    ],
+    [
+     "baby banana",
+     [
+      2.65,
+      3.16,
+      10.2
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0255,
+    0.0341,
+    0.0957
+   ]
+  },
+  "dev_v0_0070": {
+   "size_neighbors": "16.0 x 6.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "eyeglass frame",
+     [
+      4.06,
+      13.42,
+      14.42
+     ]
+    ],
+    [
+     "eyeglass screwdriver",
+     [
+      0.55,
+      0.84,
+      7.75
+     ]
+    ],
+    [
+     "glasses",
+     [
+      3.5,
+      5.35,
+      14.5
+     ]
+    ],
+    [
+     "spectacle lens",
+     [
+      0.35,
+      3.67,
+      5.22
+     ]
+    ],
+    [
+     "eye shield",
+     [
+      2.13,
+      5.81,
+      7.65
+     ]
+    ],
+    [
+     "eye cup",
+     [
+      2.65,
+      4.39,
+      5.1
+     ]
+    ],
+    [
+     "lens holder",
+     [
+      1.41,
+      3.87,
+      5.61
+     ]
+    ],
+    [
+     "lens protector",
+     [
+      0.09,
+      1.06,
+      1.13
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0177,
+    0.0413,
+    0.0663
+   ]
+  },
+  "dev_v0_0071": {
+   "size_neighbors": "72.1 x 49.8 x 1 cm",
+   "neighbors": [
+    [
+     "pillow",
+     [
+      12.0,
+      49.75,
+      72.11
+     ]
+    ],
+    [
+     "bed pillow",
+     [
+      14.14,
+      49.75,
+      72.11
+     ]
+    ],
+    [
+     "pillow sham",
+     [
+      0.39,
+      52.39,
+      73.48
+     ]
+    ],
+    [
+     "pillow block",
+     [
+      4.9,
+      7.07,
+      12.0
+     ]
+    ],
+    [
+     "cover",
+     [
+      0.87,
+      8.66,
+      10.0
+     ]
+    ],
+    [
+     "mattress cover",
+     [
+      24.49,
+      131.8,
+      203.37
+     ]
+    ],
+    [
+     "throw pillow",
+     [
+      12.65,
+      38.73,
+      43.87
+     ]
+    ],
+    [
+     "cushion",
+     [
+      12.0,
+      41.83,
+      46.9
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.12,
+    0.4579,
+    0.595
+   ]
+  },
+  "dev_v0_0072": {
+   "size_neighbors": "6.0 x 6.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0073": {
+   "size_neighbors": "16.0 x 6.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "glasses",
+     [
+      3.5,
+      5.35,
+      14.5
+     ]
+    ],
+    [
+     "eyeglass frame",
+     [
+      4.06,
+      13.42,
+      14.42
+     ]
+    ],
+    [
+     "spectacle lens",
+     [
+      0.35,
+      3.67,
+      5.22
+     ]
+    ],
+    [
+     "lens holder",
+     [
+      1.41,
+      3.87,
+      5.61
+     ]
+    ],
+    [
+     "eyeglass screwdriver",
+     [
+      0.55,
+      0.84,
+      7.75
+     ]
+    ],
+    [
+     "eye cup",
+     [
+      2.65,
+      4.39,
+      5.1
+     ]
+    ],
+    [
+     "binoculars",
+     [
+      5.66,
+      12.25,
+      15.1
+     ]
+    ],
+    [
+     "eye shield",
+     [
+      2.13,
+      5.81,
+      7.65
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0239,
+    0.0487,
+    0.077
+   ]
+  },
+  "dev_v0_0074": {
+   "size_neighbors": "12.0 x 8.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "white flag",
+     [
+      0.09,
+      47.43,
+      77.46
+     ]
+    ],
+    [
+     "whiteboard",
+     [
+      0.67,
+      19.36,
+      26.46
+     ]
+    ],
+    [
+     "black and white",
+     [
+      0.02,
+      10.51,
+      14.7
+     ]
+    ],
+    [
+     "white tie",
+     [
+      1.73,
+      5.29,
+      11.22
+     ]
+    ],
+    [
+     "cover",
+     [
+      0.87,
+      8.66,
+      10.0
+     ]
+    ],
+    [
+     "gray card",
+     [
+      0.11,
+      11.92,
+      15.94
+     ]
+    ],
+    [
+     "white pages",
+     [
+      3.46,
+      21.82,
+      29.39
+     ]
+    ],
+    [
+     "caseback",
+     [
+      0.2,
+      3.3,
+      3.53
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0044,
+    0.1121,
+    0.1532
+   ]
+  },
+  "dev_v0_0075": {
+   "size_neighbors": "5.0 x 4.0 x 4.0 cm",
+   "neighbors": [
+    [
+     "citrus zester",
+     [
+      1.5,
+      2.6,
+      19.6
+     ]
+    ],
+    [
+     "citrus juicer",
+     [
+      5.66,
+      9.17,
+      21.17
+     ]
+    ],
+    [
+     "citrus reamer",
+     [
+      4.24,
+      5.29,
+      15.49
+     ]
+    ],
+    [
+     "yellow mustard",
+     [
+      0.15,
+      0.16,
+      0.18
+     ]
+    ],
+    [
+     "citrus peeler",
+     [
+      0.89,
+      1.9,
+      14.07
+     ]
+    ],
+    [
+     "yellow jack",
+     [
+      0.16,
+      51.96,
+      69.28
+     ]
+    ],
+    [
+     "yellow squash",
+     [
+      5.1,
+      6.0,
+      19.36
+     ]
+    ],
+    [
+     "citrus press",
+     [
+      5.66,
+      8.49,
+      21.21
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0287,
+    0.0564,
+    0.1948
+   ]
+  },
+  "dev_v0_0076": {
+   "size_neighbors": "6.0 x 6.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0077": {
+   "size_neighbors": "24 x 0.5 x 0.5 cm",
+   "neighbors": [
+    [
+     "chop",
+     [
+      2.29,
+      9.17,
+      14.14
+     ]
+    ],
+    [
+     "chopping board",
+     [
+      2.45,
+      25.3,
+      37.15
+     ]
+    ],
+    [
+     "pork chop",
+     [
+      2.29,
+      9.17,
+      14.07
+     ]
+    ],
+    [
+     "mutton chop",
+     [
+      2.29,
+      7.75,
+      12.0
+     ]
+    ],
+    [
+     "wooden spoon",
+     [
+      1.22,
+      5.29,
+      30.0
+     ]
+    ],
+    [
+     "chopping block",
+     [
+      6.93,
+      31.62,
+      40.62
+     ]
+    ],
+    [
+     "jigging spoon",
+     [
+      0.55,
+      1.87,
+      7.48
+     ]
+    ],
+    [
+     "boning knife",
+     [
+      1.8,
+      3.22,
+      27.75
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0846,
+    0.2094
+   ]
+  },
+  "dev_v0_0078": {
+   "size_neighbors": "6.0 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "citrus juicer",
+     [
+      5.66,
+      9.17,
+      21.17
+     ]
+    ],
+    [
+     "citrus peeler",
+     [
+      0.89,
+      1.9,
+      14.07
+     ]
+    ],
+    [
+     "citrus zester",
+     [
+      1.5,
+      2.6,
+      19.6
+     ]
+    ],
+    [
+     "citrus reamer",
+     [
+      4.24,
+      5.29,
+      15.49
+     ]
+    ],
+    [
+     "citrus press",
+     [
+      5.66,
+      8.49,
+      21.21
+     ]
+    ],
+    [
+     "grape",
+     [
+      1.9,
+      1.9,
+      2.4
+     ]
+    ],
+    [
+     "lime leaf",
+     [
+      0.1,
+      3.16,
+      6.32
+     ]
+    ],
+    [
+     "lime",
+     [
+      5.0,
+      5.0,
+      6.35
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0307,
+    0.0408,
+    0.1478
+   ]
+  },
+  "dev_v0_0079": {
+   "size_neighbors": "6.0 x 6.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "salt mill",
+     [
+      5.41,
+      5.61,
+      16.25
+     ]
+    ],
+    [
+     "salt grinder",
+     [
+      6.0,
+      6.36,
+      18.57
+     ]
+    ],
+    [
+     "salt crystal",
+     [
+      0.11,
+      0.15,
+      0.22
+     ]
+    ],
+    [
+     "salt lick",
+     [
+      3.46,
+      5.29,
+      6.32
+     ]
+    ],
+    [
+     "salt spoon",
+     [
+      0.42,
+      1.58,
+      6.71
+     ]
+    ],
+    [
+     "salt cod",
+     [
+      3.0,
+      13.27,
+      36.06
+     ]
+    ],
+    [
+     "salt token",
+     [
+      0.35,
+      1.94,
+      2.12
+     ]
+    ],
+    [
+     "saline bottle",
+     [
+      3.29,
+      3.54,
+      9.17
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0314,
+    0.0442,
+    0.0794
+   ]
+  },
+  "dev_v0_0080": {
+   "size_neighbors": "18 x 2 x 1.5 cm",
+   "neighbors": [
+    [
+     "hairbrush",
+     [
+      3.87,
+      6.32,
+      21.02
+     ]
+    ],
+    [
+     "drybrush",
+     [
+      0.67,
+      1.1,
+      15.49
+     ]
+    ],
+    [
+     "brush",
+     [
+      2.1,
+      3.75,
+      16.0
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "nailbrush",
+     [
+      2.83,
+      3.87,
+      9.17
+     ]
+    ],
+    [
+     "clothesbrush",
+     [
+      3.16,
+      5.66,
+      18.71
+     ]
+    ],
+    [
+     "cleansing brush",
+     [
+      3.16,
+      4.58,
+      13.42
+     ]
+    ],
+    [
+     "mouthpiece brush",
+     [
+      1.05,
+      1.48,
+      10.95
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0381,
+    0.1478
+   ]
+  },
+  "dev_v0_0081": {
+   "size_neighbors": "5.0 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "citrus juicer",
+     [
+      5.66,
+      9.17,
+      21.17
+     ]
+    ],
+    [
+     "yellow mustard",
+     [
+      0.15,
+      0.16,
+      0.18
+     ]
+    ],
+    [
+     "citrus zester",
+     [
+      1.5,
+      2.6,
+      19.6
+     ]
+    ],
+    [
+     "citrus reamer",
+     [
+      4.24,
+      5.29,
+      15.49
+     ]
+    ],
+    [
+     "citrus peeler",
+     [
+      0.89,
+      1.9,
+      14.07
+     ]
+    ],
+    [
+     "orange",
+     [
+      7.0,
+      7.2,
+      7.4
+     ]
+    ],
+    [
+     "citrus press",
+     [
+      5.66,
+      8.49,
+      21.21
+     ]
+    ],
+    [
+     "lime leaf",
+     [
+      0.1,
+      3.16,
+      6.32
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0287,
+    0.0422,
+    0.1478
+   ]
+  },
+  "dev2_v0_avocado_00": {
+   "size_neighbors": "12.0 x 7.0 x 7.0 cm",
+   "neighbors": [
+    [
+     "almond",
+     [
+      0.8,
+      1.3,
+      2.45
+     ]
+    ],
+    [
+     "pineapple",
+     [
+      12.25,
+      14.07,
+      31.75
+     ]
+    ],
+    [
+     "soybean",
+     [
+      0.63,
+      0.77,
+      0.92
+     ]
+    ],
+    [
+     "crab apple",
+     [
+      2.29,
+      2.53,
+      2.85
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "legume",
+     [
+      0.63,
+      0.92,
+      1.58
+     ]
+    ],
+    [
+     "banana pepper",
+     [
+      2.29,
+      3.0,
+      14.14
+     ]
+    ],
+    [
+     "pimento",
+     [
+      4.42,
+      4.74,
+      7.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0276,
+    0.0301
+   ]
+  },
+  "dev2_v0_avocado_01": {
+   "size_neighbors": "12.0 x 7.0 x 7.0 cm",
+   "neighbors": [
+    [
+     "almond",
+     [
+      0.8,
+      1.3,
+      2.45
+     ]
+    ],
+    [
+     "pineapple",
+     [
+      12.25,
+      14.07,
+      31.75
+     ]
+    ],
+    [
+     "soybean",
+     [
+      0.63,
+      0.77,
+      0.92
+     ]
+    ],
+    [
+     "crab apple",
+     [
+      2.29,
+      2.53,
+      2.85
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "legume",
+     [
+      0.63,
+      0.92,
+      1.58
+     ]
+    ],
+    [
+     "banana pepper",
+     [
+      2.29,
+      3.0,
+      14.14
+     ]
+    ],
+    [
+     "pimento",
+     [
+      4.42,
+      4.74,
+      7.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0276,
+    0.0301
+   ]
+  },
+  "dev2_v0_avocado_02": {
+   "size_neighbors": "12.0 x 7.0 x 7.0 cm",
+   "neighbors": [
+    [
+     "almond",
+     [
+      0.8,
+      1.3,
+      2.45
+     ]
+    ],
+    [
+     "pineapple",
+     [
+      12.25,
+      14.07,
+      31.75
+     ]
+    ],
+    [
+     "soybean",
+     [
+      0.63,
+      0.77,
+      0.92
+     ]
+    ],
+    [
+     "crab apple",
+     [
+      2.29,
+      2.53,
+      2.85
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "legume",
+     [
+      0.63,
+      0.92,
+      1.58
+     ]
+    ],
+    [
+     "banana pepper",
+     [
+      2.29,
+      3.0,
+      14.14
+     ]
+    ],
+    [
+     "pimento",
+     [
+      4.42,
+      4.74,
+      7.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0276,
+    0.0301
+   ]
+  },
+  "dev2_v0_avocado_03": {
+   "size_neighbors": "12.0 x 7.0 x 7.0 cm",
+   "neighbors": [
+    [
+     "almond",
+     [
+      0.8,
+      1.3,
+      2.45
+     ]
+    ],
+    [
+     "pineapple",
+     [
+      12.25,
+      14.07,
+      31.75
+     ]
+    ],
+    [
+     "soybean",
+     [
+      0.63,
+      0.77,
+      0.92
+     ]
+    ],
+    [
+     "crab apple",
+     [
+      2.29,
+      2.53,
+      2.85
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "legume",
+     [
+      0.63,
+      0.92,
+      1.58
+     ]
+    ],
+    [
+     "banana pepper",
+     [
+      2.29,
+      3.0,
+      14.14
+     ]
+    ],
+    [
+     "pimento",
+     [
+      4.42,
+      4.74,
+      7.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0276,
+    0.0301
+   ]
+  },
+  "dev2_v0_avocado_04": {
+   "size_neighbors": "12.0 x 7.0 x 7.0 cm",
+   "neighbors": [
+    [
+     "almond",
+     [
+      0.8,
+      1.3,
+      2.45
+     ]
+    ],
+    [
+     "pineapple",
+     [
+      12.25,
+      14.07,
+      31.75
+     ]
+    ],
+    [
+     "soybean",
+     [
+      0.63,
+      0.77,
+      0.92
+     ]
+    ],
+    [
+     "crab apple",
+     [
+      2.29,
+      2.53,
+      2.85
+     ]
+    ],
+    [
+     "crabapple",
+     [
+      2.68,
+      3.0,
+      3.16
+     ]
+    ],
+    [
+     "legume",
+     [
+      0.63,
+      0.92,
+      1.58
+     ]
+    ],
+    [
+     "banana pepper",
+     [
+      2.29,
+      3.0,
+      14.14
+     ]
+    ],
+    [
+     "pimento",
+     [
+      4.42,
+      4.74,
+      7.07
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0276,
+    0.0301
+   ]
+  },
+  "dev2_v0_battery_00": {
+   "size_neighbors": "6.5 x 1.7 x 1.7 cm",
+   "neighbors": [
+    [
+     "charger",
+     [
+      3.0,
+      4.1,
+      6.0
+     ]
+    ],
+    [
+     "baseball bat",
+     [
+      6.2,
+      6.42,
+      82.13
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "alternator",
+     [
+      13.67,
+      15.72,
+      17.55
+     ]
+    ],
+    [
+     "laptop",
+     [
+      1.77,
+      23.66,
+      34.64
+     ]
+    ],
+    [
+     "cord",
+     [
+      0.47,
+      0.6,
+      173.21
+     ]
+    ],
+    [
+     "cellphone",
+     [
+      0.88,
+      7.35,
+      15.43
+     ]
+    ],
+    [
+     "plastic bat",
+     [
+      1.73,
+      6.0,
+      13.27
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0238,
+    0.0621,
+    0.1649
+   ]
+  },
+  "dev2_v0_battery_01": {
+   "size_neighbors": "6.5 x 1.7 x 1.7 cm",
+   "neighbors": [
+    [
+     "charger",
+     [
+      3.0,
+      4.1,
+      6.0
+     ]
+    ],
+    [
+     "baseball bat",
+     [
+      6.2,
+      6.42,
+      82.13
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "alternator",
+     [
+      13.67,
+      15.72,
+      17.55
+     ]
+    ],
+    [
+     "laptop",
+     [
+      1.77,
+      23.66,
+      34.64
+     ]
+    ],
+    [
+     "cord",
+     [
+      0.47,
+      0.6,
+      173.21
+     ]
+    ],
+    [
+     "cellphone",
+     [
+      0.88,
+      7.35,
+      15.43
+     ]
+    ],
+    [
+     "plastic bat",
+     [
+      1.73,
+      6.0,
+      13.27
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0238,
+    0.0621,
+    0.1649
+   ]
+  },
+  "dev2_v0_battery_02": {
+   "size_neighbors": "6.5 x 1.7 x 1.7 cm",
+   "neighbors": [
+    [
+     "charger",
+     [
+      3.0,
+      4.1,
+      6.0
+     ]
+    ],
+    [
+     "baseball bat",
+     [
+      6.2,
+      6.42,
+      82.13
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "alternator",
+     [
+      13.67,
+      15.72,
+      17.55
+     ]
+    ],
+    [
+     "laptop",
+     [
+      1.77,
+      23.66,
+      34.64
+     ]
+    ],
+    [
+     "cord",
+     [
+      0.47,
+      0.6,
+      173.21
+     ]
+    ],
+    [
+     "cellphone",
+     [
+      0.88,
+      7.35,
+      15.43
+     ]
+    ],
+    [
+     "plastic bat",
+     [
+      1.73,
+      6.0,
+      13.27
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0238,
+    0.0621,
+    0.1649
+   ]
+  },
+  "dev2_v0_battery_03": {
+   "size_neighbors": "6.5 x 1.7 x 1.7 cm",
+   "neighbors": [
+    [
+     "charger",
+     [
+      3.0,
+      4.1,
+      6.0
+     ]
+    ],
+    [
+     "baseball bat",
+     [
+      6.2,
+      6.42,
+      82.13
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "alternator",
+     [
+      13.67,
+      15.72,
+      17.55
+     ]
+    ],
+    [
+     "laptop",
+     [
+      1.77,
+      23.66,
+      34.64
+     ]
+    ],
+    [
+     "cord",
+     [
+      0.47,
+      0.6,
+      173.21
+     ]
+    ],
+    [
+     "cellphone",
+     [
+      0.88,
+      7.35,
+      15.43
+     ]
+    ],
+    [
+     "plastic bat",
+     [
+      1.73,
+      6.0,
+      13.27
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0238,
+    0.0621,
+    0.1649
+   ]
+  },
+  "dev2_v0_battery_04": {
+   "size_neighbors": "6.5 x 1.7 x 1.7 cm",
+   "neighbors": [
+    [
+     "charger",
+     [
+      3.0,
+      4.1,
+      6.0
+     ]
+    ],
+    [
+     "baseball bat",
+     [
+      6.2,
+      6.42,
+      82.13
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "alternator",
+     [
+      13.67,
+      15.72,
+      17.55
+     ]
+    ],
+    [
+     "laptop",
+     [
+      1.77,
+      23.66,
+      34.64
+     ]
+    ],
+    [
+     "cord",
+     [
+      0.47,
+      0.6,
+      173.21
+     ]
+    ],
+    [
+     "cellphone",
+     [
+      0.88,
+      7.35,
+      15.43
+     ]
+    ],
+    [
+     "plastic bat",
+     [
+      1.73,
+      6.0,
+      13.27
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0238,
+    0.0621,
+    0.1649
+   ]
+  },
+  "dev2_v0_crayon_00": {
+   "size_neighbors": "9 x 0.9 x 0.9 cm",
+   "neighbors": [
+    [
+     "pencil",
+     [
+      0.7,
+      0.7,
+      18.0
+     ]
+    ],
+    [
+     "chalk pencil",
+     [
+      0.81,
+      0.81,
+      14.07
+     ]
+    ],
+    [
+     "colored pencil",
+     [
+      0.73,
+      0.73,
+      17.89
+     ]
+    ],
+    [
+     "chalkboard",
+     [
+      1.22,
+      20.49,
+      30.0
+     ]
+    ],
+    [
+     "pencil topper",
+     [
+      1.58,
+      1.87,
+      3.16
+     ]
+    ],
+    [
+     "glitter pen",
+     [
+      1.13,
+      1.13,
+      13.86
+     ]
+    ],
+    [
+     "freckle pencil",
+     [
+      0.81,
+      0.81,
+      12.0
+     ]
+    ],
+    [
+     "brow pencil",
+     [
+      0.81,
+      0.85,
+      12.37
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0081,
+    0.0083,
+    0.1396
+   ]
+  },
+  "dev2_v0_crayon_01": {
+   "size_neighbors": "9 x 0.9 x 0.9 cm",
+   "neighbors": [
+    [
+     "pencil",
+     [
+      0.7,
+      0.7,
+      18.0
+     ]
+    ],
+    [
+     "chalk pencil",
+     [
+      0.81,
+      0.81,
+      14.07
+     ]
+    ],
+    [
+     "colored pencil",
+     [
+      0.73,
+      0.73,
+      17.89
+     ]
+    ],
+    [
+     "chalkboard",
+     [
+      1.22,
+      20.49,
+      30.0
+     ]
+    ],
+    [
+     "pencil topper",
+     [
+      1.58,
+      1.87,
+      3.16
+     ]
+    ],
+    [
+     "glitter pen",
+     [
+      1.13,
+      1.13,
+      13.86
+     ]
+    ],
+    [
+     "freckle pencil",
+     [
+      0.81,
+      0.81,
+      12.0
+     ]
+    ],
+    [
+     "brow pencil",
+     [
+      0.81,
+      0.85,
+      12.37
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0081,
+    0.0083,
+    0.1396
+   ]
+  },
+  "dev2_v0_crayon_02": {
+   "size_neighbors": "9 x 0.9 x 0.9 cm",
+   "neighbors": [
+    [
+     "colored pencil",
+     [
+      0.73,
+      0.73,
+      17.89
+     ]
+    ],
+    [
+     "chalk pencil",
+     [
+      0.81,
+      0.81,
+      14.07
+     ]
+    ],
+    [
+     "pencil",
+     [
+      0.7,
+      0.7,
+      18.0
+     ]
+    ],
+    [
+     "greengage",
+     [
+      3.16,
+      3.67,
+      4.26
+     ]
+    ],
+    [
+     "watercolor pencil",
+     [
+      0.73,
+      0.73,
+      16.88
+     ]
+    ],
+    [
+     "freckle pencil",
+     [
+      0.81,
+      0.81,
+      12.0
+     ]
+    ],
+    [
+     "green pea",
+     [
+      0.74,
+      0.81,
+      0.88
+     ]
+    ],
+    [
+     "chlamys",
+     [
+      0.2,
+      88.32,
+      148.32
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0073,
+    0.0081,
+    0.1547
+   ]
+  },
+  "dev2_v0_crayon_03": {
+   "size_neighbors": "9 x 0.9 x 0.9 cm",
+   "neighbors": [
+    [
+     "pencil",
+     [
+      0.7,
+      0.7,
+      18.0
+     ]
+    ],
+    [
+     "chalk pencil",
+     [
+      0.81,
+      0.81,
+      14.07
+     ]
+    ],
+    [
+     "colored pencil",
+     [
+      0.73,
+      0.73,
+      17.89
+     ]
+    ],
+    [
+     "chalkboard",
+     [
+      1.22,
+      20.49,
+      30.0
+     ]
+    ],
+    [
+     "pencil topper",
+     [
+      1.58,
+      1.87,
+      3.16
+     ]
+    ],
+    [
+     "glitter pen",
+     [
+      1.13,
+      1.13,
+      13.86
+     ]
+    ],
+    [
+     "freckle pencil",
+     [
+      0.81,
+      0.81,
+      12.0
+     ]
+    ],
+    [
+     "brow pencil",
+     [
+      0.81,
+      0.85,
+      12.37
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0081,
+    0.0083,
+    0.1396
+   ]
+  },
+  "dev2_v0_crayon_04": {
+   "size_neighbors": "9 x 0.9 x 0.9 cm",
+   "neighbors": [
+    [
+     "pencil",
+     [
+      0.7,
+      0.7,
+      18.0
+     ]
+    ],
+    [
+     "chalk pencil",
+     [
+      0.81,
+      0.81,
+      14.07
+     ]
+    ],
+    [
+     "colored pencil",
+     [
+      0.73,
+      0.73,
+      17.89
+     ]
+    ],
+    [
+     "chalkboard",
+     [
+      1.22,
+      20.49,
+      30.0
+     ]
+    ],
+    [
+     "pencil topper",
+     [
+      1.58,
+      1.87,
+      3.16
+     ]
+    ],
+    [
+     "glitter pen",
+     [
+      1.13,
+      1.13,
+      13.86
+     ]
+    ],
+    [
+     "freckle pencil",
+     [
+      0.81,
+      0.81,
+      12.0
+     ]
+    ],
+    [
+     "brow pencil",
+     [
+      0.81,
+      0.85,
+      12.37
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0081,
+    0.0083,
+    0.1396
+   ]
+  },
+  "dev2_v0_cutter_00": {
+   "size_neighbors": "8.5 x 7.5 x 0.5 cm",
+   "neighbors": [
+    [
+     "chocolate cookie",
+     [
+      1.01,
+      6.0,
+      6.71
+     ]
+    ],
+    [
+     "cookie mold",
+     [
+      2.45,
+      7.07,
+      9.17
+     ]
+    ],
+    [
+     "chocolate chip cookie",
+     [
+      1.32,
+      7.42,
+      7.75
+     ]
+    ],
+    [
+     "cookie press",
+     [
+      5.29,
+      7.75,
+      20.49
+     ]
+    ],
+    [
+     "cookie tray",
+     [
+      2.87,
+      14.83,
+      23.32
+     ]
+    ],
+    [
+     "lace cookie",
+     [
+      0.24,
+      6.71,
+      8.06
+     ]
+    ],
+    [
+     "candy heart",
+     [
+      0.49,
+      1.18,
+      1.41
+     ]
+    ],
+    [
+     "cookie jar",
+     [
+      15.87,
+      17.94,
+      23.24
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0189,
+    0.0725,
+    0.0862
+   ]
+  },
+  "dev2_v0_cutter_01": {
+   "size_neighbors": "8 x 8 x 0.5 cm",
+   "neighbors": [
+    [
+     "cookie",
+     [
+      1.2,
+      6.0,
+      6.0
+     ]
+    ],
+    [
+     "cookie jar",
+     [
+      15.87,
+      17.94,
+      23.24
+     ]
+    ],
+    [
+     "chocolate cookie",
+     [
+      1.01,
+      6.0,
+      6.71
+     ]
+    ],
+    [
+     "chocolate chip cookie",
+     [
+      1.32,
+      7.42,
+      7.75
+     ]
+    ],
+    [
+     "cookie press",
+     [
+      5.29,
+      7.75,
+      20.49
+     ]
+    ],
+    [
+     "sandwich cookie",
+     [
+      1.06,
+      4.39,
+      4.58
+     ]
+    ],
+    [
+     "sugar cookie",
+     [
+      0.95,
+      6.52,
+      7.07
+     ]
+    ],
+    [
+     "lace cookie",
+     [
+      0.24,
+      6.71,
+      8.06
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0113,
+    0.0662,
+    0.0741
+   ]
+  },
+  "dev2_v0_cutter_02": {
+   "size_neighbors": "8 x 8 x 0.5 cm",
+   "neighbors": [
+    [
+     "cookie",
+     [
+      1.2,
+      6.0,
+      6.0
+     ]
+    ],
+    [
+     "cookie jar",
+     [
+      15.87,
+      17.94,
+      23.24
+     ]
+    ],
+    [
+     "chocolate cookie",
+     [
+      1.01,
+      6.0,
+      6.71
+     ]
+    ],
+    [
+     "chocolate chip cookie",
+     [
+      1.32,
+      7.42,
+      7.75
+     ]
+    ],
+    [
+     "cookie press",
+     [
+      5.29,
+      7.75,
+      20.49
+     ]
+    ],
+    [
+     "sandwich cookie",
+     [
+      1.06,
+      4.39,
+      4.58
+     ]
+    ],
+    [
+     "sugar cookie",
+     [
+      0.95,
+      6.52,
+      7.07
+     ]
+    ],
+    [
+     "lace cookie",
+     [
+      0.24,
+      6.71,
+      8.06
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0113,
+    0.0662,
+    0.0741
+   ]
+  },
+  "dev2_v0_cutter_03": {
+   "size_neighbors": "15.0 x 3.0 x 2.0 cm",
+   "neighbors": [
+    [
+     "cut",
+     [
+      2.45,
+      10.25,
+      17.32
+     ]
+    ],
+    [
+     "cutting block",
+     [
+      2.45,
+      8.66,
+      10.95
+     ]
+    ],
+    [
+     "cuticle scissors",
+     [
+      0.55,
+      4.24,
+      9.38
+     ]
+    ],
+    [
+     "scissors",
+     [
+      1.2,
+      6.5,
+      18.0
+     ]
+    ],
+    [
+     "knife",
+     [
+      0.85,
+      2.2,
+      20.0
+     ]
+    ],
+    [
+     "cutting board",
+     [
+      2.19,
+      25.3,
+      37.15
+     ]
+    ],
+    [
+     "blade",
+     [
+      0.24,
+      3.16,
+      14.14
+     ]
+    ],
+    [
+     "carving knife",
+     [
+      1.58,
+      2.29,
+      15.49
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0139,
+    0.0537,
+    0.1641
+   ]
+  },
+  "dev2_v0_cutter_04": {
+   "size_neighbors": "8 x 8 x 0.5 cm",
+   "neighbors": [
+    [
+     "cookie",
+     [
+      1.2,
+      6.0,
+      6.0
+     ]
+    ],
+    [
+     "cookie jar",
+     [
+      15.87,
+      17.94,
+      23.24
+     ]
+    ],
+    [
+     "chocolate cookie",
+     [
+      1.01,
+      6.0,
+      6.71
+     ]
+    ],
+    [
+     "chocolate chip cookie",
+     [
+      1.32,
+      7.42,
+      7.75
+     ]
+    ],
+    [
+     "cookie press",
+     [
+      5.29,
+      7.75,
+      20.49
+     ]
+    ],
+    [
+     "sandwich cookie",
+     [
+      1.06,
+      4.39,
+      4.58
+     ]
+    ],
+    [
+     "sugar cookie",
+     [
+      0.95,
+      6.52,
+      7.07
+     ]
+    ],
+    [
+     "lace cookie",
+     [
+      0.24,
+      6.71,
+      8.06
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0113,
+    0.0662,
+    0.0741
+   ]
+  },
+  "dev2_v0_eggplant_00": {
+   "size_neighbors": "20 x 10 x 10 cm",
+   "neighbors": [
+    [
+     "egg",
+     [
+      4.3,
+      4.3,
+      5.8
+     ]
+    ],
+    [
+     "egg stand",
+     [
+      1.87,
+      4.24,
+      4.24
+     ]
+    ],
+    [
+     "eggcup",
+     [
+      4.39,
+      5.1,
+      5.81
+     ]
+    ],
+    [
+     "eggshell",
+     [
+      4.18,
+      4.47,
+      5.81
+     ]
+    ],
+    [
+     "egg slicer",
+     [
+      3.0,
+      9.17,
+      11.62
+     ]
+    ],
+    [
+     "egg dipper",
+     [
+      0.59,
+      4.1,
+      14.07
+     ]
+    ],
+    [
+     "egg topper",
+     [
+      3.16,
+      4.58,
+      10.39
+     ]
+    ],
+    [
+     "egg spoon",
+     [
+      0.75,
+      2.83,
+      11.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0308,
+    0.0439,
+    0.081
+   ]
+  },
+  "dev2_v0_eggplant_01": {
+   "size_neighbors": "20 x 10 x 10 cm",
+   "neighbors": [
+    [
+     "egg",
+     [
+      4.3,
+      4.3,
+      5.8
+     ]
+    ],
+    [
+     "egg stand",
+     [
+      1.87,
+      4.24,
+      4.24
+     ]
+    ],
+    [
+     "eggcup",
+     [
+      4.39,
+      5.1,
+      5.81
+     ]
+    ],
+    [
+     "eggshell",
+     [
+      4.18,
+      4.47,
+      5.81
+     ]
+    ],
+    [
+     "egg slicer",
+     [
+      3.0,
+      9.17,
+      11.62
+     ]
+    ],
+    [
+     "egg dipper",
+     [
+      0.59,
+      4.1,
+      14.07
+     ]
+    ],
+    [
+     "egg topper",
+     [
+      3.16,
+      4.58,
+      10.39
+     ]
+    ],
+    [
+     "egg spoon",
+     [
+      0.75,
+      2.83,
+      11.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0308,
+    0.0439,
+    0.081
+   ]
+  },
+  "dev2_v0_eggplant_02": {
+   "size_neighbors": "20 x 10 x 10 cm",
+   "neighbors": [
+    [
+     "egg",
+     [
+      4.3,
+      4.3,
+      5.8
+     ]
+    ],
+    [
+     "egg stand",
+     [
+      1.87,
+      4.24,
+      4.24
+     ]
+    ],
+    [
+     "eggcup",
+     [
+      4.39,
+      5.1,
+      5.81
+     ]
+    ],
+    [
+     "eggshell",
+     [
+      4.18,
+      4.47,
+      5.81
+     ]
+    ],
+    [
+     "egg slicer",
+     [
+      3.0,
+      9.17,
+      11.62
+     ]
+    ],
+    [
+     "egg dipper",
+     [
+      0.59,
+      4.1,
+      14.07
+     ]
+    ],
+    [
+     "egg topper",
+     [
+      3.16,
+      4.58,
+      10.39
+     ]
+    ],
+    [
+     "egg spoon",
+     [
+      0.75,
+      2.83,
+      11.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0308,
+    0.0439,
+    0.081
+   ]
+  },
+  "dev2_v0_eggplant_03": {
+   "size_neighbors": "20 x 10 x 10 cm",
+   "neighbors": [
+    [
+     "egg",
+     [
+      4.3,
+      4.3,
+      5.8
+     ]
+    ],
+    [
+     "egg stand",
+     [
+      1.87,
+      4.24,
+      4.24
+     ]
+    ],
+    [
+     "eggcup",
+     [
+      4.39,
+      5.1,
+      5.81
+     ]
+    ],
+    [
+     "eggshell",
+     [
+      4.18,
+      4.47,
+      5.81
+     ]
+    ],
+    [
+     "egg slicer",
+     [
+      3.0,
+      9.17,
+      11.62
+     ]
+    ],
+    [
+     "egg dipper",
+     [
+      0.59,
+      4.1,
+      14.07
+     ]
+    ],
+    [
+     "egg topper",
+     [
+      3.16,
+      4.58,
+      10.39
+     ]
+    ],
+    [
+     "egg spoon",
+     [
+      0.75,
+      2.83,
+      11.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0308,
+    0.0439,
+    0.081
+   ]
+  },
+  "dev2_v0_eggplant_04": {
+   "size_neighbors": "20 x 10 x 10 cm",
+   "neighbors": [
+    [
+     "egg",
+     [
+      4.3,
+      4.3,
+      5.8
+     ]
+    ],
+    [
+     "egg stand",
+     [
+      1.87,
+      4.24,
+      4.24
+     ]
+    ],
+    [
+     "eggcup",
+     [
+      4.39,
+      5.1,
+      5.81
+     ]
+    ],
+    [
+     "eggshell",
+     [
+      4.18,
+      4.47,
+      5.81
+     ]
+    ],
+    [
+     "egg slicer",
+     [
+      3.0,
+      9.17,
+      11.62
+     ]
+    ],
+    [
+     "egg dipper",
+     [
+      0.59,
+      4.1,
+      14.07
+     ]
+    ],
+    [
+     "egg topper",
+     [
+      3.16,
+      4.58,
+      10.39
+     ]
+    ],
+    [
+     "egg spoon",
+     [
+      0.75,
+      2.83,
+      11.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0308,
+    0.0439,
+    0.081
+   ]
+  },
+  "dev2_v0_eraser_00": {
+   "size_neighbors": "5 x 2 x 1 cm",
+   "neighbors": [
+    [
+     "wiper",
+     [
+      0.14,
+      0.67,
+      3.0
+     ]
+    ],
+    [
+     "erasable pen",
+     [
+      0.98,
+      1.17,
+      14.42
+     ]
+    ],
+    [
+     "dry-erase marker",
+     [
+      1.41,
+      1.66,
+      13.42
+     ]
+    ],
+    [
+     "clear tape",
+     [
+      1.73,
+      5.29,
+      5.61
+     ]
+    ],
+    [
+     "scratcher",
+     [
+      1.58,
+      5.2,
+      40.62
+     ]
+    ],
+    [
+     "cap remover",
+     [
+      1.58,
+      3.16,
+      13.42
+     ]
+    ],
+    [
+     "peeler",
+     [
+      2.0,
+      5.5,
+      16.0
+     ]
+    ],
+    [
+     "windshield wiper",
+     [
+      1.58,
+      3.63,
+      49.7
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0158,
+    0.034,
+    0.1392
+   ]
+  },
+  "dev2_v0_eraser_01": {
+   "size_neighbors": "5 x 2 x 1 cm",
+   "neighbors": [
+    [
+     "wiper",
+     [
+      0.14,
+      0.67,
+      3.0
+     ]
+    ],
+    [
+     "erasable pen",
+     [
+      0.98,
+      1.17,
+      14.42
+     ]
+    ],
+    [
+     "dry-erase marker",
+     [
+      1.41,
+      1.66,
+      13.42
+     ]
+    ],
+    [
+     "clear tape",
+     [
+      1.73,
+      5.29,
+      5.61
+     ]
+    ],
+    [
+     "scratcher",
+     [
+      1.58,
+      5.2,
+      40.62
+     ]
+    ],
+    [
+     "cap remover",
+     [
+      1.58,
+      3.16,
+      13.42
+     ]
+    ],
+    [
+     "peeler",
+     [
+      2.0,
+      5.5,
+      16.0
+     ]
+    ],
+    [
+     "windshield wiper",
+     [
+      1.58,
+      3.63,
+      49.7
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0158,
+    0.034,
+    0.1392
+   ]
+  },
+  "dev2_v0_eraser_02": {
+   "size_neighbors": "5 x 2 x 1 cm",
+   "neighbors": [
+    [
+     "wiper",
+     [
+      0.14,
+      0.67,
+      3.0
+     ]
+    ],
+    [
+     "erasable pen",
+     [
+      0.98,
+      1.17,
+      14.42
+     ]
+    ],
+    [
+     "dry-erase marker",
+     [
+      1.41,
+      1.66,
+      13.42
+     ]
+    ],
+    [
+     "clear tape",
+     [
+      1.73,
+      5.29,
+      5.61
+     ]
+    ],
+    [
+     "scratcher",
+     [
+      1.58,
+      5.2,
+      40.62
+     ]
+    ],
+    [
+     "cap remover",
+     [
+      1.58,
+      3.16,
+      13.42
+     ]
+    ],
+    [
+     "peeler",
+     [
+      2.0,
+      5.5,
+      16.0
+     ]
+    ],
+    [
+     "windshield wiper",
+     [
+      1.58,
+      3.63,
+      49.7
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0158,
+    0.034,
+    0.1392
+   ]
+  },
+  "dev2_v0_eraser_03": {
+   "size_neighbors": "5 x 2 x 1 cm",
+   "neighbors": [
+    [
+     "wiper",
+     [
+      0.14,
+      0.67,
+      3.0
+     ]
+    ],
+    [
+     "erasable pen",
+     [
+      0.98,
+      1.17,
+      14.42
+     ]
+    ],
+    [
+     "dry-erase marker",
+     [
+      1.41,
+      1.66,
+      13.42
+     ]
+    ],
+    [
+     "clear tape",
+     [
+      1.73,
+      5.29,
+      5.61
+     ]
+    ],
+    [
+     "scratcher",
+     [
+      1.58,
+      5.2,
+      40.62
+     ]
+    ],
+    [
+     "cap remover",
+     [
+      1.58,
+      3.16,
+      13.42
+     ]
+    ],
+    [
+     "peeler",
+     [
+      2.0,
+      5.5,
+      16.0
+     ]
+    ],
+    [
+     "windshield wiper",
+     [
+      1.58,
+      3.63,
+      49.7
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0158,
+    0.034,
+    0.1392
+   ]
+  },
+  "dev2_v0_eraser_04": {
+   "size_neighbors": "5 x 2 x 1 cm",
+   "neighbors": [
+    [
+     "wiper",
+     [
+      0.14,
+      0.67,
+      3.0
+     ]
+    ],
+    [
+     "erasable pen",
+     [
+      0.98,
+      1.17,
+      14.42
+     ]
+    ],
+    [
+     "dry-erase marker",
+     [
+      1.41,
+      1.66,
+      13.42
+     ]
+    ],
+    [
+     "clear tape",
+     [
+      1.73,
+      5.29,
+      5.61
+     ]
+    ],
+    [
+     "scratcher",
+     [
+      1.58,
+      5.2,
+      40.62
+     ]
+    ],
+    [
+     "cap remover",
+     [
+      1.58,
+      3.16,
+      13.42
+     ]
+    ],
+    [
+     "peeler",
+     [
+      2.0,
+      5.5,
+      16.0
+     ]
+    ],
+    [
+     "windshield wiper",
+     [
+      1.58,
+      3.63,
+      49.7
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0158,
+    0.034,
+    0.1392
+   ]
+  },
+  "dev2_v0_lighter_00": {
+   "size_neighbors": "8.5 x 2.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "torch",
+     [
+      3.5,
+      3.5,
+      16.0
+     ]
+    ],
+    [
+     "bullet weight",
+     [
+      0.57,
+      0.66,
+      2.1
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "cooler",
+     [
+      28.91,
+      35.5,
+      48.43
+     ]
+    ],
+    [
+     "cigarette",
+     [
+      0.8,
+      0.8,
+      8.4
+     ]
+    ],
+    [
+     "torch tip",
+     [
+      1.01,
+      1.17,
+      5.2
+     ]
+    ],
+    [
+     "shade",
+     [
+      20.49,
+      28.28,
+      33.54
+     ]
+    ],
+    [
+     "light pen",
+     [
+      1.41,
+      1.52,
+      15.1
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0251,
+    0.1455
+   ]
+  },
+  "dev2_v0_lighter_01": {
+   "size_neighbors": "8.5 x 2.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "torch",
+     [
+      3.5,
+      3.5,
+      16.0
+     ]
+    ],
+    [
+     "bullet weight",
+     [
+      0.57,
+      0.66,
+      2.1
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "cooler",
+     [
+      28.91,
+      35.5,
+      48.43
+     ]
+    ],
+    [
+     "cigarette",
+     [
+      0.8,
+      0.8,
+      8.4
+     ]
+    ],
+    [
+     "torch tip",
+     [
+      1.01,
+      1.17,
+      5.2
+     ]
+    ],
+    [
+     "shade",
+     [
+      20.49,
+      28.28,
+      33.54
+     ]
+    ],
+    [
+     "light pen",
+     [
+      1.41,
+      1.52,
+      15.1
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0251,
+    0.1455
+   ]
+  },
+  "dev2_v0_lighter_02": {
+   "size_neighbors": "8.5 x 2.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "torch",
+     [
+      3.5,
+      3.5,
+      16.0
+     ]
+    ],
+    [
+     "bullet weight",
+     [
+      0.57,
+      0.66,
+      2.1
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "cooler",
+     [
+      28.91,
+      35.5,
+      48.43
+     ]
+    ],
+    [
+     "cigarette",
+     [
+      0.8,
+      0.8,
+      8.4
+     ]
+    ],
+    [
+     "torch tip",
+     [
+      1.01,
+      1.17,
+      5.2
+     ]
+    ],
+    [
+     "shade",
+     [
+      20.49,
+      28.28,
+      33.54
+     ]
+    ],
+    [
+     "light pen",
+     [
+      1.41,
+      1.52,
+      15.1
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0251,
+    0.1455
+   ]
+  },
+  "dev2_v0_lighter_03": {
+   "size_neighbors": "8.5 x 2.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "torch",
+     [
+      3.5,
+      3.5,
+      16.0
+     ]
+    ],
+    [
+     "bullet weight",
+     [
+      0.57,
+      0.66,
+      2.1
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "cooler",
+     [
+      28.91,
+      35.5,
+      48.43
+     ]
+    ],
+    [
+     "cigarette",
+     [
+      0.8,
+      0.8,
+      8.4
+     ]
+    ],
+    [
+     "torch tip",
+     [
+      1.01,
+      1.17,
+      5.2
+     ]
+    ],
+    [
+     "shade",
+     [
+      20.49,
+      28.28,
+      33.54
+     ]
+    ],
+    [
+     "light pen",
+     [
+      1.41,
+      1.52,
+      15.1
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0251,
+    0.1455
+   ]
+  },
+  "dev2_v0_lighter_04": {
+   "size_neighbors": "8.5 x 2.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "torch",
+     [
+      3.5,
+      3.5,
+      16.0
+     ]
+    ],
+    [
+     "bullet weight",
+     [
+      0.57,
+      0.66,
+      2.1
+     ]
+    ],
+    [
+     "flashlight",
+     [
+      3.5,
+      3.5,
+      14.0
+     ]
+    ],
+    [
+     "cooler",
+     [
+      28.91,
+      35.5,
+      48.43
+     ]
+    ],
+    [
+     "cigarette",
+     [
+      0.8,
+      0.8,
+      8.4
+     ]
+    ],
+    [
+     "torch tip",
+     [
+      1.01,
+      1.17,
+      5.2
+     ]
+    ],
+    [
+     "shade",
+     [
+      20.49,
+      28.28,
+      33.54
+     ]
+    ],
+    [
+     "light pen",
+     [
+      1.41,
+      1.52,
+      15.1
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0246,
+    0.0251,
+    0.1455
+   ]
+  },
+  "dev2_v0_marshmallow_00": {
+   "size_neighbors": "2.5 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "cinnamon candy",
+     [
+      0.85,
+      1.18,
+      1.32
+     ]
+    ],
+    [
+     "rock candy",
+     [
+      2.45,
+      3.29,
+      13.42
+     ]
+    ],
+    [
+     "candy",
+     [
+      1.5,
+      2.2,
+      4.0
+     ]
+    ],
+    [
+     "candy apple",
+     [
+      7.75,
+      7.75,
+      16.91
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "hard candy",
+     [
+      0.95,
+      1.58,
+      2.45
+     ]
+    ],
+    [
+     "lollipop",
+     [
+      2.0,
+      2.8,
+      9.5
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0162,
+    0.025,
+    0.041
+   ]
+  },
+  "dev2_v0_marshmallow_01": {
+   "size_neighbors": "2.5 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "cinnamon candy",
+     [
+      0.85,
+      1.18,
+      1.32
+     ]
+    ],
+    [
+     "rock candy",
+     [
+      2.45,
+      3.29,
+      13.42
+     ]
+    ],
+    [
+     "candy",
+     [
+      1.5,
+      2.2,
+      4.0
+     ]
+    ],
+    [
+     "candy apple",
+     [
+      7.75,
+      7.75,
+      16.91
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "hard candy",
+     [
+      0.95,
+      1.58,
+      2.45
+     ]
+    ],
+    [
+     "lollipop",
+     [
+      2.0,
+      2.8,
+      9.5
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0162,
+    0.025,
+    0.041
+   ]
+  },
+  "dev2_v0_marshmallow_02": {
+   "size_neighbors": "2.5 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "cinnamon candy",
+     [
+      0.85,
+      1.18,
+      1.32
+     ]
+    ],
+    [
+     "rock candy",
+     [
+      2.45,
+      3.29,
+      13.42
+     ]
+    ],
+    [
+     "candy",
+     [
+      1.5,
+      2.2,
+      4.0
+     ]
+    ],
+    [
+     "candy apple",
+     [
+      7.75,
+      7.75,
+      16.91
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "hard candy",
+     [
+      0.95,
+      1.58,
+      2.45
+     ]
+    ],
+    [
+     "lollipop",
+     [
+      2.0,
+      2.8,
+      9.5
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0162,
+    0.025,
+    0.041
+   ]
+  },
+  "dev2_v0_marshmallow_03": {
+   "size_neighbors": "2.5 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "cinnamon candy",
+     [
+      0.85,
+      1.18,
+      1.32
+     ]
+    ],
+    [
+     "rock candy",
+     [
+      2.45,
+      3.29,
+      13.42
+     ]
+    ],
+    [
+     "candy",
+     [
+      1.5,
+      2.2,
+      4.0
+     ]
+    ],
+    [
+     "candy apple",
+     [
+      7.75,
+      7.75,
+      16.91
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "hard candy",
+     [
+      0.95,
+      1.58,
+      2.45
+     ]
+    ],
+    [
+     "lollipop",
+     [
+      2.0,
+      2.8,
+      9.5
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0162,
+    0.025,
+    0.041
+   ]
+  },
+  "dev2_v0_marshmallow_04": {
+   "size_neighbors": "2.5 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "cinnamon candy",
+     [
+      0.85,
+      1.18,
+      1.32
+     ]
+    ],
+    [
+     "rock candy",
+     [
+      2.45,
+      3.29,
+      13.42
+     ]
+    ],
+    [
+     "candy",
+     [
+      1.5,
+      2.2,
+      4.0
+     ]
+    ],
+    [
+     "candy apple",
+     [
+      7.75,
+      7.75,
+      16.91
+     ]
+    ],
+    [
+     "turtle candy",
+     [
+      1.73,
+      3.67,
+      4.2
+     ]
+    ],
+    [
+     "hard candy",
+     [
+      0.95,
+      1.58,
+      2.45
+     ]
+    ],
+    [
+     "lollipop",
+     [
+      2.0,
+      2.8,
+      9.5
+     ]
+    ],
+    [
+     "sugarberry",
+     [
+      0.71,
+      0.74,
+      0.85
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0162,
+    0.025,
+    0.041
+   ]
+  },
+  "dev2_v0_microphone_00": {
+   "size_neighbors": "16.5 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "voice recorder",
+     [
+      1.52,
+      4.06,
+      10.2
+     ]
+    ],
+    [
+     "mic stand",
+     [
+      12.0,
+      14.14,
+      22.91
+     ]
+    ],
+    [
+     "mic clip",
+     [
+      3.16,
+      5.66,
+      7.42
+     ]
+    ],
+    [
+     "headset",
+     [
+      8.49,
+      16.73,
+      20.2
+     ]
+    ],
+    [
+     "audio jack",
+     [
+      0.77,
+      1.04,
+      1.82
+     ]
+    ],
+    [
+     "sound machine",
+     [
+      5.61,
+      10.58,
+      13.42
+     ]
+    ],
+    [
+     "mic grille",
+     [
+      4.06,
+      4.9,
+      5.41
+     ]
+    ],
+    [
+     "earphone",
+     [
+      1.56,
+      1.97,
+      2.76
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0361,
+    0.0528,
+    0.0881
+   ]
+  },
+  "dev2_v0_microphone_01": {
+   "size_neighbors": "16.5 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "voice recorder",
+     [
+      1.52,
+      4.06,
+      10.2
+     ]
+    ],
+    [
+     "mic stand",
+     [
+      12.0,
+      14.14,
+      22.91
+     ]
+    ],
+    [
+     "mic clip",
+     [
+      3.16,
+      5.66,
+      7.42
+     ]
+    ],
+    [
+     "headset",
+     [
+      8.49,
+      16.73,
+      20.2
+     ]
+    ],
+    [
+     "audio jack",
+     [
+      0.77,
+      1.04,
+      1.82
+     ]
+    ],
+    [
+     "sound machine",
+     [
+      5.61,
+      10.58,
+      13.42
+     ]
+    ],
+    [
+     "mic grille",
+     [
+      4.06,
+      4.9,
+      5.41
+     ]
+    ],
+    [
+     "earphone",
+     [
+      1.56,
+      1.97,
+      2.76
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0361,
+    0.0528,
+    0.0881
+   ]
+  },
+  "dev2_v0_microphone_02": {
+   "size_neighbors": "16.5 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "voice recorder",
+     [
+      1.52,
+      4.06,
+      10.2
+     ]
+    ],
+    [
+     "mic stand",
+     [
+      12.0,
+      14.14,
+      22.91
+     ]
+    ],
+    [
+     "mic clip",
+     [
+      3.16,
+      5.66,
+      7.42
+     ]
+    ],
+    [
+     "headset",
+     [
+      8.49,
+      16.73,
+      20.2
+     ]
+    ],
+    [
+     "audio jack",
+     [
+      0.77,
+      1.04,
+      1.82
+     ]
+    ],
+    [
+     "sound machine",
+     [
+      5.61,
+      10.58,
+      13.42
+     ]
+    ],
+    [
+     "mic grille",
+     [
+      4.06,
+      4.9,
+      5.41
+     ]
+    ],
+    [
+     "earphone",
+     [
+      1.56,
+      1.97,
+      2.76
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0361,
+    0.0528,
+    0.0881
+   ]
+  },
+  "dev2_v0_microphone_03": {
+   "size_neighbors": "16.5 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "voice recorder",
+     [
+      1.52,
+      4.06,
+      10.2
+     ]
+    ],
+    [
+     "mic stand",
+     [
+      12.0,
+      14.14,
+      22.91
+     ]
+    ],
+    [
+     "mic clip",
+     [
+      3.16,
+      5.66,
+      7.42
+     ]
+    ],
+    [
+     "headset",
+     [
+      8.49,
+      16.73,
+      20.2
+     ]
+    ],
+    [
+     "audio jack",
+     [
+      0.77,
+      1.04,
+      1.82
+     ]
+    ],
+    [
+     "sound machine",
+     [
+      5.61,
+      10.58,
+      13.42
+     ]
+    ],
+    [
+     "mic grille",
+     [
+      4.06,
+      4.9,
+      5.41
+     ]
+    ],
+    [
+     "earphone",
+     [
+      1.56,
+      1.97,
+      2.76
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0361,
+    0.0528,
+    0.0881
+   ]
+  },
+  "dev2_v0_microphone_04": {
+   "size_neighbors": "16.5 x 5.0 x 5.0 cm",
+   "neighbors": [
+    [
+     "voice recorder",
+     [
+      1.52,
+      4.06,
+      10.2
+     ]
+    ],
+    [
+     "mic stand",
+     [
+      12.0,
+      14.14,
+      22.91
+     ]
+    ],
+    [
+     "mic clip",
+     [
+      3.16,
+      5.66,
+      7.42
+     ]
+    ],
+    [
+     "headset",
+     [
+      8.49,
+      16.73,
+      20.2
+     ]
+    ],
+    [
+     "audio jack",
+     [
+      0.77,
+      1.04,
+      1.82
+     ]
+    ],
+    [
+     "sound machine",
+     [
+      5.61,
+      10.58,
+      13.42
+     ]
+    ],
+    [
+     "mic grille",
+     [
+      4.06,
+      4.9,
+      5.41
+     ]
+    ],
+    [
+     "earphone",
+     [
+      1.56,
+      1.97,
+      2.76
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0361,
+    0.0528,
+    0.0881
+   ]
+  },
+  "dev2_v0_milk_00": {
+   "size_neighbors": "12.2 x 6.6 x 6.6 cm",
+   "neighbors": [
+    [
+     "chocolate",
+     [
+      1.2,
+      5.0,
+      10.5
+     ]
+    ],
+    [
+     "bottle",
+     [
+      6.0,
+      6.0,
+      19.0
+     ]
+    ],
+    [
+     "cola bottle",
+     [
+      0.77,
+      1.13,
+      3.0
+     ]
+    ],
+    [
+     "coke",
+     [
+      6.6,
+      6.6,
+      12.2
+     ]
+    ],
+    [
+     "baby bottle",
+     [
+      6.52,
+      6.52,
+      17.66
+     ]
+    ],
+    [
+     "feeding cup",
+     [
+      5.66,
+      6.71,
+      7.75
+     ]
+    ],
+    [
+     "egg cup",
+     [
+      4.39,
+      5.1,
+      6.0
+     ]
+    ],
+    [
+     "yogurt cup",
+     [
+      6.0,
+      7.35,
+      8.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0583,
+    0.0626,
+    0.0966
+   ]
+  },
+  "dev2_v0_milk_01": {
+   "size_neighbors": "12.2 x 6.6 x 6.6 cm",
+   "neighbors": [
+    [
+     "chocolate",
+     [
+      1.2,
+      5.0,
+      10.5
+     ]
+    ],
+    [
+     "bottle",
+     [
+      6.0,
+      6.0,
+      19.0
+     ]
+    ],
+    [
+     "cola bottle",
+     [
+      0.77,
+      1.13,
+      3.0
+     ]
+    ],
+    [
+     "coke",
+     [
+      6.6,
+      6.6,
+      12.2
+     ]
+    ],
+    [
+     "baby bottle",
+     [
+      6.52,
+      6.52,
+      17.66
+     ]
+    ],
+    [
+     "feeding cup",
+     [
+      5.66,
+      6.71,
+      7.75
+     ]
+    ],
+    [
+     "egg cup",
+     [
+      4.39,
+      5.1,
+      6.0
+     ]
+    ],
+    [
+     "yogurt cup",
+     [
+      6.0,
+      7.35,
+      8.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0583,
+    0.0626,
+    0.0966
+   ]
+  },
+  "dev2_v0_milk_02": {
+   "size_neighbors": "12.2 x 6.6 x 6.6 cm",
+   "neighbors": [
+    [
+     "chocolate",
+     [
+      1.2,
+      5.0,
+      10.5
+     ]
+    ],
+    [
+     "bottle",
+     [
+      6.0,
+      6.0,
+      19.0
+     ]
+    ],
+    [
+     "cola bottle",
+     [
+      0.77,
+      1.13,
+      3.0
+     ]
+    ],
+    [
+     "coke",
+     [
+      6.6,
+      6.6,
+      12.2
+     ]
+    ],
+    [
+     "baby bottle",
+     [
+      6.52,
+      6.52,
+      17.66
+     ]
+    ],
+    [
+     "feeding cup",
+     [
+      5.66,
+      6.71,
+      7.75
+     ]
+    ],
+    [
+     "egg cup",
+     [
+      4.39,
+      5.1,
+      6.0
+     ]
+    ],
+    [
+     "yogurt cup",
+     [
+      6.0,
+      7.35,
+      8.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0583,
+    0.0626,
+    0.0966
+   ]
+  },
+  "dev2_v0_milk_03": {
+   "size_neighbors": "12.2 x 6.6 x 6.6 cm",
+   "neighbors": [
+    [
+     "chocolate",
+     [
+      1.2,
+      5.0,
+      10.5
+     ]
+    ],
+    [
+     "bottle",
+     [
+      6.0,
+      6.0,
+      19.0
+     ]
+    ],
+    [
+     "cola bottle",
+     [
+      0.77,
+      1.13,
+      3.0
+     ]
+    ],
+    [
+     "coke",
+     [
+      6.6,
+      6.6,
+      12.2
+     ]
+    ],
+    [
+     "baby bottle",
+     [
+      6.52,
+      6.52,
+      17.66
+     ]
+    ],
+    [
+     "feeding cup",
+     [
+      5.66,
+      6.71,
+      7.75
+     ]
+    ],
+    [
+     "egg cup",
+     [
+      4.39,
+      5.1,
+      6.0
+     ]
+    ],
+    [
+     "yogurt cup",
+     [
+      6.0,
+      7.35,
+      8.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0583,
+    0.0626,
+    0.0966
+   ]
+  },
+  "dev2_v0_milk_04": {
+   "size_neighbors": "12.2 x 6.6 x 6.6 cm",
+   "neighbors": [
+    [
+     "chocolate",
+     [
+      1.2,
+      5.0,
+      10.5
+     ]
+    ],
+    [
+     "bottle",
+     [
+      6.0,
+      6.0,
+      19.0
+     ]
+    ],
+    [
+     "cola bottle",
+     [
+      0.77,
+      1.13,
+      3.0
+     ]
+    ],
+    [
+     "coke",
+     [
+      6.6,
+      6.6,
+      12.2
+     ]
+    ],
+    [
+     "baby bottle",
+     [
+      6.52,
+      6.52,
+      17.66
+     ]
+    ],
+    [
+     "feeding cup",
+     [
+      5.66,
+      6.71,
+      7.75
+     ]
+    ],
+    [
+     "egg cup",
+     [
+      4.39,
+      5.1,
+      6.0
+     ]
+    ],
+    [
+     "yogurt cup",
+     [
+      6.0,
+      7.35,
+      8.83
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0583,
+    0.0626,
+    0.0966
+   ]
+  },
+  "dev2_v0_soap_00": {
+   "size_neighbors": "12.2 x 1.3 x 0.7 cm",
+   "neighbors": [
+    [
+     "soapstone",
+     [
+      0.69,
+      1.27,
+      12.25
+     ]
+    ],
+    [
+     "sand bath",
+     [
+      5.74,
+      14.83,
+      19.8
+     ]
+    ],
+    [
+     "bath brush",
+     [
+      4.24,
+      8.49,
+      33.54
+     ]
+    ],
+    [
+     "bath towel",
+     [
+      0.84,
+      73.48,
+      138.56
+     ]
+    ],
+    [
+     "detergent bottle",
+     [
+      9.9,
+      15.87,
+      27.75
+     ]
+    ],
+    [
+     "sanitary napkin",
+     [
+      0.55,
+      9.49,
+      21.91
+     ]
+    ],
+    [
+     "washer",
+     [
+      0.18,
+      1.58,
+      1.73
+     ]
+    ],
+    [
+     "brush washer",
+     [
+      7.07,
+      8.12,
+      10.58
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0254,
+    0.0899,
+    0.2086
+   ]
+  },
+  "dev2_v0_soap_01": {
+   "size_neighbors": "12.2 x 1.3 x 0.7 cm",
+   "neighbors": [
+    [
+     "soapstone",
+     [
+      0.69,
+      1.27,
+      12.25
+     ]
+    ],
+    [
+     "sand bath",
+     [
+      5.74,
+      14.83,
+      19.8
+     ]
+    ],
+    [
+     "bath brush",
+     [
+      4.24,
+      8.49,
+      33.54
+     ]
+    ],
+    [
+     "bath towel",
+     [
+      0.84,
+      73.48,
+      138.56
+     ]
+    ],
+    [
+     "detergent bottle",
+     [
+      9.9,
+      15.87,
+      27.75
+     ]
+    ],
+    [
+     "sanitary napkin",
+     [
+      0.55,
+      9.49,
+      21.91
+     ]
+    ],
+    [
+     "washer",
+     [
+      0.18,
+      1.58,
+      1.73
+     ]
+    ],
+    [
+     "brush washer",
+     [
+      7.07,
+      8.12,
+      10.58
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0254,
+    0.0899,
+    0.2086
+   ]
+  },
+  "dev2_v0_soap_02": {
+   "size_neighbors": "12.2 x 1.3 x 0.7 cm",
+   "neighbors": [
+    [
+     "soapstone",
+     [
+      0.69,
+      1.27,
+      12.25
+     ]
+    ],
+    [
+     "sand bath",
+     [
+      5.74,
+      14.83,
+      19.8
+     ]
+    ],
+    [
+     "bath brush",
+     [
+      4.24,
+      8.49,
+      33.54
+     ]
+    ],
+    [
+     "bath towel",
+     [
+      0.84,
+      73.48,
+      138.56
+     ]
+    ],
+    [
+     "detergent bottle",
+     [
+      9.9,
+      15.87,
+      27.75
+     ]
+    ],
+    [
+     "sanitary napkin",
+     [
+      0.55,
+      9.49,
+      21.91
+     ]
+    ],
+    [
+     "washer",
+     [
+      0.18,
+      1.58,
+      1.73
+     ]
+    ],
+    [
+     "brush washer",
+     [
+      7.07,
+      8.12,
+      10.58
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0254,
+    0.0899,
+    0.2086
+   ]
+  },
+  "dev2_v0_soap_03": {
+   "size_neighbors": "12.2 x 1.3 x 0.7 cm",
+   "neighbors": [
+    [
+     "soapstone",
+     [
+      0.69,
+      1.27,
+      12.25
+     ]
+    ],
+    [
+     "sand bath",
+     [
+      5.74,
+      14.83,
+      19.8
+     ]
+    ],
+    [
+     "bath brush",
+     [
+      4.24,
+      8.49,
+      33.54
+     ]
+    ],
+    [
+     "bath towel",
+     [
+      0.84,
+      73.48,
+      138.56
+     ]
+    ],
+    [
+     "detergent bottle",
+     [
+      9.9,
+      15.87,
+      27.75
+     ]
+    ],
+    [
+     "sanitary napkin",
+     [
+      0.55,
+      9.49,
+      21.91
+     ]
+    ],
+    [
+     "washer",
+     [
+      0.18,
+      1.58,
+      1.73
+     ]
+    ],
+    [
+     "brush washer",
+     [
+      7.07,
+      8.12,
+      10.58
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0254,
+    0.0899,
+    0.2086
+   ]
+  },
+  "dev2_v0_soap_04": {
+   "size_neighbors": "12.2 x 1.3 x 0.7 cm",
+   "neighbors": [
+    [
+     "soapstone",
+     [
+      0.69,
+      1.27,
+      12.25
+     ]
+    ],
+    [
+     "sand bath",
+     [
+      5.74,
+      14.83,
+      19.8
+     ]
+    ],
+    [
+     "bath brush",
+     [
+      4.24,
+      8.49,
+      33.54
+     ]
+    ],
+    [
+     "bath towel",
+     [
+      0.84,
+      73.48,
+      138.56
+     ]
+    ],
+    [
+     "detergent bottle",
+     [
+      9.9,
+      15.87,
+      27.75
+     ]
+    ],
+    [
+     "sanitary napkin",
+     [
+      0.55,
+      9.49,
+      21.91
+     ]
+    ],
+    [
+     "washer",
+     [
+      0.18,
+      1.58,
+      1.73
+     ]
+    ],
+    [
+     "brush washer",
+     [
+      7.07,
+      8.12,
+      10.58
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0254,
+    0.0899,
+    0.2086
+   ]
+  },
+  "dev2_v0_syringe_00": {
+   "size_neighbors": "12.0 x 1.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "beading needle",
+     [
+      0.03,
+      0.03,
+      4.77
+     ]
+    ],
+    [
+     "derringer",
+     [
+      2.83,
+      7.75,
+      12.65
+     ]
+    ],
+    [
+     "needle",
+     [
+      0.05,
+      0.09,
+      4.24
+     ]
+    ],
+    [
+     "needle valve",
+     [
+      2.29,
+      3.46,
+      7.07
+     ]
+    ],
+    [
+     "machine needle",
+     [
+      0.1,
+      0.19,
+      3.97
+     ]
+    ],
+    [
+     "dental needle",
+     [
+      0.63,
+      0.63,
+      4.2
+     ]
+    ],
+    [
+     "needle threader",
+     [
+      0.09,
+      1.26,
+      4.77
+     ]
+    ],
+    [
+     "pine needle",
+     [
+      0.08,
+      0.14,
+      6.71
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0009,
+    0.0041,
+    0.0477
+   ]
+  },
+  "dev2_v0_syringe_01": {
+   "size_neighbors": "12.0 x 1.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "beading needle",
+     [
+      0.03,
+      0.03,
+      4.77
+     ]
+    ],
+    [
+     "derringer",
+     [
+      2.83,
+      7.75,
+      12.65
+     ]
+    ],
+    [
+     "needle",
+     [
+      0.05,
+      0.09,
+      4.24
+     ]
+    ],
+    [
+     "needle valve",
+     [
+      2.29,
+      3.46,
+      7.07
+     ]
+    ],
+    [
+     "machine needle",
+     [
+      0.1,
+      0.19,
+      3.97
+     ]
+    ],
+    [
+     "dental needle",
+     [
+      0.63,
+      0.63,
+      4.2
+     ]
+    ],
+    [
+     "needle threader",
+     [
+      0.09,
+      1.26,
+      4.77
+     ]
+    ],
+    [
+     "pine needle",
+     [
+      0.08,
+      0.14,
+      6.71
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0009,
+    0.0041,
+    0.0477
+   ]
+  },
+  "dev2_v0_syringe_02": {
+   "size_neighbors": "12.0 x 1.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "beading needle",
+     [
+      0.03,
+      0.03,
+      4.77
+     ]
+    ],
+    [
+     "derringer",
+     [
+      2.83,
+      7.75,
+      12.65
+     ]
+    ],
+    [
+     "needle",
+     [
+      0.05,
+      0.09,
+      4.24
+     ]
+    ],
+    [
+     "needle valve",
+     [
+      2.29,
+      3.46,
+      7.07
+     ]
+    ],
+    [
+     "machine needle",
+     [
+      0.1,
+      0.19,
+      3.97
+     ]
+    ],
+    [
+     "dental needle",
+     [
+      0.63,
+      0.63,
+      4.2
+     ]
+    ],
+    [
+     "needle threader",
+     [
+      0.09,
+      1.26,
+      4.77
+     ]
+    ],
+    [
+     "pine needle",
+     [
+      0.08,
+      0.14,
+      6.71
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0009,
+    0.0041,
+    0.0477
+   ]
+  },
+  "dev2_v0_syringe_03": {
+   "size_neighbors": "12.0 x 1.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "beading needle",
+     [
+      0.03,
+      0.03,
+      4.77
+     ]
+    ],
+    [
+     "derringer",
+     [
+      2.83,
+      7.75,
+      12.65
+     ]
+    ],
+    [
+     "needle",
+     [
+      0.05,
+      0.09,
+      4.24
+     ]
+    ],
+    [
+     "needle valve",
+     [
+      2.29,
+      3.46,
+      7.07
+     ]
+    ],
+    [
+     "machine needle",
+     [
+      0.1,
+      0.19,
+      3.97
+     ]
+    ],
+    [
+     "dental needle",
+     [
+      0.63,
+      0.63,
+      4.2
+     ]
+    ],
+    [
+     "needle threader",
+     [
+      0.09,
+      1.26,
+      4.77
+     ]
+    ],
+    [
+     "pine needle",
+     [
+      0.08,
+      0.14,
+      6.71
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0009,
+    0.0041,
+    0.0477
+   ]
+  },
+  "dev2_v0_syringe_04": {
+   "size_neighbors": "12.0 x 1.5 x 1.5 cm",
+   "neighbors": [
+    [
+     "beading needle",
+     [
+      0.03,
+      0.03,
+      4.77
+     ]
+    ],
+    [
+     "derringer",
+     [
+      2.83,
+      7.75,
+      12.65
+     ]
+    ],
+    [
+     "needle",
+     [
+      0.05,
+      0.09,
+      4.24
+     ]
+    ],
+    [
+     "needle valve",
+     [
+      2.29,
+      3.46,
+      7.07
+     ]
+    ],
+    [
+     "machine needle",
+     [
+      0.1,
+      0.19,
+      3.97
+     ]
+    ],
+    [
+     "dental needle",
+     [
+      0.63,
+      0.63,
+      4.2
+     ]
+    ],
+    [
+     "needle threader",
+     [
+      0.09,
+      1.26,
+      4.77
+     ]
+    ],
+    [
+     "pine needle",
+     [
+      0.08,
+      0.14,
+      6.71
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0009,
+    0.0041,
+    0.0477
+   ]
+  },
+  "dev2_v0_teabag_00": {
+   "size_neighbors": "6 x 5 x 0.5 cm",
+   "neighbors": [
+    [
+     "kitbag",
+     [
+      26.83,
+      35.5,
+      60.0
+     ]
+    ],
+    [
+     "handbag",
+     [
+      11.66,
+      24.0,
+      32.4
+     ]
+    ],
+    [
+     "mailbag",
+     [
+      17.32,
+      35.5,
+      45.69
+     ]
+    ],
+    [
+     "moneybag",
+     [
+      6.93,
+      14.83,
+      21.91
+     ]
+    ],
+    [
+     "gamebag",
+     [
+      12.65,
+      31.75,
+      41.95
+     ]
+    ],
+    [
+     "schoolbag",
+     [
+      16.25,
+      29.58,
+      40.99
+     ]
+    ],
+    [
+     "tea cloth",
+     [
+      0.12,
+      77.46,
+      91.65
+     ]
+    ],
+    [
+     "seabag",
+     [
+      31.62,
+      31.62,
+      77.46
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.1445,
+    0.3169,
+    0.4382
+   ]
+  },
+  "dev2_v0_teabag_01": {
+   "size_neighbors": "6 x 5 x 0.5 cm",
+   "neighbors": [
+    [
+     "kitbag",
+     [
+      26.83,
+      35.5,
+      60.0
+     ]
+    ],
+    [
+     "handbag",
+     [
+      11.66,
+      24.0,
+      32.4
+     ]
+    ],
+    [
+     "mailbag",
+     [
+      17.32,
+      35.5,
+      45.69
+     ]
+    ],
+    [
+     "moneybag",
+     [
+      6.93,
+      14.83,
+      21.91
+     ]
+    ],
+    [
+     "gamebag",
+     [
+      12.65,
+      31.75,
+      41.95
+     ]
+    ],
+    [
+     "schoolbag",
+     [
+      16.25,
+      29.58,
+      40.99
+     ]
+    ],
+    [
+     "tea cloth",
+     [
+      0.12,
+      77.46,
+      91.65
+     ]
+    ],
+    [
+     "seabag",
+     [
+      31.62,
+      31.62,
+      77.46
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.1445,
+    0.3169,
+    0.4382
+   ]
+  },
+  "dev2_v0_teabag_02": {
+   "size_neighbors": "6 x 5 x 0.5 cm",
+   "neighbors": [
+    [
+     "kitbag",
+     [
+      26.83,
+      35.5,
+      60.0
+     ]
+    ],
+    [
+     "handbag",
+     [
+      11.66,
+      24.0,
+      32.4
+     ]
+    ],
+    [
+     "mailbag",
+     [
+      17.32,
+      35.5,
+      45.69
+     ]
+    ],
+    [
+     "moneybag",
+     [
+      6.93,
+      14.83,
+      21.91
+     ]
+    ],
+    [
+     "gamebag",
+     [
+      12.65,
+      31.75,
+      41.95
+     ]
+    ],
+    [
+     "schoolbag",
+     [
+      16.25,
+      29.58,
+      40.99
+     ]
+    ],
+    [
+     "tea cloth",
+     [
+      0.12,
+      77.46,
+      91.65
+     ]
+    ],
+    [
+     "seabag",
+     [
+      31.62,
+      31.62,
+      77.46
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.1445,
+    0.3169,
+    0.4382
+   ]
+  },
+  "dev2_v0_teabag_03": {
+   "size_neighbors": "6 x 5 x 0.5 cm",
+   "neighbors": [
+    [
+     "kitbag",
+     [
+      26.83,
+      35.5,
+      60.0
+     ]
+    ],
+    [
+     "handbag",
+     [
+      11.66,
+      24.0,
+      32.4
+     ]
+    ],
+    [
+     "mailbag",
+     [
+      17.32,
+      35.5,
+      45.69
+     ]
+    ],
+    [
+     "moneybag",
+     [
+      6.93,
+      14.83,
+      21.91
+     ]
+    ],
+    [
+     "gamebag",
+     [
+      12.65,
+      31.75,
+      41.95
+     ]
+    ],
+    [
+     "schoolbag",
+     [
+      16.25,
+      29.58,
+      40.99
+     ]
+    ],
+    [
+     "tea cloth",
+     [
+      0.12,
+      77.46,
+      91.65
+     ]
+    ],
+    [
+     "seabag",
+     [
+      31.62,
+      31.62,
+      77.46
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.1445,
+    0.3169,
+    0.4382
+   ]
+  },
+  "dev2_v0_teabag_04": {
+   "size_neighbors": "6 x 5 x 0.5 cm",
+   "neighbors": [
+    [
+     "kitbag",
+     [
+      26.83,
+      35.5,
+      60.0
+     ]
+    ],
+    [
+     "handbag",
+     [
+      11.66,
+      24.0,
+      32.4
+     ]
+    ],
+    [
+     "mailbag",
+     [
+      17.32,
+      35.5,
+      45.69
+     ]
+    ],
+    [
+     "moneybag",
+     [
+      6.93,
+      14.83,
+      21.91
+     ]
+    ],
+    [
+     "gamebag",
+     [
+      12.65,
+      31.75,
+      41.95
+     ]
+    ],
+    [
+     "schoolbag",
+     [
+      16.25,
+      29.58,
+      40.99
+     ]
+    ],
+    [
+     "tea cloth",
+     [
+      0.12,
+      77.46,
+      91.65
+     ]
+    ],
+    [
+     "seabag",
+     [
+      31.62,
+      31.62,
+      77.46
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.1445,
+    0.3169,
+    0.4382
+   ]
+  },
+  "dev2_v0_toothpaste_00": {
+   "size_neighbors": "10.0 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "dental chew",
+     [
+      1.73,
+      2.45,
+      10.58
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ],
+    [
+     "denture tooth",
+     [
+      0.6,
+      0.81,
+      1.06
+     ]
+    ],
+    [
+     "dentist's drill",
+     [
+      1.58,
+      2.4,
+      14.83
+     ]
+    ],
+    [
+     "shark tooth",
+     [
+      0.45,
+      1.67,
+      2.79
+     ]
+    ],
+    [
+     "garlic",
+     [
+      4.06,
+      4.58,
+      5.29
+     ]
+    ],
+    [
+     "oil pastel",
+     [
+      0.92,
+      0.92,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0125,
+    0.0204,
+    0.0642
+   ]
+  },
+  "dev2_v0_toothpaste_01": {
+   "size_neighbors": "10.0 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "dental chew",
+     [
+      1.73,
+      2.45,
+      10.58
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ],
+    [
+     "denture tooth",
+     [
+      0.6,
+      0.81,
+      1.06
+     ]
+    ],
+    [
+     "dentist's drill",
+     [
+      1.58,
+      2.4,
+      14.83
+     ]
+    ],
+    [
+     "shark tooth",
+     [
+      0.45,
+      1.67,
+      2.79
+     ]
+    ],
+    [
+     "garlic",
+     [
+      4.06,
+      4.58,
+      5.29
+     ]
+    ],
+    [
+     "oil pastel",
+     [
+      0.92,
+      0.92,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0125,
+    0.0204,
+    0.0642
+   ]
+  },
+  "dev2_v0_toothpaste_02": {
+   "size_neighbors": "10.0 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "dental chew",
+     [
+      1.73,
+      2.45,
+      10.58
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ],
+    [
+     "denture tooth",
+     [
+      0.6,
+      0.81,
+      1.06
+     ]
+    ],
+    [
+     "dentist's drill",
+     [
+      1.58,
+      2.4,
+      14.83
+     ]
+    ],
+    [
+     "shark tooth",
+     [
+      0.45,
+      1.67,
+      2.79
+     ]
+    ],
+    [
+     "garlic",
+     [
+      4.06,
+      4.58,
+      5.29
+     ]
+    ],
+    [
+     "oil pastel",
+     [
+      0.92,
+      0.92,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0125,
+    0.0204,
+    0.0642
+   ]
+  },
+  "dev2_v0_toothpaste_03": {
+   "size_neighbors": "10.0 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "dental chew",
+     [
+      1.73,
+      2.45,
+      10.58
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ],
+    [
+     "denture tooth",
+     [
+      0.6,
+      0.81,
+      1.06
+     ]
+    ],
+    [
+     "dentist's drill",
+     [
+      1.58,
+      2.4,
+      14.83
+     ]
+    ],
+    [
+     "shark tooth",
+     [
+      0.45,
+      1.67,
+      2.79
+     ]
+    ],
+    [
+     "garlic",
+     [
+      4.06,
+      4.58,
+      5.29
+     ]
+    ],
+    [
+     "oil pastel",
+     [
+      0.92,
+      0.92,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0125,
+    0.0204,
+    0.0642
+   ]
+  },
+  "dev2_v0_toothpaste_04": {
+   "size_neighbors": "10.0 x 2.5 x 2.5 cm",
+   "neighbors": [
+    [
+     "dental chew",
+     [
+      1.73,
+      2.45,
+      10.58
+     ]
+    ],
+    [
+     "denture brush",
+     [
+      1.58,
+      3.22,
+      14.07
+     ]
+    ],
+    [
+     "toothpick",
+     [
+      0.16,
+      0.21,
+      6.42
+     ]
+    ],
+    [
+     "denture tooth",
+     [
+      0.6,
+      0.81,
+      1.06
+     ]
+    ],
+    [
+     "dentist's drill",
+     [
+      1.58,
+      2.4,
+      14.83
+     ]
+    ],
+    [
+     "shark tooth",
+     [
+      0.45,
+      1.67,
+      2.79
+     ]
+    ],
+    [
+     "garlic",
+     [
+      4.06,
+      4.58,
+      5.29
+     ]
+    ],
+    [
+     "oil pastel",
+     [
+      0.92,
+      0.92,
+      6.42
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0125,
+    0.0204,
+    0.0642
+   ]
+  },
+  "dev2_v0_zucchini_00": {
+   "size_neighbors": "17.3 x 10.2 x 2.5 cm",
+   "neighbors": [
+    [
+     "cut",
+     [
+      2.45,
+      10.25,
+      17.32
+     ]
+    ],
+    [
+     "mushroom slicer",
+     [
+      4.24,
+      8.49,
+      14.49
+     ]
+    ],
+    [
+     "cuticle scissors",
+     [
+      0.55,
+      4.24,
+      9.38
+     ]
+    ],
+    [
+     "fruitcake slice",
+     [
+      2.12,
+      6.32,
+      9.8
+     ]
+    ],
+    [
+     "cutting block",
+     [
+      2.45,
+      8.66,
+      10.95
+     ]
+    ],
+    [
+     "vegetable peeler",
+     [
+      1.9,
+      3.87,
+      15.49
+     ]
+    ],
+    [
+     "julienne peeler",
+     [
+      2.12,
+      4.9,
+      16.12
+     ]
+    ],
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0229,
+    0.0741,
+    0.1499
+   ]
+  },
+  "dev2_v0_zucchini_01": {
+   "size_neighbors": "20 x 6 x 5 cm",
+   "neighbors": [
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "squash",
+     [
+      8.66,
+      10.0,
+      22.14
+     ]
+    ],
+    [
+     "pattypan squash",
+     [
+      4.24,
+      8.49,
+      9.19
+     ]
+    ],
+    [
+     "yellow squash",
+     [
+      5.1,
+      6.0,
+      19.36
+     ]
+    ],
+    [
+     "winter squash",
+     [
+      10.95,
+      12.73,
+      21.91
+     ]
+    ],
+    [
+     "butternut squash",
+     [
+      9.17,
+      10.2,
+      21.91
+     ]
+    ],
+    [
+     "delicata squash",
+     [
+      6.71,
+      7.42,
+      16.61
+     ]
+    ],
+    [
+     "mushroom",
+     [
+      4.0,
+      4.5,
+      5.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0769,
+    0.0925,
+    0.2063
+   ]
+  },
+  "dev2_v0_zucchini_02": {
+   "size_neighbors": "20 x 6 x 5 cm",
+   "neighbors": [
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "squash",
+     [
+      8.66,
+      10.0,
+      22.14
+     ]
+    ],
+    [
+     "pattypan squash",
+     [
+      4.24,
+      8.49,
+      9.19
+     ]
+    ],
+    [
+     "yellow squash",
+     [
+      5.1,
+      6.0,
+      19.36
+     ]
+    ],
+    [
+     "winter squash",
+     [
+      10.95,
+      12.73,
+      21.91
+     ]
+    ],
+    [
+     "butternut squash",
+     [
+      9.17,
+      10.2,
+      21.91
+     ]
+    ],
+    [
+     "delicata squash",
+     [
+      6.71,
+      7.42,
+      16.61
+     ]
+    ],
+    [
+     "mushroom",
+     [
+      4.0,
+      4.5,
+      5.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0769,
+    0.0925,
+    0.2063
+   ]
+  },
+  "dev2_v0_zucchini_03": {
+   "size_neighbors": "20 x 6 x 5 cm",
+   "neighbors": [
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "squash",
+     [
+      8.66,
+      10.0,
+      22.14
+     ]
+    ],
+    [
+     "pattypan squash",
+     [
+      4.24,
+      8.49,
+      9.19
+     ]
+    ],
+    [
+     "yellow squash",
+     [
+      5.1,
+      6.0,
+      19.36
+     ]
+    ],
+    [
+     "winter squash",
+     [
+      10.95,
+      12.73,
+      21.91
+     ]
+    ],
+    [
+     "butternut squash",
+     [
+      9.17,
+      10.2,
+      21.91
+     ]
+    ],
+    [
+     "delicata squash",
+     [
+      6.71,
+      7.42,
+      16.61
+     ]
+    ],
+    [
+     "mushroom",
+     [
+      4.0,
+      4.5,
+      5.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0769,
+    0.0925,
+    0.2063
+   ]
+  },
+  "dev2_v0_zucchini_04": {
+   "size_neighbors": "20 x 6 x 5 cm",
+   "neighbors": [
+    [
+     "spaghetti squash",
+     [
+      12.65,
+      14.07,
+      23.87
+     ]
+    ],
+    [
+     "squash",
+     [
+      8.66,
+      10.0,
+      22.14
+     ]
+    ],
+    [
+     "pattypan squash",
+     [
+      4.24,
+      8.49,
+      9.19
+     ]
+    ],
+    [
+     "yellow squash",
+     [
+      5.1,
+      6.0,
+      19.36
+     ]
+    ],
+    [
+     "winter squash",
+     [
+      10.95,
+      12.73,
+      21.91
+     ]
+    ],
+    [
+     "butternut squash",
+     [
+      9.17,
+      10.2,
+      21.91
+     ]
+    ],
+    [
+     "delicata squash",
+     [
+      6.71,
+      7.42,
+      16.61
+     ]
+    ],
+    [
+     "mushroom",
+     [
+      4.0,
+      4.5,
+      5.0
+     ]
+    ]
+   ],
+   "neighbors_median_m": [
+    0.0769,
+    0.0925,
+    0.2063
+   ]
+  }
+ }
+}

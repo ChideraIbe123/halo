@@ -1,0 +1,832 @@
+{
+ "note": "The five donor vote, scored once from saved answers. Real checker, stages 1 to 3. Subsets are information only.",
+ "rule": {
+  "five_donor_vote": {
+   "set A": 166,
+   "dev": 211
+  },
+  "needed": {
+   "set A": 165,
+   "dev": 213
+  },
+  "donor_vote": {
+   "set A": 157,
+   "dev": 213
+  },
+  "passes": false
+ },
+ "set A": {
+  "tasks": 210,
+  "unseen_name_tasks": 210,
+  "donors_alone": {
+   "neighbors donor": {
+    "tasks": 210,
+    "finished": 207,
+    "size_in_range": 144
+   },
+   "reference row: median of the 8 neighbors, no model": {
+    "tasks": 210,
+    "finished": 210,
+    "size_in_range": 15
+   },
+   "direct question, for comparison": {
+    "tasks": 210,
+    "finished": 210,
+    "size_in_range": 153
+   }
+  },
+  "versions": {
+   "few-shot": {
+    "passed": 142,
+    "of": 210,
+    "voted_size_in_range": 145,
+    "final_size_in_range": 145,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 199,
+     "2: strength 0.5 answer as written": 9,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "adapter at 0.5": {
+    "passed": 147,
+    "of": 210,
+    "voted_size_in_range": 148,
+    "final_size_in_range": 149,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 204,
+     "2: strength 0.5 answer as written": 3,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "direct question": {
+    "passed": 150,
+    "of": 210,
+    "voted_size_in_range": 153,
+    "final_size_in_range": 153,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 197,
+     "2: strength 0.5 answer as written": 9,
+     "3: full-strength answer kept": 4
+    }
+   },
+   "thinking question": {
+    "passed": 161,
+    "of": 210,
+    "voted_size_in_range": 162,
+    "final_size_in_range": 166,
+    "other_checks_pass": 205,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 180,
+     "2: strength 0.5 answer as written": 26,
+     "3: full-strength answer kept": 4
+    }
+   },
+   "neighbors donor": {
+    "passed": 144,
+    "of": 210,
+    "voted_size_in_range": 144,
+    "final_size_in_range": 147,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 186,
+     "2: strength 0.5 answer as written": 21,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "few-shot + adapter at 0.5": {
+    "passed": 138,
+    "of": 210,
+    "voted_size_in_range": 140,
+    "final_size_in_range": 140,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 204,
+     "2: strength 0.5 answer as written": 4,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "few-shot + direct question": {
+    "passed": 144,
+    "of": 210,
+    "voted_size_in_range": 148,
+    "final_size_in_range": 146,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 200,
+     "2: strength 0.5 answer as written": 7,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "few-shot + thinking question": {
+    "passed": 150,
+    "of": 210,
+    "voted_size_in_range": 157,
+    "final_size_in_range": 155,
+    "other_checks_pass": 205,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 192,
+     "2: strength 0.5 answer as written": 17,
+     "3: full-strength answer kept": 1
+    }
+   },
+   "few-shot + neighbors donor": {
+    "passed": 140,
+    "of": 210,
+    "voted_size_in_range": 143,
+    "final_size_in_range": 143,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 193,
+     "2: strength 0.5 answer as written": 15,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "adapter at 0.5 + direct question": {
+    "passed": 138,
+    "of": 210,
+    "voted_size_in_range": 141,
+    "final_size_in_range": 140,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 199,
+     "2: strength 0.5 answer as written": 7,
+     "3: full-strength answer kept": 4
+    }
+   },
+   "adapter at 0.5 + thinking question": {
+    "passed": 145,
+    "of": 210,
+    "voted_size_in_range": 147,
+    "final_size_in_range": 148,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 194,
+     "2: strength 0.5 answer as written": 13,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "adapter at 0.5 + neighbors donor": {
+    "passed": 152,
+    "of": 210,
+    "voted_size_in_range": 154,
+    "final_size_in_range": 155,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 192,
+     "2: strength 0.5 answer as written": 16,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "direct question + thinking question": {
+    "passed": 144,
+    "of": 210,
+    "voted_size_in_range": 147,
+    "final_size_in_range": 148,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 189,
+     "2: strength 0.5 answer as written": 18,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "direct question + neighbors donor": {
+    "passed": 140,
+    "of": 210,
+    "voted_size_in_range": 141,
+    "final_size_in_range": 143,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 191,
+     "2: strength 0.5 answer as written": 16,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "thinking question + neighbors donor": {
+    "passed": 142,
+    "of": 210,
+    "voted_size_in_range": 145,
+    "final_size_in_range": 147,
+    "other_checks_pass": 205,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 185,
+     "2: strength 0.5 answer as written": 22,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "few-shot + adapter at 0.5 + direct question": {
+    "passed": 156,
+    "of": 210,
+    "voted_size_in_range": 158,
+    "final_size_in_range": 158,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 205,
+     "2: strength 0.5 answer as written": 3,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "few-shot + adapter at 0.5 + thinking question": {
+    "passed": 162,
+    "of": 210,
+    "voted_size_in_range": 165,
+    "final_size_in_range": 165,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 203,
+     "2: strength 0.5 answer as written": 6,
+     "3: full-strength answer kept": 1
+    }
+   },
+   "few-shot + adapter at 0.5 + neighbors donor": {
+    "passed": 160,
+    "of": 210,
+    "voted_size_in_range": 163,
+    "final_size_in_range": 162,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 204,
+     "2: strength 0.5 answer as written": 4,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "few-shot + direct question + thinking question": {
+    "passed": 165,
+    "of": 210,
+    "voted_size_in_range": 169,
+    "final_size_in_range": 169,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 197,
+     "2: strength 0.5 answer as written": 10,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "few-shot + direct question + neighbors donor": {
+    "passed": 164,
+    "of": 210,
+    "voted_size_in_range": 167,
+    "final_size_in_range": 166,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 202,
+     "2: strength 0.5 answer as written": 6,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "few-shot + thinking question + neighbors donor": {
+    "passed": 165,
+    "of": 210,
+    "voted_size_in_range": 169,
+    "final_size_in_range": 168,
+    "other_checks_pass": 206,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 199,
+     "2: strength 0.5 answer as written": 10,
+     "3: full-strength answer kept": 1
+    }
+   },
+   "adapter at 0.5 + direct question + thinking question": {
+    "passed": 169,
+    "of": 210,
+    "voted_size_in_range": 174,
+    "final_size_in_range": 172,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 201,
+     "2: strength 0.5 answer as written": 7,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "adapter at 0.5 + direct question + neighbors donor": {
+    "passed": 166,
+    "of": 210,
+    "voted_size_in_range": 168,
+    "final_size_in_range": 168,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 203,
+     "2: strength 0.5 answer as written": 5,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "adapter at 0.5 + thinking question + neighbors donor": {
+    "passed": 164,
+    "of": 210,
+    "voted_size_in_range": 166,
+    "final_size_in_range": 166,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 203,
+     "2: strength 0.5 answer as written": 6,
+     "3: full-strength answer kept": 1
+    }
+   },
+   "direct question + thinking question + neighbors donor": {
+    "passed": 169,
+    "of": 210,
+    "voted_size_in_range": 175,
+    "final_size_in_range": 172,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 194,
+     "2: strength 0.5 answer as written": 12,
+     "3: full-strength answer kept": 4
+    }
+   },
+   "few-shot + adapter at 0.5 + direct question + thinking question": {
+    "passed": 157,
+    "of": 210,
+    "voted_size_in_range": 161,
+    "final_size_in_range": 159,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 203,
+     "2: strength 0.5 answer as written": 6,
+     "3: full-strength answer kept": 1
+    }
+   },
+   "few-shot + adapter at 0.5 + direct question + neighbors donor": {
+    "passed": 162,
+    "of": 210,
+    "voted_size_in_range": 164,
+    "final_size_in_range": 164,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 203,
+     "2: strength 0.5 answer as written": 5,
+     "3: full-strength answer kept": 2
+    }
+   },
+   "few-shot + adapter at 0.5 + thinking question + neighbors donor": {
+    "passed": 161,
+    "of": 210,
+    "voted_size_in_range": 163,
+    "final_size_in_range": 163,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 202,
+     "2: strength 0.5 answer as written": 7,
+     "3: full-strength answer kept": 1
+    }
+   },
+   "few-shot + direct question + thinking question + neighbors donor": {
+    "passed": 160,
+    "of": 210,
+    "voted_size_in_range": 164,
+    "final_size_in_range": 162,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 197,
+     "2: strength 0.5 answer as written": 10,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "adapter at 0.5 + direct question + thinking question + neighbors donor": {
+    "passed": 157,
+    "of": 210,
+    "voted_size_in_range": 161,
+    "final_size_in_range": 159,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 197,
+     "2: strength 0.5 answer as written": 10,
+     "3: full-strength answer kept": 3
+    }
+   },
+   "few-shot + adapter at 0.5 + direct question + thinking question + neighbors donor": {
+    "passed": 166,
+    "of": 210,
+    "voted_size_in_range": 168,
+    "final_size_in_range": 168,
+    "other_checks_pass": 207,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 206,
+     "2: strength 0.5 answer as written": 3,
+     "3: full-strength answer kept": 1
+    }
+   },
+   "reference row: median of the 8 neighbors, no model": {
+    "passed": 96,
+    "of": 210,
+    "voted_size_in_range": 15,
+    "final_size_in_range": 101,
+    "other_checks_pass": 202,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 99,
+     "2: strength 0.5 answer as written": 104,
+     "3: full-strength answer kept": 7
+    }
+   }
+  }
+ },
+ "dev": {
+  "tasks": 257,
+  "unseen_name_tasks": 157,
+  "donors_alone": {
+   "neighbors donor": {
+    "tasks": 157,
+    "finished": 157,
+    "size_in_range": 116
+   },
+   "reference row: median of the 8 neighbors, no model": {
+    "tasks": 157,
+    "finished": 157,
+    "size_in_range": 28
+   },
+   "direct question, for comparison": {
+    "tasks": 157,
+    "finished": 156,
+    "size_in_range": 116
+   }
+  },
+  "versions": {
+   "few-shot": {
+    "passed": 206,
+    "of": 257,
+    "voted_size_in_range": 133,
+    "final_size_in_range": 127,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 131,
+     "2: strength 0.5 answer as written": 10,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "adapter at 0.5": {
+    "passed": 203,
+    "of": 257,
+    "voted_size_in_range": 130,
+    "final_size_in_range": 125,
+    "other_checks_pass": 138,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 133,
+     "2: strength 0.5 answer as written": 9,
+     "3: full-strength answer kept": 15
+    }
+   },
+   "direct question": {
+    "passed": 199,
+    "of": 257,
+    "voted_size_in_range": 116,
+    "final_size_in_range": 120,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 118,
+     "2: strength 0.5 answer as written": 23,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "thinking question": {
+    "passed": 215,
+    "of": 257,
+    "voted_size_in_range": 134,
+    "final_size_in_range": 136,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 117,
+     "2: strength 0.5 answer as written": 21,
+     "3: full-strength answer kept": 19
+    }
+   },
+   "neighbors donor": {
+    "passed": 196,
+    "of": 257,
+    "voted_size_in_range": 116,
+    "final_size_in_range": 116,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 125,
+     "2: strength 0.5 answer as written": 16,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + adapter at 0.5": {
+    "passed": 199,
+    "of": 257,
+    "voted_size_in_range": 128,
+    "final_size_in_range": 122,
+    "other_checks_pass": 138,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 133,
+     "2: strength 0.5 answer as written": 9,
+     "3: full-strength answer kept": 15
+    }
+   },
+   "few-shot + direct question": {
+    "passed": 201,
+    "of": 257,
+    "voted_size_in_range": 130,
+    "final_size_in_range": 123,
+    "other_checks_pass": 138,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 124,
+     "2: strength 0.5 answer as written": 17,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + thinking question": {
+    "passed": 208,
+    "of": 257,
+    "voted_size_in_range": 133,
+    "final_size_in_range": 129,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 124,
+     "2: strength 0.5 answer as written": 17,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + neighbors donor": {
+    "passed": 189,
+    "of": 257,
+    "voted_size_in_range": 112,
+    "final_size_in_range": 109,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 126,
+     "2: strength 0.5 answer as written": 15,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "adapter at 0.5 + direct question": {
+    "passed": 192,
+    "of": 257,
+    "voted_size_in_range": 118,
+    "final_size_in_range": 114,
+    "other_checks_pass": 138,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 130,
+     "2: strength 0.5 answer as written": 11,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "adapter at 0.5 + thinking question": {
+    "passed": 207,
+    "of": 257,
+    "voted_size_in_range": 133,
+    "final_size_in_range": 128,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 130,
+     "2: strength 0.5 answer as written": 12,
+     "3: full-strength answer kept": 15
+    }
+   },
+   "adapter at 0.5 + neighbors donor": {
+    "passed": 194,
+    "of": 257,
+    "voted_size_in_range": 120,
+    "final_size_in_range": 114,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 131,
+     "2: strength 0.5 answer as written": 10,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "direct question + thinking question": {
+    "passed": 209,
+    "of": 257,
+    "voted_size_in_range": 135,
+    "final_size_in_range": 130,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 124,
+     "2: strength 0.5 answer as written": 17,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "direct question + neighbors donor": {
+    "passed": 194,
+    "of": 257,
+    "voted_size_in_range": 117,
+    "final_size_in_range": 114,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 125,
+     "2: strength 0.5 answer as written": 16,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "thinking question + neighbors donor": {
+    "passed": 201,
+    "of": 257,
+    "voted_size_in_range": 118,
+    "final_size_in_range": 121,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 122,
+     "2: strength 0.5 answer as written": 19,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + adapter at 0.5 + direct question": {
+    "passed": 214,
+    "of": 257,
+    "voted_size_in_range": 145,
+    "final_size_in_range": 136,
+    "other_checks_pass": 138,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 128,
+     "2: strength 0.5 answer as written": 13,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + adapter at 0.5 + thinking question": {
+    "passed": 216,
+    "of": 257,
+    "voted_size_in_range": 145,
+    "final_size_in_range": 137,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 133,
+     "2: strength 0.5 answer as written": 8,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + adapter at 0.5 + neighbors donor": {
+    "passed": 212,
+    "of": 257,
+    "voted_size_in_range": 141,
+    "final_size_in_range": 133,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 134,
+     "2: strength 0.5 answer as written": 7,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + direct question + thinking question": {
+    "passed": 211,
+    "of": 257,
+    "voted_size_in_range": 138,
+    "final_size_in_range": 132,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 125,
+     "2: strength 0.5 answer as written": 16,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + direct question + neighbors donor": {
+    "passed": 210,
+    "of": 257,
+    "voted_size_in_range": 136,
+    "final_size_in_range": 131,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 126,
+     "2: strength 0.5 answer as written": 15,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + thinking question + neighbors donor": {
+    "passed": 212,
+    "of": 257,
+    "voted_size_in_range": 136,
+    "final_size_in_range": 133,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 128,
+     "2: strength 0.5 answer as written": 13,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "adapter at 0.5 + direct question + thinking question": {
+    "passed": 209,
+    "of": 257,
+    "voted_size_in_range": 137,
+    "final_size_in_range": 131,
+    "other_checks_pass": 138,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 122,
+     "2: strength 0.5 answer as written": 19,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "adapter at 0.5 + direct question + neighbors donor": {
+    "passed": 206,
+    "of": 257,
+    "voted_size_in_range": 134,
+    "final_size_in_range": 128,
+    "other_checks_pass": 138,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 122,
+     "2: strength 0.5 answer as written": 19,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "adapter at 0.5 + thinking question + neighbors donor": {
+    "passed": 208,
+    "of": 257,
+    "voted_size_in_range": 133,
+    "final_size_in_range": 129,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 127,
+     "2: strength 0.5 answer as written": 14,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "direct question + thinking question + neighbors donor": {
+    "passed": 209,
+    "of": 257,
+    "voted_size_in_range": 127,
+    "final_size_in_range": 130,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 124,
+     "2: strength 0.5 answer as written": 17,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + adapter at 0.5 + direct question + thinking question": {
+    "passed": 213,
+    "of": 257,
+    "voted_size_in_range": 141,
+    "final_size_in_range": 134,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 131,
+     "2: strength 0.5 answer as written": 10,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + adapter at 0.5 + direct question + neighbors donor": {
+    "passed": 210,
+    "of": 257,
+    "voted_size_in_range": 137,
+    "final_size_in_range": 131,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 133,
+     "2: strength 0.5 answer as written": 8,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + adapter at 0.5 + thinking question + neighbors donor": {
+    "passed": 211,
+    "of": 257,
+    "voted_size_in_range": 141,
+    "final_size_in_range": 132,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 129,
+     "2: strength 0.5 answer as written": 12,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + direct question + thinking question + neighbors donor": {
+    "passed": 210,
+    "of": 257,
+    "voted_size_in_range": 137,
+    "final_size_in_range": 131,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 125,
+     "2: strength 0.5 answer as written": 16,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "adapter at 0.5 + direct question + thinking question + neighbors donor": {
+    "passed": 207,
+    "of": 257,
+    "voted_size_in_range": 132,
+    "final_size_in_range": 128,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 125,
+     "2: strength 0.5 answer as written": 16,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "few-shot + adapter at 0.5 + direct question + thinking question + neighbors donor": {
+    "passed": 211,
+    "of": 257,
+    "voted_size_in_range": 141,
+    "final_size_in_range": 132,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 128,
+     "2: strength 0.5 answer as written": 13,
+     "3: full-strength answer kept": 16
+    }
+   },
+   "reference row: median of the 8 neighbors, no model": {
+    "passed": 139,
+    "of": 257,
+    "voted_size_in_range": 28,
+    "final_size_in_range": 57,
+    "other_checks_pass": 139,
+    "chain_steps": {
+     "1: voted size in the full-strength scene": 109,
+     "2: strength 0.5 answer as written": 31,
+     "3: full-strength answer kept": 17
+    }
+   }
+  }
+ }
+}

@@ -1294,3 +1294,39 @@ Written before any set A answer exists and before the donor vote's eval-command 
 - 2026-12-04, night, outcome. The second-model trial stopped at its time box after two failed GPU attempts
   (launcher configuration, under 0.25 dollars); no model was trained and no number exists. The participant
   decides whether a third attempt runs.
+
+## 2026-12-05. Set A becomes a development set; analysis variants; the rule for a five donor vote
+
+Written before any number of this block exists.
+
+- **The donor vote with v11 seed 0 is the official entry, by the set A rule. The manifest stays as it is.**
+- **Set A is a development set from now on.** Set B and the test set stay sealed and are scored once at the end.
+  The fresh set is scored once at the end as before.
+- **The official entry changes again only through the five donor rule below.**
+- **Analysis from saved answers (no GPU, no paid call), on dev and on set A.** Fixed before it is computed: one
+  more variant next to the vote over every subset of the four donors. The thinking donor is used only when the
+  three fast donors (few-shot, the adapter at 0.5, the direct question) disagree, meaning that on some rank the
+  largest of their sizes is more than 1.5 times the smallest. Claude's reading: the test is over the fast donors
+  that finished; with fewer than two finished fast donors the thinking donor is used. Everything else is as in
+  the donor vote (median per rank, splice, check, chain). Information only; no variant here changes the entry.
+- **Size table and neighbors donor.** A table of object names with sizes is built from our name pools and the
+  WordNet, LVIS, THINGS, Open Images and Objects365 lists. A name stays when a frontier model says it is one
+  solid physical object a person can pick up with one hand. Removed: every object name of dev, dev2, the test
+  set, the 40 fresh names, set A and set B, and every name that shares a head word or a WordNet synset with one
+  of them (the `shares` rule of `build_name_pool_v10.py`, as before). astra and grok are asked separately for a
+  low and a high on each of the three sorted extents; a name stays when the two ranges overlap on all three.
+  The typical size per extent is the geometric mean of the lowest low and the highest high. The v3u training
+  names go in with their training sizes. Every table name is embedded with a small public embedding model on
+  CPU; a task name that is not in the training list gets its 8 nearest table names. The neighbors donor is base
+  Gemma, thinking off: the prompt lists the 8 neighbors with their typical sizes and then asks the direct size
+  question. The prompt is written once, before any score, and is not tuned. A reference row with no model: the
+  per rank median of the 8 neighbors' sizes.
+- **Five donor rule. One try.** The five donor vote is the median of every finished donor among the current four
+  and the neighbors donor, followed by the same splice, check and chain. **It replaces the donor vote only if it
+  scores 165 or more of 210 on set A (8 or more above 157) and 213 or more on the pooled 257 dev tasks.** Every
+  subset is scored for information only. If the rule passes, the vote goes behind a flag that is off by default,
+  the eval command runs once on dev, and the manifest is not touched. The table, the embeddings and the embedding
+  model must work in the judges' rerun: public files only, no tokens, nothing installed.
+- **Second model trial, third attempt approved:** the one variable fix, then the same plan. Stop after one more
+  failed GPU attempt or 8 dollars.
+- Caps for this block: Modal 20 dollars, OpenAI 60 dollars, xAI 60 dollars. Hugging Face 0. Firecrawl none.

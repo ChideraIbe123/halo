@@ -902,3 +902,112 @@ Open points for the participant:
 Money, night block: Modal about 10.10 dollars (dev donor vote, set A, set A seed 1: 7.20; clean rerun 3.27; the
 rest container starts and the two failed trial jobs), balance about 190.26. OpenAI 10.67 dollars and xAI 7.34 by
 token count (frontier rows on set A). Hugging Face 0.
+
+## 2026-12-05. Donors one by one, from saved answers (`scenespec/results/donor_report_v0.json`)
+
+No GPU, no paid call. Dev is the eval command's own run (`m_dev_dv.json`), set A the saved-answer job
+(`m_a_s0.json`). Reproduction check: dev 194 alone and 213 with the vote, set A 147 and 157. Information only.
+
+**Object size in range, each donor alone**
+
+| Donor | dev unseen (157): finished | in range | set A (210): finished | in range |
+|---|---|---|---|---|
+| adapter at 1.0 | 154 | 116 | 210 | 150 |
+| adapter at 0.5 | 155 | 130 | 210 | 148 |
+| few-shot | 156 | 133 | 210 | 145 |
+| direct question | 156 | 116 | 210 | 153 |
+| thinking question | 154 | 134 | 207 | 162 |
+| median of the four | 157 | 141 | 210 | 161 |
+
+| | dev (157) | set A (210) |
+|---|---|---|
+| At least one of the five donors in range | 154 | 201 |
+| At least one of the four voting donors in range | 151 | 197 |
+| Voting donors in range: 0 / 1 / 2 / 3 / 4 | 6 / 5 / 18 / 40 / 88 | 13 / 24 / 28 / 52 / 93 |
+
+**Direction of size errors.** Out = answers out of range. s/b = too small / too big. Ratio = median distance past
+the nearest range end.
+
+| Donor | Set | Out | Some extent small | Some extent big | Smallest s/b | Middle s/b | Largest s/b | Ratio small | Ratio big |
+|---|---|---|---|---|---|---|---|---|---|
+| adapter 1.0 | dev | 38 | 18 | 21 | 2/7 | 5/15 | 16/6 | 1.11 | 1.27 |
+| adapter 0.5 | dev | 25 | 9 | 17 | 0/0 | 1/10 | 8/7 | 1.50 | 1.17 |
+| few-shot | dev | 23 | 11 | 13 | 1/7 | 4/1 | 7/6 | 1.65 | 1.12 |
+| direct | dev | 40 | 26 | 17 | 13/9 | 15/5 | 7/8 | 1.30 | 1.11 |
+| thinking | dev | 20 | 11 | 11 | 5/9 | 4/10 | 6/2 | 1.30 | 1.11 |
+| median of four | dev | 16 | 8 | 10 | 1/4 | 2/1 | 5/6 | 1.54 | 1.15 |
+| adapter 1.0 | set A | 60 | 11 | 49 | 4/30 | 4/25 | 8/24 | 1.14 | 1.20 |
+| adapter 0.5 | set A | 62 | 16 | 46 | 8/31 | 9/18 | 8/25 | 1.33 | 1.25 |
+| few-shot | set A | 65 | 13 | 55 | 2/43 | 3/21 | 8/15 | 1.20 | 1.25 |
+| direct | set A | 57 | 36 | 24 | 9/18 | 21/3 | 21/6 | 1.33 | 1.33 |
+| thinking | set A | 45 | 36 | 9 | 21/9 | 9/0 | 15/3 | 1.20 | 1.25 |
+| median of four | set A | 49 | 16 | 34 | 7/24 | 6/8 | 9/12 | 1.18 | 1.15 |
+
+By the real size of the object (midpoint of the reference range of the longest side). Each cell: out of range /
+tasks, then too small / too big.
+
+| Donor | Set | Under 5 cm | 5 to 10 | 10 to 20 | Over 20 |
+|---|---|---|---|---|---|
+| adapter 1.0 | dev | 0/10 | 16/57, 11/6 | 16/83, 7/9 | 6/7, 0/6 |
+| adapter 0.5 | dev | 0/10 | 9/57, 3/7 | 16/83, 6/10 | 0/7 |
+| few-shot | dev | 3/10, 3/0 | 10/57, 1/10 | 10/83, 7/3 | 0/7 |
+| direct | dev | 2/10, 2/0 | 21/57, 12/10 | 17/83, 12/7 | 0/7 |
+| thinking | dev | 1/10, 1/0 | 7/57, 3/5 | 12/83, 7/6 | 0/7 |
+| median of four | dev | 1/10, 1/0 | 10/57, 2/9 | 5/83, 5/1 | 0/7 |
+| adapter 1.0 | set A | 22/60, 0/22 | 28/81, 7/21 | 6/54, 0/6 | 4/15, 4/0 |
+| adapter 0.5 | set A | 21/60, 3/18 | 21/81, 6/15 | 14/54, 1/13 | 6/15, 6/0 |
+| few-shot | set A | 19/60, 0/19 | 21/81, 3/18 | 19/54, 4/16 | 6/15, 6/2 |
+| direct | set A | 12/60, 3/9 | 21/81, 18/3 | 21/54, 12/12 | 3/15, 3/0 |
+| thinking | set A | 9/60, 6/3 | 18/81, 15/3 | 15/54, 12/3 | 3/15, 3/0 |
+| median of four | set A | 12/60, 0/12 | 17/81, 4/13 | 14/54, 6/9 | 6/15, 6/0 |
+
+**The vote over every subset of the four donors.** Passed: stages 1 to 3, same splice, check and chain. Size: the
+voted size in range. Minutes: one test-size run (300 tasks, 169 unseen names); a range runs from the set A thinking
+rate (3.76 s a task) to the dev thinking rate (8.0 s a task).
+
+| Voters | dev passed /257 | dev size /157 | set A passed /210 | set A size /210 | Minutes |
+|---|---|---|---|---|---|
+| adapter alone (no vote) | 194 | | 147 | | |
+| few-shot | 206 | 133 | 142 | 145 | 16.2 |
+| 0.5 (the self-splice) | 203 | 130 | 147 | 148 | 11.0 |
+| direct | 199 | 116 | 150 | 153 | 11.1 |
+| thinking | 215 | 134 | 161 | 162 | 21.6 to 33.5 |
+| few-shot + 0.5 | 199 | 128 | 138 | 140 | 16.2 |
+| few-shot + direct | 201 | 130 | 144 | 148 | 16.3 |
+| few-shot + thinking | 208 | 133 | 150 | 157 | 26.8 to 38.7 |
+| 0.5 + direct | 192 | 118 | 138 | 141 | 11.1 |
+| 0.5 + thinking | 207 | 133 | 145 | 147 | 21.6 to 33.5 |
+| direct + thinking | 209 | 135 | 144 | 147 | 21.7 to 33.6 |
+| few-shot + 0.5 + direct | 214 | 145 | 156 | 158 | 16.3 |
+| few-shot + 0.5 + thinking | 216 | 145 | 162 | 165 | 26.8 to 38.7 |
+| few-shot + direct + thinking | 211 | 138 | 165 | 169 | 26.9 to 38.9 |
+| 0.5 + direct + thinking | 209 | 137 | 169 | 174 | 21.7 to 33.6 |
+| all four (official) | 213 | 141 | 157 | 161 | 26.9 to 38.9 |
+
+**Thinking only when the fast donors disagree** (fixed in DECISIONS.md before it was computed)
+
+| | dev | set A |
+|---|---|---|
+| Tasks where thinking is needed | 42 of 157 | 95 of 210 |
+| Thinking finished where needed | 39 | 92 |
+| Passed | 213 of 257 | 154 of 210 |
+| Voted size in range | 144 | 158 |
+| Minutes, one test-size run | 22.0 to 28.9 | |
+
+**Time split of one test-size run of the judged command** (scaled from the dev run)
+
+| Step | Seconds |
+|---|---|
+| Load | 39 |
+| Adapter answers (300 tasks) | 351 |
+| 0.5 pass (169 tasks) | 186 |
+| Few-shot | 313 |
+| Direct question | 8 |
+| Thinking question | 1,352 |
+| Scoring and checks | 70 |
+| MuJoCo bootstrap and start | 12 |
+| Total | 2,331 (38.9 minutes) |
+
+The thinking step ran at 8.0 s a task on dev (251 s per batch of 32) and at 3.76 s a task on set A (113 s per
+batch); with the set A rate the total is 26.9 minutes. Inside 25 minutes: every subset without the thinking donor
+(11.0 to 16.3 minutes). Not safely inside: every subset with it.

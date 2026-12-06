@@ -38,7 +38,7 @@ def main():
     texts = lambda answers, key="greedy": {t["id"]: (answers.get(t["id"]) or {}).get(key) or "" for t in tasks}      # noqa: E731
     final = lambda chosen: {k: v["greedy"] for k, v in chosen.items()}      # noqa: E731
     splice, splice_steps = self_spliced_answers(tasks, main_answers, names, sim)
-    vote, vote_steps = donor_voted_answers(tasks, main_answers, names, sim)
+    vote, vote_steps = donor_voted_answers(tasks, main_answers, names, sim, think=True)
     versions = {"Gemma 4 26B, plain prompt": texts(outputs(args.base)), "Gemma 4 26B, few-shot v0": texts(main_answers, "fewshot"), "v11 seed 0 alone": texts(main_answers),
                 "v11 seed 0, self-splice": final(splice), "v11 seed 0, donor vote": final(vote)}
     steps = {"v11 seed 0, self-splice": splice_steps, "v11 seed 0, donor vote": vote_steps}
@@ -46,7 +46,7 @@ def main():
         one = outputs(args.seed1)
         with_donors = {k: dict(v, **{d: main_answers[k].get(d) for d in ("fewshot", "size_direct", "size_think") if d in main_answers[k]}) for k, v in one.items()}
         s1, steps["v11 seed 1, self-splice (report only)"] = self_spliced_answers(tasks, one, names, sim)
-        v1, steps["v11 seed 1, donor vote (report only)"] = donor_voted_answers(tasks, with_donors, names, sim)
+        v1, steps["v11 seed 1, donor vote (report only)"] = donor_voted_answers(tasks, with_donors, names, sim, think=True)
         versions.update({"v11 seed 1 alone (report only)": texts(one), "v11 seed 1, self-splice (report only)": final(s1), "v11 seed 1, donor vote (report only)": final(v1)})
     for item in args.frontier:
         label, _, path = item.partition("=")

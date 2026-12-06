@@ -125,7 +125,7 @@ def one_sentence(text):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--n", type=int, default=1000)
+    ap.add_argument("--n", type=int, default=300)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", required=True, help="task file to write (JSONL)")
     ap.add_argument("--sizes_out", help="size ranges of the written tasks; the eval finds the same ranges by itself when this is left out")

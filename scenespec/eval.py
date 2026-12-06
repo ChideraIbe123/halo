@@ -48,7 +48,7 @@ DONOR_DIRECT_TOKENS, DONOR_BATCH = 64, 32          # the donor vote's size quest
 AUX_FOLDER = "aux"          # the second adapter of the size vote sits in this subfolder of the main adapter
 
 
-def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False, vote=None, self_splice=None, donor_vote=None):
+def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tokens, two_pass=False, vote=None, self_splice=None, donor_vote=None, tuned_vote=None):
     """({task id: {"greedy": text}}, seconds per phase): one greedy answer per task from the model on this machine's
     GPU. With `two_pass`, the base model (adapter switched off) first says how big each task's object is, and the
     answer is then written from the prompt with that hint; each entry also carries its "hint". With `vote` (and an
@@ -132,8 +132,14 @@ def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tok
         lap("self_splice_donor")
         for task, donor in zip(todo, donors):
             out[task["id"]]["donor"] = donor
+    if tuned_vote and adapter:
+        # the adapter's own answer to the direct size question, at full strength
+        todo = [task for task in tasks if task["object_name"] not in tuned_vote["names"]]
+        for task, text in zip(todo, answer(one_turn([build_size_question(task["contract"]["object"]) for task in todo]), DONOR_DIRECT_TOKENS, DONOR_BATCH)):
+            out[task["id"]]["size_tuned"] = text
+        lap("tuned_vote_direct")
     if donor_vote and adapter:
-        # three more donors from the base model: the few-shot prompt, and the size question with thinking off and on
+        # donors from the base model: the few-shot prompt and the direct size question; with `think`, the size question with thinking on as well
         todo = [task for task in tasks if task["object_name"] not in donor_vote["names"]]
         questions = one_turn([build_size_question(task["contract"]["object"]) for task in todo])
         with model.disable_adapter():
@@ -166,9 +172,11 @@ def strip_code_fence(text):
     return "\n".join(lines[1:-1]).strip() if fenced else text
 
 
-def donor_voted_answers(tasks, answers, names, sim, think=True):
+def donor_voted_answers(tasks, answers, names, sim, think=False, tuned=False):
     """({task id: {"greedy": text}}, steps): the donor vote over saved or fresh answers. A task with a training name,
-    or without the donors' answers, keeps its plain answer. Without `think` the thinking answer does not vote."""
+    or without the donors' answers, keeps its plain answer. The voters are the few-shot answer, the adapter at
+    reduced strength and the direct size question; with `think`, the thinking answer votes too. With `tuned` the
+    voters are the adapter's own sizes instead: full strength, reduced strength and its direct size answer."""
     def scene_size(text):
         try:
             return sorted(parse_spec(text or "").object.size_m)
@@ -179,9 +187,12 @@ def donor_voted_answers(tasks, answers, names, sim, think=True):
     for task in tasks:
         entry, step = answers[task["id"]], "training name: plain answer"
         text = entry["greedy"]
-        if task["object_name"] not in names and "donor" in entry and "size_direct" in entry:
+        if task["object_name"] not in names and "donor" in entry and ("size_tuned" if tuned else "size_direct") in entry:
             contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
-            sizes = [scene_size(entry.get("fewshot")), scene_size(entry["donor"]), read_size_line(entry["size_direct"]), read_size_line(entry["size_think"]) if think else None]
+            if tuned:
+                sizes = [scene_size(entry["greedy"]), scene_size(entry["donor"]), read_size_line(entry["size_tuned"])]
+            else:
+                sizes = [scene_size(entry.get("fewshot")), scene_size(entry["donor"]), read_size_line(entry["size_direct"]), read_size_line(entry.get("size_think")) if think else None]
             text, k = choose_donor_vote(entry["greedy"], entry["donor"], sizes, contract, sim)
             step = ("neither passed the reference-free check: plain answer", "voted size in the full-strength scene", "reduced-strength answer as written")[k]
         out[task["id"]] = dict(greedy=text)
@@ -239,9 +250,11 @@ def main():
     ap.add_argument("--two_pass", action="store_true", help="first ask the base model how big the object is, then answer with that hint in the prompt (for a model trained that way)")
     ap.add_argument("--self_splice", action="store_true", help="after the plain score, also score the self-splice (scenespec/vote.py): the adapter's own object size at reduced strength in its full-strength scene; without --adapter it does nothing and the plain score stands")
     ap.add_argument("--self_splice_strength", type=float, default=0.5)
-    ap.add_argument("--donor_vote", action="store_true", help="off by default. After the plain score and the self-splice, also score the donor vote: the object size is the median over the few-shot answer, the adapter at reduced strength, and the base model's answers to a direct size question with thinking off and on; without --adapter it does nothing")
+    ap.add_argument("--donor_vote", action="store_true", help="off by default. After the plain score and the self-splice, also score the donor vote, the judged entry: for object names outside the training list the object size is the median over three fast donors: the base model's few-shot answer, the adapter at reduced strength, and the base model's answer to a direct size question; without --adapter it does nothing")
+    ap.add_argument("--fast_donors", action="store_true", help="the same as --donor_vote (its earlier name)")
+    ap.add_argument("--think_donor", action="store_true", help="off by default and not the judged entry: the donor vote with a fourth donor, the base model's answer to the size question with thinking on; about three times the run time")
     ap.add_argument("--donor_vote_think_tokens", type=int, default=4096)
-    ap.add_argument("--fast_donors", action="store_true", help="off by default; a cheaper setting, not the judged entry. As --donor_vote without the thinking answers: the median over the few-shot answer, the adapter at reduced strength and the direct size question")
+    ap.add_argument("--tuned_vote", action="store_true", help="off by default, an experiment: the vote over the adapter's own sizes (full strength, reduced strength, its answer to the direct size question); printed before the donor vote")
     ap.add_argument("--vote", action="store_true", help="after the plain score, also score the size vote (scenespec/vote.py): an extra system result; needs --adapter")
     ap.add_argument("--vote_adapter", default="", help=f"the vote's second adapter, a local folder; default: the '{AUX_FOLDER}' subfolder of --adapter")
     ap.add_argument("--vote_fewshot", default=str(DATA / "fewshot_v0.jsonl"))
@@ -250,9 +263,7 @@ def main():
     ap.add_argument("--strip_code_fence", action="store_true", help="off by default and not used for Gemma: remove one Markdown code fence around each answer before the JSON stage (for a model that wraps its JSON in one)")
     ap.add_argument("--frozen_test_ok", action="store_true")
     args = ap.parse_args()
-    if args.fast_donors and args.donor_vote:
-        sys.exit("--fast_donors and --donor_vote are two settings of one method: give one of them")
-    vote_name, args.donor_vote = ("donor vote, three fast donors" if args.fast_donors else "donor vote"), args.donor_vote or args.fast_donors
+    vote_name, args.donor_vote = ("donor vote with the thinking donor" if args.think_donor else "donor vote"), args.donor_vote or args.fast_donors or args.think_donor
     warnings.filterwarnings("ignore")          # MuJoCo warns once per compiled scene about the gripper attachment
     data = Path(args.data).read_bytes()
     if hashlib.sha256(data).hexdigest().startswith(FROZEN_TEST_SHA256_PREFIX) and not args.frozen_test_ok:
@@ -293,10 +304,10 @@ def main():
     else:
         vote = dict(adapter=args.vote_adapter, names=names, fewshot_batch_size=args.vote_fewshot_batch_size,
                     examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.vote else None
-        splice = dict(strength=args.self_splice_strength, names=names) if args.self_splice or args.donor_vote else None
-        donors = dict(names=names, think=not args.fast_donors, think_tokens=args.donor_vote_think_tokens, fewshot_batch_size=args.vote_fewshot_batch_size,
+        splice = dict(strength=args.self_splice_strength, names=names) if args.self_splice or args.donor_vote or args.tuned_vote else None
+        donors = dict(names=names, think=args.think_donor, think_tokens=args.donor_vote_think_tokens, fewshot_batch_size=args.vote_fewshot_batch_size,
                       examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.donor_vote else None
-        answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote, splice, donors)
+        answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote, splice, donors, dict(names=names) if args.tuned_vote else None)
     if args.strip_code_fence:
         answers = {key: {k: strip_code_fence(v) if k in ("greedy", "donor", "fewshot", "aux") else v for k, v in entry.items()} for key, entry in answers.items()}
     saved = {}
@@ -322,9 +333,12 @@ def main():
         spliced, steps = self_spliced_answers(tasks, answers, names, sim)
         seconds["self_splice_check"] = round(time.time() - clock, 1)
         score_and_print(spliced, "self-splice", dict(self_splice_steps=steps, self_splice_outputs=spliced) if args.out else dict(self_splice_steps=steps))
+    if args.tuned_vote and (args.adapter or args.answers):
+        voted, steps = donor_voted_answers(tasks, answers, names, sim, tuned=True)
+        score_and_print(voted, "tuned vote, experiment", dict(tuned_vote_steps=steps, tuned_vote_outputs=voted) if args.out else dict(tuned_vote_steps=steps))
     if args.donor_vote and (args.adapter or args.answers):
         clock = time.time()
-        voted, steps = donor_voted_answers(tasks, answers, names, sim, think=not args.fast_donors)
+        voted, steps = donor_voted_answers(tasks, answers, names, sim, think=args.think_donor)
         seconds["donor_vote_check"] = round(time.time() - clock, 1)
         saved_donor = dict(donor_vote_steps=steps, donor_vote_outputs=voted)
         score_and_print(voted, vote_name, saved_donor if args.out else dict(donor_vote_steps=steps))
@@ -336,7 +350,7 @@ def main():
     elif args.vote:
         print(json.dumps(dict(system="size vote, extra system result", skipped="the vote wraps an adapter; none was given")), flush=True)
     if args.out:
-        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), self_splice=saved.get("self-splice"), donor_vote=saved.get(vote_name), seconds=seconds), indent=1) + "\n")
+        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), self_splice=saved.get("self-splice"), donor_vote=saved.get(vote_name), tuned_vote=saved.get("tuned vote, experiment"), seconds=seconds), indent=1) + "\n")
 
 
 if __name__ == "__main__":

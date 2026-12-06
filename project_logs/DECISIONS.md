@@ -1496,3 +1496,58 @@ Block of December 6 (final version). Logged before any score of this block exist
 - 2026-12-06, money for the block. Modal: 44.33 dollars by the billing summary (43.86 to 88.19; cap 90), balance
   about 141.81. OpenAI 70.06 by the ledger (cap 90). xAI 49.06 (cap 60). Nebius 23.52 by the ledger, at most about
   1 more not in the ledger (cap 25). Hugging Face 0. Firecrawl 0.
+
+## 2026-12-06, night
+
+Block of December 6, night (reply to the report at d38512aa). Logged before any score of this block exists.
+
+- **Deadline: December 13, 11:59 PM Pacific**, confirmed by the participant today on the guide page How to submit
+  and in the FAQ. The December 10 line at the top of the manifest is old template text; the template comments
+  stay as they are.
+- **The official entry changes to the three fast donors:** few-shot, the adapter at strength 0.5 and the direct
+  question. Reason: on 1,000 generated items with 500 unseen names the four donor vote took 137 minutes, over the
+  2 hour limit, and the judges choose how many fresh items they make. The fast donors score the same on all three
+  sets (dev 214 against 213, set A 156 against 157, generated 654 against 653) in under a third of the time. The
+  thinking donor stays behind its own flag, off by default.
+- **Hand check of the 60 table names (the participant):** sizes are plausible for about 55. Barrel lid is clearly
+  wrong. Food jar, keytop, take-up and patchcord are unclear. About 8 names are too big to pick up with one hand
+  (javelin, skateboard and others); the supported test already removes those. The table is good enough to
+  generate items from and to train on.
+- **Card drafts:** read by the participant; they stand as drafts. The licenses marked "to check" must be confirmed
+  before anything is published.
+- **Ministral is not an entry yet.** Both seeds lost general ability (GSM8K 4 points under base on seed 0, about
+  15 on seed 1). One retry, lowest priority: one change only, three times as many replay rows from the same
+  public sources, answered by base Ministral; two seeds; the four general checks; dev and set A with the three
+  donor vote. **Rule: it is ready for an entry only if, on both seeds, tool use is within 1 point of base or
+  better and no other check is more than 2 points below base, and the mean dev score with the vote is 170 or
+  more.** Stop at 12 dollars on Modal. No branch and no manifest.
+- **Fast donors official:** the eval command prints adapter alone, self-splice, vote; the last line is the judged
+  score. Dev through the eval command on Modal; set A and the 1,000 generated items from saved answers, labeled
+  as such. Manifest, SUBMISSION.md, notes, limitations and both card drafts updated; `final_review` stays false.
+  Clean branch rebuilt, one clean rerun on dev. The generator's default `--n` becomes 300.
+- **Size skill experiment, v12. It replaces the official adapter only by the rule below.**
+  - **Name split, before any row is built.** Held-out part: every table name the generator's default unseen
+    bucket can draw, every table name that shares a head word or synset with one of them, and a random 15 percent
+    of all other table names, seed 20261206. Held-out names never appear in any training row. From now on the
+    generator's unseen bucket draws only held-out names. Training part: all other table names.
+  - **New rows, added to the v11 rows.** Size rows: one per training-part name; the prompt is the direct size
+    question exactly as the donor asks it, the answer is the table's typical size in the format the donor parser
+    reads. Scene rows for training-part names that pass the supported test, built on CPU with no model: a real
+    training row with the new name swapped in and an object size inside its table range, kept only if the full
+    checker passes it against the table range; only sentence templates that already exist in training; at most 2
+    rows per name and 6,000 in total. More replay rows, made as for v11, so replay stays at 10 percent or more.
+  - Two seeds with the v11 settings.
+  - **Candidates, fixed before any score.** A: the v12 adapter alone. B: the v12 adapter with an all tuned vote:
+    for names not among its scene row names, the object size is the per rank median of its own full strength
+    size, its strength 0.5 size and its own answer to the direct size question, followed by the same splice,
+    check and chain. For information only: v12 with the current fast donors.
+  - **Rule. One try.** A candidate passes when, on the mean of the two seeds, all of these hold: generated unseen
+    bucket 255 or more of 500, generated seen bucket 430 or more of 500, set A 164 or more of 210, dev 212 or
+    more of 257. If both pass, A is taken because it is simpler. Then the four general checks must pass on both
+    seeds: tool use within 1 point of base or better, and no other check more than 2 points below base.
+  - Dev, set A and the 1,000 generated items are scored through the eval command's own path on Modal. Whatever
+    the outcome, the manifest is not touched; the participant decides.
+- **Live demo, private:** a Modal web endpoint with a neutral app name (one task sentence in; spec, check results,
+  picture, clip when stage 4 passes, MuJoCo file out; scales to zero, one container at most), a small page for a
+  private Hugging Face Space, and real next to sim for about 10 DROID tasks if it is cheap. Stop at 15 dollars.
+- Caps for this block: Modal 65 dollars, OpenAI 5 dollars. xAI, Nebius and Hugging Face 0.

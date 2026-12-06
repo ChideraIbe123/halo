@@ -1,0 +1,87 @@
+{
+ "note": "The 1,000 generated items, seed 20261206 (scenespec/make_items.py), scored once through the eval command on Modal from a fresh clone of the clean branch. Checker stages 1 to 3. Size ranges: reviewed files for the seen bucket, size_table_v1 (two model labs, not hand reviewed) for the unseen bucket.",
+ "items": {
+  "n": 1000,
+  "seed": 20261206,
+  "sha256_prefix": "677e97a0948e04e6",
+  "unseen": 500,
+  "seen": 500,
+  "distinct_unseen_names": 229,
+  "distinct_seen_names": 146,
+  "unseen_names_available": 229,
+  "unseen_names_available_any_list": 3679,
+  "seen_names_available": 146
+ },
+ "passed": {
+  "base Gemma (m_gen_base)": {
+   "all": 168,
+   "seen": 120,
+   "unseen": 48,
+   "seconds": 813.0
+  },
+  "adapter alone (m_gen_ours, first line)": {
+   "all": 634,
+   "seen": 439,
+   "unseen": 195
+  },
+  "self-splice (second line)": {
+   "all": 647,
+   "seen": 439,
+   "unseen": 208
+  },
+  "donor vote, the official entry (last line)": {
+   "all": 653,
+   "seen": 439,
+   "unseen": 214,
+   "seconds": 8235.2
+  },
+  "three fast donors, --fast_donors, from the same saved answers on the Mac (information)": {
+   "all": 654,
+   "seen": 439,
+   "unseen": 215,
+   "seconds_estimate": 2401
+  }
+ },
+ "seconds_ours": {
+  "load": 41.3,
+  "answers": 891.3,
+  "self_splice_donor": 458.5,
+  "donor_vote_fewshot": 807.2,
+  "donor_vote_direct": 21.7,
+  "donor_vote_think": 5834.0,
+  "scoring and checks": 177.0,
+  "total": 8235.2
+ },
+ "donor_vote_steps": {
+  "voted size in the full-strength scene": 378,
+  "neither passed the reference-free check: plain answer": 63,
+  "reduced-strength answer as written": 59,
+  "training name: plain answer": 500
+ },
+ "rehearsal": {
+  "job": "m_re",
+  "clean_branch": "621b63f7",
+  "launcher": "python scripts/training/sft.py (no whitehalo in the stock image)",
+  "training_seconds": 1453.3,
+  "dev_257": {
+   "retrained": {
+    "alone": 195,
+    "self_splice": 203,
+    "donor_vote": 212
+   },
+   "submitted": {
+    "alone": 194,
+    "self_splice": 203,
+    "donor_vote": 213
+   }
+  },
+  "answers_identical": {
+   "full_strength": "85 of 257",
+   "strength_half": "35 of 157",
+   "fewshot": "157 of 157",
+   "direct": "157 of 157",
+   "thinking": "157 of 157"
+  },
+  "plain_pass_fail_changes": 17
+ }
+}

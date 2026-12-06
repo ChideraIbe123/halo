@@ -1161,3 +1161,38 @@ one commit on `base_commit`, 506 files added or changed over it. Keys and tokens
 Email addresses: 4, all placeholders inside public replay prompts (`replay_prompts_v11.jsonl`: boss@company.com,
 john_doe@gmail.com, john.doe@gmail.com, johndoe@example.com). The work branch itself tracks five files over 10 MB
 (`sft_v3u`, `sft_v5`, `sft_v6a`, `sft_v6b`, `sft_v7`); the clean branch leaves them out (`scenespec/tools/build_clean_branch.py`).
+
+## 2026-12-06. Retrain rehearsal and the 1,000 generated items (Modal, scored once)
+
+| Dev, 257 tasks, from the eval command | Alone | Self-splice | Donor vote |
+|---|---|---|---|
+| Submitted adapter (v11 seed 0) | 194 | 203 | 213 |
+| Retrained from the clean branch, seed 0 (`m_re`, training 1,453 s) | 195 | 203 | 212 |
+
+Answers identical to the submitted adapter's: full strength 85 of 257, strength 0.5 35 of 157, few-shot 157 of
+157, direct 157 of 157, thinking 157 of 157.
+
+Generator: `python -m scenespec.make_items --n 1000 --seed 20261206 --out items.jsonl --sizes_out items_sizes.json`,
+then `python -m scenespec.eval --data items.jsonl --sizes items_sizes.json --seed 0 --bootstrap_mujoco [--adapter ...]`.
+Names a bucket can draw from: unseen 229 (3,679 with `--any_list`), seen 146.
+
+| Why a common-list name is not in the unseen pool (738 names) | Names |
+|---|---|
+| In the pool | 229 |
+| Too wide for the gripper by its range | 324 |
+| Head noun is a training name | 64 |
+| Parser: deformable object | 49 |
+| Thinner than the spec minimum | 40 |
+| Parser: plural object | 25 |
+| Parser: other; excluded by review | 7 |
+
+| 1,000 generated items, seed 20261206, passed | All /1,000 | Seen /500 | Unseen /500 | Seconds |
+|---|---|---|---|---|
+| Base Gemma | 168 | 120 | 48 | 813 |
+| Adapter alone | 634 | 439 | 195 | |
+| Self-splice | 647 | 439 | 208 | |
+| Donor vote (official entry) | 653 | 439 | 214 | 8,235 |
+| Three fast donors (`--fast_donors`, same saved answers, information) | 654 | 439 | 215 | about 2,401 |
+
+Time of the donor vote run: load 41, adapter answers 891, strength 0.5 pass 459, few-shot 807, direct 22,
+thinking 5,834 (11.7 s per unseen task), scoring and checks 177.

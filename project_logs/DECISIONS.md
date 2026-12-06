@@ -1433,3 +1433,39 @@ Block of December 6 (final version). Logged before any score of this block exist
 - Caps for this block: Modal 90 dollars, OpenAI 90 dollars, xAI 60 dollars, Nebius 25 dollars of credit. Hugging
   Face 0. OpenRouter is not used.
 - The session log now holds a seventh secret, the Nebius key pasted on 2026-12-06; it is in `.env` only.
+- 2026-12-06, fixed before any generated item was scored (Claude's readings and choices for the generator):
+  - **Object name of a generated item** is the table phrase itself. The unseen bucket leaves out a phrase whose
+    head noun is a training name (64 common-list names), so "not in the training list" holds for the phrase and
+    for its head.
+  - **Common object lists:** each table name now carries `lists` (LVIS, THINGS, Open Images, Objects365, DROID
+    task labels), added by `build_size_table.py table`; nothing else in the table changed. 884 of 7,775 names
+    are in a list (738 not training names, 146 training names).
+  - **Range of a table name in the scorer:** per sorted extent, the lower low end and the higher high end of the
+    two labs' ranges, as for sets A and B before the hand review. A training name uses its reviewed range
+    (`sizes_v3_names_reviewed.json` holds all 146).
+  - **Targets:** 13 containers and 7 surfaces of the reviewed target file, fixed in `make_items.py`; an item is
+    made only when some object inside its range fits the target (`can_hold`, the rule of the held-out sets).
+  - **Grammar:** 9 placing verbs, 5 picking verbs, 4 relation words for "in" and 3 for "on", an optional colour
+    on the object (share 0.25) and an optional colour, material or size word on the target (share 0.5). A
+    sentence is rejected when it equals a training sentence with the object phrase masked
+    (`scenespec/data/train_templates_v11.json`, 885 masked training sentences).
+  - **Lookup in the eval:** `--sizes` first, then `sizes_v3_reviewed.json`, `sizes_v3_names_reviewed.json`, then
+    the size table. Checked on dev, dev2, test, fresh, set A and set B with their own files: no task changes
+    between supported and unsupported (supported test only, no scoring).
+  - **Fast donors:** `--fast_donors`, off by default, not usable together with `--donor_vote`.
+  - **Training command:** runs Halo's SFT script directly when whitehalo is not installed, with the same keys.
+- 2026-12-06, outcome. **Retrain rehearsal** (job `m_re`, fresh clone of the clean branch at 621b63f7, stock Halo
+  image, no whitehalo): the training command with seed 0 took 1,453 s; the eval on dev with the new local adapter
+  gives alone 195, self-splice 203, donor vote 212 of 257, next to 194, 203 and 213 for the submitted adapter.
+  The answers are not identical: 85 of 257 full-strength answers and 35 of 157 strength 0.5 answers are the same
+  text; the three base-model donors are identical (157 of 157 each). 17 tasks change between pass and fail for
+  the adapter alone.
+- 2026-12-06, outcome. **The 1,000 generated items, scored once** (seed 20261206, 500 unseen and 500 seen, 229
+  and 146 distinct names; `scenespec/results/generated_1000_v0.json`): base Gemma 168 (seen 120, unseen 48);
+  adapter alone 634 (439, 195); self-splice 647 (439, 208); donor vote 653 (439, 214). The run with the donor
+  vote took 8,235 s (137 minutes), 5,834 s of it the thinking answers for 500 unseen tasks: **over the 2-hour
+  limit at this item count and unseen share.** From the same saved answers, `--fast_donors` gives 654 (439, 215)
+  in an estimated 2,401 s (information; the entry is not changed).
+- 2026-12-06, outcome. Scan of the clean branch: no key or token, no file over 10 MB, 4 placeholder email
+  addresses inside public replay prompts. Known limit logged: the table ranges are agreed by two model labs and
+  are not hand reviewed; the participant hand checks the 60 name sample.

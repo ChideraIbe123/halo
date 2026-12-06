@@ -404,3 +404,18 @@ Billing summary before the block: 39.71 dollars of ephemeral apps (balance about
 | `m_near` | `gpu-job`, H200 | neighbors donor on the 157 dev unseen-name tasks and the 210 set A tasks; import check for vllm | 0.60 | 120.5 | return code 0; no vllm, no sglang in the image |
 
 Billing summary after: 44.09 dollars. This block: 4.38 dollars against a cap of 20. Balance about 185.91.
+
+### 2026-12-06: retrain rehearsal; base Gemma and ours on the 1,000 generated items (app `gpu-job`, one H200 each)
+
+Billing summary before the block: 43.86 dollars of ephemeral apps (the December 5 reading was 44.09; the summary
+is read as it stands today). Balance about 186.14. Cap for the block: 90. Every job from a fresh clone of the
+clean branch `submission-rehearsal`.
+
+| Job | What | Estimate | Seconds | Result |
+|---|---|---|---|---|
+| `m_re`, first launch | the training command as in the manifest, then the eval on dev | 5.80 | 33.5 | return code 1 before training: Halo refuses an output folder that is not empty, and the script had put its config and scratch folder inside it. Fixed (fad1bbb2), clean branch rebuilt (621b63f7) |
+| `m_re` | the same | 5.80 | about 3,640 | training 1,453.3 s through `python scripts/training/sft.py` (the stock image has no whitehalo); dev 257: alone 195, self-splice 203, donor vote 212 (eval 2,138 s) |
+| `m_gen_base` | `make_items --n 1000 --seed 20261206`, then the eval with no adapter | 1.80 | 824.3 | 168 of 1,000 (seen 120, unseen 48) |
+| `m_gen_ours` | the same items, the eval with `--adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote` | 8.60 to 11.90 | about 8,290 | alone 634, self-splice 647, donor vote 653 of 1,000; thinking answers 5,834 s of 8,235 s |
+
+Billing summary after: 62.74 dollars. These jobs: 18.88 dollars (estimate 16 to 20). Balance about 167.26.

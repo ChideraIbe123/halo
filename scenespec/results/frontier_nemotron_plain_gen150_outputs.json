@@ -1,0 +1,632 @@
+{
+ "run": "frontier-nvidia/Nemotron-3-Ultra-550b-a55b",
+ "service": "nebius",
+ "url": "https://api.tokenfactory.nebius.com/v1/chat/completions",
+ "extra": null,
+ "usd_per_m_cached": 0.12,
+ "ledger_line": "leaderboard_v2_nebius",
+ "model": "nvidia/Nemotron-3-Ultra-550b-a55b",
+ "reasoning_effort": "low",
+ "prompt": "plain",
+ "fewshot": "",
+ "max_tokens": 8000,
+ "sampling": "model defaults",
+ "tasks": 150,
+ "answered": 150,
+ "empty_answers": 0,
+ "usd_per_m_input": 1.0,
+ "usd_per_m_output": 3.0,
+ "input_tokens": 65924,
+ "cached_input_tokens": 0,
+ "output_tokens": 262008,
+ "reasoning_tokens": 244942,
+ "dollars": 0.85,
+ "dollars_whole_cache": 15.51,
+ "estimate_before_full_run": "",
+ "seconds_this_run": 120.2,
+ "asked": 150,
+ "failed": 0,
+ "skipped_for_cap": 0,
+ "outputs": {
+  "gen_20261206_00000": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.03, 0.015], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00007": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.03], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.1, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00013": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.005], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00020": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00027": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00033": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.15, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00040": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.08, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00047": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.02, 0.005], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00053": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00060": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.06], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.09, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00067": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.15, \"xy_m\": [0.65, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00073": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.03], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.08, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00080": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.05], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.07, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00087": {
+   "greedy": "{\n  \"version\": 0,\n  \"object\": {\n    \"shape\": \"box\",\n    \"size_m\": [0.02, 0.01, 0.01],\n    \"xy_m\": [0.4, 0.0],\n    \"yaw_rad\": 0.0\n  },\n  \"target\": {\n    \"kind\": \"container\",\n    \"footprint\": \"square\",\n    \"half_m\": 0.08,\n    \"height_m\": 0.15,\n    \"xy_m\": [0.6, 0.0]\n  }\n}",
+   "sampled": []
+  },
+  "gen_20261206_00093": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.025], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.005, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00100": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.07, 0.06], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00107": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.15], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00113": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.064, 0.064, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00120": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00127": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.025], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00133": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.025, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00140": {
+   "greedy": "The user wants me to set up a tabletop scene for a robot arm simulator. The task is \"put the cover on the brown pan\". The object to move is \"cover\", target is \"brown pan\". The goal is the object ends up on top of the target.\n\nI need to output a JSON object with specific keys: version, object, target. The object is a box with shape, size_m (length, width, height), xy_m (x, y), yaw_rad. The target has kind (container or surface), footprint (square or round), half_m (half-width or radius), height_m, xy_m.\n\nRules: All lengths in meters. Real-life sizes. Object is a box that encloses it. size_m full length, width, height as it rests on table, each from 0.005 to 0.3. Gripper closes across the width, so width at most 0.075. xy_m center on table: x from 0.3 to 0.7, y from -0.3 to 0.3. yaw_rad from -1.57 to 1.57.\n\nTarget: For \"inside\", kind=\"container\", half_m inner half-width or radius (0.03 to 0.15), height_m wall height (0.005 to 0.3). Object must fit inside with 0.01 to spare on every side. For \"on top of\", kind=\"surface\": a solid block of that half-width or radius and that height.\n\nAt start, object stands on table, clear of target.\n\nThe task: \"put the cover on the brown pan\". So the cover is placed on top of the pan. That means target is a surface (since it's on top). The pan is brown, likely a cooking pan. A cover (lid) for a pan. The cover is probably a flat-ish object, maybe a lid with a handle. But the object is a box that encloses it. The cover's dimensions: typical pan lid diameter maybe 20-30 cm, height maybe 3-5 cm including handle. But the box that encloses it: length, width, height. The gripper closes across the width, so width <= 0.075 m (7.5 cm). That's a constraint: the width of the box (the dimension across which the gripper closes) must be <= 0.075. So we need to orient the cover such that its width (the smaller dimension) is <= 0.075. The cover might be roughly circular, but we model as a box. For a circular lid, the bounding box would be square: length = width = diameter. But width must be <= 0.075, so diameter <= 0.075 m = 7.5 cm. That's small for a pan lid. Typical pan lid is larger, maybe 20 cm. But we must obey the width constraint. Perhaps the cover is a small cover, like a jar lid? But the task says \"cover on the brown pan\". Could be a pan cover. However, the simulator constraints: width at most 0.075. So we must make the cover's width <= 0.075. That means the cover is small. Maybe it's a cover for a small pan, like a 15 cm diameter pan? But width is the dimension across which the gripper closes. If the cover is roughly circular, we can set length = width = diameter. But then width would be >0.075 if diameter >7.5 cm. So we need to make the cover smaller. Perhaps the cover is a rectangular shape? But typical pan lid is round. However, we can choose a small cover, like a lid for a small saucepan. Let's assume a small pan lid: diameter 0.14 m? That would be width 0.14 > 0.075. Not allowed. So we must set width <= 0.075. That means the cover's width (the dimension perpendicular to gripper) is at most 7.5 cm. Could be a cover that is not circular but rectangular, like a baking dish cover? But the task says \"cover\". Could be a lid for a pot. Maybe we can set the cover's width to 0.07 (7 cm) and length to 0.15 (15 cm) if it's rectangular? But a typical lid is roughly circular. The simulator might not care about realism as long as we give real-life sizes. But the rule: \"Give the object and the target the sizes they have in real life.\" So we need real-life sizes for a cover and a brown pan. But the width constraint is a hard limit from the simulator (gripper closes across width). So we must choose a cover that in real life has a width (the smaller dimension) <= 0.075 m. That suggests a small cover, like a jar lid (maybe 5-6 cm diameter). But it says \"brown pan\". A pan typically has a lid that matches its diameter. A small pan could be 16 cm diameter, lid maybe 16 cm. That's >0.075. So there's a conflict. Perhaps the \"width\" in the object definition is the dimension along the gripper's closing direction, and we can rotate the object so that the smaller dimension is width. For a circular lid, the bounding box is square, so both length and width equal diameter. So width = diameter. So diameter must be <= 0.075. That's a very small pan (like a toy pan). But maybe the simulator expects us to use a cover that is not the lid but something else? \"Cover\" could be a pan cover, but also could be a \"cover\" like a book cover? Unlikely.\n\nLet's read the rules carefully: \"The object is the box that encloses it. size_m is its full length, width and height as it rests on the table, each from 0.005 to 0.3. The gripper closes across the width, so the width is at most 0.075.\" This is a constraint of the simulator: the gripper can only close up to 7.5 cm. So the object's width (the dimension across which the gripper closes) must be <= 0.075. So we must design the object's bounding box such that its width <= 0.075. The object is a cover. If the cover is a typical pan lid, it's too wide. But maybe the cover is a \"pan cover\" that is not the lid but a splash guard? Or maybe it's a \"cover\" like a lid for a container that is small. The target is a \"brown pan\". A pan is a container? But the task says \"on top of\", so target is a surface. The pan is a surface (the top rim). The pan's footprint: likely round. Half_m is radius. Height_m is the height of the pan (wall height). The cover sits on top of the pan, so the target kind is \"surface\". The surface is a solid block of that half-width or radius and that height. So the pan is modeled as a solid cylinder (if round) of radius half_m and height height_m. The cover will be placed on top of that.\n\nWe need to assign real-life sizes. Let's think of a typical brown pan: maybe a cast iron skillet, 10 inch (25 cm) diameter, height 5 cm. But the cover (lid) for a 10-inch skillet is also ~25 cm diameter. That would make width 0.25 > 0.075. So not allowed. Perhaps the cover is not the lid but a \"cover\" like a piece of foil? But it says \"object to move: cover\". Could be a \"pan cover\" that is a flat disc? Still large.\n\nMaybe the simulator's width constraint is not the object's physical width but the dimension along which the gripper closes, and we can choose the orientation of the object such that the width is the smaller dimension. For a rectangular cover, we could set length=0.2, width=0.07, height=0.03. But is there a real-life cover that is rectangular and 7 cm wide? Maybe a cover for a rectangular baking dish? But the target is a brown pan, typically round.\n\nAlternatively, maybe the \"cover\" is a small lid for a small pan, like a 14 cm pan? 14 cm = 0.14 m > 0.075. Still too large.\n\nWait: The width constraint: \"The gripper closes across the width, so the width is at most 0.075.\" This might mean that the gripper's maximum opening is 0.075, so the object's width (the dimension that the gripper grabs) must be <= 0.075. But the object's size_m includes length, width, height. The width is the second dimension. We can set the object's width to be the smaller dimension. For a circular lid, if we model it as a box, length=width=diameter. So width = diameter. To satisfy width <= 0.075, diameter <= 0.075. That's a very small lid (7.5 cm). That could be a lid for a small saucepan (maybe a 14 cm pan has lid 14 cm, but 7.5 cm is tiny). There are small pans like \"egg pans\" 12 cm? Still >7.5. Maybe it's a cover for a jar? But the target is a brown pan. Could be a small pan, like a \"brown pan\" could be a small frying pan 20 cm? Not sure.\n\nPerhaps the simulator expects us to ignore the real-life size constraint for the object's width? But the rule says: \"Give the object and the target the sizes they have in real life.\" And also \"The gripper closes across the width, so the width is at most 0.075.\" These two must both hold. So we must pick a cover that in real life has a width (the dimension the gripper would grab) <= 0.075. What cover fits that? A lid for a small cup? But it's a pan. Maybe the cover is not the lid but a \"cover\" like a splatter screen? Those are often larger. Hmm.\n\nMaybe the \"cover\" is a \"pan cover\" that is a flat piece of metal that covers the pan, but we can grab it by its handle? The width might be the thickness of the handle? The object is the box that encloses it. If the cover has a handle, the bounding box might include the handle. The width could be the width of the handle? But the box encloses the entire object. The width is the full extent in that dimension. If the cover is a round lid with a handle sticking out, the bounding box would be larger in one dimension. But we can orient the object so that the width (gripper direction) is the smaller dimension. For a round lid with a handle, the bounding box might be length = diameter + handle extension, width = diameter. So width still = diameter. So diameter must be <= 0.075.\n\nMaybe the \"brown pan\" is a small pan, like a \"brown pan\" could be a \"brown saucepan\" of 16 cm? That's 0.16 m. Not <=0.075.\n\nCould the width be the height of the lid? No, width is one of the horizontal dimensions. The object rests on the table, so height is vertical. Length and width are horizontal. The gripper closes across the width. So the width is the horizontal dimension perpendicular to the gripper's approach. We can choose the object's orientation (yaw) such that the width is the smaller horizontal dimension. For a circular object, both horizontal dimensions are equal, so width = diameter. So diameter must be <= 0.075.\n\nThus, the only way to satisfy both real-life size and width constraint is if the cover is very small in real life. Perhaps the cover is a \"cover\" for a small condiment pan? Or maybe it's a \"cover\" like a lid for a small pot (like a 0.5L pot). Some small pots have lids around 10 cm? Still >7.5. 7.5 cm is very small. Maybe it's a \"cover\" for a \"brown pan\" that is a \"pan\" in the sense of a \"bread pan\"? Not sure.\n\nLet's think of other interpretations: The task is from a dataset where objects are typical household items. The simulator has a gripper width limit of 7.5 cm. Many objects in such datasets (like YCB objects) have widths less than 7.5 cm. For example, a \"lid\" for a spice jar might be 4-5 cm. But the target is a \"brown pan\". Could be a \"pan\" as in a \"frying pan\" but maybe it's a \"pan\" as in a \"baking pan\" which is rectangular? A brownie pan? \"Brown pan\" might refer to a \"brown baking pan\". A cover for a baking pan could be a foil cover? But the object is a \"cover\" that is a solid object. Maybe it's a \"pan lid\" from a specific dataset. I recall the YCB (Yale-CMU-Berkeley) dataset has objects like \"pan\", \"lid\", etc. The lid for the pan might be 0.2 m diameter. But the simulator might have a different gripper. However, the rules are given for this specific simulator. We must obey them.\n\nMaybe the \"width\" in the object definition is not the object's physical width but the width of the bounding box in the direction the gripper closes. We can choose the object's orientation arbitrarily. The object's size_m is [length, width, height] as it rests on the table. The gripper closes across the width. So we can set the object's width to be the smaller dimension. For a rectangular cover, we can set width = 0.07, length = 0.2. But is there a real-life rectangular cover for a brown pan? A pan is usually round. But there are square pans. A \"brown pan\" could be a square brownie pan. A cover for a square pan could be a square lid. If the pan is square, the lid is square. Then the lid's width = side length. That would be maybe 20 cm > 7.5. So still too large.\n\nUnless the cover is not the lid but a \"cover\" like a \"pan cover\" that is a handle? No.\n\nMaybe the object is the \"cover\" meaning a \"book cover\"? But target is brown pan.\n\nLet's re-read: \"Task: 'put the cover on the brown pan' Object to move: cover Target: brown pan\". This is a language instruction. In the simulator, we need to set up the scene. The object is a box that encloses the cover. The target is a container or surface. Since it's \"on top of\", target is a surface. The target's footprint: square or round. A pan is typically round. So footprint: round. half_m: radius. height_m: height of pan walls. The object must be placed on top of this surface.\n\nThe object's size_m: length, width, height. The width <= 0.075. So we need to assign a cover that has a width <= 0.075. What if the cover is a \"lid\" that is small because the pan is small? Could be a \"brown pan\" that is a small \"saucepan\" with diameter 14 cm? That's 0.14 > 0.075. But maybe the cover is not the full lid but a \"cover\" like a \"splatter guard\" which is a flat mesh? Still large.\n\nWait: The rule says: \"The object is the box that encloses it. size_m is its full length, width and height as it rests on the table, each from 0.005 to 0.3. The gripper closes across the width, so the width is at most 0.075.\" This is a constraint of the robot's gripper. So the object we choose must have a width <= 0.075. The cover must be an object that in real life has a width (the smaller horizontal dimension) <= 7.5 cm. So maybe the cover is a \"lid\" for a small jar, but the target is a \"brown pan\" which is larger. But the task says \"put the cover on the brown pan\". That implies the cover fits on the pan. If the cover is smaller than the pan, putting it on top might not be \"on top\" centered? But it could be placed on top. However, typically a cover for a pan matches the pan's size. But maybe the cover is a \"pan cover\" that is a universal lid that sits on top? Some universal lids are larger than the pan. But still large.\n\nMaybe the \"cover\" is a \"pan cover\" that is a flat disk with a handle, and the width is the thickness of the disk? No, width is horizontal.\n\nLet's consider that the simulator might be using a specific set of objects from a known dataset. For example, the \"cover\" could be a \"lid\" from the YCB dataset. The YCB lid (for the pan) has diameter 0.22 m? Actually, the YCB pan is 0.22 m diameter, lid similar. That's too large. But there is a \"cover\" object in some datasets? Maybe it's a \"book cover\"? Not sure.\n\nAlternatively, maybe the width constraint is not on the object's physical width but on the gripper's closing width, meaning the object's width must be less than 0.075 for the gripper to grasp it. But the object's width in size_m is the full width. So if the object is a cover, we must have a large cover, we cannot grasp it. So the scene must use a cover that is graspable. So we must define a cover that is small enough. Perhaps the \"cover\" is a \"lid\" for a small cup, but the target is a \"brown pan\" which is a container? But the task says \"on top of\", so target is surface. The pan could be upside down? No.\n\nMaybe the \"brown pan\" is a \"pan\" as in a \"pan for baking\" that is rectangular, and the \"cover\" is a \"cooling rack\"? Not likely.\n\nLet's think of common tabletop objects: a \"cover\" could be a \"container lid\" like a Tupperware lid. Those can be small. A \"brown pan\" could be a \"brown frying pan\". But a Tupperware lid on a frying pan? Not typical.\n\nPerhaps the task is from a benchmark like \"ALFRED\" or \"Language Tabletop\". There is a dataset called \"Language Tabletop\" with tasks like \"put the cover on the brown pan\". In that dataset, the objects have specific sizes. I recall a dataset \"Tabletop Manipulation\" with objects like \"pan\", \"lid\", \"cover\". The \"cover\" might be a \"lid\" for a \"pot\". The pot might be brown. The lid might have a diameter of, say, 0.16 m. But the gripper width constraint is 0.075. That would be violated. However, the simulator might have a two-finger gripper that can grasp the lid by its handle? The width might be the handle width. The bounding box of the lid includes the handle. If the lid is round with a handle, the bounding box length might be diameter + handle, width = diameter. So width still large.\n\nMaybe the gripper closes across the width, but the width is the dimension of the object that is aligned with the gripper's closing direction. We can rotate the object so that the handle is aligned with the width? The handle is usually smaller. If the lid has a handle that sticks out, the bounding box's width could be the handle's width if we orient the lid such that the handle is along the width direction? But the bounding box is axis-aligned with the object's local frame. The object's local frame: length, width, height. The gripper closes across the width. So we can define the object's local frame such that the width is the smaller dimension. For a lid with a handle, we could set the length along the handle direction, and width as the diameter. But then width = diameter. Or we could set width along the handle thickness? The bounding box must enclose the entire object. The minimal bounding box for a round lid with a handle: if the handle is a small protrusion, the bounding box is roughly the diameter in both directions, because the handle is within the diameter? Actually, if the handle sticks out, the bounding box becomes larger in one direction. The minimal bounding box would have one side = diameter, the other side = diameter + handle extension. So the smaller dimension is the diameter. So width = diameter. So still large.\n\nUnless the cover is not a round lid but a rectangular cover that is long and narrow. For example, a cover for a rectangular pan (like a lasagna pan) could be 30 cm x 20 cm. The smaller dimension is 20 cm > 7.5. Still large.\n\nWhat if the cover is a \"cover\" like a \"pan cover\" that is a mesh screen? Those are often 29 cm diameter.\n\nMaybe the width constraint is not a hard limit for the object's size, but a limit for the gripper's maximum opening. The object's width must be at most 0.075 for the gripper to close on it. So if the object is larger, the gripper cannot grasp it. Therefore, the scene must only include objects that are graspable. So the cover must be a small object. Perhaps the \"cover\" is a \"lid\" for a small spice jar, and the \"brown pan\" is actually a \"brown pan\" that is a small dish? But the pan is a target surface. The pan could be a small \"pan\" like a \"petri dish\"? Not brown.\n\nLet's search memory: There is a known benchmark \"RoboTask\" or \"Language-Conditioned Robot Manipulation\" where tasks include \"put the cover on the brown pan\". In the associated simulator (maybe based on PyBullet), the objects have predefined sizes. The user is asking to set up the scene with realistic sizes. The rules are given for this specific response. We must output a JSON with sizes that are realistic and satisfy constraints.\n\nMaybe the \"cover\" is a \"book cover\" and the \"brown pan\" is a \"brown frying pan\"? That doesn't make sense.\n\nAnother thought: The \"cover\" could be a \"pan cover\" that is a lid, but the simulator's gripper can grasp it by the rim? The width is the thickness of the rim? No, the width is the full extent of the object in that dimension. The object is the box that encloses it. So the box's width is the object's extent in that axis.\n\nPerhaps we can choose the object's orientation such that the width is the height? No, height is vertical. The object rests on the table, so height is vertical. Length and width are horizontal. The gripper closes across the width. So width is a horizontal dimension.\n\nWait: \"The gripper closes across the width, so the width is at most 0.075.\" This might mean that the gripper's fingers close along the width direction, so the object's width (the distance between the two faces that the gripper contacts) must be <= 0.075. That is the dimension of the object that is perpendicular to the gripper's palm. For a box, the gripper would grasp the two opposite faces. So the width is the distance between those faces. So if the object is a cover, we can choose which dimension is the width. We can set the object's local frame such that the width is the smallest horizontal dimension. For a typical pan lid, the smallest horizontal dimension is the diameter (if round) or the shorter side (if rectangular). That is usually > 0.075. So we need a cover that is small.\n\nMaybe the \"cover\" is a \"lid\" for a small \"pan\" like a \"crepe pan\" which is 20 cm? Still >7.5.\n\nWhat if the cover is not a lid but a \"cover\" like a \"saucepan cover\" that is a flat glass lid? Those are also large.\n\nPerhaps the \"brown pan\" is a \"pan\" as in a \"pan for a balance scale\"? No.\n\nLet's consider that the simulator might be using a different scale. The table coordinates: x from 0.3 to 0.7, y from -0.3 to 0.3. That's a 0.4m x 0.6m table. Objects sizes from 0.005 to 0.3. A pan could be 0.2m radius. The cover could be 0.2m diameter. But width constraint 0.075. So maybe the cover is not the lid but a \"cover\" like a \"pan handle cover\"? No.\n\nMaybe the task is \"put the cover on the brown pan\" where the cover is a \"lid\" and the pan is a \"pan\", but the robot doesn't grasp the lid by its width; it grasps the handle. The handle might be thin. The bounding box of the lid includes the handle. If we define the object's local frame such that the width is the thickness of the handle (the dimension the gripper closes on), then width could be small. But the bounding box must enclose the entire object. If the lid is a flat disk with a handle, the bounding box dimensions: length = diameter + handle_length, width = max(diameter, handle_width), height = lid_height + handle_height. The handle_width might be small (e.g., 2 cm). But the diameter is large. The bounding box must cover the entire object, so width must be at least the diameter if the handle is within the diameter? Actually, if the handle sticks out radially, the bounding box in the direction perpendicular to the handle might still be the diameter. The handle sticks out in one direction, so the bounding box in that direction becomes diameter + handle_extension. In the perpendicular direction, it's just the diameter. So the minimal bounding box has one side = diameter, the other side = diameter + handle_extension. So the smaller side is the diameter. So width = diameter. So still large.\n\nUnless we define the object's local frame not aligned with the handle? The bounding box is axis-aligned with the object's local frame. We can rotate the local frame arbitrarily relative to the object's geometry. The minimal bounding box for a given object is the minimum volume box that encloses it. For a round lid with a handle, the minimal bounding box is not necessarily aligned with the handle. The minimal bounding box for a circle plus a protrusion is tricky. But typically, the minimal bounding box for a circle is a square of side diameter. Adding a protrusion will increase one dimension. The minimal bounding box will have one side = diameter, the other side = diameter + something. So the smaller side is diameter. So width = diameter.\n\nThus, to have width <= 0.075, the diameter must be <= 0.075. So the cover must be a very small circular object, like a jar lid. But the target is a brown pan. Could the brown pan be a small pan, like a \"brown pan\" for a dollhouse? Unlikely.\n\nMaybe the \"cover\" is a \"cover\" for a \"pan\" in the sense of a \"pan cover\" that is a \"splatter screen\" which is flat and has a handle, but the screen itself is large. Not small.\n\nLet's think outside the box: The object to move is \"cover\". In some contexts, \"cover\" could be a \"book cover\" or a \"magazine cover\". But the target is \"brown pan\". That doesn't match.\n\nPerhaps the \"brown pan\" is a \"pan\" as in a \"pan for a camera\"? No.\n\nAnother idea: The simulator might be for a specific robot with a parallel jaw gripper that can only open 7.5 cm. The objects in the scene are chosen from a set that all have a graspable dimension <= 7.5 cm. For example, the YCB objects have a \"graspable width\" for each object. The pan lid might have a graspable width of the handle, but the object's size_m is the full bounding box. The rule says: \"The object is the box that encloses it. size_m is its full length, width and height as it rests on the table... The gripper closes across the width, so the width is at most 0.075.\" This implies that the width of the bounding box must be <= 0.075. So all objects in the scene must have a bounding box width <= 0.075. That means all objects are relatively narrow in one dimension. So the cover must be narrow. The pan is a target, not an object to be grasped. The target is a surface. The target's footprint half_m can be up to 0.15. So the pan can be larger. The cover is the object to be moved, so its width must be <= 0.075.\n\nSo we need to define a cover that is realistic and has a width <= 0.075. What is a realistic cover that is narrow? A \"cover\" could be a \"lid\" for a narrow container, like a \"cover\" for a \"spice jar\" (diameter ~4-5 cm). But the target is a \"brown pan\". Could a spice jar lid be placed on a brown pan? That seems odd.\n\nMaybe the \"cover\" is a \"pan cover\" that is a \"lid\" but the pan is a \"brown pan\" that is a \"saucepan\" and the lid is the cover. But the lid is large. However, perhaps the lid is not the object; the object is the \"cover\" which is a \"lid\" but we are allowed to define its size as the size of the handle? No, the box encloses the whole object.\n\nWait: The rule says: \"The object is the box that encloses it. size_m is its full length, width and height as it rests on the table, each from 0.005 to 0.3. The gripper closes across the width, so the width is at most 0.075.\" This is a constraint for the object we are defining. So we must define the cover's bounding box with width <= 0.075. So we must choose a cover that in real life fits in a box with width <= 0.075. That means the cover's smallest horizontal dimension is <= 7.5 cm. Many lids have a diameter > 7.5 cm. But there are small lids: e.g., a lid for a small can (like a soda can) is about 5 cm. But a can lid is not typically called a \"cover\". A \"cover\" for a pan is usually a lid. But maybe the pan is a \"brown pan\" that is a \"brown baking pan\" and the cover is a \"foil cover\" which is flat and can be folded? But the object is a rigid box.\n\nPerhaps the \"cover\" is a \"pan cover\" that is a \"lid\" from a specific dataset where the lid is small because the pan is a \"toy pan\". But the instruction says \"Give the object and the target the sizes they have in real life.\" So we must use real-life sizes. If the real-life cover for a brown pan is large, then we have a contradiction. But maybe the brown pan is a \"pan\" as in a \"pan for a balance\" or \"pan for a scale\"? No.\n\nLet's search my memory for \"brown pan\" in robotics tasks. In the \"Language Tabletop\" dataset (from the paper \"Language-Conditioned Imitation Learning for Robot Manipulation\"), there are objects like \"brown pan\", \"green pan\", \"blue pan\", etc. And there are \"covers\" for them? Actually, in that dataset, there are \"pans\" and \"lids\". The pans are colored. The lids are separate objects. The lids have sizes that match the pans. The pans are roughly 0.14 m diameter? I'm not sure. But the simulator used in that paper might have a gripper that can grasp the lid by its handle. The width constraint might be specific to this particular simulator setup. The user is giving us the rules for this simulator. We must obey them. So we must define a cover that has width <= 0.075. Perhaps the cover is not the lid but a \"cover\" like a \"pan cover\" that is a \"splatter screen\" which is flat and has a long handle, but the screen itself is large. The bounding box width would be the screen diameter. So not.\n\nMaybe the \"cover\" is a \"cover\" for a \"pan\" in the sense of a \"lid\" but we can define the object's local frame such that the width is the thickness of the lid? No, width is horizontal.\n\nLet's read the rules again: \"The object is the box that encloses it. size_m is its full length, width and height as it rests on the table, each from 0.005 to 0.3. The gripper closes across the width, so the width is at most 0.075.\" This could be interpreted as: The gripper closes along the width dimension of the object's bounding box. Therefore, the width of the bounding box must be <= 0.075 for the gripper to be able to close on it. So the object must be such that its bounding box has a width <= 0.075. So we must design the cover's bounding box accordingly. The cover's real-life size: we need to pick a cover that is narrow. What if the cover is a \"lid\" that is rectangular and long but narrow? For example, a cover for a rectangular fish pan? A fish pan is long and narrow, maybe 30 cm x 10 cm. The cover would be 30 cm x 10 cm. The width (the smaller dimension) is 10 cm = 0.1 m > 0.075. Still too large. A cover for a very narrow pan? Unlikely.\n\nWhat if the cover is a \"cover\" like a \"pot lid\" but we consider the handle as the graspable part? The bounding box width could be the handle width if we orient the object such that the handle is along the width direction and the lid is along the length direction? But the bounding box must enclose the entire object. If the lid is a disk of diameter D, and the handle is a protrusion of length L and width w, the minimal bounding box that encloses both: if we align the box with the handle, one dimension = D + L, the other = max(D, w). Since D > w typically, the other dimension = D. So the smaller dimension is D. So width = D. So D must be <= 0.075.\n\nThus, the only way is to have a cover with diameter <= 7.5 cm. So the cover is a small lid. The target is a brown pan. Could the brown pan be a small pan that this small lid fits on? For example, a small \"brown pan\" could be a \"brown saucepan\" of 14 cm diameter? The lid would be 14 cm. Not 7.5. A 7.5 cm diameter pan is very small, like a \"mini pan\" for single egg. Those exist. A \"brown pan\" could be a cast iron mini skillet, 5 inches (12.7 cm) diameter. That's 0.127 m > 0.075. 7.5 cm is about 3 inches. There are 3-inch pans? Maybe for candles? Not typical.\n\nMaybe the \"cover\" is not a lid but a \"cover\" like a \"pan cover\" that is a \"handle cover\" or a \"silicone cover\" for the handle? That would be small. But the task says \"put the cover on the brown pan\", implying the cover goes on top of the pan, like a lid.\n\nLet's consider that the simulator might be using a different coordinate system for the object's size_m: \"size_m is its full length, width and height as it rests on the table\". The object rests on the table. For a lid, it might rest on its handle? Or on its flat surface? Usually a lid rests on its flat surface",
+   "sampled": []
+  },
+  "gen_20261206_00147": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.01], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.1, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00153": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.09], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00160": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.02, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00167": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.07, 0.1], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.15, \"xy_m\": [0.5, 0.25]}}",
+   "sampled": []
+  },
+  "gen_20261206_00173": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.035], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.08, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00180": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00187": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00193": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.02, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00200": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00207": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.088, 0.063, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00213": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.04], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.15, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00220": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00227": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.12], \"xy_m\": [0.5, 0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00233": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.06, 0.04], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.2, \"xy_m\": [0.5, 0.25]}}",
+   "sampled": []
+  },
+  "gen_20261206_00240": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00247": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.06, 0.04], \"xy_m\": [0.35, -0.25], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.2, \"xy_m\": [0.55, 0.05]}}",
+   "sampled": []
+  },
+  "gen_20261206_00253": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00260": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.08], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00267": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.07, 0.12], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.15, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00273": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00280": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.22, 0.045, 0.08], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.02, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00287": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.1], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00293": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00300": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.005], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00307": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.055, 0.095], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00313": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.07, \"height_m\": 0.1, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00320": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.03, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00327": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.015, 0.005], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00333": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.05], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.135, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00340": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.03, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00347": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.008, 0.008], \"xy_m\": [0.3, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00353": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.04], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00360": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.27, 0.025, 0.025], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.15, \"height_m\": 0.1, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00367": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.04], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00373": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.07, 0.03], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00380": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.08], \"xy_m\": [0.5, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00387": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00393": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.28, 0.07, 0.12], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00400": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.06], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.2, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00407": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.04], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.055, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00413": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.01], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.1, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00420": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00427": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.02], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00433": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.005, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00440": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.075, 0.075, 0.025], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00447": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.025], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.03, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00453": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.07, 0.05], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.135, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00460": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.019, 0.009, 0.009], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00467": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.02, 0.01, 0.01], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00473": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00480": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.015], \"xy_m\": [0.35, -0.25], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.65, 0.25]}}",
+   "sampled": []
+  },
+  "gen_20261206_00487": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00493": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.005], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00500": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.02, 0.005], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.12, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00507": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.2], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.23, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00513": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00520": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.015, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00527": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.13, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00533": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.02, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00540": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.2, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00547": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00553": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.10, 0.025, 0.025], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.065, \"height_m\": 0.1, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00560": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.02, 0.006, 0.006], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00567": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.025, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00573": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00580": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.02], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.008, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00587": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00593": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.25], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.25, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00600": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.15], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.055, \"height_m\": 0.16, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00607": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.025], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00613": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.03, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00620": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.175, 0.008, 0.008], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.2, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00627": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.03, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.08, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00633": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00640": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.65, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00647": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.11], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00653": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.04], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00660": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.215, 0.065, 0.1025], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00667": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.12], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00673": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.02, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.061, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00680": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.02, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.12, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00687": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.06], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00693": {
+   "greedy": "{\"version\":0,\"object\":{\"shape\":\"box\",\"size_m\":[0.015,0.015,0.015],\"xy_m\":[0.4,0.0],\"yaw_rad\":0},\"target\":{\"kind\":\"container\",\"footprint\":\"square\",\"half_m\":0.03,\"height_m\":0.05,\"xy_m\":[0.6,0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00700": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00707": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00713": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.07, \"height_m\": 0.08, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00720": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.3, 0.04, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.2, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00727": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.14], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00733": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00740": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.2], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.25, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00747": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.04, 0.015], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00753": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00760": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00767": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.02], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00773": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00780": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.2, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00787": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.055, 0.03], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00793": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.01], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.12, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00800": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.008], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00807": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00813": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00820": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.025], \"xy_m\": [0.3, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00827": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00833": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00840": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.02], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.03, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00847": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.03], \"xy_m\": [0.3, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00853": {
+   "greedy": "{\"version\":0,\"object\":{\"shape\":\"box\",\"size_m\":[0.15,0.035,0.035],\"xy_m\":[0.35,-0.1],\"yaw_rad\":0},\"target\":{\"kind\":\"surface\",\"footprint\":\"square\",\"half_m\":0.12,\"height_m\":0.03,\"xy_m\":[0.6,0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00860": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.05], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.04, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00867": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.07, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00873": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.035, 0.035], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00880": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.15], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00887": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.035, 0.035], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00893": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.07, 0.05], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00900": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.12], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.15, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00907": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.104, 0.062, 0.014], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.072, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00913": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00920": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.06, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00927": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00933": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00940": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.05], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00947": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.025], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "gen_20261206_00953": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.08, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00960": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.28, 0.06, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00967": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.08], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "gen_20261206_00973": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.01, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00980": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.05], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.07, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00987": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.025], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "gen_20261206_00993": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.01, 0.01], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  }
+ }
+}

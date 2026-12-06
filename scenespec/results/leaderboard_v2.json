@@ -1,0 +1,1004 @@
+{
+ "note": "Stages 1 to 3, one answer per task. gen1000: the 1,000 generated items, seed 20261206 (500 seen, 500 unseen); gen150: a fixed subsample of them (items whose index mod 20 is 0, 7 or 13: 75 seen, 75 unseen). Size ranges of set A and of the generated unseen names come from the OpenAI and xAI models, so models of those two labs are flattered there.",
+ "rows": {
+  "Gemma 4 26B, plain prompt": {
+   "service": "modal",
+   "source": "the eval command's own run on Modal",
+   "sets": {
+    "gen1000": {
+     "passed": 168,
+     "of": 1000,
+     "seen_passed": 120,
+     "seen_of": 500,
+     "unseen_passed": 48,
+     "unseen_of": 500,
+     "size_in_range": 458
+    },
+    "gen150": {
+     "passed": 29,
+     "of": 150,
+     "seen_passed": 17,
+     "seen_of": 75,
+     "unseen_passed": 12,
+     "unseen_of": 75,
+     "size_in_range": 76
+    },
+    "dev": {
+     "passed": 75,
+     "of": 257
+    },
+    "set_a": {
+     "passed": 59,
+     "of": 210,
+     "size_in_range": 107
+    }
+   }
+  },
+  "Ours: v11 seed 0 adapter alone": {
+   "service": "modal",
+   "source": "the eval command's own run on Modal",
+   "sets": {
+    "gen1000": {
+     "passed": 634,
+     "of": 1000,
+     "seen_passed": 439,
+     "seen_of": 500,
+     "unseen_passed": 195,
+     "unseen_of": 500,
+     "size_in_range": 690
+    },
+    "gen150": {
+     "passed": 100,
+     "of": 150,
+     "seen_passed": 68,
+     "seen_of": 75,
+     "unseen_passed": 32,
+     "unseen_of": 75,
+     "size_in_range": 107
+    },
+    "dev": {
+     "passed": 194,
+     "of": 257,
+     "seen_passed": 34,
+     "seen_of": 40,
+     "unseen_passed": 103,
+     "unseen_of": 157,
+     "size_in_range": 215
+    },
+    "set_a": {
+     "passed": 147,
+     "of": 210,
+     "size_in_range": 150
+    }
+   }
+  },
+  "Ours: v11 seed 0 with the self-splice": {
+   "service": "modal",
+   "source": "the eval command's own run on Modal",
+   "sets": {
+    "gen1000": {
+     "passed": 647,
+     "of": 1000,
+     "seen_passed": 439,
+     "seen_of": 500,
+     "unseen_passed": 208,
+     "unseen_of": 500,
+     "size_in_range": 701
+    },
+    "gen150": {
+     "passed": 102,
+     "of": 150,
+     "seen_passed": 68,
+     "seen_of": 75,
+     "unseen_passed": 34,
+     "unseen_of": 75,
+     "size_in_range": 110
+    },
+    "dev": {
+     "passed": 203,
+     "of": 257,
+     "seen_passed": 34,
+     "seen_of": 40,
+     "unseen_passed": 112,
+     "unseen_of": 157,
+     "size_in_range": 224
+    },
+    "set_a": {
+     "passed": 147,
+     "of": 210,
+     "size_in_range": 149
+    }
+   }
+  },
+  "Ours: v11 seed 0 with the donor vote (official entry)": {
+   "service": "modal",
+   "source": "the eval command's own run on Modal",
+   "sets": {
+    "gen1000": {
+     "passed": 653,
+     "of": 1000,
+     "seen_passed": 439,
+     "seen_of": 500,
+     "unseen_passed": 214,
+     "unseen_of": 500,
+     "size_in_range": 709
+    },
+    "gen150": {
+     "passed": 103,
+     "of": 150,
+     "seen_passed": 68,
+     "seen_of": 75,
+     "unseen_passed": 35,
+     "unseen_of": 75,
+     "size_in_range": 110
+    },
+    "dev": {
+     "passed": 213,
+     "of": 257,
+     "seen_passed": 34,
+     "seen_of": 40,
+     "unseen_passed": 122,
+     "unseen_of": 157,
+     "size_in_range": 233
+    },
+    "set_a": {
+     "passed": 157,
+     "of": 210,
+     "size_in_range": 159
+    }
+   }
+  },
+  "gpt-6.2-astra xhigh, plain prompt": {
+   "service": "openai",
+   "model": "gpt-6.2-astra, reasoning effort xhigh",
+   "sets": {
+    "dev": {
+     "passed": 154,
+     "of": 257,
+     "dollars_per_scene": 0.012,
+     "source": "leaderboard_dev_v0.json"
+    },
+    "set_a": {
+     "passed": 144,
+     "of": 210,
+     "size_in_range": 193,
+     "dollars_per_scene": 0.0104,
+     "source": "set_a_v0.json"
+    },
+    "gen1000": {
+     "passed": 569,
+     "of": 1000,
+     "seen_passed": 340,
+     "seen_of": 500,
+     "unseen_passed": 229,
+     "unseen_of": 500,
+     "size_in_range": 737,
+     "answered": 1000,
+     "dollars": 11.39,
+     "dollars_per_scene": 0.0114,
+     "input_tokens": 414213,
+     "cached_input_tokens": 0,
+     "output_tokens": 202013,
+     "reasoning_tokens": 96648,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 90,
+     "of": 150,
+     "seen_passed": 49,
+     "seen_of": 75,
+     "unseen_passed": 41,
+     "unseen_of": 75,
+     "size_in_range": 118,
+     "source": "the 150 subsample tasks of the gen1000 answers"
+    }
+   }
+  },
+  "gpt-6.2-astra xhigh, few-shot v1": {
+   "service": "openai",
+   "model": "gpt-6.2-astra, reasoning effort xhigh",
+   "sets": {
+    "dev": {
+     "passed": 192,
+     "of": 257,
+     "dollars_per_scene": 0.0411,
+     "source": "leaderboard_dev_v0.json"
+    },
+    "set_a": {
+     "passed": 158,
+     "of": 210,
+     "size_in_range": 205,
+     "dollars_per_scene": 0.0404,
+     "source": "set_a_v0.json"
+    },
+    "gen1000": {
+     "passed": 664,
+     "of": 1000,
+     "seen_passed": 388,
+     "seen_of": 500,
+     "unseen_passed": 276,
+     "unseen_of": 500,
+     "size_in_range": 787,
+     "answered": 1000,
+     "dollars": 41.19,
+     "dollars_per_scene": 0.0412,
+     "input_tokens": 4397213,
+     "cached_input_tokens": 0,
+     "output_tokens": 150371,
+     "reasoning_tokens": 60508,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 106,
+     "of": 150,
+     "seen_passed": 59,
+     "seen_of": 75,
+     "unseen_passed": 47,
+     "unseen_of": 75,
+     "size_in_range": 124,
+     "source": "the 150 subsample tasks of the gen1000 answers"
+    }
+   }
+  },
+  "gpt-6.2-sol, plain prompt": {
+   "service": "openai",
+   "model": "gpt-6.2-sol, reasoning effort left at the model's default",
+   "sets": {
+    "dev": {
+     "passed": 171,
+     "of": 257,
+     "seen_passed": 21,
+     "seen_of": 40,
+     "unseen_passed": 102,
+     "unseen_of": 157,
+     "size_in_range": 216,
+     "answered": 257,
+     "dollars": 0.56,
+     "dollars_per_scene": 0.0022,
+     "input_tokens": 106036,
+     "cached_input_tokens": 0,
+     "output_tokens": 34461,
+     "reasoning_tokens": 2763,
+     "complete": true
+    },
+    "set_a": {
+     "passed": 170,
+     "of": 210,
+     "seen_passed": 0,
+     "seen_of": 0,
+     "unseen_passed": 170,
+     "unseen_of": 210,
+     "size_in_range": 199,
+     "answered": 210,
+     "dollars": 0.44,
+     "dollars_per_scene": 0.0021,
+     "input_tokens": 87224,
+     "cached_input_tokens": 0,
+     "output_tokens": 26089,
+     "reasoning_tokens": 464,
+     "complete": true
+    },
+    "gen1000": {
+     "passed": 606,
+     "of": 1000,
+     "seen_passed": 370,
+     "seen_of": 500,
+     "unseen_passed": 236,
+     "unseen_of": 500,
+     "size_in_range": 747,
+     "answered": 1000,
+     "dollars": 2.11,
+     "dollars_per_scene": 0.0021,
+     "input_tokens": 414213,
+     "cached_input_tokens": 0,
+     "output_tokens": 128456,
+     "reasoning_tokens": 5570,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 99,
+     "of": 150,
+     "seen_passed": 54,
+     "seen_of": 75,
+     "unseen_passed": 45,
+     "unseen_of": 75,
+     "size_in_range": 117,
+     "source": "the 150 subsample tasks of the gen1000 answers"
+    }
+   }
+  },
+  "gpt-6.2-sol, few-shot v1": {
+   "service": "openai",
+   "model": "gpt-6.2-sol, reasoning effort left at the model's default",
+   "sets": {
+    "dev": {
+     "passed": 199,
+     "of": 257,
+     "seen_passed": 28,
+     "seen_of": 40,
+     "unseen_passed": 119,
+     "unseen_of": 157,
+     "size_in_range": 236,
+     "answered": 257,
+     "dollars": 2.51,
+     "dollars_per_scene": 0.0098,
+     "input_tokens": 1129667,
+     "cached_input_tokens": 0,
+     "output_tokens": 24646,
+     "reasoning_tokens": 1700,
+     "complete": true
+    },
+    "set_a": {
+     "passed": 179,
+     "of": 210,
+     "seen_passed": 0,
+     "seen_of": 0,
+     "unseen_passed": 179,
+     "unseen_of": 210,
+     "size_in_range": 206,
+     "answered": 210,
+     "dollars": 2.04,
+     "dollars_per_scene": 0.0097,
+     "input_tokens": 923654,
+     "cached_input_tokens": 0,
+     "output_tokens": 18974,
+     "reasoning_tokens": 331,
+     "complete": true
+    },
+    "gen1000": {
+     "passed": 695,
+     "of": 1000,
+     "seen_passed": 423,
+     "seen_of": 500,
+     "unseen_passed": 272,
+     "unseen_of": 500,
+     "size_in_range": 776,
+     "answered": 1000,
+     "dollars": 9.76,
+     "dollars_per_scene": 0.0098,
+     "input_tokens": 4397213,
+     "cached_input_tokens": 0,
+     "output_tokens": 96235,
+     "reasoning_tokens": 7561,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 112,
+     "of": 150,
+     "seen_passed": 67,
+     "seen_of": 75,
+     "unseen_passed": 45,
+     "unseen_of": 75,
+     "size_in_range": 120,
+     "source": "the 150 subsample tasks of the gen1000 answers"
+    }
+   }
+  },
+  "grok-4.7, plain prompt": {
+   "service": "xai",
+   "model": "grok-4.7, default reasoning",
+   "sets": {
+    "dev": {
+     "passed": 172,
+     "of": 257,
+     "dollars_per_scene": 0.0234,
+     "source": "leaderboard_dev_v0.json"
+    },
+    "set_a": {
+     "passed": 166,
+     "of": 210,
+     "size_in_range": 199,
+     "dollars_per_scene": 0.0195,
+     "source": "set_a_v0.json"
+    },
+    "gen1000": {
+     "passed": 571,
+     "of": 1000,
+     "seen_passed": 350,
+     "seen_of": 500,
+     "unseen_passed": 221,
+     "unseen_of": 500,
+     "size_in_range": 726,
+     "answered": 1000,
+     "dollars": 24.22,
+     "dollars_per_scene": 0.0242,
+     "input_tokens": 1641157,
+     "cached_input_tokens": 1152000,
+     "output_tokens": 111614,
+     "reasoning_tokens": 3665977,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 87,
+     "of": 150,
+     "seen_passed": 49,
+     "seen_of": 75,
+     "unseen_passed": 38,
+     "unseen_of": 75,
+     "size_in_range": 106,
+     "source": "the 150 subsample tasks of the gen1000 answers"
+    }
+   }
+  },
+  "grok-4.7, few-shot v1": {
+   "service": "xai",
+   "model": "grok-4.7, default reasoning",
+   "sets": {
+    "dev": {
+     "passed": 210,
+     "of": 257,
+     "dollars_per_scene": 0.0126,
+     "source": "leaderboard_dev_v0.json"
+    },
+    "set_a": {
+     "passed": 179,
+     "of": 210,
+     "size_in_range": 192,
+     "dollars_per_scene": 0.0154,
+     "source": "set_a_v0.json"
+    },
+    "gen1000": {
+     "passed": 604,
+     "of": 1000,
+     "seen_passed": 366,
+     "seen_of": 500,
+     "unseen_passed": 238,
+     "unseen_of": 500,
+     "size_in_range": 698,
+     "answered": 1000,
+     "dollars": 16.47,
+     "dollars_per_scene": 0.0165,
+     "input_tokens": 5758157,
+     "cached_input_tokens": 5011200,
+     "output_tokens": 111728,
+     "reasoning_tokens": 1966728,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 87,
+     "of": 150,
+     "seen_passed": 52,
+     "seen_of": 75,
+     "unseen_passed": 35,
+     "unseen_of": 75,
+     "size_in_range": 103,
+     "source": "the 150 subsample tasks of the gen1000 answers"
+    }
+   }
+  },
+  "grok-4.3, plain prompt": {
+   "service": "xai",
+   "model": "grok-4.3, default reasoning",
+   "sets": {
+    "dev": {
+     "passed": 109,
+     "of": 257,
+     "seen_passed": 12,
+     "seen_of": 40,
+     "unseen_passed": 69,
+     "unseen_of": 157,
+     "size_in_range": 228,
+     "answered": 257,
+     "dollars": 0.75,
+     "dollars_per_scene": 0.0029,
+     "input_tokens": 154077,
+     "cached_input_tokens": 32896,
+     "output_tokens": 26723,
+     "reasoning_tokens": 208493,
+     "complete": true
+    },
+    "set_a": {
+     "passed": 98,
+     "of": 210,
+     "seen_passed": 0,
+     "seen_of": 0,
+     "unseen_passed": 98,
+     "unseen_of": 210,
+     "size_in_range": 169,
+     "answered": 210,
+     "dollars": 0.59,
+     "dollars_per_scene": 0.0028,
+     "input_tokens": 126434,
+     "cached_input_tokens": 26880,
+     "output_tokens": 21889,
+     "reasoning_tokens": 160324,
+     "complete": true
+    },
+    "gen1000": {
+     "passed": 264,
+     "of": 1000,
+     "seen_passed": 170,
+     "seen_of": 500,
+     "unseen_passed": 94,
+     "unseen_of": 500,
+     "size_in_range": 628,
+     "answered": 1000,
+     "dollars": 2.82,
+     "dollars_per_scene": 0.0028,
+     "input_tokens": 601121,
+     "cached_input_tokens": 128000,
+     "output_tokens": 103775,
+     "reasoning_tokens": 778070,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 47,
+     "of": 150,
+     "seen_passed": 29,
+     "seen_of": 75,
+     "unseen_passed": 18,
+     "unseen_of": 75,
+     "size_in_range": 95,
+     "source": "the 150 subsample tasks of the gen1000 answers"
+    }
+   }
+  },
+  "grok-4.3, few-shot v1": {
+   "service": "xai",
+   "model": "grok-4.3, default reasoning",
+   "sets": {
+    "dev": {
+     "passed": 189,
+     "of": 257,
+     "seen_passed": 27,
+     "seen_of": 40,
+     "unseen_passed": 118,
+     "unseen_of": 157,
+     "size_in_range": 227,
+     "answered": 257,
+     "dollars": 0.9,
+     "dollars_per_scene": 0.0035,
+     "input_tokens": 1206447,
+     "cached_input_tokens": 912000,
+     "output_tokens": 27059,
+     "reasoning_tokens": 112461,
+     "complete": true
+    },
+    "set_a": {
+     "passed": 108,
+     "of": 210,
+     "seen_passed": 0,
+     "seen_of": 0,
+     "unseen_passed": 108,
+     "unseen_of": 210,
+     "size_in_range": 146,
+     "answered": 210,
+     "dollars": 0.59,
+     "dollars_per_scene": 0.0028,
+     "input_tokens": 1038674,
+     "cached_input_tokens": 830720,
+     "output_tokens": 22260,
+     "reasoning_tokens": 43632,
+     "complete": true
+    },
+    "gen1000": {
+     "passed": 448,
+     "of": 1000,
+     "seen_passed": 285,
+     "seen_of": 500,
+     "unseen_passed": 163,
+     "unseen_of": 500,
+     "size_in_range": 614,
+     "answered": 999,
+     "dollars": 2.67,
+     "dollars_per_scene": 0.0027,
+     "input_tokens": 5040705,
+     "cached_input_tokens": 4237696,
+     "output_tokens": 105808,
+     "reasoning_tokens": 220438,
+     "complete": false
+    },
+    "gen150": {
+     "passed": 72,
+     "of": 150,
+     "seen_passed": 45,
+     "seen_of": 75,
+     "unseen_passed": 27,
+     "unseen_of": 75,
+     "size_in_range": 93,
+     "source": "the 150 subsample tasks of the gen1000 answers"
+    }
+   }
+  },
+  "DeepSeek-V4-Pro (Nebius), plain prompt": {
+   "service": "nebius",
+   "model": "deepseek-ai/DeepSeek-V4-Pro-0813, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 124,
+     "of": 257,
+     "seen_passed": 14,
+     "seen_of": 40,
+     "unseen_passed": 78,
+     "unseen_of": 157,
+     "size_in_range": 227,
+     "answered": 253,
+     "dollars": 2.27,
+     "dollars_per_scene": 0.0088,
+     "input_tokens": 107363,
+     "cached_input_tokens": 768,
+     "output_tokens": 536673,
+     "reasoning_tokens": 511481,
+     "complete": false
+    },
+    "gen150": {
+     "passed": 55,
+     "of": 150,
+     "seen_passed": 34,
+     "seen_of": 75,
+     "unseen_passed": 21,
+     "unseen_of": 75,
+     "size_in_range": 94,
+     "answered": 149,
+     "dollars": 1.11,
+     "dollars_per_scene": 0.0074,
+     "input_tokens": 62875,
+     "cached_input_tokens": 0,
+     "output_tokens": 259358,
+     "reasoning_tokens": 244437,
+     "complete": false
+    }
+   }
+  },
+  "DeepSeek-V4-Pro (Nebius), few-shot v1": {
+   "service": "nebius",
+   "model": "deepseek-ai/DeepSeek-V4-Pro-0813, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 168,
+     "of": 257,
+     "seen_passed": 21,
+     "seen_of": 40,
+     "unseen_passed": 104,
+     "unseen_of": 157,
+     "size_in_range": 238,
+     "answered": 257,
+     "dollars": 1.56,
+     "dollars_per_scene": 0.0061,
+     "input_tokens": 1144101,
+     "cached_input_tokens": 768256,
+     "output_tokens": 260187,
+     "reasoning_tokens": 232173,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 77,
+     "of": 150,
+     "seen_passed": 44,
+     "seen_of": 75,
+     "unseen_passed": 33,
+     "unseen_of": 75,
+     "size_in_range": 100,
+     "answered": 150,
+     "dollars": 0.88,
+     "dollars_per_scene": 0.0059,
+     "input_tokens": 667975,
+     "cached_input_tokens": 441856,
+     "output_tokens": 141202,
+     "reasoning_tokens": 124850,
+     "complete": true
+    }
+   }
+  },
+  "Kimi-K3.1-Pro (Nebius), plain prompt": {
+   "service": "nebius",
+   "model": "moonshotai/Kimi-K3.1-Pro, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 158,
+     "of": 257,
+     "seen_passed": 22,
+     "seen_of": 40,
+     "unseen_passed": 98,
+     "unseen_of": 157,
+     "size_in_range": 238,
+     "answered": 257,
+     "dollars": 0.91,
+     "dollars_per_scene": 0.0035,
+     "input_tokens": 127630,
+     "cached_input_tokens": 2368,
+     "output_tokens": 65547,
+     "reasoning_tokens": 40489,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 71,
+     "of": 150,
+     "seen_passed": 43,
+     "seen_of": 75,
+     "unseen_passed": 28,
+     "unseen_of": 75,
+     "size_in_range": 95,
+     "answered": 150,
+     "dollars": 0.52,
+     "dollars_per_scene": 0.0035,
+     "input_tokens": 74694,
+     "cached_input_tokens": 1408,
+     "output_tokens": 36991,
+     "reasoning_tokens": 22040,
+     "complete": true
+    }
+   }
+  },
+  "Kimi-K3.1-Pro (Nebius), few-shot v1": {
+   "service": "nebius",
+   "model": "moonshotai/Kimi-K3.1-Pro, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 193,
+     "of": 257,
+     "seen_passed": 29,
+     "seen_of": 40,
+     "unseen_passed": 116,
+     "unseen_of": 157,
+     "size_in_range": 234,
+     "answered": 257,
+     "dollars": 2.02,
+     "dollars_per_scene": 0.0079,
+     "input_tokens": 1184671,
+     "cached_input_tokens": 522752,
+     "output_tokens": 59452,
+     "reasoning_tokens": 28608,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 85,
+     "of": 150,
+     "seen_passed": 50,
+     "seen_of": 75,
+     "unseen_passed": 35,
+     "unseen_of": 75,
+     "size_in_range": 109,
+     "answered": 150,
+     "dollars": 1.22,
+     "dollars_per_scene": 0.0081,
+     "input_tokens": 691644,
+     "cached_input_tokens": 286976,
+     "output_tokens": 35445,
+     "reasoning_tokens": 17442,
+     "complete": true
+    }
+   }
+  },
+  "GLM-5.4 (Nebius), plain prompt": {
+   "service": "nebius",
+   "model": "zai-org/GLM-5.4, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 133,
+     "of": 257,
+     "seen_passed": 18,
+     "seen_of": 40,
+     "unseen_passed": 90,
+     "unseen_of": 157,
+     "size_in_range": 235,
+     "answered": 257,
+     "dollars": 0.32,
+     "dollars_per_scene": 0.0012,
+     "input_tokens": 108403,
+     "cached_input_tokens": 0,
+     "output_tokens": 39042,
+     "reasoning_tokens": 11335,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 57,
+     "of": 150,
+     "seen_passed": 35,
+     "seen_of": 75,
+     "unseen_passed": 22,
+     "unseen_of": 75,
+     "size_in_range": 95,
+     "answered": 150,
+     "dollars": 0.19,
+     "dollars_per_scene": 0.0013,
+     "input_tokens": 63458,
+     "cached_input_tokens": 0,
+     "output_tokens": 21885,
+     "reasoning_tokens": 5748,
+     "complete": true
+    }
+   }
+  },
+  "GLM-5.4 (Nebius), few-shot v1": {
+   "service": "nebius",
+   "model": "zai-org/GLM-5.4, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 192,
+     "of": 257,
+     "seen_passed": 31,
+     "seen_of": 40,
+     "unseen_passed": 116,
+     "unseen_of": 157,
+     "size_in_range": 236,
+     "answered": 257,
+     "dollars": 0.88,
+     "dollars_per_scene": 0.0034,
+     "input_tokens": 1138459,
+     "cached_input_tokens": 758976,
+     "output_tokens": 34470,
+     "reasoning_tokens": 6645,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 79,
+     "of": 150,
+     "seen_passed": 51,
+     "seen_of": 75,
+     "unseen_passed": 28,
+     "unseen_of": 75,
+     "size_in_range": 99,
+     "answered": 150,
+     "dollars": 0.37,
+     "dollars_per_scene": 0.0025,
+     "input_tokens": 664658,
+     "cached_input_tokens": 566400,
+     "output_tokens": 20044,
+     "reasoning_tokens": 3833,
+     "complete": true
+    }
+   }
+  },
+  "Nemotron-3-Ultra (Nebius), plain prompt": {
+   "service": "nebius",
+   "model": "nvidia/Nemotron-3-Ultra-550b-a55b, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 92,
+     "of": 257,
+     "seen_passed": 11,
+     "seen_of": 40,
+     "unseen_passed": 53,
+     "unseen_of": 157,
+     "size_in_range": 209,
+     "answered": 257,
+     "dollars": 1.51,
+     "dollars_per_scene": 0.0059,
+     "input_tokens": 112614,
+     "cached_input_tokens": 0,
+     "output_tokens": 466540,
+     "reasoning_tokens": 437290,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 45,
+     "of": 150,
+     "seen_passed": 28,
+     "seen_of": 75,
+     "unseen_passed": 17,
+     "unseen_of": 75,
+     "size_in_range": 96,
+     "answered": 150,
+     "dollars": 0.85,
+     "dollars_per_scene": 0.0057,
+     "input_tokens": 65924,
+     "cached_input_tokens": 0,
+     "output_tokens": 262008,
+     "reasoning_tokens": 244942,
+     "complete": true
+    }
+   }
+  },
+  "Nemotron-3-Ultra (Nebius), few-shot v1": {
+   "service": "nebius",
+   "model": "nvidia/Nemotron-3-Ultra-550b-a55b, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 159,
+     "of": 257,
+     "seen_passed": 17,
+     "seen_of": 40,
+     "unseen_passed": 107,
+     "unseen_of": 157,
+     "size_in_range": 218,
+     "answered": 257,
+     "dollars": 2.36,
+     "dollars_per_scene": 0.0092,
+     "input_tokens": 1192785,
+     "cached_input_tokens": 0,
+     "output_tokens": 387794,
+     "reasoning_tokens": 358010,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 77,
+     "of": 150,
+     "seen_passed": 45,
+     "seen_of": 75,
+     "unseen_passed": 32,
+     "unseen_of": 75,
+     "size_in_range": 96,
+     "answered": 150,
+     "dollars": 1.39,
+     "dollars_per_scene": 0.0093,
+     "input_tokens": 696374,
+     "cached_input_tokens": 0,
+     "output_tokens": 231941,
+     "reasoning_tokens": 214398,
+     "complete": true
+    }
+   }
+  },
+  "muse-spark-open (Nebius), plain prompt": {
+   "service": "nebius",
+   "model": "meta-models/muse-spark-open, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 149,
+     "of": 257,
+     "seen_passed": 16,
+     "seen_of": 40,
+     "unseen_passed": 96,
+     "unseen_of": 157,
+     "size_in_range": 212,
+     "answered": 257,
+     "dollars": 1.35,
+     "dollars_per_scene": 0.0053,
+     "input_tokens": 141849,
+     "cached_input_tokens": 38704,
+     "output_tokens": 286498,
+     "reasoning_tokens": 114948,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 68,
+     "of": 150,
+     "seen_passed": 46,
+     "seen_of": 75,
+     "unseen_passed": 22,
+     "unseen_of": 75,
+     "size_in_range": 92,
+     "answered": 150,
+     "dollars": 0.8,
+     "dollars_per_scene": 0.0053,
+     "input_tokens": 82960,
+     "cached_input_tokens": 22400,
+     "output_tokens": 169947,
+     "reasoning_tokens": 58041,
+     "complete": true
+    }
+   }
+  },
+  "muse-spark-open (Nebius), few-shot v1": {
+   "service": "nebius",
+   "model": "meta-models/muse-spark-open, reasoning_effort low",
+   "sets": {
+    "dev": {
+     "passed": 176,
+     "of": 257,
+     "seen_passed": 29,
+     "seen_of": 40,
+     "unseen_passed": 99,
+     "unseen_of": 157,
+     "size_in_range": 215,
+     "answered": 257,
+     "dollars": 1.29,
+     "dollars_per_scene": 0.005,
+     "input_tokens": 1166765,
+     "cached_input_tokens": 995968,
+     "output_tokens": 219044,
+     "reasoning_tokens": 63094,
+     "complete": true
+    },
+    "gen150": {
+     "passed": 85,
+     "of": 150,
+     "seen_passed": 54,
+     "seen_of": 75,
+     "unseen_passed": 31,
+     "unseen_of": 75,
+     "size_in_range": 96,
+     "answered": 150,
+     "dollars": 0.8,
+     "dollars_per_scene": 0.0053,
+     "input_tokens": 681160,
+     "cached_input_tokens": 586816,
+     "output_tokens": 139330,
+     "reasoning_tokens": 35206,
+     "complete": true
+    }
+   }
+  }
+ }
+}

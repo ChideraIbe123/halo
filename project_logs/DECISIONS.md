@@ -1480,3 +1480,9 @@ Block of December 6 (final version). Logged before any score of this block exist
   5,826; stage 3 5,957; verified 5,826 (97.1 percent); stage 4 5,383 of 5,482 judged (98.2 percent; 344 verified
   pen, pencil, straw and chopstick scenes get no verdict). 2.60 H200 hours; about 14.20 dollars; about 0.0024
   dollars per verified scene (`scenespec/results/scenes_at_scale_v0.json`).
+- 2026-12-06, outcome. Bigger leaderboard (`scenespec/results/leaderboard_v2.json`, table in NOTES.md). Smaller
+  models: gpt-6.2-sol (default effort) and grok-4.3. Nebius Token Factory: DeepSeek-V4-Pro, Kimi-K3.1-Pro,
+  GLM-5.4, Nemotron-3-Ultra and muse-spark-open at low reasoning effort, on dev and on a fixed 150-item subsample
+  of the generated items only; set A and the full 1,000 items did not fit the 25 dollar cap. `nebius` added to
+  `partner_tracks` with one line in `partner.used`. Money by the ledger: OpenAI 70.06 (cap 90), xAI 49.06 (cap
+  60), Nebius 23.52 (cap 25; at most about 1 more for requests that timed out and are not in the ledger).

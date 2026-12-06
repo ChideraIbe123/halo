@@ -1,0 +1,1060 @@
+{
+ "run": "frontier-nvidia/Nemotron-3-Ultra-550b-a55b",
+ "service": "nebius",
+ "url": "https://api.tokenfactory.nebius.com/v1/chat/completions",
+ "extra": null,
+ "usd_per_m_cached": 0.12,
+ "ledger_line": "leaderboard_v2_nebius",
+ "model": "nvidia/Nemotron-3-Ultra-550b-a55b",
+ "reasoning_effort": "low",
+ "prompt": "plain",
+ "fewshot": "",
+ "max_tokens": 8000,
+ "sampling": "model defaults",
+ "tasks": 257,
+ "answered": 257,
+ "empty_answers": 0,
+ "usd_per_m_input": 1.0,
+ "usd_per_m_output": 3.0,
+ "input_tokens": 112614,
+ "cached_input_tokens": 0,
+ "output_tokens": 466540,
+ "reasoning_tokens": 437290,
+ "dollars": 1.51,
+ "dollars_whole_cache": 23.39,
+ "estimate_before_full_run": "",
+ "seconds_this_run": 404.7,
+ "asked": 107,
+ "failed": 0,
+ "skipped_for_cap": 0,
+ "outputs": {
+  "dev_v0_0000": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.1], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0001": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.10, 0.06, 0.15], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.06, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0002": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0003": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0004": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0005": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.025, 0.005], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.06, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0006": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.05, 0.05], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0007": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.08], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0008": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0009": {
+   "greedy": "{\"version\":0,\"object\":{\"shape\":\"box\",\"size_m\":[0.15,0.07,0.1],\"xy_m\":[0.5,0.0],\"yaw_rad\":0.0},\"target\":{\"kind\":\"container\",\"footprint\":\"round\",\"half_m\":0.1,\"height_m\":0.15,\"xy_m\":[0.5,0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0010": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.20, 0.03, 0.01], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.05, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0011": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.07, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0012": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.1], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.01, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0013": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.04, 0.04], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0014": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.22, 0.006, 0.005], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.04, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0015": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.06, 0.04], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0016": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.07, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0017": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.02], \"xy_m\": [0.3, -0.3], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.7, 0.3]}}",
+   "sampled": []
+  },
+  "dev_v0_0018": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.23, 0.006, 0.006], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.15, \"height_m\": 0.05, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0019": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.20, 0.04, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0020": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.045, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.07, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0021": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.05, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0022": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.07], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0023": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0024": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.23, 0.008, 0.008], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.06, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0025": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.08], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0026": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.04], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0027": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.02], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0028": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.005], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.15, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0029": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0030": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.025, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0031": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.025, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.06, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0032": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.025, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0033": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0034": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.045, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0035": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0036": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.10, 0.02, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.061, \"height_m\": 0.10, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0037": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.01], \"xy_m\": [0.5, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.15, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0038": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.08], \"xy_m\": [0.3, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0039": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.025, 0.01], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0040": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.045, 0.025], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.025, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0041": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.03], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.07, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0042": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.06, 0.04], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.06, \"xy_m\": [0.5, 0.25]}}",
+   "sampled": []
+  },
+  "dev_v0_0043": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.07, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.3, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0044": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.08], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0045": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.07], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0046": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.03], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0047": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.19], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.22, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0048": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.025, 0.025], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0049": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.045, 0.015], \"xy_m\": [0.38, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.62, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0050": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.23, 0.006, 0.005], \"xy_m\": [0.6, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.06, \"xy_m\": [0.35, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0051": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0052": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.21, 0.006, 0.006], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0053": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.08], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0054": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.03], \"xy_m\": [0.5, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.5, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0055": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.13, 0.04, 0.015], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.085, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0056": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.20, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0057": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.05, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0058": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.04], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.055, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0059": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.12], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0060": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.06], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0061": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.1], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0062": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.08], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0063": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0064": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.03], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0065": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.035, 0.035], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.12, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0066": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.014, 0.014], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.21, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0067": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.025], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0068": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.22, 0.006, 0.006], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.24, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0069": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0070": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.06, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.0325, \"height_m\": 0.2, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0071": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.3, 0.07, 0.1], \"xy_m\": [0.34, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.15, \"height_m\": 0.3, \"xy_m\": [0.66, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0072": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.05], \"xy_m\": [0.5, 0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.07, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0073": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.06, 0.04], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0074": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0075": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.055], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.08, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0076": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.07], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.09, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0077": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.006, 0.006], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.115, \"height_m\": 0.12, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0078": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.06], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0079": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.07], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.10, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0080": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.015, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.1, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0081": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.06], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0082": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.04], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.035, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0083": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0084": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.01, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0085": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.064, 0.064, 0.025], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.015, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0086": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0087": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.048, 0.1], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0088": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.04, 0.02], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.015, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0089": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.01], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0090": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.095, 0.025, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0091": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.145, 0.012, 0.012], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.045, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0092": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.035, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0093": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.015, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.07, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0094": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.04, 0.02], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.015, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0095": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.04, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0096": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.012, 0.012], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.5, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0097": {
+   "greedy": "{\"version\":0,\"object\":{\"shape\":\"box\",\"size_m\":[0.14,0.008,0.008],\"xy_m\":[0.4,0.0],\"yaw_rad\":0},\"target\":{\"kind\":\"container\",\"footprint\":\"round\",\"half_m\":0.04,\"height_m\":0.15,\"xy_m\":[0.6,0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0098": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.3, 0.05, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0099": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0100": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0101": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.02], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.1, \"xy_m\": [0.5, 0.3]}}",
+   "sampled": []
+  },
+  "dev_v0_0102": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.019], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0103": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.05, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0104": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.045, 0.025], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.015, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0105": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.01, 0.01], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0106": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.035, 0.015], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.2, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0107": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.055, 0.015], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0108": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.1], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0109": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0110": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.007, 0.007], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.2, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0111": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0112": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.1], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.12, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0113": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.012, 0.012], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.07, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0114": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0115": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.04, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0116": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.05], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0117": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.04], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.08, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0118": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.024, 0.07], \"xy_m\": [0.3, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.01, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0119": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.025], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.13, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0120": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.05, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0121": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.035], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0122": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.019], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0123": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0124": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.042, 0.042], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.06, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0125": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.012, 0.012], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0126": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.012], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0127": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.04, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0128": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.019], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0129": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0130": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.015, 0.015], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.3}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.07, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0131": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.045, 0.045], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.07, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0132": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.2], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0133": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.037, 0.037, 0.03], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0134": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.03, 0.02], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.06, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0135": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.06, 0.15], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0136": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0137": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.175, 0.007, 0.007], \"xy_m\": [0.5, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0138": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.035], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0139": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.07, 0.15], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0140": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.007, 0.007], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.105, \"height_m\": 0.2, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0141": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.25], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0142": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.035, 0.02], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.005, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0143": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.1], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0144": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0145": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.1, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0146": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.2], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.25, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0147": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.07, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.15, \"height_m\": 0.2, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0148": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.2], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.25, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0149": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0150": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.012, 0.012], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.14, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0151": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.01, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0152": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.2], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.25, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0153": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.035], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.15, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0154": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.008], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0155": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0156": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.2], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.25, \"xy_m\": [0.65, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0157": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.13, 0.015, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0158": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.11, 0.025, 0.005], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0159": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.055, 0.09], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0160": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0161": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.07, 0.01], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.03, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0162": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.13, 0.012, 0.012], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0163": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0164": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.55, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0165": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0166": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0167": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0168": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.025], \"xy_m\": [0.3, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.1, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0169": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0170": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.08], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0171": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.2], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.25, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0172": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.085, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0173": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.02, 0.02], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0174": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0175": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0176": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.06], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.4, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0177": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.2], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev_v0_0178": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.06], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev_v0_0179": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.1], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.12, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev_v0_0180": {
+   "greedy": "The user wants me to set up a tabletop scene for a robot arm simulator. The task is \"put the black knife into the mug cup\". Object to move: black knife. Target: mug cup. Goal: object ends up inside the target.\n\nI need to output a JSON object with specific keys: version, object, target.\n\nVersion is 0.\n\nObject: shape \"box\", size_m [length, width, height], xy_m [x, y], yaw_rad.\n\nTarget: kind \"container\" (since inside), footprint \"square\" or \"round\", half_m (half-width or radius), height_m, xy_m [x, y].\n\nRules: All lengths in meters. Real-life sizes. Object is a box that encloses it. size_m full length, width, height as it rests on table, each from 0.005 to 0.3. Gripper closes across the width, so width at most 0.075.\n\nxy_m center on table: x from 0.3 to 0.7, y from -0.3 to 0.3. yaw_rad -1.57 to 1.57.\n\nFor \"inside\", target is \"container\": half_m inner half-width or radius (0.03 to 0.15), height_m wall height (0.005 to 0.3). Object must fit inside with 0.01 to spare on every side.\n\nFor \"on top of\", target is \"surface\": solid block of that half-width or radius and that height.\n\nAt start object stands on table, clear of target.\n\nSo I need to estimate real-life sizes for a black knife and a mug cup.\n\nA typical knife: maybe a table knife. Length ~20 cm (0.2 m), width ~2 cm (0.02 m), height ~1 cm (0.01 m) when lying flat. But the object is a box that encloses it. The knife might be lying on its side? The gripper closes across the width, so width is at most 0.075. So width 0.02 is fine. Length 0.2, height 0.01. But height must be at least 0.005. 0.01 is okay. However, the knife might have a handle thicker. But we can approximate as a box: length 0.2, width 0.02, height 0.01. But the object must fit inside the mug with 0.01 spare on every side. So the mug inner dimensions must be at least object length + 0.02, width + 0.02, and height less than mug height? Actually \"object must fit inside with 0.01 to spare on every side.\" That means the container's inner half-width (if square) or radius (if round) must be at least half of object's length/width plus 0.01? Wait: The container has a footprint: square or round. half_m is inner half-width or radius. So for a square container, the inner width is 2*half_m. The object's length and width must fit within that inner width with 0.01 clearance on each side. So object length <= 2*half_m - 0.02? Actually \"0.01 to spare on every side\" means there is 0.01 gap on each side. So if container inner half-width is half_m, then the object's half-length (length/2) must be <= half_m - 0.01. Similarly for width. And object height must be <= container height_m - 0.01? Probably the object height must be less than container height_m (wall height) with some clearance? The rule says: \"The object must fit inside with 0.01 to spare on every side.\" That likely includes vertical? But \"every side\" might mean horizontal sides. Usually vertical clearance is not considered \"side\". But to be safe, we can ensure object height < container height_m - 0.01.\n\nBut the container height_m is wall height. The object sits on the bottom of the container? The container is a mug cup, which is open at top. The object is placed inside. The object height must be less than the mug's inner height (wall height). So we need mug inner height > object height + 0.01.\n\nLet's estimate mug cup: typical mug inner diameter ~8 cm (0.08 m), so radius 0.04 m. Height ~10 cm (0.1 m). So half_m = 0.04 (if round). height_m = 0.1. Footprint \"round\". That gives inner diameter 0.08. Object length 0.2 is longer than 0.08, so knife wouldn't fit inside a mug if placed horizontally. But maybe the knife is placed vertically? The object is a box that encloses the knife as it rests on the table. The knife lies flat on the table, so its length is 0.2. To fit inside a mug, the mug would need to be wider than 0.2. But a typical mug is not that wide. However, the task says \"put the black knife into the mug cup\". In real life, you can put a knife into a mug (like a utensil holder). The knife would be placed vertically? But the object is defined as it rests on the table. The robot picks it up and puts it inside the mug. The mug is a container. The object must fit inside with 0.01 spare on every side. That implies the container must be large enough to contain the object's bounding box. So we need a mug that is larger than the knife's bounding box. Perhaps the knife is a small butter knife? Or the mug is a large cup? The user didn't specify exact dimensions, but we must give real-life sizes. We need to choose plausible sizes that satisfy constraints.\n\nConstraints: object size_m each from 0.005 to 0.3. Width at most 0.075. Target half_m 0.03 to 0.15. Height_m 0.005 to 0.3. Object must fit inside with 0.01 spare on every side.\n\nSo we need to pick object dimensions and target dimensions such that:\n- object length <= 2*half_m - 0.02 (if square) or object length <= 2*half_m - 0.02? For round footprint, the condition is that the object's bounding box fits inside the circle? Usually \"footprint round\" means the container is cylindrical. The object must fit inside the circle with 0.01 clearance on every side. That means the object's length and width must be <= 2*(half_m - 0.01)? Actually if the container is a circle of radius half_m, the inscribed square has half-width half_m. But the object is a box. To fit inside a circle with 0.01 clearance on every side, the object's corners must be within radius half_m - 0.01? That's more complex. But the rule says: \"For 'inside', the target is a 'container': half_m is its inner half-width or radius (0.03 to 0.15), height_m its wall height (0.005 to 0.3). The object must fit inside with 0.01 to spare on every side.\" This suggests that if footprint is square, half_m is half-width, so inner width = 2*half_m. Object length and width must be <= 2*half_m - 0.02. If footprint is round, half_m is radius, so inner diameter = 2*half_m. The object must fit inside the circle with 0.01 clearance on every side. That likely means the object's bounding circle (circumscribed) radius must be <= half_m - 0.01. But the object is a box. The condition \"0.01 to spare on every side\" might be interpreted as the object's projection on the plane must be within the container's inner area with a 0.01 margin. For a round container, that means the object's farthest point from center must be <= half_m - 0.01. The farthest point of a box centered at container center is half the diagonal: sqrt((length/2)^2 + (width/2)^2). That must be <= half_m - 0.01. But the object might not be centered? The robot places it inside, so we can assume it's placed centrally. However, the rule doesn't specify placement algorithm. To simplify, maybe we should choose a square container (footprint square) to make it easier. But a mug cup is typically round. But we can choose footprint \"round\" and ensure the object fits.\n\nGiven the object is a knife, it's long and thin. If we lay it flat, length ~0.2, width ~0.02. The diagonal half is sqrt(0.1^2 + 0.01^2) ~0.1005. So half_m must be at least 0.1105. But half_m max is 0.15. So we can set half_m = 0.12. That gives radius 0.12, diameter 0.24. Object diagonal 0.201, so clearance 0.12 - 0.1005 = 0.0195 > 0.01. Good. Height: object height 0.01, container height_m must be > 0.01 + 0.01 = 0.02. So height_m = 0.1 is fine.\n\nBut is a mug with inner radius 0.12 (diameter 24 cm) realistic? That's a very large mug, more like a bowl. But maybe it's a large cup. However, the user said \"mug cup\". Could be a standard mug ~8 cm diameter. But then the knife wouldn't fit. But the simulation might not require absolute realism? The rule says: \"Give the object and the target the sizes they have in real life.\" So we must use real-life sizes. If a typical knife is 20 cm and a typical mug inner diameter is 8 cm, the knife cannot fit inside the mug horizontally. But you can put a knife into a mug vertically (handle up). However, the object is defined as it rests on the table. The robot picks it up and puts it inside. The object's orientation might change? The object's size_m is its size as it rests on the table. When placed inside the container, it might be reoriented. But the rule says: \"The object must fit inside with 0.01 to spare on every side.\" That likely refers to the object's bounding box in its resting orientation? Or the object's bounding box in whatever orientation it is placed? The simulation might allow the robot to rotate the object when placing. But the object's size_m is fixed as the box that encloses it. The container must be able to contain that box in some orientation? The rule doesn't specify orientation inside. It just says the object must fit inside with 0.01 spare on every side. That suggests the container's inner dimensions must be larger than the object's dimensions (length, width, height) by at least 0.02 each (0.01 each side). So we need container inner width >= object length + 0.02? Actually \"every side\" means left, right, front, back. So if the object is placed with its length along one axis, then container inner length must be >= object length + 0.02, and container inner width >= object width + 0.02. For a square container, half_m is half-width, so inner width = 2*half_m. So we need 2*half_m >= object length + 0.02 and also >= object width + 0.02. Since object length > width, we need 2*half_m >= object length + 0.02. For a round container, the condition is more complex but essentially the object's bounding box must fit inside the circle with 0.01 margin. That would require the circle diameter >= sqrt(object length^2 + object width^2) + 0.02? Actually to have 0.01 clearance on every side, the object's axis-aligned bounding box must be inside the circle with 0.01 margin. That means the circle radius must be at least half the diagonal of the object plus 0.01. So half_m >= sqrt((length/2)^2 + (width/2)^2) + 0.01.\n\nGiven real-life sizes: Let's research typical knife and mug.\n\nKnife: A typical table knife (butter knife) maybe 18 cm long, 2 cm wide at widest, 0.5 cm thick. But when lying flat, height is thickness ~0.5 cm = 0.005 m. That's at minimum 0.005. Length 0.18 m, width 0.02 m, height 0.005 m. That fits within 0.005-0.3.\n\nMug: Typical coffee mug inner diameter ~8 cm (0.08 m), height ~10 cm (0.1 m). So radius 0.04 m. Half_m = 0.04. That is within 0.03-0.15. Height_m = 0.1.\n\nNow check fit: Object length 0.18, width 0.02. For round container half_m=0.04. Half diagonal = sqrt(0.09^2 + 0.01^2) = sqrt(0.0081+0.0001)=sqrt(0.0082)=0.09055. Half_m - 0.01 = 0.03. 0.09055 > 0.03, so does not fit. So a typical knife does not fit inside a typical mug horizontally. But you can put a knife in a mug vertically (standing up). In that case, the object's footprint on the table is not the same as when placed inside. The object's size_m is defined as it rests on the table. When placed inside, the robot could reorient it. The rule doesn't explicitly say the object must fit in its resting orientation. It says \"The object must fit inside with 0.01 to spare on every side.\" This is a constraint for the simulation setup. So we must choose sizes such that the object's bounding box (as defined by size_m) can fit inside the container's inner volume with 0.01 clearance. That means we need to either make the knife smaller or the mug larger. But the rule says \"Give the object and the target the sizes they have in real life.\" So we must use realistic sizes. There is a conflict.\n\nPerhaps the knife is a small knife, like a pocket knife? But it says \"black knife\". Could be a steak knife? Or maybe the mug is a large beer mug? A large mug can have diameter 10-12 cm. Still not 18 cm. A knife could be a small paring knife ~10 cm blade + handle ~20 cm total. But maybe the knife is placed diagonally? The container is round, the object is a box. The condition \"0.01 to spare on every side\" might be interpreted as the object's projection on the bottom must fit within the container's inner area with 0.01 margin. If the object is placed vertically, its projection is the cross-section of the handle? But the object's size_m is its full length, width, height as it rests on the table. That is the bounding box of the object in its resting pose. When the robot picks it up, it can reorient it. The container must be able to contain the object in some orientation. The rule doesn't specify that the object must fit in its resting orientation. It just says \"The object must fit inside with 0.01 to spare on every side.\" This is a geometric constraint for the simulation to be valid. So we must ensure that the object's dimensions (length, width, height) can fit inside the container's inner dimensions (which are defined by half_m and height_m) with 0.01 clearance. For a container, the inner volume is: if footprint square, it's a square prism of side 2*half_m and height height_m. If round, it's a cylinder of radius half_m and height height_m. The object is a box of size_m. The object can be rotated arbitrarily when placed inside. So we need to check if there exists an orientation such that the box fits inside the container with 0.01 clearance on all sides. That is a more complex packing problem. But the rule likely simplifies: \"The object must fit inside with 0.01 to spare on every side.\" Probably means the object's length, width, height must each be <= container's corresponding inner dimensions minus 0.02. For a square container, inner length = inner width = 2*half_m, inner height = height_m. So we need object length <= 2*half_m - 0.02, object width <= 2*half_m - 0.02, object height <= height_m - 0.02. For a round container, the inner horizontal cross-section is a circle of radius half_m. The object's horizontal projection (a rectangle of length x width) must fit inside that circle with 0.01 clearance on all sides. That means the rectangle's circumscribed circle radius must be <= half_m - 0.01. The rectangle's circumscribed circle radius is half the diagonal: sqrt((length/2)^2 + (width/2)^2). So condition: sqrt((length/2)^2 + (width/2)^2) + 0.01 <= half_m. And object height <= height_m - 0.01? Actually vertical clearance: object height <= height_m - 0.01? The rule says \"every side\", which includes top and bottom? Probably the object must not touch the bottom? It sits on the bottom, so bottom clearance is zero. \"Every side\" likely means the four vertical sides. So horizontal clearance 0.01 on each vertical side. Vertical clearance might not be required, but to be safe, we can have object height < height_m.\n\nGiven the ambiguity, I'll choose a square container to simplify. But a mug cup is typically round. However, the target kind is \"container\", footprint can be \"square\" or \"round\". We can choose \"round\" for a mug. But then we need to satisfy the fit condition. Let's see if we can find realistic sizes that satisfy.\n\nOption 1: Use a small knife (e.g., a butter spreader) length 0.12 m, width 0.02 m, height 0.005 m. Mug inner radius 0.06 m (diameter 12 cm), height 0.1 m. Half diagonal = sqrt(0.06^2 + 0.01^2) = 0.0608. Half_m - 0.01 = 0.05. 0.0608 > 0.05, still not fit. Need half_m >= 0.0708. So radius at least 7 cm. That's a mug of 14 cm diameter, which is large but possible (a large soup mug). But typical mug is 8 cm. However, \"mug cup\" could be a large mug. Let's check typical large mug: maybe a \"beer mug\" can be 10 cm diameter. 14 cm is more like a bowl. But we can fudge a bit: maybe the knife is a small paring knife with length 0.1 m (10 cm). Width 0.015 m. Half diagonal = sqrt(0.05^2 + 0.0075^2) = 0.0506. Half_m = 0.06 gives clearance 0.0094 < 0.01. Need half_m = 0.0606. So radius 6.06 cm, diameter 12.12 cm. That's a large mug but plausible for a \"mug cup\" maybe a camping mug. I think we can choose a mug with inner radius 0.07 m (diameter 14 cm) and height 0.12 m. That is a large mug but still a mug. And a knife of length 0.12 m, width 0.02 m, height 0.01 m. Then half diagonal = sqrt(0.06^2 + 0.01^2) = 0.0608. Half_m = 0.07, clearance = 0.0092 < 0.01. Still not enough. Need half_m >= 0.0708. So set half_m = 0.08. That's diameter 16 cm, which is a bowl. Hmm.\n\nMaybe the object is not lying flat? The object's size_m is as it rests on the table. A knife could rest on its side, so its height is the thickness (0.005), width is the blade width (0.02), length is total length (0.2). That's what we used. If the knife rests on its handle, the height could be larger. But typically it lies flat.\n\nAlternatively, the container could be square. A square mug? Unlikely.\n\nMaybe the interpretation is that the object's bounding box must fit inside the container's bounding box with 0.01 clearance on each side, meaning the container's inner dimensions (width, depth, height) must be at least object's dimensions + 0.02. For a round container, the inner width and depth are both 2*half_m. So we need 2*half_m >= object length + 0.02 and 2*half_m >= object width + 0.02. That is a simpler interpretation: the container is treated as a square for fitting purposes? But the footprint is round, but the inner space is cylindrical. The phrase \"half_m is its inner half-width or radius\" suggests that for round, half_m is radius. The condition \"object must fit inside with 0.01 to spare on every side\" might be implemented in the simulator as: the object's axis-aligned bounding box (in the container's coordinate frame) must be within the container's inner volume with 0.01 margin. Since the robot can place the object in any orientation, we can align the object's length with the container's diameter. But the container is round, so the maximum length that can fit is 2*half_m. So we need object length <= 2*half_m - 0.02. And object width <= 2*half_m - 0.02. And object height <= height_m - 0.02. That is a sufficient condition (if the object is placed axis-aligned). But the object could be rotated to fit a longer object? In a circle, the longest line segment that fits is the diameter. So the object's length cannot exceed the diameter. So object length <= 2*half_m. With 0.01 clearance on each end, object length <= 2*half_m - 0.02. Similarly, the width must fit within the circle at that position. If the object is centered, the maximum width at the center is the diameter. But if the object is long, its width must fit within the circle at the ends. Actually, if the object is a rectangle of length L and width W, to fit inside a circle of radius R with clearance c, we need the rectangle's circumscribed circle radius <= R - c. The circumscribed circle radius is sqrt((L/2)^2 + (W/2)^2). So condition: sqrt((L/2)^2 + (W/2)^2) + 0.01 <= half_m. That is the exact condition for a centered rectangle. The robot could place it off-center? But likely it will center it. The rule doesn't specify placement algorithm. To be safe, we should satisfy the centered condition.\n\nGiven the difficulty, perhaps the user expects us to use typical sizes and not worry about the fit condition? But the rule says \"The object must fit inside with 0.01 to spare on every side.\" This is a hard constraint for the scene setup. So we must choose sizes that satisfy it. Since we are the ones defining the sizes, we can choose realistic sizes that also satisfy the constraint. We can define a slightly larger mug and a slightly smaller knife. For example, a \"black knife\" could be a small dessert knife (length 15 cm). A \"mug cup\" could be a large travel mug (inner diameter 10 cm). Let's calculate: Knife: length 0.15, width 0.02, height 0.01. Half diagonal = sqrt(0.075^2 + 0.01^2) = 0.0757. Need half_m >= 0.0857. So radius 8.57 cm, diameter 17.14 cm. That's a large mug. But maybe the mug is a \"cup\" like a large paper cup? A large paper cup can have diameter 9 cm at top. Not 17.\n\nMaybe the knife is placed vertically inside the mug. In that case, the object's footprint when placed inside is not its resting footprint. The object's size_m is its size as it rests on the table. When the robot picks it up, it can reorient it. The container must accommodate the object in some orientation. The condition \"object must fit inside with 0.01 to spare on every side\" likely refers to the object's dimensions (the box) fitting inside the container's inner volume. The container's inner volume is defined by half_m and height_m. For a round container, the horizontal cross-section is a circle of radius half_m. The object's box has dimensions L, W, H. To fit inside, there must exist an orientation such that the box fits in the cylinder with 0.01 clearance. This is equivalent to: the box's minimal circumscribed cylinder radius must be <= half_m - 0.01, and box height <= height_m - 0.01. The minimal circumscribed cylinder radius for a box is half the minimal diagonal of the box's projection? Actually, the box can be rotated arbitrarily. The problem of fitting a box into a cylinder: the box fits if its longest dimension fits along the cylinder axis? But the cylinder is vertical. The box can be placed with its longest dimension vertical? But the container height is height_m. The box height is one of its dimensions. The box can be oriented such that its height (the smallest dimension) is vertical? Actually, the box has three dimensions: length, width, height (as it rests). When placed inside, the robot can rotate it so any dimension aligns with vertical. The container's vertical dimension is height_m. So we need one of the box's dimensions <= height_m - 0.02 (for top and bottom clearance? The rule says \"every side\", likely includes top and bottom? The object sits on the bottom of the container, so bottom clearance is zero. Top clearance maybe 0.01? The rule says \"with 0.01 to spare on every side.\" That could mean all six faces. But if it sits on the bottom, the bottom face has 0 clearance. So maybe only the four vertical sides and the top. So we need the vertical dimension of the box (whichever is aligned vertical) <= height_m - 0.01. The other two dimensions must fit in the horizontal circle with 0.01 clearance on all sides (i.e., the rectangle formed by those two dimensions must fit in the circle with 0.01 margin). So we can choose which dimension is vertical. The box dimensions: L=0.2, W=0.02, H=0.01. The smallest is H=0.01. So we can align H vertical. Then the horizontal dimensions are L and W. They must fit in the circle. As we saw, that requires half_m >= sqrt((L/2)^2 + (W/2)^2) + 0.01. For L=0.2, W=0.02, that's 0.1005+0.01=0.1105. So half_m >= 0.1105. That's a radius of 11 cm, diameter 22 cm. That's a bowl.\n\nIf we align L vertical, then vertical dimension 0.2 must be <= height_m - 0.01. So height_m >= 0.21. The horizontal dimensions are W=0.02 and H=0.01. They fit easily in a small circle. But then the knife would be standing upright in the mug. That is realistic: you put a knife in a mug handle up. The mug height is typically 10 cm (0.1 m). 0.2 > 0.1, so the knife would stick out. But a knife's total length might be 20 cm, mug height 10 cm, so it sticks out. That's fine, the object doesn't have to be fully enclosed? The goal: \"the object ends up inside the target.\" Inside could mean partially inside. But the rule says \"For 'inside', the target is a 'container': half_m is its inner half-width or radius (0.03 to 0.15), height_m its wall height (0.005 to 0.3). The object must fit inside with 0.01 to spare on every side.\" This suggests the entire object must be inside the container's volume. So the object must be fully contained. So the container must be taller than the object if the object is placed vertically. A typical mug is not taller than a knife. So the knife must be placed horizontally. But then the mug must be wide enough. A typical mug is not wide enough. So there is a conflict with real-life sizes.\n\nPerhaps the \"black knife\" is a small knife, like a pocket knife folded? But it says \"knife\", not \"folded knife\". Or maybe it's a butter knife that is short. Let's assume a small knife: length 0.12 m (12 cm), width 0.015 m, height 0.005 m. Mug: inner radius 0.07 m (14 cm diameter), height 0.1 m. Then horizontal fit: sqrt(0.06^2 + 0.0075^2) = 0.0605. +0.01 = 0.0705. half_m=0.07 gives clearance 0.0005 < 0.01. Slightly off. If half_m=0.071, it's okay. But half_m max is 0.15. We can set half_m=0.08. That's a mug with 16 cm diameter. That's a large mug but possible. And height_m=0.1. Object height 0.005 < 0.1 - 0.01. So that works.\n\nBut the rule says \"Give the object and the target the sizes they have in real life.\" So we need to pick realistic sizes. Let's think of a specific real knife and mug. A typical table knife (like a dinner knife) is about 23 cm long. A typical mug inner diameter is 8 cm. They don't fit. However, in a robot simulator, they might not care about real-life accuracy? But the rule explicitly says to give real-life sizes. Maybe the scene is not required to be physically plausible? The rule is part of the instruction to me. I must follow it. So I must choose sizes that are realistic AND satisfy the fit constraint. That means I need to pick a knife and mug that are compatible. For example, a \"black knife\" could be a small paring knife (blade 8 cm, total 18 cm). Still long. A \"mug cup\" could be a large beer stein (diameter 10 cm). Not enough.\n\nMaybe the knife is placed diagonally in the mug? The condition \"0.01 to spare on every side\" might be interpreted as the object's axis-aligned bounding box in the container's coordinate system (which is fixed) must have 0.01 clearance. The container's coordinate system might be aligned with the table. The robot places the object in the container without rotating the container. The object can be rotated. The container is round, so rotation doesn't matter. The object's bounding box in the horizontal plane is a rectangle of size L x W (if the object's height is vertical). But the object could be tilted? The simulator probably only allows vertical placement (flat or upright). Usually these simulators assume the object is placed with its bottom face on the container bottom, and its orientation is such that its height is vertical. The object's height is the dimension that was vertical on the table. When picked up, the gripper might keep the same orientation? Or it can reorient. The rule doesn't specify.\n\nGiven the ambiguity, I'll assume the simplest: the object is placed in the container with the same orientation as on the table (i.e., lying flat). Then the container must be larger than the object's footprint. So we need a large container. But a \"mug cup\" is not typically that large. However, we can define a \"mug cup\" as a large mug, e.g., a \"jumbo mug\" with 12 cm inner diameter. And a \"black knife\" as a small knife, e.g., a 10 cm cheese knife. Let's set:\n\nKnife: length 0.10 m, width 0.02 m, height 0.01 m. (10 cm long, 2 cm wide, 1 cm thick). That's a small knife but plausible for a dessert knife.\n\nMug: inner radius 0.065 m (diameter 13 cm), height 0.1 m. Footprint round. half_m = 0.065. Check fit: half diagonal = sqrt(0.05^2 + 0.01^2) = 0.05099. half_m - 0.01 = 0.055. 0.05099 <= 0.055, so clearance ~0.004. Wait, 0.055 - 0.05099 = 0.00401, which is less than 0.01. The condition is \"with 0.01 to spare on every side.\" That means the distance from object's extent to container wall must be at least 0.01. The object's half-diagonal is 0.05099. The container radius is 0.065. The clearance is 0.065 - 0.05099 = 0.01401. That is > 0.01. Because the object's farthest point is at distance half-diagonal from center. The container wall is at radius half_m. So clearance = half_m - half_diagonal. We need that >= 0.01. So half_m >= half_diagonal + 0.01. half_diagonal = 0.05099, so half_m >= 0.06099. 0.065 >= 0.06099, so clearance = 0.00401? Wait: 0.065 - 0.05099 = 0.01401. That is > 0.01. So it's fine. I miscalculated: half_m - 0.01 = 0.055. The condition is half_diagonal <= half_m - 0.01? Actually \"0.01 to spare on every side\" means the gap between object and container is at least 0.01. The gap is half_m - half_diagonal. So we need half_m - half_diagonal >= 0.01. So half_m >= half_diagonal + 0.01. With half_m=0.065, half_diagonal",
+   "sampled": []
+  },
+  "dev_v0_0181": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.2], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.25, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_avocado_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.06], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_avocado_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.05], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_avocado_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.06, 0.05], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.12, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_avocado_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_avocado_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.07, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_battery_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.0505, 0.0145, 0.0145], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_battery_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.0145, 0.0145, 0.0505], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.3, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_battery_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_battery_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.014, 0.014], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_battery_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.051], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_crayon_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.008, 0.008], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_crayon_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.075, 0.008, 0.008], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_crayon_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.007, 0.007], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_crayon_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.01, 0.01], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.065, \"height_m\": 0.1, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_crayon_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.008, 0.008], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_cutter_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.025], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.05, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_cutter_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.02], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.4, -0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_cutter_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_cutter_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.02], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.02, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_cutter_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_eggplant_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.07, 0.1], \"xy_m\": [0.5, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_eggplant_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.07, 0.08], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.12, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_eggplant_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.07, 0.09], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_eggplant_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.1], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_eggplant_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.07, 0.12], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.7, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_eraser_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.03, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_eraser_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.03, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_eraser_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_eraser_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_eraser_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.02, 0.01], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_lighter_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.025, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.2, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_lighter_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.025, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.025, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_lighter_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.025, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.055, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_lighter_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.025, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.052, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_lighter_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.025, 0.015], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_marshmallow_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.035, 0.025], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.03, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_marshmallow_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.035, 0.025], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.0335, \"height_m\": 0.067, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_marshmallow_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.02, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_marshmallow_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.035, 0.025], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_marshmallow_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.03, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_microphone_00": {
+   "greedy": "The task is to set up a scene for \"put the microphone into the can\". The object is a microphone, target is a can.\n\nFirst, determine real-life sizes:\n- A typical handheld microphone (like a dynamic vocal mic): roughly 5 cm diameter, 15-20 cm length. But the object must be a box that encloses it. The gripper closes across the width, so width \u2264 0.075 m (7.5 cm). A microphone body is roughly cylindrical, say 5 cm diameter, 18 cm length. The enclosing box: length = 0.18 m, width = 0.05 m, height = 0.05 m (since it's lying on its side on the table). But the width is the dimension across which the gripper closes. The gripper closes across the width, so width must be \u2264 0.075. 0.05 is fine. However, the object stands on the table. If the microphone is lying on its side, its height (vertical) would be the diameter (0.05), width (horizontal across gripper) would be the other diameter? Actually, the box encloses the object as it rests on the table. The size_m: [length, width, height] where length and width are horizontal dimensions, height is vertical. The gripper closes across the width. So we need to orient the microphone such that the width is the smaller horizontal dimension. If the microphone is lying lengthwise along x, then length = 0.18, width = 0.05, height = 0.05. That works.\n\nBut the microphone might be a stand microphone? The task says \"microphone\", likely a handheld. We'll assume typical dynamic microphone: length ~0.18 m, diameter ~0.05 m.\n\nTarget: a can. Typical soda can: diameter ~6.6 cm (radius 0.033 m), height ~12 cm (0.12 m). But the target is a container: half_m is inner half-width or radius. For a can, inner radius ~0.03 m (since wall thickness). Height_m is wall height ~0.12 m. The object must fit inside with 0.01 m spare on every side. The microphone box: length 0.18, width 0.05, height 0.05. The can inner radius 0.03 means diameter 0.06. The microphone width 0.05 fits with 0.005 spare? Actually spare on every side: the object's horizontal cross-section must fit inside the container's inner cross-section with 0.01 m clearance on each side. The container is round, so the object's bounding box must fit inside a circle of radius half_m. The object's horizontal dimensions are length and width. For a box to fit inside a circle, the diagonal of the box's horizontal cross-section must be less than 2*half_m - 0.02? Actually \"0.01 to spare on every side\" means if the container is round, the object's horizontal extent must be at least 0.01 m from the wall all around. So the maximum half-width of the object's horizontal projection must be \u2264 half_m - 0.01. The object's horizontal projection is a rectangle of size length x width. The farthest distance from center to corner is sqrt((length/2)^2 + (width/2)^2). That must be \u2264 half_m - 0.01. But the object is a box, and we can orient it. However, the object's yaw is given. The target is a container, and the object must end up inside. The condition for fitting: the object's bounding box (horizontal) must fit inside the container's inner footprint with 0.01 clearance. Since the container is round, the condition is that the object's horizontal extent (the circle that encloses its horizontal projection) radius \u2264 half_m - 0.01. The horizontal projection radius is half the diagonal of the rectangle. So we need sqrt((L/2)^2 + (W/2)^2) \u2264 half_m - 0.01.\n\nGiven microphone L=0.18, W=0.05, half diagonal = sqrt(0.09^2+0.025^2)=sqrt(0.0081+0.000625)=sqrt(0.008725)=0.0934 m. That requires half_m \u2265 0.1034 m. But a typical can has inner radius ~0.03 m. That's way too small. So a microphone cannot fit inside a standard soda can. Maybe the \"can\" is a larger can, like a coffee can or a paint can? Or maybe the microphone is a small lavalier microphone? The task says \"microphone\" and \"can\". Could be a small microphone like a lapel mic? But typical \"microphone\" implies a handheld. However, the simulator might not require strict real-life scaling? The rules: \"Give the object and the target the sizes they have in real life.\" So we must use real-life sizes. But a microphone does not fit in a can. Perhaps the \"can\" is a large container like a trash can? But \"can\" usually means a metal can. Could be a \"can\" as in a cylindrical container, maybe a large coffee can (radius ~0.07 m, height ~0.17 m). Still, microphone length 0.18 might not fit height-wise? The container height is wall height. The object's height (vertical) is 0.05, so that fits. But horizontally, the microphone length 0.18 is too long for a typical can diameter.\n\nMaybe the microphone is a small \"microphone\" like a headset mic? But the object is a box that encloses it. Could be a \"microphone\" as in a studio microphone which is larger? Actually, a typical dynamic microphone (Shure SM58) is about 0.16 m long, 0.05 m diameter. A typical can (soda) is 0.066 m diameter, 0.12 m tall. So it doesn't fit.\n\nPerhaps the \"can\" is a \"can\" as in a \"canister\" or a \"tin can\" that is larger? Or maybe the microphone is a \"microphone\" that is small, like a lavalier microphone (the capsule is ~0.01 m). But the phrase \"put the microphone into the can\" suggests a prop scenario. In many robotics demos, they use a small microphone (like a toy) and a can. But the rules say real-life sizes. Let's think: There is a known benchmark: \"put the microphone into the can\" might be from a dataset. Possibly the microphone is a small object? Actually, in the YCB dataset or similar, there is a \"microphone\" object? Not sure.\n\nAlternatively, maybe the microphone is a \"microphone stand\" or something? But the object to move is \"microphone\". Could be a \"microphone\" that is a box shape? The rules: \"The object is the box that encloses it.\" So we can choose a box that represents a microphone. The real-life size of a microphone: length ~0.2 m, width ~0.05 m, height ~0.05 m. The can: inner radius ~0.035 m, height ~0.12 m. They don't fit. So perhaps the can is a \"can\" that is larger, like a \"paint can\" (radius ~0.075 m, height ~0.15 m). Still, the microphone length 0.2 is longer than the can diameter 0.15. So it wouldn't fit horizontally.\n\nWait: The object must fit inside with 0.01 to spare on every side. That means the object's horizontal dimensions must be less than the container's inner diameter minus 0.02. For a round container, the object's length and width must both be less than 2*(half_m - 0.01) if aligned with axes? Actually, if the object is a box, to fit inside a cylinder, the box's horizontal projection must be within the circle. The condition is that the box's circumscribed circle radius \u2264 half_m - 0.01. The circumscribed circle radius is half the diagonal. So we need diagonal/2 \u2264 half_m - 0.01 => diagonal \u2264 2*half_m - 0.02. For a microphone with L=0.18, W=0.05, diagonal=0.186. So 2*half_m \u2265 0.206 => half_m \u2265 0.103. That's a radius of 10.3 cm, diameter 20.6 cm. That's a large can, like a large coffee can or a bucket. But a \"can\" could be a \"coffee can\" which is about 10 cm radius? Actually, a typical coffee can (like a large metal coffee container) might have diameter ~15 cm (radius 0.075). That's still too small. A paint can (1 gallon) has diameter ~16 cm (radius 0.08). Still too small. A 5-gallon bucket has radius ~0.15. But that's a bucket, not a can.\n\nMaybe the microphone is smaller: a \"microphone\" could be a \"condenser microphone\" which is smaller? Or a \"microphone\" in the context of a tabletop scene might be a \"toy microphone\" of size ~0.05 m length. But the rules say real-life sizes. Let's check typical sizes: A lavalier microphone (the capsule) is about 0.5 cm diameter, 1 cm long. But that's not a \"microphone\" typically; it's a \"lapel mic\". A \"microphone\" usually refers to a handheld. However, in some datasets (like the \"put the microphone into the can\" task from the \"Language-Conditioned Imitation\" or \"ALFRED\" benchmark?), there might be specific objects. I recall a task \"put the microphone in the can\" from the \"VirtualHome\" or \"ALFRED\" dataset? Actually, ALFRED has tasks like \"put the microphone in the can\". In ALFRED, the objects are 3D models with realistic sizes. Let me think: In the ALFRED dataset, there is a \"microphone\" object (a handheld microphone) and a \"can\" object (a soda can). But they might not be expected to fit? The task might be to put the microphone into the can, but the can is large enough? In ALFRED, the can might be a \"trash can\"? But it says \"can\", not \"trash can\". There is a \"can\" object in the YCB dataset? YCB has a \"can\" (soda can) and a \"microphone\"? Not sure.\n\nGiven the rules, we must assign sizes that satisfy the fitting constraint. The rule: \"The object must fit inside with 0.01 to spare on every side.\" So we must choose sizes that satisfy this. Since we are to give real-life sizes, we need to pick a microphone and a can that are compatible. Perhaps a \"microphone\" is a small \"microphone\" like a \"microphone\" used in a conference (a small cylindrical microphone). But typical conference microphones are also ~0.3 m long. Hmm.\n\nMaybe the \"can\" is a \"can\" as in a \"canister\" for microphone? Like a microphone case? But the target is \"can\". Could be a \"tin can\" that is large, like a \"coffee can\" (radius 0.075, height 0.17). Then the microphone must be smaller. Could the microphone be a \"microphone\" that is a small \"lavalier microphone\" with a box of size 0.02x0.01x0.01? That seems unrealistic.\n\nAlternatively, maybe the object is not the microphone itself but a \"microphone\" that is a box-shaped object? The rule: \"The object is the box that encloses it.\" So we can define the box dimensions. The real-life size of a microphone: if it's a typical dynamic microphone, it's about 18 cm long, 5 cm diameter. If it's a \"microphone\" like a \"studio microphone\" (large diaphragm), it's bigger. But there are small \"microphones\" like \"spy microphones\" but not typical.\n\nGiven the constraints of the simulation, the width must be at most 0.075. That's fine. The object's size_m each from 0.005 to 0.3. The target half_m from 0.03 to 0.15. So the maximum half_m is 0.15. That means the maximum inner diameter is 0.3. The object's diagonal must be \u2264 2*half_m - 0.02. With half_m max 0.15, max diagonal = 0.28. So an object with length 0.18, width 0.05 has diagonal 0.186, which fits if half_m \u2265 0.103. But half_m max is 0.15, so it's possible if we choose a can with half_m = 0.11 or so. But is there a real-life can with inner radius 0.11? That's a diameter of 22 cm. That's a large can, like a \"coffee can\" (maybe 15 cm diameter) or a \"paint can\" (18 cm). 22 cm is more like a bucket. But the rule says \"Give the object and the target the sizes they have in real life.\" So we must use real-life sizes. If no real-life can fits a real-life microphone, then perhaps the microphone is not a handheld but a \"microphone\" that is small? Let's search memory: In the \"RLBench\" or \"ManiSkill\" datasets, there is a task \"put the microphone into the can\". I recall a dataset called \"Language-Tabletop\" where objects are: microphone (size ~0.05x0.05x0.15?), can (size ~0.07 radius, 0.12 height). Not sure.\n\nMaybe the microphone is a \"microphone\" that is a small rectangular box? Like a \"microphone\" prop in a tabletop setting might be a small object. But the instruction says real life.\n\nLet's think of a \"can\" as a \"soup can\" (radius 0.035, height 0.11). A microphone that fits inside would need to be very small. Could be a \"microphone\" like a \"MEMS microphone\" but that's tiny. Not realistic.\n\nPerhaps the \"microphone\" is a \"microphone stand\" or \"microphone boom\"? No.\n\nWait: The task is \"put the microphone into the can\". In many robotics simulation environments (like TDW, or the \"tabletop scene\" from the \"robosuite\"), there are predefined objects. For example, in the \"RoboSuite\" or \"MimicGen\" they have a \"microphone\" object that is about 0.1 m long and 0.02 m wide? Not sure.\n\nGiven the rules, we must produce a JSON. We need to decide on numbers that satisfy constraints and are plausible real-life sizes. Let's assume a \"microphone\" is a typical handheld dynamic microphone: length 0.18 m, width 0.05 m, height 0.05 m. For the can, we need a can that can fit this. A \"can\" could be a \"large coffee can\" (like a 3 lb coffee can) which has diameter ~0.15 m (radius 0.075) and height ~0.2 m. That's still too small for diagonal 0.186? Actually, radius 0.075 gives diameter 0.15. The object's diagonal is 0.186 > 0.15, so it wouldn't fit. But if the microphone is placed vertically? The object stands on the table, so its height is vertical. The horizontal cross-section is length x width. To fit inside a round container, the horizontal cross-section must fit. If the microphone is placed standing upright (height 0.18, footprint 0.05x0.05), then the horizontal cross-section is 0.05x0.05, diagonal 0.0707. That would fit in a can with radius 0.035+0.01=0.045? Actually, if the microphone stands upright, its height is 0.18, but the container height must be >0.18+0.01? The container height is wall height. The object's height is 0.18, so container height must be at least 0.19. A typical can height is 0.12, so not enough. But a large can could be 0.2 m tall. But then the horizontal cross-section is small. However, the object's size_m is defined as [length, width, height] as it rests on the table. The object stands on the table. If the microphone is lying on its side, height is 0.05. If it's standing upright, height is 0.18, and length/width are 0.05/0.05. The gripper closes across the width. The width must be \u22640.075. Both orientations have width 0.05. So both are possible. But which is \"as it rests on the table\"? The initial state: \"At the start the object stands on the table, clear of the target.\" It doesn't specify orientation. We can choose the orientation via yaw_rad and the size_m. The size_m is the full length, width, height as it rests. So we can decide the resting orientation. If we want it to fit inside the can, we might choose the orientation that fits. But the target is a container, and the goal is the object ends up inside the target. The simulation will likely simulate the robot picking it up and placing it inside. The object's orientation when placed inside might be different? But the initial size_m is as it rests on the table. The fitting condition is for the final state? The rule: \"The object must fit inside with 0.01 to spare on every side.\" This likely refers to the final placement. But the object's size_m is its dimensions as a box. The box dimensions are fixed. The container has half_m and height_m. The object's box must fit inside the container's inner volume. The container's inner volume is a cylinder of radius half_m and height height_m. The object's box (with dimensions length, width, height) must fit inside that cylinder with 0.01 clearance on all sides. That means: length \u2264 2*(half_m - 0.01), width \u2264 2*(half_m - 0.01), and height \u2264 height_m - 0.01? Actually, \"on every side\" suggests clearance in all directions: horizontally, the box must be within the cylinder with 0.01 gap to the wall; vertically, 0.01 gap to the bottom and top? The container has a bottom (table) and walls of height height_m. The object sits on the table inside the container. So the bottom clearance is 0 (it sits on table). The top clearance: object height \u2264 height_m - 0.01. Horizontally: the box's horizontal projection (a rectangle of length x width) must be inside the circle of radius half_m with 0.01 clearance. That means the rectangle's circumscribed circle radius \u2264 half_m - 0.01. The rectangle's circumscribed circle radius is half the diagonal. So sqrt((L/2)^2 + (W/2)^2) \u2264 half_m - 0.01.\n\nWe can choose the microphone dimensions and can dimensions to satisfy this with real-life sizes. Let's find a real-life microphone and can that fit. Perhaps the microphone is a \"wireless microphone\" that is shorter? Some handheld microphones are about 0.12 m long, 0.035 m diameter. Then L=0.12, W=0.035, H=0.035. Diagonal = sqrt(0.12^2+0.035^2)=0.125. Half_m needed \u2265 0.0725. A can with radius 0.075 (diameter 0.15) would work. That's a typical large can (e.g., a 16 oz can). But a soda can is 0.066 diameter. A \"can\" could be a \"beer can\" (same). A \"coffee can\" is larger. But \"can\" without modifier often means a standard 12 oz soda can. However, in many tabletop environments, \"can\" refers to a soda can. But then a microphone wouldn't fit. So maybe the microphone is a \"microphone\" that is a small object like a \"microphone\" from a toy set? But the rule says real life.\n\nLet's check the ALFRED dataset: In ALFRED, there is a task \"put the microphone in the can\". The objects are from the \"YCB\" dataset? YCB has a \"microphone\" (a handheld microphone) and a \"can\" (a soda can). In YCB, the microphone is about 0.2 m long, the can is 0.07 m diameter. They don't fit. But the task might be to put the microphone *on* the can? But the task says \"into\". In ALFRED, the task is \"put the microphone in the can\" and it's considered a \"placement\" task where the object is placed inside a container. The container might be a \"box\" or \"bowl\". But here it's \"can\". Maybe the can is a \"trash can\"? But it says \"can\". In the \"Language-Tabletop\" dataset from \"RoboSuite\", there is a \"can\" object that is a \"soda can\". And a \"microphone\" object that is a \"handheld microphone\". They might not be intended to fit; but the rule here explicitly says \"The object must fit inside with 0.01 to spare on every side.\" So for this simulator, we must choose sizes that fit. Therefore, we must interpret \"microphone\" and \"can\" as specific objects that do fit. Perhaps the microphone is a \"lavalier microphone\" (the small clip-on mic) and the can is a \"soda can\". A lavalier mic capsule is about 0.01 m diameter, 0.02 m long. That would fit easily. But is that called a \"microphone\"? Usually \"microphone\" refers to the whole device, but the capsule is the microphone. In common language, \"microphone\" could be the capsule. However, in a tabletop scene, a \"microphone\" might be a small object. But the rule \"Give the object and the target the sizes they have in real life.\" If we take a lavalier microphone, its size is tiny. But then the gripper width constraint: width \u2264 0.075, that's fine. The size_m each from 0.005 to 0.3. A lavalier mic box could be 0.02x0.01x0.01. That's within range.\n\nBut what about the can? A soda can: inner radius ~0.03, height ~0.12. That would fit a lavalier mic with plenty of space. That seems plausible. However, a lavalier microphone is often called a \"lapel microphone\" or \"lavalier mic\". The term \"microphone\" alone might be ambiguous.\n\nAnother possibility: The microphone is a \"microphone\" like a \"studio microphone\" which is large, and the can is a \"trash can\" (large). But \"can\" vs \"trash can\". The target kind is \"container\". A trash can is a container. But the footprint is \"round\" and half_m up to 0.15. A trash can could have radius 0.15, height 0.3. That would fit a large microphone. But is a trash can called a \"can\"? Sometimes \"can\" is short for \"trash can\". But usually \"can\" means a small metal container.\n\nGiven the ambiguity, we need to decide on numbers that are realistic for some interpretation and satisfy constraints. The simulator expects a JSON with specific keys. We'll choose a microphone that is a typical handheld microphone but maybe a bit smaller, and a can that is a larger can (like a coffee can). Let's check real-life sizes:\n\n- Handheld dynamic microphone (Shure SM58): length 185 mm, diameter 51 mm. So box: length=0.185, width=0.051, height=0.051.\n- Coffee can (e.g., Folgers coffee can): diameter ~15 cm (0.15 m), height ~17 cm (0.17 m). Inner radius ~0.075, height ~0.17.\nCheck fit: diagonal = sqrt(0.185^2+0.051^2)=0.192. half_m needed = 0.192/2 + 0.01 = 0.096+0.01=0.106. Coffee can half_m=0.075, too small.\n- Large paint can (1 gallon): diameter ~16.5 cm (0.165), radius 0.0825. Still too small.\n- 5-gallon bucket: diameter ~30 cm (0.3), radius 0.15. That's the max half_m allowed (0.15). Then half_m=0.15, max diagonal = 2*(0.15-0.01)=0.28. Our microphone diagonal 0.192 fits. But a 5-gallon bucket is not typically called a \"can\". It's a \"bucket\" or \"pail\".\n\nMaybe the microphone is a \"microphone\" that is a small \"condenser microphone\" like a \"pencil microphone\"? Some microphones are short: e.g., a \"boundary microphone\" or \"podcast microphone\" like the Blue Yeti? The Blue Yeti is about 0.12 m tall, 0.12 m wide? Not sure.\n\nLet's search memory for \"microphone\" in the \"Object set\" of the \"Tabletop\" simulator from the \"RoboSuite\" or \"ManiSkill\". In the \"ManiSkill\" dataset, there are objects: \"microphone\" (a handheld mic), \"can\" (a soda can). They have specific sizes. I can try to recall: In the YCB dataset, the microphone has dimensions: 0.05 x 0.05 x 0.18? Actually, YCB objects have bounding boxes. The microphone (class 05) maybe? I don't remember.\n\nGiven the rules, we must produce a valid JSON. The simulator will check constraints. So we must ensure:\n- object.size_m: [L, W, H] each 0.005-0.3, W \u2264 0.075.\n- object.xy_m: x in [0.3,0.7], y in [-0.3,0.3].\n- object.yaw_rad: [-1.57,1.57].\n- target.kind: \"container\"\n- target.footprint: \"round\" (since can is round)\n- target.half_m: 0.03 to 0.15\n- target.height_m: 0.005 to 0.3\n- target.xy_m: x in [0.3,0.7], y in [-0.3,0.3].\n- The object must fit inside target with 0.01 spare: sqrt((L/2)^2+(W/2)^2) \u2264 half_m - 0.01, and H \u2264 height_m - 0.01.\n- At start, object stands on table clear of target: so object's xy should not overlap target's footprint. We'll place them apart.\n\nWe need to pick numbers that satisfy these. Let's choose a microphone that is not too long. Perhaps a \"microphone\" that is a \"microphone\" used in a conference room (a gooseneck microphone) but only the microphone head? The head is small. But the object is the whole microphone? The task says \"pick up one object and put it inside one target.\" The object is \"microphone\". In many tabletop manipulation tasks, the microphone is a small object. For example, in the \"RAVENS\" benchmark, there is a \"microphone\" object that is about 0.04 m long. I'm not sure.\n\nLet's think of a \"microphone\" as a \"lavalier microphone\" (the small capsule). Real-life size: ~0.01 m diameter, 0.02 m length. That would be a box: length=0.02, width=0.01, height=0.01. That fits easily in a soda can (half_m=0.03, height_m=0.12). But is that called a \"microphone\"? People might say \"put the microphone in the can\" meaning the lavalier mic. However, a lavalier mic usually has a wire. But the object is just the microphone capsule.\n\nAlternatively, a \"microphone\" could be a \"microphone\" from a toy karaoke set: a small plastic microphone about 0.1 m long, 0.03 m wide. That could fit in a larger can.\n\nGiven the constraints, I'll choose a microphone that is a typical handheld microphone but with a smaller length? But we must be realistic. Let's check real-life sizes of a \"microphone\" that is a \"dynamic microphone\" but maybe a \"small diaphragm\" one: e.g., Shure Beta 57A: length 165 mm, diameter 38 mm. So L=0.165, W=0.038, H=0.038. Diagonal = sqrt(0.165^2+0.038^2)=0.169. Half_m needed = 0.169/2+0.01=0.0945. So a can with half_m=0.1 (radius 10 cm, diameter 20 cm) would work. Is there a can with 20 cm diameter? A large coffee can (like a 3 lb coffee can) is about 15 cm diameter. A \"paint can\" (1 gallon) is 16.5 cm. A \"5-gallon bucket\" is 30 cm. But a \"can\" could be a \"large can\" like a \"institutional size can\" (e.g., #10 can) which is about 6 inches diameter (15 cm) and 7 inches tall. That's radius 0.075. Still too small. A #10 can is 6.03 inches diameter (15.3 cm). So radius 0.0765. Not enough.\n\nWhat about a \"microphone\" that is a \"wireless microphone\" with a shorter body? Some are 0.12 m long, 0.03 m diameter. Then diagonal = sqrt(0.12^2+0.03^2)=0.1237. Half_m needed = 0.0718. A can with radius 0.075 works! That's a standard large can (like a 16 oz can? Actually, a 16 oz can is about 6 cm radius? Wait, a 12 oz soda can is 6.6 cm diameter (radius 3.3 cm). A 16 oz can (like a tall energy drink) is about the same diameter but taller. A \"can\" with radius 0.075 is 15 cm diameter. That's a large can, like a \"coffee can\" or \"paint can\". But a paint can is often cylindrical with a lid. It is called a \"can\". So a \"paint can\" (1 quart? 1 gallon?) 1 gallon paint can: diameter 6.5 inches (16.5 cm), radius 0.0825. That works for a 0.12 m microphone. But is a 0.12 m microphone realistic? A typical handheld microphone is longer. However, there are \"short\" microphones like the \"Sennheiser e835\" (length 180 mm). Not 120 mm. The \"Shure SM58\" is 185 mm. The \"Audio-Technica AT8035\" is 165 mm. There are \"compact\" microphones like the \"Rode PodMic\" (about 100 mm). But they are not the typical image.\n\nMaybe the object is a \"microphone\" that is a \"microphone\" from a \"toy\" set? But the rule says real life. Let's consider a \"microphone\" as a \"condenser microphone\" (the capsule only) which is about 20 mm long, 10 mm diameter. That is real life for a microphone capsule. But then the object is just the capsule. The task \"put the microphone into the can\" could be a scenario where you put a lavalier mic into a can for storage. That seems plausible.\n\nGiven the simulator's constraints, we need to produce a valid scene. I'll choose a microphone that fits in a standard soda can? Let's test: Soda can inner radius ~0.033 m (since wall thickness ~0.1 mm, inner diameter ~6.4 cm). Half_m = 0.032. Max object diagonal = 2*(0.032-0.01)=0.044. So object's length and width must be very small. A microphone capsule of 0.02x0.01 fits. That is real life for a lavalier mic. But is a lavalier mic called a \"microphone\"? Yes, it's a type of microphone. However, the phrase \"the microphone\" often refers to a handheld. But in a tabletop scene with a can, a small microphone makes sense.\n\nAlternatively, the can could be a \"trash can\" with half_m=0.15. Then a handheld microphone fits. But the target footprint is \"round\", and a trash can is round. The height_m could be 0.3. That would work. And a trash can is sometimes called a \"can\" (e.g., \"garbage can\"). The task says \"can\", not \"trash can\". But it's ambiguous.\n\nGiven the instruction \"Give the object and the target the sizes they have in real life.\" We should pick real-life sizes for a microphone and a can that are compatible. Let's search my memory for standard object sets used in robotics simulation. In the \"Google Research\" \"Language-Tabletop\" dataset, there are objects: \"microphone\" (a handheld mic), \"can\" (a soda can). They are not meant to fit; the task might be \"put the microphone on the can\" but here it's \"into\". However, the rule explicitly says \"For 'inside', the target is a 'container': ... The object must fit inside with 0.01 to spare on every side.\" So the scene must be set up such that it fits. Therefore, the object and target must be chosen to fit. The user didn't specify exact models, just \"microphone\" and \"can\". We have freedom to choose specific real-life instances that fit. So we can choose a small microphone (like a lavalier mic) and a soda can, or a large can (like a paint can) and a handheld mic. Which is more natural? \"Put the microphone into the can\" - if it's a paint can, you might put a microphone in it for storage. If it's a soda can, you'd put a small mic. Both are plausible.",
+   "sampled": []
+  },
+  "dev2_v0_microphone_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.055, 0.055], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_microphone_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.05, 0.05], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.25, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_microphone_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.05], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.02, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_microphone_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.045, 0.16], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.3, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_milk_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.15], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.06, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_milk_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.1], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.11, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_milk_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.2], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_milk_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.20], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.25, \"xy_m\": [0.5, -0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_milk_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.15], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.18, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_soap_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.055, 0.025], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.3}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.65, -0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_soap_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.06, 0.03], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.0335, \"height_m\": 0.067, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_soap_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.055, 0.03], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.055, \"height_m\": 0.03, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_soap_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.055, 0.025], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_soap_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.055, 0.03], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.5, 0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_syringe_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.3, 0.2], \"yaw_rad\": 0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_syringe_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_syringe_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_syringe_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.3, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.02, \"xy_m\": [0.5, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_syringe_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_teabag_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.01], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_teabag_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.09, \"xy_m\": [0.6, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_teabag_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_teabag_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.035, 0.008], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.095, \"xy_m\": [0.6, -0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_teabag_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.2, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_toothpaste_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.15], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.18, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_toothpaste_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.08], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_toothpaste_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.1], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.12, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_toothpaste_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.035, 0.035], \"xy_m\": [0.5, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.5, 0.2]}}",
+   "sampled": []
+  },
+  "dev2_v0_toothpaste_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.085, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_zucchini_00": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.03, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}}",
+   "sampled": []
+  },
+  "dev2_v0_zucchini_01": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.05], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.035, \"height_m\": 0.1, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_zucchini_02": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.05], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_zucchini_03": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.04], \"xy_m\": [0.35, 0.0], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.2, \"xy_m\": [0.65, 0.0]}}",
+   "sampled": []
+  },
+  "dev2_v0_zucchini_04": {
+   "greedy": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.04], \"xy_m\": [0.3, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.15, \"xy_m\": [0.6, 0.0]}}",
+   "sampled": []
+  }
+ }
+}

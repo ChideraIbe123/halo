@@ -1234,3 +1234,32 @@ moved the object to the goal; a fail can be the controller's limit.
 Files: private dataset repo `Chidera123/gemma4-lora-main-files`, folder `scenes_v0/`: `scenes.jsonl` (6,000 rows),
 `mjcf.tar.gz` (5,826 compiled MuJoCo files), `pictures/` (200, 92 with a mesh), `montage.jpg`, `summary.json`.
 Montage in the repo: `scenespec/media/scenes_v0_montage.jpg`.
+
+## 2026-12-06. Bigger leaderboard (`scenespec/results/leaderboard_v2.json`; passed, checker stages 1 to 3)
+
+| Row | dev /257 | set A /210 | generated /1,000 | seen / unseen of 500 | subsample /150 | seen / unseen of 75 | dollars per scene |
+|---|---|---|---|---|---|---|---|
+| Gemma 4 26B, plain prompt | 75 | 59 | 168 | 120 / 48 | 29 | 17 / 12 |  |
+| Ours: v11 seed 0 adapter alone | 194 | 147 | 634 | 439 / 195 | 100 | 68 / 32 |  |
+| Ours: v11 seed 0 with the self-splice | 203 | 147 | 647 | 439 / 208 | 102 | 68 / 34 |  |
+| Ours: v11 seed 0 with the donor vote (official entry) | 213 | 157 | 653 | 439 / 214 | 103 | 68 / 35 |  |
+| gpt-6.2-astra xhigh, plain prompt | 154 | 144 | 569 | 340 / 229 | 90 | 49 / 41 | 0.0114 |
+| gpt-6.2-astra xhigh, few-shot v1 | 192 | 158 | 664 | 388 / 276 | 106 | 59 / 47 | 0.0412 |
+| gpt-6.2-sol, plain prompt | 171 | 170 | 606 | 370 / 236 | 99 | 54 / 45 | 0.0021 |
+| gpt-6.2-sol, few-shot v1 | 199 | 179 | 695 | 423 / 272 | 112 | 67 / 45 | 0.0098 |
+| grok-4.7, plain prompt | 172 | 166 | 571 | 350 / 221 | 87 | 49 / 38 | 0.0242 |
+| grok-4.7, few-shot v1 | 210 | 179 | 604 | 366 / 238 | 87 | 52 / 35 | 0.0165 |
+| grok-4.3, plain prompt | 109 | 98 | 264 | 170 / 94 | 47 | 29 / 18 | 0.0028 |
+| grok-4.3, few-shot v1 | 189 | 108 | 448 (of 999 answered) | 285 / 163 | 72 | 45 / 27 | 0.0027 |
+| DeepSeek-V4-Pro (Nebius), plain prompt | 124 (of 253 answered) |  |  |  | 55 (of 149 answered) | 34 / 21 | 0.0088 |
+| DeepSeek-V4-Pro (Nebius), few-shot v1 | 168 |  |  |  | 77 | 44 / 33 | 0.0061 |
+| Kimi-K3.1-Pro (Nebius), plain prompt | 158 |  |  |  | 71 | 43 / 28 | 0.0035 |
+| Kimi-K3.1-Pro (Nebius), few-shot v1 | 193 |  |  |  | 85 | 50 / 35 | 0.0079 |
+| GLM-5.4 (Nebius), plain prompt | 133 |  |  |  | 57 | 35 / 22 | 0.0012 |
+| GLM-5.4 (Nebius), few-shot v1 | 192 |  |  |  | 79 | 51 / 28 | 0.0034 |
+| Nemotron-3-Ultra (Nebius), plain prompt | 92 |  |  |  | 45 | 28 / 17 | 0.0059 |
+| Nemotron-3-Ultra (Nebius), few-shot v1 | 159 |  |  |  | 77 | 45 / 32 | 0.0092 |
+| muse-spark-open (Nebius), plain prompt | 149 |  |  |  | 68 | 46 / 22 | 0.0053 |
+| muse-spark-open (Nebius), few-shot v1 | 176 |  |  |  | 85 | 54 / 31 | 0.0050 |
+
+Stages 1 to 3, one answer per task. gen1000: the 1,000 generated items, seed 20261206 (500 seen, 500 unseen); gen150: a fixed subsample of them (items whose index mod 20 is 0, 7 or 13: 75 seen, 75 unseen). Size ranges of set A and of the generated unseen names come from the OpenAI and xAI models, so models of those two labs are flattered there.

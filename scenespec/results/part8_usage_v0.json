@@ -1,0 +1,68 @@
+{
+ "openai": {
+  "requests": 4946,
+  "input_tokens": 11898323,
+  "cached_input_tokens": 0,
+  "output_tokens": 682601,
+  "reasoning_tokens": 175666,
+  "dollars_by_token_count": 70.06,
+  "models": {
+   "gpt-6.2-astra": 2000,
+   "gpt-6.2-sol": 2946
+  },
+  "ledger_line": "leaderboard_v2_openai",
+  "ledger_dollars": 70.06,
+  "cap": 90,
+  "code": [
+   "scenespec/teacher/frontier.py (answers)",
+   "scenespec/teacher/paid.py (ledger)",
+   "scenespec/analysis/leaderboard_v2.py (scoring, no paid call)"
+  ]
+ },
+ "xai": {
+  "requests": 4946,
+  "input_tokens": 15597840,
+  "cached_input_tokens": 12332928,
+  "output_tokens": 532106,
+  "reasoning_tokens": 7164510,
+  "dollars_by_token_count": 49.06,
+  "models": {
+   "grok-4.7": 2000,
+   "grok-4.3": 2946
+  },
+  "ledger_line": "leaderboard_v2_xai",
+  "ledger_dollars": 49.06,
+  "cap": 60,
+  "code": [
+   "scenespec/teacher/frontier.py (answers)",
+   "scenespec/teacher/paid.py (ledger)",
+   "scenespec/analysis/leaderboard_v2.py (scoring, no paid call)"
+  ]
+ },
+ "nebius": {
+  "requests": 4201,
+  "input_tokens": 10497809,
+  "cached_input_tokens": 5073408,
+  "output_tokens": 3805130,
+  "reasoning_tokens": 2892428,
+  "dollars_by_token_count": 23.52,
+  "models": {
+   "deepseek-ai/DeepSeek-V4-Pro-0813": 842,
+   "zai-org/GLM-5.4": 842,
+   "moonshotai/Kimi-K3.1-Pro": 842,
+   "meta-models/muse-spark-open": 833,
+   "nvidia/Nemotron-3-Ultra-550b-a55b": 842
+  },
+  "ledger_line": "leaderboard_v2_nebius",
+  "ledger_dollars": 23.52,
+  "cap": 25,
+  "code": [
+   "scenespec/teacher/frontier.py (answers)",
+   "scenespec/teacher/paid.py (ledger)",
+   "scenespec/analysis/leaderboard_v2.py (scoring, no paid call)"
+  ],
+  "endpoint": "https://api.tokenfactory.nebius.com/v1/chat/completions",
+  "note": "Requests that timed out (about 120) or were in flight when the first run was stopped (at most 48) are not in the ledger and may have been billed: at most about 1 dollar. xAI reasoning tokens are reported outside output_tokens and billed as output."
+ },
+ "note": "Part 8 of the December 6 block, pilots included. Requests are successful answers written to the caches."
+}

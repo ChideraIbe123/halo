@@ -1368,3 +1368,68 @@ Written before any number of this block exists.
 - 2026-12-05, money for the block. Modal 4.38 (cap 20), balance about 185.91. OpenAI 31.88 by the ledger (cap
   60). xAI 17.04 by the ledger (cap 60), plus at most about 0.80 for 16 calls that were in flight when the first,
   slow filter run was stopped and so were billed but not written to the ledger. Hugging Face 0. Firecrawl 0.
+
+## 2026-12-06
+
+Block of December 6 (final version). Logged before any score of this block exists.
+
+- **News from the organizers** (the participant read the Discord FAQ updated December 5 and the guide pages How
+  to submit and Post-training):
+  1. Eval time limit: 2 hours for one run of the eval on our model with one seed. The base run and start-up do
+     not count.
+  2. They rerun the eval on base and on ours with 3 seeds. Then they make fresh items of the same kind that
+     nobody has seen, from our eval's generator if it has one, and rerun both models on them. The gain has to
+     hold there.
+  3. Contamination check: exact and near-duplicate overlap between the training data and both the eval and the
+     fresh items.
+  4. A general check, a read of 100 random training rows, and for the top 5 a retrain from our recipe and seed
+     followed by the eval and the fresh items again.
+  5. `run.command` is the fine-tuning run. `finetune.eval_command` is the eval. Both run from the submission
+     branch.
+  6. They run the eval command as written and change the model and the seed through our own arguments, which we
+     must document.
+  7. Scoring: result on our eval and on the fresh items 35, usefulness 20, data and evals 20, writeup 25.
+  8. The model card and dataset card must say the model and data are for the White Circle Halo competition and
+     that the model was trained with Halo.
+  9. Partner prizes are judged from what ran on the platform and how much: hours, tokens, spend, with links to
+     the code that calls it.
+  10. Checklist: no secrets in the repo or its history, no file over 10 MB, and the public fork must match the
+      latest code in the private repo.
+- **The neighbors donor is closed.** The five donor rule failed on dev.
+- **The official entry stays the four donor vote with v11 seed 0, exactly as at 9163b08b.** The time limit is per
+  run and we take 39 minutes. The three fast donors (few-shot, adapter at 0.5, direct question; no thinking
+  question) go behind their own flag, off by default, as a cheaper setting: 214 on dev, 156 on set A, about 16
+  minutes (saved-answer numbers of December 5).
+- **The Gemma method is locked:** no change to the adapter, the donors, the prompts or the thresholds.
+- **Set A is a development set. Set B and the test set stay sealed and are scored once at the end.**
+- **Manifest:** `run.command` becomes the training command and `minutes` the training time; the eval stays in
+  `finetune.eval_command`. The note that the command cannot run at `base_commit` is removed. The training
+  command must be safe on a clean machine. The eval interface is documented: `--adapter` takes a Hub ID or a
+  local folder, no `--adapter` scores the base model, `--seed` sets the seed, the last printed line is the
+  judged score.
+- **Retrain rehearsal:** from a fresh clone of the clean branch on Modal, the training command with seed 0, then
+  the eval command on dev with the new local adapter; the three scores are reported next to 194, 203 and 213.
+- **Fresh item generator** (`scenespec/make_items.py`): no network, no model, CPU. Object names from
+  `size_table_v1`, by default only names that came from the common object lists (LVIS, THINGS, Open Images,
+  Objects365, DROID) and not from WordNet alone. Two buckets, half each: unseen (not in the training list by the
+  eval command's own test) and seen (training names). Every item passes the scorer's supported test with the
+  table range; targets come from the reviewed target list; sentences come from a small grammar and none may
+  equal a training sentence, even with the object name swapped; only sentences the task parser reads are kept.
+  Size lookup in the eval: the reviewed files first, `size_table_v1` second; a name or target with no range is
+  named in a printed line and the task counts as unsupported. **The test, scored once: 1,000 items, seed
+  20261206, base Gemma and ours through the eval command on Modal, reported by bucket for base, the adapter
+  alone, the self-splice and the donor vote.** Known limit: the table ranges are agreed by two model labs and are
+  not hand reviewed; the participant hand checks the 60 name sample.
+- **Contamination report** (no GPU): for dev, dev2, the test set by bucket, the 69 fresh tasks, set A, set B and
+  the 1,000 generated items: exact sentence matches with the training prompts, near duplicates, sentences equal
+  to a training sentence with only the object name changed, and object names shared with training. Reading the
+  sentences of sealed sets for these counts is allowed. No model answers and no scoring.
+- **Parts 7 to 9 start only after parts 1 to 6 are done and pushed.** Scenes at scale (about 6,000 scenes, v11
+  seed 0, the three fast donors for names not in the training list, stop at 40 dollars on Modal); a bigger
+  leaderboard (astra and grok on the 1,000 items, one smaller model from each lab, up to 5 open models through
+  Nebius Token Factory; our own Gemma rows never come from there); Ministral 3 8B as a possible second entry (an
+  option that removes one code fence before the JSON stage, used for every Ministral row and for no Gemma row;
+  two seeds; stop at 25 dollars on Modal; no branch and no manifest yet).
+- Caps for this block: Modal 90 dollars, OpenAI 90 dollars, xAI 60 dollars, Nebius 25 dollars of credit. Hugging
+  Face 0. OpenRouter is not used.
+- The session log now holds a seventh secret, the Nebius key pasted on 2026-12-06; it is in `.env` only.

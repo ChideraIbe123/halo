@@ -47,15 +47,26 @@ The donor vote was chosen by a rule logged before set A was scored: 157 of 210 t
 ## How to reproduce
 
 ```bash
+# fine-tuning run (run.command): one GPU, H200, about 26 minutes; prints the adapter folder
+python -m scenespec.train_plain --data scenespec/data/sft_v11.jsonl --tools_field tools --name run-aj \
+    --out_dir /tmp/ckpt --report /tmp/ckpt/run-aj_train.json --epochs 2 --seed 0
+# eval (finetune.eval_command): about 39 minutes with the adapter
 python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json \
     --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote
+# fresh items: generate, then eval
+python -m scenespec.make_items --n 1000 --seed 1 --out items.jsonl --sizes_out items_sizes.json
+python -m scenespec.eval --data items.jsonl --sizes items_sizes.json --seed 0 --bootstrap_mujoco \
+    --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
 
-One GPU, measured on H200, about 39 minutes. It prints the score of the adapter alone first, then the self-splice,
-and the donor vote last; the last line is the judged score. Without `--adapter` the same command scores base Gemma. The command
-cannot run at `base_commit`, where `scenespec/` does not exist.
+Eval interface: `--adapter` takes a Hub ID or a local folder; with no `--adapter` the base model is scored; `--seed`
+sets the seed; each system prints one JSON line (adapter alone, self-splice, donor vote) and the last line printed
+is the judged score. The generator needs no network and no model; a new seed gives new items, and
+`--sentence "put the stapler in the box"` writes one hand-written task. A size range comes from the reviewed
+files first and from `scenespec/data/size_table_v1.json` second; a task whose object or target has no range is
+named in a printed line and counted as unsupported. `--fast_donors` is a cheaper setting, off by default.
 
 ## What it builds on
 
@@ -65,7 +76,8 @@ cannot run at `base_commit`, where `scenespec/` does not exist.
 
 <!-- Where it does not help, what it costs, what you did not test. -->
 
-Every object is a box, and the size ranges the checker uses are reviewed estimates, not measurements. On object
+Every object is a box, and the size ranges the checker uses are reviewed estimates, not measurements. The size
+table's ranges, used for generated fresh items, are agreed by two model labs and are not hand reviewed. On object
 names seen in training a lookup table does as well as the tuned model. Two runs of one recipe with different seeds
 differ by up to 11 of 182 dev tasks, so differences between our tuned versions are inside chance.
 With no scene prompt the adapter stays near base Gemma: 813 against 820 of 1,000 MMLU questions, 293 against 293 of

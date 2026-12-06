@@ -262,6 +262,21 @@ def training_sizes():
     return rows
 
 
+def common_lists():
+    """{phrase: the common object lists that hold it}, for LVIS, THINGS, Open Images, Objects365 and the DROID task labels."""
+    feeds = dict(lvis=V10.lvis(LISTS / "lvis_v1_categories.txt"), things=V10.things(LISTS / "things_concepts.tsv"), open_images=V10.open_images(LISTS / "class-descriptions-boxable.csv"),
+                 objects365=objects365(LISTS / "o365" / "Objects365.yaml"))
+    held = collections.defaultdict(set)
+    for source, feed in feeds.items():
+        for phrase, _ in feed:
+            held[re.sub(r"\s+", " ", str(phrase)).strip().lower()].add(source)
+    for line in (DATA / "droid_tasks_v0.jsonl").read_text().splitlines():          # in-scope task labels: the object phrase and its head noun
+        row = json.loads(line)
+        for phrase in (row["object_phrase"], row["object"]):
+            held[phrase].add("droid")
+    return held
+
+
 def step_table():
     names = json.loads((CACHE / "kept.json").read_text())["names"]
     answers = {provider: ask_batches("sizes", provider, names, SIZE_BATCH, SIZE_QUESTION) for provider in ("openai", "xai")}
@@ -281,6 +296,10 @@ def step_table():
             table[name] = dict(source="v3u training rows", rows=len(sizes), low_cm=[min(s[k] for s in sizes) for k in range(3)], high_cm=[max(s[k] for s in sizes) for k in range(3)],
                                typical_cm=[round(statistics.median(s[k] for s in sizes), 2) for k in range(3)])
             counts["v3u training names"] += 1
+    held = common_lists()
+    for name, entry in table.items():
+        entry["lists"] = sorted(held.get(name, ()))          # empty: only WordNet, our pools or the teacher's lists hold the name
+    counts["names in a common object list (LVIS, THINGS, Open Images, Objects365, DROID)"] = sum(bool(e["lists"]) for e in table.values())
     blocked, _, _ = blocked_names()
     assert not blocked & set(table), sorted(blocked & set(table))
     candidates = json.loads((CACHE / "candidates.json").read_text())

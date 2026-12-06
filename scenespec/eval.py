@@ -3,6 +3,11 @@
     python -m scenespec.eval --data scenespec/data/dev_v0.jsonl --seed 0 --bootstrap_mujoco                      # base model
     python -m scenespec.eval --data scenespec/data/dev_v0.jsonl --seed 0 --bootstrap_mujoco --adapter <folder>   # tuned
 
+--adapter takes a Hub ID or a local folder; without it the base model is scored. --seed sets the seed. Each system
+prints one JSON line, and the LAST line printed is the judged score. A size range comes from --sizes first, then
+from the other reviewed file and the size table (scenespec/size_lookup.py); a task whose object or target has no
+range anywhere is named in a printed line and counted as unsupported. Fresh items: scenespec/make_items.py.
+
 It runs on one GPU in the stock Halo image and installs nothing. Each task gets ONE greedy answer, with the chat
 template's thinking switched off, for the base model and the adapter alike. Greedy decoding does not depend on
 the seed, so runs with different seeds give the same score; the seed is set and reported all the same.
@@ -23,11 +28,13 @@ import warnings
 from pathlib import Path
 
 from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
-from scenespec.geometry import Contract
+from scenespec.geometry import Contract, unsupported_reason
 from scenespec.infer_plain import answer_after_thinking
 from scenespec.prompt import build_fewshot_messages, build_hint_prompt, build_prompt, build_size_question, clean_hint, read_size_line
 from scenespec.run_pilot import score_tasks, summarize
+from scenespec.size_lookup import fill
 from scenespec.spec import SpecError, parse_spec
+from scenespec.tasks.parse import parse
 from scenespec.vote import choose, choose_donor_vote, choose_self_splice
 
 MODEL = "google/gemma-4-26B-A4B-it"
@@ -137,7 +144,7 @@ def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tok
             direct = answer(questions, DONOR_DIRECT_TOKENS, DONOR_BATCH)
             lap("donor_vote_direct")
             thought = []
-            for first in range(0, len(questions), DONOR_BATCH):
+            for first in range(0, len(questions) if donor_vote["think"] else 0, DONOR_BATCH):
                 encoded = tokenizer.apply_chat_template(questions[first: first + DONOR_BATCH], add_generation_prompt=True, enable_thinking=True, padding=True, return_tensors="pt", return_dict=True).to(model.device)
                 width = encoded["input_ids"].shape[1]
                 with torch.inference_mode():
@@ -146,14 +153,14 @@ def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tok
                     raw, used = tokenizer.decode(row[width:], skip_special_tokens=False), int((row[width:] != tokenizer.pad_token_id).sum())
                     thought.append(answer_after_thinking(raw) if "<channel|>" in raw and used < donor_vote["think_tokens"] else None)          # None: the thought did not close inside the limit
             lap("donor_vote_think")
-        for task, a, b in zip(todo, direct, thought):
+        for task, a, b in zip(todo, direct, thought or [None] * len(todo)):
             out[task["id"]].update(size_direct=a, size_think=b)
     return out, seconds
 
 
-def donor_voted_answers(tasks, answers, names, sim):
+def donor_voted_answers(tasks, answers, names, sim, think=True):
     """({task id: {"greedy": text}}, steps): the donor vote over saved or fresh answers. A task with a training name,
-    or without the donors' answers, keeps its plain answer."""
+    or without the donors' answers, keeps its plain answer. Without `think` the thinking answer does not vote."""
     def scene_size(text):
         try:
             return sorted(parse_spec(text or "").object.size_m)
@@ -166,7 +173,7 @@ def donor_voted_answers(tasks, answers, names, sim):
         text = entry["greedy"]
         if task["object_name"] not in names and "donor" in entry and "size_direct" in entry:
             contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
-            sizes = [scene_size(entry.get("fewshot")), scene_size(entry["donor"]), read_size_line(entry["size_direct"]), read_size_line(entry["size_think"])]
+            sizes = [scene_size(entry.get("fewshot")), scene_size(entry["donor"]), read_size_line(entry["size_direct"]), read_size_line(entry["size_think"]) if think else None]
             text, k = choose_donor_vote(entry["greedy"], entry["donor"], sizes, contract, sim)
             step = ("neither passed the reference-free check: plain answer", "voted size in the full-strength scene", "reduced-strength answer as written")[k]
         out[task["id"]] = dict(greedy=text)
@@ -226,6 +233,7 @@ def main():
     ap.add_argument("--self_splice_strength", type=float, default=0.5)
     ap.add_argument("--donor_vote", action="store_true", help="off by default. After the plain score and the self-splice, also score the donor vote: the object size is the median over the few-shot answer, the adapter at reduced strength, and the base model's answers to a direct size question with thinking off and on; without --adapter it does nothing")
     ap.add_argument("--donor_vote_think_tokens", type=int, default=4096)
+    ap.add_argument("--fast_donors", action="store_true", help="off by default; a cheaper setting, not the judged entry. As --donor_vote without the thinking answers: the median over the few-shot answer, the adapter at reduced strength and the direct size question")
     ap.add_argument("--vote", action="store_true", help="after the plain score, also score the size vote (scenespec/vote.py): an extra system result; needs --adapter")
     ap.add_argument("--vote_adapter", default="", help=f"the vote's second adapter, a local folder; default: the '{AUX_FOLDER}' subfolder of --adapter")
     ap.add_argument("--vote_fewshot", default=str(DATA / "fewshot_v0.jsonl"))
@@ -233,12 +241,24 @@ def main():
     ap.add_argument("--vote_fewshot_batch_size", type=int, default=4)
     ap.add_argument("--frozen_test_ok", action="store_true")
     args = ap.parse_args()
+    if args.fast_donors and args.donor_vote:
+        sys.exit("--fast_donors and --donor_vote are two settings of one method: give one of them")
+    vote_name, args.donor_vote = ("donor vote, three fast donors" if args.fast_donors else "donor vote"), args.donor_vote or args.fast_donors
     warnings.filterwarnings("ignore")          # MuJoCo warns once per compiled scene about the gripper attachment
     data = Path(args.data).read_bytes()
     if hashlib.sha256(data).hexdigest().startswith(FROZEN_TEST_SHA256_PREFIX) and not args.frozen_test_ok:
         sys.exit("this is the frozen test set; it is scored only with --frozen_test_ok")
     tasks = [json.loads(line) for line in data.decode().splitlines() if line.strip()]
     sizes = json.loads(Path(args.sizes).read_text())
+    fill(sizes, tasks)
+    no_range = {}
+    for task in tasks:          # a task the parser reads whose object or target has no range anywhere: named here, counted as unsupported below
+        reason = None if parse(task["text"]).reason else unsupported_reason(Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"]), sizes)
+        if reason in ("no_object_size_reference", "no_target_size_reference"):
+            key = (reason, task["object_name"] if "object" in reason else task["target_name"])
+            no_range[key] = no_range.get(key, 0) + 1
+    for (reason, name), count in sorted(no_range.items()):
+        print(json.dumps(dict(unsupported=reason, name=name, tasks=count, note="no size range on file for this name; the tasks are counted as unsupported", **({"targets_with_a_range": sorted(sizes["targets"])} if "target" in reason else {}))), flush=True)
     sim, stages, note = None, "1-2", "stage 3 not requested"
     if args.bootstrap_mujoco and not args.menagerie:
         try:
@@ -255,6 +275,8 @@ def main():
     if args.menagerie:
         simcheck = importlib.import_module("scenespec.simcheck")      # needs mujoco
         sim, stages = (lambda spec, relation: simcheck.check_sim(spec, relation, Path(args.menagerie))), "1-3"
+    if all(parse(task["text"]).reason or unsupported_reason(Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"]), sizes) for task in tasks):
+        sys.exit("no task in this file is supported (see the lines above and the task parser's forms in scenespec/tasks/parse.py); nothing was scored")
     names = set(json.loads(Path(args.vote_names).read_text())["names"])
     seconds, began = {}, time.time()
     if args.answers:
@@ -263,7 +285,7 @@ def main():
         vote = dict(adapter=args.vote_adapter, names=names, fewshot_batch_size=args.vote_fewshot_batch_size,
                     examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.vote else None
         splice = dict(strength=args.self_splice_strength, names=names) if args.self_splice or args.donor_vote else None
-        donors = dict(names=names, think_tokens=args.donor_vote_think_tokens, fewshot_batch_size=args.vote_fewshot_batch_size,
+        donors = dict(names=names, think=not args.fast_donors, think_tokens=args.donor_vote_think_tokens, fewshot_batch_size=args.vote_fewshot_batch_size,
                       examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.donor_vote else None
         answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote, splice, donors)
     saved = {}
@@ -282,7 +304,7 @@ def main():
     if args.self_splice and not (args.adapter or args.answers):          # said first, so the plain line stays the last line printed
         print(json.dumps(dict(system="self-splice", skipped="the self-splice wraps an adapter; none was given, so the plain score stands")), flush=True)
     if args.donor_vote and not (args.adapter or args.answers):
-        print(json.dumps(dict(system="donor vote", skipped="the donor vote wraps an adapter; none was given, so the plain score stands")), flush=True)
+        print(json.dumps(dict(system=vote_name, skipped="the donor vote wraps an adapter; none was given, so the plain score stands")), flush=True)
     score_and_print(answers, "plain", {})
     if args.self_splice and (args.adapter or args.answers):
         clock = time.time()
@@ -291,10 +313,10 @@ def main():
         score_and_print(spliced, "self-splice", dict(self_splice_steps=steps, self_splice_outputs=spliced) if args.out else dict(self_splice_steps=steps))
     if args.donor_vote and (args.adapter or args.answers):
         clock = time.time()
-        voted, steps = donor_voted_answers(tasks, answers, names, sim)
+        voted, steps = donor_voted_answers(tasks, answers, names, sim, think=not args.fast_donors)
         seconds["donor_vote_check"] = round(time.time() - clock, 1)
         saved_donor = dict(donor_vote_steps=steps, donor_vote_outputs=voted)
-        score_and_print(voted, "donor vote", saved_donor if args.out else dict(donor_vote_steps=steps))
+        score_and_print(voted, vote_name, saved_donor if args.out else dict(donor_vote_steps=steps))
     if args.vote and (args.adapter or args.answers):
         clock = time.time()
         voted, steps = voted_answers(tasks, answers, names, sim)
@@ -303,7 +325,7 @@ def main():
     elif args.vote:
         print(json.dumps(dict(system="size vote, extra system result", skipped="the vote wraps an adapter; none was given")), flush=True)
     if args.out:
-        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), self_splice=saved.get("self-splice"), donor_vote=saved.get("donor vote"), seconds=seconds), indent=1) + "\n")
+        Path(args.out).write_text(json.dumps(dict(summary=saved["plain"]["summary"], results=saved["plain"]["results"], outputs=answers, vote=saved.get("size vote, extra system result"), self_splice=saved.get("self-splice"), donor_vote=saved.get(vote_name), seconds=seconds), indent=1) + "\n")
 
 
 if __name__ == "__main__":

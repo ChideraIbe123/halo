@@ -1,0 +1,125 @@
+{
+ "note": "Sentences and names only; no model answer and no score.",
+ "training_file": "sft_v11.jsonl",
+ "near_duplicate": "not an exact match, and the word-set Jaccard similarity with a training sentence is 0.8 or more, on sentences in lower case with punctuation removed",
+ "object_swapped": "not an exact match, and equal to a training sentence once each side's own object phrase is replaced by a placeholder",
+ "training": {
+  "rows": 8729,
+  "scene_rows": 7767,
+  "replay_rows": 962,
+  "distinct_sentences": 2744,
+  "distinct_sentences_object_masked": 885,
+  "distinct_sentences_both_masked": 194,
+  "training_names": 146
+ },
+ "sets": {
+  "dev": {
+   "tasks": 182,
+   "distinct_sentences": 182,
+   "exact": 0,
+   "near": 19,
+   "object_swapped": 113,
+   "both_swapped": 170,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 33,
+   "object_names_in_training": 22,
+   "tasks_with_training_name": 100
+  },
+  "dev2": {
+   "tasks": 75,
+   "distinct_sentences": 75,
+   "exact": 0,
+   "near": 6,
+   "object_swapped": 66,
+   "both_swapped": 75,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 15,
+   "object_names_in_training": 0,
+   "tasks_with_training_name": 0
+  },
+  "test": {
+   "tasks": 300,
+   "distinct_sentences": 300,
+   "exact": 0,
+   "near": 32,
+   "object_swapped": 171,
+   "both_swapped": 284,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 88,
+   "object_names_in_training": 24,
+   "tasks_with_training_name": 131
+  },
+  "test: eval_seen": {
+   "tasks": 80,
+   "distinct_sentences": 80,
+   "exact": 0,
+   "near": 25,
+   "object_swapped": 51,
+   "both_swapped": 75,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 42,
+   "object_names_in_training": 21,
+   "tasks_with_training_name": 50
+  },
+  "test: eval_unseen_object": {
+   "tasks": 130,
+   "distinct_sentences": 130,
+   "exact": 0,
+   "near": 4,
+   "object_swapped": 74,
+   "both_swapped": 124,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 38,
+   "object_names_in_training": 0,
+   "tasks_with_training_name": 0
+  },
+  "test: eval_unseen_pair": {
+   "tasks": 90,
+   "distinct_sentences": 90,
+   "exact": 0,
+   "near": 3,
+   "object_swapped": 46,
+   "both_swapped": 85,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 18,
+   "object_names_in_training": 13,
+   "tasks_with_training_name": 81
+  },
+  "fresh": {
+   "tasks": 69,
+   "distinct_sentences": 69,
+   "exact": 0,
+   "near": 10,
+   "object_swapped": 41,
+   "both_swapped": 50,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 23,
+   "object_names_in_training": 0,
+   "tasks_with_training_name": 0
+  },
+  "set A": {
+   "tasks": 210,
+   "distinct_sentences": 210,
+   "exact": 0,
+   "near": 55,
+   "object_swapped": 200,
+   "both_swapped": 207,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 70,
+   "object_names_in_training": 0,
+   "tasks_with_training_name": 0
+  },
+  "set B": {
+   "tasks": 210,
+   "distinct_sentences": 210,
+   "exact": 0,
+   "near": 41,
+   "object_swapped": 199,
+   "both_swapped": 207,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 70,
+   "object_names_in_training": 0,
+   "tasks_with_training_name": 0
+  }
+ }
+}

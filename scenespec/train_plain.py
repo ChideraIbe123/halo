@@ -1,13 +1,18 @@
-"""Halo SFT with attention LoRA for Gemma 4 on this machine's GPU, through whitehalo, with the settings of the Modal
-runs (scenespec/cloud/gemma_sft.py). Plain Python for a job that runs inside the Halo image, where whitehalo runs
-the Halo at /workspace.
+"""Halo SFT with attention LoRA for Gemma 4 on this machine's GPU: the fine-tuning run of the submission. Run it inside
+the Halo image from the root of the checkout. It creates its own folders, downloads the training set if it is not
+on disk (scenespec/large_files.py; no token is needed once the dataset repo is public) and prints where the
+adapter was written. With whitehalo installed it launches through whitehalo, as our runs did; without it, it
+writes the same keys to a config file and runs Halo's SFT script directly.
 
-    python -m scenespec.train_plain --data <rows.jsonl> --name <run> --out_dir <folder> --report <report.json> [--epochs 2]
+    python -m scenespec.train_plain --data scenespec/data/sft_v11.jsonl --tools_field tools --name run-aj --out_dir /tmp/ckpt --report /tmp/ckpt/run-aj_train.json --epochs 2 --seed 0
+    python -m scenespec.eval --data scenespec/data/dev_v0_plus_dev2_v0.jsonl --sizes scenespec/data/sizes_v3_names_reviewed.json --seed 0 --bootstrap_mujoco --adapter <the folder printed> --self_splice --donor_vote
 """
 import argparse
 import json
 import os
 import re
+import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -25,11 +30,16 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--tools_field", default="", help="column of tool declarations (JSON text), for a set with tool-call rows")
     args = ap.parse_args()
-    import whitehalo as wh      # noqa: PLC0415 - installed in the job
-
-    data, output = str(ensure(Path(args.data).resolve())), Path(args.out_dir) / args.name          # a training set kept out of git is downloaded
+    data, output, report_file = str(ensure(Path(args.data).resolve())), (Path(args.out_dir) / args.name).resolve(), Path(args.report).resolve()          # a training set kept out of git is downloaded
     rows = sum(1 for line in Path(data).read_text().splitlines() if line.strip())
-    os.chdir("/workspace")
+    output.mkdir(parents=True, exist_ok=True)
+    for name in ("HALO_SCRATCH", "HALO_DATA_ROOT"):          # Halo wants a scratch folder; any writable one does for this run
+        os.environ.setdefault(name, str(output / "scratch"))
+    Path(os.environ["HALO_SCRATCH"]).mkdir(parents=True, exist_ok=True)
+    halo = next((p for p in (Path("/workspace"), Path(__file__).resolve().parents[1]) if (p / "scripts" / "training" / "sft.py").exists()), None)
+    if halo is None:
+        sys.exit("no Halo checkout found: run this inside the Halo image (Halo at /workspace) or from the root of a Halo checkout")
+    os.chdir(halo)
     entries = dict(
         moe_balancing="none", expert_parallel_size=1, attn_implementation="sdpa", assistant_message_template="<|turn>model\n", pad_token="<pad>",
         use_peft=True, lora_r=64, lora_alpha=128, lora_target_modules=["q_proj", "k_proj", "v_proj", "o_proj"], learning_rate=1.0e-4,
@@ -40,21 +50,34 @@ def main():
     entries.update(dict(max_steps=args.max_steps) if args.max_steps > 0 else dict(num_train_epochs=args.epochs))
     if args.tools_field:
         entries["tools_field"] = args.tools_field
-    config = wh.InlineConfig(model_name_or_path=MODEL, output_dir=output, dataset=(data,), extra=tuple(wh.ConfigEntry(key=k, value=v) for k, v in entries.items()))
     start = time.time()
-    result = wh.sft(config)
+    try:
+        import whitehalo as wh      # noqa: PLC0415 - optional: installed in our own jobs, absent on a clean Halo image
+    except ImportError:
+        wh = None
+    if wh is not None:
+        launcher = "whitehalo"
+        config = wh.InlineConfig(model_name_or_path=MODEL, output_dir=output, dataset=(data,), extra=tuple(wh.ConfigEntry(key=k, value=v) for k, v in entries.items()))
+        returncode = wh.sft(config).returncode
+    else:
+        launcher = "python scripts/training/sft.py"
+        config = output / "config.yaml"          # JSON is YAML
+        config.write_text(json.dumps(dict(model_name_or_path=MODEL, output_dir=str(output), dataset=[data], **entries), indent=1) + "\n")
+        returncode = subprocess.run([sys.executable, "scripts/training/sft.py", str(config)], check=False).returncode
     seconds = time.time() - start
     log = output / "log" / "run.log"
     text = log.read_text(errors="ignore") if log.exists() else ""
     find = lambda pattern: (re.search(pattern, text) or [None, None])[1]      # noqa: E731
     adapters = sorted(str(p.parent) for p in output.rglob("adapter_model.safetensors"))
-    report = dict(run=args.name, model=MODEL, returncode=result.returncode, seconds=round(seconds, 1), rows=rows, config=entries, adapter=adapters[-1] if adapters else None,
+    report = dict(run=args.name, model=MODEL, launcher=launcher, returncode=returncode, seconds=round(seconds, 1), rows=rows, config=entries, adapter=adapters[-1] if adapters else None,
                   trainable_parameters=find(r"Number of trainable parameters = ([\d,]+)"), lora_excluded=find(r"Excluded (\d+ of \d+) lora_target_modules"),
                   peft_tensors=find(r"Aligned (\d+) trainable PEFT param tensors"))
-    Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.report).write_text(json.dumps(report, indent=1) + "\n")
+    report_file.parent.mkdir(parents=True, exist_ok=True)
+    report_file.write_text(json.dumps(report, indent=1) + "\n")
     print(json.dumps(report))
-    raise SystemExit(result.returncode)
+    if adapters and returncode == 0:
+        print(f"adapter written to: {adapters[-1]}\nscore it with: python -m scenespec.eval ... --adapter {adapters[-1]}", flush=True)
+    raise SystemExit(returncode)
 
 
 if __name__ == "__main__":

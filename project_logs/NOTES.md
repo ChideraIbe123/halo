@@ -1091,3 +1091,73 @@ The base model wraps every answer in a code fence, which the strict JSON stage r
 | GPU memory peak at inference | 21.7 GB |
 | Strength 0.5 | 136 LoRA layers scaled; 149 of 157 answers at 0.5 differ from those at 1.0; logits restored exactly afterwards |
 | Cost | smoke 260 s and full job 2,847 s on one H100: about 3.70 dollars |
+
+## 2026-12-06. Contamination report, records, writeup table, repo scan (no GPU, no scoring)
+
+**Our own contamination report** (`scenespec/analysis/contamination.py`, `scenespec/results/contamination_v0.json`). Sentences and names only.
+Columns: exact = equals a training sentence; near = see the definition under the table; object swapped = equals a
+training sentence once each side's object phrase is masked; both swapped = object and target masked (information only).
+
+Training set sft_v11.jsonl: rows 8729, scene rows 7767, replay rows 962, distinct sentences 2744, distinct sentences object masked 885, distinct sentences both masked 194, training names 146.
+
+| Set | tasks | distinct sentences | exact | near | object swapped | both swapped | object names | object names in training | tasks with training name |
+|---|---|---|---|---|---|---|---|---|---|
+| dev | 182 | 182 | 0 | 19 | 113 | 170 | 33 | 22 | 100 |
+| dev2 | 75 | 75 | 0 | 6 | 66 | 75 | 15 | 0 | 0 |
+| test | 300 | 300 | 0 | 32 | 171 | 284 | 88 | 24 | 131 |
+| test: eval_seen | 80 | 80 | 0 | 25 | 51 | 75 | 42 | 21 | 50 |
+| test: eval_unseen_object | 130 | 130 | 0 | 4 | 74 | 124 | 38 | 0 | 0 |
+| test: eval_unseen_pair | 90 | 90 | 0 | 3 | 46 | 85 | 18 | 13 | 81 |
+| fresh | 69 | 69 | 0 | 10 | 41 | 50 | 23 | 0 | 0 |
+| set A | 210 | 210 | 0 | 55 | 200 | 207 | 70 | 0 | 0 |
+| set B | 210 | 210 | 0 | 41 | 199 | 207 | 70 | 0 | 0 |
+| generated 1,000 (seed 20261206) | 1000 | 1000 | 0 | 0 | 0 | 80 | 375 | 146 | 500 |
+| generated 1,000 (seed 20261206): eval_seen | 500 | 500 | 0 | 0 | 0 | 39 | 146 | 146 | 500 |
+| generated 1,000 (seed 20261206): eval_unseen_object | 500 | 500 | 0 | 0 | 0 | 41 | 229 | 0 | 0 |
+
+Near duplicate: not an exact match, and the word-set Jaccard similarity with a training sentence is 0.8 or more, on sentences in lower case with punctuation removed.
+
+**One table for the writeup** (`scenespec/results/writeup_table_v0.json`).
+
+| Row | dev passed /257 | dev object size in range /257 | set A passed /210 | set A object size in range /210 |
+|---|---|---|---|---|
+| Ours: v11 seed 0 with the donor vote (official entry) | 213 | 233 | 157 | 159 |
+| grok-4.7, few-shot v1 | 210 | 233 | 179 | 192 |
+| gpt-6.2-astra xhigh, few-shot v1 | 192 | 239 | 158 | 205 |
+
+Dev size ranges come from web evidence and the participant's review; set A size ranges come from the OpenAI and xAI models and the participant's review.
+
+Object size in range: over all tasks of the set, the answer passes stage 1 and the object size check of stage 2.
+
+**Platform usage through December 5** (`scenespec/results/platform_usage_v0.json`; December 6 is added at the end of the block).
+
+| Platform | What ran there | Hours, tokens or credits | Dollars | Code that calls it |
+|---|---|---|---|---|
+| Modal | Gemma inference for scoring and for proposing training rows; fine-tuning runs v1 to v4; the eval command on dev, the saved answers for set A, reruns from a clean clone; the neighbors donor answers; the Ministral 3 8B trial (training and answers); parallel checker runs on CPU. | 7.68 H200 hours, 0.96 H100 hours, 26.5 CPU core-hours (billing report) | 44.01, all from credit (billing report) | `scenespec/cloud/modal_job.py`, `scenespec/cloud/gemma_infer.py`, `scenespec/cloud/gemma_sft.py`, `scenespec/cloud/eval_gpu.py`, `scenespec/cloud/check_cpu.py`, `scenespec/cloud/render_check.py`, `scenespec/cloud/bootstrap_check.py`, `scenespec/cloud/hf_backup.py`, `scenespec/trial/modal_trial.py` |
+| Hugging Face | Hugging Face Jobs on one H200 (December 2 to 4): training runs (among them both seeds of the submitted recipe v11), the eval command, saved answers and the general-ability checks. Private Hub repos for the adapter and the training files, a private bucket for job outputs, and a mirror of the MuJoCo files the eval command fetches. | 47 jobs, about 20.7 H200 hours (estimate from running seconds) | about 103.7 (estimate, not the billing page) | `scenespec/cloud/hf_job_eval.py`, `scenespec/cloud/hf_job_smoke.py`, `scenespec/cloud/hf_backup.py`, `scenespec/bootstrap.py`, `scenespec/large_files.py` |
+| Firecrawl | Web search with page text and page scrapes for real object sizes: the size ranges of the pilot, dev, test and training names, the web size pilot, evidence for the 40 fresh names, the hand-check sample of the v10 labels, and evidence for held-out set v1. | 8,997 credits (11,000 to 2,003) | not recorded (plan credits) | `scenespec/sizes/scrape.py`, `scenespec/sizes/build_reference.py`, `scenespec/sizes/build_test_review.py`, `scenespec/sizes/web_table_pilot.py`, `scenespec/sizes/fresh_refs.py`, `scenespec/sizes/read_pages.py`, `scenespec/sizes/extract.py` |
+| OpenAI | gpt-6.2-sol as the teacher that proposes training rows, as page reader for size evidence and as grader; gpt-6.2-astra for size ranges of the held-out sets and the size table, and for the frontier leaderboard rows. | tokens not totaled | about 219.76 (one dashboard reading, then token counts and the ledger) | `scenespec/teacher/openai_teacher.py`, `scenespec/teacher/frontier.py`, `scenespec/teacher/paid.py`, `scenespec/sizes/read_pages.py`, `scenespec/sizes/web_vocab.py`, `scenespec/sizes/web_table_pilot.py`, `scenespec/sizes/label_names_v10.py`, `scenespec/sizes/heldout_refs_v1.py`, `scenespec/tasks/build_heldout_v2.py`, `scenespec/tasks/build_size_table.py`, `scenespec/analysis/regression_check.py` |
+| xAI | grok-4.7 as the second lab for the size ranges of held-out set v2 and the size table (filter and sizes), and for the frontier leaderboard rows. | tokens not totaled | 52.95 plus at most about 0.80 | `scenespec/teacher/frontier.py`, `scenespec/teacher/paid.py`, `scenespec/tasks/build_heldout_v2.py`, `scenespec/tasks/apply_heldout_v2_review.py`, `scenespec/tasks/build_size_table.py` |
+| Nebius | not used yet | not used yet | 0 | none |
+
+Covers work through 2026-12-05. Per-block entries are in `scenespec/results/platform_usage_v0.json`.
+
+**Card drafts** (not published): `competition/MODEL_CARD_DRAFT.md`, `competition/DATASET_CARD_DRAFT.md`.
+
+**Trajectories, prepared only** (`scenespec/tools/prepare_trajectories.py`, `scenespec/results/trajectories_prepare_v0.json`; nothing uploaded).
+
+| | |
+|---|---|
+| Files copied | 49 (69.7 MB) |
+| Redactions | 96: 37 known keys by exact value, 11 older OpenAI keys by pattern, 48 email addresses |
+| Second scan | 0 left |
+| Archive | 24.68 MB (over 10 MB: it goes to a Hugging Face repo, not into git) |
+| trufflehog | not installed; a second regex pass and an entropy check ran instead |
+
+The live log is still being written: the script runs again on submission day.
+
+**Scan of the clean branch** (`scenespec/tools/scan_repo.py`, `scenespec/results/repo_scan_v0.json`): `submission-rehearsal` at 621b63f7,
+one commit on `base_commit`, 506 files added or changed over it. Keys and tokens: 0. Files over 10 MB: 0 (largest 2.72 MB).
+Email addresses: 4, all placeholders inside public replay prompts (`replay_prompts_v11.jsonl`: boss@company.com,
+john_doe@gmail.com, john.doe@gmail.com, johndoe@example.com). The work branch itself tracks five files over 10 MB
+(`sft_v3u`, `sft_v5`, `sft_v6a`, `sft_v6b`, `sft_v7`); the clean branch leaves them out (`scenespec/tools/build_clean_branch.py`).

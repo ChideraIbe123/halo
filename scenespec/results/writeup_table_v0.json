@@ -1,0 +1,56 @@
+{
+ "note": "One table for the writeup. Data only. Dev and set A; nothing here reads set B, the test set or the fresh set.",
+ "definition": {
+  "passed": "single greedy answer passes checker stages 1 to 3",
+  "size_in_range": "over all tasks of the set: the answer passes stage 1 and the stage 2 check object_size_plausible is true (scenespec.analysis.pooled_unseen.split)"
+ },
+ "sets": {
+  "dev": "dev and dev2 pooled, 257 tasks",
+  "set_a": "held-out set A, 210 tasks, 70 object names in no training set"
+ },
+ "size_ranges": "Dev size ranges come from web evidence and the participant's review; set A size ranges come from the OpenAI and xAI models and the participant's review.",
+ "rows": {
+  "Ours: v11 seed 0 with the donor vote (official entry)": {
+   "dev": {
+    "passed": 213,
+    "size_in_range": 233,
+    "of": 257,
+    "source": "eval command's own run, scenespec/results/modal/m_dev_dv.json, donor_vote.results"
+   },
+   "set_a": {
+    "passed": 157,
+    "size_in_range": 159,
+    "of": 210,
+    "source": "scenespec/results/set_a_v0.json (saved answers from the eval command's generation path, job m_a_s0)"
+   }
+  },
+  "grok-4.7, few-shot v1": {
+   "dev": {
+    "passed": 210,
+    "size_in_range": 233,
+    "of": 257,
+    "source": "scenespec/results/frontier_grok_fewshot_v1_dev_outputs.json, scored locally 2026-12-06 with scenespec.analysis.variants.score"
+   },
+   "set_a": {
+    "passed": 179,
+    "size_in_range": 192,
+    "of": 210,
+    "source": "scenespec/results/set_a_v0.json"
+   }
+  },
+  "gpt-6.2-astra xhigh, few-shot v1": {
+   "dev": {
+    "passed": 192,
+    "size_in_range": 239,
+    "of": 257,
+    "source": "scenespec/results/frontier_astra_fewshot_v1_dev_outputs.json, scored locally 2026-12-06 with scenespec.analysis.variants.score"
+   },
+   "set_a": {
+    "passed": 158,
+    "size_in_range": 205,
+    "of": 210,
+    "source": "scenespec/results/set_a_v0.json"
+   }
+  }
+ }
+}

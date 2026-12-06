@@ -1,0 +1,294 @@
+{
+ "note": "Platform usage, facts from the project logs, the paid-call ledger and Modal's billing report. Covers work through 2026-12-05. Add later days as new entries.",
+ "covers_through": "2026-12-05",
+ "platforms": {
+  "Modal": {
+   "what": "Gemma inference for scoring and for proposing training rows; fine-tuning runs v1 to v4; the eval command on dev, the saved answers for set A, reruns from a clean clone; the neighbors donor answers; the Ministral 3 8B trial (training and answers); parallel checker runs on CPU.",
+   "code": [
+    "scenespec/cloud/modal_job.py",
+    "scenespec/cloud/gemma_infer.py",
+    "scenespec/cloud/gemma_sft.py",
+    "scenespec/cloud/eval_gpu.py",
+    "scenespec/cloud/check_cpu.py",
+    "scenespec/cloud/render_check.py",
+    "scenespec/cloud/bootstrap_check.py",
+    "scenespec/cloud/hf_backup.py",
+    "scenespec/trial/modal_trial.py"
+   ],
+   "units": {
+    "H200_hours": 7.68,
+    "H100_hours": 0.96,
+    "CPU_core_hours": 26.5,
+    "basis": "`modal billing report --start 2026-12-01 --show-resources`, read 2026-12-06 before any job of that day: dollars per resource divided by the listed rate (H200 4.99, H100 4.29 dollars an hour, CPU 0.0473 a core-hour)"
+   },
+   "dollars_total": 44.01,
+   "dollars_basis": "Modal billing report, read 2026-12-06 before any job of that day (apps 43.86 and network egress 0.15; volumes 0.81 inside free storage). All paid from credit; billed cost 0.",
+   "entries": [
+    {
+     "when": "2026-12-02 (UTC day; holds December 1 and 2 local)",
+     "what": "apps gemma-infer-v0, gemma-sft, scenespec-eval-gpu, scenespec-check-cpu, gemma-base-pilot-v0, gemma-sft-smoke-v0, hf-backup",
+     "dollars": 27.86,
+     "basis": "billing report by day"
+    },
+    {
+     "when": "2026-12-04 (UTC day)",
+     "what": "app gpu-job: parity run, dev donor vote, set A",
+     "dollars": 8.61,
+     "basis": "billing report by day"
+    },
+    {
+     "when": "2026-12-05 (UTC day)",
+     "what": "apps gpu-job and gpu-job-b: clean rerun, neighbors donor, Ministral trial",
+     "dollars": 7.55,
+     "basis": "billing report by day"
+    }
+   ],
+   "by_app": {
+    "gemma-infer-v0": 19.1,
+    "gpu-job": 11.9,
+    "gemma-sft": 4.6,
+    "gpu-job-b": 4.26,
+    "scenespec-eval-gpu": 2.58,
+    "scenespec-check-cpu": 0.86,
+    "gemma-base-pilot-v0": 0.53,
+    "gemma-sft-smoke-v0": 0.17,
+    "hf-backup": 0.02
+   },
+   "by_resource": {
+    "H200": 38.3,
+    "H100": 4.12,
+    "CPU": 1.25,
+    "Memory": 0.19,
+    "Network_egress": 0.15
+   },
+   "notes": "MODAL_LOG.md logged 44.09 for the billing summary after the December 5 block; the summary read on 2026-12-06 shows 43.86 for the same apps. MODAL_LOG.md counts 55 runs through 2026-12-02; later runs are logged one by one and not totaled."
+  },
+  "Hugging Face": {
+   "what": "Hugging Face Jobs on one H200 (December 2 to 4): training runs (among them both seeds of the submitted recipe v11), the eval command, saved answers and the general-ability checks. Private Hub repos for the adapter and the training files, a private bucket for job outputs, and a mirror of the MuJoCo files the eval command fetches.",
+   "code": [
+    "scenespec/cloud/hf_job_eval.py",
+    "scenespec/cloud/hf_job_smoke.py",
+    "scenespec/cloud/hf_backup.py",
+    "scenespec/bootstrap.py",
+    "scenespec/large_files.py"
+   ],
+   "units": {
+    "jobs": 47,
+    "H200_hours": 20.7,
+    "basis": "HUGGINGFACE_LOG.md running total: job running seconds at 5.00 dollars an hour; hours are the dollars divided by 5.00"
+   },
+   "dollars_total": 103.7,
+   "dollars_basis": "estimate in HUGGINGFACE_LOG.md from running seconds at 5.00 dollars an hour; not read from the billing page",
+   "entries": [
+    {
+     "when": "2026-12-02 to 2026-12-04",
+     "what": "47 jobs",
+     "dollars": 103.7,
+     "basis": "estimate, seconds at 5.00 dollars an hour"
+    },
+    {
+     "when": "2026-12-05",
+     "what": "none",
+     "dollars": 0,
+     "basis": "no job run"
+    }
+   ],
+   "notes": "Credit left by the participant's reading: 31.71 dollars."
+  },
+  "Firecrawl": {
+   "what": "Web search with page text and page scrapes for real object sizes: the size ranges of the pilot, dev, test and training names, the web size pilot, evidence for the 40 fresh names, the hand-check sample of the v10 labels, and evidence for held-out set v1.",
+   "code": [
+    "scenespec/sizes/scrape.py",
+    "scenespec/sizes/build_reference.py",
+    "scenespec/sizes/build_test_review.py",
+    "scenespec/sizes/web_table_pilot.py",
+    "scenespec/sizes/fresh_refs.py",
+    "scenespec/sizes/read_pages.py",
+    "scenespec/sizes/extract.py"
+   ],
+   "units": {
+    "credits": 8997,
+    "calls": "575 through 2026-12-02; later calls not totaled in the log",
+    "basis": "FIRECRAWL_LOG.md balance readings from the API: 11,000 at the start, 2,003 after the last run (2026-12-04)"
+   },
+   "dollars_total": null,
+   "dollars_basis": "not recorded: credits of the plan",
+   "entries": [
+    {
+     "when": "2026-12-01 to 2026-12-02",
+     "what": "size references for pilot, dev, test, v3 and LVIS names",
+     "dollars": null,
+     "basis": "6,269 credits (11,000 to 4,731)",
+     "credits": 6269
+    },
+    {
+     "when": "2026-12-03",
+     "what": "web size pilot",
+     "dollars": null,
+     "basis": "422 credits (4,731 to 4,309)",
+     "credits": 422
+    },
+    {
+     "when": "2026-12-03",
+     "what": "fresh set evidence (about 337) and the v10 hand-check sample (546)",
+     "dollars": null,
+     "basis": "883 credits (4,309 to 3,426)",
+     "credits": 883
+    },
+    {
+     "when": "2026-12-04",
+     "what": "held-out set v1 evidence",
+     "dollars": null,
+     "basis": "1,423 credits (3,426 to 2,003)",
+     "credits": 1423
+    },
+    {
+     "when": "2026-12-05",
+     "what": "none",
+     "dollars": null,
+     "basis": "no call",
+     "credits": 0
+    }
+   ]
+  },
+  "OpenAI": {
+   "what": "gpt-6.2-sol as the teacher that proposes training rows, as page reader for size evidence and as grader; gpt-6.2-astra for size ranges of the held-out sets and the size table, and for the frontier leaderboard rows.",
+   "code": [
+    "scenespec/teacher/openai_teacher.py",
+    "scenespec/teacher/frontier.py",
+    "scenespec/teacher/paid.py",
+    "scenespec/sizes/read_pages.py",
+    "scenespec/sizes/web_vocab.py",
+    "scenespec/sizes/web_table_pilot.py",
+    "scenespec/sizes/label_names_v10.py",
+    "scenespec/sizes/heldout_refs_v1.py",
+    "scenespec/tasks/build_heldout_v2.py",
+    "scenespec/tasks/build_size_table.py",
+    "scenespec/analysis/regression_check.py"
+   ],
+   "units": {
+    "tokens": "not totaled in the logs; per-run token counts are in the frontier output files (scenespec/results/frontier_*_outputs.json)"
+   },
+   "dollars_total": 219.76,
+   "dollars_basis": "sum of the entries: one dashboard reading, then token counts and the ledger. Small calls that the logs do not price may be missing. The dashboard is the truth.",
+   "entries": [
+    {
+     "when": "through 2026-12-02 11:30 CST",
+     "what": "teacher gpt-6.2-sol on the pilot, a sample, dev and the training tasks; the re-ask; page readers",
+     "dollars": 43.42,
+     "basis": "dashboard reading by the participant"
+    },
+    {
+     "when": "2026-12-02 after 11:30",
+     "what": "page readers and LVIS filter about 3.45, teacher on the new tasks 18.34, re-ask 6.25",
+     "dollars": 28.04,
+     "basis": "token count (NOTES.md: estimated total about 71.5)"
+    },
+    {
+     "when": "2026-12-03",
+     "what": "web size pilot: vocabulary filter 1.49 and page reading 1.58",
+     "dollars": 3.07,
+     "basis": "token count (FIRECRAWL_LOG.md)"
+    },
+    {
+     "when": "2026-12-03",
+     "what": "broad training set v10: labels and scenes (ledger line part7)",
+     "dollars": 54.23,
+     "basis": "ledger"
+    },
+    {
+     "when": "2026-12-03",
+     "what": "fresh set page reading (ledger line part8)",
+     "dollars": 0.5,
+     "basis": "ledger"
+    },
+    {
+     "when": "2026-12-03",
+     "what": "grader for the general check, 140 calls",
+     "dollars": 0.18,
+     "basis": "token count (GEMMA_LOG.md)"
+    },
+    {
+     "when": "2026-12-03 to 2026-12-04",
+     "what": "frontier rows on dev: gpt-6.2-astra xhigh, plain 3.08 and few-shot v1 10.55",
+     "dollars": 13.63,
+     "basis": "token count (GEMMA_LOG.md)"
+    },
+    {
+     "when": "2026-12-04",
+     "what": "held-out set v1: size ranges 13.40 and page reading 1.88",
+     "dollars": 15.27,
+     "basis": "ledger"
+    },
+    {
+     "when": "2026-12-04",
+     "what": "held-out set v2: filter and size ranges, 2,006 calls",
+     "dollars": 18.87,
+     "basis": "ledger"
+    },
+    {
+     "when": "2026-12-04",
+     "what": "frontier rows on set A: astra plain 2.19 and few-shot v1 8.48",
+     "dollars": 10.67,
+     "basis": "token count"
+    },
+    {
+     "when": "2026-12-05",
+     "what": "size table v1: astra size ranges",
+     "dollars": 31.88,
+     "basis": "ledger"
+    }
+   ]
+  },
+  "xAI": {
+   "what": "grok-4.7 as the second lab for the size ranges of held-out set v2 and the size table (filter and sizes), and for the frontier leaderboard rows.",
+   "code": [
+    "scenespec/teacher/frontier.py",
+    "scenespec/teacher/paid.py",
+    "scenespec/tasks/build_heldout_v2.py",
+    "scenespec/tasks/apply_heldout_v2_review.py",
+    "scenespec/tasks/build_size_table.py"
+   ],
+   "units": {
+    "tokens": "not totaled in the logs; per-run token counts are in the frontier output files"
+   },
+   "dollars_total": 52.95,
+   "dollars_basis": "sum of the entries, by token count and the ledger; plus at most about 0.80 not in the ledger",
+   "entries": [
+    {
+     "when": "2026-12-04",
+     "what": "frontier rows on dev: grok-4.7 plain 6.01, few-shot v0 3.14, few-shot v1 3.23",
+     "dollars": 12.38,
+     "basis": "token count (GEMMA_LOG.md)",
+     "tokens": "few-shot v1 run: 1,479,428 input, 28,788 output, 371,617 reasoning"
+    },
+    {
+     "when": "2026-12-04",
+     "what": "held-out set v2: filter and size ranges, 1,616 calls",
+     "dollars": 16.19,
+     "basis": "ledger"
+    },
+    {
+     "when": "2026-12-04",
+     "what": "frontier rows on set A: grok plain 4.10 and few-shot v1 3.24",
+     "dollars": 7.34,
+     "basis": "token count"
+    },
+    {
+     "when": "2026-12-05",
+     "what": "size table v1: one-hand filter and size ranges",
+     "dollars": 17.04,
+     "basis": "ledger; plus at most about 0.80 for 16 calls in flight when the first run was stopped, not in the ledger"
+    }
+   ]
+  },
+  "Nebius": {
+   "what": "not used yet",
+   "code": [],
+   "units": {},
+   "dollars_total": 0,
+   "dollars_basis": "no call made",
+   "entries": []
+  }
+ }
+}

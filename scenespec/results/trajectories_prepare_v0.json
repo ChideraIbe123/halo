@@ -1,0 +1,36 @@
+{
+ "source": "/Users/chideraibe/.claude/projects/-Users-chideraibe-Documents-Halo-Competition",
+ "clean_folder": "/Users/chideraibe/Documents/Halo-Competition/trajectories_clean",
+ "files_copied": 49,
+ "files_changed": 2,
+ "bytes_copied": 69664736,
+ "redactions": 96,
+ "redactions_by_kind": {
+  "email": 48,
+  "known key, exact value": 37,
+  "openai_key": 11
+ },
+ "known_keys_from_env": [
+  "FIRECRAWL_API_KEY",
+  "HF_TOKEN",
+  "NEBIUS_API_KEY",
+  "OPENAI_API_KEY",
+  "XAI_API_KEY"
+ ],
+ "second_scan_left": 0,
+ "second_scan_by_check": {},
+ "file_names_with_a_key": 0,
+ "jsonl_lines_broken_by_redaction": 0,
+ "trufflehog": "not installed; a second regex pass and an entropy check ran instead",
+ "archive": "/Users/chideraibe/Documents/Halo-Competition/trajectories_clean.tar.gz",
+ "archive_bytes": 24676976,
+ "archive_mb": 24.68,
+ "uploaded": false,
+ "kept_emails": [
+  "noreply@anthropic.com",
+  "git@github.com",
+  "*@example.com",
+  "*@example.org"
+ ],
+ "note": "The live session log is still being written: run this again on submission day."
+}

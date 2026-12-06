@@ -120,6 +120,42 @@
    "object_names": 70,
    "object_names_in_training": 0,
    "tasks_with_training_name": 0
+  },
+  "generated 1,000 (seed 20261206)": {
+   "tasks": 1000,
+   "distinct_sentences": 1000,
+   "exact": 0,
+   "near": 0,
+   "object_swapped": 0,
+   "both_swapped": 80,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 375,
+   "object_names_in_training": 146,
+   "tasks_with_training_name": 500
+  },
+  "generated 1,000 (seed 20261206): eval_seen": {
+   "tasks": 500,
+   "distinct_sentences": 500,
+   "exact": 0,
+   "near": 0,
+   "object_swapped": 0,
+   "both_swapped": 39,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 146,
+   "object_names_in_training": 146,
+   "tasks_with_training_name": 500
+  },
+  "generated 1,000 (seed 20261206): eval_unseen_object": {
+   "tasks": 500,
+   "distinct_sentences": 500,
+   "exact": 0,
+   "near": 0,
+   "object_swapped": 0,
+   "both_swapped": 41,
+   "object_phrase_not_in_sentence": 0,
+   "object_names": 229,
+   "object_names_in_training": 0,
+   "tasks_with_training_name": 0
   }
  }
 }

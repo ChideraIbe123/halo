@@ -432,3 +432,17 @@ Billing summary before: 62.53 dollars. Estimate 14 to 22 dollars for the GPU job
 Cost: about 13.80 dollars for the GPU jobs at today's billed rate (0.001476 dollars a second) and about 0.40 for the
 CPU checks: 14.20. The billing summary is shared with the second-model jobs running at the same time, so this
 figure is from the jobs' own seconds.
+
+### 2026-12-06: second-model preparation (app `gpu-job-b`, one H100; stop line 25 dollars)
+
+- t_rb (gpu-job-b, H100): base Ministral answers to the 1,200 replay prompts (512 new tokens) and to the four general checks (1,200 new tokens). Estimate 1,300 s, 1.55 dollars at 4.29 dollars an hour.
+- t_u0, t_u1 (gpu-job-b, H100, side by side): training seeds 0 and 1 on the 7,767 v3u scene rows plus 940 Ministral replay rows (8,707 rows, 2 epochs). Estimate 2,800 s and 3.35 dollars each.
+  - first launch of t_u0 and t_u1 failed after 0.7 s each (the scratch folder /tmp/halo was not created in the job script); relaunched with mkdir. Under 0.05 dollars.
+  - t_rb actual: 1,275.8 s, about 1.52 dollars. Replay answers 495 s (260 of 1,200 cut at 512 tokens), MMLU and GSM8K 445 s, IFEval and tool prompts about 300 s.
+- t_ev (gpu-job-b, H100): answers on dev (257) and set A (210): base plain, base few-shot v0, base direct size question, and for both seeds full strength and strength 0.5; then the four general checks for both seeds. Estimate 2,800 s, 3.35 dollars.
+  - t_u0 actual: 2,238.3 s (training 2,237.1 s), about 2.67 dollars. t_u1 actual: 2,387.4 s (training 2,386.5 s), about 2.85 dollars. 8,707 examples each, none dropped by the length limit; adapters on the volume at /adapters/run-u0 and /adapters/run-u1.
+  - t_ev actual: see the table in part9_table.md. Part 9 total about the sum in that table, against the cap of 25.
+
+Jobs: `t_rb` 1,275.8 s, `t_u0` 2,238.3 s, `t_u1` 2,387.4 s, `t_ev` 3,436.5 s: 9,338 s, about 11.13 dollars at 4.29 dollars an hour.
+
+Billing summary at the end of the block: 88.19 dollars of ephemeral apps (43.86 before the block): 44.33 dollars today against a cap of 90. Balance about 141.81.

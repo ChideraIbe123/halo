@@ -1,0 +1,327 @@
+{
+ "note": "Trial only: Ministral 3 8B as a possible second entry. No branch, no manifest. Saved greedy answers scored on the Mac with the eval command's checker (stages 1 to 3). One code fence is removed from every Ministral answer before the JSON stage, base and tuned alike; Gemma runs do not use the option. The donor vote has three donors (few-shot v0, adapter at 0.5, direct size question): this model's chat template has no thinking mode.",
+ "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+ "gpu": "one H100 on Modal, 4.29 dollars an hour as billed on December 5 (dollars are seconds times that rate)",
+ "jobs": {
+  "t_rb": {
+   "what": "base answers to the 1,200 replay prompts and to the four general checks",
+   "seconds": 1275.8,
+   "dollars_estimate": 1.52
+  },
+  "t_u0": {
+   "what": "training seed 0, 8,707 rows, 2 epochs",
+   "seconds": 2238.3,
+   "training_seconds": 2237.1,
+   "dollars_estimate": 2.67
+  },
+  "t_u1": {
+   "what": "training seed 1, 8,707 rows, 2 epochs",
+   "seconds": 2387.4,
+   "training_seconds": 2386.5,
+   "dollars_estimate": 2.84
+  },
+  "t_ev": {
+   "what": "answers on dev and set A (base and both seeds), general checks for both seeds",
+   "seconds": 3436.5,
+   "dollars_estimate": 4.1
+  }
+ },
+ "modal_dollars_estimate": 11.13,
+ "training_set": {
+  "rows": 8707,
+  "scene_rows": 7767,
+  "replay_rows": 940,
+  "replay_by_kind": {
+   "tool": 299,
+   "instruction": 205,
+   "format": 153,
+   "math": 283
+  },
+  "replay_rows_with_a_tool_call": 286,
+  "dropped": {
+   "tool: cut at the token limit": 1,
+   "instruction: cut at the token limit": 195,
+   "format: cut at the token limit": 47,
+   "math: cut at the token limit": 17
+  },
+  "token_limit": 512,
+  "answers": "scenespec/results/modal/t_replay_base.json",
+  "sha256": "c228c44cdf9eae15b924ef7f7bc36f946d7227c357f1869feb4cdd66d0c24f40"
+ },
+ "dev_257": {
+  "answers_with_a_fence_removed": {
+   "base": 257,
+   "fewshot": 257,
+   "seed0": 0,
+   "seed1": 0
+  },
+  "table": {
+   "base, plain prompt": {
+    "passed": 25,
+    "of": 257,
+    "unseen_object_passed": 14,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 52
+   },
+   "base, few-shot v0": {
+    "passed": 55,
+    "of": 257,
+    "unseen_object_passed": 30,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 65
+   },
+   "seed0, alone": {
+    "passed": 156,
+    "of": 257,
+    "unseen_object_passed": 66,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 71
+   },
+   "seed0, self-splice": {
+    "passed": 162,
+    "of": 257,
+    "unseen_object_passed": 72,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 78
+   },
+   "seed0, donor vote (three donors)": {
+    "passed": 178,
+    "of": 257,
+    "unseen_object_passed": 88,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 94
+   },
+   "seed1, alone": {
+    "passed": 159,
+    "of": 257,
+    "unseen_object_passed": 66,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 71
+   },
+   "seed1, self-splice": {
+    "passed": 165,
+    "of": 257,
+    "unseen_object_passed": 72,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 77
+   },
+   "seed1, donor vote (three donors)": {
+    "passed": 174,
+    "of": 257,
+    "unseen_object_passed": 81,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 87
+   }
+  },
+  "steps": {
+   "seed0, self-splice": {
+    "reduced-strength size in the full-strength scene": 131,
+    "neither passed the reference-free check: plain answer": 20,
+    "reduced-strength answer as written": 6,
+    "training name: plain answer": 100
+   },
+   "seed0, donor vote": {
+    "reduced-strength answer as written": 6,
+    "voted size in the full-strength scene": 139,
+    "neither passed the reference-free check: plain answer": 12,
+    "training name: plain answer": 100
+   },
+   "seed1, self-splice": {
+    "reduced-strength size in the full-strength scene": 124,
+    "neither passed the reference-free check: plain answer": 29,
+    "reduced-strength answer as written": 4,
+    "training name: plain answer": 100
+   },
+   "seed1, donor vote": {
+    "reduced-strength answer as written": 4,
+    "voted size in the full-strength scene": 134,
+    "neither passed the reference-free check: plain answer": 19,
+    "training name: plain answer": 100
+   }
+  },
+  "seconds": {
+   "base": 379.8,
+   "seed0": 245.6,
+   "seed1": 237.0
+  }
+ },
+ "set_a_210": {
+  "answers_with_a_fence_removed": {
+   "base": 210,
+   "fewshot": 210,
+   "seed0": 0,
+   "seed1": 0
+  },
+  "table": {
+   "base, plain prompt": {
+    "passed": 11,
+    "of": 210,
+    "unseen_object_passed": 11,
+    "unseen_object_tasks": 210,
+    "unseen_size_in_range": 38
+   },
+   "base, few-shot v0": {
+    "passed": 40,
+    "of": 210,
+    "unseen_object_passed": 40,
+    "unseen_object_tasks": 210,
+    "unseen_size_in_range": 61
+   },
+   "seed0, alone": {
+    "passed": 53,
+    "of": 210,
+    "unseen_object_passed": 53,
+    "unseen_object_tasks": 210,
+    "unseen_size_in_range": 55
+   },
+   "seed0, self-splice": {
+    "passed": 71,
+    "of": 210,
+    "unseen_object_passed": 71,
+    "unseen_object_tasks": 210,
+    "unseen_size_in_range": 71
+   },
+   "seed0, donor vote (three donors)": {
+    "passed": 81,
+    "of": 210,
+    "unseen_object_passed": 81,
+    "unseen_object_tasks": 210,
+    "unseen_size_in_range": 81
+   },
+   "seed1, alone": {
+    "passed": 55,
+    "of": 210,
+    "unseen_object_passed": 55,
+    "unseen_object_tasks": 210,
+    "unseen_size_in_range": 55
+   },
+   "seed1, self-splice": {
+    "passed": 78,
+    "of": 210,
+    "unseen_object_passed": 78,
+    "unseen_object_tasks": 210,
+    "unseen_size_in_range": 78
+   },
+   "seed1, donor vote (three donors)": {
+    "passed": 79,
+    "of": 210,
+    "unseen_object_passed": 79,
+    "unseen_object_tasks": 210,
+    "unseen_size_in_range": 79
+   }
+  },
+  "steps": {
+   "seed0, self-splice": {
+    "reduced-strength size in the full-strength scene": 207,
+    "neither passed the reference-free check: plain answer": 2,
+    "reduced-strength answer as written": 1
+   },
+   "seed0, donor vote": {
+    "voted size in the full-strength scene": 204,
+    "reduced-strength answer as written": 6
+   },
+   "seed1, self-splice": {
+    "reduced-strength size in the full-strength scene": 204,
+    "reduced-strength answer as written": 6
+   },
+   "seed1, donor vote": {
+    "voted size in the full-strength scene": 202,
+    "reduced-strength answer as written": 8
+   }
+  },
+  "seconds": {
+   "base": 302.1,
+   "seed0": 252.8,
+   "seed1": 241.9
+  }
+ },
+ "general_checks": {
+  "base Ministral": {
+   "knowledge_mmlu": [
+    692,
+    1000
+   ],
+   "math_gsm8k": [
+    227,
+    300
+   ],
+   "instruction_following_ifeval": [
+    107,
+    200
+   ],
+   "tool_use": [
+    162,
+    200
+   ],
+   "tool_detail": {
+    "made_one_call": 193,
+    "right_function": 193
+   },
+   "cut_at_token_limit": 38,
+   "answers_that_are_scene_specs": 0
+  },
+  "tuned, seed 0": {
+   "knowledge_mmlu": [
+    679,
+    1000
+   ],
+   "math_gsm8k": [
+    215,
+    300
+   ],
+   "instruction_following_ifeval": [
+    114,
+    200
+   ],
+   "tool_use": [
+    161,
+    200
+   ],
+   "tool_detail": {
+    "made_one_call": 197,
+    "right_function": 197
+   },
+   "cut_at_token_limit": 20,
+   "answers_that_are_scene_specs": 0
+  },
+  "tuned, seed 1": {
+   "knowledge_mmlu": [
+    678,
+    1000
+   ],
+   "math_gsm8k": [
+    183,
+    300
+   ],
+   "instruction_following_ifeval": [
+    93,
+    200
+   ],
+   "tool_use": [
+    157,
+    200
+   ],
+   "tool_detail": {
+    "made_one_call": 195,
+    "right_function": 195
+   },
+   "cut_at_token_limit": 28,
+   "answers_that_are_scene_specs": 0
+  }
+ },
+ "gemma_unchanged": "eval --answers m_dev_dv.json --self_splice --donor_vote prints 194, 203, 213 of 257 with and without --strip_code_fence; 0 of 571 saved Gemma dev answers hold a fence (0 of 630 on set A, 0 of 2,000 on the generated items)",
+ "gemma_for_comparison": {
+  "dev_257": {
+   "alone": 194,
+   "self_splice": 203,
+   "donor_vote": 213,
+   "base": 75
+  },
+  "set_a_210": {
+   "alone": 147,
+   "self_splice": 147,
+   "donor_vote": 157,
+   "base": 59
+  }
+ }
+}

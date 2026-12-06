@@ -158,6 +158,14 @@ def generate(tasks, model_name, revision, adapter, seed, batch_size, max_new_tok
     return out, seconds
 
 
+def strip_code_fence(text):
+    """The answer without ONE Markdown code fence around it (a first line ``` or ```json and a last line ```); any
+    other text is returned unchanged."""
+    lines = (text or "").strip().split("\n")
+    fenced = len(lines) >= 3 and lines[0].strip() in ("```", "```json") and lines[-1].strip() == "```" and not any("```" in line for line in lines[1:-1])
+    return "\n".join(lines[1:-1]).strip() if fenced else text
+
+
 def donor_voted_answers(tasks, answers, names, sim, think=True):
     """({task id: {"greedy": text}}, steps): the donor vote over saved or fresh answers. A task with a training name,
     or without the donors' answers, keeps its plain answer. Without `think` the thinking answer does not vote."""
@@ -239,6 +247,7 @@ def main():
     ap.add_argument("--vote_fewshot", default=str(DATA / "fewshot_v0.jsonl"))
     ap.add_argument("--vote_names", default=str(DATA / "train_names_v3u.json"), help="object names the adapter trained on; the vote leaves them alone")
     ap.add_argument("--vote_fewshot_batch_size", type=int, default=4)
+    ap.add_argument("--strip_code_fence", action="store_true", help="off by default and not used for Gemma: remove one Markdown code fence around each answer before the JSON stage (for a model that wraps its JSON in one)")
     ap.add_argument("--frozen_test_ok", action="store_true")
     args = ap.parse_args()
     if args.fast_donors and args.donor_vote:
@@ -288,6 +297,8 @@ def main():
         donors = dict(names=names, think=not args.fast_donors, think_tokens=args.donor_vote_think_tokens, fewshot_batch_size=args.vote_fewshot_batch_size,
                       examples=[json.loads(line) for line in Path(args.vote_fewshot).read_text().splitlines() if line.strip()]) if args.donor_vote else None
         answers, seconds = generate(tasks, args.model, args.revision, args.adapter, args.seed, args.batch_size, args.max_new_tokens, args.two_pass, vote, splice, donors)
+    if args.strip_code_fence:
+        answers = {key: {k: strip_code_fence(v) if k in ("greedy", "donor", "fewshot", "aux") else v for k, v in entry.items()} for key, entry in answers.items()}
     saved = {}
 
     def score_and_print(generated, system, extra):

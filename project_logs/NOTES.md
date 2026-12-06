@@ -1263,3 +1263,31 @@ Montage in the repo: `scenespec/media/scenes_v0_montage.jpg`.
 | muse-spark-open (Nebius), few-shot v1 | 176 |  |  |  | 85 | 54 / 31 | 0.0050 |
 
 Stages 1 to 3, one answer per task. gen1000: the 1,000 generated items, seed 20261206 (500 seen, 500 unseen); gen150: a fixed subsample of them (items whose index mod 20 is 0, 7 or 13: 75 seen, 75 unseen). Size ranges of set A and of the generated unseen names come from the OpenAI and xAI models, so models of those two labs are flattered there.
+
+## 2026-12-06. Ministral 3 8B, preparation of a possible second entry (no branch, no manifest)
+
+| Row | dev /257 | set A /210 |
+|---|---|---|
+| base, plain prompt | 25 | 11 |
+| base, few-shot v0 | 55 | 40 |
+| tuned seed 0, alone | 156 | 53 |
+| tuned seed 0, self-splice | 162 | 71 |
+| tuned seed 0, donor vote (three donors) | 178 | 81 |
+| tuned seed 1, alone | 159 | 55 |
+| tuned seed 1, self-splice | 165 | 78 |
+| tuned seed 1, donor vote (three donors) | 174 | 79 |
+| Gemma v11 seed 0, for comparison: base / alone / self-splice / donor vote | 75 / 194 / 203 / 213 | 59 / 147 / 147 / 157 |
+
+| General checks | MMLU /1,000 | GSM8K /300 | IFEval /200 | Tool calls /200 |
+|---|---|---|---|---|
+| base Ministral | 692 | 227 | 107 | 162 |
+| tuned, seed 0 | 679 | 215 | 114 | 161 |
+| tuned, seed 1 | 678 | 183 | 93 | 157 |
+
+| Job (gpu-job-b, H100) | What | Seconds | Dollars (seconds x 4.29 an hour) |
+|---|---|---|---|
+| `t_rb` | base answers to the 1,200 replay prompts and to the four general checks | 1,275.8 | 1.52 |
+| `t_u0` | training seed 0, 8,707 rows, 2 epochs | 2,238.3 | 2.67 |
+| `t_u1` | training seed 1, 8,707 rows, 2 epochs | 2,387.4 | 2.84 |
+| `t_ev` | answers on dev and set A (base and both seeds), general checks for both seeds | 3,436.5 | 4.1 |
+| Total | | 9,338.0 | 11.13 (cap 25) |

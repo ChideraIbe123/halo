@@ -4,6 +4,7 @@ model trial. The Hub is on (the model is downloaded to the volume's cache on fir
     JOB_TIMEOUT_S=900 modal run --detach scenespec/trial/modal_trial.py --name t_x --script "..."
 """
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -22,8 +23,14 @@ image = (modal.Image.from_registry("public.ecr.aws/whitecircle/halo:hopper-1.3.0
 if modal.is_local():
     from scenespec.cloud.hf_job_eval import stage
 
+    from scenespec.cloud.hf_job_eval import REPO
+
     staged = stage(tempfile.mkdtemp(prefix="modal_trial_"))
-    bad = [str(p) for p in staged.rglob("*") if any(k in p.name for k in FORBIDDEN)]
+    extra = [p for p in os.environ.get("JOB_EXTRA", "").split(",") if p]          # repo paths let in by name, as in scenespec/cloud/modal_job.py (the set A task file)
+    for path in extra:
+        shutil.copy(REPO / path, staged / path)
+    allowed = {Path(p).name for p in extra}
+    bad = [str(p) for p in staged.rglob("*") if p.name not in allowed and any(k in p.name for k in FORBIDDEN)]
     assert not bad, bad
     image = image.add_local_dir(staged / "scenespec", "/checkout/scenespec")
 volume = modal.Volume.from_name("halo-runs", version=2)

@@ -1486,3 +1486,13 @@ Block of December 6 (final version). Logged before any score of this block exist
   of the generated items only; set A and the full 1,000 items did not fit the 25 dollar cap. `nebius` added to
   `partner_tracks` with one line in `partner.used`. Money by the ledger: OpenAI 70.06 (cap 90), xAI 49.06 (cap
   60), Nebius 23.52 (cap 25; at most about 1 more for requests that timed out and are not in the ledger).
+- 2026-12-06, outcome. Ministral 3 8B preparation (`scenespec/results/trial_second_v1.json`; one code fence
+  removed from every Ministral answer with `--strip_code_fence`, off by default; no Gemma number changes and no
+  saved Gemma answer holds a fence). Dev 257 / set A 210: base plain 25 / 11; base few-shot v0 55 / 40; seed 0
+  alone 156 / 53, self-splice 162 / 71, donor vote 178 / 81; seed 1 alone 159 / 55, self-splice 165 / 78, donor
+  vote 174 / 79. The vote has three donors: Ministral's chat template has no thinking mode. General checks (MMLU
+  1,000, GSM8K 300, IFEval 200, tool calls 200): base 692, 227, 107, 162; seed 0 679, 215, 114, 161; seed 1 678,
+  183, 93, 157. About 11.13 dollars of the 25. No branch and no manifest for it.
+- 2026-12-06, money for the block. Modal: 44.33 dollars by the billing summary (43.86 to 88.19; cap 90), balance
+  about 141.81. OpenAI 70.06 by the ledger (cap 90). xAI 49.06 (cap 60). Nebius 23.52 by the ledger, at most about
+  1 more not in the ledger (cap 25). Hugging Face 0. Firecrawl 0.

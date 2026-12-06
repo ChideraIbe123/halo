@@ -1,0 +1,21 @@
+{
+ "rows": 8707,
+ "scene_rows": 7767,
+ "replay_rows": 940,
+ "replay_by_kind": {
+  "tool": 299,
+  "instruction": 205,
+  "format": 153,
+  "math": 283
+ },
+ "replay_rows_with_a_tool_call": 286,
+ "dropped": {
+  "tool: cut at the token limit": 1,
+  "instruction: cut at the token limit": 195,
+  "format: cut at the token limit": 47,
+  "math: cut at the token limit": 17
+ },
+ "token_limit": 512,
+ "answers": "scenespec/results/modal/t_replay_base.json",
+ "sha256": "c228c44cdf9eae15b924ef7f7bc36f946d7227c357f1869feb4cdd66d0c24f40"
+}

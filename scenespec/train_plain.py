@@ -32,9 +32,12 @@ def main():
     args = ap.parse_args()
     data, output, report_file = str(ensure(Path(args.data).resolve())), (Path(args.out_dir) / args.name).resolve(), Path(args.report).resolve()          # a training set kept out of git is downloaded
     rows = sum(1 for line in Path(data).read_text().splitlines() if line.strip())
-    output.mkdir(parents=True, exist_ok=True)
+    if output.exists() and any(output.iterdir()):
+        sys.exit(f"{output} already holds files, and Halo trains only into an empty folder: give another --name or --out_dir, or remove it")
+    work = output.with_name(output.name + "-files")          # beside the output folder, which Halo wants empty
+    work.mkdir(parents=True, exist_ok=True)
     for name in ("HALO_SCRATCH", "HALO_DATA_ROOT"):          # Halo wants a scratch folder; any writable one does for this run
-        os.environ.setdefault(name, str(output / "scratch"))
+        os.environ.setdefault(name, str(work / "scratch"))
     Path(os.environ["HALO_SCRATCH"]).mkdir(parents=True, exist_ok=True)
     halo = next((p for p in (Path("/workspace"), Path(__file__).resolve().parents[1]) if (p / "scripts" / "training" / "sft.py").exists()), None)
     if halo is None:
@@ -61,7 +64,7 @@ def main():
         returncode = wh.sft(config).returncode
     else:
         launcher = "python scripts/training/sft.py"
-        config = output / "config.yaml"          # JSON is YAML
+        config = work / "config.yaml"          # JSON is YAML
         config.write_text(json.dumps(dict(model_name_or_path=MODEL, output_dir=str(output), dataset=[data], **entries), indent=1) + "\n")
         returncode = subprocess.run([sys.executable, "scripts/training/sft.py", str(config)], check=False).returncode
     seconds = time.time() - start

@@ -1196,3 +1196,41 @@ Names a bucket can draw from: unseen 229 (3,679 with `--any_list`), seen 146.
 
 Time of the donor vote run: load 41, adapter answers 891, strength 0.5 pass 459, few-shot 807, direct 22,
 thinking 5,834 (11.7 s per unseen task), scoring and checks 177.
+
+## 2026-12-06. Scenes at scale (v11 seed 0, three fast donors for names outside the training list)
+
+| Tasks | Count |
+|---|---|
+| In-scope DROID task labels (no sentence of test, fresh, set A, set B) | 4,012 |
+| Generated items for new objects (seed 20261207) | 1,988 |
+| Total | 6,000 |
+| Object name not in the training list | 3,256 |
+| Distinct object names | 2,229 |
+
+| Check | Passed | Share |
+|---|---|---|
+| Stage 1: strict JSON and bounds | 5,967 of 6,000 | 99.5 |
+| Stage 2 checks that need no size reference | 5,826 of 6,000 | 97.1 |
+| Stage 3: compiles and settles in MuJoCo | 5,957 of 6,000 | 99.3 |
+| Verified: all three | 5,826 of 6,000 | 97.1 |
+| Stage 4: the fixed controller does the task | 5,383 of 5,482 judged | 98.2 |
+
+| By source | Scenes | Verified | Stage 4 passed / judged |
+|---|---|---|---|
+| DROID task labels | 4,012 | 3,907 | 3,556 / 3,563 |
+| Generated, new objects | 1,988 | 1,919 | 1,827 / 1,919 |
+
+| Cost | |
+|---|---|
+| GPU | 2.60 H200 hours (three jobs, 9,349 s) |
+| Dollars | about 14.20 (13.80 GPU, about 0.40 CPU) |
+| Dollars per verified scene | about 0.0024 |
+
+Stage 4 today: a fixed, scripted, open-loop pick-and-place controller (inverse kinematics, top-down grasp). It is
+deterministic; it gives no verdict for pen, pencil, straw and chopstick and does not lift a box about 12 mm thin
+or less. On the teacher's training answers 7,054 of 7,349 stage 3 passes also passed it. A pass means the arm
+moved the object to the goal; a fail can be the controller's limit.
+
+Files: private dataset repo `Chidera123/gemma4-lora-main-files`, folder `scenes_v0/`: `scenes.jsonl` (6,000 rows),
+`mjcf.tar.gz` (5,826 compiled MuJoCo files), `pictures/` (200, 92 with a mesh), `montage.jpg`, `summary.json`.
+Montage in the repo: `scenespec/media/scenes_v0_montage.jpg`.

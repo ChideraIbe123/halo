@@ -1,0 +1,84 @@
+{
+ "note": "Scenes at scale: 6,000 task sentences answered by the v11 seed 0 adapter through the eval command with --fast_donors (for names not in the training list the three fast donors: few-shot, adapter at 0.5, direct size question; no thinking answers), batch 16 and few-shot batch 8. Checks with no size reference on Modal CPU. No sentence of the test set, the fresh set, set A or set B; generated items from seed 20261207, not 20261206.",
+ "tasks": {
+  "file": "scenespec/data/scale_tasks_v0.jsonl",
+  "total": 6000,
+  "droid_task_labels": 4012,
+  "generated_new_objects": 1988,
+  "droid_left_out": {
+   "a sentence of the test set, the fresh set, set A or set B": 300,
+   "ball (the scene format has no sphere)": 99
+  },
+  "name_not_in_training_list": 3256,
+  "distinct_object_names": 2229
+ },
+ "checks": {
+  "scenes": 6000,
+  "stage1_strict_json_and_bounds": 5967,
+  "stage2_checks_without_a_size_reference": 5826,
+  "stage3_compiles_and_settles": 5957,
+  "verified_all_three": 5826,
+  "stage4_judged": 5482,
+  "stage4_passed": 5383,
+  "stage4_no_verdict_pen_pencil_straw_chopstick": 344,
+  "failed_by_check": {
+   "object_fits_target": 79,
+   "stage1 out_of_bounds": 33,
+   "graspable_width": 13,
+   "compiles": 9,
+   "not_in_goal_at_start": 3,
+   "object_clear_of_target_at_start": 1
+  },
+  "stage4_failed_by_check": {
+   "goal_reached": 96,
+   "object_carried": 95,
+   "object_lifted": 87,
+   "object_released": 3
+  }
+ },
+ "by_source": {
+  "droid": {
+   "scenes": 4012,
+   "verified": 3907,
+   "stage4_judged": 3563,
+   "stage4_passed": 3556
+  },
+  "generated": {
+   "scenes": 1988,
+   "verified": 1919,
+   "stage4_judged": 1919,
+   "stage4_passed": 1827
+  }
+ },
+ "by_name": {
+  "training_name": {
+   "scenes": 2744,
+   "verified": 2686
+  },
+  "other_name": {
+   "scenes": 3256,
+   "verified": 3140
+  }
+ },
+ "size_from_donors": 2862,
+ "stage4": "A fixed, scripted, open-loop pick-and-place controller (scenespec/controller.py): straight-line fingertip path solved by inverse kinematics with a top-down grasp; it reads only the spec and the relation. Deterministic. It gives no verdict for pen, pencil, straw and chopstick, and does not lift a box about 12 mm thin or less; a pass means the arm moved the object to the goal, a fail can be the controller's limit.",
+ "cost": {
+  "gpu": "3 H200 jobs (m_sc0, m_sc1, m_sc2)",
+  "gpu_seconds": 9349.4,
+  "gpu_hours": 2.6,
+  "dollars_per_gpu_second_billed_today": 0.001476,
+  "gpu_dollars": 13.8,
+  "cpu": "240 chunks on up to 60 containers of 2 cores, 1 min 55 s wall",
+  "cpu_dollars_estimate": 0.4,
+  "dollars": 14.2,
+  "dollars_per_verified_scene": 0.0024,
+  "dollars_per_stage4_scene": 0.0026
+ },
+ "files": {
+  "private_dataset_repo": "Chidera123/gemma4-lora-main-files, folder scenes_v0/",
+  "rows": "scenes.jsonl (one row per scene: task, spec, every check)",
+  "mjcf": "mjcf.tar.gz (5,826 compiled MuJoCo files, one per verified scene; robot meshes are those of MuJoCo Menagerie at 370c4396, meshdir assets)",
+  "pictures": "pictures/ (200 pictures, 92 with a mesh), pictures.json, montage.jpg",
+  "montage_in_repo": "scenespec/media/scenes_v0_montage.jpg"
+ }
+}

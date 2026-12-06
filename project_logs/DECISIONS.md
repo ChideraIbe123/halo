@@ -1469,3 +1469,14 @@ Block of December 6 (final version). Logged before any score of this block exist
 - 2026-12-06, outcome. Scan of the clean branch: no key or token, no file over 10 MB, 4 placeholder email
   addresses inside public replay prompts. Known limit logged: the table ranges are agreed by two model labs and
   are not hand reviewed; the participant hand checks the 60 name sample.
+- 2026-12-06, scenes at scale (Claude's choices, fixed before the jobs ran): tasks are the 4,012 in-scope DROID
+  task labels that are not a sentence of the test set, the fresh set, set A or set B (99 ball tasks left out by
+  the parser), filled to 6,000 with 1,988 generated items for new objects (seed 20261207, `--any_list`, every item
+  a name outside the training list). Answers through the eval command with `--fast_donors`, batch 16 and few-shot
+  batch 8 to keep the cost down. A scene is "verified" when it passes stage 1, the stage 2 checks that need no
+  size reference and stage 3. Stage 4 is reported as its own column. Files go to the private dataset repo under
+  `scenes_v0/`.
+- 2026-12-06, outcome. Scenes at scale: 6,000 scenes built; stage 1 5,967; stage 2 without a size reference
+  5,826; stage 3 5,957; verified 5,826 (97.1 percent); stage 4 5,383 of 5,482 judged (98.2 percent; 344 verified
+  pen, pencil, straw and chopstick scenes get no verdict). 2.60 H200 hours; about 14.20 dollars; about 0.0024
+  dollars per verified scene (`scenespec/results/scenes_at_scale_v0.json`).

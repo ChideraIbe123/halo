@@ -419,3 +419,16 @@ clean branch `submission-rehearsal`.
 | `m_gen_ours` | the same items, the eval with `--adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote` | 8.60 to 11.90 | about 8,290 | alone 634, self-splice 647, donor vote 653 of 1,000; thinking answers 5,834 s of 8,235 s |
 
 Billing summary after: 62.74 dollars. These jobs: 18.88 dollars (estimate 16 to 20). Balance about 167.26.
+
+### 2026-12-06: scenes at scale (app `gpu-job`, three H200 jobs; app `cpu-check`)
+
+Billing summary before: 62.53 dollars. Estimate 14 to 22 dollars for the GPU jobs, under 1 for the CPU checks; stop line 40.
+
+| Job | What | Seconds | Result |
+|---|---|---|---|
+| `m_sc0`, `m_sc1`, `m_sc2` | the eval command with `--fast_donors --batch_size 16 --vote_fewshot_batch_size 8` on 2,000 task sentences each | 3,092.5, 2,970.5, 3,286.4 | 6,000 answers; 2.60 H200 hours |
+| `cpu-check` | stage 1, the stage 2 checks without a size reference, stage 3 and stage 4 on 6,000 scenes, 240 chunks, up to 60 containers of 2 cores | 115 wall | 5,826 verified; 5,383 of 5,482 judged pass stage 4 |
+
+Cost: about 13.80 dollars for the GPU jobs at today's billed rate (0.001476 dollars a second) and about 0.40 for the
+CPU checks: 14.20. The billing summary is shared with the second-model jobs running at the same time, so this
+figure is from the jobs' own seconds.

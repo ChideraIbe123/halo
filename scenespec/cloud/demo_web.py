@@ -29,8 +29,8 @@ import modal
 
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 MOUNT = "/mnt/halo"
-ADAPTER = os.environ.get("DEMO_ADAPTER", "Chidera123/gemma4-26b-a4b-lora-main")          # the one place the demo's adapter is named; the repo root holds v12 seed 0
-ADAPTER_LABEL = os.environ.get("DEMO_ADAPTER_LABEL", "v12 seed 0")                       # part of the key of stored answers: change it with the adapter, so no answer of an earlier adapter comes back
+ADAPTER = os.environ.get("DEMO_ADAPTER", "Chidera123/gemma4-26b-a4b-lora-main")          # the one place the demo's adapter is named; the repo root holds the adapter trained on set v12 plus multi-object rows, seed 0
+ADAPTER_LABEL = os.environ.get("DEMO_ADAPTER_LABEL", "v12 plus multi-object rows, seed 0")                     # part of the key of stored answers: change it with the adapter, so no answer of an earlier adapter comes back
 NAMES = os.environ.get("DEMO_NAMES", "scenespec/data/train_names_v12.json")              # its names file (the names with a scene row in training set v12): the vote leaves these names alone
 GPU = os.environ.get("DEMO_GPU", "A100-80GB")          # 80 GB fits the model (54.4 GB peak); same request times as an H100 at 2.69 against 4.29 dollars an hour
 IDLE_S = int(os.environ.get("DEMO_IDLE_S", "60"))

@@ -11,13 +11,13 @@
    "GET /status"
   ],
   "settings_at_deploy": {
-   "DEMO_ADAPTER": "Chidera123/gemma4-26b-a4b-lora-main (repo root: v12 seed 0 since the switch)",
+   "DEMO_ADAPTER": "Chidera123/gemma4-26b-a4b-lora-main (repo root: the adapter trained on set v12 plus multi-object rows, seed 0)",
    "DEMO_NAMES": "scenespec/data/train_names_v12.json",
    "DEMO_GPU": "A100-80GB",
    "DEMO_IDLE_S": 60,
-   "DEMO_DAILY_CAP": 100,
+   "DEMO_DAILY_CAP": 25,
    "DEMO_PUBLIC": "0 (private; 1 lets visitors in with no token)",
-   "DEMO_ADAPTER_LABEL": "v12 seed 0 (part of the stored-answer key)"
+   "DEMO_ADAPTER_LABEL": "v12 plus multi-object rows, seed 0 (part of the stored-answer key)"
   },
   "daily_cap": "modal.Dict web-job-counts, keyed by UTC date; counts live requests started; stored answers do not count",
   "stored_answers": "modal.Dict web-job-stored, keyed by adapter, names file and sentence (case and spaces ignored)",
@@ -116,7 +116,7 @@
   "two visitors at once (requests queue on the one GPU container)",
   "a 303 redirect for a request over 150 s (the longest measured was 97.5 s)"
  ],
- "left": "deployed, private, v12 seed 0, GPU at zero containers",
+ "left": "deployed, private, the adapter of set v12 plus multi-object rows (seed 0), GPU at zero containers",
  "v12_switch": {
   "when_utc": "2026-12-07 05:00 to 05:07",
   "adapter": "v12 seed 0, repo root of the checkpoint repo",
@@ -140,5 +140,32 @@
   "gpu_containers_after": 0,
   "spend_estimate_dollars": 0.2,
   "spend_how": "one A100 session of about 250 s at 0.000747 a second"
+ },
+ "new_adapter_switch": {
+  "when_utc": "2026-12-07 19:55 to 20:01",
+  "adapter": "trained on set v12 plus 6,000 multi-object rows, seed 0; repo root of the checkpoint repo",
+  "adapter_file_sha256_first_12": "7c2400fb806e, reported by all six answers (v12 seed 0, now in folder v12, starts ec7a19d0e4bc)",
+  "names_file": "scenespec/data/train_names_v12.json, unchanged",
+  "stored_answers": "the store was cleared before the deploy and the key holds the new adapter label, so no earlier answer can come back",
+  "deploy": "--strategy recreate; private, A100-80GB, daily cap 25, idle window 60 s",
+  "first_request_from_zero_seconds": 84.7,
+  "model_load_seconds": 51.4,
+  "warm_seconds_name_with_a_scene_row": [
+   18.3,
+   19.3,
+   17.3
+  ],
+  "warm_seconds_other_name": [
+   37.8,
+   39.7
+  ],
+  "refused_no_token_seconds": 0.26,
+  "refusal_started_a_gpu": false,
+  "six_examples": "all six live, answered by the new file, verified, stage 4 pass; saved with the private Space (republished)",
+  "gpu_containers_after": 0,
+  "live_requests_counted_today": "19 of 25",
+  "spend_estimate_dollars": 0.21,
+  "spend_how": "one A100 session of about 275 s at 0.000747 a second",
+  "hard_stop_dollars": 0.6
  }
 }

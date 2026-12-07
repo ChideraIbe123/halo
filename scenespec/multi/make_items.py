@@ -6,6 +6,9 @@ over clutter tasks and two object tasks. In the held-out half the held-out name 
 every two object task and in every other clutter task (in the other clutter tasks it is clutter). No sentence equals
 a v1 training sentence.
 
+With --new_templates (the second test set, the one that counts) every sentence also uses a template that no training
+row uses: other lead-ins, place verbs, pick verbs and joins, checked against the training rows' templates.
+
     python -m scenespec.multi.make_items --n 300 --seed 20261209 --out scenespec/multi/data/test_multi_v1.jsonl --sizes_out scenespec/multi/data/test_multi_v1_sizes.json
 """
 import argparse
@@ -16,6 +19,7 @@ from pathlib import Path
 
 from scenespec.geometry import FIT_CLEARANCE_M, GRIPPER_MAX_WIDTH_M, Contract, unsupported_reason
 from scenespec.make_items import CONTAINERS, SURFACES, TARGET_WORDS, pools
+from scenespec.multi.contamination import template
 from scenespec.multi.geometry import CENTRE_MARGIN_M, PLACE_GAP_M
 from scenespec.multi.sentences import clutter_sentence, parse_v1, two_sentence
 from scenespec.size_lookup import load_chain
@@ -49,11 +53,13 @@ def two_can_share(a, b, target, relation):
     return (a["low"][0] + b["low"][0]) / 2 + PLACE_GAP_M / 2 + CENTRE_MARGIN_M <= half
 
 
-def generate(n, seed):
+def generate(n, seed, new_templates=False):
     objects, targets = load_chain()
     unseen, _ = pools(objects, targets)
     train = training_pool(objects, targets)
     known = {json.loads(line)["text"] for line in (OUT / "sft_multi_v1_verified.jsonl").read_text().splitlines() if line.strip()} if (OUT / "sft_multi_v1_verified.jsonl").exists() else set()
+    rows = [json.loads(line) for line in (OUT / "sft_multi_v1_verified.jsonl").read_text().splitlines() if line.strip()] if new_templates else []
+    templates = {template(r) for r in rows}
     rng, items, texts = random.Random(seed), [], set()
     for bucket in ("training_names", "held_out_name"):
         for kind in ("clutter", "two"):
@@ -79,9 +85,11 @@ def generate(n, seed):
                     continue
                 target, relation = rng.choice(slots)
                 phrase = f"{rng.choice(TARGET_WORDS)} {target}" if rng.random() < 0.5 else target
-                text = clutter_sentence(rng, listed, task[0], phrase, relation) if kind == "clutter" else two_sentence(rng, task[0], task[1], phrase, relation)
+                text = clutter_sentence(rng, listed, task[0], phrase, relation, new_templates) if kind == "clutter" else two_sentence(rng, task[0], task[1], phrase, relation, new_templates)
                 read = parse_v1(text)
                 if not (read["ok"] and read["kind"] == kind and read["objects"] == listed and read["task"] == task and read["target"] == target and read["relation"] == relation) or text in texts or text in known:
+                    continue
+                if new_templates and template(dict(text=text, contract=dict(objects=listed, target=read["target_phrase"]))) in templates:
                     continue
                 texts.add(text)
                 items.append(dict(id=f"multi_{seed}_{len(items):04d}", kind=kind, bucket=bucket, text=text, contract=dict(objects=listed, task=task, target=read["target_phrase"], relation=relation), target_name=target,
@@ -97,8 +105,9 @@ def main():
     ap.add_argument("--seed", type=int, default=20261209)
     ap.add_argument("--out", required=True)
     ap.add_argument("--sizes_out", required=True)
+    ap.add_argument("--new_templates", action="store_true", help="the second test set: only sentence templates that no v1 training row uses (other lead-ins, verbs and joins)")
     args = ap.parse_args()
-    items, sizes, available = generate(args.n, args.seed)
+    items, sizes, available = generate(args.n, args.seed, args.new_templates)
     Path(args.out).write_text("".join(json.dumps(t) + "\n" for t in items))
     Path(args.sizes_out).write_text(json.dumps(sizes, indent=1) + "\n")
     count = lambda **want: sum(all(t[k] == v for k, v in want.items()) for t in items)      # noqa: E731

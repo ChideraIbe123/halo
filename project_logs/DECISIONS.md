@@ -1953,3 +1953,13 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   xAI cap of 5 and the OpenAI cap of 15). Cost estimates are still given before each paid call. grok with the
   few-shot v1 prompt runs at its default effort, as in the leaderboard runs: a trial of 6 prompts cost 0.229 dollars
   (about 11.5 for 300); a trial of 6 at low effort cost 0.078 and is not used.
+- 2026-12-07, midday, before the second multi-object test is scored. Overlap of test set v1 with the 6,000 v1
+  training rows: exact 0, near duplicates 0, equal with only the object names changed 21, **template shared with a
+  training row 169 of 300**; same object name set 0; same task name set 49 (single task names of clutter items); a
+  shared pair of names 2. So the second test is built and **is the one that counts**: `test_multi_v1b.jsonl`, seed
+  20261212, the same cells (75 each), sentences from words no training row uses (three other lead-ins; place verbs
+  insert, toss, throw; pick verbs remove, pick; joins ", and then" and ", and"), each sentence kept only if its
+  template is the template of no training row. Its overlap: exact 0, near 0, names changed 0, template shared 0.
+  Scored: base Gemma few-shot and the tuned adapter, as for the first test (batch 8, 512 new tokens), on one H100
+  (about 1,320 s, about 1.6 dollars). The first test's rule outcome (54 points) stays as measured; the same
+  comparison on the second test is reported beside it.

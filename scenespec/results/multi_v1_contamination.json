@@ -1,0 +1,82 @@
+{
+ "note": "Sentences and names only; no model answer and no score.",
+ "near_duplicate": "not exact, and word-set Jaccard 0.8 or more with a training sentence",
+ "template": "the sentence in lower case with every object name and the target phrase replaced by placeholders",
+ "training": {
+  "rows": 6000,
+  "distinct_sentences": 6000,
+  "distinct_templates": 3232,
+  "distinct_templates_by_kind": {
+   "clutter": 1975,
+   "two": 1257
+  }
+ },
+ "sets": {
+  "test v1 (same grammar as training)": {
+   "all": {
+    "items": 300,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 21,
+    "template_shared": 169,
+    "same_object_name_set": 0,
+    "same_task_name_set": 49,
+    "shares_a_name_pair": 2
+   },
+   "clutter": {
+    "items": 150,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 6,
+    "template_shared": 77,
+    "same_object_name_set": 0,
+    "same_task_name_set": 49,
+    "shares_a_name_pair": 1
+   },
+   "two": {
+    "items": 150,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 15,
+    "template_shared": 92,
+    "same_object_name_set": 0,
+    "same_task_name_set": 0,
+    "shares_a_name_pair": 1
+   },
+   "distinct_templates": 267
+  },
+  "test v1b (templates in no training row)": {
+   "all": {
+    "items": 300,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 0,
+    "template_shared": 0,
+    "same_object_name_set": 0,
+    "same_task_name_set": 49,
+    "shares_a_name_pair": 1
+   },
+   "clutter": {
+    "items": 150,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 0,
+    "template_shared": 0,
+    "same_object_name_set": 0,
+    "same_task_name_set": 49,
+    "shares_a_name_pair": 1
+   },
+   "two": {
+    "items": 150,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 0,
+    "template_shared": 0,
+    "same_object_name_set": 0,
+    "same_task_name_set": 0,
+    "shares_a_name_pair": 0
+   },
+   "distinct_templates": 217
+  }
+ }
+}

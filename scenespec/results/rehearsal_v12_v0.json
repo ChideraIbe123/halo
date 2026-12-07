@@ -1,0 +1,43 @@
+{
+ "note": "Entry v12 seed 0 on dev (257 tasks), eval command on one Modal H200: the submitted adapter, the clean rerun from a fresh clone of the rebuilt clean branch (e7b3b96c, cut at be23ae50), and the adapter retrained from that clone with run.command.",
+ "submitted": {
+  "job": "m_v12s0",
+  "training_seconds": 3115.9,
+  "alone": 192,
+  "self_splice": 203,
+  "donor_vote": 213
+ },
+ "clean_rerun": {
+  "job": "m_clean3",
+  "seconds": 786.6,
+  "alone": 192,
+  "self_splice": 203,
+  "donor_vote": 213,
+  "answers_identical": {
+   "greedy": "257 of 257",
+   "donor": "157 of 157",
+   "fewshot": "157 of 157",
+   "size_direct": "157 of 157"
+  }
+ },
+ "retrained": {
+  "job": "m_re2",
+  "job_seconds": 4056.1,
+  "training_seconds": 3186.9,
+  "rows": 20679,
+  "alone": 189,
+  "self_splice": 210,
+  "donor_vote": 221,
+  "answers_identical": {
+   "greedy": "73 of 257",
+   "donor": "38 of 157",
+   "fewshot": "157 of 157",
+   "size_direct": "157 of 157"
+  },
+  "pass_fail_changes": {
+   "alone": 21,
+   "self_splice": 11,
+   "donor_vote": 10
+  }
+ }
+}

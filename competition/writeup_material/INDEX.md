@@ -10,12 +10,12 @@ Rebuilt by `python -m scenespec.analysis.writeup_material`. Each table names its
 | `2_leaderboard.csv` | Leaderboard with cost per scene (table, chart) | 1888 |
 | `2_leaderboard.md` | Leaderboard with cost per scene (table, chart) | 2832 |
 | `2_leaderboard.png` | Leaderboard with cost per scene (table, chart) | 280904 |
-| `3_data_story.csv` | Data story: rows of each kind in v11, v12 and v13 | 724 |
-| `3_data_story.md` | Data story: rows of each kind in v11, v12 and v13 | 1021 |
+| `3_data_story.csv` | Data story: rows of each kind in v11, v12 and v13 | 730 |
+| `3_data_story.md` | Data story: rows of each kind in v11, v12 and v13 | 1027 |
 | `4_rules_met.csv` | Rules that were met | 2334 |
 | `4_rules_met.md` | Rules that were met | 2529 |
-| `4_rules_not_met.csv` | Every experiment that did not meet its rule | 6015 |
-| `4_rules_not_met.md` | Every experiment that did not meet its rule | 6374 |
+| `4_rules_not_met.csv` | Every experiment that did not meet its rule | 6198 |
+| `4_rules_not_met.md` | Every experiment that did not meet its rule | 6555 |
 | `5_pictures/01_droid_01164.jpg` | 12 verified scenes that pass stage 4 | 25343 |
 | `5_pictures/02_droid_00186.jpg` | 12 verified scenes that pass stage 4 | 31118 |
 | `5_pictures/03_droid_03077.jpg` | 12 verified scenes that pass stage 4 | 27983 |
@@ -37,8 +37,8 @@ Rebuilt by `python -m scenespec.analysis.writeup_material`. Each table names its
 | `6_general_checks_gemma.md` | General checks, Gemma | 596 |
 | `6_general_checks_ministral.csv` | General checks, Ministral (trial only) | 280 |
 | `6_general_checks_ministral.md` | General checks, Ministral (trial only) | 444 |
-| `6_retrain_rehearsal.csv` | Retrain rehearsal and clean reruns | 711 |
-| `6_retrain_rehearsal.md` | Retrain rehearsal and clean reruns | 927 |
+| `6_retrain_rehearsal.csv` | Retrain rehearsal and clean reruns | 834 |
+| `6_retrain_rehearsal.md` | Retrain rehearsal and clean reruns | 1052 |
 | `7_contamination.csv` | Contamination table with its definitions | 927 |
 | `7_contamination.md` | Contamination table with its definitions | 1877 |
 | `8_platform_usage.csv` | Platform usage | 2644 |

@@ -13,7 +13,7 @@ Settings are read from the environment at deploy time and fixed in the image:
     DEMO_NAMES      the names file the vote uses, a repo path                 (default: NAMES below)
     DEMO_GPU        GPU type                                                  (default: GPU below)
     DEMO_IDLE_S     seconds the GPU container stays up after a request        (default 60)
-    DEMO_DAILY_CAP  live requests a day, UTC; stored answers do not count    (default 100)
+    DEMO_DAILY_CAP  live requests a day, UTC; stored answers do not count    (default 25)
     DEMO_PUBLIC     1: visitors need no token. Anything else: private         (default private)
 
     modal deploy scenespec/cloud/demo_web.py                      # deploy (prints the URL of `front`)
@@ -34,7 +34,7 @@ ADAPTER_LABEL = os.environ.get("DEMO_ADAPTER_LABEL", "v12 seed 0")              
 NAMES = os.environ.get("DEMO_NAMES", "scenespec/data/train_names_v12.json")              # its names file (the names with a scene row in training set v12): the vote leaves these names alone
 GPU = os.environ.get("DEMO_GPU", "A100-80GB")          # 80 GB fits the model (54.4 GB peak); same request times as an H100 at 2.69 against 4.29 dollars an hour
 IDLE_S = int(os.environ.get("DEMO_IDLE_S", "60"))
-DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "100"))
+DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "25"))
 PUBLIC = os.environ.get("DEMO_PUBLIC", "") == "1"
 SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_ADAPTER_LABEL": ADAPTER_LABEL, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_DAILY_CAP": str(DAILY_CAP), "DEMO_PUBLIC": "1" if PUBLIC else "0"}
 MAX_CHARS = 300

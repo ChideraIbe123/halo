@@ -1,0 +1,95 @@
+{
+ "note": "v13, the last training experiment (DECISIONS.md, 2026-12-06 late). Two seeds, v11 settings, one Modal H100 each. The adapter's answers (full strength and strength 0.5) come from the eval command on Modal; the donor vote is scored on the Mac with the eval command's --answers path and the base donor answers saved by the v12 seed 0 jobs (the same texts in both v12 seeds; the path reproduces v12 seed 0 on dev: 192, 203, 213). Checker stages 1 to 3.",
+ "rows": {
+  "rows": 38641,
+  "v12_rows": 20679,
+  "range_rows": 5186,
+  "scene_rows_new": 9000,
+  "fit_rows": 1885,
+  "scene_rows_all_new_names": 16348,
+  "replay_rows": 4154,
+  "replay_rows_new": 1891,
+  "replay_new_by_kind": {
+   "tool": 699,
+   "instruction": 131,
+   "format": 366,
+   "math": 695
+  },
+  "replay_dropped": {
+   "tool: cut at the token limit": 1,
+   "instruction: cut at the token limit": 169,
+   "format: cut at the token limit": 34,
+   "math: cut at the token limit": 5
+  },
+  "replay_share_percent": 10.8,
+  "held_out_names_in_any_new_row": 0,
+  "vote_names_file": "scenespec/data/train_names_v12.json (unchanged: no new name got a scene row)",
+  "token_limit": 512,
+  "sha256": "155bc030ae866a220b2ce5618743832874cc151a3a581d67da354b244b6eb526",
+  "scene_rows_built_before_the_cap": 10913
+ },
+ "passed": {
+  "seed 0": {
+   "training_seconds": 7399.5,
+   "dev_257": {
+    "alone": 193,
+    "self_splice": 208,
+    "official_method": 219
+   },
+   "set_a_210": {
+    "alone": 159,
+    "self_splice": 172,
+    "official_method": 168
+   }
+  },
+  "seed 1": {
+   "training_seconds": 6291.1,
+   "dev_257": {
+    "alone": 203,
+    "self_splice": 209,
+    "official_method": 222
+   },
+   "set_a_210": {
+    "alone": 161,
+    "self_splice": 173,
+    "official_method": 170
+   }
+  }
+ },
+ "mean_official_method": {
+  "dev": 220.5,
+  "set_a": 169.0,
+  "generated_seen": null,
+  "generated_unseen": null
+ },
+ "needed": {
+  "dev": 214,
+  "set_a": 170,
+  "generated_seen": 442,
+  "generated_unseen": 250
+ },
+ "generated_items": "not run: the mean of two seeds misses set A, so the rule was already decided, and the 25 dollar limit did not cover the generated items after training ran slower than estimated; closed by the participant on 2026-12-07",
+ "rule_outcome": "not met: set A mean 169 against 170 needed (dev 220.5 against 214 passes). The general checks and the run on the new items were not started. The adapter stays v12 seed 0.",
+ "comparison_official_method": {
+  "v12 seed 0 (the entry)": {
+   "dev": 213,
+   "set_a": 166
+  },
+  "v12 seed 1": {
+   "dev": 220,
+   "set_a": 165
+  },
+  "v11 seed 0": {
+   "dev": 214,
+   "set_a": 156
+  }
+ },
+ "cost": {
+  "replay_answers_seconds": 2263.4,
+  "job_seconds_each_about": 8870,
+  "dollars_about": 23.8,
+  "rate": "H100 at 4.29 dollars an hour",
+  "limit": 25
+ },
+ "adapters": "Modal volume halo-runs: adapters/run-v13s0, adapters/run-v13s1"
+}

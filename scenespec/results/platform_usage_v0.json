@@ -1,6 +1,6 @@
 {
- "note": "Platform usage, facts from the project logs, the paid-call ledger and Modal's billing report. Covers work through 2026-12-06. Add later days as new entries.",
- "covers_through": "2026-12-06",
+ "note": "Platform usage, facts from the project logs, the paid-call ledger and Modal's billing report. Covers work through 2026-12-07 01:20 local. Add later days as new entries.",
+ "covers_through": "2026-12-07 01:20",
  "platforms": {
   "Modal": {
    "what": "Gemma inference for scoring and for proposing training rows; fine-tuning runs v1 to v4; the eval command on dev, the saved answers for set A, reruns from a clean clone; the neighbors donor answers; the Ministral 3 8B trial (training and answers); parallel checker runs on CPU.",
@@ -23,8 +23,8 @@
     "CPU_core_hours": 26.5,
     "basis": "`modal billing report --start 2026-12-01 --show-resources`, read 2026-12-06 before any job of that day: dollars per resource divided by the listed rate (H200 4.99, H100 4.29 dollars an hour, CPU 0.0473 a core-hour)"
    },
-   "dollars_total": 132.49,
-   "dollars_basis": "Modal billing report, read 2026-12-06 before any job of that day (apps 43.86 and network egress 0.15; volumes 0.81 inside free storage). All paid from credit; billed cost 0.",
+   "dollars_total": 174.14,
+   "dollars_basis": "Modal billing report, read 2026-12-06 before any job of that day (apps 43.86 and network egress 0.15; volumes 0.81 inside free storage). All paid from credit; billed cost 0. Plus 41.65 by the billing summary for the block of 2026-12-06 late.",
    "entries": [
     {
      "when": "2026-12-02 (UTC day; holds December 1 and 2 local)",
@@ -55,6 +55,18 @@
      "what": "official eval on dev and a clean rerun, replay answers, two v12 training and eval jobs (H200), the private demo endpoint (H100), second-model retry (H100)",
      "dollars": 44.15,
      "basis": "billing summary, 88.19 to 132.34"
+    },
+    {
+     "when": "2026-12-06 late to 2026-12-07 01:20 (local)",
+     "what": "three eval runs on 1,000 new items (base, v11, v12); clean rerun and retrain rehearsal of v12 from a fresh clone; v13: replay answers, two trainings, dev and set A answers; demo on an A100 with a CPU front",
+     "units": {
+      "H200_hours": 3.15,
+      "H100_hours": 5.56,
+      "A100_80GB_hours": 0.2,
+      "basis": "job seconds from the job logs"
+     },
+     "dollars": 41.65,
+     "basis": "`modal billing summary`, ephemeral apps 132.11 before and 173.76 after"
     }
    ],
    "by_app": {

@@ -1431,3 +1431,30 @@ or more with a training sentence):
 Training set v12: 20,679 rows, 13,230 scene rows, 8,206 distinct sentences (2,744 in v11), 885 distinct sentences
 with the object masked (the same 885 as v11), 2,934 names with a scene row. Near duplicates rose with the new
 sentences (v11: dev 19, dev2 6, test 32).
+
+## 2026-12-07. v12 clean rerun and rehearsal; v13 (rule not met)
+
+| Dev, 257 tasks, eval command on one H200 | Training s | Alone | Self-splice | Donor vote |
+|---|---|---|---|---|
+| v12 seed 0, submitted (`m_v12s0`) | 3,115.9 | 192 | 203 | 213 |
+| Clean rerun from a fresh clone (`m_clean3`), all answers identical | | 192 | 203 | 213 |
+| Retrained from the clean branch (`m_re2`), 73 of 257 answers identical | 3,186.9 | 189 | 210 | 221 |
+
+| Training set v13 | Rows |
+|---|---|
+| v12 rows | 20,679 |
+| Range rows, one per training-part name | 5,186 |
+| New scene rows, rows 3 to 6 of a name (10,913 built, cap 9,000; 8,109 also pass stage 4) | 9,000 |
+| Fit rows (median shrink factor 0.86; 1,698 also pass stage 4) | 1,885 |
+| New replay rows (2,100 prompts, 209 cut at the token limit) | 1,891 |
+| Total (replay 4,154, 10.8 percent) | 38,641 |
+
+| Passed: seed 0 / seed 1 / mean | Dev /257 | Set A /210 | Generated |
+|---|---|---|---|
+| Needed (mean, official method) | 214 | 170 | seen 442, unseen 250 |
+| v13, official method | 219 / 222 / 220.5 | 168 / 170 / 169 | not run |
+| v13 alone | 193 / 203 | 159 / 161 | not run |
+| v13 self-splice | 208 / 209 | 172 / 173 | not run |
+| v12 seed 0 / seed 1, official method | 213 / 220 | 166 / 165 | |
+
+Rule not met (set A, by 1 on the mean). v13 is closed by the participant (2026-12-07).

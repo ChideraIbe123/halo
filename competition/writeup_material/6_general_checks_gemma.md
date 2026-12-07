@@ -7,6 +7,6 @@
 | v11 seed 0 | 813 | 293 | 167 | 168 |
 | v12 seed 0 | 816 | 293 | 170 | 166 |
 | v12 seed 1 | 811 | 293 | 170 | 168 |
-| v13 seed 0 and seed 1 | pending | pending | pending | pending |
+| v13 seed 0 and seed 1 | not run | not run | not run | not run |
 
 Source: scenespec/results/general_check_v12.json; the bar: scenespec/results/v12_v0.json (general_checks_rule)

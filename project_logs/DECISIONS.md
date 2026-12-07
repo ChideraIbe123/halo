@@ -1672,3 +1672,53 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   24.7 to 24.9 dollars in all). The donor vote on dev and set A is then scored on the Mac as logged. If the mean of
   two seeds already misses the rule on dev (214) or set A (170), the rule is not met and the generated items are
   not run. If both pass, the generated items (about 4.5 dollars more) are not run without the participant's go.
+- 2026-12-07, outcome. Move to v12 seed 0, checks. Clean rerun on dev from a fresh clone of the rebuilt clean branch
+  (e7b3b96c, cut at be23ae50; `m_clean3`, 786.6 s): alone 192, self-splice 203, donor vote 213, every answer the
+  same text as the submitted run (257 of 257 full strength, 157 of 157 for each donor). Retrain rehearsal from the
+  same clone with run.command (`m_re2`, training 3,186.9 s, 20,679 rows): 189, 210, 221; 73 of 257 full-strength
+  answers are the same text; 10 tasks change between pass and fail with the donor vote
+  (`scenespec/results/rehearsal_v12_v0.json`). The demo answers with v12 seed 0.
+- 2026-12-07, outcome. **v13 rule: not met.** Training set 38,641 rows; training 7,399.5 s (seed 0) and 6,291.1 s
+  (seed 1) on one H100 each. Official method, seed 0 / seed 1 / mean: dev 219 / 222 / 220.5 (needed 214: passes);
+  set A 168 / 170 / 169 (needed 170: misses by 1). Adapter alone: dev 193 / 203, set A 159 / 161. Self-splice: dev
+  208 / 209, set A 172 / 173. The generated items, the general checks and the run on the new items were not run
+  (`scenespec/results/v13_v0.json`). About 23.8 dollars of the 25.
+- 2026-12-07, money for the block of December 6 late. Modal 41.65 dollars by the billing summary (132.11 to 173.76;
+  cap 55), balance about 56.24. OpenAI, xAI, Nebius, Hugging Face 0.
+- 2026-12-07. Participant's decisions (block "December 7", reply to the report at 7b51b13b):
+  - **v12 seed 0 is the entry,** confirmed by the rule on the new items: 679 against 662.
+  - **v13 is closed.** The rule was not met: set A averaged 169 where 170 was needed. The generated items are not
+    run for v13. Its numbers stay as a result.
+  - **Training for the entry is finished.** Only a model from the RL work can replace the adapter, under the rule
+    already logged.
+  - The demo's limit is 25 live requests a day.
+  - **Hard limits for this block:** no change to spec v0, the judged eval command, the manifest numbers, the
+    official adapter, or any v0 data file. Everything new lives in its own files and folders. The two extensions
+    below stop on Tuesday December 8 at 6 PM Central, scored or not.
+  - Caps: Modal 26 dollars, OpenAI 15 dollars; xAI, Nebius and Hugging Face 0. At least 30 dollars stay on Modal
+    after this block.
+  - **Extension 1, multi-object attempt (up to 14 dollars on Modal, 15 on OpenAI; the entry is not touched).** Spec
+    v1: 2 to 4 named box objects with the v0 object fields, one target as in v0, and a field that says which
+    objects go to the target (one or two; the rest are clutter and stay). Checker v1: stage 1 strict JSON and
+    bounds; stage 2 every object's size in its range, no two objects overlap, nothing overlaps the target at the
+    start, each task object fits the target, two task objects fit it together; stage 3 the scene compiles and
+    everything settles; stage 4, reported apart, the scripted arm does each pick in order. Sentences from a small
+    grammar, two kinds (clutter, two object), kept only if the parser reads them. About 6,000 training rows built
+    with no model from verified single object scenes, training names only. One adapter, one seed, on the official
+    training set plus the v1 rows, in its own folder of the private checkpoint repo. Test set v1: 300 generated
+    items, half with training names only and half with a held-out name from the generator's unseen pool, balanced
+    over the two kinds. Scored: base plain, base few-shot (the v1 format rules and three verified examples), the
+    tuned adapter; sol and grok with the same few-shot prompt for context. The new adapter on dev in the v0 format,
+    for information. Six scenes as pictures and one clip.
+    **Rule, before any score: the extension is worth showing only if the tuned adapter beats base Gemma with the
+    few-shot v1 prompt by 20 points or more on the 300 items.**
+  - **Extension 2, policy test (up to 12 dollars on Modal; no other paid calls; the entry is not touched).** Scale
+    run scenes where stage 4 passes; the scripted controller is replayed and every control step recorded (state:
+    gripper pose and opening, object pose and size, target pose and size; action: the next gripper pose and the
+    open or close command), on Modal CPU. Split by object name: test set one 500 scenes with names in no training
+    scene, test set two 300 scenes with training names in new layouts. One small network, behavior cloning, no
+    camera, closed loop in MuJoCo at test time. Trained on 50, 200, 1,000 and all training scenes, two seeds each.
+    Success is the stage 4 test; the scripted controller on the same scenes is the ceiling. If time allows, a
+    yield comparison from the same 2,000 task sentences (base plain, base with examples, our model).
+    **Rule, before any score: the result is worth showing only if the policy trained on all scenes succeeds on
+    half or more of test set one, and beats the 50 scene policy there by 15 points or more.**

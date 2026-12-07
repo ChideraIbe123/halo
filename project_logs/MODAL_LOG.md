@@ -488,3 +488,19 @@ Second-model retry (app `gpu-job-b`, H100; stop line 12 dollars):
   - t_ev4 actual: 542.7 s, about 0.65 dollars. Part 5 total: about 11.73 dollars of the 12 (9,841 s on one H100 at 4.29 dollars an hour).
 
 Billing summary at the end of the block: 132.34 dollars of ephemeral apps (88.19 before): 44.15 dollars against a cap of 65. Balance about 97.66.
+
+Block of 2026-12-06 late (cap 55 dollars; balance before about 97.89 by the billing summary, 132.11 of ephemeral apps):
+
+| Job | App, GPU | What | Estimate, dollars | Seconds | Result |
+|---|---|---|---|---|---|
+| `m_g8_base` | `gpu-job`, H200 | eval command on 1,000 new items (seed 20261208), base Gemma | 1.3 | 874.2 | 156 |
+| `m_g8_v11` | `gpu-job`, H200 | the same with v11 seed 0, donor vote | 3.85 | 2,811.1 | 632, 653, 662 |
+| `m_g8_v12` | `gpu-job`, H200 | the same with v12 seed 0, donor vote, v12 names file | 3.85 | 2,789.0 | 686, 676, 679 |
+| `m_rp13` | `gpu-job`, H100 | base Gemma answers to 2,100 new replay prompts, 512 new tokens, batch 32 | 2.2 | 2,263.4 | 1,891 answers kept |
+| `m_v13s0`, `m_v13s1` | `gpu-job`, H100 | v13 training (7,399.5 and 6,291.1 s), then the adapter's answers on dev and set A; stopped by a watcher when both set A files were saved (01:16) | 10.5 each (wrong: training ran at 0.19 s a row, not 0.15) | about 8,870 each | rule not met; table in NOTES.md |
+| `m_clean3` | `gpu-job`, H200 | official eval command on dev from a fresh clone of the clean branch (e7b3b96c) | 1.3 | 786.6 | 192, 203, 213 |
+| `m_re2` | `gpu-job`, H200 | run.command from the same clone (training 3,186.9 s), then the eval on dev | 6 | 4,056.1 | 189, 210, 221 |
+| demo | `web-job`, A100 80 GB | CPU front, cap, stored examples; A100 trial; switch to v12 seed 0 | 0.40 and 0.40 | about 640 of GPU | about 0.55 dollars |
+
+Billing summary at the end of the block: 173.76 dollars of ephemeral apps: 41.65 dollars against the cap of 55. Balance about 56.24.
+2026-12-07: demo redeployed with a cap of 25 live requests a day (CPU only, no GPU start).

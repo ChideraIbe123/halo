@@ -65,8 +65,9 @@ RULES_NOT_MET = [
     ("2026-12-06", "v12 candidate A: the v12 adapter alone, two seeds", "mean of two seeds: generated unseen 255 or more of 500, generated seen 430 or more of 500, set A 164 or more of 210, dev 212 or more of 257",
      "238.5, 447, 164.5, 194", "not met (generated unseen, dev)", "2026-12-06, night, outcome; scenespec/results/v12_v0.json"),
     ("2026-12-06", "v12 candidate B: the v12 adapter with the all tuned vote, two seeds", "as candidate A", "263.5, 447, 175, 206 (dev 204 and 208)", "not met (dev)", "2026-12-06, night, outcome; scenespec/results/v12_v0.json"),
-    ("2026-12-06", "v13 (range rows, more scene rows, fit rows), two seeds", "mean of two seeds with the official method: dev 214 or more, generated seen 442 or more, generated unseen 250 or more, set A 170 or more", PENDING, PENDING,
-     "2026-12-06, late"),
+    ("2026-12-06", "v13 (range rows, more scene rows, fit rows), two seeds", "mean of two seeds with the official method: dev 214 or more, generated seen 442 or more, generated unseen 250 or more, set A 170 or more",
+     "dev 219 and 222 (mean 220.5); set A 168 and 170 (mean 169); generated items not run (the rule was already decided; 25 dollar limit)", "not met (set A, by 1 on the mean)",
+     "2026-12-06, late; scenespec/results/v13_v0.json"),
 ]
 RULES_MET = [
     ("2026-12-02", "v3u (v3's data with every old-name row kept)", "end-game rule: chosen on the pooled 257, one try", "196 against 190", "met; v3u replaces v3", "2026-12-02, night. v3u is the model going forward"),
@@ -183,7 +184,7 @@ def data_story():
             ["Replay share, percent", pct(v11["replay_rows"], v11["rows"]), v12["replay_share_percent"], v13["replay_share_percent"]],
             ["Object names with a scene row", 146, v12["scene_names_all"], v12["scene_names_all"]],
             ["Held-out names of the size table in any row", "", v12["held_out_names_in_any_new_row"], v13["held_out_names_in_any_new_row"]],
-            ["Status", "entry until 2026-12-06", "entry now (seed 0)", "experiment: scores " + PENDING]]
+            ["Status", "entry until 2026-12-06", "entry now (seed 0)", "experiment: rule not met (set A)"]]
     assert scene12 + v12["size_rows"] + v12["replay_rows"] == v12["rows"]
     write_table("3_data_story", ["kind of row", "v11", "v12", "v13 (for information)"], rows,
                 "scenespec/data/sft_v11_summary.json, sft_v12_summary.json, sft_v13_summary.json; names with a scene row: scenespec/data/train_names_v3u.json (146) and train_names_v12.json")
@@ -231,7 +232,7 @@ def general_and_rehearsal(generated):
     need = dict(mmlu=800, gsm8k=287, ifeval=165, tool=164)
     row = lambda label, m: [label, m["knowledge_mmlu"][0], m["math_gsm8k"][0], m["instruction_following_ifeval"][0], m["tool_use"][0]]      # noqa: E731
     rows = [row("Base Gemma 4 26B", g["base"]), ["Needed by the rule (tool within 1 point of base, others within 2)", need["mmlu"], need["gsm8k"], need["ifeval"], need["tool"]]] + [row(k, g[k]) for k in ("v11 seed 0", "v12 seed 0", "v12 seed 1")]
-    rows.append(["v13 seed 0 and seed 1", PENDING, PENDING, PENDING, PENDING])
+    rows.append(["v13 seed 0 and seed 1", "not run", "not run", "not run", "not run"])
     header = ["model", "MMLU of 1,000", "GSM8K of 300", "IFEval of 200", "tool calls of 200"]
     write_table("6_general_checks_gemma", header, rows, "scenespec/results/general_check_v12.json; the bar: scenespec/results/v12_v0.json (general_checks_rule)", "General ability with no scene prompt, exact-match checks.")
     t = load(RESULTS / "trial_second_v2.json")
@@ -241,13 +242,15 @@ def general_and_rehearsal(generated):
     rows.insert(1, ["Needed by the rule", need["mmlu"], need["gsm8k"], need["ifeval"], need["tool_use"]])
     write_table("6_general_checks_ministral", header, rows, "scenespec/results/trial_second_v2.json (trial only, not an entry)")
     r = generated["rehearsal"]
+    v12r = load(RESULTS / "rehearsal_v12_v0.json")
     dev_f = "194, 203, 214 with three fast donors (project_logs/MODAL_LOG.md, job m_dev_f)"
     rows = [["v11 seed 0, submitted adapter (four donors at the time)", "", r["dev_257"]["submitted"]["alone"], r["dev_257"]["submitted"]["self_splice"], r["dev_257"]["submitted"]["donor_vote"], dev_f],
             [f'v11 seed 0, retrained from the clean branch ({r["clean_branch"]}), job {r["job"]}', r["training_seconds"], r["dev_257"]["retrained"]["alone"], r["dev_257"]["retrained"]["self_splice"], r["dev_257"]["retrained"]["donor_vote"],
              f'full-strength answers identical: {r["answers_identical"]["full_strength"]}; pass or fail changes alone: {r["plain_pass_fail_changes"]}'],
             ["v12 seed 0, submitted adapter, eval command on Modal (job m_v12s0)", 3115.9, 192, 203, 213, "scenespec/results/v12_v0.json"],
-            ["v12 seed 0, clean rerun from a fresh clone (job m_clean3)", "", PENDING, PENDING, PENDING, "expected 192, 203, 213"],
-            ["v12 seed 0, retrained from the clean branch (job m_re2)", PENDING, PENDING, PENDING, PENDING, ""]]
+            ["v12 seed 0, clean rerun from a fresh clone (job m_clean3)", "", v12r["clean_rerun"]["alone"], v12r["clean_rerun"]["self_splice"], v12r["clean_rerun"]["donor_vote"], "full-strength answers identical: " + v12r["clean_rerun"]["answers_identical"]["greedy"]],
+            ["v12 seed 0, retrained from the clean branch (job m_re2)", v12r["retrained"]["training_seconds"], v12r["retrained"]["alone"], v12r["retrained"]["self_splice"], v12r["retrained"]["donor_vote"],
+             f'full-strength answers identical: {v12r["retrained"]["answers_identical"]["greedy"]}; pass or fail changes with the donor vote: {v12r["retrained"]["pass_fail_changes"]["donor_vote"]}; scenespec/results/rehearsal_v12_v0.json']]
     v12 = load(RESULTS / "v12_v0.json")
     assert v12["training_seconds"]["seed 0"] == 3115.9 and [v12["passed"][k]["seed 0"]["dev"] for k in ("A: v12 alone", "self-splice", "information: v12 with the fast donors")] == [192, 203, 213]
     write_table("6_retrain_rehearsal", ["run", "training seconds", "dev alone of 257", "dev self-splice", "dev donor vote", "note"], rows,

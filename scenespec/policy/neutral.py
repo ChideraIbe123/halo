@@ -65,7 +65,7 @@ def draw(job):
 
     checker, simcheck = importlib.import_module("scenespec.checker"), importlib.import_module("scenespec.simcheck")
     k, name, ref, targets = job["k"], job["name"], job["ref"], job["targets"]
-    rng = random.Random(f"{SEED}:{k}")
+    rng = random.Random(f"{job['seed']}:{k}")
     extents = [inside(rng, lo, hi, SIZE_M, log=True) for lo, hi in zip(ref["low"], ref["high"])]
     if None in extents:
         return dict(k=k, name=name, kept=False, reason="range outside the spec's bounds")
@@ -95,18 +95,21 @@ def draw(job):
     report = checker.check_output(json.dumps(spec), contract, sizes, sim=lambda s, r: simcheck.check_sim(s, r, Path(job["menagerie"])))
     if not report["passed"]:
         return dict(k=k, name=name, kept=False, reason=report["reason"].split(",")[0])
-    return dict(k=k, name=name, kept=True, row=dict(id=f"neutral_{k:05d}", spec=json.dumps(spec), yaw_group="yaw 0" if yaw == 0.0 else "yaw drawn", size_source="size table" if "size_table" in ref.get("source", "") else "reviewed file",
+    return dict(k=k, name=name, kept=True, row=dict(id=f"{job['prefix']}_{k:05d}", spec=json.dumps(spec), yaw_group="yaw 0" if yaw == 0.0 else "yaw drawn", size_source="size table" if "size_table" in ref.get("source", "") else "reviewed file",
                                                    **task_row(text, name, target, "eval_unseen_object")))
 
 
 def step_build(args):
     objects, targets = load_chain()
     pool = name_pool(objects, targets)
-    random.Random(SEED).shuffle(pool)
+    random.Random(SEED).shuffle(pool)          # the first test's order: its draws are the first names of this order
+    if args.seed != SEED:          # a later test: none of the names the first test drew, in a new order
+        pool = sorted(pool[args.first_test_draws:])
+        random.Random(args.seed).shuffle(pool)
     kept, reasons, drawn = [], collections.Counter(), 0
     with ProcessPoolExecutor(8) as pool_exec:
         while len(kept) < WANTED and drawn < len(pool):
-            jobs = [dict(k=k, name=pool[k], ref=objects[pool[k]], targets=targets, menagerie=args.menagerie) for k in range(drawn, min(drawn + BATCH, len(pool)))]
+            jobs = [dict(k=k, seed=args.seed, prefix=args.prefix, name=pool[k], ref=objects[pool[k]], targets=targets, menagerie=args.menagerie) for k in range(drawn, min(drawn + BATCH, len(pool)))]
             for result in pool_exec.map(draw, jobs, chunksize=5):          # in draw order, so the count of draws does not depend on timing
                 if len(kept) == WANTED:
                     break
@@ -116,7 +119,7 @@ def step_build(args):
                 else:
                     reasons[result["reason"]] += 1
     Path(args.out).write_text("".join(json.dumps(r) + "\n" for r in kept))
-    summary = dict(seed=SEED, names_in_the_pool=len(pool), drawn=drawn, kept=len(kept), not_kept=dict(reasons.most_common()), relation=dict(collections.Counter(r["contract"]["relation"] for r in kept)),
+    summary = dict(seed=args.seed, names_in_the_pool=len(pool), drawn=drawn, kept=len(kept), not_kept=dict(reasons.most_common()), relation=dict(collections.Counter(r["contract"]["relation"] for r in kept)),
                    yaw=dict(collections.Counter(r["yaw_group"] for r in kept)), size_source=dict(collections.Counter(r["size_source"] for r in kept)), targets=dict(collections.Counter(r["target_name"] for r in kept).most_common()),
                    distinct_object_names=len({r["object_name"] for r in kept}))
     Path(args.out).with_suffix(".summary.json").write_text(json.dumps(summary, indent=1) + "\n")
@@ -184,6 +187,9 @@ def main():
     ap.add_argument("--scenes")
     ap.add_argument("--out", required=True)
     ap.add_argument("--material")
+    ap.add_argument("--seed", type=int, default=SEED)
+    ap.add_argument("--first_test_draws", type=int, default=660, help="with another seed: the names the first test drew are left out")
+    ap.add_argument("--prefix", default="neutral")
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"))
     args = ap.parse_args()
     step_build(args) if args.step == "build" else step_report(args)

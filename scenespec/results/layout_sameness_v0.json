@@ -1,0 +1,205 @@
+{
+ "note": "Layout sameness of written scenes, from saved answers. Only answers that parse as a scene spec are counted. Positions are compared as written (x, y in metres).",
+ "rows": [
+  {
+   "writer": "Base Gemma, plain prompt",
+   "items": "1,000 generated items, seed 20261206",
+   "source": "scenespec/results/modal/m_gen_base.json",
+   "answers": 1000,
+   "parsable": 917,
+   "most_common_object_position": [
+    0.4,
+    0.1
+   ],
+   "object_position_share_percent": 64.1,
+   "distinct_object_positions": 6,
+   "most_common_target_position": [
+    0.6,
+    -0.1
+   ],
+   "target_position_share_percent": 48.6,
+   "distinct_target_positions": 6,
+   "yaw_0_share_percent": 89.0
+  },
+  {
+   "writer": "Base Gemma, few-shot prompt (saved for the unseen names only)",
+   "items": "1,000 generated items, seed 20261206",
+   "source": "scenespec/results/modal/m_gen_ours.json",
+   "answers": 500,
+   "parsable": 498,
+   "most_common_object_position": [
+    0.4,
+    -0.2
+   ],
+   "object_position_share_percent": 70.1,
+   "distinct_object_positions": 5,
+   "most_common_target_position": [
+    0.55,
+    0.1
+   ],
+   "target_position_share_percent": 41.2,
+   "distinct_target_positions": 5,
+   "yaw_0_share_percent": 100.0
+  },
+  {
+   "writer": "Our model: v11 adapter alone",
+   "items": "1,000 generated items, seed 20261206",
+   "source": "scenespec/results/modal/m_gen_ours.json",
+   "answers": 1000,
+   "parsable": 990,
+   "most_common_object_position": [
+    0.42,
+    -0.16
+   ],
+   "object_position_share_percent": 46.2,
+   "distinct_object_positions": 11,
+   "most_common_target_position": [
+    0.58,
+    0.12
+   ],
+   "target_position_share_percent": 26.2,
+   "distinct_target_positions": 15,
+   "yaw_0_share_percent": 95.7
+  },
+  {
+   "writer": "Our model: v11 adapter with the donor vote",
+   "items": "1,000 generated items, seed 20261206",
+   "source": "scenespec/results/modal/m_gen_ours.json",
+   "answers": 1000,
+   "parsable": 994,
+   "most_common_object_position": [
+    0.42,
+    -0.16
+   ],
+   "object_position_share_percent": 42.7,
+   "distinct_object_positions": 12,
+   "most_common_target_position": [
+    0.58,
+    0.12
+   ],
+   "target_position_share_percent": 27.6,
+   "distinct_target_positions": 16,
+   "yaw_0_share_percent": 95.8
+  },
+  {
+   "writer": "gpt-6.2-sol, plain prompt",
+   "items": "1,000 generated items, seed 20261206",
+   "source": "scenespec/results/frontier_sol_plain_gen1000_outputs.json",
+   "answers": 1000,
+   "parsable": 999,
+   "most_common_object_position": [
+    0.42,
+    -0.16
+   ],
+   "object_position_share_percent": 14.2,
+   "distinct_object_positions": 86,
+   "most_common_target_position": [
+    0.58,
+    0.12
+   ],
+   "target_position_share_percent": 12.9,
+   "distinct_target_positions": 76,
+   "yaw_0_share_percent": 79.3
+  },
+  {
+   "writer": "gpt-6.2-sol, few-shot prompt",
+   "items": "1,000 generated items, seed 20261206",
+   "source": "scenespec/results/frontier_sol_fewshot_v1_gen1000_outputs.json",
+   "answers": 1000,
+   "parsable": 995,
+   "most_common_object_position": [
+    0.42,
+    -0.2
+   ],
+   "object_position_share_percent": 82.7,
+   "distinct_object_positions": 11,
+   "most_common_target_position": [
+    0.58,
+    0.15
+   ],
+   "target_position_share_percent": 71.2,
+   "distinct_target_positions": 16,
+   "yaw_0_share_percent": 99.5
+  },
+  {
+   "writer": "grok-4.7, plain prompt",
+   "items": "1,000 generated items, seed 20261206",
+   "source": "scenespec/results/frontier_grok_plain_gen1000_outputs.json",
+   "answers": 1000,
+   "parsable": 1000,
+   "most_common_object_position": [
+    0.4,
+    -0.15
+   ],
+   "object_position_share_percent": 15.8,
+   "distinct_object_positions": 77,
+   "most_common_target_position": [
+    0.58,
+    0.14
+   ],
+   "target_position_share_percent": 23.0,
+   "distinct_target_positions": 66,
+   "yaw_0_share_percent": 7.9
+  },
+  {
+   "writer": "grok-4.7, few-shot prompt",
+   "items": "1,000 generated items, seed 20261206",
+   "source": "scenespec/results/frontier_grok_fewshot_v1_gen1000_outputs.json",
+   "answers": 1000,
+   "parsable": 996,
+   "most_common_object_position": [
+    0.4,
+    -0.18
+   ],
+   "object_position_share_percent": 31.5,
+   "distinct_object_positions": 23,
+   "most_common_target_position": [
+    0.58,
+    0.15
+   ],
+   "target_position_share_percent": 45.1,
+   "distinct_target_positions": 23,
+   "yaw_0_share_percent": 86.4
+  },
+  {
+   "writer": "Our current entry, with the donor vote",
+   "items": "1,000 generated items, seed 20261208",
+   "source": "scenespec/results/modal/m_gate_g8.json",
+   "answers": 1000,
+   "parsable": 984,
+   "most_common_object_position": [
+    0.42,
+    -0.16
+   ],
+   "object_position_share_percent": 47.3,
+   "distinct_object_positions": 14,
+   "most_common_target_position": [
+    0.58,
+    0.12
+   ],
+   "target_position_share_percent": 27.0,
+   "distinct_target_positions": 16,
+   "yaw_0_share_percent": 98.9
+  },
+  {
+   "writer": "Our model: v11 adapter with the donor vote",
+   "items": "6,000 scale run sentences",
+   "source": "the scale run's scenes.jsonl (private dataset repo, scenes_v0/)",
+   "answers": 6000,
+   "parsable": 5967,
+   "most_common_object_position": [
+    0.42,
+    -0.16
+   ],
+   "object_position_share_percent": 29.2,
+   "distinct_object_positions": 43,
+   "most_common_target_position": [
+    0.58,
+    0.12
+   ],
+   "target_position_share_percent": 31.9,
+   "distinct_target_positions": 42,
+   "yaw_0_share_percent": 97.5
+  }
+ ]
+}

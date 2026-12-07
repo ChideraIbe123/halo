@@ -1910,3 +1910,42 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     scripted controller in the same scenes is the ceiling (not 100 by selection here).
   - Writing the 400 scenes needs the model on a GPU; that step waits for the participant's answer. Nothing was
     generated.
+- 2026-12-07, midday. **Self-improvement rounds stopped by the participant ("stop the self improvement for now").**
+  Hugging Face job 1 (`6b16eb46d4e4160c761b2e85`, h200) was cancelled after about 16 minutes (about 1.33 dollars).
+  It had saved the round 0 adapter's answers to the test items under the new batching (`scenespec/results/hf/
+  s0_test.json`, not scored); the round 1 answers were not finished and are lost. No round was trained. Nothing
+  further runs for it until the participant says so. (The block below allows job 3 under a Hugging Face cap of 25;
+  the stop came after it and stands.)
+- 2026-12-07, midday. Participant's decisions (block "December 7, midday"):
+  - Caps for this block: Modal 22 dollars, xAI 5 dollars; at least 17 dollars stay on Modal.
+  - Policy add-on: the one short GPU job on Modal for the changed scenes is allowed (about 1 dollar).
+  - grok runs with the few-shot v1 prompt on the 300 multi-object items and joins the table.
+  - Policy test: the rule was not met, so no headline and no demo clip; the result stays in the writeup folder as
+    it is (success table, the 13.6 point gain, the ceiling, the yield comparison with the policy score per pile).
+  - **Multi-object test, overlap check.** The contamination report for the multi-object training rows against the
+    300 test items: exact sentences, near duplicates, sentences equal to a training sentence with only the object
+    names changed, and object name sets shared with training rows. **If test sentences share templates with the
+    training rows, a second test of 300 items whose sentence templates appear in no training row is built; base
+    few-shot and the tuned adapter are scored on it; both tests are reported; the second test is the one that
+    counts.** (Logged before the second test exists or is scored.)
+  - **Rule for promoting the multi-object adapter to the judged adapter, logged before any of these scores.** Dev
+    is known: 198, 212, 220. Gates, with the official method in the v0 format: set A 164 or more of 210; the 1,000
+    generated items of seed 20261208 669 or more, with the seen bucket at 439 or more; general checks: tool use
+    within 1 point of base or better and no other check more than 2 points below base. If every gate passes: a
+    retrain rehearsal from a clean copy with seed 0 must score 208 or more on dev with the vote and 150 or more of
+    300 on the multi-object test. If the rehearsal passes too, the entry moves to this adapter (manifest, checkpoint
+    repo with v12 in its own folder, training set in the private dataset repo and the large files list,
+    SUBMISSION.md, notes, limitations, cards, RL_HANDOFF.md, the test run plan, clean branch and one clean rerun on
+    dev, the v0 contamination report, the demo); final_review stays false. If any gate fails, v12 stays the entry
+    and the multi-object adapter stays an extension. The judged eval command, the frozen test set and the v0
+    generator do not change either way.
+- 2026-12-07, midday, before any of those scores (Claude's readings and choices):
+  - Gates: the eval command's own path on one Modal H200 with the multi-object adapter (`adapters/run-m1`) and the
+    default names file (the v1 rows add no new name). General checks: MMLU 1,000, GSM8K 300, IFEval 200, tool 200 as
+    for v12; bars: tool 164 or more of 200, MMLU 800, GSM8K 287, IFEval 165 (base 820, 293, 169, 166).
+  - "Template" for the overlap check: the sentence in lower case with every object name and the target phrase
+    replaced by placeholders (for a clutter sentence the list of objects is one placeholder per object).
+  - Which multi-object test the rehearsal's 150 of 300 is read on: the second test if one is built (it is the one
+    that counts), otherwise the first.
+  - grok: `grok-4.7`, default effort, 2 and 6 dollars per million tokens as in the leaderboard runs; estimate about
+    3 dollars for 300 prompts; stop line 4.5.

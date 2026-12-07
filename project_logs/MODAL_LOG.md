@@ -511,3 +511,11 @@ Block of 2026-12-07 (cap 26 dollars; at least 30 must stay; balance before about
 |---|---|---|---|---|---|
 | `m_m1` | `gpu-job`, H200 | v1 training (5,071.9 s, 26,679 rows), then 300 test items answered by the tuned adapter (697 s), base plain (573 s), base few-shot (517 s), then the eval command on dev with the new adapter (859 s) | 9.2 (training took 5,072 s against 4,600 estimated; the answers ran slower than estimated) | 7,821.1 | about 10.84 at 4.99 dollars an hour; tuned 168, base few-shot 6 of 300 |
 | policy test jobs | `cpu-job`, and `gpu-job` H100 (`p_y`, 3,067.8 s) | see the policy notes in NOTES.md | 5.2 | | about 4.7 |
+| `m_gate` | `gpu-job`, H200 | promotion gates for the multi-object adapter: eval command on set A and on the 1,000 items of seed 20261208, then the four general checks | 7.4 | 4,887.3 | set A 168; items 690 (seen 452); checks 817, 290, 171, 164 |
+| `m_m1b` | `gpu-job`, H100 | second multi-object test: tuned adapter and base few-shot | 1.6 | 1,211.1 | 155 and 14 of 300 |
+| `m_re3` | `gpu-job`, H200 | retrain rehearsal from a fresh clone (training 5,075.3 s), eval on dev, second multi-object test | 9.9 | 6,683.2 | dev 196, 209, 223; multi-object 160 |
+| `m_clean4` | `gpu-job`, H200 | judged eval command on dev from a fresh clone of the clean branch (fe85ce08) | 1.3 | about 870 | 198, 212, 220, all answers identical |
+| `p_chg` and CPU | `gpu-job` H100, `cpu-job` | policy add-on: 400 changed scenes by the official model (890.7 s), then policy and controller runs | 0.9 | | about 1.12 dollars |
+| demo | `web-job`, A100 | switch to the new adapter, six examples recomputed | 0.25 | about 275 of GPU | about 0.21 dollars |
+
+Billing summary: 208.78 dollars of ephemeral apps; 35.02 dollars in the blocks of December 7 (from 173.76). Balance about 21.22.

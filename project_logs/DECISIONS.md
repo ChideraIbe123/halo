@@ -2014,3 +2014,14 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   Training set of round 1: 29,343 rows. Job 2 (h200, about 7,150 s, about 9.9 dollars): train, then the first test
   (batch 32, like lengths together, as the saved round 0 answers) and the second test (batch 8, as round 0's 155).
   Before any round 1 score: both tests are reported; the second test is the one that counts, as logged.
+- 2026-12-07, outcome. Clean rerun of the new entry on dev from a fresh clone of the rebuilt clean branch (fe85ce08,
+  cut at e37ac552; `m_clean4`): alone 198, self-splice 212, donor vote 220; every answer the same text as the
+  submitted run (257 of 257 full strength, 157 of 157 for each donor). The demo answers with the new adapter (file
+  hash 7c2400fb806e in all six examples). The v0 contamination report with the new training set
+  (`contamination_v2.json`) has the same counts as with v12; exact matches 0 in every set.
+- 2026-12-07, outcome. Self-improvement, round 0 on the first test under the loop's batching (batch 32): 167 of 300
+  (168 at batch 8).
+- 2026-12-07, money so far in the blocks of December 7. Modal: 35.02 dollars by the billing summary (173.76 to
+  208.78), balance about 21.22 (floor 17). OpenAI 2.24 (sol). xAI 13.75 (grok) plus 0.31 of trials. Hugging Face:
+  about 8.5 so far (cancelled job 1.33, failed A100 job 2.92, round 1 answers 4.25); the round 1 training job is
+  running (about 9.9).

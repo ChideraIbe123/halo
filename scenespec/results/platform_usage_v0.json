@@ -1,6 +1,6 @@
 {
  "note": "Platform usage, facts from the project logs, the paid-call ledger and Modal's billing report. Covers work through 2026-12-07 01:20 local. Add later days as new entries.",
- "covers_through": "2026-12-07 01:20",
+ "covers_through": "2026-12-07 14:15 local",
  "platforms": {
   "Modal": {
    "what": "Gemma inference for scoring and for proposing training rows; fine-tuning runs v1 to v4; the eval command on dev, the saved answers for set A, reruns from a clean clone; the neighbors donor answers; the Ministral 3 8B trial (training and answers); parallel checker runs on CPU.",
@@ -23,7 +23,7 @@
     "CPU_core_hours": 26.5,
     "basis": "`modal billing report --start 2026-12-01 --show-resources`, read 2026-12-06 before any job of that day: dollars per resource divided by the listed rate (H200 4.99, H100 4.29 dollars an hour, CPU 0.0473 a core-hour)"
    },
-   "dollars_total": 174.14,
+   "dollars_total": 209.16,
    "dollars_basis": "Modal billing report, read 2026-12-06 before any job of that day (apps 43.86 and network egress 0.15; volumes 0.81 inside free storage). All paid from credit; billed cost 0. Plus 41.65 by the billing summary for the block of 2026-12-06 late.",
    "entries": [
     {
@@ -67,6 +67,18 @@
      },
      "dollars": 41.65,
      "basis": "`modal billing summary`, ephemeral apps 132.11 before and 173.76 after"
+    },
+    {
+     "when": "2026-12-07 (local), through 14:15",
+     "what": "multi-object extension: training, test answers, second test, promotion gates, retrain rehearsal, clean rerun; policy test: recordings, closed-loop tests, yield answers, changed scenes; demo switch",
+     "units": {
+      "H200_hours": 5.63,
+      "H100_hours": 1.44,
+      "A100_80GB_hours": 0.08,
+      "basis": "job seconds from the job logs"
+     },
+     "dollars": 35.02,
+     "basis": "`modal billing summary`, ephemeral apps 173.76 before and 208.78 after"
     }
    ],
    "by_app": {
@@ -339,6 +351,21 @@
      "dollars": 23.52
     }
    ]
+  },
+  "December 7 additions": {
+   "OpenAI": {
+    "what": "gpt-6.2-sol on the 300 multi-object items, few-shot v1 prompt",
+    "dollars": 2.2433
+   },
+   "xAI": {
+    "what": "grok-4.7 on the 300 multi-object items, few-shot v1 prompt (13.7468), and two trials of 6 prompts (0.0777 at low effort; the default-effort trial is inside the 13.7468)",
+    "dollars": 13.82
+   },
+   "Hugging Face Jobs": {
+    "what": "self-improvement rounds: one cancelled job, one failed A100 job, the round 1 answers; the round 1 training job is running",
+    "dollars_estimate_so_far": 8.5,
+    "basis": "running minutes at the listed price; the billing page is the truth"
+   }
   }
  }
 }

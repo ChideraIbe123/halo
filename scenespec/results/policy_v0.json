@@ -326,5 +326,90 @@
   "half_or_more": true,
   "beats_fifty_by_15": false,
   "met": false
+ },
+ "more": {
+  "note": "Yield comparison (information only, no rule): the same 2,000 task sentences answered once by each system; a usable recording is an answer that passes stage 1, the stage 2 checks that need no size reference, stage 3, and the scripted controller (stage 4). The reference-free checks do not test whether a size is real. One policy per pile (same network and settings, seed 0), tested once on test set one, whose scenes were written by our model.",
+  "sentences": 2000,
+  "systems": {
+   "base Gemma, plain prompt": {
+    "checks": {
+     "stage1": 1832,
+     "reference_free_geometry": 1112,
+     "stage3": 1762,
+     "verified": 1112,
+     "stage4": 1091,
+     "stage4_judged": 1109
+    },
+    "usable_recordings": 1091,
+    "pairs_after_idle_frames_are_left_out": 174818,
+    "test_set_one": {
+     "passed": 58,
+     "of": 500,
+     "percent": 11.6
+    },
+    "failed_checks": {
+     "object_lifted": 402,
+     "object_carried": 414,
+     "goal_reached": 423,
+     "object_released": 125,
+     "object_at_rest": 6
+    }
+   },
+   "base Gemma, few-shot prompt": {
+    "checks": {
+     "stage1": 1974,
+     "reference_free_geometry": 1694,
+     "stage3": 1940,
+     "verified": 1694,
+     "stage4": 1563,
+     "stage4_judged": 1592
+    },
+    "usable_recordings": 1563,
+    "pairs_after_idle_frames_are_left_out": 250312,
+    "test_set_one": {
+     "passed": 318,
+     "of": 500,
+     "percent": 63.6
+    },
+    "failed_checks": {
+     "object_lifted": 163,
+     "object_carried": 163,
+     "goal_reached": 167,
+     "object_released": 32,
+     "object_at_rest": 2
+    }
+   },
+   "our model (v11 seed 0 adapter, fast donors; the scale run)": {
+    "checks": {
+     "stage1": 1988,
+     "reference_free_geometry": 1937,
+     "stage3": 1980,
+     "verified": 1937,
+     "stage4": 1773,
+     "stage4_judged": 1811
+    },
+    "usable_recordings": 1773,
+    "pairs_after_idle_frames_are_left_out": 284599,
+    "test_set_one": {
+     "passed": 395,
+     "of": 500,
+     "percent": 79.0
+    },
+    "failed_checks": {
+     "object_lifted": 87,
+     "object_carried": 90,
+     "goal_reached": 94,
+     "object_released": 15,
+     "object_at_rest": 5
+    }
+   }
+  },
+  "generation": {
+   "job": "p_y",
+   "gpu": "H100",
+   "seconds": 3067.8,
+   "plain_generate_s": 899.7,
+   "fewshot_generate_s": 2094.0
+  }
  }
 }

@@ -1847,3 +1847,10 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     model, which favours its pile; this is stated with the result. Information only: no rule.
   - Cost estimate: base Gemma on 2,000 sentences twice (plain and few-shot) on one H100, about 3,900 s, about 4.65
     dollars; checks and recordings on Modal CPU under 0.20 dollars.
+- 2026-12-07, outcome. Policy test, yield comparison (information only). The same 2,000 task sentences, usable
+  recordings, and success on test set one of one policy per pile (seed 0, run once): base Gemma with the plain
+  prompt 1,091 recordings, 58 of 500 (11.6 percent); base Gemma with the few-shot prompt 1,563 recordings, 318 of
+  500 (63.6); our model (the scale run's answers, v11 seed 0 with the fast donors) 1,773 recordings, 395 of 500
+  (79.0). The usable test has no size reference, and test set one was written by our model
+  (`scenespec/results/policy_v0.json`, `competition/writeup_material/10_policy_yield.md`). Policy test spend on
+  Modal: about 4.7 dollars of the 12 (one H100 job of 3,067.8 s, about 3.66; CPU jobs about 1).

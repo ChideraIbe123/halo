@@ -1949,3 +1949,7 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     that counts), otherwise the first.
   - grok: `grok-4.7`, default effort, 2 and 6 dollars per million tokens as in the leaderboard runs; estimate about
     3 dollars for 300 prompts; stop line 4.5.
+- 2026-12-07, midday. Participant: **the budget for grok (xAI) and OpenAI is unlimited** (said in chat, replacing the
+  xAI cap of 5 and the OpenAI cap of 15). Cost estimates are still given before each paid call. grok with the
+  few-shot v1 prompt runs at its default effort, as in the leaderboard runs: a trial of 6 prompts cost 0.229 dollars
+  (about 11.5 for 300); a trial of 6 at low effort cost 0.078 and is not used.

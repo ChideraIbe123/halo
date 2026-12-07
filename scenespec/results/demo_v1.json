@@ -1,0 +1,119 @@
+{
+ "note": "Demo, still private, after the December 6 late changes. No score comes from here. No token and no secret in this file.",
+ "design": {
+  "app": "web-job",
+  "front": "CPU web function (0.25 core, 512 MB, small image with the task parser and the size ranges only): checks the token while private, the sentence with the task parser, the stored answers and the daily cap; refusals, /status and repeated sentences never start the GPU",
+  "gpu_class": "Web: no web address of its own, called only by the front; one container at most",
+  "url": "https://chideraibe123--web-job-front.us-east.modal.run",
+  "old_url_now": "404 (https://chideraibe123--web-job-web-web.us-east.modal.run)",
+  "routes": [
+   "POST /run {sentence}",
+   "GET /status"
+  ],
+  "settings_at_deploy": {
+   "DEMO_ADAPTER": "Chidera123/gemma4-26b-a4b-lora-main (v11 seed 0), unchanged",
+   "DEMO_NAMES": "scenespec/data/train_names_v3u.json",
+   "DEMO_GPU": "A100-80GB",
+   "DEMO_IDLE_S": 60,
+   "DEMO_DAILY_CAP": 100,
+   "DEMO_PUBLIC": "0 (private; 1 lets visitors in with no token)"
+  },
+  "daily_cap": "modal.Dict web-job-counts, keyed by UTC date; counts live requests started; stored answers do not count",
+  "stored_answers": "modal.Dict web-job-stored, keyed by adapter, names file and sentence (case and spaces ignored)",
+  "examples": "6 example answers saved with the Space (examples/0.json to 5.json); the page shows them with no request and shows the first one on load"
+ },
+ "prices_dollars_per_second": {
+  "A100-80GB": 0.000747,
+  "H100": 0.001192,
+  "L40S_48GB_too_small": 0.000553,
+  "source": "modal.com/pricing, read 2026-12-06"
+ },
+ "measured_a100_80gb": {
+  "refused_request_seconds": {
+   "no_token": [
+    0.35,
+    0.26,
+    0.28
+   ],
+   "wrong_token": 0.27,
+   "sentence_the_parser_cannot_read": 0.45,
+   "over_the_daily_cap": 0.64,
+   "front_cold_start_status": 4.46
+  },
+  "gpu_containers_after_refusals": 0,
+  "first_request_from_zero_seconds": 97.5,
+  "model_load_seconds": 65.2,
+  "start_and_load_before_the_request_seconds": 79.6,
+  "warm_seconds_name_in_training_list": [
+   18.3,
+   18.3,
+   18.2,
+   18.5
+  ],
+  "warm_seconds_name_not_in_training_list": [
+   40.0,
+   38.6
+  ],
+  "repeated_sentence_seconds": [
+   2.0,
+   1.6,
+   0.8
+  ],
+  "gpu_peak_gb": 54.4,
+  "all_six_examples": "verified and stage 4 pass"
+ },
+ "measured_h100_earlier": {
+  "start_and_load_seconds": 68,
+  "warm_seconds_name_in_training_list": [
+   18.4,
+   17.4
+  ],
+  "warm_seconds_name_not_in_training_list": 34.5
+ },
+ "gpu_chosen": "A100-80GB: fits (54.4 GB peak of 80), request times about the same as the H100, 2.69 against 4.29 dollars an hour",
+ "cost_per_day_dollars": {
+  "assumptions": {
+   "gpu": "A100-80GB",
+   "seconds_per_live_request": 28.799999999999997,
+   "mix": "half names in the training list (18.3 s), half other names (39.3 s)",
+   "start_and_load_seconds": 79.6,
+   "idle_window_seconds": 60,
+   "every_request_from_cold": "each request pays start, load, the request and the idle window: 168.4 s, 0.126 dollars",
+   "sessions_of_5_requests": "one cold start, 5 requests 20 s apart, one idle window: 363.6 s, 0.272 dollars a session",
+   "not_counted": "the CPU front and the GPU container's CPU and memory (a few percent); stored answers and refusals cost no GPU"
+  },
+  "table": [
+   {
+    "live_requests": 20,
+    "every_request_from_cold": 2.52,
+    "sessions_of_5_requests": 1.09,
+    "every_request_from_cold_on_h100": 4.01
+   },
+   {
+    "live_requests": 50,
+    "every_request_from_cold": 6.29,
+    "sessions_of_5_requests": 2.72,
+    "every_request_from_cold_on_h100": 10.04
+   },
+   {
+    "live_requests": 100,
+    "every_request_from_cold": 12.58,
+    "sessions_of_5_requests": 5.43,
+    "every_request_from_cold_on_h100": 20.07
+   }
+  ],
+  "most_a_day_with_the_cap_of_100": 13.36
+ },
+ "spend_this_part": {
+  "estimate_dollars": 0.35,
+  "how": "one A100 session of about 6.5 minutes (04:08 to 04:15 UTC, 7 live requests) at 0.000747 a second is 0.29, plus CPU front and deploys",
+  "stop_line": 5
+ },
+ "not_tested": [
+  "the page in a browser (script syntax checked with node; the Space files were fetched with the owner token)",
+  "DEMO_PUBLIC=1 was not deployed",
+  "two visitors at once (requests queue on the one GPU container)",
+  "a 303 redirect for a request over 150 s (the longest measured was 97.5 s)"
+ ],
+ "left": "deployed, private, GPU at zero containers"
+}

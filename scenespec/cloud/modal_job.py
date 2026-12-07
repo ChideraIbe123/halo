@@ -2,7 +2,7 @@
 The base model comes from the volume's cache (the Hub is switched off); adapters are folders on the volume. With
 JOB_ONLINE=1 the Hub is on and the job gets the Modal secret with the Hugging Face token, for an adapter named by repo.
 The staged checkout holds no test, fresh or held-out file, except files named in JOB_EXTRA (repo paths, comma
-separated), which is how the set A task file gets in. Costs money: estimate first, log in project_logs/MODAL_LOG.md.
+separated), which is how the set A task file gets in. JOB_GPU names another GPU type (default H200). Costs money: estimate first, log in project_logs/MODAL_LOG.md.
 
     JOB_TIMEOUT_S=1500 modal run --detach scenespec/cloud/modal_job.py --name m_x --script "python -m scenespec.eval ..."
 
@@ -38,7 +38,7 @@ if modal.is_local():
 volume = modal.Volume.from_name("halo-runs", version=2)
 
 
-@app.function(image=image, gpu="H200", volumes={MOUNT: volume}, timeout=int(os.environ.get("JOB_TIMEOUT_S", "1500")), retries=0,
+@app.function(image=image, gpu=os.environ.get("JOB_GPU", "H200"), volumes={MOUNT: volume}, timeout=int(os.environ.get("JOB_TIMEOUT_S", "1500")), retries=0,
               secrets=[modal.Secret.from_name("huggingface-secret")])          # always attached: the container must see the same objects
 def run(script: str, name: str) -> dict:
     out = Path(MOUNT) / "runs"

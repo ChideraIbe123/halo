@@ -15,12 +15,13 @@ from scenespec.make_items import one_sentence
 from scenespec.prompt import build_fewshot_messages, build_prompt, build_size_question
 
 DATA = Path(__file__).parents[1] / "data"
-ADAPTER = "Chidera123/gemma4-26b-a4b-lora-main"
+ADAPTER = "Chidera123/gemma4-26b-a4b-lora-main"          # defaults; the endpoint passes its own (scenespec/cloud/demo_web.py)
+NAMES = DATA / "train_names_v3u.json"
 STRENGTH, NEW_TOKENS, CLIP_FPS, CLIP_SECONDS = 0.5, 256, 15, 8
 
 
 class Pipeline:
-    def __init__(self, menagerie, adapter=ADAPTER):
+    def __init__(self, menagerie, adapter=ADAPTER, names=NAMES):
         import torch      # noqa: PLC0415 - only the GPU container has it
         from huggingface_hub import snapshot_download      # noqa: PLC0415
         from peft import PeftModel      # noqa: PLC0415
@@ -33,7 +34,7 @@ class Pipeline:
         model = AutoModelForImageTextToText.from_pretrained(path, dtype=torch.bfloat16, device_map={"": 0}, attn_implementation="sdpa")
         self.model = PeftModel.from_pretrained(model, adapter if Path(adapter).exists() else snapshot_download(adapter)).eval()
         self.layers = [(m, dict(m.scaling)) for m in self.model.modules() if isinstance(getattr(m, "scaling", None), dict) and m.scaling]
-        self.names = set(json.loads((DATA / "train_names_v3u.json").read_text())["names"])
+        self.names = set(json.loads(Path(names).read_text())["names"])
         self.examples = [json.loads(line) for line in (DATA / "fewshot_v0.jsonl").read_text().splitlines() if line.strip()]
 
     def _answer(self, chat, new_tokens):

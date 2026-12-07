@@ -1,8 +1,22 @@
-"""The private live demo as a Modal web endpoint: POST {"sentence": "..."} with the header `x-demo-token`.
-One GPU container at most, scaled to zero when idle. The token is the Modal secret `web-token` (DEMO_TOKEN), also
-kept in the git-ignored .env; it is never in the repo. Costs money while a container is up: see MODAL_LOG.md.
+"""The live demo as two Modal functions in one app. Private by default.
 
-    modal deploy scenespec/cloud/demo_web.py                      # deploy (prints the URL)
+  front   a small CPU web function. It checks every request (the token while private, the sentence with the task
+          parser, the daily cap) and answers refusals, /status and repeated sentences by itself. No GPU starts for them.
+  Web     the GPU class: the model stays loaded while requests come, and the container stops after IDLE_S idle seconds.
+          It has no web address of its own; only `front` calls it. One container at most.
+
+POST /run {"sentence": "..."} with the header `x-demo-token` (not needed when DEMO_PUBLIC=1); GET /status.
+The token is the Modal secret `web-token` (DEMO_TOKEN), also kept in the git-ignored .env; it is never in the repo.
+Settings are read from the environment at deploy time and fixed in the image:
+
+    DEMO_ADAPTER    the adapter: a Hub ID or a folder on the volume          (default: ADAPTER below)
+    DEMO_NAMES      the names file the vote uses, a repo path                 (default: NAMES below)
+    DEMO_GPU        GPU type                                                  (default: GPU below)
+    DEMO_IDLE_S     seconds the GPU container stays up after a request        (default 60)
+    DEMO_DAILY_CAP  live requests a day, UTC; stored answers do not count    (default 100)
+    DEMO_PUBLIC     1: visitors need no token. Anything else: private         (default private)
+
+    modal deploy scenespec/cloud/demo_web.py                      # deploy (prints the URL of `front`)
     modal run scenespec/cloud/demo_web.py::render_test            # CPU-only check of the picture and clip path
     modal app stop web-job                                        # take it down
 """
@@ -15,19 +29,33 @@ import modal
 
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 MOUNT = "/mnt/halo"
-GPU, IDLE_S = "H100", 120
+ADAPTER = os.environ.get("DEMO_ADAPTER", "Chidera123/gemma4-26b-a4b-lora-main")          # the one place the demo's adapter is named
+NAMES = os.environ.get("DEMO_NAMES", "scenespec/data/train_names_v3u.json")              # its names file: the vote leaves these names alone
+GPU = os.environ.get("DEMO_GPU", "A100-80GB")          # 80 GB fits the model (54.4 GB peak); same request times as an H100 at 2.69 against 4.29 dollars an hour
+IDLE_S = int(os.environ.get("DEMO_IDLE_S", "60"))
+DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "100"))
+PUBLIC = os.environ.get("DEMO_PUBLIC", "") == "1"
+SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_DAILY_CAP": str(DAILY_CAP), "DEMO_PUBLIC": "1" if PUBLIC else "0"}
+MAX_CHARS = 300
 NEVER = ("results", "__pycache__", "*.pyc", "sft_*", "train_v*", "*test_v0*", "*fresh_v0*", "*heldout_v1*", "*heldout_v2*", "heldout_rare*", "rl_pool*", "broad_v10*", "name_pool*", "meshes_v0", "gallery_v3u", "compare_v0", "pictures",
          "clips", "*.png.bak", "mesh_sheet*", "scenes_v0_montage.jpg", "trial", "space")
+FRONT_ONLY = ("media", "sim", "analysis", "teacher", "tests", "configs", "sizes", "cloud", "demo", "replay_*", "mesh_table*", "*.jsonl", "*.csv", "*evidence*", "*estimates*")          # the front needs the parser and the size ranges only
 
 app = modal.App("web-job")
 image = (modal.Image.from_registry(HALO_IMAGE).entrypoint([]).apt_install("fonts-dejavu-core", "ffmpeg", "libegl1", "libgl1", "libosmesa6", "libglfw3")
          .run_commands("pip install 'mujoco==3.17.0' 'fastapi[standard]>=0.115'")
-         .env({"HF_HOME": f"{MOUNT}/hf", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PYTHONPATH": "/checkout", "MUJOCO_GL": os.environ.get("DEMO_GL", "egl")}))
+         .env({"HF_HOME": f"{MOUNT}/hf", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PYTHONPATH": "/checkout", "MUJOCO_GL": os.environ.get("DEMO_GL", "egl"), **SETTINGS}))
+front_image = modal.Image.debian_slim(python_version="3.12").pip_install("fastapi[standard]>=0.115").env({"PYTHONPATH": "/checkout", **SETTINGS})
 if modal.is_local():
     staged = Path(tempfile.mkdtemp(prefix="web_job_")) / "scenespec"
     shutil.copytree(Path(__file__).resolve().parents[1], staged, ignore=shutil.ignore_patterns(*NEVER))
     image = image.add_local_dir(staged, "/checkout/scenespec")
+    small = Path(tempfile.mkdtemp(prefix="web_front_")) / "scenespec"
+    shutil.copytree(Path(__file__).resolve().parents[1], small, ignore=shutil.ignore_patterns(*NEVER, *FRONT_ONLY))
+    front_image = front_image.add_local_dir(small, "/checkout/scenespec")
 volume = modal.Volume.from_name("halo-runs", version=2)
+counts = modal.Dict.from_name("web-job-counts", create_if_missing=True)          # {UTC date: live requests started}
+stored = modal.Dict.from_name("web-job-stored", create_if_missing=True)          # {settings and sentence: the answer}, so a repeated sentence needs no GPU
 
 
 def _menagerie():
@@ -36,7 +64,7 @@ def _menagerie():
     return bootstrap_menagerie(tempfile.mkdtemp(prefix="web_"))["root"]
 
 
-@app.cls(image=image, gpu=GPU, volumes={MOUNT: volume}, secrets=[modal.Secret.from_name("huggingface-secret"), modal.Secret.from_name("web-token")], max_containers=1, scaledown_window=IDLE_S, timeout=600)
+@app.cls(image=image, gpu=GPU, volumes={MOUNT: volume}, secrets=[modal.Secret.from_name("huggingface-secret")], max_containers=1, scaledown_window=IDLE_S, timeout=600)
 @modal.concurrent(max_inputs=1)
 class Web:
     @modal.enter()
@@ -48,41 +76,70 @@ class Web:
 
         warnings.filterwarnings("ignore")
         start = time.time()
-        self.pipeline = Pipeline(_menagerie())
+        self.pipeline = Pipeline(_menagerie(), adapter=ADAPTER, names=Path("/checkout") / NAMES)
         self.load_seconds = round(time.time() - start, 1)
 
-    @modal.asgi_app()
-    def web(self):
-        import hmac      # noqa: PLC0415
+    @modal.method()
+    def run(self, sentence: str) -> dict:
+        import torch      # noqa: PLC0415
 
-        from fastapi import FastAPI, Header, HTTPException      # noqa: PLC0415
-        from fastapi.middleware.cors import CORSMiddleware      # noqa: PLC0415
-        from pydantic import BaseModel      # noqa: PLC0415
+        return dict(self.pipeline.run(sentence), model_load_seconds=self.load_seconds, gpu=GPU, gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1))
 
-        class Ask(BaseModel):
-            sentence: str
 
-        api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-        api.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
+@app.function(image=front_image, cpu=0.25, memory=512, secrets=[modal.Secret.from_name("web-token")], max_containers=2, scaledown_window=60, timeout=700)
+@modal.concurrent(max_inputs=16)
+@modal.asgi_app()
+def front():
+    import datetime      # noqa: PLC0415
+    import hashlib      # noqa: PLC0415
+    import hmac      # noqa: PLC0415
 
-        def allowed(token):
-            if not token or not hmac.compare_digest(token, os.environ["DEMO_TOKEN"]):
-                raise HTTPException(status_code=401, detail="missing or wrong x-demo-token")
+    from fastapi import FastAPI, Header, HTTPException      # noqa: PLC0415
+    from fastapi.middleware.cors import CORSMiddleware      # noqa: PLC0415
+    from pydantic import BaseModel      # noqa: PLC0415
 
-        @api.get("/ready")
-        def ready(x_demo_token: str = Header(default="")):
-            allowed(x_demo_token)
-            return dict(ready=True, model_load_seconds=self.load_seconds, gpu=GPU)
+    from scenespec.make_items import one_sentence      # noqa: PLC0415 - standard library only: the task parser and the size ranges
 
-        @api.post("/run")
-        def run(ask: Ask, x_demo_token: str = Header(default="")):
-            allowed(x_demo_token)
-            try:
-                return self.pipeline.run(ask.sentence.strip()[:300])
-            except SystemExit as stop:          # the task parser cannot read the sentence
-                raise HTTPException(status_code=422, detail=str(stop)) from None
+    class Ask(BaseModel):
+        sentence: str
 
-        return api
+    api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+    api.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
+    today = lambda: datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")      # noqa: E731
+
+    def allowed(token):
+        if not PUBLIC and (not token or not hmac.compare_digest(token.encode(), os.environ["DEMO_TOKEN"].encode())):
+            raise HTTPException(status_code=401, detail="missing or wrong x-demo-token")
+
+    @api.get("/status")
+    def status():          # no token and no GPU: what the page needs to know
+        used = counts.get(today(), 0)
+        return dict(public=PUBLIC, daily_cap=DAILY_CAP, used_today=used, left_today=max(0, DAILY_CAP - used), gpu=GPU, idle_window_seconds=IDLE_S)
+
+    @api.post("/run")
+    def run(ask: Ask, x_demo_token: str = Header(default="")):
+        allowed(x_demo_token)
+        sentence = " ".join(ask.sentence.split())
+        if not sentence or len(sentence) > MAX_CHARS:
+            raise HTTPException(status_code=422, detail=f"the sentence must have 1 to {MAX_CHARS} characters")
+        try:
+            one_sentence(sentence)
+        except SystemExit as stop:          # the task parser cannot read the sentence: refused here, on CPU
+            raise HTTPException(status_code=422, detail=str(stop)) from None
+        key = hashlib.sha256(f"{ADAPTER}|{NAMES}|{sentence.lower()}".encode()).hexdigest()
+        kept = stored.get(key)
+        if kept is not None:
+            return dict(kept, live=False)
+        day = today()
+        used = counts.get(day, 0)
+        if used >= DAILY_CAP:
+            raise HTTPException(status_code=429, detail=f"the daily limit of {DAILY_CAP} live requests is reached; the stored examples still work. It resets at 00:00 UTC.")
+        counts[day] = used + 1
+        answer = Web().run.remote(sentence)
+        stored[key] = answer
+        return dict(answer, live=True)
+
+    return api
 
 
 def _render_once(gl):

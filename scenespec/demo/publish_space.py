@@ -1,7 +1,7 @@
 """Put the demo page in a PRIVATE static Hugging Face Space (free hardware). The page holds no token: the visitor
 types the access token, which stays in the browser. Refuses to continue if the Space is not private.
 
-    HF_TOKEN=... python -m scenespec.demo.publish_space --space <user>/<name> --endpoint <URL> --pictures <folder with pictures/ and pictures.json> --pairs <folder with pairs.json and pairs/>
+    HF_TOKEN=... python -m scenespec.demo.publish_space --space <user>/<name> --endpoint <URL> --pictures <folder with pictures/ and pictures.json> --pairs <folder with pairs.json and pairs/> --examples <folder of saved /run answers, one JSON each>
 """
 import argparse
 import json
@@ -23,6 +23,7 @@ def main():
     ap.add_argument("--endpoint", default="")
     ap.add_argument("--pictures", required=True)
     ap.add_argument("--pairs", default="")
+    ap.add_argument("--examples", default="", help="saved answers of the endpoint for the example sentences (1.json, 2.json, ...): the page shows them with no request")
     args = ap.parse_args()
     api = HfApi(token=os.environ["HF_TOKEN"])
     api.create_repo(args.space, repo_type="space", space_sdk="static", private=True, exist_ok=True)
@@ -41,9 +42,19 @@ def main():
         shutil.copy(Path(args.pairs) / "pairs.json", folder / "pairs.json")
     else:
         (folder / "pairs.json").write_text("[]")
+    (folder / "examples").mkdir()
+    saved = sorted(Path(args.examples).glob("*.json"), key=lambda p: int(p.stem)) if args.examples else []
+    index = []
+    for k, path in enumerate(saved):
+        answer = json.loads(path.read_text())
+        assert answer.get("spec") and answer.get("picture"), path
+        answer.pop("answers", None)
+        (folder / "examples" / f"{k}.json").write_text(json.dumps(dict(answer, live=False)))
+        index.append(dict(sentence=answer["sentence"], file=f"examples/{k}.json"))
+    (folder / "examples" / "index.json").write_text(json.dumps(index))
     api.upload_folder(repo_id=args.space, repo_type="space", folder_path=str(folder), commit_message="Demo page")
     info = api.space_info(args.space)
-    print(json.dumps(dict(space=f"https://huggingface.co/spaces/{args.space}", private=info.private, sdk=info.sdk, files=len(list(folder.rglob("*"))))))
+    print(json.dumps(dict(space=f"https://huggingface.co/spaces/{args.space}", private=info.private, sdk=info.sdk, files=len(list(folder.rglob("*"))), examples=len(index))))
 
 
 if __name__ == "__main__":

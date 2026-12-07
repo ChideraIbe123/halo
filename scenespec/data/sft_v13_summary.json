@@ -1,0 +1,27 @@
+{
+ "rows": 38641,
+ "v12_rows": 20679,
+ "range_rows": 5186,
+ "scene_rows_new": 9000,
+ "fit_rows": 1885,
+ "scene_rows_all_new_names": 16348,
+ "replay_rows": 4154,
+ "replay_rows_new": 1891,
+ "replay_new_by_kind": {
+  "tool": 699,
+  "instruction": 131,
+  "format": 366,
+  "math": 695
+ },
+ "replay_dropped": {
+  "tool: cut at the token limit": 1,
+  "instruction: cut at the token limit": 169,
+  "format: cut at the token limit": 34,
+  "math: cut at the token limit": 5
+ },
+ "replay_share_percent": 10.8,
+ "held_out_names_in_any_new_row": 0,
+ "vote_names_file": "scenespec/data/train_names_v12.json (unchanged: no new name got a scene row)",
+ "token_limit": 512,
+ "sha256": "155bc030ae866a220b2ce5618743832874cc151a3a581d67da354b244b6eb526"
+}

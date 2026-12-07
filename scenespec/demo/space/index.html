@@ -55,8 +55,9 @@
         <input id="url" type="text" placeholder="Endpoint URL" aria-label="Endpoint URL">
         <input id="token" type="password" placeholder="Access token" aria-label="Access token">
       </div>
-      <p class="cap">Both are kept in this browser only. The first request after an idle period takes about a minute while the model loads.</p>
+      <p class="cap">Both are kept in this browser only.</p>
     </details>
+    <p class="cap" id="limits">The examples above are stored answers and show at once. A new sentence runs the model live: about 20 to 40 seconds, and about a minute and a half after an idle period while the model loads.</p>
     <div id="status"></div>
     <div id="result">
       <div class="media"><img id="picture" alt="The compiled scene"><video id="clip" controls muted loop playsinline></video></div>
@@ -86,32 +87,54 @@
   </div>
 </main>
 <script>
-const EXAMPLES = ["put the marker in the cup", "pick up the stapler and put it in the box", "place the screwdriver on the tray", "put the green block in the bowl", "put the whisk in the bowl", "move the stopwatch onto the plate"];
 const WORDS = {stage1: "Stage 1: strict JSON and bounds", reference_free_geometry: "Stage 2: geometry checks that need no size reference", stage3: "Stage 3: compiles and settles in MuJoCo", verified: "Verified: all three", stage4: "Stage 4: the scripted arm does the task"};
 const $ = id => document.getElementById(id);
 const store = { get: k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
 $("url").value = store.get("demo_url") || "__ENDPOINT__";
 $("token").value = store.get("demo_token");
-if (!$("token").value) $("access").open = true;
-for (const text of EXAMPLES) { const b = document.createElement("button"); b.className = "chip"; b.textContent = text; b.onclick = () => { $("sentence").value = text; }; $("examples").appendChild(b); }
+let isPublic = false;
+const kept = {};          // stored answers of the example sentences: shown with no request to the endpoint
+const norm = text => text.trim().replace(/\s+/g, " ").toLowerCase();
+async function example(item) {
+  $("sentence").value = item.sentence;
+  try { const d = kept[norm(item.sentence)] || (kept[norm(item.sentence)] = await (await fetch(item.file)).json()); show(d, null); } catch (e) { $("status").textContent = "Could not load the stored example."; }
+}
+fetch("examples/index.json").then(r => r.json()).then(list => {
+  for (const item of list) { const b = document.createElement("button"); b.className = "chip"; b.textContent = item.sentence; b.onclick = () => example(item); $("examples").appendChild(b); }
+  if (list.length) example(list[0]);
+}).catch(() => {});
+function limits() {
+  const url = $("url").value.trim().replace(/\/$/, "");
+  if (!url || url.startsWith("__")) return;
+  fetch(url + "/status").then(r => r.json()).then(d => {
+    isPublic = d.public === true;
+    $("token").style.display = isPublic ? "none" : "";
+    if (!isPublic && !$("token").value) $("access").open = true;
+    $("limits").textContent = "The examples above are stored answers and show at once. A new sentence runs the model live: about 20 to 40 seconds, and about a minute and a half after an idle period while the model loads. Live requests left today: " + d.left_today + " of " + d.daily_cap + ".";
+  }).catch(() => {});
+}
+limits();
 
 async function run() {
   const url = $("url").value.trim().replace(/\/$/, ""), token = $("token").value.trim();
-  if (!url || !token) { $("access").open = true; $("status").textContent = "Enter the endpoint URL and the access token."; return; }
+  const stored = kept[norm($("sentence").value)];
+  if (stored) { show(stored, null); return; }
+  if (!url || (!token && !isPublic)) { $("access").open = true; $("status").textContent = "Enter the endpoint URL and the access token."; return; }
   store.set("demo_url", url); store.set("demo_token", token);
   $("go").disabled = true; $("result").style.display = "none";
   const start = Date.now(), tick = setInterval(() => { $("status").textContent = "Working: " + Math.round((Date.now() - start) / 1000) + " s"; }, 500);
   try {
-    const reply = await fetch(url + "/run", { method: "POST", headers: { "content-type": "application/json", "x-demo-token": token }, body: JSON.stringify({ sentence: $("sentence").value }) });
+    const reply = await fetch(url + "/run", { method: "POST", headers: token ? { "content-type": "application/json", "x-demo-token": token } : { "content-type": "application/json" }, body: JSON.stringify({ sentence: $("sentence").value }) });
     const d = await reply.json();
     if (!reply.ok) throw new Error(d.detail || ("HTTP " + reply.status));
     show(d, (Date.now() - start) / 1000);
   } catch (e) { $("status").textContent = "Failed: " + e.message; }
-  clearInterval(tick); $("go").disabled = false;
+  clearInterval(tick); $("go").disabled = false; limits();
 }
 
 function show(d, seconds) {
-  $("status").textContent = "Done in " + seconds.toFixed(1) + " s (model " + d.seconds.model + " s, checks " + d.seconds.vote_and_checks + " s, picture and clip " + d.seconds.picture_and_clip + " s).";
+  const parts = "model " + d.seconds.model + " s, checks " + d.seconds.vote_and_checks + " s, picture and clip " + d.seconds.picture_and_clip + " s";
+  $("status").textContent = seconds === null || d.live === false ? "Stored answer, no GPU used. When it was made: " + parts + "." : "Done in " + seconds.toFixed(1) + " s (" + parts + ").";
   $("picture").style.display = d.picture ? "block" : "none";
   if (d.picture) $("picture").src = "data:image/jpeg;base64," + d.picture;
   $("clip").style.display = d.clip ? "block" : "none";

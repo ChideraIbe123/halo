@@ -1,0 +1,330 @@
+{
+ "note": "Policy test, an extension (DECISIONS.md, 2026-12-07). Behavior cloning of the scripted controller in scale-run scenes written by the v11 seed 0 adapter with the fast donors; no camera; closed loop in MuJoCo; success is the stage 4 test. Both test sets were run once.",
+ "recordings": {
+  "scenes": 5383,
+  "scripted_controller_succeeded": 5383,
+  "pairs_recorded": 1162728,
+  "pairs_used_after_idle_frames_are_left_out": 863736,
+  "frames_a_second": 15
+ },
+ "split": {
+  "test_one": 500,
+  "test_one_names": 472,
+  "test_two": 300,
+  "test_two_names": 84,
+  "train": 4583,
+  "train_names": 1579,
+  "dropped": 0,
+  "validation": 100
+ },
+ "network": "28 inputs, 3 hidden layers of 256 (ReLU), 6 outputs",
+ "training": {
+  "steps": 30000,
+  "batch": 512,
+  "learning_rate": 0.001,
+  "where": "the Mac's processor",
+  "policies": {
+   "n50_s0": {
+    "training_scenes": 50,
+    "pairs": 8003,
+    "seconds": 50.1,
+    "last_batch_loss": 0.00072
+   },
+   "n50_s1": {
+    "training_scenes": 50,
+    "pairs": 8003,
+    "seconds": 50.2,
+    "last_batch_loss": 0.0053
+   },
+   "n200_s0": {
+    "training_scenes": 200,
+    "pairs": 32122,
+    "seconds": 50.5,
+    "last_batch_loss": 0.00391
+   },
+   "n200_s1": {
+    "training_scenes": 200,
+    "pairs": 32122,
+    "seconds": 49.6,
+    "last_batch_loss": 0.00465
+   },
+   "n1000_s0": {
+    "training_scenes": 1000,
+    "pairs": 160639,
+    "seconds": 49.5,
+    "last_batch_loss": 0.00501
+   },
+   "n1000_s1": {
+    "training_scenes": 1000,
+    "pairs": 160639,
+    "seconds": 49.6,
+    "last_batch_loss": 0.00245
+   },
+   "nall_s0": {
+    "training_scenes": 4583,
+    "pairs": 735478,
+    "seconds": 48.6,
+    "last_batch_loss": 0.00297
+   },
+   "nall_s1": {
+    "training_scenes": 4583,
+    "pairs": 735478,
+    "seconds": 48.9,
+    "last_batch_loss": 0.00153
+   }
+  }
+ },
+ "training_scenes": {
+  "50": 50,
+  "200": 200,
+  "1000": 1000,
+  "all": 4583
+ },
+ "success": {
+  "test_one": {
+   "50": {
+    "seed 0": {
+     "passed": 301,
+     "of": 500,
+     "percent": 60.2
+    },
+    "seed 1": {
+     "passed": 359,
+     "of": 500,
+     "percent": 71.8
+    },
+    "mean_percent": 66.0
+   },
+   "200": {
+    "seed 0": {
+     "passed": 376,
+     "of": 500,
+     "percent": 75.2
+    },
+    "seed 1": {
+     "passed": 389,
+     "of": 500,
+     "percent": 77.8
+    },
+    "mean_percent": 76.5
+   },
+   "1000": {
+    "seed 0": {
+     "passed": 413,
+     "of": 500,
+     "percent": 82.6
+    },
+    "seed 1": {
+     "passed": 377,
+     "of": 500,
+     "percent": 75.4
+    },
+    "mean_percent": 79.0
+   },
+   "all": {
+    "seed 0": {
+     "passed": 395,
+     "of": 500,
+     "percent": 79.0
+    },
+    "seed 1": {
+     "passed": 401,
+     "of": 500,
+     "percent": 80.2
+    },
+    "mean_percent": 79.6
+   }
+  },
+  "test_two": {
+   "50": {
+    "seed 0": {
+     "passed": 173,
+     "of": 300,
+     "percent": 57.7
+    },
+    "seed 1": {
+     "passed": 205,
+     "of": 300,
+     "percent": 68.3
+    },
+    "mean_percent": 63.0
+   },
+   "200": {
+    "seed 0": {
+     "passed": 227,
+     "of": 300,
+     "percent": 75.7
+    },
+    "seed 1": {
+     "passed": 239,
+     "of": 300,
+     "percent": 79.7
+    },
+    "mean_percent": 77.7
+   },
+   "1000": {
+    "seed 0": {
+     "passed": 266,
+     "of": 300,
+     "percent": 88.7
+    },
+    "seed 1": {
+     "passed": 258,
+     "of": 300,
+     "percent": 86.0
+    },
+    "mean_percent": 87.3
+   },
+   "all": {
+    "seed 0": {
+     "passed": 267,
+     "of": 300,
+     "percent": 89.0
+    },
+    "seed 1": {
+     "passed": 276,
+     "of": 300,
+     "percent": 92.0
+    },
+    "mean_percent": 90.5
+   }
+  }
+ },
+ "failed_checks": {
+  "test_one | n50_s0": {
+   "object_lifted": 151,
+   "object_carried": 153,
+   "goal_reached": 167,
+   "object_released": 38,
+   "object_at_rest": 5
+  },
+  "test_one | n50_s1": {
+   "object_lifted": 94,
+   "object_carried": 100,
+   "goal_reached": 106,
+   "object_released": 47,
+   "object_at_rest": 6
+  },
+  "test_one | n200_s0": {
+   "object_released": 52,
+   "object_lifted": 67,
+   "object_carried": 69,
+   "goal_reached": 75,
+   "object_at_rest": 2
+  },
+  "test_one | n200_s1": {
+   "object_lifted": 71,
+   "object_carried": 72,
+   "goal_reached": 80,
+   "object_released": 46
+  },
+  "test_one | n1000_s0": {
+   "object_released": 27,
+   "object_lifted": 60,
+   "object_carried": 61,
+   "goal_reached": 62
+  },
+  "test_one | n1000_s1": {
+   "object_lifted": 102,
+   "object_carried": 104,
+   "goal_reached": 108,
+   "object_released": 21,
+   "object_at_rest": 1
+  },
+  "test_one | nall_s0": {
+   "object_lifted": 90,
+   "object_carried": 92,
+   "goal_reached": 93,
+   "object_released": 15,
+   "object_at_rest": 2
+  },
+  "test_one | nall_s1": {
+   "object_lifted": 92,
+   "object_carried": 94,
+   "goal_reached": 94,
+   "object_released": 8,
+   "object_at_rest": 3
+  },
+  "test_two | n50_s0": {
+   "object_lifted": 93,
+   "object_carried": 93,
+   "goal_reached": 106,
+   "object_released": 33,
+   "object_at_rest": 2
+  },
+  "test_two | n50_s1": {
+   "goal_reached": 74,
+   "object_lifted": 66,
+   "object_carried": 67,
+   "object_released": 34,
+   "object_at_rest": 3
+  },
+  "test_two | n200_s0": {
+   "object_lifted": 32,
+   "object_carried": 33,
+   "goal_reached": 43,
+   "object_released": 39,
+   "object_at_rest": 7
+  },
+  "test_two | n200_s1": {
+   "object_released": 35,
+   "goal_reached": 39,
+   "object_lifted": 36,
+   "object_carried": 36
+  },
+  "test_two | n1000_s0": {
+   "object_released": 20,
+   "object_lifted": 15,
+   "object_carried": 15,
+   "goal_reached": 19,
+   "object_at_rest": 1
+  },
+  "test_two | n1000_s1": {
+   "goal_reached": 29,
+   "object_lifted": 28,
+   "object_carried": 28,
+   "object_released": 15
+  },
+  "test_two | nall_s0": {
+   "object_lifted": 26,
+   "object_carried": 26,
+   "goal_reached": 26,
+   "object_released": 7
+  },
+  "test_two | nall_s1": {
+   "goal_reached": 20,
+   "object_lifted": 18,
+   "object_carried": 18,
+   "object_released": 4,
+   "object_at_rest": 1
+  }
+ },
+ "ceiling": {
+  "on_the_test_scenes": "100 percent by selection: the test scenes are scenes where the scripted controller succeeded (replayed: 5,383 of 5,383)",
+  "scale_run_without_that_filter": {
+   "judged": 5482,
+   "passed": 5383,
+   "percent": 98.2
+  }
+ },
+ "validation": {
+  "scenes": 100,
+  "policy": "1,000 scenes, seed 0",
+  "every_frame": 56,
+  "idle_rule_first_form": 73,
+  "idle_rule_final": 93
+ },
+ "rule": {
+  "text": "worth showing only if the policy trained on all scenes succeeds on half or more of test set one, and beats the 50 scene policy there by 15 points or more",
+  "all_scenes_mean_percent": 79.6,
+  "fifty_scenes_mean_percent": 66.0,
+  "gain_points_mean_of_two_seeds": 13.6,
+  "gain_points_by_seed": {
+   "seed 0": 18.8,
+   "seed 1": 8.4
+  },
+  "half_or_more": true,
+  "beats_fifty_by_15": false,
+  "met": false
+ }
+}

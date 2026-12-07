@@ -1,0 +1,62 @@
+{
+ "recorded_scenes": 5383,
+ "controller_finished": 5383,
+ "pairs_used": 863736,
+ "idle_frames_dropped": true,
+ "training_scenes_with_a_recording": 4583,
+ "network": "28 inputs, 3 hidden layers of 256 (ReLU), 6 outputs",
+ "steps": 30000,
+ "batch": 512,
+ "learning_rate": 0.001,
+ "device": "cpu",
+ "policies": {
+  "n50_s0": {
+   "training_scenes": 50,
+   "pairs": 8003,
+   "seconds": 50.1,
+   "last_batch_loss": 0.00072
+  },
+  "n50_s1": {
+   "training_scenes": 50,
+   "pairs": 8003,
+   "seconds": 50.2,
+   "last_batch_loss": 0.0053
+  },
+  "n200_s0": {
+   "training_scenes": 200,
+   "pairs": 32122,
+   "seconds": 50.5,
+   "last_batch_loss": 0.00391
+  },
+  "n200_s1": {
+   "training_scenes": 200,
+   "pairs": 32122,
+   "seconds": 49.6,
+   "last_batch_loss": 0.00465
+  },
+  "n1000_s0": {
+   "training_scenes": 1000,
+   "pairs": 160639,
+   "seconds": 49.5,
+   "last_batch_loss": 0.00501
+  },
+  "n1000_s1": {
+   "training_scenes": 1000,
+   "pairs": 160639,
+   "seconds": 49.6,
+   "last_batch_loss": 0.00245
+  },
+  "nall_s0": {
+   "training_scenes": 4583,
+   "pairs": 735478,
+   "seconds": 48.6,
+   "last_batch_loss": 0.00297
+  },
+  "nall_s1": {
+   "training_scenes": 4583,
+   "pairs": 735478,
+   "seconds": 48.9,
+   "last_batch_loss": 0.00153
+  }
+ }
+}

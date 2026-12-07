@@ -1823,3 +1823,12 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   rounds goes in the writeup folder.
   **Rule, before any score: self-improvement is shown only if round 2 beats round 0 by 5 points or more on the
   test set.**
+- 2026-12-07, outcome. **Policy test rule: not met.** Both test sets run once on Modal CPU, percent of scenes where
+  the learned policy passes the stage 4 test, seed 0 / seed 1 / mean. Test set one (500 scenes, names in no training
+  scene): 50 scenes 60.2 / 71.8 / 66.0; 200 scenes 75.2 / 77.8 / 76.5; 1,000 scenes 82.6 / 75.4 / 79.0; all 4,583
+  scenes 79.0 / 80.2 / 79.6. Test set two (300 scenes, training names): 57.7 / 68.3 / 63.0; 75.7 / 79.7 / 77.7;
+  88.7 / 86.0 / 87.3; 89.0 / 92.0 / 90.5. The all-scenes policy passes half or more of test set one (79.6), but
+  beats the 50 scene policy there by 13.6 points on the mean of two seeds (18.8 for seed 0, 8.4 for seed 1), under
+  the 15 needed. The scripted controller on the same scenes: 100 percent by selection
+  (`scenespec/results/policy_v0.json`, chart `competition/writeup_material/10_policy_success.png`, clip
+  `scenespec/media/policy_v0_clip.mp4`).

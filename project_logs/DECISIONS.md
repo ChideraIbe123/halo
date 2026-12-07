@@ -2172,3 +2172,26 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   18 dollars in the evening block no longer apply; estimates are still given before each paid call. The two runs on
   the 1,000 items of seed 20261208 were started with stop lines near 10.7 and 17.0 dollars; if one stops short it
   is finished from its cache.
+- 2026-12-07, evening. Participant's block "A library of real objects from NVIDIA's set, and a video". Looks only;
+  the entry, the judged eval command and every score stay unchanged; it runs alongside the evening block.
+  - Nothing from the NVIDIA set (nvidia/USDCraft-10K, arXiv 2610.11322) is stored on the Mac: downloading,
+    converting and rendering run on Modal; the files live on a Modal volume and in a new private Hugging Face
+    dataset repo with a neutral name, with the Apache 2.0 text and a notice naming the source. The Mac holds only
+    code, the small index and finished pictures and videos.
+  - Library: handheld and tabletop objects, visual shape converted to a mesh MuJoCo can draw with its colours (a
+    jointed object as one fixed shape in its rest pose, heavy meshes reduced); a search index (id, category, title,
+    prompt text, size, mass, mesh path); a lookup from an object phrase (category and title words first, then the
+    prompt text; among variants the one whose proportions are closest to the predicted box; nothing when there is no
+    close match). Use: looks only, the box does the physics; library shape first, then the current meshes, then the
+    box. A contact sheet of 24 scenes, old beside new. The private demo re-rendered, live requests fetching shapes
+    from the Hugging Face repo with a cache on the Modal volume, the page naming the source. The NVIDIA set joins
+    builds_on as used for pictures only.
+  - Video: 60 to 90 seconds plus a cut of about 20 seconds, rendered on Modal, 1080p at 30 frames a second. Every
+    scene shown is a real output of the model named on screen; a caption where the layout sampler shuffled
+    positions; on-screen text only task sentences, model names, check names and numbers; no claim about training a
+    robot policy; no music. End card numbers only from the manifest and the writeup folder.
+  - Money: Modal up to 4 dollars (CPU or the cheapest small GPU); the floor of 17 dollars stays; no other paid call.
+  - Claude's reading: the 4 dollars and the 3 dollars of the layout block cannot both be spent in full with the
+    floor at 17 and the balance at about 21.4; the floor wins. The library gets up to 1.5 dollars, the video up to
+    2.5, and each job is launched only if the balance after it stays above 17. The licence of the NVIDIA set is
+    checked on its dataset card before anything is copied; if it is not Apache 2.0 the work stops there.

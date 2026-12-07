@@ -54,16 +54,17 @@ python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/d
 - With an adapter the command prints the adapter alone, then the self-splice, then the donor vote. **The last
   printed line is the judged score.**
 - Donor vote: the scene comes from the adapter at full strength. Only for object names that are not in the
-  training list, the object size is the per-rank median of four size answers: the adapter at LoRA strength 0.5,
-  base Gemma with a few-shot prompt, and base Gemma's answers to a direct size question with thinking off and on.
+  training list, the object size is the per-rank median of three size answers: the adapter at LoRA strength 0.5,
+  base Gemma with a few-shot prompt, and base Gemma's answer to a direct size question.
   No other model and no size reference is used.
 
 ## Results (percent of tasks whose single greedy answer passes checker stages 1 to 3)
 
 | Set | Base Gemma | Adapter alone | Self-splice | Donor vote (judged) |
 |---|---|---|---|---|
-| Dev, both dev sets pooled, 257 tasks, from the eval command | 29.2 | 75.5 | 79.0 | 82.9 |
-| Held-out set A, 210 tasks, 70 object names in no training set | 28.1 | 70.0 | 70.0 | 74.8 |
+| Dev, both dev sets pooled, 257 tasks, from the eval command | 29.2 | 75.5 | 79.0 | 83.3 |
+| Held-out set A, 210 tasks, 70 object names in no training set | 28.1 | 70.0 | 70.0 | 74.3 (saved answers) |
+| 1,000 generated items, seed 20261206 | 16.8 | 63.4 | 64.7 | 65.4 (saved answers) |
 
 The frozen test set has not been scored yet.
 
@@ -75,8 +76,9 @@ of 300, IFEval 167 against 169 of 200, tool-call prompts 168 against 166 of 200.
 - Every object is a box. The size ranges the checker uses are reviewed estimates, not measurements.
 - On object names seen in training a lookup table does as well as the tuned model.
 - Two runs of one recipe with different seeds differ by up to 11 of 182 dev tasks. On set A a second seed scores
-  126 of 210 alone against 147, and 151 against 157 with the donor vote.
-- The donor vote costs about 3.7 times the GPU time of the adapter alone on dev.
+  126 of 210 alone against 147, and 151 against 157 with the earlier four-donor vote.
+- The donor vote costs about 2.5 times the GPU time of the adapter alone on dev.
+- On generated items with new object names it passes 215 of 500, against 439 of 500 on training names.
 - Answers depend slightly on which tasks share a batch: 1 dev task changed between pass and fail between two
   batchings.
 - Set A leans toward small food items; its size ranges come from two model labs and a hand review.

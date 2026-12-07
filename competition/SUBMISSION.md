@@ -23,8 +23,8 @@ it. We fine-tune Gemma with Halo SFT and attention LoRA on answers that pass eve
 with base Gemma, a few-shot prompt, a lookup table and the teacher model. Nothing in `halo/` is changed; the
 project code is under `scenespec/`. The judged entry is one LoRA adapter (training set v11, seed 0) run with the donor vote: the scene comes
 from the adapter at full strength, and for object names that are not in the training list the object size is the
-median of four size answers: the same adapter at LoRA strength 0.5, base Gemma with a few-shot prompt, and base
-Gemma's answers to a direct size question with thinking off and on. No other model and no size reference is used.
+median of three size answers (the three fast donors): the same adapter at LoRA strength 0.5, base Gemma with a
+few-shot prompt, and base Gemma's answer to a direct size question. No other model and no size reference is used.
 With no adapter it does nothing. The draft of the full writeup, with dev
 numbers only, is `competition/WRITEUP_DRAFT.md`.
 
@@ -37,12 +37,16 @@ Draft, `final_review: false`. The headline is the frozen test set, which has not
 and `result.value` are empty. Metric: percent of tasks whose single greedy answer passes checker stages 1 to 3.
 Conditions: one H200, bf16, thinking off, batch 8, seed 0; greedy decoding does not depend on the seed.
 
-- Dev, both dev sets pooled, 257 tasks, the official entry (adapter with `--donor_vote`): 29.2 for base Gemma, 82.9.
+- Dev, both dev sets pooled, 257 tasks, the official entry (adapter with `--donor_vote`): 29.2 for base Gemma, 83.3.
 - Dev, 257 tasks, the same adapter with the self-splice only: 79.0. The same adapter alone: 75.5.
-- Held-out set A, 210 tasks, scored once to choose the method: 28.1 for base Gemma, 74.8 with the donor vote,
+- Held-out set A, 210 tasks, scored once to choose the method: 28.1 for base Gemma, 74.3 with the donor vote (saved answers),
   70.0 with the self-splice only, 70.0 for the adapter alone.
 
-The donor vote was chosen by a rule logged before set A was scored: 157 of 210 tasks against 147, with 5 needed.
+- 1,000 generated items (seed 20261206): 16.8 for base Gemma, 65.4 with the donor vote (saved answers), 64.7 with
+  the self-splice only, 63.4 for the adapter alone; on the 500 unseen names 9.6 and 43.0.
+
+The donor vote was chosen by a rule logged before set A was scored, then with four donors: 157 of 210 tasks against
+147, with 5 needed. The fourth donor (thinking answers, `--think_donor`) was dropped for run time: same scores.
 
 ## How to reproduce
 
@@ -50,11 +54,11 @@ The donor vote was chosen by a rule logged before set A was scored: 157 of 210 t
 # fine-tuning run (run.command): one GPU, H200, about 26 minutes; prints the adapter folder
 python -m scenespec.train_plain --data scenespec/data/sft_v11.jsonl --tools_field tools --name run-aj \
     --out_dir /tmp/ckpt --report /tmp/ckpt/run-aj_train.json --epochs 2 --seed 0
-# eval (finetune.eval_command): about 39 minutes with the adapter
+# eval (finetune.eval_command): about 18 minutes with the adapter
 python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json \
     --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote
 # fresh items: generate, then eval
-python -m scenespec.make_items --n 1000 --seed 1 --out items.jsonl --sizes_out items_sizes.json
+python -m scenespec.make_items --n 300 --seed 1 --out items.jsonl --sizes_out items_sizes.json
 python -m scenespec.eval --data items.jsonl --sizes items_sizes.json --seed 0 --bootstrap_mujoco \
     --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote
 ```
@@ -66,7 +70,9 @@ sets the seed; each system prints one JSON line (adapter alone, self-splice, don
 is the judged score. The generator needs no network and no model; a new seed gives new items, and
 `--sentence "put the stapler in the box"` writes one hand-written task. A size range comes from the reviewed
 files first and from `scenespec/data/size_table_v1.json` second; a task whose object or target has no range is
-named in a printed line and counted as unsupported. `--fast_donors` is a cheaper setting, off by default.
+named in a printed line and counted as unsupported. The eval takes about 4 minutes per
+100 generated items with half unseen names, plus about 1 minute to load (300 items, the generator's default: about
+13 minutes). `--think_donor` adds a fourth, slower donor; it is off by default and not the judged entry.
 
 ## What it builds on
 
@@ -84,7 +90,7 @@ With no scene prompt the adapter stays near base Gemma: 813 against 820 of 1,000
 300 GSM8K questions, 167 against 169 of 200 IFEval prompts, 168 against 166 of 200 tool-call prompts. A second seed
 was 1.3 points under base on GSM8K. On set A the second seed scores 126 of 210 alone against 147, and the
 self-splice alone adds nothing (147 and 147). Answers depend slightly on which tasks share a batch: 1 dev task
-changed between pass and fail between two batchings. The donor vote costs about 3.7 times the GPU time of the
+changed between pass and fail between two batchings. The donor vote costs about 2.5 times the GPU time of the
 adapter alone. Set A leans toward small food items, and its size ranges come from two model labs and a hand review.
 
 ## Acknowledgment

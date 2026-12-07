@@ -1291,3 +1291,31 @@ Stages 1 to 3, one answer per task. gen1000: the 1,000 generated items, seed 202
 | `t_u1` | training seed 1, 8,707 rows, 2 epochs | 2,387.4 | 2.84 |
 | `t_ev` | answers on dev and set A (base and both seeds), general checks for both seeds | 3,436.5 | 4.1 |
 | Total | | 9,338.0 | 11.13 (cap 25) |
+
+## 2026-12-06, night. The three fast donors are the official entry; test run plan updated
+
+| Set | Alone | Self-splice | Donor vote (three fast donors) | Source |
+|---|---|---|---|---|
+| Dev, 257 | 194 | 203 | 214 | the eval command on Modal (`m_dev_f`, 948 s) |
+| Set A, 210 | 147 | 147 | 156 | saved answers (`m_a_s0.json`), scored on the Mac |
+| Generated 1,000, seed 20261206 | 634 | 647 | 654 | saved answers (`m_gen_ours.json`), scored on the Mac |
+| Generated, seen 500 / unseen 500 | 439 / 195 | 439 / 208 | 439 / 215 | saved answers |
+
+Time of the dev run: load 53, adapter answers 312, strength 0.5 pass 179, few-shot 327, direct 8, scoring and
+checks 65. Eval time on generated items: about 4 minutes per 100 items with half unseen names, plus about 1 minute
+to load (2,401 s for 1,000 items without the thinking answers).
+
+**Test run plan, on the participant's go** (replaces the table of 2026-12-04; deadline December 13, 11:59 PM
+Pacific). One H200 per job, 4.99 dollars an hour by the billing report. Every job from a fresh clone of the clean
+branch with the eval command itself; each score is taken once.
+
+| # | Job | What it runs | Seconds | Dollars |
+|---|---|---|---|---|
+| 1 | `t1a`, `t1b`, `t1c` | The judged command on the test set (300 tasks, 169 names outside the training list), seeds 0, 1 and 2 | 3 x 1,050 | 4.40 |
+| 2 | `t2` | The same without `--adapter` (base Gemma), seeds 0, 1 and 2 | 3 x 300 | 1.25 |
+| 3 | `t3` | Set B with the donor vote and with no adapter | 900 + 230 | 1.60 |
+| 4 | `t4` | Fresh set, the same two runs | 330 + 120 | 0.65 |
+| 5 | `t5` | Few-shot v0 row on all test tasks, scored on the Mac | 350 | 0.50 |
+| | Total | about 1.7 GPU hours | 6,000 | about 8.40 |
+
+One run of the judged command on the test set is now about 18 minutes with the adapter and about 5 without.

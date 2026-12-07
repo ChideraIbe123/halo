@@ -1,0 +1,223 @@
+{
+ "note": "Private live demo. No score comes from here. No token and no secret in this file.",
+ "endpoint": {
+  "app": "web-job",
+  "url": "https://chideraibe123--web-job-web-web.us-east.modal.run",
+  "routes": [
+   "POST /run {sentence}",
+   "GET /ready"
+  ],
+  "auth": "header x-demo-token; the token is the Modal secret web-token (DEMO_TOKEN) and is also in the git-ignored .env",
+  "gpu": "H100",
+  "dollars_per_gpu_hour": 4.29,
+  "max_containers": 1,
+  "idle_window_seconds": 120,
+  "code": [
+   "scenespec/cloud/demo_web.py",
+   "scenespec/demo/pipeline.py"
+  ],
+  "left_deployed": true
+ },
+ "space": {
+  "url": "https://huggingface.co/spaces/Chidera123/demo-private",
+  "private": true,
+  "sdk": "static, free hardware",
+  "page": "scenespec/demo/space/index.html",
+  "publisher": "scenespec/demo/publish_space.py",
+  "anonymous_fetch_http_status": 401
+ },
+ "timings": {
+  "cold_start_seconds_to_ready": 68,
+  "cold_start_note": "one request from zero took 105.8 s in all: about 9 s container start, 59.4 s model and adapter load, 37.3 s for the request (a name outside the training list). An earlier load took 46.2 s.",
+  "warm_seconds_name_in_training_list": [
+   18.4,
+   17.4
+  ],
+  "warm_seconds_name_not_in_training_list": 34.5,
+  "picture_and_clip_seconds": 5.8,
+  "checks_seconds": 0.7
+ },
+ "cost": {
+  "per_warm_request_name_in_training_list": 0.021,
+  "per_warm_request_name_not_in_training_list": 0.041,
+  "idle_window_after_the_last_request": 0.143,
+  "one_request_from_zero_with_its_idle_window": 0.27,
+  "spent_on_this_part_estimate": 0.75,
+  "spent_note": "about 520 s of H100 in two sessions (0.62), one T4 minute and CPU tests (under 0.10); from container seconds, not the shared billing summary",
+  "stop_line": 15
+ },
+ "requests": [
+  {
+   "sentence": "put the marker in the cup",
+   "name_in_training_list": true,
+   "state": "first request after the load",
+   "seconds_total": 22.38,
+   "seconds": {
+    "model": 14.24,
+    "vote_and_checks": 0.8,
+    "picture_and_clip": 6.04
+   },
+   "checks": {
+    "stage1": true,
+    "reference_free_geometry": true,
+    "stage3": true,
+    "verified": true,
+    "stage4": true
+   },
+   "mesh": true
+  },
+  {
+   "sentence": "pick up the stapler and put it in the box",
+   "name_in_training_list": false,
+   "state": "warm",
+   "seconds_total": 34.53,
+   "seconds": {
+    "model": 27.29,
+    "vote_and_checks": 0.72,
+    "picture_and_clip": 5.84
+   },
+   "checks": {
+    "stage1": true,
+    "reference_free_geometry": true,
+    "stage3": true,
+    "verified": true,
+    "stage4": true
+   },
+   "mesh": false
+  },
+  {
+   "sentence": "place the screwdriver on the tray",
+   "name_in_training_list": true,
+   "state": "warm",
+   "seconds_total": 18.37,
+   "seconds": {
+    "model": 11.43,
+    "vote_and_checks": 0.61,
+    "picture_and_clip": 5.77
+   },
+   "checks": {
+    "stage1": true,
+    "reference_free_geometry": true,
+    "stage3": true,
+    "verified": true,
+    "stage4": true
+   },
+   "mesh": true
+  },
+  {
+   "sentence": "put the whisk in the bowl",
+   "name_in_training_list": true,
+   "state": "warm",
+   "seconds_total": 17.38,
+   "seconds": {
+    "model": 10.61,
+    "vote_and_checks": 0.65,
+    "picture_and_clip": 5.63
+   },
+   "checks": {
+    "stage1": true,
+    "reference_free_geometry": true,
+    "stage3": true,
+    "verified": true,
+    "stage4": true
+   },
+   "mesh": false
+  },
+  {
+   "sentence": "Put the orange toy into the wooden box",
+   "name_in_training_list": false,
+   "state": "from zero: container start, model load 59.4 s, then the request",
+   "seconds_total": 105.75,
+   "seconds": {
+    "model": 30.83,
+    "vote_and_checks": 0.93,
+    "picture_and_clip": 5.54
+   },
+   "checks": {
+    "stage1": true,
+    "reference_free_geometry": true,
+    "stage3": true,
+    "verified": true,
+    "stage4": true
+   },
+   "mesh": false
+  }
+ ],
+ "real_next_to_sim": {
+  "pairs": 7,
+  "source": "lerobot/droid_100 on the Hugging Face Hub (the 100-episode public sample of DROID), camera observation.images.exterior_image_1_left, one frame 1 s after each episode's start",
+  "license": "MIT on the lerobot/droid_100 dataset card; the DROID dataset itself is released under CC BY 4.0",
+  "in_scope_tasks_in_the_sample": 8,
+  "left_out": "episode 28: its sentence is in a sealed set",
+  "pairs_list": [
+   {
+    "episode": 0,
+    "sentence": "Put the marker in the pot",
+    "real": "pairs/ep000_real.jpg",
+    "sim": "pairs/ep000_sim.jpg",
+    "scene_id": "droid_02540",
+    "verified": true,
+    "stage4": true
+   },
+   {
+    "episode": 21,
+    "sentence": "Put the orange rubber duck into the pot",
+    "real": "pairs/ep021_real.jpg",
+    "sim": "pairs/ep021_sim.jpg",
+    "scene_id": "droid_02783",
+    "verified": true,
+    "stage4": true
+   },
+   {
+    "episode": 54,
+    "sentence": "Put the marker inside the cup",
+    "real": "pairs/ep054_real.jpg",
+    "sim": "pairs/ep054_sim.jpg",
+    "scene_id": "droid_02569",
+    "verified": true,
+    "stage4": true
+   },
+   {
+    "episode": 60,
+    "sentence": "Put the green block in the bowl",
+    "real": "pairs/ep060_real.jpg",
+    "sim": "pairs/ep060_sim.jpg",
+    "scene_id": "droid_02249",
+    "verified": true,
+    "stage4": true
+   },
+   {
+    "episode": 66,
+    "sentence": "Put the orange toy into the wooden box",
+    "real": "pairs/ep066_real.jpg",
+    "sim": "pairs/ep066_sim.jpg",
+    "scene_id": "live demo",
+    "verified": true,
+    "stage4": true
+   },
+   {
+    "episode": 91,
+    "sentence": "Put the yellow cube inside the blue cup",
+    "real": "pairs/ep091_real.jpg",
+    "sim": "pairs/ep091_sim.jpg",
+    "scene_id": "droid_03832",
+    "verified": true,
+    "stage4": true
+   },
+   {
+    "episode": 96,
+    "sentence": "Get the marker from the table and place it in the colorless cup",
+    "real": "pairs/ep096_real.jpg",
+    "sim": "pairs/ep096_sim.jpg",
+    "scene_id": "droid_00008",
+    "verified": true,
+    "stage4": true
+   }
+  ]
+ },
+ "limits": [
+  "A request without the token is refused by the app, but it still wakes the container (about 0.27 dollars for a load and one idle window). Modal proxy auth would refuse it before a container starts; it needs proxy tokens made in the Modal dashboard.",
+  "One task per request, so answers can differ slightly from the eval command's batched answers.",
+  "The page was syntax-checked and the endpoint was exercised with curl; the page was not opened in a browser."
+ ]
+}

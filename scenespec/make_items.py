@@ -26,6 +26,7 @@ from scenespec.tasks.parse import head_noun, parse
 
 TABLE = DATA / "size_table_v1.json"
 TRAIN_NAMES = DATA / "train_names_v3u.json"
+SPLIT = DATA / "names_v12_split.json"          # the unseen bucket draws only its held-out names (scenespec/tasks/build_split_v12.py)
 TEMPLATES = DATA / "train_templates_v11.json"          # training sentences with the object phrase masked (scenespec/analysis/contamination.py --templates_out)
 CONTAINERS = ("bowl", "cup", "mug", "box", "pot", "container", "basket", "bin", "crate", "jar", "bucket", "lunchbox", "pan")
 SURFACES = ("plate", "tray", "mat", "board", "pan", "box", "book")
@@ -59,11 +60,13 @@ def task_row(text, object_name, target_name, bucket):
                 bucket=bucket, synthetic=True, target_kind="container" if read.relation == "in" else "surface")
 
 
-def pools(objects, targets, any_list=False):
+def pools(objects, targets, any_list=False, split=SPLIT):
     """(unseen names, seen names) the generator can draw from: in the table, supported by the scorer with their range,
-    readable by the parser, and with at least one target that some object in range fits."""
+    readable by the parser, and with at least one target that some object in range fits. With `split`, an unseen name
+    must also be a held-out name of that file, so no name a later adapter trained on can be drawn."""
     table = json.loads(TABLE.read_text())["names"]
     trained = set(json.loads(TRAIN_NAMES.read_text())["names"])
+    held = set(json.loads(Path(split).read_text())["held_out"]) if split and Path(split).exists() else None
     slots = [(t, "in") for t in CONTAINERS] + [(t, "on") for t in SURFACES]
     unseen, seen = {}, {}
     for name, entry in sorted(table.items()):
@@ -74,7 +77,7 @@ def pools(objects, targets, any_list=False):
             continue
         if name in trained:
             seen[name] = fits
-        elif head_noun(name) not in trained and (any_list or entry["lists"]):
+        elif head_noun(name) not in trained and (any_list or entry["lists"]) and (held is None or name in held):
             unseen[name] = fits
     return unseen, seen
 

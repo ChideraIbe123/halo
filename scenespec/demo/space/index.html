@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task sentence to checked scene</title>
+<style>
+  :root { --bg: #f7f7f4; --card: #ffffff; --ink: #1b1d21; --dim: #5d636d; --line: #dcdcd6; --ok: #1f7a43; --bad: #b3261e; --accent: #20508f; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --card: #1e2125; --ink: #ecedee; --dim: #a2a8b1; --line: #33373d; --ok: #58c486; --bad: #f08a80; --accent: #86b3f0; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 36px 0 10px; }
+  p.sub { color: var(--dim); margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  input[type=text], input[type=password] { flex: 1 1 260px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+  button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
+  @media (prefers-color-scheme: dark) { button { color: #10141a; } }
+  button.chip { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 5px 10px; font-size: 14px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
+  details { margin-top: 12px; color: var(--dim); font-size: 14px; } details .row { margin-top: 8px; }
+  #status { margin: 12px 0 0; color: var(--dim); font-size: 14px; min-height: 21px; }
+  #result { display: none; margin-top: 16px; }
+  .media { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .media img, .media video { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 15px; }
+  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .ok { color: var(--ok); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; } .na { color: var(--dim); }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 13px; margin: 12px 0 0; white-space: pre-wrap; word-break: break-word; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .stat b { display: block; font-size: 24px; } .stat span { color: var(--dim); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 12px; }
+  .grid img { width: 100%; border-radius: 6px; display: block; border: 1px solid var(--line); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; } .pair img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
+  .cap { font-size: 14px; color: var(--dim); margin: 4px 0 0; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Task sentence to checked scene</h1>
+  <p class="sub">One robot task sentence in. A scene spec, a compiled MuJoCo scene, its checks, a picture and a clip out. Private demo.</p>
+
+  <div class="card">
+    <div class="row">
+      <input id="sentence" type="text" value="put the marker in the cup" aria-label="Task sentence">
+      <button id="go">Build scene</button>
+    </div>
+    <div class="chips" id="examples"></div>
+    <details id="access">
+      <summary>Access</summary>
+      <div class="row">
+        <input id="url" type="text" placeholder="Endpoint URL" aria-label="Endpoint URL">
+        <input id="token" type="password" placeholder="Access token" aria-label="Access token">
+      </div>
+      <p class="cap">Both are kept in this browser only. The first request after an idle period takes about a minute while the model loads.</p>
+    </details>
+    <div id="status"></div>
+    <div id="result">
+      <div class="media"><img id="picture" alt="The compiled scene"><video id="clip" controls muted loop playsinline></video></div>
+      <table id="checks"></table>
+      <p class="cap" id="meta"></p>
+      <p><a id="download" download="scene.xml">Download the MuJoCo file</a> <span class="cap">(robot meshes: MuJoCo Menagerie at commit 370c4396)</span></p>
+      <pre id="spec"></pre>
+    </div>
+  </div>
+
+  <h2>Scenes at scale</h2>
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><b>6,000</b><span>scenes built from task sentences</span></div>
+      <div class="stat"><b>5,826</b><span>verified in the simulator (97.1 percent)</span></div>
+      <div class="stat"><b>5,383 of 5,482</b><span>where the scripted arm also does the task</span></div>
+      <div class="stat"><b>$0.0024</b><span>per verified scene</span></div>
+    </div>
+    <p class="cap">Verified: strict JSON and bounds, the geometry checks that need no size reference, and the scene compiles and settles in MuJoCo. A real shape is drawn where one exists; the physics and every check use the box.</p>
+    <div class="grid" id="gallery"></div>
+  </div>
+
+  <h2>Real next to sim</h2>
+  <div class="card">
+    <p class="cap">Left: one frame of a real DROID episode. Right: our scene for the same task sentence. Frames: the public sample <code>lerobot/droid_100</code> (MIT on its dataset card; DROID itself is CC BY 4.0).</p>
+    <div id="pairs"></div>
+  </div>
+</main>
+<script>
+const EXAMPLES = ["put the marker in the cup", "pick up the stapler and put it in the box", "place the screwdriver on the tray", "put the green block in the bowl", "put the whisk in the bowl", "move the stopwatch onto the plate"];
+const WORDS = {stage1: "Stage 1: strict JSON and bounds", reference_free_geometry: "Stage 2: geometry checks that need no size reference", stage3: "Stage 3: compiles and settles in MuJoCo", verified: "Verified: all three", stage4: "Stage 4: the scripted arm does the task"};
+const $ = id => document.getElementById(id);
+const store = { get: k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+$("url").value = store.get("demo_url") || "__ENDPOINT__";
+$("token").value = store.get("demo_token");
+if (!$("token").value) $("access").open = true;
+for (const text of EXAMPLES) { const b = document.createElement("button"); b.className = "chip"; b.textContent = text; b.onclick = () => { $("sentence").value = text; }; $("examples").appendChild(b); }
+
+async function run() {
+  const url = $("url").value.trim().replace(/\/$/, ""), token = $("token").value.trim();
+  if (!url || !token) { $("access").open = true; $("status").textContent = "Enter the endpoint URL and the access token."; return; }
+  store.set("demo_url", url); store.set("demo_token", token);
+  $("go").disabled = true; $("result").style.display = "none";
+  const start = Date.now(), tick = setInterval(() => { $("status").textContent = "Working: " + Math.round((Date.now() - start) / 1000) + " s"; }, 500);
+  try {
+    const reply = await fetch(url + "/run", { method: "POST", headers: { "content-type": "application/json", "x-demo-token": token }, body: JSON.stringify({ sentence: $("sentence").value }) });
+    const d = await reply.json();
+    if (!reply.ok) throw new Error(d.detail || ("HTTP " + reply.status));
+    show(d, (Date.now() - start) / 1000);
+  } catch (e) { $("status").textContent = "Failed: " + e.message; }
+  clearInterval(tick); $("go").disabled = false;
+}
+
+function show(d, seconds) {
+  $("status").textContent = "Done in " + seconds.toFixed(1) + " s (model " + d.seconds.model + " s, checks " + d.seconds.vote_and_checks + " s, picture and clip " + d.seconds.picture_and_clip + " s).";
+  $("picture").style.display = d.picture ? "block" : "none";
+  if (d.picture) $("picture").src = "data:image/jpeg;base64," + d.picture;
+  $("clip").style.display = d.clip ? "block" : "none";
+  if (d.clip) { $("clip").src = "data:video/mp4;base64," + d.clip; $("clip").play().catch(() => {}); }
+  $("checks").innerHTML = "";
+  for (const key of Object.keys(WORDS)) {
+    const v = d.checks[key], tr = document.createElement("tr"), a = document.createElement("td"), b = document.createElement("td");
+    a.textContent = WORDS[key]; b.textContent = v === true ? "pass" : v === false ? "fail" : "no verdict"; b.className = v === true ? "ok" : v === false ? "bad" : "na";
+    tr.append(a, b); $("checks").appendChild(tr);
+  }
+  $("meta").textContent = "Object: " + d.object + " (name: " + d.object_name + (d.name_in_training_list ? ", in the training list" : ", not in the training list: " + d.vote_step) + "). Target: " + d.target + ", relation: " + d.relation + "." + (d.failed.length ? " Failed checks: " + d.failed.join(", ") + "." : "") + (d.mesh ? " A real shape is drawn; the physics uses the box." : "");
+  $("download").style.display = d.mjcf ? "inline" : "none";
+  if (d.mjcf) $("download").href = URL.createObjectURL(new Blob([d.mjcf], { type: "application/xml" }));
+  $("spec").textContent = d.spec;
+  $("result").style.display = "block";
+}
+$("go").onclick = run;
+$("sentence").addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+
+fetch("gallery/index.json").then(r => r.json()).then(list => { for (const item of list) { const img = document.createElement("img"); img.loading = "lazy"; img.src = item.picture; img.alt = item.task; img.title = item.task; $("gallery").appendChild(img); } }).catch(() => {});
+fetch("pairs.json").then(r => r.json()).then(list => { for (const p of list) { if (!p.sim) continue; const box = document.createElement("div"); box.className = "pair"; for (const src of [p.real, p.sim]) { const img = document.createElement("img"); img.loading = "lazy"; img.src = src; img.alt = p.sentence; box.appendChild(img); } const cap = document.createElement("p"); cap.className = "cap"; cap.textContent = p.sentence + " (DROID sample episode " + p.episode + ")"; $("pairs").append(box, cap); } }).catch(() => {});
+</script>
+</body>
+</html>

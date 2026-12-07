@@ -446,3 +446,25 @@ figure is from the jobs' own seconds.
 Jobs: `t_rb` 1,275.8 s, `t_u0` 2,238.3 s, `t_u1` 2,387.4 s, `t_ev` 3,436.5 s: 9,338 s, about 11.13 dollars at 4.29 dollars an hour.
 
 Billing summary at the end of the block: 88.19 dollars of ephemeral apps (43.86 before the block): 44.33 dollars today against a cap of 90. Balance about 141.81.
+
+### 2026-12-06, night (cap 65 dollars)
+
+Billing summary before the block: 88.19 dollars of ephemeral apps.
+
+| Job | App, GPU | What | Estimate | Seconds | Result |
+|---|---|---|---|---|---|
+| `m_dev_f` | `gpu-job`, H200 | the official eval command on dev (three fast donors) | 1.40 | 955.1 | alone 194, self-splice 203, donor vote 214 |
+| `m_rp` | `gpu-job`, H200 | base Gemma answers to 1,500 new replay prompts, 512 new tokens, batch 16 | 1.40 | 1,787.1 | 1,301 answers kept |
+
+Live demo (app `web-job`, H100, `scenespec/cloud/demo_web.py`):
+
+# Part 4 (demo) estimates and actuals
+
+- render_test (CPU, 4 cores, software rendering): under 0.05 dollars. Image build is not billed as GPU.
+  - actual: 47.4 s for one picture and clip with software rendering; picture 32 KB, clip 184 KB.
+- render_test_gpu (T4, EGL): about 1 minute, under 0.05 dollars.
+  - actual: 10.1 s for the picture and clip with EGL on a T4.
+- Endpoint on one H100 (4.29 dollars an hour as billed on Dec 5, 0.00119 a second): one cold start, about 6 requests, idle windows of 120 s: about 10 to 15 minutes of GPU, 0.70 to 1.10 dollars.
+  - actual: two sessions of the H100 container (17:43 to 17:47:40 and 17:48:10 to about 17:52), about 520 s, about 0.62 dollars; six /run requests and two /ready calls.
+  - cold start: about 68 s to ready (9 s container, 59.4 s load; an earlier load 46.2 s). Warm request: 17.4 to 18.4 s for a training name, 34.5 s for another name.
+- Total for part 4: about 0.75 dollars of the 15 (H100 0.62, T4 and CPU tests under 0.10, image builds not billed as GPU).

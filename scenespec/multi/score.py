@@ -1,7 +1,7 @@
 """Score saved answers to v1 items with checker v1, and write the prompt files a model is asked with.
 
     python -m scenespec.multi.score prompts --items <items.jsonl> --mode plain|fewshot --out <prompts.jsonl>
-    SCENESPEC_MENAGERIE=<menagerie> python -m scenespec.multi.score score --items <items.jsonl> --sizes <sizes.json> --answers <outputs.json> [--stage4] [--out <results.json>]
+    SCENESPEC_MENAGERIE=<menagerie> python -m scenespec.multi.score score --items <items.jsonl> --sizes <sizes.json> --answers <outputs.json> [--bootstrap_mujoco] [--stage4] [--out <results.json>]
 
 Answers: {"outputs": {id: {"greedy": text}}} (scenespec/infer_plain.py --prompts) or {"outputs": {id: text}}. One greedy
 answer per item; `passed` is stages 1 to 3; stage 4 is reported apart.
@@ -10,9 +10,11 @@ import argparse
 import collections
 import json
 import os
+import tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from scenespec.bootstrap import bootstrap_menagerie, bootstrap_mujoco
 from scenespec.multi.geometry import ContractV1
 from scenespec.multi.prompt import build_fewshot_prompt, build_prompt
 
@@ -59,7 +61,12 @@ def main():
     ap.add_argument("--stage4", action="store_true")
     ap.add_argument("--out")
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"))
+    ap.add_argument("--bootstrap_mujoco", action="store_true", help="fetch the pinned MuJoCo wheels and Menagerie models into a temp folder, as the eval command does")
     args = ap.parse_args()
+    if args.step == "score" and args.bootstrap_mujoco and not args.menagerie:
+        folder = tempfile.mkdtemp(prefix="scenespec_")
+        bootstrap_mujoco(folder)
+        args.menagerie = bootstrap_menagerie(folder)["root"]
     items = read(args.items)
     if args.step == "prompts":
         examples = read(FEWSHOT) if args.mode == "fewshot" else None

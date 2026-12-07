@@ -1548,3 +1548,34 @@ Billing summary, ephemeral apps: 187.91 before, 191.13 after (other jobs ran alo
 
 Reworded sentences: 35 of the 95 kept scenes have the same spec as the seed's scene; on the 60 that differ the policy mean is 94.2. The seeds' own scale-run scenes (v11): 91 and 94 of 100.
 Files: `scenespec/results/policy_changes_v0.json`, `competition/writeup_material/12_policy_changes.{md,csv,png}`.
+
+## 2026-12-07. The entry moves to the multi-object adapter (v12 rows plus 6,000 v1 rows, seed 0)
+
+| Gate (official method, v0 format) | Needed | Multi-object adapter | v12 seed 0 |
+|---|---|---|---|
+| Set A /210 | 164 | 168 (alone 171, self-splice 180) | 166 |
+| 1,000 items of seed 20261208 | 669 | 690 (alone 687, self-splice 702) | 679 |
+| Seen bucket /500 | 439 | 452 (unseen 238) | 444 |
+| MMLU /1,000 | 800 | 817 | 816 |
+| GSM8K /300 | 287 | 290 | 293 |
+| IFEval /200 | 165 | 171 | 170 |
+| Tool use /200 | 164 | 164 | 166 |
+
+| Dev /257 and the second multi-object test /300 | Training s | Alone | Self-splice | Donor vote | Multi-object |
+|---|---|---|---|---|---|
+| Submitted adapter (`m_m1`, `m_m1b`) | 5,071.9 | 198 | 212 | 220 | 155 |
+| Retrained from a fresh clone of the clean branch (`m_re3`) | 5,075.3 | 196 | 209 | 223 | 160 |
+| Needed by the rule | | | | 208 | 150 |
+
+Overlap of the multi-object tests with the 6,000 v1 training rows: first test exact 0, near 0, names changed only
+21, template shared 169 of 300; second test 0, 0, 0, 0. Second test: tuned 155, base few-shot 14. First test: tuned
+168, base few-shot 6, base plain 1, sol few-shot 122, grok few-shot 84.
+
+What moved: checkpoint repo (the adapter at the root, v12 in folder `v12`), `sft_multi_v1.jsonl` in the private
+dataset repo and the large files list, the manifest (commands, 85 minutes, dataset code, 14 points with three for
+the multi-object extension and its commands in the notes), `SUBMISSION.md`, both card drafts, the recipe file,
+`RL_HANDOFF.md`, the v0 contamination report (`contamination_v2.json`: counts unchanged from v12). The eval command,
+the test set, the v0 generator and the names file of the vote are unchanged. `final_review` is false.
+
+**Test run plan:** the table of 2026-12-06 stands with this adapter (about 8.40 dollars; one run of the judged
+command on dev took 859 s).

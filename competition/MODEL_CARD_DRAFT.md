@@ -21,8 +21,10 @@ datasets: [Chidera123/gemma4-lora-main-files]
   and one target (a container or a surface with a size and a position).
 - A fixed compiler builds a MuJoCo scene from the spec and a staged checker verifies it: stage 1 strict JSON and
   bounds, stage 2 geometry and real-life size ranges, stage 3 the scene compiles and settles in MuJoCo 3.17.0.
-- The judged adapter is at the root of the repo (training set v12, seed 0). The folders `v11` and `v3u` hold
-  earlier adapters that are not used.
+- The judged adapter is at the root of the repo (training set v12 plus 6,000 multi-object rows, seed 0). The
+  folders `v12`, `v11` and `v3u` hold earlier adapters that are not used.
+- Second output format, an extension that the judged eval does not score: spec version 1, a scene with 2 to 4
+  named boxes, one target and the names of the one or two objects to move (`scenespec/multi/`).
 
 ## How it was made
 
@@ -30,10 +32,10 @@ datasets: [Chidera123/gemma4-lora-main-files]
 |---|---|
 | Method | Halo SFT, LoRA r 64, alpha 128, on `q_proj`, `k_proj`, `v_proj`, `o_proj` |
 | Recipe | `scenespec/configs/gemma4-26b-a4b-sft-lora.yaml` |
-| Command | `python -m scenespec.train_plain --data scenespec/data/sft_v12.jsonl --tools_field tools --name run-v12s0 --out_dir /tmp/ckpt --report /tmp/ckpt/run-v12s0_train.json --epochs 2 --seed 0` |
-| Training set | v12: 20,679 rows: 13,230 scene rows (7,767 of v11 and 5,463 for 2,788 further names), 5,186 size rows and 2,263 replay rows |
+| Command | `python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools --name run-m1 --out_dir /tmp/ckpt --report /tmp/ckpt/run-m1_train.json --epochs 2 --seed 0` |
+| Training set | 26,679 rows: set v12 (13,230 scene rows, 5,186 size rows, 2,263 replay rows) and 6,000 multi-object rows (3,000 clutter tasks, 3,000 two object tasks) |
 | Settings | 2 epochs, batch 4, learning rate 1e-4 cosine, 20 warmup steps, max length 1,024, bf16, seed 0 |
-| Hardware and time | one H200, 3,116 s |
+| Hardware and time | one H200, 5,072 s |
 
 - Scene rows: answers that pass every checker stage they can be judged on, written by `openai: gpt-6.2-sol`, by
   base Gemma with a few-shot prompt and by our earlier adapters.
@@ -62,28 +64,36 @@ python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/d
 
 | Set | Base Gemma | Adapter alone | Self-splice | Donor vote (judged) |
 |---|---|---|---|---|
-| Dev, both dev sets pooled, 257 tasks, from the eval command | 29.2 | 74.7 | 79.0 | 82.9 |
-| Held-out set A, 210 tasks, 70 object names in no training set | 28.1 | 76.7 | 80.5 | 79.0 |
-| 1,000 generated items, seed 20261206 | 16.8 | 69.0 | 68.9 | 68.9 |
-| 1,000 new generated items, seed 20261208 | 15.6 | 68.6 | 67.6 | 67.9 |
+| Dev, both dev sets pooled, 257 tasks, from the eval command | 29.2 | 77.0 | 82.5 | 85.6 |
+| Held-out set A, 210 tasks, 70 object names in no training set | 28.1 | 81.4 | 85.7 | 80.0 |
+| 1,000 generated items, seed 20261208 | 15.6 | 68.7 | 70.2 | 69.0 |
+
+Multi-object extension (spec v1, checker v1 stages 1 to 3, 300 items a test; not the judged eval):
+
+| Test | Base Gemma, plain | Base Gemma, few-shot | Adapter, plain prompt |
+|---|---|---|---|
+| Second test: sentence templates in no training row | | 4.7 | 51.7 |
+| First test: the training rows' grammar | 0.3 | 2.0 | 56.0 |
 
 The frozen test set has not been scored yet.
 
-General ability with no scene prompt, adapter against base: MMLU 816 against 820 of 1,000, GSM8K 293 against 293
-of 300, IFEval 170 against 169 of 200, tool-call prompts 166 against 166 of 200.
+General ability with no scene prompt, adapter against base: MMLU 817 against 820 of 1,000, GSM8K 290 against 293
+of 300, IFEval 171 against 169 of 200, tool-call prompts 164 against 166 of 200.
 
 ## Limits
 
 - Every object is a box. The size ranges the checker uses are reviewed estimates, not measurements.
 - On object names seen in training a lookup table does as well as the tuned model.
-- Two runs of one recipe with different seeds differ by up to 11 of 182 dev tasks. With the donor vote a second seed
-  scores 220 against 213 on dev, 165 against 166 on set A and 675 against 689 on the seed 20261206 items.
-- With this adapter the donor vote helps on dev but not on generated items (689 against 690 for the adapter alone,
-  679 against 686), and on set A the self-splice alone scores 169 against 166 for the vote.
+- Two runs of one recipe with different seeds differ by up to 11 of 182 dev tasks. There is one seed of this
+  recipe and one retrain of it, which scores 223 against 220 on dev.
+- With this adapter the donor vote helps on dev (220 against 198 alone), but the self-splice alone scores higher on
+  set A (180 against 168) and on the generated items (702 against 690).
+- Multi-object extension: 104 of 150 items with training names only and 51 of 150 with a held-out name on the
+  second test; object sizes are the main failure.
 - The sizes in the v12 training rows come from the size table that also supplies the ranges of generated items
   (for other object names); the table is agreed by two model labs and is not hand reviewed.
 - The donor vote costs about 2.6 times the GPU time of the adapter alone on dev.
-- On generated items with new object names it passes 241 of 500, against 448 of 500 on training names.
+- On generated items with new object names it passes 238 of 500, against 452 of 500 on training names.
 - Answers depend slightly on which tasks share a batch: 1 dev task changed between pass and fail between two
   batchings.
 - Set A leans toward small food items; its size ranges come from two model labs and a hand review.

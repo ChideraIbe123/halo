@@ -13,7 +13,7 @@ Sentences are normalised: lower case, punctuation removed, whitespace collapsed.
 The training sentences are the `Task: "..."` lines of the scene rows; replay rows and size rows (prompts with no scene
 task) hold no task sentence and are only counted.
 
-    PYTHONPATH=. python -m scenespec.analysis.contamination --out scenespec/results/contamination_v1.json [--extra "generated 1,000=<tasks.jsonl>"] [--notes <table.md>]
+    PYTHONPATH=. python -m scenespec.analysis.contamination --out scenespec/results/contamination_v2.json [--extra "generated 1,000=<tasks.jsonl>"] [--notes <table.md>]
 """
 import argparse
 import collections
@@ -66,7 +66,8 @@ def count(tasks, train, names):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--train", default=str(DATA / "sft_v12.jsonl"))
+    ap.add_argument("--train", default=str(DATA.parent / "multi" / "data" / "sft_multi_v1.jsonl"))
+    ap.add_argument("--more_sentences", default=str(DATA.parent / "multi" / "data" / "sft_multi_v1_verified.jsonl"), help="rows with a `text` field whose sentences also count as training sentences (the multi-object rows)")
     ap.add_argument("--vote_names", default=str(DATA / "train_names_v12.json"))
     ap.add_argument("--extra", action="append", default=[], help="label=path of one more task file")
     ap.add_argument("--out", required=True)
@@ -75,6 +76,8 @@ def main():
     args = ap.parse_args()
     rows, scenes = read_training(args.train)
     sentences = {norm(s) for s, _, _ in scenes}
+    more = [norm(json.loads(line)["text"]) for line in Path(args.more_sentences).read_text().splitlines() if line.strip()] if args.more_sentences else []
+    sentences |= set(more)          # multi-object training sentences: counted for exact and near matches (they hold several object names, so they are not masked)
     train = dict(sentences=sentences, word_sets={frozenset(s.split()) for s in sentences}, object_masked={mask(s, o) for s, o, _ in scenes} - {None}, both_masked={mask(s, o, t) for s, o, t in scenes} - {None})
     names = set(json.loads(Path(args.vote_names).read_text())["names"])
     if args.templates_out:
@@ -91,7 +94,7 @@ def main():
                   near_duplicate=f"not an exact match, and the word-set Jaccard similarity with a training sentence is {NEAR} or more, on sentences in lower case with punctuation removed",
                   object_swapped="not an exact match, and equal to a training sentence once each side's own object phrase is replaced by a placeholder",
                   training=dict(rows=rows, scene_rows=len(scenes), rows_with_no_task_sentence=rows - len(scenes), distinct_sentences=len(sentences), distinct_sentences_object_masked=len(train["object_masked"]),
-                                distinct_sentences_both_masked=len(train["both_masked"]), training_names=len(names)), sets=table)
+                                distinct_sentences_both_masked=len(train["both_masked"]), multi_object_sentences=len(more), training_names=len(names)), sets=table)
     Path(args.out).write_text(json.dumps(result, indent=1) + "\n")
     lines = ["| Set | " + " | ".join(c.replace("_", " ") for c in COLUMNS) + " |", "|" + "---|" * (len(COLUMNS) + 1)] + [f"| {label} | " + " | ".join(str(v[c]) for c in COLUMNS) + " |" for label, v in table.items()]
     text = "\n".join([f"Training set {result['training_file']}: " + ", ".join(f"{k.replace('_', ' ')} {v}" for k, v in result["training"].items()) + ".", "", *lines, "", f"Near duplicate: {result['near_duplicate']}."]) + "\n"

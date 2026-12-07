@@ -7,13 +7,18 @@ size_categories: [1K<n<10K]
 # license: to set by the participant (the parts carry different licenses, see the table; to check)
 ---
 
-# Training files for the scene spec adapter (set v12)
+# Training files for the scene spec adapter (set v12 plus multi-object rows)
 
 **This dataset was made for the White Circle Halo competition (track `ft-gemma`). The model trained on it,
 `Chidera123/gemma4-26b-a4b-lora-main`, was trained with Halo.** Writeup: ______ (link to add).
 
 ## What it is
 
+- `scenespec/multi/data/sft_multi_v1.jsonl`: 26,679 rows, the training set of the judged adapter: every row of
+  `sft_v12.jsonl` plus 6,000 multi-object rows (3,000 clutter tasks and 3,000 two object tasks, spec version 1),
+  built with no model by `scenespec/multi/build_rows.py`: verified single object scenes combined, the added objects
+  placed by trial, kept only if the multi-object checker passes stages 1 to 3. sha256
+  `59f5e51e74e17d1c499dd063e97646204c0b3be82b9e57352a41852fd112f386`.
 - `sft_v12.jsonl`: 20,679 rows of `{"prompt": [user, assistant]}`; replay rows with a tool call carry their tool
   declarations in `tools`. sha256 `922b2db8f64b98dbb7bd338dad23f51984182e6cfc1fa5a9cd20bfeabc0c8b29`. It holds
   every row of the earlier set `sft_v11.jsonl` (8,729 rows), which is also in this repo.
@@ -45,7 +50,7 @@ size_categories: [1K<n<10K]
   `glaiveai/glaive-function-calling-v2`, answered by base Gemma with at most 512 new tokens; 437 answers cut at
   the token limit were dropped.
 - Overlap with the eval sets (exact sentences, near duplicates, shared object names): see the contamination
-  table `scenespec/results/contamination_v1.json` (`scenespec/analysis/contamination.py`): no eval sentence equals a
+  table `scenespec/results/contamination_v2.json` (`scenespec/analysis/contamination.py`): no eval sentence equals a
   training sentence in any set.
 
 ## Limits

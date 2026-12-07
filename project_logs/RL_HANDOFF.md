@@ -1,4 +1,4 @@
-# RL handoff (2026-12-04; updated 2026-12-06: the RL work starts from the v12 seed 0 adapter)
+# RL handoff (2026-12-04; updated 2026-12-07: the RL work starts from the judged adapter, trained on set v12 plus 6,000 multi-object rows, seed 0)
 
 Facts and commands for the RL work. Nothing here is public. The test set (`scenespec/data/test_v0.jsonl`), the
 fresh set (`fresh_v0`) and set B of the bigger held-out set stay unscored and are never staged into a job.
@@ -15,8 +15,8 @@ python -m scenespec.eval --data scenespec/data/dev_v0_plus_dev2_v0.jsonl \
 ```
 
 - It prints one JSON line per system: `plain` first (the adapter alone), `self-splice`, then `donor vote` (three
-  fast donors). The last line is the judged score. The official adapter, v12 seed 0, gives 192 plain, 203 with the
-  self-splice and 213 with the donor vote, of 257.
+  fast donors). The last line is the judged score. The official adapter gives 198 plain, 212 with the
+  self-splice and 220 with the donor vote, of 257.
 - The 257 tasks are dev (ids `dev_v0_*`, 182 tasks) and dev2 (ids `dev2_v0_*`, 75 tasks). The dev2 count is read
   from `--out`: `donor_vote.results` rows whose id starts with `dev2_v0_` and whose `passed` is true.
 - `--vote_names <names.json>` is the list of object names with a scene row in training; the vote leaves those
@@ -31,9 +31,9 @@ python -m scenespec.eval --data scenespec/data/dev_v0_plus_dev2_v0.jsonl \
 
 | What | Where |
 |---|---|
-| Official adapter (v12 seed 0) | Hub model repo `Chidera123/gemma4-26b-a4b-lora-main`, at the root (private); on the Modal volume `halo-runs` at `adapters/run-v12s0`. Earlier adapters: folders `v11` and `v3u` |
-| Training rows of v12 | `scenespec/data/sft_v12.jsonl` (20,679 rows, not in git: `python -m scenespec.large_files --fetch sft_v12`); scene row task fields in `sft_v3u_verified.jsonl` and `sft_v12_scenes_verified.jsonl` |
-| Training command | `python -m scenespec.train_plain --data scenespec/data/sft_v12.jsonl --tools_field tools --name <name> --out_dir <dir> --report <report.json> --epochs 2 --seed 0` (about 52 minutes on one H200) |
+| Official adapter (v12 plus multi-object rows, seed 0) | Hub model repo `Chidera123/gemma4-26b-a4b-lora-main`, at the root (private); on the Modal volume `halo-runs` at `adapters/run-m1`. Earlier adapters: folders `v12`, `v11` and `v3u` |
+| Training rows | `scenespec/multi/data/sft_multi_v1.jsonl` (26,679 rows: set v12 plus 6,000 multi-object rows; not in git: `python -m scenespec.large_files --fetch sft_multi_v1`); the v12 part alone is `scenespec/data/sft_v12.jsonl`; scene row task fields in `sft_v3u_verified.jsonl` and `sft_v12_scenes_verified.jsonl` |
+| Training command | `python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools --name <name> --out_dir <dir> --report <report.json> --epochs 2 --seed 0` (about 85 minutes on one H200) |
 | Name split | `scenespec/data/names_v12_split.json`: 2,589 held-out names that must stay out of every training row and every RL prompt; the generator's unseen bucket draws only from them |
 | Fresh items | `python -m scenespec.make_items --n 1000 --seed <seed> --out items.jsonl --sizes_out items_sizes.json` |
 | Rescored answer pool | `scenespec/results/rl_pool_v0.jsonl`, 58.8 MB, not in git: `python -m scenespec.large_files --fetch rl_pool` |
@@ -56,8 +56,8 @@ width 259, out of bounds 175, wrong keys 15, target kind 2. No dev, test, fresh 
 
 As logged in DECISIONS.md on 2026-12-04: it replaces the official adapter only if, with the official method on,
 the mean of two seeds beats the official entry by 8 or more on the pooled 257 and is not below it on dev2. The
-official entry (v12 seed 0 with the donor vote) stands at 213 of 257 and 50 on dev2. Other marks of the entry: set A
-166 of 210, generated items of seed 20261206 689 of 1,000 (unseen 241), of seed 20261208 679 (unseen 235). After
+official entry stands at 220 of 257 with the donor vote and 53 on dev2. Other marks of the entry: set A
+168 of 210, generated items of seed 20261208 690 of 1,000 (seen 452, unseen 238); multi-object second test 155 of 300. After
 v13, the last training experiment, only a model from the RL work can replace the adapter (2026-12-06).
 
 ## Two points for the RL design

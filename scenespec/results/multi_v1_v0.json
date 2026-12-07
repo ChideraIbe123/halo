@@ -1,0 +1,308 @@
+{
+ "note": "Multi-object extension (spec v1), an experiment beside the entry. 300 generated test items (scenespec/multi/data/test_multi_v1.jsonl, seed 20261209), one greedy answer each, checker v1; passed = stages 1 to 3; stage 4 (the scripted arm does each pick in order) is counted among the passed. Model answers from scenespec/infer_plain.py on one Modal H200 (job m_m1), scored on the Mac. grok was not run: the xAI cap of the block is 0.",
+ "rule": "worth showing only if the tuned adapter beats base Gemma with the few-shot v1 prompt by 20 points or more on the 300 items",
+ "rule_outcome": {
+  "tuned_percent": 56.0,
+  "base_fewshot_percent": 2.0,
+  "difference_points": 54.0,
+  "needed": 20,
+  "passes": true
+ },
+ "training": {
+  "rows": 26679,
+  "official_v12_rows": 20679,
+  "v1_rows": 6000,
+  "v1_rows_by_kind": {
+   "clutter": 3000,
+   "two": 3000
+  },
+  "v1_rows_stage4_on_a_sample_of_300": {
+   "passed": 228,
+   "clutter": "128 of 147",
+   "two": "100 of 153"
+  },
+  "seconds": 5071.9,
+  "seed": 0,
+  "settings": "v11 settings, max length 1,024 (longest v1 row about 953 tokens)",
+  "hardware": "one H200",
+  "job_seconds": 7821.1,
+  "adapter": "private checkpoint repo, folder multi_v1; Modal volume adapters/run-m1"
+ },
+ "table": {
+  "Base Gemma, plain v1 prompt": {
+   "all": {
+    "passed": 1,
+    "of": 300,
+    "stage1": 223,
+    "stage4": 1
+   },
+   "clutter": {
+    "passed": 1,
+    "of": 150,
+    "stage1": 104,
+    "stage4": 1
+   },
+   "two": {
+    "passed": 0,
+    "of": 150,
+    "stage1": 119,
+    "stage4": 0
+   },
+   "training_names": {
+    "passed": 0,
+    "of": 150,
+    "stage1": 110,
+    "stage4": 0
+   },
+   "held_out_name": {
+    "passed": 1,
+    "of": 150,
+    "stage1": 113,
+    "stage4": 1
+   },
+   "training_names, clutter": {
+    "passed": 0,
+    "of": 75,
+    "stage1": 49,
+    "stage4": 0
+   },
+   "training_names, two": {
+    "passed": 0,
+    "of": 75,
+    "stage1": 61,
+    "stage4": 0
+   },
+   "held_out_name, clutter": {
+    "passed": 1,
+    "of": 75,
+    "stage1": 55,
+    "stage4": 1
+   },
+   "held_out_name, two": {
+    "passed": 0,
+    "of": 75,
+    "stage1": 58,
+    "stage4": 0
+   },
+   "first_failed_check": {
+    "stage2:object_sizes_plausible": 113,
+    "stage2:objects_match_the_sentence": 92,
+    "stage1:unknown_value": 40,
+    "stage1:wrong_length": 33,
+    "stage2:target_size_plausible": 7,
+    "stage2:kind_matches_relation": 7,
+    "stage1:out_of_bounds": 3,
+    "stage2:nothing_overlaps_the_target_at_start": 2,
+    "stage1:not_json": 1,
+    "stage2:graspable_width": 1
+   }
+  },
+  "Base Gemma, few-shot v1 prompt": {
+   "all": {
+    "passed": 6,
+    "of": 300,
+    "stage1": 262,
+    "stage4": 6
+   },
+   "clutter": {
+    "passed": 2,
+    "of": 150,
+    "stage1": 130,
+    "stage4": 2
+   },
+   "two": {
+    "passed": 4,
+    "of": 150,
+    "stage1": 132,
+    "stage4": 4
+   },
+   "training_names": {
+    "passed": 1,
+    "of": 150,
+    "stage1": 129,
+    "stage4": 1
+   },
+   "held_out_name": {
+    "passed": 5,
+    "of": 150,
+    "stage1": 133,
+    "stage4": 5
+   },
+   "training_names, clutter": {
+    "passed": 0,
+    "of": 75,
+    "stage1": 66,
+    "stage4": 0
+   },
+   "training_names, two": {
+    "passed": 1,
+    "of": 75,
+    "stage1": 63,
+    "stage4": 1
+   },
+   "held_out_name, clutter": {
+    "passed": 2,
+    "of": 75,
+    "stage1": 64,
+    "stage4": 2
+   },
+   "held_out_name, two": {
+    "passed": 3,
+    "of": 75,
+    "stage1": 69,
+    "stage4": 3
+   },
+   "first_failed_check": {
+    "stage2:object_sizes_plausible": 230,
+    "stage1:out_of_bounds": 21,
+    "stage1:wrong_keys": 17,
+    "stage2:target_size_plausible": 14,
+    "stage2:graspable_width": 7,
+    "stage2:objects_do_not_overlap": 4,
+    "stage2:each_task_object_fits_target": 1
+   }
+  },
+  "Ours: adapter tuned on v12 plus 6,000 v1 rows, plain v1 prompt": {
+   "all": {
+    "passed": 168,
+    "of": 300,
+    "stage1": 295,
+    "stage4": 134
+   },
+   "clutter": {
+    "passed": 79,
+    "of": 150,
+    "stage1": 148,
+    "stage4": 68
+   },
+   "two": {
+    "passed": 89,
+    "of": 150,
+    "stage1": 147,
+    "stage4": 66
+   },
+   "training_names": {
+    "passed": 115,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 91
+   },
+   "held_out_name": {
+    "passed": 53,
+    "of": 150,
+    "stage1": 145,
+    "stage4": 43
+   },
+   "training_names, clutter": {
+    "passed": 51,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 44
+   },
+   "training_names, two": {
+    "passed": 64,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 47
+   },
+   "held_out_name, clutter": {
+    "passed": 28,
+    "of": 75,
+    "stage1": 73,
+    "stage4": 24
+   },
+   "held_out_name, two": {
+    "passed": 25,
+    "of": 75,
+    "stage1": 72,
+    "stage4": 19
+   },
+   "first_failed_check": {
+    "stage2:object_sizes_plausible": 104,
+    "stage2:each_task_object_fits_target": 9,
+    "stage2:objects_do_not_overlap": 7,
+    "stage1:out_of_bounds": 5,
+    "stage2:nothing_overlaps_the_target_at_start": 3,
+    "stage2:task_objects_fit_together": 3,
+    "stage2:target_size_plausible": 1
+   }
+  },
+  "gpt-6.2-sol, few-shot v1 prompt (context)": {
+   "all": {
+    "passed": 122,
+    "of": 300,
+    "stage1": 300,
+    "stage4": 108
+   },
+   "clutter": {
+    "passed": 57,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 53
+   },
+   "two": {
+    "passed": 65,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 55
+   },
+   "training_names": {
+    "passed": 65,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 58
+   },
+   "held_out_name": {
+    "passed": 57,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 50
+   },
+   "training_names, clutter": {
+    "passed": 30,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 29
+   },
+   "training_names, two": {
+    "passed": 35,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 29
+   },
+   "held_out_name, clutter": {
+    "passed": 27,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 24
+   },
+   "held_out_name, two": {
+    "passed": 30,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 26
+   },
+   "first_failed_check": {
+    "stage2:object_sizes_plausible": 142,
+    "stage2:target_size_plausible": 29,
+    "stage2:nothing_overlaps_the_target_at_start": 7
+   }
+  }
+ },
+ "dev_v0_format": {
+  "note": "the new adapter on dev in the v0 format with the official method, for information",
+  "alone": 198,
+  "self_splice": 212,
+  "donor_vote": 220,
+  "entry_v12_seed_0": {
+   "alone": 192,
+   "self_splice": 203,
+   "donor_vote": 213
+  }
+ },
+ "sol": {
+  "dollars": 2.2433,
+  "model": "gpt-6.2-sol, default effort"
+ },
+ "pictures": "scenespec/media/multi_v1/ (six scenes written by the tuned adapter, two with a real shape; clip_two_objects.mp4)"
+}

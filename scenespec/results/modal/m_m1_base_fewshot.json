@@ -1,0 +1,1526 @@
+{
+ "model": "google/gemma-4-26B-A4B-it",
+ "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+ "adapter": "",
+ "adapter_scale": null,
+ "saved_scale": 0.0,
+ "lora_layers_scaled": 0,
+ "fewshot": "",
+ "batch_size": 8,
+ "view": "",
+ "last_line": "",
+ "thinking": false,
+ "decoding": "greedy",
+ "samples": 0,
+ "temperature": null,
+ "top_p": null,
+ "seed": 0,
+ "shard": "",
+ "max_new_tokens": 512,
+ "tasks": 300,
+ "load_s": 17.6,
+ "generate_s": 516.8,
+ "gpu_peak_gb": 65.0,
+ "outputs": {
+  "multi_20261209_0000": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wine thermometer\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mandu\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.03], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"notch filter\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"wine thermometer\"]}",
+   "sampled": [],
+   "new_tokens": 255
+  },
+  "multi_20261209_0001": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"fence panel\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"drawer divider\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"florentine\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"dragon\", \"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.06], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"drawer divider\"]}",
+   "sampled": [],
+   "new_tokens": 322
+  },
+  "multi_20261209_0002": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"swing sensor\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"obturator\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"finial ornament\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.06], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"finial ornament\"]}",
+   "sampled": [],
+   "new_tokens": 262
+  },
+  "multi_20261209_0003": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"broccolini stalk\", \"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"socket bit\", \"shape\": \"box\", \"size_m\": [0.025, 0.015, 0.025], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"bell push\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.015], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.005, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"bell push\"]}",
+   "sampled": [],
+   "new_tokens": 266
+  },
+  "multi_20261209_0004": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"sowbelly\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"capo\", \"shape\": \"box\", \"size_m\": [0.07, 0.02, 0.03], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hair slide\", \"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.01], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.07, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"sowbelly\"]}",
+   "sampled": [],
+   "new_tokens": 258
+  },
+  "multi_20261209_0005": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"weeder\", \"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"dried cherry\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"chocolate coin\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.005], \"xy_m\": [0.5, -0.15], \"yaw_rad\": 0.0}, {\"name\": \"gelatin cube\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"chocolate coin\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0006": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"impeller\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"travel lock\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.02], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"phone stand\", \"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.01], \"xy_m\": [0.55, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"semiconductor device\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.002], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.07, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"phone stand\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0007": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"phone stand\", \"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"eating apple\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.07], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"eating apple\"]}",
+   "sampled": [],
+   "new_tokens": 193
+  },
+  "multi_20261209_0008": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"googly eye\", \"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"espresso cup\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.07], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"googly eye\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0009": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"fingerpick\", \"shape\": \"box\", \"size_m\": [0.02, 0.01, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"rugulah\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"portion cup\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.06], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"portion cup\"]}",
+   "sampled": [],
+   "new_tokens": 258
+  },
+  "multi_20261209_0010": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"chocolate square\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"chip scanner\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"church key\", \"shape\": \"box\", \"size_m\": [0.08, 0.03, 0.01], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.2}, {\"name\": \"face scrubber\", \"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.03], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"church key\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0011": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"phone\", \"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.008], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"agate slice\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}, {\"name\": \"semiconductor device\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"cinnamon candy\", \"shape\": \"box\", \"size_m\": [0.015, 0.01, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.002, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"cinnamon candy\"]}",
+   "sampled": [],
+   "new_tokens": 326
+  },
+  "multi_20261209_0012": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"machinist's square\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"safety scissors\", \"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.2}, {\"name\": \"key fob\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.01], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"beard brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.02], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"safety scissors\"]}",
+   "sampled": [],
+   "new_tokens": 325
+  },
+  "multi_20261209_0013": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"suction mount\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"lollipop\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.15], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"rat-tail file\", \"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.01], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"suction mount\"]}",
+   "sampled": [],
+   "new_tokens": 261
+  },
+  "multi_20261209_0014": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"mini pancake\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.015], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"citrus peeler\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}, {\"name\": \"star topper\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.01], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.04, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"citrus peeler\"]}",
+   "sampled": [],
+   "new_tokens": 264
+  },
+  "multi_20261209_0015": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"photoresistor\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.005], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"paper straw\", \"shape\": \"box\", \"size_m\": [0.2, 0.006, 0.006], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}, {\"name\": \"tofu cube\", \"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.025], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"paper straw\"]}",
+   "sampled": [],
+   "new_tokens": 267
+  },
+  "multi_20261209_0016": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cheese plane\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bridge pier\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.08], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"bridge pier\"]}",
+   "sampled": [],
+   "new_tokens": 193
+  },
+  "multi_20261209_0017": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"habanero\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"abbe condenser\", \"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.03], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"thread burner\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.1], \"xy_m\": [0.6, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"habanero\"]}",
+   "sampled": [],
+   "new_tokens": 258
+  },
+  "multi_20261209_0018": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"broccolini stalk\", \"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"second gear\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.01], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"cheshire cheese\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.05], \"xy_m\": [0.6, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.07, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"broccolini stalk\"]}",
+   "sampled": [],
+   "new_tokens": 262
+  },
+  "multi_20261209_0019": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"marzipan bar\", \"shape\": \"box\", \"size_m\": [0.1, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pothook\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"pothook\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0020": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"egg timer\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.08], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"smart padlock\", \"shape\": \"box\", \"size_m\": [0.06, 0.03, 0.025], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}, \"task_objects\": [\"smart padlock\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0021": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"screw tray\", \"shape\": \"box\", \"size_m\": [0.15, 0.1, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"plaice fillet\", \"shape\": \"box\", \"size_m\": [0.12, 0.08, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.2}, {\"name\": \"slide switch\", \"shape\": \"box\", \"size_m\": [0.02, 0.01, 0.008], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"light-emitting diode\", \"shape\": \"box\", \"size_m\": [0.005, 0.005, 0.01], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.04, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"slide switch\"]}",
+   "sampled": [],
+   "new_tokens": 328
+  },
+  "multi_20261209_0022": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"mooncake\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"surgical dressing\", \"shape\": \"box\", \"size_m\": [0.1, 0.1, 0.005], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"rod bell\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.06], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"rod bell\"]}",
+   "sampled": [],
+   "new_tokens": 255
+  },
+  "multi_20261209_0023": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"slide holder\", \"shape\": \"box\", \"size_m\": [0.075, 0.025, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"spoon\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.01], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"slide holder\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0024": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"chard stalk\", \"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"triode\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.05], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"chard stalk\"]}",
+   "sampled": [],
+   "new_tokens": 192
+  },
+  "multi_20261209_0025": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"rice puff\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"grape tomato\", \"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.025], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"tater tot\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.02], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"rice puff\"]}",
+   "sampled": [],
+   "new_tokens": 264
+  },
+  "multi_20261209_0026": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"turkey lifter\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"headphone hanger\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.02], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.5}, {\"name\": \"tappet wrench\", \"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.015], \"xy_m\": [0.55, -0.22], \"yaw_rad\": 0.0}, {\"name\": \"arch support\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.03], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.25, \"xy_m\": [0.6, 0.15]}, \"task_objects\": [\"arch support\"]}",
+   "sampled": [],
+   "new_tokens": 327
+  },
+  "multi_20261209_0027": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"specimen bottle\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.12], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"audiocassette\", \"shape\": \"box\", \"size_m\": [0.09, 0.06, 0.025], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"specimen bottle\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0028": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"nib\", \"shape\": \"box\", \"size_m\": [0.015, 0.005, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"key stabilizer\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.01], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"carrom coin\", \"shape\": \"box\", \"size_m\": [0.038, 0.038, 0.005], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"nib\"]}",
+   "sampled": [],
+   "new_tokens": 260
+  },
+  "multi_20261209_0029": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"monocular\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"feta cube\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"monocular\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0030": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"coffee paddle\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"surveillance camera\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.04], \"xy_m\": [0.55, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01}, \"task_objects\": [\"coffee paddle\"]}",
+   "sampled": [],
+   "new_tokens": 181
+  },
+  "multi_20261209_0031": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"car charger\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stacking cup\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.1], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"car charger\"]}",
+   "sampled": [],
+   "new_tokens": 193
+  },
+  "multi_20261209_0032": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"key safe\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"dental elevator\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"key safe\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0033": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wifi extender\", \"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"earring converter\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"lab marker\", \"shape\": \"box\", \"size_m\": [0.13, 0.015, 0.015], \"xy_m\": [0.5, -0.15], \"yaw_rad\": 1.57}, {\"name\": \"shallot\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.04], \"xy_m\": [0.6, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"lab marker\"]}",
+   "sampled": [],
+   "new_tokens": 326
+  },
+  "multi_20261209_0034": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"key tag\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.005], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"screwdriver bit\", \"shape\": \"box\", \"size_m\": [0.02, 0.008, 0.02], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, {\"name\": \"fudge\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.02], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"wooden cube\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"fudge\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0035": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"jampot\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.08], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"relay\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"dip switch\", \"shape\": \"box\", \"size_m\": [0.015, 0.01, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"relay\"]}",
+   "sampled": [],
+   "new_tokens": 260
+  },
+  "multi_20261209_0036": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"zwieback\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"drop-shot weight\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"medlar\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"soft pastel\", \"shape\": \"box\", \"size_m\": [0.08, 0.01, 0.01], \"xy_m\": [0.7, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"zwieback\"]}",
+   "sampled": [],
+   "new_tokens": 322
+  },
+  "multi_20261209_0037": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"face mill\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"facial spatula\", \"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}, {\"name\": \"teleconverter\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.05], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.06, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"face mill\"]}",
+   "sampled": [],
+   "new_tokens": 260
+  },
+  "multi_20261209_0038": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"machinist's square\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.78}, {\"name\": \"lemongrass stalk\", \"shape\": \"box\", \"size_m\": [0.3, 0.015, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"spike pick\", \"shape\": \"box\", \"size_m\": [0.15, 0.005, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"jar\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.1], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"spike pick\"]}",
+   "sampled": [],
+   "new_tokens": 328
+  },
+  "multi_20261209_0039": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"semiconductor device\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.005], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"wasabi root\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.2}, {\"name\": \"pattypan\", \"shape\": \"box\", \"size_m\": [0.1, 0.1, 0.02], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"clay extruder\", \"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.05], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"wasabi root\"]}",
+   "sampled": [],
+   "new_tokens": 324
+  },
+  "multi_20261209_0040": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"shutter release\", \"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"fingerstall\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"spark lever\", \"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.02], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"spark lever\"]}",
+   "sampled": [],
+   "new_tokens": 259
+  },
+  "multi_20261209_0041": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"soy candle\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.1], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"amalgam carrier\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"clutch pencil\", \"shape\": \"box\", \"size_m\": [0.14, 0.008, 0.008], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"transilluminator\", \"shape\": \"box\", \"size_m\": [0.2, 0.15, 0.05], \"xy_m\": [0.35, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.06, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"soy candle\"]}",
+   "sampled": [],
+   "new_tokens": 322
+  },
+  "multi_20261209_0042": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"boron chamber\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pince-nez\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.015], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.04, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"boron chamber\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0043": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"keypad\", \"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cherry cordial\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.15], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"time-switch\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.03], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bicycle pump\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.05], \"xy_m\": [0.7, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.04, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"keypad\"]}",
+   "sampled": [],
+   "new_tokens": 318
+  },
+  "multi_20261209_0044": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"meat mallet\", \"shape\": \"box\", \"size_m\": [0.25, 0.06, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"prune\", \"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.015], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"meat mallet\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0045": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"tracker tag\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.002], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cream wafer\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"balloon cup\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.06], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"cream wafer\"]}",
+   "sampled": [],
+   "new_tokens": 260
+  },
+  "multi_20261209_0046": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"fish skin\", \"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.002], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"scrunchie\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"coin sinker\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.01], \"xy_m\": [0.6, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.04, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"coin sinker\"]}",
+   "sampled": [],
+   "new_tokens": 261
+  },
+  "multi_20261209_0047": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cigarillo\", \"shape\": \"box\", \"size_m\": [0.07, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"telescopic sight\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.04], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"cigarillo\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0048": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"socket adapter\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"key puller\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"resistance pyrometer\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.05], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"dental appliance\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.03], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"key puller\"]}",
+   "sampled": [],
+   "new_tokens": 326
+  },
+  "multi_20261209_0049": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"jigging spoon\", \"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.5}, {\"name\": \"water bottle\", \"shape\": \"box\", \"size_m\": [0.22, 0.065, 0.065], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"field-effect transistor\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"blackcurrant\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.6, -0.28], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"water bottle\"]}",
+   "sampled": [],
+   "new_tokens": 330
+  },
+  "multi_20261209_0050": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"graham condenser\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"finocchiona\", \"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.06], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"washi tape\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.6, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"finocchiona\"]}",
+   "sampled": [],
+   "new_tokens": 263
+  },
+  "multi_20261209_0051": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"goffer\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"golf-club head\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"golf-club head\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0052": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"combination wrench\", \"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.015], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"sbrinz\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"buffing wheel\", \"shape\": \"box\", \"size_m\": [0.12, 0.12, 0.02], \"xy_m\": [0.55, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bellcrank\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.02], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"combination wrench\"]}",
+   "sampled": [],
+   "new_tokens": 325
+  },
+  "multi_20261209_0053": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"space bar\", \"shape\": \"box\", \"size_m\": [0.11, 0.04, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"nasal dilator\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.015], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"nasal dilator\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0054": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"string mute\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"dental probe\", \"shape\": \"box\", \"size_m\": [0.15, 0.008, 0.008], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"stink bomb\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"dental probe\"]}",
+   "sampled": [],
+   "new_tokens": 259
+  },
+  "multi_20261209_0055": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"lobster pick\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"voice recorder\", \"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"eel slice\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"watermark tray\", \"shape\": \"box\", \"size_m\": [0.2, 0.15, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"watermark tray\"]}",
+   "sampled": [],
+   "new_tokens": 322
+  },
+  "multi_20261209_0056": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"psychrometer\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"oil cruet\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.12], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.6, 0.0]}, \"task_objects\": [\"oil cruet\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0057": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"record brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"crystal detector\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"manchego cube\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"wine charm\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.05, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"manchego cube\"]}",
+   "sampled": [],
+   "new_tokens": 326
+  },
+  "multi_20261209_0058": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"rice cake\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"digital audiotape\", \"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"conditioner bar\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.03], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"finger lime\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.7, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.04, \"height_m\": 0.05, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"rice cake\"]}",
+   "sampled": [],
+   "new_tokens": 321
+  },
+  "multi_20261209_0059": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"basting spoon\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.5}, {\"name\": \"junction barrier\", \"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"jampot\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.08], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"dice jail\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"dice jail\"]}",
+   "sampled": [],
+   "new_tokens": 324
+  },
+  "multi_20261209_0060": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"can\", \"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.11], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cookie press\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"thread file\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.78}, {\"name\": \"spike pick\", \"shape\": \"box\", \"size_m\": [0.1, 0.015, 0.015], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"cookie press\"]}",
+   "sampled": [],
+   "new_tokens": 325
+  },
+  "multi_20261209_0061": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"nesting doll\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.08], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"carpet brush\", \"shape\": \"box\", \"size_m\": [0.25, 0.06, 0.04], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.1, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"nesting doll\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0062": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"fidget spinner\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bolometer\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"thinning shear\", \"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.03], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"fidget spinner\"]}",
+   "sampled": [],
+   "new_tokens": 262
+  },
+  "multi_20261209_0063": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"asparagus\", \"shape\": \"box\", \"size_m\": [0.2, 0.02, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.7}, {\"name\": \"proportional divider\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"inspection mirror\", \"shape\": \"box\", \"size_m\": [0.1, 0.06, 0.01], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.2}, {\"name\": \"walkman\", \"shape\": \"box\", \"size_m\": [0.1, 0.07, 0.025], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.04, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"proportional divider\"]}",
+   "sampled": [],
+   "new_tokens": 320
+  },
+  "multi_20261209_0064": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bar spoon\", \"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"soup ladle\", \"shape\": \"box\", \"size_m\": [0.22, 0.06, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"soup ladle\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0065": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cabinet lock\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mini pumpkin\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.05], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.04, \"xy_m\": [0.6, 0.0]}, \"task_objects\": [\"mini pumpkin\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0066": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"ladle\", \"shape\": \"box\", \"size_m\": [0.25, 0.06, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, {\"name\": \"pocket mirror\", \"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.01], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"heel cup\", \"shape\": \"box\", \"size_m\": [0.12, 0.08, 0.05], \"xy_m\": [0.6, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.002, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"pocket mirror\"]}",
+   "sampled": [],
+   "new_tokens": 258
+  },
+  "multi_20261209_0067": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pool brush\", \"shape\": \"box\", \"size_m\": [0.25, 0.07, 0.05], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"knife\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"knife\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0068": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"dash-pot\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.06], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bung\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"measured pourer\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.15], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.12, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"dash-pot\"]}",
+   "sampled": [],
+   "new_tokens": 258
+  },
+  "multi_20261209_0069": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"sea trout\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.5}, {\"name\": \"cola bottle\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.22], \"xy_m\": [0.45, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}, \"task_objects\": [\"cola bottle\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0070": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"makeup spatula\", \"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.005], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.78}, {\"name\": \"sheep bell\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"implant analog\", \"shape\": \"box\", \"size_m\": [0.02, 0.01, 0.02], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"implant analog\"]}",
+   "sampled": [],
+   "new_tokens": 265
+  },
+  "multi_20261209_0071": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"sweet orange\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.07], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mini pepper\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.04], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"sweet orange\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0072": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"momo\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"screw wrench\", \"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.015], \"xy_m\": [0.4, -0.05], \"yaw_rad\": 0.0}, {\"name\": \"chop\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.7}, {\"name\": \"scribe\", \"shape\": \"box\", \"size_m\": [0.12, 0.008, 0.008], \"xy_m\": [0.55, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"momo\"]}",
+   "sampled": [],
+   "new_tokens": 319
+  },
+  "multi_20261209_0073": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"paint pen\", \"shape\": \"box\", \"size_m\": [0.14, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"wine pourer\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.04], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"paint pen\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0074": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"reducing adapter\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hook keeper\", \"shape\": \"box\", \"size_m\": [0.02, 0.01, 0.01], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"glitter pen\", \"shape\": \"box\", \"size_m\": [0.14, 0.01, 0.01], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"reducing adapter\"]}",
+   "sampled": [],
+   "new_tokens": 255
+  },
+  "multi_20261209_0075": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"beam compass\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"lab spatula\", \"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"beam compass\", \"lab spatula\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0076": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"spanakopita\", \"shape\": \"box\", \"size_m\": [0.1, 0.07, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hose clamp\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.01], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.55, 0.0]}, \"task_objects\": [\"spanakopita\", \"hose clamp\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0077": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"impression tray\", \"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"gummy vitamin\", \"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.015], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"impression tray\", \"gummy vitamin\"]}",
+   "sampled": [],
+   "new_tokens": 206
+  },
+  "multi_20261209_0078": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"spool knitter\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"string straightener\", \"shape\": \"box\", \"size_m\": [0.08, 0.03, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1}, \"task_objects\": [\"spool knitter\", \"string straightener\"]}",
+   "sampled": [],
+   "new_tokens": 189
+  },
+  "multi_20261209_0079": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pipette pump\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.06], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"roller bottle\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.12], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"pipette pump\", \"roller bottle\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0080": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"club weight\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stem-winder\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"club weight\", \"stem-winder\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0081": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"crab cake\", \"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"crab rangoon\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.04], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.06, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"crab cake\", \"crab rangoon\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0082": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"brush guard\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"upholstery brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"brush guard\", \"upholstery brush\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0083": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bit driver\", \"shape\": \"box\", \"size_m\": [0.1, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"shallot\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"bit driver\", \"shallot\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0084": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"medlar\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tube fitting\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.05}, \"task_objects\": [\"medlar\", \"tube fitting\"]}",
+   "sampled": [],
+   "new_tokens": 184
+  },
+  "multi_20261209_0085": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"space maintainer\", \"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"dental mirror\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"space maintainer\", \"dental mirror\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0086": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"chest ascender\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pearl onion\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"chest ascender\", \"pearl onion\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0087": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bicycle pump\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.05], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bath boat\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.04], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"bicycle pump\", \"bath boat\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0088": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"car\", \"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"oyster mushroom\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.06], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"car\", \"oyster mushroom\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0089": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"monocular\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"rod end\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.02], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.0]}, \"task_objects\": [\"monocular\", \"rod end\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0090": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"marker\", \"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mille-feuille\", \"shape\": \"box\", \"size_m\": [0.1, 0.08, 0.04], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"marker\", \"mille-feuille\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0091": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"steel scrubber\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"fudge\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"steel scrubber\", \"fudge\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0092": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"clip\", \"shape\": \"box\", \"size_m\": [0.03, 0.01, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"makeweight\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.002, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"clip\", \"makeweight\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0093": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"walking sinker\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"becket\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"walking sinker\", \"becket\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0094": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cup sleeve\", \"shape\": \"box\", \"size_m\": [0.055, 0.055, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"carpet brush\", \"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"cup sleeve\", \"carpet brush\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0095": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"ointment jar\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.06], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"rat-tail file\", \"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"ointment jar\", \"rat-tail file\"]}",
+   "sampled": [],
+   "new_tokens": 206
+  },
+  "multi_20261209_0096": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"hunter\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hemmer foot\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"hunter\", \"hemmer foot\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0097": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"forstner bit\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"motor pod\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"forstner bit\", \"motor pod\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0098": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"dried cherry\", \"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"wax spatula\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"dried cherry\", \"wax spatula\"]}",
+   "sampled": [],
+   "new_tokens": 206
+  },
+  "multi_20261209_0099": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"clock\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"feta cube\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"clock\", \"feta cube\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0100": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"micropipette\", \"shape\": \"box\", \"size_m\": [0.2, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mouse\", \"shape\": \"box\", \"size_m\": [0.1, 0.06, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"micropipette\", \"mouse\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0101": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"sbrinz\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"sweet pepper\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.48, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05}, \"task_objects\": [\"sbrinz\", \"sweet pepper\"]}",
+   "sampled": [],
+   "new_tokens": 186
+  },
+  "multi_20261209_0102": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pivot\", \"shape\": \"box\", \"size_m\": [0.04, 0.02, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hook keeper\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.01], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"pivot\", \"hook keeper\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0103": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"plastic pick\", \"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"jonathan\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"plastic pick\", \"jonathan\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0104": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"rope wrench\", \"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pfeffernuss\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.04, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"rope wrench\", \"pfeffernuss\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0105": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"trick lock\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"triac\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.005], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01}, \"task_objects\": [\"trick lock\", \"triac\"]}",
+   "sampled": [],
+   "new_tokens": 186
+  },
+  "multi_20261209_0106": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bit\", \"shape\": \"box\", \"size_m\": [0.01, 0.008, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"alcoholmeter\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.25], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"bit\", \"alcoholmeter\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0107": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"rondelle\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cable guide\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"rondelle\", \"cable guide\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0108": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cow figurine\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.06], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"drift punch\", \"shape\": \"box\", \"size_m\": [0.04, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"cow figurine\", \"drift punch\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0109": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"record adapter\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"raw vegetable\", \"shape\": \"box\", \"size_m\": [0.07, 0.04, 0.06], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"record adapter\", \"raw vegetable\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0110": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"scourer\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"drop-in anchor\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"scourer\", \"drop-in anchor\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0111": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bird bell\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.06], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pearl onion\", \"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.025], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"bird bell\", \"pearl onion\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0112": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"drafting pen\", \"shape\": \"box\", \"size_m\": [0.14, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"punctal dilator\", \"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"drafting pen\", \"punctal dilator\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0113": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"hdmi coupler\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"ice mallet\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"hdmi coupler\", \"ice mallet\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0114": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"measuring spoon\", \"shape\": \"box\", \"size_m\": [0.08, 0.03, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cereal square\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.005], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"measuring spoon\", \"cereal square\"]}",
+   "sampled": [],
+   "new_tokens": 206
+  },
+  "multi_20261209_0115": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wifi extender\", \"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pastry wheel\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.04], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"wifi extender\", \"pastry wheel\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0116": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"meter key\", \"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.005], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"fife\", \"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"meter key\", \"fife\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0117": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pork sausage\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"witch figurine\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.1], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"pork sausage\", \"witch figurine\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0118": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"light panel\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cup burr\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"light panel\", \"cup burr\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0119": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"inspection mirror\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"drip emitter\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1}, \"task_objects\": [\"inspection mirror\", \"drip emitter\"]}",
+   "sampled": [],
+   "new_tokens": 186
+  },
+  "multi_20261209_0120": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"endpin stop\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"lead pencil\", \"shape\": \"box\", \"size_m\": [0.18, 0.007, 0.007], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"endpin stop\", \"lead pencil\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0121": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"outlet tester\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mini iron\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"outlet tester\", \"mini iron\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0122": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"keyboard vacuum\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"elephant\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.05], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"keyboard vacuum\", \"elephant\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0123": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"detail scraper\", \"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"eyelid speculum\", \"shape\": \"box\", \"size_m\": [0.08, 0.03, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"detail scraper\", \"eyelid speculum\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0124": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pin punch\", \"shape\": \"box\", \"size_m\": [0.08, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"brass padlock\", \"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.025], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"pin punch\", \"brass padlock\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0125": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wrench\", \"shape\": \"box\", \"size_m\": [0.15, 0.035, 0.012], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"wifi adapter\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.01], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.0]}, \"task_objects\": [\"wrench\", \"wifi adapter\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0126": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"finder scope\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"label printer\", \"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.06], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"finder scope\", \"label printer\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0127": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"soppressata\", \"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mic flag\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"soppressata\", \"mic flag\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0128": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"welt brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.008], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"intervalometer\", \"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"welt brush\", \"intervalometer\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0129": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"switch puller\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tab lifter\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"switch puller\", \"tab lifter\"]}",
+   "sampled": [],
+   "new_tokens": 206
+  },
+  "multi_20261209_0130": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"rod\", \"shape\": \"box\", \"size_m\": [0.2, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bath thermometer\", \"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"rod\", \"bath thermometer\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0131": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wax pencil\", \"shape\": \"box\", \"size_m\": [0.08, 0.007, 0.007], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"colby cube\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.4, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.0]}, \"task_objects\": [\"wax pencil\", \"colby cube\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0132": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"spinel\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"opener\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"spinel\", \"opener\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0133": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"egg spoon\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pump adapter\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"egg spoon\", \"pump adapter\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0134": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"contactor\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bullseye fairlead\", \"shape\": \"box\", \"size_m\": [0.07, 0.04, 0.04], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"contactor\", \"bullseye fairlead\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0135": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"staking anvil\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"kabuki brush\", \"shape\": \"box\", \"size_m\": [0.04, 0.02, 0.08], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"staking anvil\", \"kabuki brush\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0136": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"catfish nugget\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"flowmeter\", \"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.04, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"catfish nugget\", \"flowmeter\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0137": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"robber\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"muffin liner\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.03], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"robber\", \"muffin liner\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0138": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"presenter\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"permanent magnet\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.015], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01}, \"task_objects\": [\"presenter\", \"permanent magnet\"]}",
+   "sampled": [],
+   "new_tokens": 185
+  },
+  "multi_20261209_0139": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"screwdriver bit\", \"shape\": \"box\", \"size_m\": [0.025, 0.008, 0.008], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tab lifter\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"screwdriver bit\", \"tab lifter\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0140": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"flat iron\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"red bean\", \"shape\": \"box\", \"size_m\": [0.01, 0.007, 0.007], \"xy_m\": [0.42, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"flat iron\", \"red bean\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0141": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"deep socket\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"straightedge\", \"shape\": \"box\", \"size_m\": [0.25, 0.02, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"deep socket\", \"straightedge\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0142": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cat's paw\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"overcast foot\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.04], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"cat's paw\", \"overcast foot\"]}",
+   "sampled": [],
+   "new_tokens": 208
+  },
+  "multi_20261209_0143": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"denture brush\", \"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"lane's prince albert\", \"shape\": \"box\", \"size_m\": [0.025, 0.02, 0.01], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"denture brush\", \"lane's prince albert\"]}",
+   "sampled": [],
+   "new_tokens": 213
+  },
+  "multi_20261209_0144": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"colored pencil\", \"shape\": \"box\", \"size_m\": [0.17, 0.007, 0.007], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"double-sided tape\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"colored pencil\", \"double-sided tape\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0145": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"kahk\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bullseye fairlead\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.04], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"kahk\", \"bullseye fairlead\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0146": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"oil token\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"spaghetti measure\", \"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02}, \"task_objects\": [\"oil token\", \"spaghetti measure\"]}",
+   "sampled": [],
+   "new_tokens": 187
+  },
+  "multi_20261209_0147": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"end link\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tab lifter\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.12, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"end link\", \"tab lifter\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0148": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"brow pencil\", \"shape\": \"box\", \"size_m\": [0.14, 0.008, 0.008], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"sopranino recorder\", \"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1}, \"task_objects\": [\"brow pencil\", \"sopranino recorder\"]}",
+   "sampled": [],
+   "new_tokens": 189
+  },
+  "multi_20261209_0149": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"grease pencil\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"dial indicator\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"grease pencil\", \"dial indicator\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0150": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"egg tart\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"lavalier\", \"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.01], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"egg tart\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0151": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"soupspoon\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.5}, {\"name\": \"round marker\", \"shape\": \"box\", \"size_m\": [0.08, 0.015, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"round marker\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0152": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pig ear\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"alcoholmeter\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.25], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 1.57}, {\"name\": \"tilapia fillet\", \"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.01], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"puck\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.5, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"puck\"]}",
+   "sampled": [],
+   "new_tokens": 321
+  },
+  "multi_20261209_0153": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"lock\", \"shape\": \"box\", \"size_m\": [0.05, 0.025, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"necklace\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"lock\"]}",
+   "sampled": [],
+   "new_tokens": 192
+  },
+  "multi_20261209_0154": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"brittle\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"periscope\", \"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"fairlead\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.06], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"periscope\"]}",
+   "sampled": [],
+   "new_tokens": 258
+  },
+  "multi_20261209_0155": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"mombin\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stopwatch\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.015], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"fude nib\", \"shape\": \"box\", \"size_m\": [0.02, 0.005, 0.02], \"xy_m\": [0.55, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cymbal washer\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.005], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.04, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"cymbal washer\"]}",
+   "sampled": [],
+   "new_tokens": 327
+  },
+  "multi_20261209_0156": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"grissino\", \"shape\": \"box\", \"size_m\": [0.2, 0.015, 0.015], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"shampoo bar\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"hair curler\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.04], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.5}, {\"name\": \"egg carrier\", \"shape\": \"box\", \"size_m\": [0.15, 0.1, 0.07], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1}, \"task_objects\": [\"hair curler\"]}",
+   "sampled": [],
+   "new_tokens": 310
+  },
+  "multi_20261209_0157": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"sparkler\", \"shape\": \"box\", \"size_m\": [0.1, 0.01, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"objective\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"cross level\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.02], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.5}, {\"name\": \"crow figurine\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.08], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"crow figurine\"]}",
+   "sampled": [],
+   "new_tokens": 318
+  },
+  "multi_20261209_0158": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cellular telephone\", \"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.008], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pie weight\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"saline bottle\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.15], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"cellular telephone\"]}",
+   "sampled": [],
+   "new_tokens": 258
+  },
+  "multi_20261209_0159": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"tuna cube\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"penlight\", \"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.5}, {\"name\": \"pentode\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.05], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"setting anvil\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.5, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.07, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"setting anvil\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0160": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cowbell\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bicycle pump\", \"shape\": \"box\", \"size_m\": [0.5, 0.05, 0.05], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"heel cup\", \"shape\": \"box\", \"size_m\": [0.12, 0.08, 0.05], \"xy_m\": [0.6, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"cowbell\"]}",
+   "sampled": [],
+   "new_tokens": 257
+  },
+  "multi_20261209_0161": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"spring balance\", \"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"acrylic rod\", \"shape\": \"box\", \"size_m\": [0.2, 0.01, 0.01], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"blowgun\", \"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.03], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"spring balance\"]}",
+   "sampled": [],
+   "new_tokens": 256
+  },
+  "multi_20261209_0162": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pickle\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cylinder\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.06], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"sash brush\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.02], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"cylinder\"]}",
+   "sampled": [],
+   "new_tokens": 257
+  },
+  "multi_20261209_0163": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"slate pencil\", \"shape\": \"box\", \"size_m\": [0.08, 0.006, 0.006], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"plug\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.04], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"humidity sensor\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.02], \"xy_m\": [0.6, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.08, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"slate pencil\"]}",
+   "sampled": [],
+   "new_tokens": 259
+  },
+  "multi_20261209_0164": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"gourd\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.08], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"clamp stud\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.04], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"boron chamber\", \"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.1], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"gourd\"]}",
+   "sampled": [],
+   "new_tokens": 256
+  },
+  "multi_20261209_0165": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"scorzonera\", \"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cowbell\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.06], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"scorzonera\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0166": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"gauge\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"test jar\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.12], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"gauge\"]}",
+   "sampled": [],
+   "new_tokens": 191
+  },
+  "multi_20261209_0167": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"shiv\", \"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, {\"name\": \"lens\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.005], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"shiv\"]}",
+   "sampled": [],
+   "new_tokens": 192
+  },
+  "multi_20261209_0168": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"clamping pad\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"rail clamp\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.04], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"magnetometer\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.02], \"xy_m\": [0.55, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tee\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"tee\"]}",
+   "sampled": [],
+   "new_tokens": 319
+  },
+  "multi_20261209_0169": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"support rod\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"gag\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"coquille\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.02], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"support rod\"]}",
+   "sampled": [],
+   "new_tokens": 257
+  },
+  "multi_20261209_0170": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bumper\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"millet holder\", \"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"flintlock\", \"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.06], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.2}, {\"name\": \"torque adapter\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.04], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"bumper\"]}",
+   "sampled": [],
+   "new_tokens": 320
+  },
+  "multi_20261209_0171": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pea\", \"shape\": \"box\", \"size_m\": [0.007, 0.007, 0.007], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"drove\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"drove\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0172": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"plug\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"jar spatula\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}, {\"name\": \"prophy angle\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.03], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"raw vegetable\", \"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.08], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.2}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"plug\"]}",
+   "sampled": [],
+   "new_tokens": 321
+  },
+  "multi_20261209_0173": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"divinity\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"gauge\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.01], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"divinity\"]}",
+   "sampled": [],
+   "new_tokens": 192
+  },
+  "multi_20261209_0174": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"feather\", \"shape\": \"box\", \"size_m\": [0.1, 0.02, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"screw extractor\", \"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"toast tongs\", \"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.01], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"feather\"]}",
+   "sampled": [],
+   "new_tokens": 254
+  },
+  "multi_20261209_0175": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"nakiri\", \"shape\": \"box\", \"size_m\": [0.18, 0.04, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.78}, {\"name\": \"corsage\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.04], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"nakiri\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0176": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"led\", \"shape\": \"box\", \"size_m\": [0.02, 0.01, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"shoe\", \"shape\": \"box\", \"size_m\": [0.25, 0.07, 0.1], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.2}, {\"name\": \"seashell\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.5}, {\"name\": \"tubular rivet\", \"shape\": \"box\", \"size_m\": [0.03, 0.01, 0.01], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.2, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"shoe\"]}",
+   "sampled": [],
+   "new_tokens": 319
+  },
+  "multi_20261209_0177": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"witch figurine\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.12], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"earphone\", \"shape\": \"box\", \"size_m\": [0.06, 0.03, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"witch figurine\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0178": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"galangal\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"fusee drive\", \"shape\": \"box\", \"size_m\": [0.06, 0.03, 0.03], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"burger\", \"shape\": \"box\", \"size_m\": [0.1, 0.1, 0.06], \"xy_m\": [0.55, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"allen key\", \"shape\": \"box\", \"size_m\": [0.1, 0.005, 0.005], \"xy_m\": [0.35, 0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"allen key\"]}",
+   "sampled": [],
+   "new_tokens": 322
+  },
+  "multi_20261209_0179": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bead\", \"shape\": \"box\", \"size_m\": [0.008, 0.008, 0.008], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"toffee bar\", \"shape\": \"box\", \"size_m\": [0.1, 0.03, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"toffee bar\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0180": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"hand broom\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hot pepper\", \"shape\": \"box\", \"size_m\": [0.08, 0.03, 0.03], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"hand broom\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0181": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"party whistle\", \"shape\": \"box\", \"size_m\": [0.1, 0.02, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"meter key\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"pom-pom\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"monitor hood\", \"shape\": \"box\", \"size_m\": [0.25, 0.2, 0.05], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"meter key\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0182": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"nopale\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hand seamer\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"penlight\", \"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"penlight\"]}",
+   "sampled": [],
+   "new_tokens": 262
+  },
+  "multi_20261209_0183": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"launch monitor\", \"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.1], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stickpin\", \"shape\": \"box\", \"size_m\": [0.04, 0.005, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"clove\", \"shape\": \"box\", \"size_m\": [0.015, 0.01, 0.015], \"xy_m\": [0.6, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"launch monitor\"]}",
+   "sampled": [],
+   "new_tokens": 261
+  },
+  "multi_20261209_0184": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"ear curette\", \"shape\": \"box\", \"size_m\": [0.12, 0.005, 0.005], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"puck\", \"shape\": \"box\", \"size_m\": [0.075, 0.075, 0.025], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.1}, \"task_objects\": [\"puck\"]}",
+   "sampled": [],
+   "new_tokens": 186
+  },
+  "multi_20261209_0185": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"gemstone\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mic flag\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.05], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.1}, \"task_objects\": [\"mic flag\"]}",
+   "sampled": [],
+   "new_tokens": 178
+  },
+  "multi_20261209_0186": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"mosfet\", \"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"eggshell\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"eggshell\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0187": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"chamfer mill\", \"shape\": \"box\", \"size_m\": [0.06, 0.03, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tee\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"glucose meter\", \"shape\": \"box\", \"size_m\": [0.1, 0.05, 0.015], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"glucose meter\"]}",
+   "sampled": [],
+   "new_tokens": 257
+  },
+  "multi_20261209_0188": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"combination spanner\", \"shape\": \"box\", \"size_m\": [0.2, 0.025, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.5}, {\"name\": \"orange rind\", \"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.03], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"orange rind\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0189": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"medlar\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"penholder\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.1], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"wig brush\", \"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.03], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"medlar\"]}",
+   "sampled": [],
+   "new_tokens": 256
+  },
+  "multi_20261209_0190": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"funnel adapter\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pincushion\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.04], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}, \"task_objects\": [\"pincushion\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0191": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wensleydale\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"handled ascender\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"wand\", \"shape\": \"box\", \"size_m\": [0.25, 0.01, 0.01], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"handled ascender\"]}",
+   "sampled": [],
+   "new_tokens": 263
+  },
+  "multi_20261209_0192": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wattmeter\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stump\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"brush washer\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.01], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"clipper guard\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.02], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.05}, \"task_objects\": [\"stump\"]}",
+   "sampled": [],
+   "new_tokens": 307
+  },
+  "multi_20261209_0193": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"depth rule\", \"shape\": \"box\", \"size_m\": [0.3, 0.02, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"necklace\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.01], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"depth rule\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0194": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"eyedropper\", \"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"rugelach\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"slide rule\", \"shape\": \"box\", \"size_m\": [0.3, 0.03, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.78}, {\"name\": \"loquat\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"eyedropper\"]}",
+   "sampled": [],
+   "new_tokens": 328
+  },
+  "multi_20261209_0195": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"mung bean\", \"shape\": \"box\", \"size_m\": [0.007, 0.005, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"petal\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.001], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.4}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"mung bean\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0196": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"tobacco pipe\", \"shape\": \"box\", \"size_m\": [0.12, 0.025, 0.025], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"torque wrench\", \"shape\": \"box\", \"size_m\": [0.25, 0.03, 0.02], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.07, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"tobacco pipe\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0197": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"knob\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"gift ornament\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.06], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}, \"task_objects\": [\"gift ornament\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0198": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"stapler\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"scrunchie\", \"shape\": \"box\", \"size_m\": [0.1, 0.1, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"stapler\"]}",
+   "sampled": [],
+   "new_tokens": 193
+  },
+  "multi_20261209_0199": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"legume\", \"shape\": \"box\", \"size_m\": [0.01, 0.007, 0.007], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"snap shackle\", \"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"snap shackle\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0200": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"earflap\", \"shape\": \"box\", \"size_m\": [0.1, 0.07, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"trapdoor\", \"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"dichroic mirror\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.01], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01}, \"task_objects\": [\"trapdoor\"]}",
+   "sampled": [],
+   "new_tokens": 245
+  },
+  "multi_20261209_0201": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"launch monitor\", \"shape\": \"box\", \"size_m\": [0.25, 0.15, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"addition funnel\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.12], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"fan\", \"shape\": \"box\", \"size_m\": [0.2, 0.15, 0.04], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.07, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"addition funnel\"]}",
+   "sampled": [],
+   "new_tokens": 255
+  },
+  "multi_20261209_0202": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"egg tart\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"laryngeal mirror\", \"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.005], \"xy_m\": [0.5, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"egg tart\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0203": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cigar\", \"shape\": \"box\", \"size_m\": [0.1, 0.015, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tick remover\", \"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.02], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"tick remover\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0204": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bumper\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hose adapter\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.03], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"building brick\", \"shape\": \"box\", \"size_m\": [0.032, 0.016, 0.011], \"xy_m\": [0.55, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bone screw\", \"shape\": \"box\", \"size_m\": [0.02, 0.005, 0.005], \"xy_m\": [0.65, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"bumper\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0205": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"flow restrictor\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"visor\", \"shape\": \"box\", \"size_m\": [0.15, 0.07, 0.01], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"keytop\", \"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.005], \"xy_m\": [0.6, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"memory device\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.005], \"xy_m\": [0.7, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.15]}, \"task_objects\": [\"flow restrictor\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0206": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"combination lock\", \"shape\": \"box\", \"size_m\": [0.06, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"clasp\", \"shape\": \"box\", \"size_m\": [0.04, 0.02, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"timer\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.03], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.07, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"clasp\"]}",
+   "sampled": [],
+   "new_tokens": 255
+  },
+  "multi_20261209_0207": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"chickpea\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"strickle\", \"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}, {\"name\": \"bypass condenser\", \"shape\": \"box\", \"size_m\": [0.2, 0.06, 0.06], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"lego\", \"shape\": \"box\", \"size_m\": [0.032, 0.016, 0.011], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.15]}, \"task_objects\": [\"lego\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0208": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"earplug\", \"shape\": \"box\", \"size_m\": [0.02, 0.01, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"linking cube\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.45, -0.15], \"yaw_rad\": 0.0}, {\"name\": \"straightedge\", \"shape\": \"box\", \"size_m\": [0.3, 0.03, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.002, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"earplug\"]}",
+   "sampled": [],
+   "new_tokens": 261
+  },
+  "multi_20261209_0209": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pea\", \"shape\": \"box\", \"size_m\": [0.007, 0.007, 0.007], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tracing wheel\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"tracing wheel\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0210": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"shower arm\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"backscratcher\", \"shape\": \"box\", \"size_m\": [0.28, 0.05, 0.01], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"backscratcher\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0211": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"seam guide\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.005], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"zimtstern\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"horn\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.05], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.2}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"zimtstern\"]}",
+   "sampled": [],
+   "new_tokens": 262
+  },
+  "multi_20261209_0212": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"fuel filter\", \"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.07], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"twig\", \"shape\": \"box\", \"size_m\": [0.15, 0.005, 0.005], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.01, \"xy_m\": [0.6, 0.0]}, \"task_objects\": [\"twig\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0213": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"submarine sandwich\", \"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"streusel\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.04], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"streusel\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0214": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"training clicker\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tee\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.06], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"tee\"]}",
+   "sampled": [],
+   "new_tokens": 194
+  },
+  "multi_20261209_0215": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"moisture meter\", \"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"diamond\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"stink bomb\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.55, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"marinade injector\", \"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.04], \"xy_m\": [0.65, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"stink bomb\"]}",
+   "sampled": [],
+   "new_tokens": 323
+  },
+  "multi_20261209_0216": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"nursing bottle\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.18], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"fossil\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.02], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.2}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"fossil\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0217": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"door\", \"shape\": \"box\", \"size_m\": [0.3, 0.2, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"sheave\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"rope clamp\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.02], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"centigrade thermometer\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.65, -0.1], \"yaw_rad\": 1.57}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.5, 0.1]}, \"task_objects\": [\"centigrade thermometer\"]}",
+   "sampled": [],
+   "new_tokens": 321
+  },
+  "multi_20261209_0218": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"throttle\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.06], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"egg stand\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"tee\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.05], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.002, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"tee\"]}",
+   "sampled": [],
+   "new_tokens": 257
+  },
+  "multi_20261209_0219": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"dart\", \"shape\": \"box\", \"size_m\": [0.1, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.78}, {\"name\": \"triode\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.04], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"triode\"]}",
+   "sampled": [],
+   "new_tokens": 192
+  },
+  "multi_20261209_0220": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"copying pencil\", \"shape\": \"box\", \"size_m\": [0.15, 0.008, 0.008], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cufflink\", \"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.008], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.04, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"cufflink\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0221": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"calf's brain\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"laser pointer\", \"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"calf's brain\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0222": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"brow pencil\", \"shape\": \"box\", \"size_m\": [0.14, 0.008, 0.008], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"wedge\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"fiber chuck\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.04], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"wedge\"]}",
+   "sampled": [],
+   "new_tokens": 259
+  },
+  "multi_20261209_0223": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"chicken cordon bleu\", \"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"car key\", \"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.005], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.2}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"chicken cordon bleu\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0224": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bamboo pen\", \"shape\": \"box\", \"size_m\": [0.14, 0.008, 0.008], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"gingerbread man\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}, {\"name\": \"shampoo brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.02], \"xy_m\": [0.55, -0.25], \"yaw_rad\": 0.0}, {\"name\": \"stage insert\", \"shape\": \"box\", \"size_m\": [0.2, 0.15, 0.01], \"xy_m\": [0.65, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.5, 0.15]}, \"task_objects\": [\"gingerbread man\"]}",
+   "sampled": [],
+   "new_tokens": 327
+  },
+  "multi_20261209_0225": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"dumbbell\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"blind brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.02], \"xy_m\": [0.42, -0.25], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"dumbbell\", \"blind brush\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0226": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pom-pom\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"fudge bar\", \"shape\": \"box\", \"size_m\": [0.1, 0.03, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"pom-pom\", \"fudge bar\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0227": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pocketknife\", \"shape\": \"box\", \"size_m\": [0.09, 0.025, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pop-up timer\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.04], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"pocketknife\", \"pop-up timer\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0228": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"arrow\", \"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.78}, {\"name\": \"flashlight bezel\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"arrow\", \"flashlight bezel\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0229": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"flosser tip\", \"shape\": \"box\", \"size_m\": [0.02, 0.01, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"rhubarb\", \"shape\": \"box\", \"size_m\": [0.2, 0.04, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"flosser tip\", \"rhubarb\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0230": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"chain\", \"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"barley-sugar\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"chain\", \"barley-sugar\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0231": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"earphone\", \"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stud terminal\", \"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.02], \"xy_m\": [0.45, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"earphone\", \"stud terminal\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0232": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"baguet\", \"shape\": \"box\", \"size_m\": [0.25, 0.06, 0.06], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"chocolate bar\", \"shape\": \"box\", \"size_m\": [0.16, 0.07, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"baguet\", \"chocolate bar\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0233": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"shaver\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"crankpin\", \"shape\": \"box\", \"size_m\": [0.04, 0.02, 0.02], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"shaver\", \"crankpin\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0234": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"hair curler\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cable puller\", \"shape\": \"box\", \"size_m\": [0.18, 0.05, 0.05], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"hair curler\", \"cable puller\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0235": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cover\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"clincher\", \"shape\": \"box\", \"size_m\": [0.04, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.005, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"cover\", \"clincher\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0236": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"x-ray sensor\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"golf club\", \"shape\": \"box\", \"size_m\": [0.3, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.15, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"x-ray sensor\", \"golf club\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0237": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"shackle key\", \"shape\": \"box\", \"size_m\": [0.06, 0.02, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"gasket\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.005], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"shackle key\", \"gasket\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0238": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"ice mallet\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"notepad\", \"shape\": \"box\", \"size_m\": [0.15, 0.1, 0.01], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"ice mallet\", \"notepad\"]}",
+   "sampled": [],
+   "new_tokens": 195
+  },
+  "multi_20261209_0239": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"horn\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"headphone splitter\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.01], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"horn\", \"headphone splitter\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0240": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"squash\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.07], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"spring clamp\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.02], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"squash\", \"spring clamp\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0241": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bead\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"monkey-wrench\", \"shape\": \"box\", \"size_m\": [0.18, 0.05, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"bead\", \"monkey-wrench\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0242": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"coffee bean\", \"shape\": \"box\", \"size_m\": [0.01, 0.007, 0.005], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"loquat\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"coffee bean\", \"loquat\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0243": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"apricot bar\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"oboe\", \"shape\": \"box\", \"size_m\": [0.6, 0.03, 0.03], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"apricot bar\", \"oboe\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0244": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wire loop\", \"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"teacup\", \"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.09], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"wire loop\", \"teacup\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0245": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bobbin\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pea\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.45, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.04, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"bobbin\", \"pea\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0246": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"security screw\", \"shape\": \"box\", \"size_m\": [0.01, 0.005, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"gag\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"security screw\", \"gag\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0247": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"infrared filter\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.003], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"lens\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"infrared filter\", \"lens\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0248": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"end link\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pedometer\", \"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.02], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"end link\", \"pedometer\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0249": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"rod bell\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"firecracker\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1}, \"task_objects\": [\"rod bell\", \"firecracker\"]}",
+   "sampled": [],
+   "new_tokens": 183
+  },
+  "multi_20261209_0250": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"telegraph key\", \"shape\": \"box\", \"size_m\": [0.1, 0.06, 0.08], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"candy cane\", \"shape\": \"box\", \"size_m\": [0.12, 0.02, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"telegraph key\", \"candy cane\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0251": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"magnet\", \"shape\": \"box\", \"size_m\": [0.03, 0.02, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cowbell\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.06], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"magnet\", \"cowbell\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0252": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"grass sickle\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.5}, {\"name\": \"soupspoon\", \"shape\": \"box\", \"size_m\": [0.15, 0.03, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.07, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"grass sickle\", \"soupspoon\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0253": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"tabasco pepper\", \"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"lanyard\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"tabasco pepper\", \"lanyard\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0254": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"dryer nozzle\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"zipper\", \"shape\": \"box\", \"size_m\": [0.06, 0.01, 0.01], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"dryer nozzle\", \"zipper\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0255": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"blueberry\", \"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pencil stub\", \"shape\": \"box\", \"size_m\": [0.04, 0.008, 0.008], \"xy_m\": [0.45, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.002, \"xy_m\": [0.55, 0.0]}, \"task_objects\": [\"blueberry\", \"pencil stub\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0256": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"stapler\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"glitter pot\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.08], \"xy_m\": [0.5, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"stapler\", \"glitter pot\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0257": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wedge\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.02], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"moose\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.05], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.005, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"wedge\", \"moose\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0258": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bead\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"brass brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.07, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"bead\", \"brass brush\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0259": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pastry wheel\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pea\", \"shape\": \"box\", \"size_m\": [0.007, 0.007, 0.007], \"xy_m\": [0.45, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.0]}, \"task_objects\": [\"pastry wheel\", \"pea\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0260": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pilgrim figurine\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.08], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"pocketknife\", \"shape\": \"box\", \"size_m\": [0.09, 0.025, 0.015], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"pilgrim figurine\", \"pocketknife\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0261": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"bullet\", \"shape\": \"box\", \"size_m\": [0.022, 0.009, 0.009], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"letter lock\", \"shape\": \"box\", \"size_m\": [0.04, 0.03, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"bullet\", \"letter lock\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0262": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cigarette butt\", \"shape\": \"box\", \"size_m\": [0.025, 0.008, 0.008], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"bypass condenser\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.04], \"xy_m\": [0.45, -0.15], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"cigarette butt\", \"bypass condenser\"]}",
+   "sampled": [],
+   "new_tokens": 205
+  },
+  "multi_20261209_0263": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"tea strainer\", \"shape\": \"box\", \"size_m\": [0.08, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"oyster mushroom\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"tea strainer\", \"oyster mushroom\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0264": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"stamp\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stickpin\", \"shape\": \"box\", \"size_m\": [0.01, 0.01, 0.06], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"stamp\", \"stickpin\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0265": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"shear holster\", \"shape\": \"box\", \"size_m\": [0.18, 0.05, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stapler\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.05], \"xy_m\": [0.45, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"shear holster\", \"stapler\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0266": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"brow wax\", \"shape\": \"box\", \"size_m\": [0.07, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"frother\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.2], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"brow wax\", \"frother\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0267": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pulley\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tunnel portal\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.01], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"pulley\", \"tunnel portal\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0268": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"knish\", \"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"landmine\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.04], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"knish\", \"landmine\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0269": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"flash\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"track spike\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"flash\", \"track spike\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0270": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"crossbar\", \"shape\": \"box\", \"size_m\": [0.2, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"altimeter\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.01], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"crossbar\", \"altimeter\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0271": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"can cooler\", \"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.09], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"baguet\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 1.57}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"can cooler\", \"baguet\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0272": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"shamrock charm\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.005], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"telephoto lens\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"shamrock charm\", \"telephoto lens\"]}",
+   "sampled": [],
+   "new_tokens": 206
+  },
+  "multi_20261209_0273": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"curing lamp\", \"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"biscuit\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.015], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"curing lamp\", \"biscuit\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0274": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"tassel\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.03], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"flat iron\", \"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"tassel\", \"flat iron\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0275": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"stopwatch\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"stopper\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.04], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.07, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"stopwatch\", \"stopper\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0276": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"sushi press\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"nail\", \"shape\": \"box\", \"size_m\": [0.05, 0.005, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"sushi press\", \"nail\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0277": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"serving tongs\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.01], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cover\", \"shape\": \"box\", \"size_m\": [0.15, 0.15, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.1, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"serving tongs\", \"cover\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0278": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"chip scanner\", \"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cincture\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"chip scanner\", \"cincture\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0279": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"dildo\", \"shape\": \"box\", \"size_m\": [0.15, 0.035, 0.035], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"eye patch\", \"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.005], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"dildo\", \"eye patch\"]}",
+   "sampled": [],
+   "new_tokens": 203
+  },
+  "multi_20261209_0280": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"penholder\", \"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.1], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"score marker\", \"shape\": \"box\", \"size_m\": [0.12, 0.015, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"penholder\", \"score marker\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0281": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"dumbbell\", \"shape\": \"box\", \"size_m\": [0.2, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hair trigger\", \"shape\": \"box\", \"size_m\": [0.04, 0.02, 0.02], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.02, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"dumbbell\", \"hair trigger\"]}",
+   "sampled": [],
+   "new_tokens": 196
+  },
+  "multi_20261209_0282": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"gemstone\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"oval brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.015], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"gemstone\", \"oval brush\"]}",
+   "sampled": [],
+   "new_tokens": 201
+  },
+  "multi_20261209_0283": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"hardbake\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"backscratcher\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.15, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"hardbake\", \"backscratcher\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0284": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"key switch\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"curling iron\", \"shape\": \"box\", \"size_m\": [0.25, 0.04, 0.05], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.78}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01}, \"task_objects\": [\"key switch\", \"curling iron\"]}",
+   "sampled": [],
+   "new_tokens": 187
+  },
+  "multi_20261209_0285": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"diamond\", \"shape\": \"box\", \"size_m\": [0.02, 0.02, 0.015], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"mooncake\", \"shape\": \"box\", \"size_m\": [0.08, 0.08, 0.03], \"xy_m\": [0.5, -0.25], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"diamond\", \"mooncake\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0286": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"stiletto\", \"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.01], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"cotija\", \"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"stiletto\", \"cotija\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0287": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"meat tenderizer\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"necklace\", \"shape\": \"box\", \"size_m\": [0.15, 0.01, 0.01], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"meat tenderizer\", \"necklace\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0288": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"noisemaker\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"sample cup\", \"shape\": \"box\", \"size_m\": [0.06, 0.06, 0.08], \"xy_m\": [0.48, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"noisemaker\", \"sample cup\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0289": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"tee\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"voice recorder\", \"shape\": \"box\", \"size_m\": [0.1, 0.06, 0.025], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"tee\", \"voice recorder\"]}",
+   "sampled": [],
+   "new_tokens": 197
+  },
+  "multi_20261209_0290": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"weighing bottle\", \"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.08], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"tart\", \"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"weighing bottle\", \"tart\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0291": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"berry\", \"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.015], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"handled ascender\", \"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.05], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"berry\", \"handled ascender\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0292": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"crepe brush\", \"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.03], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"visor\", \"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.02], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.2}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"crepe brush\", \"visor\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0293": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"cornhusk\", \"shape\": \"box\", \"size_m\": [0.12, 0.04, 0.04], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"night guard\", \"shape\": \"box\", \"size_m\": [0.05, 0.03, 0.15], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"cornhusk\", \"night guard\"]}",
+   "sampled": [],
+   "new_tokens": 202
+  },
+  "multi_20261209_0294": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"wine preserver\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"soupspoon\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.01], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"wine preserver\", \"soupspoon\"]}",
+   "sampled": [],
+   "new_tokens": 204
+  },
+  "multi_20261209_0295": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"meatloaf\", \"shape\": \"box\", \"size_m\": [0.12, 0.06, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"balloon whisk\", \"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.05], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.01, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"meatloaf\", \"balloon whisk\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  },
+  "multi_20261209_0296": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"monitor stand\", \"shape\": \"box\", \"size_m\": [0.12, 0.05, 0.04], \"xy_m\": [0.35, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"window\", \"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.01], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.15, \"height_m\": 0.2}, \"task_objects\": [\"monitor stand\", \"window\"]}",
+   "sampled": [],
+   "new_tokens": 182
+  },
+  "multi_20261209_0297": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"pod\", \"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"trowel\", \"shape\": \"box\", \"size_m\": [0.25, 0.07, 0.02], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.08, \"xy_m\": [0.6, 0.1]}, \"task_objects\": [\"pod\", \"trowel\"]}",
+   "sampled": [],
+   "new_tokens": 198
+  },
+  "multi_20261209_0298": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"spice cup\", \"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.06], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"hotdog\", \"shape\": \"box\", \"size_m\": [0.12, 0.03, 0.03], \"xy_m\": [0.45, -0.1], \"yaw_rad\": 0.5}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.08, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"spice cup\", \"hotdog\"]}",
+   "sampled": [],
+   "new_tokens": 200
+  },
+  "multi_20261209_0299": {
+   "greedy": "{\"version\": 1, \"objects\": [{\"name\": \"power bank\", \"shape\": \"box\", \"size_m\": [0.14, 0.07, 0.02], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"omelet\", \"shape\": \"box\", \"size_m\": [0.1, 0.07, 0.015], \"xy_m\": [0.4, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.05, \"xy_m\": [0.55, 0.1]}, \"task_objects\": [\"power bank\", \"omelet\"]}",
+   "sampled": [],
+   "new_tokens": 199
+  }
+ }
+}

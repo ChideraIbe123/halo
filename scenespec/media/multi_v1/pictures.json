@@ -1,0 +1,66 @@
+{
+ "note": "Scenes written by the tuned v1 adapter that pass checker v1 stages 1 to 3. Cosmetic pictures: a real shape is drawn where the mesh table has one; the physics and every check use the boxes.",
+ "answers": "scenespec/results/modal/m_m1_tuned.json",
+ "pictures": [
+  {
+   "picture": "scene_1.jpg",
+   "id": "multi_20261209_0090",
+   "kind": "two",
+   "bucket": "training_names",
+   "task": "take the marker and the mille-feuille and transfer them in the plastic crate",
+   "real_shapes": [
+    "marker"
+   ],
+   "stage4": true,
+   "clip": "clip_two_objects.mp4"
+  },
+  {
+   "picture": "scene_2.jpg",
+   "id": "multi_20261209_0060",
+   "kind": "clutter",
+   "bucket": "training_names",
+   "task": "The table holds a can, a cookie press, a thread file and a spike pick. Position the cookie press inside the bowl.",
+   "real_shapes": [
+    "can"
+   ],
+   "stage4": false
+  },
+  {
+   "picture": "scene_3.jpg",
+   "id": "multi_20261209_0151",
+   "kind": "clutter",
+   "bucket": "held_out_name",
+   "task": "There are a soupspoon and a round marker on the table. Set the round marker inside the cup.",
+   "real_shapes": [],
+   "stage4": true
+  },
+  {
+   "picture": "scene_4.jpg",
+   "id": "multi_20261209_0226",
+   "kind": "two",
+   "bucket": "held_out_name",
+   "task": "keep the pom-pom and the fudge bar onto the tray",
+   "real_shapes": [],
+   "stage4": true
+  },
+  {
+   "picture": "scene_5.jpg",
+   "id": "multi_20261209_0240",
+   "kind": "two",
+   "bucket": "held_out_name",
+   "task": "lift the squash and the spring clamp, then set them inside the bucket",
+   "real_shapes": [],
+   "stage4": true
+  },
+  {
+   "picture": "scene_6.jpg",
+   "id": "multi_20261209_0013",
+   "kind": "clutter",
+   "bucket": "training_names",
+   "task": "The table holds a suction mount, a lollipop and a rat-tail file. Get the suction mount and transfer it onto the board.",
+   "real_shapes": [],
+   "stage4": false
+  }
+ ],
+ "clip": "clip_two_objects.mp4"
+}

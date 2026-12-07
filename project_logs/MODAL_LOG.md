@@ -504,3 +504,10 @@ Block of 2026-12-06 late (cap 55 dollars; balance before about 97.89 by the bill
 
 Billing summary at the end of the block: 173.76 dollars of ephemeral apps: 41.65 dollars against the cap of 55. Balance about 56.24.
 2026-12-07: demo redeployed with a cap of 25 live requests a day (CPU only, no GPU start).
+
+Block of 2026-12-07 (cap 26 dollars; at least 30 must stay; balance before about 56.24):
+
+| Job | App, GPU | What | Estimate, dollars | Seconds | Result |
+|---|---|---|---|---|---|
+| `m_m1` | `gpu-job`, H200 | v1 training (5,071.9 s, 26,679 rows), then 300 test items answered by the tuned adapter (697 s), base plain (573 s), base few-shot (517 s), then the eval command on dev with the new adapter (859 s) | 9.2 (training took 5,072 s against 4,600 estimated; the answers ran slower than estimated) | 7,821.1 | about 10.84 at 4.99 dollars an hour; tuned 168, base few-shot 6 of 300 |
+| policy test jobs | `cpu-job`, and `gpu-job` H100 (`p_y`, 3,067.8 s) | see the policy notes in NOTES.md | 5.2 | | about 4.7 |

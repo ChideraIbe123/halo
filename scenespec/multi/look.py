@@ -6,7 +6,6 @@ collision shape), each object gets its own colour, and the caption is the task s
 import argparse
 import json
 import os
-import subprocess
 from pathlib import Path
 
 import mujoco
@@ -85,12 +84,14 @@ class Scene:
 
 
 def write_clip(frames, file):
-    encoder = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{look.WIDTH}x{look.HEIGHT}", "-r", str(CLIP_FPS), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                                "-preset", "veryfast", "-crf", "28", "-movflags", "+faststart", str(file)], stdin=subprocess.PIPE)
+    """An MP4 of the frames, written with OpenCV (no ffmpeg needed)."""
+    import cv2      # noqa: PLC0415 - only the clip needs it
+
+    writer = cv2.VideoWriter(str(file), cv2.VideoWriter_fourcc(*"mp4v"), CLIP_FPS, (look.WIDTH, look.HEIGHT))
     for frame in frames:
-        encoder.stdin.write(frame.tobytes())
-    encoder.stdin.close()
-    return encoder.wait() == 0
+        writer.write(cv2.cvtColor(np.asarray(frame)[..., :3], cv2.COLOR_RGB2BGR))
+    writer.release()
+    return Path(file).exists() and Path(file).stat().st_size > 0
 
 
 def main():

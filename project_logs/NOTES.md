@@ -1458,3 +1458,68 @@ sentences (v11: dev 19, dev2 6, test 32).
 | v12 seed 0 / seed 1, official method | 213 / 220 | 166 / 165 | |
 
 Rule not met (set A, by 1 on the mean). v13 is closed by the participant (2026-12-07).
+
+## 2026-12-07. Multi-object extension, spec v1 (rule met; the entry is not touched)
+
+Code `scenespec/multi/`. Training rows built with no model: 6,000 (3,000 clutter, 3,000 two object; 4,012 rows with
+2 objects, 968 with 3, 1,020 with 4; 2,887 names), all pass checker v1 stages 1 to 3; on a sample of 300, stage 4
+passes 228 (clutter 128 of 147, two object 100 of 153). Training set 26,679 rows (20,679 official v12 rows), seed 0,
+5,071.9 s on one H200. Test set v1: 300 items, seed 20261209, 75 per cell.
+
+| Passed of the items (stages 1 to 3) | All 300 | Clutter 150 | Two object 150 | Training names 150 | Held-out name 150 | Stage 4 passes |
+|---|---|---|---|---|---|---|
+| Base Gemma, plain v1 prompt | 1 | 1 | 0 | 0 | 1 | 1 |
+| Base Gemma, few-shot v1 prompt | 6 | 2 | 4 | 1 | 5 | 6 |
+| Tuned adapter, plain v1 prompt | 168 | 79 | 89 | 115 | 53 | 134 |
+| gpt-6.2-sol, few-shot v1 prompt | 122 | 57 | 65 | 65 | 57 | 108 |
+
+| Tuned adapter by cell | Training names | Held-out name |
+|---|---|---|
+| Clutter | 51 of 75 | 28 of 75 |
+| Two object | 64 of 75 | 25 of 75 |
+
+First failed check, tuned: object sizes 104, a task object does not fit 9, objects overlap 7, out of bounds 5.
+Base few-shot: object sizes 230, out of bounds 21, wrong keys 17. Dev in the v0 format with the new adapter: 198,
+212, 220 (entry 192, 203, 213). Pictures and clip: `scenespec/media/multi_v1/`. sol cost 2.24 dollars.
+## Policy test (part 2 of the December 7 block): notes for NOTES.md and MODAL_LOG.md
+
+Modal jobs (app `cpu-job` for CPU, `gpu-job` for the one GPU job). Billing summary, ephemeral apps: 173.15 before the first job, 184.35 after the last (the main thread's jobs ran in the same window, so this does not isolate the part).
+
+| Job | Where | What | Estimate, dollars | Actual | Result |
+|---|---|---|---|---|---|
+| record | `cpu-job`, 90 chunks of 60 scenes, 2 cores each, up to 40 containers | scripted controller replayed in 5,383 scenes, every control frame returned | under 0.15 | 2 min 1 s wall; under 2.7 core-hours, about 0.13 | 5,383 of 5,383 succeeded; 1,162,728 pairs |
+| test | `cpu-job`, 14 chunks | 8 policies closed loop on test set one (500) and test set two (300) | under 0.10 | 9 min 26 s wall; about 4.4 core-hours, about 0.21 | table below |
+| `p_y` | `gpu-job`, H100 | base Gemma on 2,000 sentences, plain (batch 16, 899.7 s) and few-shot (batch 8, 2,094.0 s) | 4.65 | 3,067.8 s, about 3.66 | answers saved |
+| yield checks | `cpu-job`, 34 chunks, twice | the scale run's check and recordings for the two base piles | under 0.20 | about 4 min wall each; about 0.43 | 1,091 and 1,563 usable |
+| yield test | `cpu-job`, 9 chunks | 3 pile policies on test set one | under 0.10 | about 5 min wall; about 0.07 | 58, 318, 395 of 500 |
+
+Part total: about 4.7 dollars of the 12 (GPU 3.66; CPU about 0.85 at 0.0473 dollars a core-hour, plus memory, taken as about 1).
+Training ran on the Mac's processor: about 50 s a policy (30,000 steps, batch 512), 11 policies and 3 validation policies.
+
+Recordings: 5,383 scenes, 216 pairs each, 1,162,728 pairs; 863,736 after idle frames are left out. Not in git (50 MB, in the scratchpad `policy/recordings`); the split, code, result file, one policy's weights and the clip are in git.
+
+| Split | Scenes | Object names |
+|---|---|---|
+| Training | 4,583 | 1,579 |
+| Test set one (names in no training scene) | 500 | 472 |
+| Test set two (training names, spec of no training scene) | 300 | 84 |
+| Validation (training scenes outside the 1,000 subset) | 100 | |
+
+| Training scenes | Test one: seed 0 | seed 1 | mean | Test two: seed 0 | seed 1 | mean |
+|---|---|---|---|---|---|---|
+| 50 | 60.2 | 71.8 | 66.0 | 57.7 | 68.3 | 63.0 |
+| 200 | 75.2 | 77.8 | 76.5 | 75.7 | 79.7 | 77.7 |
+| 1,000 | 82.6 | 75.4 | 79.0 | 88.7 | 86.0 | 87.3 |
+| 4,583 (all) | 79.0 | 80.2 | 79.6 | 89.0 | 92.0 | 90.5 |
+| Scripted controller (ceiling, by selection) | 100 | 100 | 100 | 100 | 100 | 100 |
+
+Rule: all scenes 79.6 on test set one (half or more: yes); gain over the 50 scene policy 13.6 points on the mean of two seeds (18.8 and 8.4 by seed), 15 needed: not met.
+Validation (1,000 scene policy, seed 0, 100 scenes): 56 with every frame, 73 with the first idle rule, 93 with the final idle rule.
+
+| Yield, same 2,000 sentences | Usable recordings | Policy on test set one |
+|---|---|---|
+| Base Gemma, plain prompt | 1,091 | 58 of 500 (11.6) |
+| Base Gemma, few-shot prompt | 1,563 | 318 of 500 (63.6) |
+| Our model (scale run, v11 seed 0, fast donors) | 1,773 | 395 of 500 (79.0) |
+
+Files: `scenespec/policy/` (env.py, split.py, split_v0.json, train.py, run_local.py, report.py, clip.py, yield_compare.py, yield_tasks_v0.jsonl, weights/nall_s0.npz), `scenespec/cloud/policy_job.py`, `scenespec/results/policy_v0.json`, `competition/writeup_material/10_policy_success.{md,csv,png}`, `10_policy_yield.{md,csv}`, `scenespec/media/policy_v0_clip.mp4`.

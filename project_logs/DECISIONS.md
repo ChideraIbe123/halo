@@ -1854,3 +1854,13 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   (79.0). The usable test has no size reference, and test set one was written by our model
   (`scenespec/results/policy_v0.json`, `competition/writeup_material/10_policy_yield.md`). Policy test spend on
   Modal: about 4.7 dollars of the 12 (one H100 job of 3,067.8 s, about 3.66; CPU jobs about 1).
+- 2026-12-07, outcome. **Multi-object extension: rule met.** 300 test items, passed on checker v1 stages 1 to 3:
+  base Gemma plain 1 (0.3 percent), base Gemma with the few-shot v1 prompt 6 (2.0), the tuned adapter 168 (56.0),
+  sol with the few-shot prompt 122 (40.7). Tuned against base few-shot: 54 points, 20 needed. Tuned by cell: clutter
+  79 of 150, two object 89 of 150; training names only 115 of 150, with a held-out name 53 of 150. Stage 4 among the
+  passed: tuned 134, sol 108, base few-shot 6. The new adapter on dev in the v0 format, official method: 198, 212,
+  220 (the entry: 192, 203, 213). Training 5,071.9 s on one H200, 26,679 rows. grok not run (xAI cap 0)
+  (`scenespec/results/multi_v1_v0.json`). The self-improvement add-on therefore runs.
+- 2026-12-07, outcome (the fork's work; its design blocks are above). **Policy test: rule not met.** All-scenes
+  policy 79.6 percent on test set one (half or more: yes); gain over the 50 scene policy 13.6 points on the mean of
+  two seeds (18.8 and 8.4), 15 needed (`scenespec/results/policy_v0.json`).

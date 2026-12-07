@@ -44,3 +44,11 @@ Rebuilt by `python -m scenespec.analysis.writeup_material`. Each table names its
 | `8_platform_usage.csv` | Platform usage | 2644 |
 | `8_platform_usage.md` | Platform usage | 2852 |
 | `9_commands.md` | Every command: train, eval, generate fresh items | 2284 |
+
+Added 2026-12-07 (extensions; written by their own scripts, not by `writeup_material.py`):
+
+| File | What | Source |
+|---|---|---|
+| `10_policy_success.png`, `.md`, `.csv` | Policy test: success against the number of training scenes | `scenespec/results/policy_v0.json` |
+| `10_policy_yield.md`, `.csv` | Policy test: usable recordings from the same 2,000 sentences | `scenespec/results/policy_v0.json` |
+| `11_multi_object.png`, `.md`, `.csv` | Multi-object extension (spec v1): base, few-shot, tuned and sol on 300 items | `scenespec/results/multi_v1_v0.json` |

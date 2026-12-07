@@ -2195,3 +2195,22 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     floor at 17 and the balance at about 21.4; the floor wins. The library gets up to 1.5 dollars, the video up to
     2.5, and each job is launched only if the balance after it stays above 17. The licence of the NVIDIA set is
     checked on its dataset card before anything is copied; if it is not Apache 2.0 the work stops there.
+- 2026-12-07, evening, before any match of the shape library is judged (the library fork's choices; looks only):
+  - Source checked through the Hugging Face API before anything was copied: `nvidia/USDCraft-10K` is public, not
+    gated, licence apache-2.0, tagged arXiv 2610.11322; 10,000 objects in its manifest; each object's `meta.json`
+    carries the size class.
+  - Kept: size class handheld or tabletop (furniture and large are left out). Converted on Modal: the visual
+    meshes of the flattened stage in world coordinates at the rest pose (a jointed object is one fixed shape),
+    collision shapes left out, triangles coloured by the bound material's constant diffuse colour or displayColor
+    (textures are not baked: a textured part takes its constant colour or a neutral grey), up to 6 colour groups
+    (a group under 1 percent of the surface joins the nearest in colour), reduced only above 30,000 triangles.
+    One compressed .npz per object, on the Modal volume folder `library/` and in the private dataset repo
+    `Chidera123/shapes-private` with the Apache 2.0 text and a notice of the source and of the changes.
+  - Lookup (`scenespec/library/shapes.py`): colour, size and material words of the phrase are dropped; match levels:
+    5 the phrase is the category, 4 the category has the same head word and holds the phrase's words (the category
+    with the fewest extra words), 3 a title with the same head word, 2 the first clause of the description ends
+    with the phrase. Among the variants of the best level, the one that needs the least stretch to fill the
+    predicted box; the shape stays upright unless a turn needs 1.25 times less stretch. **No close match:** no level
+    matches, or every match needs more than 2.0 times stretch (the limit of the earlier meshes). Then the earlier
+    mesh table is tried, then the box. A named colour replaces the shape's main colour when it is further than 0.35
+    from it.

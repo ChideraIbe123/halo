@@ -2050,3 +2050,12 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   - Self-improvement report: rounds 0 and 1 on both multi-object tests with the share of answers kept; one chart
     with the two points and a note that round 2 was not run. The writeup folder is refreshed; each table carries
     one line saying where its test scenes came from.
+- 2026-12-07, outcome. **Self-improvement, one round; the rule is undecided (round 2 not run).** Round 1 adapter
+  (29,343 rows, training 5,703.8 s; job `6b170fb2d4e4160c761c0aa6`, h200, 112 minutes, about 9.34 dollars). Passed
+  of 300, round 0 then round 1: second test (the one that counts) 155 then 163 (clutter 71 then 73, two object 84
+  then 90; training names 104 then 111, held-out name 51 then 52); first test under batch 32: 167 then 169. Kept
+  answers: 2,664 of 4,000 (66.6 percent). For scale: the retrain of round 0 scored 160 on the second test, so two
+  trainings of one recipe differ by 5 items there (`scenespec/results/multi_loop_v0.json`). Hugging Face spend for
+  the rounds: about 17.84 dollars (1.33 cancelled, 2.92 lost on the A100, 4.25 answers, 9.34 training).
+- 2026-12-07, outcome. gpt-6.2-sol with the few-shot v1 prompt on the second multi-object test: 119 of 300
+  (training names 72 of 150, held-out name 47 of 150; stage 4: 107); 2.24 dollars.

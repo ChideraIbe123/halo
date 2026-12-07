@@ -362,6 +362,6 @@ backups to Hub repos are logged in MODAL_LOG.md, where the upload jobs ran.
 | `6b16eb46d4e4160c761b2e85` (`s0`) | h200 | round 0 adapter: test items (batch 32), then the 4,000 round 1 tasks | 2.6 | 16, cancelled on the participant's stop | test answers saved (167 of 300); round 1 answers lost; about 1.33 dollars |
 | `6b16f30dee3e16bc21aff85f` (`s1`) | a100-large | the 4,000 round 1 tasks, batch 32 | 1.75 | 70, hit its time limit | nothing saved; about 2.92 dollars lost (my choice of the A100) |
 | `6b170399d4e4160c761bc6a9` (`s1c`) | h200 | the same in four saved parts, batch 64 | 2.8 to 4.9 | 51 | 4,000 answers, about 730 s per 1,000; 2,664 kept; about 4.25 dollars |
-| `6b170fb2d4e4160c761c0aa6` (`s1t`) | h200 | train round 1 (29,343 rows), then both multi-object tests | 9.9 | running | |
+| `6b170fb2d4e4160c761c0aa6` (`s1t`) | h200 | train round 1 (29,343 rows, 5,703.8 s), then both multi-object tests | 9.9 | 112 | first test 169, second test 163 of 300; about 9.34 dollars |
 
 The participant read 19.59 dollars left on the account at about 19:13 UTC, while `s1c` was running. Cost: not read; estimates are running minutes at the listed price (h200 5.00, a100-large 2.50 dollars an hour).

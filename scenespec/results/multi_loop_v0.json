@@ -1,0 +1,78 @@
+{
+ "note": "Self-improvement rounds for the multi-object adapter. No human label and no teacher model inside the loop: the round 0 adapter answered 4,000 new generated tasks (training-part names only, none matching a test item), checker v1 kept the answers that pass stages 1 to 3 (object size ranges from the size table only; target ranges as on file), and a new adapter was trained from the base model on the round 0 set plus the kept answers. One seed per round. Round 2 was not run (Hugging Face credit).",
+ "rule": "self-improvement is shown only if round 2 beats round 0 by 5 points or more on the test set",
+ "rule_outcome": "undecided: round 2 was not run",
+ "round_1_answers": {
+  "tasks": 4000,
+  "kept": 2664,
+  "kept_percent": 66.6,
+  "kept_by_kind": {
+   "clutter": "1252 of 2000",
+   "two": "1412 of 2000"
+  },
+  "first_failed_check": {
+   "stage2:object_sizes_plausible": 1042,
+   "stage2:each_task_object_fits_target": 91,
+   "stage2:objects_do_not_overlap": 72,
+   "stage2:nothing_overlaps_the_target_at_start": 66,
+   "stage2:task_objects_fit_together": 34,
+   "stage2:target_size_plausible": 30
+  }
+ },
+ "training": {
+  "round_0_rows": 26679,
+  "round_1_rows": 29343,
+  "round_1_training_seconds": 5703.8,
+  "hardware": "Hugging Face Jobs, one H200"
+ },
+ "passed_of_300": {
+  "first test (same grammar as training; batch 32)": {
+   "round 0": {
+    "all": 167,
+    "clutter": 80,
+    "two": 87,
+    "training_names": 114,
+    "held_out_name": 53
+   },
+   "round 1": {
+    "all": 169,
+    "clutter": 79,
+    "two": 90,
+    "training_names": 115,
+    "held_out_name": 54
+   }
+  },
+  "second test (templates in no training row; the one that counts; batch 8)": {
+   "round 0": {
+    "all": 155,
+    "clutter": 71,
+    "two": 84,
+    "training_names": 104,
+    "held_out_name": 51
+   },
+   "round 1": {
+    "all": 163,
+    "clutter": 73,
+    "two": 90,
+    "training_names": 111,
+    "held_out_name": 52
+   }
+  }
+ },
+ "difference_round_1_minus_round_0": {
+  "first_test_items": 2,
+  "second_test_items": 8,
+  "second_test_points": 2.7
+ },
+ "comparison_note": "The retrain of round 0 from a clean copy scored 160 on the second test against 155 for round 0, so two trainings of one recipe differ by 5 items there.",
+ "stage4_passes": {
+  "round 0": {
+   "first": null,
+   "second": 125
+  },
+  "round 1": {
+   "first": 130,
+   "second": 130
+  }
+ }
+}

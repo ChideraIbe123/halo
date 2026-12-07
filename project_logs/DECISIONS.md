@@ -1800,3 +1800,13 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     in points of 300. Model answers come from `scenespec/infer_plain.py --prompts` on Modal and are scored on the
     Mac. No donor vote in v1.
   - **grok cannot be scored in this block:** the xAI cap is 0. sol runs on OpenAI (cap 15). Reported as blocked.
+- 2026-12-07, policy test, change made on the validation part, logged before any test set is run (Claude's
+  choice). Recordings: 5,383 scenes on Modal CPU, the scripted controller succeeded in all of them, 1,162,728
+  state and action pairs. The first design (every recorded frame) passed 56 of the 100 validation scenes with the
+  1,000 scene policy of seed 0: the policy stalled at the scripted controller's waits (it waits a fixed time for the
+  arm to arrive before the fingers move, and a state with no clock and no velocity cannot tell the last frame of a
+  wait from the first). **Change: idle frames are left out of training.** A frame is idle when its command (pose
+  and close) repeats the frame before and the gripper opening did not change; 863,736 pairs remain. A first form of
+  the rule, which also asked that the arm and the object had stopped, gave 73 of 100; the final form gives 93 of
+  100. The state, the action, the network, the training settings and the success test are unchanged. No test set
+  scene was run for any of this. The eight policies are now trained and both test sets are run once.

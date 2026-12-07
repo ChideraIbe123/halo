@@ -146,4 +146,4 @@ class Mlp:
             if k < self.layers - 1:
                 x = np.maximum(x, 0)
         out = x * self.w["out_std"] + self.w["out_mean"]
-        return np.array([*(out[:3] + state[:3]), out[3], out[4], 1.0 / (1.0 + math.exp(-float(x[5])))])
+        return np.array([*(out[:3] + state[:3]), out[3], out[4], 1.0 / (1.0 + math.exp(-min(30.0, max(-30.0, float(x[5])))))])

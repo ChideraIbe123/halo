@@ -1969,3 +1969,8 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   2,500 s, about 1.75 dollars; the test answers of round 0 under the new batching were saved by the cancelled job);
   job 2 (h200, about 7,900 s, about 11 dollars) and job 3 (h200, about 7,500 s, about 10.4 dollars) as logged. Total
   about 24.5 dollars. Job 3 starts only if the measured times keep the total at 25 or under.
+- 2026-12-07, midday. Participant: **start the retrain rehearsal now**, before the gates report (it saves about 85
+  minutes; about 10 dollars of Modal are wasted if a gate fails). The rule is unchanged: the rehearsal only counts
+  if every gate passes. The rehearsal trains from a fresh clone of the clean branch with seed 0, then runs the eval
+  command on dev and answers the second multi-object test (the one that counts). For that the training set
+  `scenespec/multi/data/sft_multi_v1.jsonl` goes to the private dataset repo and into the large files list now.

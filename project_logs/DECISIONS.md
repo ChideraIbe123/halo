@@ -1963,3 +1963,9 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   Scored: base Gemma few-shot and the tuned adapter, as for the first test (batch 8, 512 new tokens), on one H100
   (about 1,320 s, about 1.6 dollars). The first test's rule outcome (54 points) stays as measured; the same
   comparison on the second test is reported beside it.
+- 2026-12-07, midday. Participant: everything in the midday block is to be done, **so the self-improvement rounds
+  resume** under the Hugging Face cap of 25 dollars (1.33 already spent on the cancelled job). Plan: job 1b, the
+  round 0 adapter answers the 4,000 round 1 tasks (inference only, flavor a100-large at 2.50 dollars an hour, about
+  2,500 s, about 1.75 dollars; the test answers of round 0 under the new batching were saved by the cancelled job);
+  job 2 (h200, about 7,900 s, about 11 dollars) and job 3 (h200, about 7,500 s, about 10.4 dollars) as logged. Total
+  about 24.5 dollars. Job 3 starts only if the measured times keep the total at 25 or under.

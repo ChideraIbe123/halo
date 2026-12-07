@@ -1,0 +1,263 @@
+{
+ "note": "Neutral test of the policy work: a descriptive report with no pass or fail rule. Test scenes: 500 scenes that no model wrote; names in no training scene of any policy here, sizes drawn inside the reference range on file, targets from the reviewed target list, positions drawn at random; kept when the v0 checker passes stages 1 to 3. The scripted controller is the ceiling and is not 100 by selection here: no scene was filtered on stage 4. Each policy ran once, closed loop; success is the stage 4 test.",
+ "scenes": {
+  "seed": 20261209,
+  "names_in_the_pool": 2898,
+  "drawn": 660,
+  "kept": 500,
+  "not_kept": {
+   "stage2:object_fits_target": 94,
+   "stage2:graspable_width": 45,
+   "range outside the spec's bounds": 18,
+   "stage3:not_in_goal_at_start": 2,
+   "sentence not read back by the parser": 1
+  },
+  "relation": {
+   "in": 207,
+   "on": 293
+  },
+  "yaw": {
+   "yaw 0": 261,
+   "yaw drawn": 239
+  },
+  "size_source": {
+   "size table": 491,
+   "reviewed file": 9
+  },
+  "targets": {
+   "pan": 63,
+   "box": 55,
+   "plate": 48,
+   "book": 43,
+   "tray": 41,
+   "board": 40,
+   "mat": 39,
+   "bucket": 22,
+   "pot": 22,
+   "bin": 20,
+   "crate": 20,
+   "bowl": 20,
+   "basket": 20,
+   "lunchbox": 13,
+   "container": 12,
+   "cup": 8,
+   "mug": 8,
+   "jar": 6
+  },
+  "distinct_object_names": 500
+ },
+ "policies": {
+  "base_plain": "Policy from base Gemma's scenes, plain prompt (1,091 recordings)",
+  "base_fewshot": "Policy from base Gemma's scenes, few-shot prompt (1,563 recordings)",
+  "ours": "Policy from our model's scenes, same 2,000 sentences (1,773 recordings)",
+  "nall_s0": "All scenes policy, seed 0 (4,583 recordings of our model's scenes)",
+  "nall_s1": "All scenes policy, seed 1 (4,583 recordings of our model's scenes)"
+ },
+ "success": {
+  "all": {
+   "scripted_controller": {
+    "passed": 432,
+    "of": 500,
+    "percent": 86.4
+   },
+   "base_plain": {
+    "passed": 60,
+    "of": 500,
+    "percent": 12.0
+   },
+   "base_fewshot": {
+    "passed": 18,
+    "of": 500,
+    "percent": 3.6
+   },
+   "ours": {
+    "passed": 16,
+    "of": 500,
+    "percent": 3.2
+   },
+   "nall_s0": {
+    "passed": 34,
+    "of": 500,
+    "percent": 6.8
+   },
+   "nall_s1": {
+    "passed": 23,
+    "of": 500,
+    "percent": 4.6
+   }
+  },
+  "yaw 0": {
+   "scripted_controller": {
+    "passed": 224,
+    "of": 261,
+    "percent": 85.8
+   },
+   "base_plain": {
+    "passed": 38,
+    "of": 261,
+    "percent": 14.6
+   },
+   "base_fewshot": {
+    "passed": 18,
+    "of": 261,
+    "percent": 6.9
+   },
+   "ours": {
+    "passed": 15,
+    "of": 261,
+    "percent": 5.7
+   },
+   "nall_s0": {
+    "passed": 33,
+    "of": 261,
+    "percent": 12.6
+   },
+   "nall_s1": {
+    "passed": 21,
+    "of": 261,
+    "percent": 8.0
+   }
+  },
+  "yaw drawn": {
+   "scripted_controller": {
+    "passed": 208,
+    "of": 239,
+    "percent": 87.0
+   },
+   "base_plain": {
+    "passed": 22,
+    "of": 239,
+    "percent": 9.2
+   },
+   "base_fewshot": {
+    "passed": 0,
+    "of": 239,
+    "percent": 0.0
+   },
+   "ours": {
+    "passed": 1,
+    "of": 239,
+    "percent": 0.4
+   },
+   "nall_s0": {
+    "passed": 1,
+    "of": 239,
+    "percent": 0.4
+   },
+   "nall_s1": {
+    "passed": 2,
+    "of": 239,
+    "percent": 0.8
+   }
+  },
+  "relation in": {
+   "scripted_controller": {
+    "passed": 172,
+    "of": 207,
+    "percent": 83.1
+   },
+   "base_plain": {
+    "passed": 21,
+    "of": 207,
+    "percent": 10.1
+   },
+   "base_fewshot": {
+    "passed": 7,
+    "of": 207,
+    "percent": 3.4
+   },
+   "ours": {
+    "passed": 5,
+    "of": 207,
+    "percent": 2.4
+   },
+   "nall_s0": {
+    "passed": 13,
+    "of": 207,
+    "percent": 6.3
+   },
+   "nall_s1": {
+    "passed": 11,
+    "of": 207,
+    "percent": 5.3
+   }
+  },
+  "relation on": {
+   "scripted_controller": {
+    "passed": 260,
+    "of": 293,
+    "percent": 88.7
+   },
+   "base_plain": {
+    "passed": 39,
+    "of": 293,
+    "percent": 13.3
+   },
+   "base_fewshot": {
+    "passed": 11,
+    "of": 293,
+    "percent": 3.8
+   },
+   "ours": {
+    "passed": 11,
+    "of": 293,
+    "percent": 3.8
+   },
+   "nall_s0": {
+    "passed": 21,
+    "of": 293,
+    "percent": 7.2
+   },
+   "nall_s1": {
+    "passed": 12,
+    "of": 293,
+    "percent": 4.1
+   }
+  }
+ },
+ "failed_checks": {
+  "base_plain": {
+   "object_lifted": 395,
+   "object_carried": 401,
+   "goal_reached": 416,
+   "object_released": 84,
+   "object_at_rest": 6
+  },
+  "base_fewshot": {
+   "goal_reached": 469,
+   "object_released": 45,
+   "object_lifted": 452,
+   "object_carried": 461,
+   "object_at_rest": 7
+  },
+  "ours": {
+   "object_lifted": 462,
+   "object_carried": 470,
+   "goal_reached": 476,
+   "object_released": 35,
+   "object_at_rest": 7
+  },
+  "nall_s0": {
+   "object_lifted": 442,
+   "object_carried": 447,
+   "goal_reached": 459,
+   "object_released": 53,
+   "object_at_rest": 6
+  },
+  "nall_s1": {
+   "object_lifted": 462,
+   "object_carried": 464,
+   "goal_reached": 471,
+   "object_released": 52,
+   "object_at_rest": 3
+  }
+ },
+ "test_set_one_percent": {
+  "base_plain": 11.6,
+  "base_fewshot": 63.6,
+  "ours": 79.0,
+  "nall_s0": 79.0,
+  "nall_s1": 80.2
+ },
+ "test_set_one_note": "Test set one (500 scenes with names in no training scene) was built from scenes our own model wrote, which favours a policy trained on our model's scenes."
+}

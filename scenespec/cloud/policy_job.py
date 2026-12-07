@@ -128,7 +128,8 @@ def changes_chunk(items: list, weights: dict) -> list:
 @app.local_entrypoint()
 def main(mode: str, out: str, scenes: str = "", split: str = "", sets: str = "", weights: str = "", tasks: str = "", answers: str = ""):
     if mode == "changes":          # --tasks <tasks.jsonl> --answers <eval --out file> --weights <a.npz,b.npz> --out <rows.json>
-        texts = json.loads(Path(answers).read_text())["donor_vote"]["donor_vote_outputs"]          # the official method's final answers
+        saved = json.loads(Path(answers).read_text())
+        texts = saved["donor_vote"]["donor_vote_outputs"] if "donor_vote" in saved else saved["outputs"]          # the official method's final answers, or scenes given as they are
         pairs = [(task, texts[task["id"]]["greedy"]) for task in (json.loads(line) for line in Path(tasks).read_text().splitlines() if line.strip())]
         blobs = {Path(w).stem: Path(w).read_bytes() for w in weights.split(",")}
         rows = [row for part in changes_chunk.map([pairs[i: i + CHUNK] for i in range(0, len(pairs), CHUNK)], kwargs=dict(weights=blobs), order_outputs=True) for row in part]

@@ -6,4 +6,5 @@
 | New object, same target | 100 | 98 | 92.9 | 73.5 | 77.6 | 75.5 |
 
 Descriptive report, no pass or fail rule. Scenes written by the official model; the policy was trained on scenes written by the earlier v11 adapter. Success is the stage 4 test.
+Where the test scenes came from: every scene here was written by the official model (v12 seed 0 with the donor vote) for the seed sentence or its changed version, and kept when it passed stages 1 to 3; no scene was filtered on stage 4.
 Source: scenespec/results/policy_changes_v0.json (scenespec/policy/changes.py).

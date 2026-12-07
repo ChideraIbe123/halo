@@ -1864,3 +1864,24 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
 - 2026-12-07, outcome (the fork's work; its design blocks are above). **Policy test: rule not met.** All-scenes
   policy 79.6 percent on test set one (half or more: yes); gain over the 50 scene policy 13.6 points on the mean of
   two seeds (18.8 and 8.4), 15 needed (`scenespec/results/policy_v0.json`).
+- 2026-12-07, fixed before any round is generated or scored (Claude's choices for the self-improvement rounds; code
+  `scenespec/multi/loop.py`):
+  - Tasks: 4,000 a round (2,000 clutter, 2,000 two object), seeds 20261210 (round 1) and 20261211 (round 2), names
+    from the training pool only (names with a scene row in the official set), the same grammar. A task is dropped
+    if its sentence equals a test item's, a v1 training row's or an earlier round's, or if its kind, object names,
+    task names, target and relation all equal a test item's.
+  - Answers: the round's adapter, the plain v1 prompt, one greedy answer, at most 512 new tokens, batch 64 with
+    prompts of like length together.
+  - Kept: checker v1 stages 1 to 3. **Object size ranges in the loop come from the size table only** (also for the
+    146 names that have a hand-reviewed range elsewhere). The ranges of the target words (bowl, plate, ...) are the
+    ones on file; those were reviewed by hand before this project step and are not labels of any loop item.
+  - Training set of round r: the round 0 set (26,679 rows) plus the kept answers of rounds 1 to r; from the base
+    model, seed 0, the same settings.
+  - Scoring on the fixed test set v1: the plain v1 prompt, batch 32 with prompts of like length together. Round 0
+    is answered again under this batching in the first job, so the three rounds are compared under one condition;
+    its earlier score (168, batch 8) is reported too. The rule compares rounds 0 and 2 under the same batching.
+  - Hugging Face Jobs, flavor h200 at 5.00 dollars an hour, three jobs: (1) round 0 adapter: test items and the
+    round 1 tasks; (2) train round 1, then test items and the round 2 tasks; (3) train round 2, then test items.
+    **Estimate: about 1,900 s, 7,900 s and 7,500 s, about 24 dollars in all, which is over the cap of 22.** Jobs 1
+    and 2 (about 13.6 dollars) run now; job 3 runs only if the measured times put the total at 22 or under;
+    otherwise it waits for the participant.

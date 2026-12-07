@@ -1990,3 +1990,10 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   20261208, official method: 690 (needed 669), seen bucket 452 (needed 439), unseen 238 (alone 687, self-splice
   702). General checks: MMLU 817 (bar 800), GSM8K 290 (287), IFEval 171 (165), tool use 164 (164)
   (`scenespec/results/general_check_multi_v1.json`). The rehearsal decides next.
+- 2026-12-07, afternoon. **Self-improvement job 1b failed: my choice of the cheaper A100 was wrong.** The job
+  (`6b16f30dee3e16bc21aff85f`, a100-large, batch 32) hit its 70 minute limit before the 4,000 answers were done
+  and saved nothing: about 2.92 dollars lost. Hugging Face spend so far about 4.25 of 25. My estimate of the
+  generation time (1,400 to 2,500 s) was also too low. Relaunch (job 1c): h200, batch 64, the 4,000 prompts in four
+  parts of 1,000 so each part is saved as it finishes, 75 minute limit; estimate 2,000 to 3,500 s, 2.8 to 4.9
+  dollars. With that, two full rounds no longer fit under 25 dollars (about 30 in all); one round fits. The
+  participant is asked; job 2 trains round 1 either way.

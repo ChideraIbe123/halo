@@ -2025,3 +2025,28 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   208.78), balance about 21.22 (floor 17). OpenAI 2.24 (sol). xAI 13.75 (grok) plus 0.31 of trials. Hugging Face:
   about 8.5 so far (cancelled job 1.33, failed A100 job 2.92, round 1 answers 4.25); the round 1 training job is
   running (about 9.9).
+- 2026-12-07, afternoon. Participant's decisions (block "December 7, afternoon", reply to the report at 2cbb75be):
+  - **The multi-object adapter is the entry.** Every gate and the rehearsal passed.
+  - **The multi-object number quoted is the second test:** 155 of 300 against 14 for base Gemma with examples.
+  - **The official method stays the three donor vote,** although the self-splice alone scores higher on set A and
+    on the new items. Reason: the vote is higher on dev, and the judged test set is built like dev. The note stays
+    in the limitations.
+  - The policy clip stays in the repo.
+  - **Self-improvement stops after round 1.** Round 2 runs only if the participant says new credit has arrived. The
+    rule stays undecided and is reported as undecided.
+  - **GPU experiments for the entry are finished.** No new GPU job on Modal or Hugging Face in this block, except
+    the round 1 training job already running. Caps: OpenAI 6 dollars, xAI 15 dollars, Modal CPU 2 dollars; the
+    Modal floor of 17 dollars stays.
+  - sol and grok are scored with the same few-shot v1 prompt on the second multi-object test, split by training
+    names only and items with a held-out name. Estimates from the first test: sol about 2.3 dollars, grok about
+    13.8 dollars (default effort, as before).
+  - **A neutral test for the policy comparison, CPU only.** 500 scenes that no model wrote: object names in no
+    policy training scene, sizes drawn inside the reference range on file for the name, targets from the reviewed
+    target list with their sizes on file, positions drawn at random within the arm's reach where nothing overlaps;
+    kept only if checker stages 1 to 3 pass; the scripted controller on them is the ceiling. **Logged before
+    scoring: this neutral test is the one that counts for comparing the three scene writers. It is a descriptive
+    report with no pass or fail rule.** The three policies of the yield comparison and the all scenes policy run on
+    it, reported next to the numbers from test set one.
+  - Self-improvement report: rounds 0 and 1 on both multi-object tests with the share of answers kept; one chart
+    with the two points and a note that round 2 was not run. The writeup folder is refreshed; each table carries
+    one line saying where its test scenes came from.

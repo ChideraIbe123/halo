@@ -1761,3 +1761,42 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   - Where it runs: recordings and closed-loop tests on Modal CPU (app `cpu-job`); the network trains on the Mac
     (minutes on its own processor, no GPU job). Estimated Modal cost under 2 dollars.
   - Yield comparison (step 8): decided after the main result, within the 12 dollars; its design is logged first.
+- 2026-12-07, fixed before any v1 row is scored by a model and before the v1 test items exist (Claude's readings and
+  choices for extension 1; all code under `scenespec/multi/`):
+  - **Spec v1:** `{"version": 1, "objects": [2 to 4 of {"name", "shape": "box", "size_m", "xy_m", "yaw_rad"}],
+    "target": as v0, "task_objects": [1 or 2 names]}`, the same bounds as v0; names are distinct and each task name
+    is an object. An object's name is the name the sentence gives it.
+  - **Checker v1.** Stage 1: strict JSON, keys, bounds. Stage 2, all must hold: the object names equal the
+    sentence's; the task names equal the sentence's (order free); target kind matches the relation; each task
+    object's width is at most the gripper limit; every object's size is in its range and the target's too; no two
+    footprints closer than 0.01 m (rectangles at their yaw); every object clear of the target by the v0 start gap;
+    each task object fits the target by the v0 rule; two task objects fit together: set down side by side at
+    their own yaw with 0.01 m between them, along x or y, both inside the container's clearance (round: all
+    corners inside the inner radius) or, on a surface, both centres at least 0.01 m inside the edge. Stage 3: the
+    v0 compiler with the other objects as its free extra boxes; the v0 integrity, penetration, settle and rest
+    thresholds applied to every object; no object in the goal at the start or at rest. Stage 4, apart: the v0
+    scripted path once per task object in the spec's order, each set down at its place; lifted, carried, in the
+    goal, released and at rest for every task object, and no clutter object moved more than 0.03 m.
+    `passed` is stages 1 to 3, as in v0.
+  - **Sentences:** clutter: one of three lead-ins that list the objects ("On the table there are ...", "The table
+    holds ...", "There are ... on the table"), then one v0-form task. Two object: "<place> the A and the B <in|on>
+    the T" or "<pick> the A and the B ... <place> them <in|on> the T". A clutter task has 2 to 4 objects and one
+    task object; a two object task has exactly the two named objects (no clutter: the sentence names none).
+  - **Training rows:** base rows are verified v0 training rows whose object phrase is the name itself (v3u rows
+    and v12 scene rows); added objects take a size and yaw from one of their own verified rows and a random free
+    place (built with 0.02 m between footprints); about 3,000 rows of each kind, seed 20261207; kept only if
+    checker v1 passes stages 1 to 3. Training set: the official v12 rows plus the v1 rows; one seed (0), the v11
+    settings, length limit raised only if a v1 row does not fit.
+  - **The v1 prompt** (`scenespec/multi/prompt.py`) is written once, today. The few-shot prompt for base Gemma, sol
+    and grok is the same prompt with three verified v1 training rows in front as solved examples (one clutter task
+    into a container, one two object task onto a surface, one two object task into a container), in one user turn.
+  - **Test set v1:** `scenespec.multi.make_items`, seed 20261209, 300 items: 75 in each cell of (training names
+    only, one held-out name) x (clutter, two object). Training names: names with a scene row in the official
+    training set. The held-out name comes from the generator's unseen pool; it is a task object in every two
+    object item and in every other clutter item. Same grammar as the training rows (the grammar is small by
+    design); no test sentence equals a v1 training sentence. Size ranges as for generated v0 items.
+  - **Scoring:** one greedy answer per item, at most 512 new tokens, thinking off; passed = checker v1 stages 1 to
+    3. The rule compares the tuned adapter with the plain v1 prompt against base Gemma with the few-shot v1 prompt,
+    in points of 300. Model answers come from `scenespec/infer_plain.py --prompts` on Modal and are scored on the
+    Mac. No donor vote in v1.
+  - **grok cannot be scored in this block:** the xAI cap is 0. sol runs on OpenAI (cap 15). Reported as blocked.

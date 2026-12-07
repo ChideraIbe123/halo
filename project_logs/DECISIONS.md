@@ -1722,3 +1722,42 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     yield comparison from the same 2,000 task sentences (base plain, base with examples, our model).
     **Rule, before any score: the result is worth showing only if the policy trained on all scenes succeeds on
     half or more of test set one, and beats the 50 scene policy there by 15 points or more.**
+- 2026-12-07, policy test, fixed before any policy success number exists (Claude's choices; the rule is the
+  participant's, logged above):
+  - **Scenes.** The 5,383 scale-run scenes whose stage 4 passed (written by the v11 seed 0 adapter with the fast
+    donors, 2026-12-06). **Split by object name** (`scenespec/policy/split.py`, hash order): test set one 500 scenes
+    of 472 names that are in no training scene (names with more than 5 scenes stay training names); test set two
+    300 scenes of 84 training names whose scene spec is the spec of no training scene; training 4,583 scenes of
+    1,579 names. The subsets of 50, 200 and 1,000 are the first training scenes in hash order, nested; "all" is
+    the 4,583.
+  - **Recordings.** The scripted controller (`scenespec/controller.py`, unchanged) is replayed in each scene on
+    Modal CPU and every control frame is recorded (15 a second, 216 pairs a scene). State, 24 numbers read from the
+    simulator: fingertip position, cos and sin of twice its yaw, gripper opening; object position, cos and sin of
+    twice its yaw, its up axis, its size; target xy, half-width, height, container flag, round flag; object minus
+    fingertip. Action, 6 numbers: the controller's next commanded fingertip position, cos and sin of twice the
+    commanded yaw, and close (0 or 1). The gripper is symmetric, so yaw is used modulo half a turn. No time or
+    frame index, no earlier action and nothing of the scripted plan is in the state.
+  - **Policy.** One network: 28 inputs (the state plus target minus fingertip xy and target minus object xy),
+    three hidden layers of 256 with ReLU, 6 outputs. It predicts the commanded position as an offset from the
+    fingertip. Inputs and regression outputs are normalised with the mean and standard deviation of that policy's
+    own training scenes. Loss: mean squared error on the offset and the yaw pair, binary cross entropy on close.
+    Adam, learning rate 1e-3 with a cosine decay, batch 512, 30,000 steps for every training size. Seeds 0 and 1
+    set the initial weights and the batch order; the subsets are the same for both seeds. No camera.
+  - **Closed loop.** The episode starts from the scripted controller's own start (its joint angles for its first
+    frame, gripper already turned to the object's yaw, as in every recording). Each control frame the policy reads
+    the state and commands the next fingertip pose and the gripper; a low-level layer turns the pose into joint
+    targets by inverse kinematics from the last joint target (a commanded jump is cut to 5 cm a frame; close is
+    the output above 0.5; the gripper moves at the scripted speed). Length: 1.25 times the scripted episode.
+  - **Success: the stage 4 test.** Object lifted (more than 2 cm at some frame), carried (lifted while closer to
+    the target than half its start distance), goal reached by the checker's own placement test at the end,
+    released (no robot contact at the end), at rest. The scripted controller reads lifted and carried at fixed
+    frames of its plan; a policy has no such frames, so they are read over the whole episode.
+  - **Ceiling.** The test scenes were chosen among scenes where the scripted controller succeeded, so its success
+    on them is 100 percent by selection (confirmed by the replay). Without that filter the scripted controller
+    passes 5,383 of the 5,482 scale-run scenes stage 4 judges; no scene of a test-one name failed it.
+  - **One try on the test sets.** The pipeline is checked first on a validation part: 100 training scenes outside
+    the 1,000 subset, with the 1,000 scene policy of seed 0. Any change made after looking at validation is logged
+    before the test sets are run. The test sets are run once, for all eight policies.
+  - Where it runs: recordings and closed-loop tests on Modal CPU (app `cpu-job`); the network trains on the Mac
+    (minutes on its own processor, no GPU job). Estimated Modal cost under 2 dollars.
+  - Yield comparison (step 8): decided after the main result, within the 12 dollars; its design is logged first.

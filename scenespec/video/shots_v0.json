@@ -1,0 +1,858 @@
+{
+ "note": "Scenes of the entry video, chosen by the rules in `rules`, from saved answers only.",
+ "rules": {
+  "shot 1": "dev tasks in id order where the entry's answer (adapter with the donor vote) passes stages 1 to 3 and the scripted arm succeeds; the first three with different object names and not all the same relation; at render time a candidate with a real shape on file goes first",
+  "shot 2": "dev tasks in id order where base Gemma's answer is readable (stage 1 passes), compiles, and fails a stage 2 or stage 3 check, and the entry's answer passes stages 1 to 3 with the arm succeeding; the first such task, then the next whose first failed check has another name",
+  "shot 3": "second multi-object test, items in id order: the first clutter item with 4 objects whose answer by the adapter passes stages 1 to 3 and stage 4",
+  "shot 4": "the scale run's scenes (6,000 sentences answered by the v11 seed 0 adapter with the fast donors) in file order: the first 24 that are verified, pass stage 4 and have different object names",
+  "shot 5": "the demo's real next to sim pairs whose scene is a scale-run scene: the first 4; left a frame of the public lerobot/droid_100 sample, right the scale-run scene for the same sentence"
+ },
+ "clips": {
+  "shot1_candidates": [
+   {
+    "id": "dev2_v0_avocado_02",
+    "task": {
+     "id": "dev2_v0_avocado_02",
+     "text": "pick up the avocado and put it in the white basket",
+     "contract": {
+      "object": "avocado",
+      "target": "white basket",
+      "relation": "in"
+     },
+     "object_name": "avocado",
+     "target_name": "basket",
+     "synthetic": true,
+     "swapped_from": "train_v1_00479",
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.07, 0.055], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.09, \"xy_m\": [0.58, 0.15]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": true
+   },
+   {
+    "id": "dev2_v0_battery_02",
+    "task": {
+     "id": "dev2_v0_battery_02",
+     "text": "put the battery inside the flask",
+     "contract": {
+      "object": "battery",
+      "target": "flask",
+      "relation": "in"
+     },
+     "object_name": "battery",
+     "target_name": "flask",
+     "synthetic": true,
+     "swapped_from": "train_v1_01716",
+     "bucket": "eval_unseen_object",
+     "evidence": "one_source",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.017, 0.017, 0.05], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.16, \"xy_m\": [0.58, 0.15]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": false
+   },
+   {
+    "id": "dev2_v0_crayon_01",
+    "task": {
+     "id": "dev2_v0_crayon_01",
+     "text": "place the crayon inside the clear cup",
+     "contract": {
+      "object": "crayon",
+      "target": "clear cup",
+      "relation": "in"
+     },
+     "object_name": "crayon",
+     "target_name": "cup",
+     "synthetic": false,
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.008, 0.008, 0.09], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.12, \"xy_m\": [0.6, 0.15]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": true
+   },
+   {
+    "id": "dev2_v0_cutter_00",
+    "task": {
+     "id": "dev2_v0_cutter_00",
+     "text": "pick up the heart shaped cookie cutter and put it in the clear lunch box",
+     "contract": {
+      "object": "heart shaped cookie cutter",
+      "target": "clear lunch box",
+      "relation": "in"
+     },
+     "object_name": "cutter",
+     "target_name": "box",
+     "synthetic": false,
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "medium",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.07, 0.015], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.065, \"xy_m\": [0.56, 0.12]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": false
+   },
+   {
+    "id": "dev2_v0_eggplant_02",
+    "task": {
+     "id": "dev2_v0_eggplant_02",
+     "text": "put the eggplant inside the silver pot",
+     "contract": {
+      "object": "eggplant",
+      "target": "silver pot",
+      "relation": "in"
+     },
+     "object_name": "eggplant",
+     "target_name": "pot",
+     "synthetic": true,
+     "swapped_from": "train_v1_01589",
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.065, 0.06], \"xy_m\": [0.42, -0.17], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.13, \"xy_m\": [0.58, 0.14]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": true
+   },
+   {
+    "id": "dev2_v0_eraser_00",
+    "task": {
+     "id": "dev2_v0_eraser_00",
+     "text": "put the eraser inside the box",
+     "contract": {
+      "object": "eraser",
+      "target": "box",
+      "relation": "in"
+     },
+     "object_name": "eraser",
+     "target_name": "box",
+     "synthetic": false,
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "medium",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.015], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.58, 0.12]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": true
+   },
+   {
+    "id": "dev2_v0_lighter_00",
+    "task": {
+     "id": "dev2_v0_lighter_00",
+     "text": "put the lighter on top of the black bin",
+     "contract": {
+      "object": "lighter",
+      "target": "black bin",
+      "relation": "on"
+     },
+     "object_name": "lighter",
+     "target_name": "bin",
+     "synthetic": true,
+     "swapped_from": "train_v1_01851",
+     "bucket": "eval_unseen_object",
+     "evidence": "reviewer_only",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.025, 0.015], \"xy_m\": [0.4, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.25, \"xy_m\": [0.55, 0.12]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": false
+   },
+   {
+    "id": "dev2_v0_marshmallow_00",
+    "task": {
+     "id": "dev2_v0_marshmallow_00",
+     "text": "put the marshmallow inside the flask",
+     "contract": {
+      "object": "marshmallow",
+      "target": "flask",
+      "relation": "in"
+     },
+     "object_name": "marshmallow",
+     "target_name": "flask",
+     "synthetic": true,
+     "swapped_from": "train_v1_01716",
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.025], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.035, \"height_m\": 0.16, \"xy_m\": [0.58, 0.12]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": false
+   },
+   {
+    "id": "dev2_v0_microphone_01",
+    "task": {
+     "id": "dev2_v0_microphone_01",
+     "text": "put a microphone in the storage box",
+     "contract": {
+      "object": "microphone",
+      "target": "storage box",
+      "relation": "in"
+     },
+     "object_name": "microphone",
+     "target_name": "box",
+     "synthetic": true,
+     "swapped_from": "train_v1_00689",
+     "bucket": "eval_unseen_object",
+     "evidence": "reviewer_only",
+     "confidence": "medium",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.05, 0.05], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.1, \"xy_m\": [0.56, 0.13]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": true
+   },
+   {
+    "id": "dev2_v0_milk_00",
+    "task": {
+     "id": "dev2_v0_milk_00",
+     "text": "put the milk on the lunchbox",
+     "contract": {
+      "object": "milk",
+      "target": "lunchbox",
+      "relation": "on"
+     },
+     "object_name": "milk",
+     "target_name": "lunchbox",
+     "synthetic": true,
+     "swapped_from": "train_v1_01846",
+     "bucket": "eval_unseen_object",
+     "evidence": "reviewer_only",
+     "confidence": "medium",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.19], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.065, \"xy_m\": [0.58, 0.12]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": true
+   },
+   {
+    "id": "dev2_v0_soap_00",
+    "task": {
+     "id": "dev2_v0_soap_00",
+     "text": "pick up the soap from the table and put it in the container",
+     "contract": {
+      "object": "soap",
+      "target": "container",
+      "relation": "in"
+     },
+     "object_name": "soap",
+     "target_name": "container",
+     "synthetic": true,
+     "swapped_from": "train_v1_00218",
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.09, 0.055, 0.03], \"xy_m\": [0.42, -0.14], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.065, \"height_m\": 0.06, \"xy_m\": [0.58, 0.14]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": true
+   },
+   {
+    "id": "dev2_v0_syringe_00",
+    "task": {
+     "id": "dev2_v0_syringe_00",
+     "text": "put the syringe on the white plate",
+     "contract": {
+      "object": "syringe",
+      "target": "white plate",
+      "relation": "on"
+     },
+     "object_name": "syringe",
+     "target_name": "plate",
+     "synthetic": true,
+     "swapped_from": "train_v1_01018",
+     "bucket": "eval_unseen_object",
+     "evidence": "reviewer_only",
+     "confidence": "medium",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.015, 0.015], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.12]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": false
+   },
+   {
+    "id": "dev2_v0_teabag_02",
+    "task": {
+     "id": "dev2_v0_teabag_02",
+     "text": "put the teabag in the bin",
+     "contract": {
+      "object": "teabag",
+      "target": "bin",
+      "relation": "in"
+     },
+     "object_name": "teabag",
+     "target_name": "bin",
+     "synthetic": false,
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "medium",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.01], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.12, \"xy_m\": [0.58, 0.15]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": false
+   },
+   {
+    "id": "dev2_v0_toothpaste_00",
+    "task": {
+     "id": "dev2_v0_toothpaste_00",
+     "text": "pick up the toothpaste and put it in the green cup",
+     "contract": {
+      "object": "toothpaste",
+      "target": "green cup",
+      "relation": "in"
+     },
+     "object_name": "toothpaste",
+     "target_name": "cup",
+     "synthetic": false,
+     "bucket": "eval_unseen_object",
+     "evidence": "one_source",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.18], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+    "model": "Gemma 4 26B + our adapter",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+    "repo_shape": true
+   }
+  ],
+  "shot2": [
+   {
+    "id": "dev2_v0_avocado_02",
+    "task": {
+     "id": "dev2_v0_avocado_02",
+     "text": "pick up the avocado and put it in the white basket",
+     "contract": {
+      "object": "avocado",
+      "target": "white basket",
+      "relation": "in"
+     },
+     "object_name": "avocado",
+     "target_name": "basket",
+     "synthetic": true,
+     "swapped_from": "train_v1_00479",
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.08], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, -0.1]}}",
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.07, 0.055], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.09, \"xy_m\": [0.58, 0.15]}}",
+    "failed_check": "target_size_plausible",
+    "base_reason": "stage2:target_size_plausible",
+    "base_arm": {
+     "path_reachable": true,
+     "object_lifted": true,
+     "object_carried": true,
+     "goal_reached": true,
+     "object_released": true,
+     "object_at_rest": true
+    },
+    "base_source": "scenespec/results/hf/o_base.json",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)"
+   },
+   {
+    "id": "dev2_v0_crayon_01",
+    "task": {
+     "id": "dev2_v0_crayon_01",
+     "text": "place the crayon inside the clear cup",
+     "contract": {
+      "object": "crayon",
+      "target": "clear cup",
+      "relation": "in"
+     },
+     "object_name": "crayon",
+     "target_name": "cup",
+     "synthetic": false,
+     "bucket": "eval_unseen_object",
+     "evidence": "sources",
+     "confidence": "high",
+     "name_list": "sizes_names_v3_review"
+    },
+    "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.1, 0.015, 0.015], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, -0.1]}}",
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.008, 0.008, 0.09], \"xy_m\": [0.4, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.12, \"xy_m\": [0.6, 0.15]}}",
+    "failed_check": "object_fits_target",
+    "base_reason": "stage2:object_fits_target,object_size_plausible,target_size_plausible",
+    "base_arm": {
+     "path_reachable": true,
+     "object_lifted": true,
+     "object_carried": true,
+     "goal_reached": false,
+     "object_released": true,
+     "object_at_rest": true
+    },
+    "base_source": "scenespec/results/hf/o_base.json",
+    "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)"
+   }
+  ],
+  "shot3": {
+   "id": "multi_20261212_0019",
+   "task": {
+    "id": "multi_20261212_0019",
+    "kind": "clutter",
+    "bucket": "training_names",
+    "text": "The things on the table are a pothook, a master link, a splicing fid and a golf pencil. Throw the master link inside the white bowl.",
+    "contract": {
+     "objects": [
+      "pothook",
+      "master link",
+      "splicing fid",
+      "golf pencil"
+     ],
+     "task": [
+      "master link"
+     ],
+     "target": "white bowl",
+     "relation": "in"
+    },
+    "target_name": "bowl",
+    "held_out_name": null,
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"pothook\", \"shape\": \"box\", \"size_m\": [0.017, 0.049, 0.257], \"xy_m\": [0.33, 0.27], \"yaw_rad\": 0.0}, {\"name\": \"master link\", \"shape\": \"box\", \"size_m\": [0.005, 0.01, 0.017], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, {\"name\": \"splicing fid\", \"shape\": \"box\", \"size_m\": [0.009, 0.017, 0.163], \"xy_m\": [0.33, -0.02], \"yaw_rad\": 0.0}, {\"name\": \"golf pencil\", \"shape\": \"box\", \"size_m\": [0.006, 0.007, 0.085], \"xy_m\": [0.4, -0.23], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}, \"task_objects\": [\"master link\"]}",
+   "model": "Gemma 4 26B + our adapter",
+   "source": "scenespec/results/modal/m_m1b_tuned.json"
+  },
+  "shot4": {
+   "scenes": [
+    {
+     "id": "droid_00000",
+     "task": {
+      "text": "get a sweet from the counter and put it in the basket",
+      "object_name": "sweet",
+      "contract": {
+       "object": "sweet",
+       "target": "basket",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.022, 0.015], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00002",
+     "task": {
+      "text": "get the black spoon and put it in the colourless glass",
+      "object_name": "spoon",
+      "contract": {
+       "object": "black spoon",
+       "target": "colourless glass",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.032, 0.012, 0.16], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.038, \"height_m\": 0.12, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00003",
+     "task": {
+      "text": "get the carrot plush toy and place it in the silver pan",
+      "object_name": "toy",
+      "contract": {
+       "object": "carrot plush toy",
+       "target": "silver pan",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.05], \"xy_m\": [0.42, -0.17], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.045, \"xy_m\": [0.56, 0.14]}}"
+    },
+    {
+     "id": "droid_00004",
+     "task": {
+      "text": "get the glue stick from the table and put it inside the cup",
+      "object_name": "gluestick",
+      "contract": {
+       "object": "glue stick",
+       "target": "cup",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.025, 0.08], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00006",
+     "task": {
+      "text": "get the marker from the table and place it in the blue cup",
+      "object_name": "marker",
+      "contract": {
+       "object": "marker",
+       "target": "blue cup",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.13], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.55, 0.15]}}"
+    },
+    {
+     "id": "droid_00020",
+     "task": {
+      "text": "get the orange cup and place it in the black bowl",
+      "object_name": "cup",
+      "contract": {
+       "object": "orange cup",
+       "target": "black bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.085], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00022",
+     "task": {
+      "text": "get the orange screwdriver and put it in the colourless",
+      "object_name": "screwdriver",
+      "contract": {
+       "object": "orange screwdriver",
+       "target": "colourless",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.032, 0.032], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.06, \"xy_m\": [0.58, 0.14]}}"
+    },
+    {
+     "id": "droid_00032",
+     "task": {
+      "text": "get the purple raspberry from the table and put it in the white bowl",
+      "object_name": "raspberry",
+      "contract": {
+       "object": "purple raspberry",
+       "target": "white bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.025, 0.02, 0.018], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.055, \"xy_m\": [0.58, 0.12]}}"
+    },
+    {
+     "id": "droid_00034",
+     "task": {
+      "text": "get the red sauce bottle and put in the blue cup",
+      "object_name": "bottle",
+      "contract": {
+       "object": "red sauce bottle",
+       "target": "blue cup",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.045, 0.045, 0.12], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.14, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00035",
+     "task": {
+      "text": "get the toy banana and put it in the black bowl",
+      "object_name": "banana",
+      "contract": {
+       "object": "toy banana",
+       "target": "black bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.045, 0.04], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.3}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.58, 0.14]}}"
+    },
+    {
+     "id": "droid_00036",
+     "task": {
+      "text": "get the toy squishy watermelon and put it in the green pot",
+      "object_name": "watermelon",
+      "contract": {
+       "object": "toy squishy watermelon",
+       "target": "green pot",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.06, 0.05], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.12, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00038",
+     "task": {
+      "text": "get the yellow block and place it in the blue cup",
+      "object_name": "block",
+      "contract": {
+       "object": "yellow block",
+       "target": "blue cup",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.09, \"xy_m\": [0.58, 0.12]}}"
+    },
+    {
+     "id": "droid_00043",
+     "task": {
+      "text": "lift the battery and put it in the white remote",
+      "object_name": "battery",
+      "contract": {
+       "object": "battery",
+       "target": "white remote",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.015, 0.016], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.045, \"height_m\": 0.05, \"xy_m\": [0.58, 0.12]}}"
+    },
+    {
+     "id": "droid_00044",
+     "task": {
+      "text": "lift the blue clip and put it in the green bowl",
+      "object_name": "clip",
+      "contract": {
+       "object": "blue clip",
+       "target": "green bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.032, 0.018, 0.012], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.3}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.055, \"xy_m\": [0.58, 0.12]}}"
+    },
+    {
+     "id": "droid_00046",
+     "task": {
+      "text": "lift the blue small cube on the top most left from the table and put it in the green bowl",
+      "object_name": "cube",
+      "contract": {
+       "object": "blue small cube",
+       "target": "green bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.03, 0.03], \"xy_m\": [0.65, 0.25], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.07, \"height_m\": 0.05, \"xy_m\": [0.45, -0.12]}}"
+    },
+    {
+     "id": "droid_00048",
+     "task": {
+      "text": "lift the coke and put it in the black bowl",
+      "object_name": "coke",
+      "contract": {
+       "object": "coke",
+       "target": "black bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.066, 0.066, 0.122], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.07, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00050",
+     "task": {
+      "text": "lift the drink can and put it in the black bowl",
+      "object_name": "can",
+      "contract": {
+       "object": "drink can",
+       "target": "black bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.066, 0.066, 0.122], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.07, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00053",
+     "task": {
+      "text": "lift the grey pillow case cover and put it in the washing basket",
+      "object_name": "cover",
+      "contract": {
+       "object": "grey pillow case cover",
+       "target": "washing basket",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.15], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.14, \"height_m\": 0.25, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "id": "droid_00062",
+     "task": {
+      "text": "lift the salt shaker and put it in the cup",
+      "object_name": "shaker",
+      "contract": {
+       "object": "salt shaker",
+       "target": "cup",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.035, 0.035, 0.075], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.12]}}"
+    },
+    {
+     "id": "droid_00063",
+     "task": {
+      "text": "lift the scissors to the right from the table and put it in the black stationary cup",
+      "object_name": "scissors",
+      "contract": {
+       "object": "scissors",
+       "target": "black stationary cup",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.055, 0.012, 0.16], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.1, \"xy_m\": [0.55, 0.15]}}"
+    },
+    {
+     "id": "droid_00065",
+     "task": {
+      "text": "lift the snickers chocolate and put it in the bowl",
+      "object_name": "chocolate",
+      "contract": {
+       "object": "snickers chocolate",
+       "target": "bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.105, 0.032, 0.022], \"xy_m\": [0.42, -0.14], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.055, \"xy_m\": [0.58, 0.12]}}"
+    },
+    {
+     "id": "droid_00075",
+     "task": {
+      "text": "move the plate on top of the silver container",
+      "object_name": "plate",
+      "contract": {
+       "object": "plate",
+       "target": "silver container",
+       "relation": "on"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.07, 0.02], \"xy_m\": [0.4, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.1, \"xy_m\": [0.6, 0.15]}}"
+    },
+    {
+     "id": "droid_00076",
+     "task": {
+      "text": "move the toy bread in the container to the left",
+      "object_name": "bread",
+      "contract": {
+       "object": "toy bread",
+       "target": "container",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.05], \"xy_m\": [0.5, 0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.08, \"xy_m\": [0.5, -0.12]}}"
+    },
+    {
+     "id": "droid_00078",
+     "task": {
+      "text": "move the white box in the clear container to the left",
+      "object_name": "box",
+      "contract": {
+       "object": "white box",
+       "target": "clear container",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.05], \"xy_m\": [0.5, 0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.5, -0.12]}}"
+    }
+   ],
+   "model": "Gemma 4 26B + earlier adapter (v11)",
+   "source": "scale run scenes.jsonl (private dataset repo, scenes_v0/)",
+   "numbers": null
+  },
+  "shot5": {
+   "pairs": [
+    {
+     "episode": 0,
+     "sentence": "Put the marker in the pot",
+     "real": "pairs/ep000_real.jpg",
+     "id": "droid_02540",
+     "task": {
+      "text": "put the marker in the pot",
+      "object_name": "marker",
+      "contract": {
+       "object": "marker",
+       "target": "pot",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.018, 0.018], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.12, \"xy_m\": [0.58, 0.14]}}"
+    },
+    {
+     "episode": 21,
+     "sentence": "Put the orange rubber duck into the pot",
+     "real": "pairs/ep021_real.jpg",
+     "id": "droid_02783",
+     "task": {
+      "text": "put the orange rubber duck into the pot",
+      "object_name": "duck",
+      "contract": {
+       "object": "orange rubber duck",
+       "target": "pot",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.06, 0.07], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.12, \"xy_m\": [0.58, 0.15]}}"
+    },
+    {
+     "episode": 54,
+     "sentence": "Put the marker inside the cup",
+     "real": "pairs/ep054_real.jpg",
+     "id": "droid_02569",
+     "task": {
+      "text": "put the marker inside the cup",
+      "object_name": "marker",
+      "contract": {
+       "object": "marker",
+       "target": "cup",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.13], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.55, 0.15]}}"
+    },
+    {
+     "episode": 60,
+     "sentence": "Put the green block in the bowl",
+     "real": "pairs/ep060_real.jpg",
+     "id": "droid_02249",
+     "task": {
+      "text": "put the green block in the bowl",
+      "object_name": "block",
+      "contract": {
+       "object": "green block",
+       "target": "bowl",
+       "relation": "in"
+      }
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}}"
+    }
+   ],
+   "model": "Gemma 4 26B + earlier adapter (v11)"
+  },
+  "shot6": {
+   "lines": [
+    [
+     "dev",
+     "220 of 257",
+     "base Gemma 75"
+    ],
+    [
+     "held-out object names",
+     "168 of 210",
+     "base Gemma 59"
+    ],
+    [
+     "multi-object",
+     "155 of 300",
+     "base Gemma with examples 14"
+    ],
+    [
+     "6,000 scenes",
+     "97 percent pass",
+     "about 0.24 cents each"
+    ]
+   ],
+   "sources": "competition/submission.yaml, competition/writeup_material (13_entry_now, 11_multi_object, 5_scale_run)"
+  }
+ }
+}

@@ -2214,3 +2214,27 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     matches, or every match needs more than 2.0 times stretch (the limit of the earlier meshes). Then the earlier
     mesh table is tried, then the box. A named colour replaces the shape's main colour when it is further than 0.35
     from it.
+- 2026-12-07, evening, before the full draft of the video is rendered (the video fork's choices; code
+  `scenespec/video/`, scenes in `scenespec/video/shots_v0.json`). Every scene is a saved answer; no layout is
+  shuffled (the layout sampler is not used in the video).
+  - Shot 1 (three tasks): dev tasks in id order where the entry's answer (the adapter with the donor vote,
+    `m_m1_dev.json`) passes stages 1 to 3 and the scripted arm succeeds, different object names; the first three,
+    not all with the same relation; a candidate with a real shape on file goes first. Shown as "Gemma 4 26B + our
+    adapter".
+  - Shot 2 (base beside ours): dev tasks in id order where base Gemma's saved answer (`hf/o_base.json`, the run
+    that scores 75 of 257) is readable and compiles and fails a stage 2 or 3 check while the entry's answer passes
+    with the arm succeeding; the first such task, then the next whose first failed check has another name:
+    `dev2_v0_avocado_02` (target_size_plausible) and `dev2_v0_crayon_01` (object_fits_target). The arm runs in
+    both scenes; the check name is shown over base Gemma's side.
+  - Shot 3: the first clutter item with 4 objects of the second multi-object test whose answer by the adapter
+    passes stages 1 to 4: `multi_20261212_0019`.
+  - Shot 4: the first 24 verified scale-run scenes that pass stage 4, different object names, playing at once, then
+    the montage of scale-run pictures; named on screen as the earlier adapter (v11), which wrote those 6,000.
+  - Shot 5: the demo's first four real next to sim pairs whose scene is a scale-run scene; left a frame of the
+    public lerobot/droid_100 sample, labelled "DROID episode N".
+  - Shot 6: numbers only: dev 220 of 257 (base Gemma 75); held-out object names 168 of 210 (59); multi-object 155 of
+    300 (base Gemma with examples 14); 6,000 scenes, 97 percent pass, about 0.24 cents each.
+  - Render: MuJoCo's own renderer with EGL on one T4 per clip, 1920 x 1080, 30 frames a second, shadows and
+    reflections on, 4x multisampling, a procedural plank texture made in code, one key light with shadows and one
+    fill light, the Menagerie Panda's visual meshes; the arm's motion is the scripted controller's, played faster
+    than real time (a 14.6 s attempt in about 5 s). H.264, yuv420p.

@@ -2168,3 +2168,7 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     scripted controller (the ceiling) and the final policies are run on it once.
   - **Sameness table.** From saved answers only: the share of parsable scenes whose object position is the writer's
     most common object position, the same for the target position, and the share with yaw 0.
+- 2026-12-07, evening. Participant, again: **the limits for OpenAI and grok (xAI) are unlimited.** The caps of 12 and
+  18 dollars in the evening block no longer apply; estimates are still given before each paid call. The two runs on
+  the 1,000 items of seed 20261208 were started with stop lines near 10.7 and 17.0 dollars; if one stops short it
+  is finished from its cache.

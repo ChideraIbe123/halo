@@ -1,3 +1,5 @@
+Measured on scenes our model laid out; not a scaling result. The numbers to quote are in 17_policy_retest.md.
+
 | training scenes | test set one: seed 0 | seed 1 | mean | test set two: seed 0 | seed 1 | mean |
 |---|---|---|---|---|---|---|
 | 50 | 60.2 | 71.8 | 66.0 | 57.7 | 68.3 | 63.0 |

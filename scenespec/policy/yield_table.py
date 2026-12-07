@@ -32,11 +32,11 @@ for name, c in ch.items():
                                 failed_checks=dict(collections.Counter(f for r in mine for f in r['failed'])))
 out["generation"] = dict(job="p_y", gpu="H100", seconds=3067.8, plain_generate_s=899.7, fewshot_generate_s=2094.0)
 json.dump(out, open(S + '/policy/yield.json', 'w'), indent=1)
-hdr = ["system", "sentences", "usable recordings", "policy success on test set one, percent", "passed of 500"]
+hdr = ["system", "sentences", "usable recordings", "policy success on test set one (scenes our model laid out), percent", "passed of 500"]
 lines = [[n, 2000, v['usable_recordings'], v['test_set_one']['percent'], v['test_set_one']['passed']] for n, v in out['systems'].items()]
 with open('competition/writeup_material/10_policy_yield.csv', 'w', newline='') as f:
     csv.writer(f).writerows([hdr] + lines)
-text = ["| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)] + ["| " + " | ".join(str(x) for x in l) + " |" for l in lines]
+text = ["The policy numbers here were measured on scenes our model laid out; not a scaling result. The comparison to quote is in 17_policy_retest.md.", "", "| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)] + ["| " + " | ".join(str(x) for x in l) + " |" for l in lines]
 text += ["", "Usable recording: the answer passes stage 1, the stage 2 checks that need no size reference and stage 3, and the scripted controller does the task. Test set one was written by our model. Information only.", "Where the test scenes came from: test set one is 500 scale-run scenes written by our own model (the v11 adapter with the fast donors) in which the scripted controller succeeded. That favours the policy trained on our model's pile; the neutral test (14_policy_neutral.md), on scenes no model wrote, is the comparison that counts.", "Source: scenespec/results/policy_v0.json, under `more` (scenespec/policy/yield_table.py)."]
 open('competition/writeup_material/10_policy_yield.md', 'w').write("\n".join(text) + "\n")
 print(json.dumps({n: (v['checks'], v['usable_recordings'], v['test_set_one']) for n, v in out['systems'].items()}))

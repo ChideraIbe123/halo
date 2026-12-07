@@ -59,7 +59,8 @@ def main():
     lines.append(["scripted controller (ceiling, by selection)", 100.0, 100.0, 100.0, 100.0, 100.0, 100.0])
     with open(material / "10_policy_success.csv", "w", newline="") as file:
         csv.writer(file).writerows([header] + lines)
-    text = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(str(v) for v in line) + " |" for line in lines]
+    text = ["Measured on scenes our model laid out; not a scaling result. The numbers to quote are in 17_policy_retest.md.", "",
+            "| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(str(v) for v in line) + " |" for line in lines]
     text += ["", "Percent of scenes where the learned policy passes the stage 4 test, closed loop. Test set one: 500 scenes with object names in no training scene. Test set two: 300 scenes with training names in new layouts.",
              f'Rule: {rule["text"]}. All scenes {rule["all_scenes_mean_percent"]}, 50 scenes {rule["fifty_scenes_mean_percent"]}, gain {gain} points (mean of two seeds): {"met" if rule["met"] else "not met"}.',
              "Where the test scenes came from: both test sets are scale-run scenes written by our own model (the v11 adapter with the fast donors) in which the scripted controller succeeded. That favours a policy trained on our model's scenes; the neutral test (14_policy_neutral.md) uses scenes no model wrote.",
@@ -81,6 +82,7 @@ def main():
     axis.set_xticklabels([f"{count[size]:,}" for size in SIZES])
     axis.set_xlabel("Training scenes (scenes written by our model, recorded with the scripted controller)")
     axis.set_ylabel("Scenes where the learned policy succeeds (percent)")
+    axis.set_title("Measured on scenes our model laid out; not a scaling result", fontsize=9, loc="left")
     axis.set_ylim(0, 108)
     axis.spines[["top", "right"]].set_visible(False)
     axis.legend(loc="lower right", fontsize=8, frameon=False)

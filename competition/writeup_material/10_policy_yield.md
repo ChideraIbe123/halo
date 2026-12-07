@@ -1,4 +1,6 @@
-| system | sentences | usable recordings | policy success on test set one, percent | passed of 500 |
+The policy numbers here were measured on scenes our model laid out; not a scaling result. The comparison to quote is in 17_policy_retest.md.
+
+| system | sentences | usable recordings | policy success on test set one (scenes our model laid out), percent | passed of 500 |
 |---|---|---|---|---|
 | base Gemma, plain prompt | 2000 | 1091 | 11.6 | 58 |
 | base Gemma, few-shot prompt | 2000 | 1563 | 63.6 | 318 |

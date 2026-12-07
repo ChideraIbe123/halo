@@ -2001,3 +2001,8 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   self-improvement rounds is replaced by what is left on the Hugging Face account. Both rounds run (about 30
   dollars in all by my estimate, 4.25 spent). I cannot read the account balance from the command line; the billing
   page is the truth, and a job that cannot be paid for will fail to start.
+- 2026-12-07, outcome. **Rehearsal of the multi-object adapter: passes.** From a fresh clone of the clean branch
+  (9c3ce3e8, cut at a2a3ebac), seed 0, job `m_re3` (6,683.2 s; training 5,075.3 s, 26,679 rows): dev alone 196,
+  self-splice 209, donor vote 223 (needed 208); second multi-object test 160 of 300 (needed 150; clutter 76, two
+  object 84; stage 4: 128). The submitted adapter: dev 198, 212, 220; second test 155. **The entry moves to the
+  multi-object adapter** (training set: the v12 rows plus the 6,000 v1 rows; seed 0; `adapters/run-m1`).

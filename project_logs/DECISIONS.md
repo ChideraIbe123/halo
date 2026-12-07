@@ -1586,3 +1586,70 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   request; about 0.75 dollars spent (`scenespec/results/demo_v0.json`).
 - 2026-12-06, night, money. Modal 44.15 dollars by the billing summary (88.19 to 132.34; cap 65), balance about
   97.66. OpenAI 0, xAI 0, Nebius 0, Hugging Face 0.
+- 2026-12-06, late. Participant's decisions (block "December 6, late", reply to the report at 7c5a1f74):
+  - **v12 rule not met; candidates A and B are closed.** The all tuned vote stays as a finding: it gains on new
+    names and loses 8 on dev.
+  - **One confirmation of v12 with the official method. This step was added after the v12 scores were seen.** The
+    information row (v12 with the official method unchanged) was better than the current entry on all four sets on
+    the mean of two seeds, and v12 passed the general checks on both seeds. It was not a named candidate (the
+    participant's design mistake, in their words).
+  - **The official method does not change again:** three fast donors, with the adapter at strength 0.5 as the only
+    tuned donor.
+  - **Ministral is closed.** Both tries failed the general check rule on GSM8K. No second entry. Its numbers stay
+    as a result.
+  - **v13 (below) is the last training experiment for the entry.** After it, only a model from the RL work can
+    replace the adapter, under the rule already logged.
+  - **Rule for the v12 confirmation, before any score. One try.** 1,000 new items, generator seed 20261208, default
+    buckets (the unseen bucket holds only held-out names of the v12 split). v12 seed 0 replaces v11 seed 0 as the
+    adapter only if, with the official method, it passes at least 15 more of these 1,000 items than v11 seed 0 and
+    its seen bucket is not more than 5 below. Dev is already known: 213 for v12 seed 0 against 214. The eval command
+    runs on Modal for base Gemma, v11 seed 0 and v12 seed 0. If the rule fails, v11 stays and the move is skipped.
+  - **v13, the last training experiment, before any row or score.** Training set: the v12 set plus three kinds of
+    rows built on CPU from the training part of the size table; held-out names stay out of every row. Range rows:
+    one per training-part name, a question that asks for the smallest and largest typical size, answered with the
+    table range. More scene rows: up to 6 per new name (v12: up to 2). Fit rows: scene rows where the object only
+    just fits its container, up to 2,000. Replay rows stay at 10 percent or more. Two seeds, v11 settings. Scored
+    with the official method on dev, set A and the 1,000 generated items of seed 20261206; the adapter alone is
+    reported for information.
+  - **v13 rule. One try.** v13 goes forward only if, on the mean of two seeds with the official method, all hold:
+    dev 214 or more, generated seen 442 or more, generated unseen 250 or more, set A 170 or more. Only then: the four
+    general checks on both seeds, same bar as before, and v13 seed 0 on the new items of seed 20261208; it replaces
+    the adapter standing after the v12 confirmation only if it passes at least 15 more of those items. The manifest
+    is not touched for v13; the participant decides. Stop at 25 dollars.
+  - Demo, still private: a refused request must not wake the GPU (a CPU check in front), precomputed examples, a
+    daily cap, a short idle window, a cheaper GPU if it fits. Stop at 5 dollars. A data-only folder of material for
+    the writeup.
+  - Caps for this block: Modal 55 dollars. OpenAI, xAI, Nebius and Hugging Face 0.
+- 2026-12-06, late, fixed before any v13 row or score, and before any score on the new items (Claude's readings and
+  choices):
+  - Official method for v12 in the confirmation: the eval command with `--vote_names
+    scenespec/data/train_names_v12.json` (the names with a scene row in the v12 set), as in the information row;
+    v11 keeps the default names file. All three jobs on one H200, the eval command's own path.
+  - **The range question, written once:**
+    "What are the smallest and the largest typical real-life size of this object: {object}" / blank line / "It is a
+    small item on a table that a robot arm picks up. If it is an animal or a vehicle, it is a toy." / blank line /
+    "Answer with two lines and nothing else, in this form:" / "smallest: L x W x H cm" / "largest: L x W x H cm" /
+    "where L, W and H are the length, width and height in centimetres, as numbers."
+    The answer is the table range (the scorer's range for the name), each line largest extent first, in the number
+    format of the size rows.
+  - More scene rows: rows 1 and 2 of a name are the v12 rows, unchanged. Rows 3 to 6 are built as v12's second row
+    (a size drawn inside the table range, a new target and relation slot per row, the full checker on stages 1 to 3
+    against the table range), from up to 48 training sentences per name. **A cap on their total, set from the
+    25 dollar limit before any row is built: 9,000 new scene rows** (v12's rule had a cap of 6,000 for the same
+    reason); under the cap, a name's third row goes before any name's fourth row.
+  - Fit rows: for a name with a scene row and a training sentence with a container, where the name's typical size
+    does not fit the container of that row but some size in its table range does: the object gets the largest size
+    that fits, found by shrinking the typical size toward the low end of the range in steps of 2 percent, kept only
+    if the full checker passes (stages 1 to 3). One per name, at most 2,000. Only names that already have a scene
+    row, so the names file of the vote stays `train_names_v12.json`.
+  - Replay: new prompts drawn as for v12 (seed 20261207, none shared with the v11 or v12 replay rows or a check
+    set), answered by base Gemma, the same filters, until replay is 10 percent or more.
+  - **Scoring v13 within the 25 dollars.** The base model's donor answers (few-shot and direct size question) do
+    not depend on the adapter, and the names that need them are the same as for v12. The v13 jobs therefore generate
+    only the adapter's answers (full strength and strength 0.5: the eval command with `--self_splice --out`), and the
+    donor vote is then scored on the Mac with the eval command's `--answers` path, taking the base donor answers
+    saved by the v12 seed 0 jobs for the same tasks. Checked before any v13 score: this path must reproduce the v12
+    seed 0 scores from its own saved answers, and the base donor answers saved by the two v12 seeds must be the same
+    texts. Training and these jobs run on an H100 (56 GB peak in training; 4.29 against 4.99 dollars an hour).
+  - If the v13 rule passes and the remaining steps do not fit under 25 dollars, the general checks go first and the
+    rest is reported as not run.

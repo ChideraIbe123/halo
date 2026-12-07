@@ -2130,3 +2130,41 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   - API only, caps OpenAI 12 and xAI 18 dollars: sol and grok with the few-shot prompt on the 1,000 items of seed
     20261208, so the comparison with the entry uses one set. (grok on the second multi-object test is already
     finished: 300 of 300 answers, 78 passed.)
+- 2026-12-07, layout fix and policy retest, design fixed before any score of this block exists (Claude's choices;
+  the participant's decisions are logged above by the main thread). CPU only; the draws, the checker, the
+  recordings, the training and the policy runs are on the Mac; no GPU job and no model call.
+  - **Layout sampler** (`scenespec/policy/layout.py`, not part of the judged eval). It takes a verified scene and
+    keeps the object, its size and the target (kind, footprint, half-width, height) as written. It redraws the
+    object and target positions uniformly over the spec's x and y bounds and the yaw (0 for half the draws, uniform
+    over the spec's range for the other half), the same rules as the first neutral test, redrawing positions up to
+    50 times until the checker's start gap holds. One random stream per scene id, seed 20261211; up to 5 draws a
+    scene, the first that passes is kept. Check: the scale-run scenes and the yield piles were verified with no
+    size reference (stage 1, the stage 2 checks that need no size reference, stage 3), so a resampled scene must
+    pass that same check.
+  - **Training piles.** The sampler is applied to the policy test's 4,583 training scenes; the scripted arm is
+    recorded again in each kept scene and only recordings where it succeeds are used. Subsets of 50, 200 and 1,000
+    are the first recorded scenes in the same hash order as before, nested; "all" is every recorded scene. Two
+    seeds each (0 and 1). The same network, state, action, idle-frame rule and settings as the policy test, unless
+    a change is logged first; any such change is decided on validation scenes only: 100 resampled training scenes
+    outside the 1,000 subset.
+  - **Equal layouts for the three writers.** The same sampler on the three piles of the yield comparison (1,091,
+    1,563 and 1,773 usable scenes), the arm recorded again, one policy a pile, seed 0.
+  - **First neutral test: the working test.** Every policy of this block is scored on it as the work goes, next
+    to the old numbers.
+  - **Correction rounds, only if the all scenes policy (mean of two seeds) is under 70 percent on the first
+    neutral test.** A round: each all scenes policy runs closed loop in 1,000 resampled training scenes (the next
+    1,000 in hash order each round, wrapping); at every visited state the scripted controller's command is the
+    label: the command its own recording of that scene gives at the recorded frame nearest to the visited state
+    (fingertip position, gripper opening and object position; idle frames left out; the search moves forward only,
+    within 20 frames of the last match). The new pairs are added to that seed's training pairs and the policy is
+    retrained from scratch with the same settings. **Stopping rule: stop when the mean of the two seeds reaches 70
+    percent on the first neutral test, or after 5 rounds, or when 3 hours of wall clock have passed since the first
+    round began, whichever comes first.** Round count and scores per round are reported.
+  - **Final policies:** the two all scenes policies after the last correction round (or as first trained, if no
+    round is run), and the three equal-layout pile policies as trained.
+  - **Second neutral test, scored once at the end.** 500 scenes built as the first (the same rules and checker),
+    seed 20261210, with object names that are in no scale-run sentence and were not drawn for the first neutral
+    test (none of its 660 draws). It is built now and nothing is run on it until the final policies exist; then the
+    scripted controller (the ceiling) and the final policies are run on it once.
+  - **Sameness table.** From saved answers only: the share of parsable scenes whose object position is the writer's
+    most common object position, the same for the target position, and the share with yaw 0.

@@ -18,4 +18,12 @@
 | general check: ifeval | 165 | 171 |
 | general check: tool_use | 164 | 164 |
 
+| Dev /257 and the second multi-object test /300 | alone | self-splice | donor vote | multi-object |
+|---|---|---|---|---|
+| Submitted adapter | 198 | 212 | 220 | 155 |
+| Retrained from a clean copy | 196 | 209 | 223 | 160 |
+| Clean rerun from a fresh clone | 198 | 212 | 220 | |
+| Needed by the rule | | | 208 | 150 |
+
+Test scenes: written by each adapter for the task sentences of dev (257), held-out set A (210), the generated items of seed 20261208 (1,000) and the second multi-object test (300).
 Source: scenespec/results/entry_v2.json (job files m_m1, m_gate, m_re3, m_m1b), scenespec/results/general_check_multi_v1.json.

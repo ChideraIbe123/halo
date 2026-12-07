@@ -11,4 +11,5 @@
 | 2026-12-06 | Three fast donors in place of four (no rule: a decision on run time) | none: the four-donor run took 137 minutes on 1,000 generated items, over the 2 hour limit | dev 214 against 213, set A 156 against 157, generated 654 against 653 | decision; three fast donors official | 2026-12-06, night |
 | 2026-12-06 | v12 seed 0 on 1,000 new items (seed 20261208), official method | replaces v11 seed 0 only if it passes at least 15 more of the 1,000 items and its seen bucket is not more than 5 below | 679 against 662; seen bucket 444 against 440 | met; the adapter is v12 seed 0 | 2026-12-06, late, outcome; scenespec/results/confirm_v12_v0.json |
 
+Test scenes: written by the adapter under test for the set named in each rule (dev, set A, generated items, the multi-object tests).
 Source: project_logs/DECISIONS.md, collected by hand

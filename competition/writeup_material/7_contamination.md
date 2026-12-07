@@ -16,4 +16,5 @@
 | generated 1,000, seed 20261208: eval_seen | 500 | 500 | 0 | 1 | 0 | 38 | 146 | 146 | 500 |
 | generated 1,000, seed 20261208: eval_unseen_object | 500 | 500 | 0 | 0 | 0 | 50 | 229 | 0 | 0 |
 
+No scenes: task sentences and object names only.
 Source: scenespec/results/contamination_v1.json (scenespec/analysis/contamination.py). Training set sft_v12.jsonl: 20679 rows, 13230 scene rows, 8206 distinct sentences, 885 with the object masked, 2934 names with a scene row. Sentences and names only; no model answer and no score. Near duplicate: not an exact match, and the word-set Jaccard similarity with a training sentence is 0.8 or more, on sentences in lower case with punctuation removed. Object swapped: not an exact match, and equal to a training sentence once each side's own object phrase is replaced by a placeholder.

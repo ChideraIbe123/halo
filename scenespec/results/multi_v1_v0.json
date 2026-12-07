@@ -571,6 +571,129 @@
      "stage2:objects_do_not_overlap": 2,
      "stage2:task_objects_fit_together": 1
     }
+   },
+   "gpt-6.2-sol, few-shot v1 prompt (context)": {
+    "all": {
+     "passed": 119,
+     "of": 300,
+     "stage1": 300,
+     "stage4": 107
+    },
+    "clutter": {
+     "passed": 48,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 43
+    },
+    "two": {
+     "passed": 71,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 64
+    },
+    "training_names": {
+     "passed": 72,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 63
+    },
+    "held_out_name": {
+     "passed": 47,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 44
+    },
+    "training_names, clutter": {
+     "passed": 29,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 26
+    },
+    "training_names, two": {
+     "passed": 43,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 37
+    },
+    "held_out_name, clutter": {
+     "passed": 19,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 17
+    },
+    "held_out_name, two": {
+     "passed": 28,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 27
+    },
+    "first_failed_check": {
+     "stage2:object_sizes_plausible": 145,
+     "stage2:target_size_plausible": 30,
+     "stage2:nothing_overlaps_the_target_at_start": 5,
+     "stage2:objects_do_not_overlap": 1
+    }
+   },
+   "grok-4.7, few-shot v1 prompt (context)": {
+    "all": {
+     "passed": 78,
+     "of": 300,
+     "stage1": 300,
+     "stage4": 67
+    },
+    "clutter": {
+     "passed": 28,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 23
+    },
+    "two": {
+     "passed": 50,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 44
+    },
+    "training_names": {
+     "passed": 48,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 38
+    },
+    "held_out_name": {
+     "passed": 30,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 29
+    },
+    "training_names, clutter": {
+     "passed": 17,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 12
+    },
+    "training_names, two": {
+     "passed": 31,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 26
+    },
+    "held_out_name, clutter": {
+     "passed": 11,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 11
+    },
+    "held_out_name, two": {
+     "passed": 19,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 18
+    },
+    "first_failed_check": {
+     "stage2:object_sizes_plausible": 183,
+     "stage2:target_size_plausible": 27,
+     "stage2:nothing_overlaps_the_target_at_start": 12
+    }
    }
   },
   "rule_on_this_test": {
@@ -579,6 +702,11 @@
    "difference_points": 47.0,
    "needed": 20,
    "passes": true
+  },
+  "api_dollars": {
+   "sol": 2.2434,
+   "grok": 15.2161
   }
- }
+ },
+ "quoted_number": "the second test: 155 of 300 for the adapter against 14 for base Gemma with examples (participant, 2026-12-07)"
 }

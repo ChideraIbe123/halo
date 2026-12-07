@@ -2099,3 +2099,11 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   on few-shot or tuned scenes pass 0 to 2 of 239. Reading by the fork: the scene writers place objects in narrow,
   repeated positions (our model: x 0.42 in 90 percent of scenes, yaw 0 in 97 percent), so positions drawn over the
   whole range are outside what any policy saw (`scenespec/results/policy_neutral_v0.json`). About 0.09 dollars.
+- 2026-12-07, outcome. grok-4.7 with the few-shot v1 prompt on the second multi-object test: 78 of 300 (training
+  names 48 of 150, held-out name 30 of 150; stage 4: 67). **Cost 15.22 dollars, 0.22 over the xAI cap of 15:** my
+  guard stopped new calls at 14.40 but the 16 calls in flight finished. The run dropped its connection once at 142
+  answers and was restarted from its cache. Second test, all four rows: base Gemma few-shot 14, the adapter 155,
+  sol 119, grok 78.
+- 2026-12-07, money for the afternoon block. OpenAI 2.24 (cap 6). xAI 15.22 (cap 15). Modal CPU 0.09 (cap 2); no
+  GPU job started; balance about 21.41 by the billing summary (208.59). Hugging Face: the round 1 training job
+  finished (9.34); about 17.84 for the rounds in all.

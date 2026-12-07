@@ -1,6 +1,6 @@
 {
  "note": "Platform usage, facts from the project logs, the paid-call ledger and Modal's billing report. Covers work through 2026-12-07 01:20 local. Add later days as new entries.",
- "covers_through": "2026-12-07 14:15 local",
+ "covers_through": "2026-12-07 17:30 local",
  "platforms": {
   "Modal": {
    "what": "Gemma inference for scoring and for proposing training rows; fine-tuning runs v1 to v4; the eval command on dev, the saved answers for set A, reruns from a clean clone; the neighbors donor answers; the Ministral 3 8B trial (training and answers); parallel checker runs on CPU.",
@@ -23,7 +23,7 @@
     "CPU_core_hours": 26.5,
     "basis": "`modal billing report --start 2026-12-01 --show-resources`, read 2026-12-06 before any job of that day: dollars per resource divided by the listed rate (H200 4.99, H100 4.29 dollars an hour, CPU 0.0473 a core-hour)"
    },
-   "dollars_total": 209.16,
+   "dollars_total": 209.25,
    "dollars_basis": "Modal billing report, read 2026-12-06 before any job of that day (apps 43.86 and network egress 0.15; volumes 0.81 inside free storage). All paid from credit; billed cost 0. Plus 41.65 by the billing summary for the block of 2026-12-06 late.",
    "entries": [
     {
@@ -79,6 +79,12 @@
      },
      "dollars": 35.02,
      "basis": "`modal billing summary`, ephemeral apps 173.76 before and 208.78 after"
+    },
+    {
+     "when": "2026-12-07 (local), 14:15 to 17:30",
+     "what": "policy neutral test on CPU",
+     "dollars": 0.09,
+     "basis": "billing summary, 208.50 to 208.59"
     }
    ],
    "by_app": {
@@ -115,8 +121,8 @@
     "H200_hours": 20.7,
     "basis": "HUGGINGFACE_LOG.md running total: job running seconds at 5.00 dollars an hour; hours are the dollars divided by 5.00"
    },
-   "dollars_total": 103.7,
-   "dollars_basis": "estimate in HUGGINGFACE_LOG.md from running seconds at 5.00 dollars an hour; not read from the billing page",
+   "dollars_total": 121.54,
+   "dollars_basis": "estimate in HUGGINGFACE_LOG.md from running seconds at 5.00 dollars an hour; not read from the billing page Plus 17.84 on 2026-12-07.",
    "entries": [
     {
      "when": "2026-12-02 to 2026-12-04",
@@ -129,6 +135,12 @@
      "what": "none",
      "dollars": 0,
      "basis": "no job run"
+    },
+    {
+     "when": "2026-12-07",
+     "what": "self-improvement rounds: a cancelled job (1.33), a failed A100 job (2.92), the round 1 answers (4.25), the round 1 training and tests (9.34)",
+     "dollars": 17.84,
+     "basis": "running minutes at the listed price (h200 5.00, a100-large 2.50 dollars an hour); the billing page is the truth"
     }
    ],
    "notes": "Credit left by the participant's reading: 31.71 dollars."
@@ -207,8 +219,8 @@
    "units": {
     "tokens": "not totaled in the logs; per-run token counts are in the frontier output files (scenespec/results/frontier_*_outputs.json)"
    },
-   "dollars_total": 289.82,
-   "dollars_basis": "sum of the entries: one dashboard reading, then token counts and the ledger. Small calls that the logs do not price may be missing. The dashboard is the truth.",
+   "dollars_total": 294.31,
+   "dollars_basis": "sum of the entries: one dashboard reading, then token counts and the ledger. Small calls that the logs do not price may be missing. The dashboard is the truth. Plus 4.49 on 2026-12-07.",
    "entries": [
     {
      "when": "through 2026-12-02 11:30 CST",
@@ -281,6 +293,12 @@
      "what": "leaderboard rows: gpt-6.2-astra and gpt-6.2-sol on the generated items, dev and set A; 4,946 requests, 11.90 M input and 0.68 M output tokens",
      "dollars": 70.06,
      "basis": "ledger line leaderboard_v2_openai"
+    },
+    {
+     "when": "2026-12-07",
+     "what": "gpt-6.2-sol on both multi-object tests (300 items each), few-shot v1 prompt",
+     "dollars": 4.49,
+     "basis": "token counts of the calls at 2 and 10 dollars per million"
     }
    ]
   },
@@ -296,8 +314,8 @@
    "units": {
     "tokens": "not totaled in the logs; per-run token counts are in the frontier output files"
    },
-   "dollars_total": 102.01,
-   "dollars_basis": "sum of the entries, by token count and the ledger; plus at most about 0.80 not in the ledger",
+   "dollars_total": 131.05,
+   "dollars_basis": "sum of the entries, by token count and the ledger; plus at most about 0.80 not in the ledger Plus 29.04 on 2026-12-07.",
    "entries": [
     {
      "when": "2026-12-04",
@@ -329,6 +347,12 @@
      "what": "leaderboard rows: grok-4.7 and grok-4.3; 4,946 requests, 15.60 M input (12.33 M cached), 0.53 M output and 7.16 M reasoning tokens",
      "dollars": 49.06,
      "basis": "ledger line leaderboard_v2_xai"
+    },
+    {
+     "when": "2026-12-07",
+     "what": "grok-4.7 on both multi-object tests (13.75 and 15.22 dollars) and a 6-prompt trial at low effort (0.08)",
+     "dollars": 29.04,
+     "basis": "token counts of the calls at 2 and 6 dollars per million, reasoning tokens billed as output"
     }
    ]
   },
@@ -351,21 +375,6 @@
      "dollars": 23.52
     }
    ]
-  },
-  "December 7 additions": {
-   "OpenAI": {
-    "what": "gpt-6.2-sol on the 300 multi-object items, few-shot v1 prompt",
-    "dollars": 2.2433
-   },
-   "xAI": {
-    "what": "grok-4.7 on the 300 multi-object items, few-shot v1 prompt (13.7468), and two trials of 6 prompts (0.0777 at low effort; the default-effort trial is inside the 13.7468)",
-    "dollars": 13.82
-   },
-   "Hugging Face Jobs": {
-    "what": "self-improvement rounds: one cancelled job, one failed A100 job, the round 1 answers; the round 1 training job is running",
-    "dollars_estimate_so_far": 8.5,
-    "basis": "running minutes at the listed price; the billing page is the truth"
-   }
   }
  }
 }

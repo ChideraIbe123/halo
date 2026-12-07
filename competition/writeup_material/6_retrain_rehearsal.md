@@ -6,4 +6,5 @@
 | v12 seed 0, clean rerun from a fresh clone (job m_clean3) |  | 192 | 203 | 213 | full-strength answers identical: 257 of 257 |
 | v12 seed 0, retrained from the clean branch (job m_re2) | 3186.9 | 189 | 210 | 221 | full-strength answers identical: 73 of 257; pass or fail changes with the donor vote: 10; scenespec/results/rehearsal_v12_v0.json |
 
+Test scenes: written by each adapter for the 257 dev task sentences.
 Source: scenespec/results/generated_1000_v0.json (rehearsal block), scenespec/results/v12_v0.json, project_logs/MODAL_LOG.md

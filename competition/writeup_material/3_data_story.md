@@ -12,4 +12,5 @@
 | Held-out names of the size table in any row |  | 0 | 0 |
 | Status | entry until 2026-12-06 | entry now (seed 0) | experiment: rule not met (set A) |
 
+No test scenes: counts of training rows.
 Source: scenespec/data/sft_v11_summary.json, sft_v12_summary.json, sft_v13_summary.json; names with a scene row: scenespec/data/train_names_v3u.json (146) and train_names_v12.json

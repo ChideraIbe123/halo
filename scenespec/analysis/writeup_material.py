@@ -91,13 +91,30 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
+# One line per table: where its test scenes came from.
+SCENES = {
+    "1_base_vs_ours": "Test scenes: written by each model for the task sentences of dev (real DROID labels and swapped names, 257), held-out set A (210, names in no training set) and generated items (our generator, 1,000 a seed).",
+    "2_leaderboard": "Test scenes: written by each listed model for the task sentences of dev, set A and the generated items of seed 20261206 (a 150-item subsample for the Nebius models).",
+    "3_data_story": "No test scenes: counts of training rows.",
+    "4_rules_not_met": "Test scenes: written by the adapter under test for the set named in each rule (dev, set A, generated items).",
+    "4_rules_met": "Test scenes: written by the adapter under test for the set named in each rule (dev, set A, generated items, the multi-object tests).",
+    "5_scale_run": "Scenes: written by the v11 seed 0 adapter with the fast donors for 6,000 task sentences (DROID labels and generated).",
+    "5_pictures": "Scenes: 12 verified scenes of the scale run, written by the v11 seed 0 adapter.",
+    "6_general_checks_gemma": "No scenes: MMLU, GSM8K, IFEval and tool-call prompts with no scene content.",
+    "6_general_checks_ministral": "No scenes: MMLU, GSM8K, IFEval and tool-call prompts with no scene content.",
+    "6_retrain_rehearsal": "Test scenes: written by each adapter for the 257 dev task sentences.",
+    "7_contamination": "No scenes: task sentences and object names only.",
+    "8_platform_usage": "No scenes: usage and cost records.",
+}
+
+
 def write_table(name, header, rows, source, caption=""):
     """One table as CSV and as markdown, with its source line under it."""
     with open(OUT / f"{name}.csv", "w", newline="") as f:
         csv.writer(f).writerows([header] + rows)
     cell = lambda v: "" if v is None else str(v).replace("|", "/")      # noqa: E731
     lines = ([f"**{caption}**", ""] if caption else []) + ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(cell(v) for v in row) + " |" for row in rows]
-    (OUT / f"{name}.md").write_text("\n".join(lines) + f"\n\nSource: {source}\n")
+    (OUT / f"{name}.md").write_text("\n".join(lines) + f"\n\n{SCENES[name]}\nSource: {source}\n")
 
 
 def pct(passed, of):
@@ -271,7 +288,7 @@ def usage():
     p = load(RESULTS / "platform_usage_v0.json")
     units = lambda u: "; ".join(f"{k.replace('_', ' ')} {v}" for k, v in u.items() if k != "basis" and not isinstance(v, (dict, list)))      # noqa: E731
     rows = [[name, v["what"], units(v["units"]), v["dollars_total"], v["dollars_basis"]] for name, v in p["platforms"].items()]
-    write_table("8_platform_usage", ["platform", "used for", "units", "dollars", "basis of the dollars"], rows, f'scenespec/results/platform_usage_v0.json, covers work through {p["covers_through"]} (the December 6 late block is not in it yet)')
+    write_table("8_platform_usage", ["platform", "used for", "units", "dollars", "basis of the dollars"], rows, f'scenespec/results/platform_usage_v0.json, covers work through {p["covers_through"]}')
 
 
 def commands():

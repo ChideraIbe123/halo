@@ -28,4 +28,5 @@
 | muse-spark-open (Nebius), plain prompt | nebius | 149 |  |  |  |  | 68 | 0.0053 |
 | muse-spark-open (Nebius), few-shot v1 | nebius | 176 |  |  |  |  | 85 | 0.005 |
 
+Test scenes: written by each listed model for the task sentences of dev, set A and the generated items of seed 20261206 (a 150-item subsample for the Nebius models).
 Source: scenespec/results/leaderboard_v2.json; v12 rows from scenespec/results/v12_v0.json; our dollars per scene from scenespec/results/scenes_at_scale_v0.json (per verified scene, v11 seed 0 with three fast donors, one H200). Generated items: seed 20261206. Empty cell: not run or not recorded.

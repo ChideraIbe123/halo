@@ -22,4 +22,5 @@
 | 2026-12-06 | v12 candidate B: the v12 adapter with the all tuned vote, two seeds | as candidate A | 263.5, 447, 175, 206 (dev 204 and 208) | not met (dev) | 2026-12-06, night, outcome; scenespec/results/v12_v0.json |
 | 2026-12-06 | v13 (range rows, more scene rows, fit rows), two seeds | mean of two seeds with the official method: dev 214 or more, generated seen 442 or more, generated unseen 250 or more, set A 170 or more | dev 219 and 222 (mean 220.5); set A 168 and 170 (mean 169); generated items not run (the rule was already decided; 25 dollar limit) | not met (set A, by 1 on the mean) | 2026-12-06, late; scenespec/results/v13_v0.json |
 
+Test scenes: written by the adapter under test for the set named in each rule (dev, set A, generated items).
 Source: project_logs/DECISIONS.md, collected by hand; counts on dev are of the pooled 257 tasks unless a row says otherwise

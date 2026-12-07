@@ -1579,3 +1579,30 @@ the test set, the v0 generator and the names file of the vote are unchanged. `fi
 
 **Test run plan:** the table of 2026-12-06 stands with this adapter (about 8.40 dollars; one run of the judged
 command on dev took 859 s).
+
+## 2026-12-07, afternoon. Second multi-object test with API rows; self-improvement round 1; neutral policy test
+
+| Second multi-object test, passed of 300 | All | Training names /150 | Held-out name /150 | Stage 4 passes |
+|---|---|---|---|---|
+| Base Gemma, few-shot | 14 | 10 | 4 | 13 |
+| Adapter (the entry), plain prompt | 155 | 104 | 51 | 125 |
+| gpt-6.2-sol, few-shot | 119 | 72 | 47 | 107 |
+| grok-4.7, few-shot | 78 | 48 | 30 | 67 |
+
+| Self-improvement, passed of 300 | Round 0 | Round 1 |
+|---|---|---|
+| Second test (batch 8) | 155 | 163 |
+| First test (batch 32) | 167 | 169 |
+
+Round 1 answers kept: 2,664 of 4,000 (66.6 percent). Round 2 not run; rule undecided. Retrain of round 0: 160 on the
+second test.
+
+| Neutral policy test (500 scenes no model wrote), success percent | Neutral | Test set one |
+|---|---|---|
+| Scripted controller | 86.4 | 100 by selection |
+| Policy on base Gemma's scenes, plain prompt | 12.0 | 11.6 |
+| Policy on base Gemma's scenes, few-shot | 3.6 | 63.6 |
+| Policy on our model's scenes, same 2,000 sentences | 3.2 | 79.0 |
+| Policy on our model's scenes, all 4,583 (seeds 0 and 1) | 6.8 and 4.6 | 79.0 and 80.2 |
+
+660 drawn, 500 kept. Our model writes the object at x 0.42 in 90 percent of its scenes and yaw 0 in 97 percent.

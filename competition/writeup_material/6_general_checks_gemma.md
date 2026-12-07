@@ -9,4 +9,5 @@
 | v12 seed 1 | 811 | 293 | 170 | 168 |
 | v13 seed 0 and seed 1 | not run | not run | not run | not run |
 
+No scenes: MMLU, GSM8K, IFEval and tool-call prompts with no scene content.
 Source: scenespec/results/general_check_v12.json; the bar: scenespec/results/v12_v0.json (general_checks_rule)

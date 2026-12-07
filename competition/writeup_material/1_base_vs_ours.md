@@ -7,4 +7,5 @@
 | Generated items, seed 20261206, 1,000 | 168 | 16.8 | 690 | 69.0 | 689 | 68.9 | 1000 |
 | New generated items, seed 20261208, 1,000 | 156 | 15.6 | 686 | 68.6 | 679 | 67.9 | 1000 |
 
+Test scenes: written by each model for the task sentences of dev (real DROID labels and swapped names, 257), held-out set A (210, names in no training set) and generated items (our generator, 1,000 a seed).
 Source: scenespec/results/leaderboard_v2.json (base Gemma on dev, set A, generated seed 20261206), scenespec/results/v12_v0.json (v12 seed 0), scenespec/results/confirm_v12_v0.json (seed 20261208)

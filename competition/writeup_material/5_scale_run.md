@@ -29,4 +29,5 @@
 | Failed check: not_in_goal_at_start | 3 |
 | Failed check: object_clear_of_target_at_start | 1 |
 
+Scenes: written by the v11 seed 0 adapter with the fast donors for 6,000 task sentences (DROID labels and generated).
 Source: scenespec/results/scenes_at_scale_v0.json (answers by the v11 seed 0 adapter with three fast donors; checks with no size reference)

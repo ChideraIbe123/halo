@@ -2,6 +2,7 @@
 
   record   replay the scripted controller in each scene and return every control frame (scenespec/policy/env.py)
   test     run trained policies closed loop in each scene and return the stage 4 checks
+  changes  check the official model's scenes for changed tasks and run policies in the verified ones (scenespec/policy/changes.py)
   yield    check one system's answers to task sentences (the scale run's own check) and record the usable ones
 
     modal run scenespec/cloud/policy_job.py --mode record --scenes <scenes.jsonl> --split scenespec/policy/split_v0.json --sets train,test_one,test_two --out <folder for the recordings>
@@ -98,8 +99,42 @@ def yield_chunk(items: list) -> dict:
     return dict(rows=rows, recordings=buffer.getvalue())
 
 
+@app.function(image=image, cpu=2, timeout=30 * 60, retries=1, max_containers=40)
+def changes_chunk(items: list, weights: dict) -> list:
+    """For (task, answer text) pairs: the scale run's own check (stages 1 to 3 with no size reference, then the scripted
+    controller), and each policy closed loop in every scene that passes stages 1 to 3."""
+    import importlib      # noqa: PLC0415
+
+    import numpy as np      # noqa: PLC0415
+
+    menagerie, env, compiler, spec_module = setup()
+    check_one = importlib.import_module("scenespec.cloud.check_scenes").check_one
+    policies = {name: env.Mlp(dict(np.load(io.BytesIO(blob)))) for name, blob in weights.items()}
+    rows = []
+    for task, text in items:
+        row = check_one(task, text, menagerie)
+        row.pop("mjcf", None)
+        row["spec"], row["policy"], row["policy_failed"] = text, {}, {}
+        if row["verified"]:
+            spec = spec_module.parse_spec(text)
+            model = compiler.build_scene(spec, menagerie)
+            for name, policy in policies.items():
+                checks, _ = env.run_policy(model, spec, task["contract"]["relation"], policy)
+                row["policy"][name], row["policy_failed"][name] = all(checks.values()), [k for k, v in checks.items() if not v]
+        rows.append(row)
+    return rows
+
+
 @app.local_entrypoint()
 def main(mode: str, out: str, scenes: str = "", split: str = "", sets: str = "", weights: str = "", tasks: str = "", answers: str = ""):
+    if mode == "changes":          # --tasks <tasks.jsonl> --answers <eval --out file> --weights <a.npz,b.npz> --out <rows.json>
+        texts = json.loads(Path(answers).read_text())["donor_vote"]["donor_vote_outputs"]          # the official method's final answers
+        pairs = [(task, texts[task["id"]]["greedy"]) for task in (json.loads(line) for line in Path(tasks).read_text().splitlines() if line.strip())]
+        blobs = {Path(w).stem: Path(w).read_bytes() for w in weights.split(",")}
+        rows = [row for part in changes_chunk.map([pairs[i: i + CHUNK] for i in range(0, len(pairs), CHUNK)], kwargs=dict(weights=blobs), order_outputs=True) for row in part]
+        Path(out).write_text(json.dumps(rows) + "\n")
+        print(json.dumps(dict(sentences=len(rows), verified=sum(r["verified"] for r in rows), stage4=sum(r["stage4"] is True for r in rows), policy={k: sum(r["policy"].get(k, False) for r in rows) for k in blobs})))
+        return
     if mode == "yield":          # --tasks <tasks.jsonl> --answers <infer_plain output> --out <folder>
         texts = json.loads(Path(answers).read_text())["outputs"]
         pairs = [(task, texts[task["id"]]["greedy"]) for task in (json.loads(line) for line in Path(tasks).read_text().splitlines() if line.strip())]

@@ -1885,3 +1885,28 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     **Estimate: about 1,900 s, 7,900 s and 7,500 s, about 24 dollars in all, which is over the cap of 22.** Jobs 1
     and 2 (about 13.6 dollars) run now; job 3 runs only if the measured times put the total at 22 or under;
     otherwise it waits for the participant.
+- 2026-12-07, policy test add-on (participant's request, relayed by the main thread), logged before any of its
+  numbers exist. **A descriptive report with no pass or fail rule.** How the all-scenes policy does when a seed
+  task is changed. CPU only on Modal, cap 2 dollars; the entry is not touched. Claude's design:
+  - **Seeds.** 100 DROID task labels with a training name, scene verified and stage 4 passed in the scale run,
+    taken from the policy test's test set two (150 such scenes; the policy did not train on them), the first 100 in
+    hash order for which all three changed sentences can be built and a size range is on file (12 skipped for no
+    range). 29 object names; 70 "in" and 30 "on".
+  - **Changed sentences, one of each kind per seed** (`scenespec/policy/changes.py`, no model): new object: the
+    seed sentence with a name of policy test set one swapped in (a name in no policy training scene, 100 different
+    names, each with a range on file and able to fit the seed's target; 36 of them are also held out of the v12
+    training set, 62 have a v12 scene row); new target: another target word of the same relation that the object
+    can fit; new layout: the same object, target and relation in a reworded sentence from the generator's grammar.
+    The model answers greedily, so the same sentence gives the same scene: a reworded sentence is the only source
+    of a new layout, and it may leave the scene unchanged. Scenes whose spec equals the seed's are counted and
+    the success is also given without them. No sentence repeats. 400 sentences with the seeds themselves.
+  - **Who writes the scenes.** The official model (v12 seed 0 with the donor vote, the eval command) writes all
+    400 scenes, the seeds included, so every scene of the report comes from one model. The policy was trained on
+    scale-run scenes written by the v11 adapter. The seeds' own scale-run scenes (v11) are reported next to them
+    from the policy test's saved rows.
+  - **Kept and scored.** A scene is kept when it passes stage 1, the stage 2 checks that need no size reference
+    and stage 3 (the scale run's check); dropped scenes are counted. In every kept scene: the two policies trained
+    on all 4,583 scenes (seeds 0 and 1), closed loop as in the policy test, success by the stage 4 test; the
+    scripted controller in the same scenes is the ceiling (not 100 by selection here).
+  - Writing the 400 scenes needs the model on a GPU; that step waits for the participant's answer. Nothing was
+    generated.

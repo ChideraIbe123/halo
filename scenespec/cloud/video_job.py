@@ -14,7 +14,7 @@ import modal
 
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 MOUNT, OUT = "/mnt/halo", "/mnt/halo/video_v0"
-REPO = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/checkout")
 DATASET = "Chidera123/gemma4-lora-main-files"
 ORDER = ("s1a", "s1b", "s1c", "s2a", "s2b", "s3", "s4", "s5", "s6")
 KEEP_MEDIA = ("meshes_v1", "scenes_v0_montage.jpg")
@@ -27,8 +27,8 @@ if modal.is_local():
     shutil.copytree(REPO / "scenespec", staged, ignore=lambda folder, names: [n for n in names if n in ("results", "__pycache__", "trial", "space") or n.endswith(".pyc") or n.startswith(("sft_", "train_v"))
                                                                                 or any(k in n for k in ("test_v0", "fresh_v0", "heldout_v1", "heldout_v2", "heldout_rare", "rl_pool", "broad_v10", "name_pool"))
                                                                                 or (Path(folder).name == "media" and n not in KEEP_MEDIA)])
-    pairs = Path(os.environ.get("VIDEO_PAIRS", ""))
-    if pairs.is_dir():
+    pairs = Path(os.environ["VIDEO_PAIRS"]) if os.environ.get("VIDEO_PAIRS") else None
+    if pairs is not None and (pairs / "pairs").is_dir():
         shutil.copytree(pairs / "pairs", staged / "video" / "pairs" / "pairs")
         shutil.copy(pairs / "pairs.json", staged / "video" / "pairs" / "pairs.json")
     image = image.add_local_dir(staged, "/checkout/scenespec")

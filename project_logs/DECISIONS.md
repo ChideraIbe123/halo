@@ -2244,3 +2244,9 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   the agent during round 1 (its round 1 weights were trained but never scored). **The correction rounds restart
   from round 0 with the logged procedure unchanged; the 3 hour time box counts from this restart.** Lost round 1
   weights are not used.
+- 2026-12-07, outcome. sol and grok with the few-shot prompt (fewshot_v1) on the 1,000 generated items of seed
+  20261208, the set the entry was gated on, scored with the eval command's --answers path (stages 1 to 3): sol
+  677 (seen 411, unseen 266), 9.71 dollars; grok 565 (seen 344, unseen 221), 12.75 dollars (the first pass stopped
+  at 679 answers when the run was interrupted and was finished from its cache). On the same items: the entry 690
+  (seen 452, unseen 238), base Gemma 156 (110, 46). sol passes more unseen-name items than the entry (266 against
+  238).

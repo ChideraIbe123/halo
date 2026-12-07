@@ -1,0 +1,114 @@
+{
+ "note": "Policy test add-on: a descriptive report with no pass or fail rule. Seeds: 100 DROID task labels with training names from policy test set two. Every scene here is written by the official model (v12 seed 0 with the donor vote); the policy was trained on scale-run scenes written by the v11 adapter. Kept: scenes that pass stage 1, the stage 2 checks that need no size reference and stage 3. Policy: trained on all 4,583 scenes, closed loop, success is the stage 4 test.",
+ "kinds": {
+  "seed": {
+   "label": "Seed task (same sentence)",
+   "sentences": 100,
+   "verified_through_stage_3": 98,
+   "dropped": 2,
+   "scripted_controller": {
+    "judged": 98,
+    "passed": 98
+   },
+   "policy": {
+    "nall_s0": {
+     "passed": 88,
+     "of": 98,
+     "percent": 89.8
+    },
+    "nall_s1": {
+     "passed": 89,
+     "of": 98,
+     "percent": 90.8
+    }
+   },
+   "policy_mean_percent": 90.3,
+   "scripted_percent": 100.0
+  },
+  "new_layout": {
+   "label": "Same task, reworded sentence",
+   "sentences": 100,
+   "verified_through_stage_3": 95,
+   "dropped": 5,
+   "scripted_controller": {
+    "judged": 95,
+    "passed": 95
+   },
+   "policy": {
+    "nall_s0": {
+     "passed": 85,
+     "of": 95,
+     "percent": 89.5
+    },
+    "nall_s1": {
+     "passed": 89,
+     "of": 95,
+     "percent": 93.7
+    }
+   },
+   "policy_mean_percent": 91.6,
+   "scripted_percent": 100.0,
+   "same_spec_as_the_seed_scene": 35,
+   "only_scenes_that_differ_from_the_seed": {
+    "scenes": 60,
+    "policy_mean_percent": 94.2
+   }
+  },
+  "new_target": {
+   "label": "Same object, different target",
+   "sentences": 100,
+   "verified_through_stage_3": 93,
+   "dropped": 7,
+   "scripted_controller": {
+    "judged": 93,
+    "passed": 93
+   },
+   "policy": {
+    "nall_s0": {
+     "passed": 82,
+     "of": 93,
+     "percent": 88.2
+    },
+    "nall_s1": {
+     "passed": 81,
+     "of": 93,
+     "percent": 87.1
+    }
+   },
+   "policy_mean_percent": 87.7,
+   "scripted_percent": 100.0
+  },
+  "new_object": {
+   "label": "New object, same target",
+   "sentences": 100,
+   "verified_through_stage_3": 98,
+   "dropped": 2,
+   "scripted_controller": {
+    "judged": 98,
+    "passed": 91
+   },
+   "policy": {
+    "nall_s0": {
+     "passed": 72,
+     "of": 98,
+     "percent": 73.5
+    },
+    "nall_s1": {
+     "passed": 76,
+     "of": 98,
+     "percent": 77.6
+    }
+   },
+   "policy_mean_percent": 75.5,
+   "scripted_percent": 92.9
+  }
+ },
+ "seed_scenes_of_the_scale_run_v11": {
+  "scenes": 100,
+  "policy": {
+   "nall_s0": 91,
+   "nall_s1": 94
+  },
+  "scripted_controller": "100 percent by selection"
+ }
+}

@@ -16,7 +16,7 @@ from scenespec.prompt import build_fewshot_messages, build_prompt, build_size_qu
 
 DATA = Path(__file__).parents[1] / "data"
 ADAPTER = "Chidera123/gemma4-26b-a4b-lora-main"          # defaults; the endpoint passes its own (scenespec/cloud/demo_web.py)
-NAMES = DATA / "train_names_v3u.json"
+NAMES = DATA / "train_names_v12.json"
 STRENGTH, NEW_TOKENS, CLIP_FPS, CLIP_SECONDS = 0.5, 256, 15, 8
 
 

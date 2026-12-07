@@ -29,13 +29,14 @@ import modal
 
 HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 MOUNT = "/mnt/halo"
-ADAPTER = os.environ.get("DEMO_ADAPTER", "Chidera123/gemma4-26b-a4b-lora-main")          # the one place the demo's adapter is named
-NAMES = os.environ.get("DEMO_NAMES", "scenespec/data/train_names_v3u.json")              # its names file: the vote leaves these names alone
+ADAPTER = os.environ.get("DEMO_ADAPTER", "Chidera123/gemma4-26b-a4b-lora-main")          # the one place the demo's adapter is named; the repo root holds v12 seed 0
+ADAPTER_LABEL = os.environ.get("DEMO_ADAPTER_LABEL", "v12 seed 0")                       # part of the key of stored answers: change it with the adapter, so no answer of an earlier adapter comes back
+NAMES = os.environ.get("DEMO_NAMES", "scenespec/data/train_names_v12.json")              # its names file (the names with a scene row in training set v12): the vote leaves these names alone
 GPU = os.environ.get("DEMO_GPU", "A100-80GB")          # 80 GB fits the model (54.4 GB peak); same request times as an H100 at 2.69 against 4.29 dollars an hour
 IDLE_S = int(os.environ.get("DEMO_IDLE_S", "60"))
 DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "100"))
 PUBLIC = os.environ.get("DEMO_PUBLIC", "") == "1"
-SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_DAILY_CAP": str(DAILY_CAP), "DEMO_PUBLIC": "1" if PUBLIC else "0"}
+SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_ADAPTER_LABEL": ADAPTER_LABEL, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_DAILY_CAP": str(DAILY_CAP), "DEMO_PUBLIC": "1" if PUBLIC else "0"}
 MAX_CHARS = 300
 NEVER = ("results", "__pycache__", "*.pyc", "sft_*", "train_v*", "*test_v0*", "*fresh_v0*", "*heldout_v1*", "*heldout_v2*", "heldout_rare*", "rl_pool*", "broad_v10*", "name_pool*", "meshes_v0", "gallery_v3u", "compare_v0", "pictures",
          "clips", "*.png.bak", "mesh_sheet*", "scenes_v0_montage.jpg", "trial", "space")
@@ -78,12 +79,18 @@ class Web:
         start = time.time()
         self.pipeline = Pipeline(_menagerie(), adapter=ADAPTER, names=Path("/checkout") / NAMES)
         self.load_seconds = round(time.time() - start, 1)
+        import hashlib      # noqa: PLC0415
+
+        from huggingface_hub import snapshot_download      # noqa: PLC0415
+
+        folder = Path(ADAPTER) if Path(ADAPTER).exists() else Path(snapshot_download(ADAPTER, allow_patterns=["adapter_model.safetensors", "adapter_config.json"]))
+        self.adapter_sha256 = hashlib.sha256((folder / "adapter_model.safetensors").read_bytes()).hexdigest()[:12]          # which adapter file answered
 
     @modal.method()
     def run(self, sentence: str) -> dict:
         import torch      # noqa: PLC0415
 
-        return dict(self.pipeline.run(sentence), model_load_seconds=self.load_seconds, gpu=GPU, gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1))
+        return dict(self.pipeline.run(sentence), model_load_seconds=self.load_seconds, gpu=GPU, adapter=ADAPTER_LABEL, adapter_sha256=self.adapter_sha256, gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1))
 
 
 @app.function(image=front_image, cpu=0.25, memory=512, secrets=[modal.Secret.from_name("web-token")], max_containers=2, scaledown_window=60, timeout=700)
@@ -114,7 +121,7 @@ def front():
     @api.get("/status")
     def status():          # no token and no GPU: what the page needs to know
         used = counts.get(today(), 0)
-        return dict(public=PUBLIC, daily_cap=DAILY_CAP, used_today=used, left_today=max(0, DAILY_CAP - used), gpu=GPU, idle_window_seconds=IDLE_S)
+        return dict(public=PUBLIC, daily_cap=DAILY_CAP, used_today=used, left_today=max(0, DAILY_CAP - used), gpu=GPU, idle_window_seconds=IDLE_S, adapter=ADAPTER_LABEL)
 
     @api.post("/run")
     def run(ask: Ask, x_demo_token: str = Header(default="")):
@@ -126,7 +133,7 @@ def front():
             one_sentence(sentence)
         except SystemExit as stop:          # the task parser cannot read the sentence: refused here, on CPU
             raise HTTPException(status_code=422, detail=str(stop)) from None
-        key = hashlib.sha256(f"{ADAPTER}|{NAMES}|{sentence.lower()}".encode()).hexdigest()
+        key = hashlib.sha256(f"{ADAPTER}|{ADAPTER_LABEL}|{NAMES}|{sentence.lower()}".encode()).hexdigest()
         kept = stored.get(key)
         if kept is not None:
             return dict(kept, live=False)

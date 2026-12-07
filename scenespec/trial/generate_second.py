@@ -28,7 +28,10 @@ def main():
     ap.add_argument("--tasks", action="append", default=[])
     ap.add_argument("--adapters", default="")
     ap.add_argument("--base", action="store_true")
+    ap.add_argument("--no_base_tasks", action="store_true", help="for --tasks, skip the base model's answers (already saved by an earlier job); only the adapters answer")
     ap.add_argument("--batch_size", type=int, default=32)
+    ap.add_argument("--task_batch", type=int, default=8)
+    ap.add_argument("--prompt_adapters", default="", help="only these adapters answer --prompts (comma separated); default: all")
     ap.add_argument("--kinds", default="", help="only prompt rows of these kinds (comma separated)")
     args = ap.parse_args()
     import torch      # noqa: PLC0415
@@ -80,12 +83,14 @@ def main():
         tasks, began = read(file), time.time()
         plain = [[{"role": "user", "content": build_prompt(t["text"], t["contract"])}] for t in tasks]
         todo = [k for k, t in enumerate(tasks) if t["object_name"] not in names]
-        base = answer(plain, 256, batch=8)
-        fewshot = answer([build_fewshot_messages(t["text"], t["contract"], examples) for t in tasks], 256, batch=4)
-        direct = answer([[{"role": "user", "content": build_size_question(tasks[k]["contract"]["object"])}] for k in todo], DIRECT_TOKENS)
-        outputs = {t["id"]: dict(base=b[0], fewshot=f[0], adapters={}) for t, b, f in zip(tasks, base, fewshot)}
-        for k, d in zip(todo, direct):
-            outputs[tasks[k]["id"]]["size_direct"] = d[0]
+        outputs = {t["id"]: dict(adapters={}) for t in tasks}
+        if not args.no_base_tasks:
+            base = answer(plain, 256, batch=8)
+            fewshot = answer([build_fewshot_messages(t["text"], t["contract"], examples) for t in tasks], 256, batch=4)
+            direct = answer([[{"role": "user", "content": build_size_question(tasks[k]["contract"]["object"])}] for k in todo], DIRECT_TOKENS)
+            outputs = {t["id"]: dict(base=b[0], fewshot=f[0], adapters={}) for t, b, f in zip(tasks, base, fewshot)}
+            for k, d in zip(todo, direct):
+                outputs[tasks[k]["id"]]["size_direct"] = d[0]
         sets.append((tasks, plain, todo, outputs, out, dict(base=round(time.time() - began, 1))))
         print(json.dumps(dict(tasks=file, base_seconds=round(time.time() - began, 1), unseen=len(todo))), flush=True)
     if args.base:
@@ -96,11 +101,11 @@ def main():
         model, keep = tuned, model
         for tasks, plain, todo, outputs, out, seconds in sets:
             began = time.time()
-            full = answer(plain, 256, batch=8)
+            full = answer(plain, 256, batch=args.task_batch)
             for module, original in layers:
                 for key, value in original.items():
                     module.scaling[key] = value * HALF
-            half = answer([plain[k] for k in todo], 256, batch=8)
+            half = answer([plain[k] for k in todo], 256, batch=args.task_batch)
             for module, original in layers:
                 module.scaling.update(original)
             for t, g in zip(tasks, full):
@@ -109,7 +114,10 @@ def main():
                 outputs[tasks[k]["id"]]["adapters"][name]["donor"] = d[0]
             seconds[name] = round(time.time() - began, 1)
             print(json.dumps(dict(adapter=name, out=out, seconds=seconds[name], lora_layers_scaled=len(layers), half_differs=sum(a[0] != full[k][0] for k, a in zip(todo, half)))), flush=True)
-        prompts(name, folder)
+        for tasks, _, _, outputs, out, seconds in sets:          # written after every adapter, so a job cut short keeps what it has
+            Path(out).write_text(json.dumps(dict(model=MODEL, revision=REVISION, adapters=adapters, tasks=len(tasks), seconds=seconds, task_batch=args.task_batch, outputs=outputs)) + "\n")
+        if not args.prompt_adapters or name in args.prompt_adapters.split(","):
+            prompts(name, folder)
         model = tuned.unload()          # the base model again, LoRA layers removed without merging
         del keep
     for tasks, _, _, outputs, out, seconds in sets:

@@ -1,18 +1,20 @@
 {
- "note": "Platform usage, facts from the project logs, the paid-call ledger and Modal's billing report. Covers work through 2026-12-05. Add later days as new entries.",
- "covers_through": "2026-12-05",
+ "note": "Platform usage, facts from the project logs, the paid-call ledger and Modal's billing report. Covers work through 2026-12-06. Add later days as new entries.",
+ "covers_through": "2026-12-06",
  "platforms": {
   "Modal": {
    "what": "Gemma inference for scoring and for proposing training rows; fine-tuning runs v1 to v4; the eval command on dev, the saved answers for set A, reruns from a clean clone; the neighbors donor answers; the Ministral 3 8B trial (training and answers); parallel checker runs on CPU.",
    "code": [
-    "scenespec/cloud/modal_job.py",
+    "scenespec/cloud/bootstrap_check.py",
+    "scenespec/cloud/check_cpu.py",
+    "scenespec/cloud/check_scenes.py",
+    "scenespec/cloud/demo_web.py",
+    "scenespec/cloud/eval_gpu.py",
     "scenespec/cloud/gemma_infer.py",
     "scenespec/cloud/gemma_sft.py",
-    "scenespec/cloud/eval_gpu.py",
-    "scenespec/cloud/check_cpu.py",
-    "scenespec/cloud/render_check.py",
-    "scenespec/cloud/bootstrap_check.py",
     "scenespec/cloud/hf_backup.py",
+    "scenespec/cloud/modal_job.py",
+    "scenespec/cloud/render_check.py",
     "scenespec/trial/modal_trial.py"
    ],
    "units": {
@@ -21,7 +23,7 @@
     "CPU_core_hours": 26.5,
     "basis": "`modal billing report --start 2026-12-01 --show-resources`, read 2026-12-06 before any job of that day: dollars per resource divided by the listed rate (H200 4.99, H100 4.29 dollars an hour, CPU 0.0473 a core-hour)"
    },
-   "dollars_total": 44.01,
+   "dollars_total": 132.49,
    "dollars_basis": "Modal billing report, read 2026-12-06 before any job of that day (apps 43.86 and network egress 0.15; volumes 0.81 inside free storage). All paid from credit; billed cost 0.",
    "entries": [
     {
@@ -41,6 +43,18 @@
      "what": "apps gpu-job and gpu-job-b: clean rerun, neighbors donor, Ministral trial",
      "dollars": 7.55,
      "basis": "billing report by day"
+    },
+    {
+     "when": "2026-12-06, day block",
+     "what": "retrain rehearsal, base and ours on the 1,000 generated items, scenes at scale (three H200 jobs and CPU checks), second-model preparation (H100)",
+     "dollars": 44.33,
+     "basis": "billing summary, 43.86 to 88.19"
+    },
+    {
+     "when": "2026-12-06, night block",
+     "what": "official eval on dev and a clean rerun, replay answers, two v12 training and eval jobs (H200), the private demo endpoint (H100), second-model retry (H100)",
+     "dollars": 44.15,
+     "basis": "billing summary, 88.19 to 132.34"
     }
    ],
    "by_app": {
@@ -169,7 +183,7 @@
    "units": {
     "tokens": "not totaled in the logs; per-run token counts are in the frontier output files (scenespec/results/frontier_*_outputs.json)"
    },
-   "dollars_total": 219.76,
+   "dollars_total": 289.82,
    "dollars_basis": "sum of the entries: one dashboard reading, then token counts and the ledger. Small calls that the logs do not price may be missing. The dashboard is the truth.",
    "entries": [
     {
@@ -237,6 +251,12 @@
      "what": "size table v1: astra size ranges",
      "dollars": 31.88,
      "basis": "ledger"
+    },
+    {
+     "when": "2026-12-06",
+     "what": "leaderboard rows: gpt-6.2-astra and gpt-6.2-sol on the generated items, dev and set A; 4,946 requests, 11.90 M input and 0.68 M output tokens",
+     "dollars": 70.06,
+     "basis": "ledger line leaderboard_v2_openai"
     }
    ]
   },
@@ -252,7 +272,7 @@
    "units": {
     "tokens": "not totaled in the logs; per-run token counts are in the frontier output files"
    },
-   "dollars_total": 52.95,
+   "dollars_total": 102.01,
    "dollars_basis": "sum of the entries, by token count and the ledger; plus at most about 0.80 not in the ledger",
    "entries": [
     {
@@ -279,16 +299,34 @@
      "what": "size table v1: one-hand filter and size ranges",
      "dollars": 17.04,
      "basis": "ledger; plus at most about 0.80 for 16 calls in flight when the first run was stopped, not in the ledger"
+    },
+    {
+     "when": "2026-12-06",
+     "what": "leaderboard rows: grok-4.7 and grok-4.3; 4,946 requests, 15.60 M input (12.33 M cached), 0.53 M output and 7.16 M reasoning tokens",
+     "dollars": 49.06,
+     "basis": "ledger line leaderboard_v2_xai"
     }
    ]
   },
   "Nebius": {
-   "what": "not used yet",
-   "code": [],
-   "units": {},
-   "dollars_total": 0,
-   "dollars_basis": "no call made",
-   "entries": []
+   "what": "Token Factory: five open models (DeepSeek-V4-Pro, Kimi-K3.1-Pro, GLM-5.4, Nemotron-3-Ultra, muse-spark-open) on dev and 150 generated items for the leaderboard",
+   "code": [
+    "scenespec/teacher/frontier.py",
+    "scenespec/analysis/leaderboard_v2.py"
+   ],
+   "units": {
+    "requests": 4201,
+    "input_tokens_millions": 10.5,
+    "output_tokens_millions": 3.81
+   },
+   "dollars_total": 23.52,
+   "dollars_basis": "ledger line leaderboard_v2_nebius; at most about 1 dollar more for requests that timed out",
+   "entries": [
+    {
+     "when": "2026-12-06",
+     "dollars": 23.52
+    }
+   ]
   }
  }
 }

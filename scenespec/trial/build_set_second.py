@@ -30,12 +30,15 @@ def tool_calls(raw):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--answers", required=True)
+    ap.add_argument("--answers", required=True, help="base answers to the replay prompts; several files, comma separated")
+    ap.add_argument("--prompts", default=str(DATA / "replay_prompts_v11.jsonl"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--token_limit", type=int, default=512)
     args = ap.parse_args()
-    answers = json.loads(Path(args.answers).read_text())["outputs"]
-    prompts = [json.loads(line) for line in (DATA / "replay_prompts_v11.jsonl").read_text().splitlines() if line.strip()]
+    answers = {}
+    for file in args.answers.split(","):
+        answers.update(json.loads(Path(file).read_text())["outputs"])
+    prompts = [json.loads(line) for line in Path(args.prompts).read_text().splitlines() if line.strip()]
     scene = [dict(prompt=[dict(m, tool_calls=None) for m in json.loads(line)["prompt"]], tools=None) for line in (DATA / "sft_v3u.jsonl").read_text().splitlines() if line.strip()]
     rows, kept, dropped, with_call = [], collections.Counter(), collections.Counter(), 0
     for p in prompts:
@@ -57,7 +60,7 @@ def main():
     text = "".join(json.dumps(r) + "\n" for r in rows)
     Path(args.out).write_text(text)
     summary = dict(rows=len(rows), scene_rows=len(scene), replay_rows=sum(kept.values()), replay_by_kind=dict(kept), replay_rows_with_a_tool_call=with_call, dropped=dict(dropped), token_limit=args.token_limit,
-                   answers=args.answers, sha256=hashlib.sha256(text.encode()).hexdigest())
+                   answers=args.answers, prompts=args.prompts, sha256=hashlib.sha256(text.encode()).hexdigest())
     Path(args.out).with_name(Path(args.out).stem + "_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
 

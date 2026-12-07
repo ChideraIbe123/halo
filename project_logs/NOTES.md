@@ -1319,3 +1319,72 @@ branch with the eval command itself; each score is taken once.
 | | Total | about 1.7 GPU hours | 6,000 | about 8.40 |
 
 One run of the judged command on the test set is now about 18 minutes with the adapter and about 5 without.
+
+## 2026-12-06, night. Size skill experiment v12 (scored once; rule not met)
+
+| Name split | Names |
+|---|---|
+| Held-out: drawn by the generator's default unseen bucket | 229 |
+| Held-out: shares a head word or synset with one of those | 1,470 |
+| Held-out: random 15 percent of the rest | 890 |
+| Held-out, total | 2,589 |
+| Training part (5,040 new names and the 146 v3u names) | 5,186 |
+
+| Training set v12 | Rows |
+|---|---|
+| v11 rows | 8,729 |
+| Size rows, one per training-part name | 5,186 |
+| Scene rows for 2,788 new names (4,968 also pass stage 4) | 5,463 |
+| New replay rows (1,500 prompts, 199 cut at the token limit) | 1,301 |
+| Total (replay 2,263, 10.9 percent) | 20,679 |
+
+Training: 3,116 s (seed 0) and 3,284 s (seed 1) on one H200.
+
+| Passed, seed 0 / seed 1 / mean | Generated unseen /500 | Generated seen /500 | Set A /210 | Dev /257 |
+|---|---|---|---|---|
+| Needed (mean) | 255 | 430 | 164 | 212 |
+| A: v12 alone | 242 / 235 / 238.5 | 448 / 446 / 447 | 161 / 168 / 164.5 | 192 / 196 / 194 |
+| B: v12 with the all tuned vote | 271 / 256 / 263.5 | 448 / 446 / 447 | 171 / 179 / 175 | 204 / 208 / 206 |
+| Information: v12 with the fast donors | 241 / 229 / 235 | 448 / 446 / 447 | 166 / 165 / 165.5 | 213 / 220 / 216.5 |
+| Information: v12 with the self-splice | 241 / 233 / 237 | 448 / 446 / 447 | 169 / 165 / 167 | 203 / 212 / 207.5 |
+| Current entry: v11 seed 0 with the fast donors | 215 | 439 | 156 | 214 |
+
+Rule: A misses generated unseen and dev; B misses dev. Not met; the official adapter stays v11 seed 0.
+
+| General checks | MMLU /1,000 | GSM8K /300 | IFEval /200 | Tool /200 |
+|---|---|---|---|---|
+| Base Gemma | 820 | 293 | 169 | 166 |
+| Needed | 800 | 287 | 165 | 164 |
+| v11 seed 0 | 813 | 293 | 167 | 168 |
+| v12 seed 0 | 816 | 293 | 170 | 166 |
+| v12 seed 1 | 811 | 293 | 170 | 168 |
+
+## 2026-12-06, night. Ministral retry with three times the replay rows (rule not met)
+
+| General checks | MMLU /1,000 | GSM8K /300 | IFEval /200 | Tool calls /200 |
+|---|---|---|---|---|
+| Base Ministral | 692 | 227 | 107 | 162 |
+| Needed by the rule | 672 | 221 | 103 | 160 |
+| First set (940 replay rows), seed 0 | 679 | 215 | 114 | 161 |
+| First set, seed 1 | 678 | 183 | 93 | 157 |
+| Retry (2,788 replay rows), seed 0 | 686 | 198 | 112 | 159 |
+| Retry, seed 1 | 673 | 140 | 106 | 160 |
+
+| Dev, 257 tasks (one code fence removed) | Alone | Self-splice | Donor vote (three donors) |
+|---|---|---|---|
+| First set, seed 0 | 156 | 162 | 178 |
+| First set, seed 1 | 159 | 165 | 174 |
+| Retry, seed 0 | 160 | 167 | 178 |
+| Retry, seed 1 | 176 | 178 | 183 |
+
+Set A was not scored for the retry (budget). Rule: not met. Mean dev score with the vote 180.5 (170 needed: met). Seed 0 fails tool use (159, 160 needed) and GSM8K (198, 221 needed); seed 1 fails GSM8K (140).
+
+| Job (app `gpu-job-b`, one H100) | What | Seconds | Dollars |
+|---|---|---|---|
+| `t_rb2` | base answers to the 2,400 new replay prompts | 858.1 | 1.02 |
+| `t_w0` | training seed 0, 10,555 rows, 2 epochs (training 2,821.2 s) | 2,824.3 | 3.37 |
+| `t_w1` | training seed 1 (training 2,870.9 s) | 2,873.4 | 3.42 |
+| `t_ev2` | both seeds: dev, set A, general checks; stopped by hand, only seed 0's general checks kept | 1,860.0 | 2.22 |
+| `t_ev3` | dev answers for both seeds; MMLU and GSM8K for seed 1 | 882.6 | 1.05 |
+| `t_ev4` | IFEval and tool prompts for seed 1 | 542.7 | 0.65 |
+| Total | | 9,841.1 | 11.73 |

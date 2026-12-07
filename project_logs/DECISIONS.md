@@ -1551,3 +1551,38 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   picture, clip when stage 4 passes, MuJoCo file out; scales to zero, one container at most), a small page for a
   private Hugging Face Space, and real next to sim for about 10 DROID tasks if it is cheap. Stop at 15 dollars.
 - Caps for this block: Modal 65 dollars, OpenAI 5 dollars. xAI, Nebius and Hugging Face 0.
+- 2026-12-06, night, fixed before any v12 row or score (Claude's readings and choices):
+  - `--donor_vote` now means the three fast donors; the thinking donor is `--think_donor`; `--fast_donors` stays
+    as another name for `--donor_vote`. The official eval command text is unchanged.
+  - Split: the 146 v3u training names are already in the v11 rows and stay in the training part; the 15 percent
+    is drawn from the other names that are neither drawn by the unseen bucket nor close to one.
+  - Scene rows: kept on checker stages 1 to 3 against the table range; stage 4 is recorded and not required, so
+    thin objects are not filtered out of the sizes. Row 1 of a name has the table's typical size; row 2 a size
+    drawn on a log scale between the typical size and the range ends, rounded to the millimetre.
+  - Size answer format: "L x W x H cm", largest first, one decimal.
+  - Candidate B in the eval: `--tuned_vote`, with `--vote_names scenespec/data/train_names_v12.json` (the 2,934
+    names with a scene row). The same names file is used for the information row with the fast donors.
+  - The general checks run for both seeds whatever the score part gives, for the participant's decision.
+- 2026-12-06, night, outcome. Fast donors official: the eval command on dev gives alone 194, self-splice 203,
+  donor vote 214 in 948 s (`m_dev_f`); the clean rerun from a fresh clone of the rebuilt clean branch (713ed158)
+  gives the same three scores in 950 s (`m_clean2`; 256 of 257 full-strength answers identical, all donor answers
+  identical). From saved answers: set A 156, generated 654 (seen 439, unseen 215).
+- 2026-12-06, night, outcome. v12 split: held-out 2,589 names (229 drawn by the default unseen bucket, 1,470 that
+  share a head word or synset with one, 890 random), training part 5,186 (5,040 new, 146 v3u). The unseen bucket
+  of the 1,000 generated items holds no training-part name, and the items are unchanged. Training set v12:
+  20,679 rows (8,729 v11, 5,186 size rows, 5,463 scene rows for 2,788 new names, 1,301 new replay rows; replay
+  10.9 percent).
+- 2026-12-06, night, outcome. **v12 rule: not met. The official adapter stays v11 seed 0; the manifest is not
+  touched.** Mean of two seeds (needed: generated unseen 255, generated seen 430, set A 164, dev 212). A, v12
+  alone: 238.5, 447, 164.5, 194: misses generated unseen and dev. B, v12 with the all tuned vote: 263.5, 447, 175,
+  206: misses dev (204 and 208). Information, v12 with the fast donors: 235, 447, 165.5, 216.5. General checks
+  (MMLU 1,000, GSM8K 300, IFEval 200, tool 200; base 820, 293, 169, 166): seed 0 816, 293, 170, 166; seed 1 811,
+  293, 170, 168; both pass the general rule (`scenespec/results/v12_v0.json`).
+- 2026-12-06, night, outcome. Ministral retry (2,788 replay rows): rule not met. General checks: seed 0 686, 198,
+  112, 159; seed 1 673, 140, 106, 160 (needed 672, 221, 103, 160). Dev with the three donor vote 178 and 183
+  (mean 180.5). Set A not scored: the 12 dollar limit did not cover it. About 11.73 dollars.
+- 2026-12-06, night, outcome. Live demo, private: Modal app `web-job` (one H100, one container at most, scales to
+  zero) and a private static Space; cold start about 68 s, warm request 17 to 35 s, about 0.02 to 0.04 dollars a
+  request; about 0.75 dollars spent (`scenespec/results/demo_v0.json`).
+- 2026-12-06, night, money. Modal 44.15 dollars by the billing summary (88.19 to 132.34; cap 65), balance about
+  97.66. OpenAI 0, xAI 0, Nebius 0, Hugging Face 0.

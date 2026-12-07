@@ -1,0 +1,232 @@
+{
+ "note": "Trial only: Ministral 3 8B, one retry for general ability. One change against trial_second_v1: three times as many replay prompts (3,600 from the same public sources; 2,788 replay rows kept, 940 before). No branch, no manifest. One code fence removed from every Ministral answer. Set A was not scored for v2: the budget did not cover it.",
+ "training_set": {
+  "rows": 10555,
+  "scene_rows": 7767,
+  "replay_rows": 2788,
+  "replay_by_kind": {
+   "tool": 899,
+   "instruction": 585,
+   "format": 450,
+   "math": 854
+  },
+  "replay_rows_with_a_tool_call": 849,
+  "dropped": {
+   "tool: cut at the token limit": 1,
+   "instruction: cut at the token limit": 615,
+   "format: cut at the token limit": 150,
+   "math: cut at the token limit": 46
+  },
+  "token_limit": 512,
+  "answers": "scenespec/results/modal/t_replay_base.json,scenespec/results/modal/t_replay2_base.json",
+  "prompts": "scenespec/trial/data/replay_prompts_second_v2.jsonl",
+  "sha256": "b4e08d28fe0ad674ee7e67272f8c3d3ff8bc2421441083c0c317a3ebc5c5397b"
+ },
+ "jobs": {
+  "t_rb2": {
+   "what": "base answers to the 2,400 new replay prompts",
+   "seconds": 858.1,
+   "dollars_estimate": 1.02
+  },
+  "t_w0": {
+   "what": "training seed 0, 10,555 rows, 2 epochs (training 2,821.2 s)",
+   "seconds": 2824.3,
+   "dollars_estimate": 3.37
+  },
+  "t_w1": {
+   "what": "training seed 1 (training 2,870.9 s)",
+   "seconds": 2873.4,
+   "dollars_estimate": 3.42
+  },
+  "t_ev2": {
+   "what": "both seeds: dev, set A, general checks; stopped by hand, only seed 0's general checks kept",
+   "seconds": 1860.0,
+   "dollars_estimate": 2.22
+  },
+  "t_ev3": {
+   "what": "dev answers for both seeds; MMLU and GSM8K for seed 1",
+   "seconds": 882.6,
+   "dollars_estimate": 1.05
+  },
+  "t_ev4": {
+   "what": "IFEval and tool prompts for seed 1",
+   "seconds": 542.7,
+   "dollars_estimate": 0.65
+  }
+ },
+ "modal_dollars_estimate": 11.73,
+ "general_checks": {
+  "totals": {
+   "mmlu": 1000,
+   "gsm8k": 300,
+   "ifeval": 200,
+   "tool_use": 200
+  },
+  "models": {
+   "base": {
+    "mmlu": 692,
+    "gsm8k": 227,
+    "ifeval": 107,
+    "tool_use": 162
+   },
+   "v1 seed0": {
+    "mmlu": 679,
+    "gsm8k": 215,
+    "ifeval": 114,
+    "tool_use": 161
+   },
+   "v1 seed1": {
+    "mmlu": 678,
+    "gsm8k": 183,
+    "ifeval": 93,
+    "tool_use": 157
+   },
+   "v2 seed0": {
+    "mmlu": 686,
+    "gsm8k": 198,
+    "ifeval": 112,
+    "tool_use": 159
+   },
+   "v2 seed1": {
+    "mmlu": 673,
+    "gsm8k": 140,
+    "ifeval": 106,
+    "tool_use": 160
+   }
+  }
+ },
+ "dev_257": {
+  "base, plain prompt": 25,
+  "base, few-shot v0": 55,
+  "seed0, alone": 160,
+  "seed0, self-splice": 167,
+  "seed0, donor vote (three donors)": 178,
+  "seed1, alone": 176,
+  "seed1, self-splice": 178,
+  "seed1, donor vote (three donors)": 183
+ },
+ "dev_257_v1": {
+  "answers_with_a_fence_removed": {
+   "base": 257,
+   "fewshot": 257,
+   "seed0": 0,
+   "seed1": 0
+  },
+  "table": {
+   "base, plain prompt": {
+    "passed": 25,
+    "of": 257,
+    "unseen_object_passed": 14,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 52
+   },
+   "base, few-shot v0": {
+    "passed": 55,
+    "of": 257,
+    "unseen_object_passed": 30,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 65
+   },
+   "seed0, alone": {
+    "passed": 156,
+    "of": 257,
+    "unseen_object_passed": 66,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 71
+   },
+   "seed0, self-splice": {
+    "passed": 162,
+    "of": 257,
+    "unseen_object_passed": 72,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 78
+   },
+   "seed0, donor vote (three donors)": {
+    "passed": 178,
+    "of": 257,
+    "unseen_object_passed": 88,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 94
+   },
+   "seed1, alone": {
+    "passed": 159,
+    "of": 257,
+    "unseen_object_passed": 66,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 71
+   },
+   "seed1, self-splice": {
+    "passed": 165,
+    "of": 257,
+    "unseen_object_passed": 72,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 77
+   },
+   "seed1, donor vote (three donors)": {
+    "passed": 174,
+    "of": 257,
+    "unseen_object_passed": 81,
+    "unseen_object_tasks": 157,
+    "unseen_size_in_range": 87
+   }
+  },
+  "steps": {
+   "seed0, self-splice": {
+    "reduced-strength size in the full-strength scene": 131,
+    "neither passed the reference-free check: plain answer": 20,
+    "reduced-strength answer as written": 6,
+    "training name: plain answer": 100
+   },
+   "seed0, donor vote": {
+    "reduced-strength answer as written": 6,
+    "voted size in the full-strength scene": 139,
+    "neither passed the reference-free check: plain answer": 12,
+    "training name: plain answer": 100
+   },
+   "seed1, self-splice": {
+    "reduced-strength size in the full-strength scene": 124,
+    "neither passed the reference-free check: plain answer": 29,
+    "reduced-strength answer as written": 4,
+    "training name: plain answer": 100
+   },
+   "seed1, donor vote": {
+    "reduced-strength answer as written": 4,
+    "voted size in the full-strength scene": 134,
+    "neither passed the reference-free check: plain answer": 19,
+    "training name: plain answer": 100
+   }
+  },
+  "seconds": {
+   "base": 379.8,
+   "seed0": 245.6,
+   "seed1": 237.0
+  }
+ },
+ "set_a_210": "not scored for v2",
+ "rule": {
+  "text": "ready for an entry only if, on both seeds, tool use is within 1 point of base or better and no other check is more than 2 points below base, and the mean dev score with the vote is 170 or more",
+  "thresholds_in_counts": {
+   "tool_use": 160,
+   "mmlu": 672,
+   "gsm8k": 221,
+   "ifeval": 103
+  },
+  "per_seed": {
+   "v2 seed0": {
+    "tool_use": false,
+    "mmlu": true,
+    "gsm8k": false,
+    "ifeval": true
+   },
+   "v2 seed1": {
+    "tool_use": true,
+    "mmlu": true,
+    "gsm8k": false,
+    "ifeval": true
+   }
+  },
+  "mean_dev_vote": 180.5,
+  "mean_dev_vote_ok": true,
+  "outcome": "not met: seed 0 fails tool use (159) and GSM8K (198); seed 1 fails GSM8K (140)"
+ }
+}

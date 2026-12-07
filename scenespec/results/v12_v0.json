@@ -1,0 +1,182 @@
+{
+ "note": "Size skill experiment v12, scored once through the eval command's own path on Modal (jobs m_v12s0, m_v12s1). Checker stages 1 to 3. Held-out names never appear in a v12 training row.",
+ "split": {
+  "table": 7775,
+  "v3u_training_names": 146,
+  "held_out": 2589,
+  "held_out_drawn_by_the_default_unseen_bucket": 229,
+  "held_out_shares_a_head_word_or_synset": 1470,
+  "held_out_random_15_percent": 890,
+  "training_part": 5186,
+  "training_part_new_names": 5040
+ },
+ "rows": {
+  "rows": 20679,
+  "v11_rows": 8729,
+  "size_rows": 5186,
+  "scene_rows_new": 5463,
+  "scene_names_new": 2788,
+  "scene_names_all": 2934,
+  "replay_rows": 2263,
+  "replay_rows_new": 1301,
+  "replay_new_by_kind": {
+   "tool": 450,
+   "instruction": 136,
+   "format": 265,
+   "math": 450
+  },
+  "replay_dropped": {
+   "instruction: cut at the token limit": 164,
+   "format: cut at the token limit": 35
+  },
+  "replay_share_percent": 10.9,
+  "held_out_names_in_any_new_row": 0,
+  "token_limit": 512,
+  "sha256": "922b2db8f64b98dbb7bd338dad23f51984182e6cfc1fa5a9cd20bfeabc0c8b29"
+ },
+ "training_seconds": {
+  "seed 0": 3115.9,
+  "seed 1": 3283.5
+ },
+ "needed": {
+  "generated_unseen": 255,
+  "generated_seen": 430,
+  "set_a": 164,
+  "dev": 212
+ },
+ "passed": {
+  "A: v12 alone": {
+   "seed 0": {
+    "generated_unseen": 242,
+    "generated_seen": 448,
+    "set_a": 161,
+    "dev": 192
+   },
+   "seed 1": {
+    "generated_unseen": 235,
+    "generated_seen": 446,
+    "set_a": 168,
+    "dev": 196
+   },
+   "mean": {
+    "generated_unseen": 238.5,
+    "generated_seen": 447.0,
+    "set_a": 164.5,
+    "dev": 194.0
+   }
+  },
+  "B: v12 with the all tuned vote": {
+   "seed 0": {
+    "generated_unseen": 271,
+    "generated_seen": 448,
+    "set_a": 171,
+    "dev": 204
+   },
+   "seed 1": {
+    "generated_unseen": 256,
+    "generated_seen": 446,
+    "set_a": 179,
+    "dev": 208
+   },
+   "mean": {
+    "generated_unseen": 263.5,
+    "generated_seen": 447.0,
+    "set_a": 175.0,
+    "dev": 206.0
+   }
+  },
+  "information: v12 with the fast donors": {
+   "seed 0": {
+    "generated_unseen": 241,
+    "generated_seen": 448,
+    "set_a": 166,
+    "dev": 213
+   },
+   "seed 1": {
+    "generated_unseen": 229,
+    "generated_seen": 446,
+    "set_a": 165,
+    "dev": 220
+   },
+   "mean": {
+    "generated_unseen": 235.0,
+    "generated_seen": 447.0,
+    "set_a": 165.5,
+    "dev": 216.5
+   }
+  },
+  "self-splice": {
+   "seed 0": {
+    "generated_unseen": 241,
+    "generated_seen": 448,
+    "set_a": 169,
+    "dev": 203
+   },
+   "seed 1": {
+    "generated_unseen": 233,
+    "generated_seen": 446,
+    "set_a": 165,
+    "dev": 212
+   },
+   "mean": {
+    "generated_unseen": 237.0,
+    "generated_seen": 447.0,
+    "set_a": 167.0,
+    "dev": 207.5
+   }
+  }
+ },
+ "current_entry_v11_fast_donors": {
+  "generated_unseen": 215,
+  "generated_seen": 439,
+  "set_a": 156,
+  "dev": 214
+ },
+ "rule": {
+  "A: v12 alone": {
+   "passes": false,
+   "misses": [
+    "generated_unseen",
+    "dev"
+   ]
+  },
+  "B: v12 with the all tuned vote": {
+   "passes": false,
+   "misses": [
+    "dev"
+   ]
+  }
+ },
+ "rule_outcome": "not met: candidate A misses generated unseen and dev, candidate B misses dev. The official adapter stays v11 seed 0.",
+ "general_checks": {
+  "base": {
+   "mmlu": 820,
+   "gsm8k": 293,
+   "ifeval": 169,
+   "tool": 166
+  },
+  "v11 seed 0": {
+   "mmlu": 813,
+   "gsm8k": 293,
+   "ifeval": 167,
+   "tool": 168
+  },
+  "v12 seed 0": {
+   "mmlu": 816,
+   "gsm8k": 293,
+   "ifeval": 170,
+   "tool": 166
+  },
+  "v12 seed 1": {
+   "mmlu": 811,
+   "gsm8k": 293,
+   "ifeval": 170,
+   "tool": 168
+  }
+ },
+ "general_checks_rule": "tool use within 1 point of base or better (164 of 200 or more) and no other check more than 2 points below base (MMLU 800, GSM8K 287, IFEval 165): both v12 seeds pass",
+ "job_seconds": {
+  "m_v12s0": 8826.8,
+  "m_v12s1": 9272.0
+ }
+}

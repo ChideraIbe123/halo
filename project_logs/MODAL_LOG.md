@@ -468,3 +468,23 @@ Live demo (app `web-job`, H100, `scenespec/cloud/demo_web.py`):
   - actual: two sessions of the H100 container (17:43 to 17:47:40 and 17:48:10 to about 17:52), about 520 s, about 0.62 dollars; six /run requests and two /ready calls.
   - cold start: about 68 s to ready (9 s container, 59.4 s load; an earlier load 46.2 s). Warm request: 17.4 to 18.4 s for a training name, 34.5 s for another name.
 - Total for part 4: about 0.75 dollars of the 15 (H100 0.62, T4 and CPU tests under 0.10, image builds not billed as GPU).
+
+| `m_clean2` | `gpu-job`, H200 | the official eval command on dev from a fresh clone of the clean branch (713ed158) | 1.35 | 957.7 | 194, 203, 214 |
+| `m_v12s0`, `m_v12s1` | `gpu-job`, H200 | v12 training (3,116 and 3,284 s), then the eval on the generated items, set A and dev, then the four general checks | 13 each | 8,826.8 and 9,272.0 | rule not met; table in NOTES.md |
+
+Second-model retry (app `gpu-job-b`, H100; stop line 12 dollars):
+
+- Plan and budget (H100 at 4.29 dollars an hour, stop line 12): replay answers 1.20, two trainings about 3.40 to 3.60 each, eval job about 3.40 (base task answers reused from part 9's t_ev files). Total about 11.4 to 11.8.
+- t_rb2 (gpu-job-b, H100): base Ministral answers to the 2,400 new replay prompts (512 new tokens). Estimate 1,010 s, 1.20 dollars.
+  - t_rb2 actual: 858.1 s, about 1.02 dollars. 2,400 answers in 832 s; 552 cut at 512 tokens. Training set v2: 7,767 scene rows plus 2,788 replay rows (940 before), 10,555 rows; 849 replay rows hold a tool call.
+- t_w0, t_w1 (gpu-job-b, H100, side by side): training seeds 0 and 1 on the 10,555 rows, 2 epochs. Estimate 2,900 s and 3.45 dollars each.
+  - t_w0 actual: 2,824.3 s (training 2,821.2 s), about 3.37 dollars. t_w1 actual: 2,873.4 s (training 2,870.9 s), about 3.42 dollars. 10,555 examples each; adapters on the volume at /adapters/run-w0 and /adapters/run-w1. Spent so far 7.81.
+- t_ev2 (gpu-job-b, H100): for both seeds, answers on dev (257) and set A (210) at full strength and strength 0.5, then the four general checks; the base model's task answers are reused from part 9 (t_ev_dev.json, t_ev_a.json). Estimate 2,800 s, 3.34 dollars; job timeout 3,400 s so the part stays under 12.
+  - t_ev2 actual: stopped by hand after about 1,860 s, about 2.22 dollars. Generation ran about 25 percent slower than in part 9 (dev 315 s against 246, MMLU and GSM8K 622 s against 512, IFEval and tool prompts 527 s against 382), so the whole job would have passed its 3,400 s timeout and lost the task answers, which that version wrote only at the end. Kept: seed 0's four general checks. Lost: seed 0's dev and set A answers. Spent so far about 10.03.
+  - Seed 0 general checks: MMLU 686, GSM8K 198, IFEval 112, tool calls 159 (base 692, 227, 107, 162): the rule already fails on seed 0 (GSM8K and tool use).
+- t_ev3 (gpu-job-b, H100): what the remaining budget covers: dev answers for both seeds (full strength and 0.5), then MMLU and GSM8K for seed 1. Set A is dropped, and seed 1's IFEval and tool prompts are not run. Estimate 1,320 s, 1.57 dollars; timeout 1,560 s. Task files are now written after each adapter.
+  - t_ev3 actual: 882.6 s, about 1.05 dollars (this node ran at the earlier speed). Spent so far about 11.08.
+- t_ev4 (gpu-job-b, H100): seed 1's IFEval and tool prompts, the last general checks. Estimate 450 to 600 s, 0.54 to 0.72 dollars; timeout 720 s, so the part ends at 11.94 at most.
+  - t_ev4 actual: 542.7 s, about 0.65 dollars. Part 5 total: about 11.73 dollars of the 12 (9,841 s on one H100 at 4.29 dollars an hour).
+
+Billing summary at the end of the block: 132.34 dollars of ephemeral apps (88.19 before): 44.15 dollars against a cap of 65. Balance about 97.66.

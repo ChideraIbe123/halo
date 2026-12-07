@@ -1997,3 +1997,7 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   parts of 1,000 so each part is saved as it finishes, 75 minute limit; estimate 2,000 to 3,500 s, 2.8 to 4.9
   dollars. With that, two full rounds no longer fit under 25 dollars (about 30 in all); one round fits. The
   participant is asked; job 2 trains round 1 either way.
+- 2026-12-07, afternoon. Participant: **"just use whatever is left of Hugging Face"**: the 25 dollar cap on the
+  self-improvement rounds is replaced by what is left on the Hugging Face account. Both rounds run (about 30
+  dollars in all by my estimate, 4.25 spent). I cannot read the account balance from the command line; the billing
+  page is the truth, and a job that cannot be paid for will fail to start.

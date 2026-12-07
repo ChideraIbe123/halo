@@ -2107,3 +2107,26 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
 - 2026-12-07, money for the afternoon block. OpenAI 2.24 (cap 6). xAI 15.22 (cap 15). Modal CPU 0.09 (cap 2); no
   GPU job started; balance about 21.41 by the billing summary (208.59). Hugging Face: the round 1 training job
   finished (9.34); about 17.84 for the rounds in all.
+- 2026-12-07, evening. Participant's decisions (block "December 7, evening. Layout fix and a fair policy retest";
+  CPU only on Modal, up to 3 dollars, no GPU job; deadline Tuesday December 8, 6 PM Central; the entry, the judged
+  eval command and every v0 score stay unchanged):
+  - **The claim that our scenes train a usable policy is withdrawn.** The neutral test is the one that counts.
+  - The 66 and 80 percent on test set one are not quoted as a scaling result. They stay in the folder, labeled as
+    measured on scenes our model laid out.
+  - Self-improvement is reported as one round with a gain inside the noise. The rule stays undecided.
+  - **Layout sampler,** a separate tool, not part of the judged eval: it takes a verified scene, keeps the object,
+    its size and the target as the model wrote them, and redraws the positions and the yaw at random under the
+    checker's own rules; a scene is kept only if it passes stages 1 to 3. One sameness table from saved answers
+    (base Gemma plain, base few-shot, our model, sol, grok): the share of scenes with the most common object
+    position and the share with yaw 0.
+  - **Policy retest.** A second neutral test of 500 scenes with a new seed and new object names; **it is scored
+    once, at the end, and its number is the one to quote** (logged before any score). The sampler is applied to the
+    scale run scenes, the scripted arm is recorded again, policies are trained on 50, 200, 1,000 and all scenes,
+    two seeds each, and scored on the first neutral test while working. Equal layouts for the three writers: the
+    same sampler on the three piles of the yield comparison, one policy each. If the all scenes policy lands under
+    70 percent: correction rounds with the scripted arm as the teacher (run the policy, ask the arm what it would
+    do at each step, train on that), time box three hours. **This is a descriptive report with no pass or fail
+    rule** (logged before scoring).
+  - API only, caps OpenAI 12 and xAI 18 dollars: sol and grok with the few-shot prompt on the 1,000 items of seed
+    20261208, so the comparison with the entry uses one set. (grok on the second multi-object test is already
+    finished: 300 of 300 answers, 78 passed.)

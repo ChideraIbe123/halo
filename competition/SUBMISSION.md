@@ -113,3 +113,4 @@ about 2.6 times the GPU time of the adapter alone. Set A leans toward small food
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @ChideraIbe123, 2026-12-01
+- Rules read and accepted by: @sumanthk123, 2026-12-07

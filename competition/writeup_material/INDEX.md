@@ -4,8 +4,22 @@ Rebuilt by `python -m scenespec.analysis.writeup_material`. Each table names its
 
 | File | What | Bytes |
 |---|---|---|
+| `10_policy_success.csv` | added by its own script (see the list at the end) | 307 |
+| `10_policy_success.md` | added by its own script (see the list at the end) | 945 |
+| `10_policy_success.png` | added by its own script (see the list at the end) | 68061 |
+| `10_policy_yield.csv` | added by its own script (see the list at the end) | 269 |
+| `10_policy_yield.md` | added by its own script (see the list at the end) | 589 |
+| `11_multi_object.csv` | added by its own script (see the list at the end) | 1316 |
+| `11_multi_object.md` | added by its own script (see the list at the end) | 2277 |
+| `11_multi_object.png` | added by its own script (see the list at the end) | 104603 |
+| `12_policy_changes.csv` | added by its own script (see the list at the end) | 394 |
+| `12_policy_changes.md` | added by its own script (see the list at the end) | 744 |
+| `12_policy_changes.png` | added by its own script (see the list at the end) | 50772 |
+| `13_entry_now.csv` | added by its own script (see the list at the end) | 369 |
+| `13_entry_now.md` | added by its own script (see the list at the end) | 975 |
+| `13_entry_now.png` | added by its own script (see the list at the end) | 71291 |
 | `1_base_vs_ours.csv` | Base Gemma against ours on dev, set A and both sets of 1,000 generated items (chart, data) | 393 |
-| `1_base_vs_ours.md` | Base Gemma against ours on dev, set A and both sets of 1,000 generated items (chart, data) | 866 |
+| `1_base_vs_ours.md` | Base Gemma against ours on dev, set A and both sets of 1,000 generated items (chart, data) | 924 |
 | `1_base_vs_ours.png` | Base Gemma against ours on dev, set A and both sets of 1,000 generated items (chart, data) | 76486 |
 | `2_leaderboard.csv` | Leaderboard with cost per scene (table, chart) | 1888 |
 | `2_leaderboard.md` | Leaderboard with cost per scene (table, chart) | 2832 |
@@ -41,15 +55,6 @@ Rebuilt by `python -m scenespec.analysis.writeup_material`. Each table names its
 | `6_retrain_rehearsal.md` | Retrain rehearsal and clean reruns | 1052 |
 | `7_contamination.csv` | Contamination table with its definitions | 927 |
 | `7_contamination.md` | Contamination table with its definitions | 1877 |
-| `8_platform_usage.csv` | Platform usage | 2644 |
-| `8_platform_usage.md` | Platform usage | 2852 |
-| `9_commands.md` | Every command: train, eval, generate fresh items | 2284 |
-
-Added 2026-12-07 (extensions; written by their own scripts, not by `writeup_material.py`):
-
-| File | What | Source |
-|---|---|---|
-| `10_policy_success.png`, `.md`, `.csv` | Policy test: success against the number of training scenes | `scenespec/results/policy_v0.json` |
-| `10_policy_yield.md`, `.csv` | Policy test: usable recordings from the same 2,000 sentences | `scenespec/results/policy_v0.json` |
-| `11_multi_object.png`, `.md`, `.csv` | Multi-object extension (spec v1): base, few-shot, tuned and sol on 300 items | `scenespec/results/multi_v1_v0.json` |
-| `12_policy_changes.png`, `.md`, `.csv` | Policy test add-on: success on seed tasks and on three kinds of change (descriptive, no rule) | `scenespec/results/policy_changes_v0.json` |
+| `8_platform_usage.csv` | Platform usage | 2712 |
+| `8_platform_usage.md` | Platform usage | 2926 |
+| `9_commands.md` | Every command: train, eval, generate fresh items | 2289 |

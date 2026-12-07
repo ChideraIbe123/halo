@@ -114,7 +114,7 @@ def chart_base_vs_ours(v12, confirm, board):
     rows = [[g.replace("\n", ", "), b, pct(b, n), a, pct(a, n), o, pct(o, n), n] for g, b, a, o, n in groups]
     write_table("1_base_vs_ours", ["set", "base Gemma passed", "base Gemma percent", "adapter alone passed", "adapter alone percent", "official entry passed", "official entry percent", "tasks"], rows,
                 "scenespec/results/leaderboard_v2.json (base Gemma on dev, set A, generated seed 20261206), scenespec/results/v12_v0.json (v12 seed 0), scenespec/results/confirm_v12_v0.json (seed 20261208)",
-                "Percent of tasks whose single greedy answer passes checker stages 1 to 3. Ours: adapter v12 seed 0; official entry = with the donor vote of three fast donors.")
+                "Percent of tasks whose single greedy answer passes checker stages 1 to 3. Ours: adapter v12 seed 0, the entry until 2026-12-07 (the entry now: 13_entry_now); official entry = with the donor vote of three fast donors.")
     fig, ax = plt.subplots(figsize=(11, 5.5))
     for k, (label, colour, col) in enumerate((("Base Gemma 4 26B", BASE, 2), ("Ours: adapter alone", OTHER, 4), ("Ours: official entry (adapter with the donor vote)", OURS, 6))):
         xs = [i + (k - 1) * 0.27 for i in range(len(rows))]
@@ -302,7 +302,7 @@ def index():
             "4_rules_not_met": "Every experiment that did not meet its rule", "4_rules_met": "Rules that were met", "5_scale_run": "Scale run numbers", "5_scale_montage": "Scale run montage", "5_pictures": "12 verified scenes that pass stage 4",
             "6_general_checks_gemma": "General checks, Gemma", "6_general_checks_ministral": "General checks, Ministral (trial only)", "6_retrain_rehearsal": "Retrain rehearsal and clean reruns", "7_": "Contamination table with its definitions",
             "8_": "Platform usage", "9_": "Every command: train, eval, generate fresh items"}
-    label = lambda p: next(v for k, v in what.items() if str(p.relative_to(OUT)).startswith(k))      # noqa: E731
+    label = lambda p: next((v for k, v in what.items() if str(p.relative_to(OUT)).startswith(k)), "added by its own script (see the list at the end)")      # noqa: E731
     lines = ["# Writeup material (data only)", "", "Rebuilt by `python -m scenespec.analysis.writeup_material`. Each table names its source under it. Cells marked `pending` wait for a running job.", "",
              "| File | What | Bytes |", "|---|---|---|"] + [f"| `{p.relative_to(OUT)}` | {label(p)} | {p.stat().st_size} |" for p in files]
     (OUT / "INDEX.md").write_text("\n".join(lines) + "\n")

@@ -1,4 +1,4 @@
-**Percent of tasks whose single greedy answer passes checker stages 1 to 3. Ours: adapter v12 seed 0; official entry = with the donor vote of three fast donors.**
+**Percent of tasks whose single greedy answer passes checker stages 1 to 3. Ours: adapter v12 seed 0, the entry until 2026-12-07 (the entry now: 13_entry_now); official entry = with the donor vote of three fast donors.**
 
 | set | base Gemma passed | base Gemma percent | adapter alone passed | adapter alone percent | official entry passed | official entry percent | tasks |
 |---|---|---|---|---|---|---|---|

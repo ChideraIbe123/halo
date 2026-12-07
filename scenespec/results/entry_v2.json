@@ -1,0 +1,106 @@
+{
+ "note": "The entry since 2026-12-07: the adapter trained on set v12 plus 6,000 multi-object rows, seed 0, with the donor vote of three fast donors. Passed counts from the eval command on Modal.",
+ "sets": {
+  "Dev": {
+   "tasks": 257,
+   "base_gemma": 75,
+   "entry": {
+    "alone": 198,
+    "self_splice": 212,
+    "donor_vote": 220
+   },
+   "earlier_entry_v12_seed_0": {
+    "alone": 192,
+    "self_splice": 203,
+    "donor_vote": 213
+   },
+   "retrained_from_the_clean_branch": {
+    "alone": 196,
+    "self_splice": 209,
+    "donor_vote": 223
+   }
+  },
+  "Held-out set A": {
+   "tasks": 210,
+   "base_gemma": 59,
+   "entry": {
+    "alone": 171,
+    "self_splice": 180,
+    "donor_vote": 168
+   },
+   "earlier_entry_v12_seed_0": {
+    "alone": 161,
+    "self_splice": 169,
+    "donor_vote": 166
+   }
+  },
+  "Generated items, seed 20261208": {
+   "tasks": 1000,
+   "base_gemma": 156,
+   "entry": {
+    "alone": 687,
+    "self_splice": 702,
+    "donor_vote": 690
+   },
+   "earlier_entry_v12_seed_0": {
+    "alone": 686,
+    "self_splice": 676,
+    "donor_vote": 679
+   }
+  }
+ },
+ "multi_object_second_test": {
+  "items": 300,
+  "base_gemma_few_shot": 14,
+  "adapter": 155,
+  "retrained_adapter": 160
+ },
+ "general_checks": {
+  "mmlu": [
+   817,
+   1000
+  ],
+  "gsm8k": [
+   290,
+   300
+  ],
+  "ifeval": [
+   171,
+   200
+  ],
+  "tool_use": [
+   164,
+   200
+  ],
+  "base": {
+   "mmlu": 820,
+   "gsm8k": 293,
+   "ifeval": 169,
+   "tool_use": 166
+  },
+  "bars": {
+   "mmlu": 800,
+   "gsm8k": 287,
+   "ifeval": 165,
+   "tool_use": 164
+  }
+ },
+ "gates": {
+  "set_a": {
+   "needed": 164,
+   "got": 168
+  },
+  "generated_seed_20261208": {
+   "needed": 669,
+   "got": 690
+  },
+  "rehearsal_dev": {
+   "needed": 208,
+   "got": 223
+  },
+  "rehearsal_multi_object": {
+   "needed": 150,
+   "got": 160
+  }
+ }
+}

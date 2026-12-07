@@ -3,7 +3,7 @@
 Train (run.command, one H200, about 52 minutes; prints the adapter folder)
 
 ```bash
-python -m scenespec.train_plain --data scenespec/data/sft_v12.jsonl --tools_field tools --name run-v12s0 --out_dir /tmp/ckpt --report /tmp/ckpt/run-v12s0_train.json --epochs 2 --seed 0
+python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools --name run-m1 --out_dir /tmp/ckpt --report /tmp/ckpt/run-m1_train.json --epochs 2 --seed 0
 ```
 
 Eval on the test set (finetune.eval_command; the last line printed is the judged score)

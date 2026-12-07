@@ -1653,3 +1653,13 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     texts. Training and these jobs run on an H100 (56 GB peak in training; 4.29 against 4.99 dollars an hour).
   - If the v13 rule passes and the remaining steps do not fit under 25 dollars, the general checks go first and the
     rest is reported as not run.
+- 2026-12-06, late, outcome. **v12 confirmation: rule met. The adapter becomes v12 seed 0.** 1,000 new items, seed
+  20261208 (unseen bucket: 500 of 500 held-out names of the v12 split; the same 229 unseen names as the seed
+  20261206 items, no sentence shared). From the eval command on Modal, passed of 1,000 (seen / unseen of 500): base
+  Gemma 156 (110 / 46); v11 seed 0 alone 632 (440 / 192), self-splice 653 (440 / 213), official method 662
+  (440 / 222); v12 seed 0 alone 686 (444 / 242), self-splice 676 (444 / 232), official method 679 (444 / 235).
+  Difference with the official method: 17, needed 15; seen bucket 444 against 440
+  (`scenespec/results/confirm_v12_v0.json`). The move of the entry follows.
+- 2026-12-06, late, before any v13 score. v13 training set: 38,641 rows (20,679 v12 rows, 5,186 range rows, 9,000 new
+  scene rows of 10,913 built, 1,885 fit rows, 1,891 new replay rows; replay 4,154 rows, 10.8 percent; no held-out
+  name in any row). The names file of the vote is unchanged.

@@ -1,0 +1,68 @@
+{
+ "note": "Confirmation of v12 seed 0 on 1,000 new items (generator seed 20261208, default buckets; the unseen bucket holds only held-out names of the v12 split: 500 of 500, 229 distinct names, the same 229 names the seed 20261206 items draw from, with no sentence shared). The eval command's own path on one Modal H200. Rule logged in DECISIONS.md before any score.",
+ "rule": "v12 seed 0 replaces v11 seed 0 only if, with the official method, it passes at least 15 more of the 1,000 items and its seen bucket is not more than 5 below",
+ "systems": {
+  "base Gemma": {
+   "plain": {
+    "passed": 156,
+    "seen": 110,
+    "unseen": 46,
+    "seconds": 865.6
+   }
+  },
+  "v11 seed 0": {
+   "plain": {
+    "passed": 632,
+    "seen": 440,
+    "unseen": 192,
+    "seconds": 2639.3
+   },
+   "self-splice": {
+    "passed": 653,
+    "seen": 440,
+    "unseen": 213,
+    "seconds": 2717.9
+   },
+   "donor vote": {
+    "passed": 662,
+    "seen": 440,
+    "unseen": 222,
+    "seconds": 2799.2
+   }
+  },
+  "v12 seed 0": {
+   "plain": {
+    "passed": 686,
+    "seen": 444,
+    "unseen": 242,
+    "seconds": 2616.9
+   },
+   "self-splice": {
+    "passed": 676,
+    "seen": 444,
+    "unseen": 232,
+    "seconds": 2702.6
+   },
+   "donor vote": {
+    "passed": 679,
+    "seen": 444,
+    "unseen": 235,
+    "seconds": 2781.1
+   }
+  }
+ },
+ "outcome": {
+  "v11_official": 662,
+  "v12_official": 679,
+  "difference": 17,
+  "needed": 15,
+  "seen_v11": 440,
+  "seen_v12": 444,
+  "passes": true
+ },
+ "jobs": {
+  "m_g8_base": 874.2,
+  "m_g8_v11": 2811.1,
+  "m_g8_v12": 2789.0
+ }
+}

@@ -1388,3 +1388,46 @@ Set A was not scored for the retry (budget). Rule: not met. Mean dev score with 
 | `t_ev3` | dev answers for both seeds; MMLU and GSM8K for seed 1 | 882.6 | 1.05 |
 | `t_ev4` | IFEval and tool prompts for seed 1 | 542.7 | 0.65 |
 | Total | | 9,841.1 | 11.73 |
+
+## 2026-12-06, late. v12 confirmed on 1,000 new items; the entry moves to v12 seed 0
+
+1,000 new items, generator seed 20261208, default buckets. The unseen bucket holds only held-out names of the v12
+split (500 of 500; the same 229 unseen names as the seed 20261206 items; no sentence shared with them). The eval
+command's own path on one Modal H200 (`m_g8_base`, `m_g8_v11`, `m_g8_v12`).
+
+| Passed of 1,000 (seen / unseen of 500) | Alone | Self-splice | Official method |
+|---|---|---|---|
+| Base Gemma | 156 (110 / 46) | | |
+| v11 seed 0 | 632 (440 / 192) | 653 (440 / 213) | 662 (440 / 222) |
+| v12 seed 0 | 686 (444 / 242) | 676 (444 / 232) | 679 (444 / 235) |
+
+Rule (logged first): at least 15 more with the official method, seen bucket not more than 5 below. 679 against 662
+(17 more), seen 444 against 440: **met**. With v12 the adapter alone scores above the official method on these
+items (686 against 679).
+
+**What moved to v12 seed 0:** the checkpoint repo (v12 seed 0 at the root, v11 in the folder `v11`), `sft_v12.jsonl`
+in the private dataset repo and in `scenespec/large_files.json`, the manifest (run and training command, 52
+minutes, dataset code, points, notes, limitations, generated_with, builds_on), `SUBMISSION.md`, both card drafts,
+the recipe file, the default of `--vote_names` (`train_names_v12.json`), `RL_HANDOFF.md`, and the contamination
+report (`scenespec/results/contamination_v1.json`). `final_review` stays false.
+
+**Test run plan:** the table of 2026-12-06 stands with the v12 adapter (about 8.40 dollars). The test set has 169
+tasks with names outside the training list under either names file (131 tasks with a training name).
+
+Contamination with training set v12 (sentences and names only; near duplicate = not exact and word-set Jaccard 0.8
+or more with a training sentence):
+
+| Set | Tasks | Exact | Near | Object names | Names in training | Tasks with a training name |
+|---|---|---|---|---|---|---|
+| dev | 182 | 0 | 20 | 33 | 22 | 100 |
+| dev2 | 75 | 0 | 9 | 15 | 0 | 0 |
+| test | 300 | 0 | 36 | 88 | 24 | 131 |
+| fresh | 69 | 0 | 10 | 23 | 0 | 0 |
+| set A | 210 | 0 | 67 | 70 | 0 | 0 |
+| set B | 210 | 0 | 53 | 70 | 0 | 0 |
+| generated 1,000, seed 20261206 | 1,000 | 0 | 0 | 375 | 146 | 500 |
+| generated 1,000, seed 20261208 | 1,000 | 0 | 1 | 375 | 146 | 500 |
+
+Training set v12: 20,679 rows, 13,230 scene rows, 8,206 distinct sentences (2,744 in v11), 885 distinct sentences
+with the object masked (the same 885 as v11), 2,934 names with a scene row. Near duplicates rose with the new
+sentences (v11: dev 19, dev2 6, test 32).

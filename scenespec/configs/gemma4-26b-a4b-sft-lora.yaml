@@ -9,7 +9,7 @@ moe_balancing: none
 
 # --- Dataset: rows of {"prompt": [user, assistant]}; replay rows with a tool call carry their declarations in `tools` ---
 dataset:
-- scenespec/data/sft_v11.jsonl
+- scenespec/data/sft_v12.jsonl
 tools_field: tools
 
 # --- Parallelism ---

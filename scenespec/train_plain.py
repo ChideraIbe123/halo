@@ -4,7 +4,7 @@ on disk (scenespec/large_files.py; no token is needed once the dataset repo is p
 adapter was written. With whitehalo installed it launches through whitehalo, as our runs did; without it, it
 writes the same keys to a config file and runs Halo's SFT script directly.
 
-    python -m scenespec.train_plain --data scenespec/data/sft_v11.jsonl --tools_field tools --name run-aj --out_dir /tmp/ckpt --report /tmp/ckpt/run-aj_train.json --epochs 2 --seed 0
+    python -m scenespec.train_plain --data scenespec/data/sft_v12.jsonl --tools_field tools --name run-v12s0 --out_dir /tmp/ckpt --report /tmp/ckpt/run-v12s0_train.json --epochs 2 --seed 0
     python -m scenespec.eval --data scenespec/data/dev_v0_plus_dev2_v0.jsonl --sizes scenespec/data/sizes_v3_names_reviewed.json --seed 0 --bootstrap_mujoco --adapter <the folder printed> --self_splice --donor_vote
 """
 import argparse

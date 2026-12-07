@@ -7,37 +7,45 @@ size_categories: [1K<n<10K]
 # license: to set by the participant (the parts carry different licenses, see the table; to check)
 ---
 
-# Training files for the scene spec adapter (set v11)
+# Training files for the scene spec adapter (set v12)
 
 **This dataset was made for the White Circle Halo competition (track `ft-gemma`). The model trained on it,
 `Chidera123/gemma4-26b-a4b-lora-main`, was trained with Halo.** Writeup: ______ (link to add).
 
 ## What it is
 
-- `sft_v11.jsonl`: 8,729 rows of `{"prompt": [user, assistant]}`; replay rows with a tool call carry their tool
-  declarations in `tools`. sha256 `1cf953fbb89c82db615c5cc1891fb4f7c1a397fa2cc6b0ae4961b0eef4f6c214`.
+- `sft_v12.jsonl`: 20,679 rows of `{"prompt": [user, assistant]}`; replay rows with a tool call carry their tool
+  declarations in `tools`. sha256 `922b2db8f64b98dbb7bd338dad23f51984182e6cfc1fa5a9cd20bfeabc0c8b29`. It holds
+  every row of the earlier set `sft_v11.jsonl` (8,729 rows), which is also in this repo.
 - 7,767 scene rows: a robot task sentence and a strict JSON scene spec (one box object and one target with
   real-life sizes and positions) that passes every checker stage it can be judged on.
-- 962 replay rows: 300 tool-call, 300 math, 185 format and 177 instruction prompts with base Gemma's own answers.
+- 5,463 more scene rows for 2,788 further object names: a training row with the name swapped in and a size inside
+  the name's range in the size table, kept only if the checker passes.
+- 5,186 size rows: a direct size question for one object name, answered with the typical size of the size table.
+- 2,263 replay rows: 750 tool-call, 750 math, 450 format and 313 instruction prompts with base Gemma's own answers.
 
 ## How it was made
 
-- Code: `scenespec/build_training_set_v11.py` (the scene rows are those of the earlier set v3u, built by
-  `scenespec/build_training_set_v3.py`).
+- Code: `scenespec/build_training_set_v12.py`, on top of `scenespec/build_training_set_v11.py` (whose scene rows
+  are those of the earlier set v3u, built by `scenespec/build_training_set_v3.py`).
+- Size table: `scenespec/data/size_table_v1.json` (`scenespec/tasks/build_size_table.py`): 7,775 object names from
+  LVIS, THINGS, Open Images, Objects365, DROID task strings and WordNet, with size ranges that `openai:
+  gpt-6.2-astra` and `xai: grok-4.7` agree on; not hand reviewed. 2,589 names are held out of every row
+  (`scenespec/data/names_v12_split.json`); the other 5,186 are the training part.
 - Task sentences: real DROID task strings, and sentences made by swapping a new object name into a real DROID
   training sentence (marked `synthetic` in the verified file).
-- Object names: DROID task strings, LVIS categories and the YCB object table; 146 names in the training list
-  (`scenespec/data/train_names_v3u.json`).
+- Object names: DROID task strings, LVIS categories and the YCB object table; 146 names in the first training list
+  (`scenespec/data/train_names_v3u.json`); 2,934 names have a scene row in v12 (`scenespec/data/train_names_v12.json`).
 - Scene answers were proposed by `openai: gpt-6.2-sol`, by `google/gemma-4-26B-A4B-it` with a few-shot prompt and
   by that model with our earlier LoRA adapters (run on Modal and Hugging Face). An answer is kept only if the
   checker passes it: strict JSON and bounds, geometry and size ranges, and the MuJoCo stages.
 - Size ranges the checker uses for training names: web evidence gathered with Firecrawl, reviewed by the
   participant. They are reviewed estimates, not measurements.
 - Replay rows: public prompts from `tatsu-lab/alpaca`, `openai/gsm8k` (train split) and
-  `glaiveai/glaive-function-calling-v2`, answered by base Gemma with at most 512 new tokens; 238 answers cut at
+  `glaiveai/glaive-function-calling-v2`, answered by base Gemma with at most 512 new tokens; 437 answers cut at
   the token limit were dropped.
 - Overlap with the eval sets (exact sentences, near duplicates, shared object names): see the contamination
-  table `scenespec/results/contamination_v0.json` (`scenespec/analysis/contamination.py`): no eval sentence equals a
+  table `scenespec/results/contamination_v1.json` (`scenespec/analysis/contamination.py`): no eval sentence equals a
   training sentence in any set.
 
 ## Limits

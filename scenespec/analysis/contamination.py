@@ -9,11 +9,11 @@ Sentences are normalised: lower case, punctuation removed, whitespace collapsed.
                  (the contract's object) is replaced by one placeholder
   both_swapped   as above with the target phrase replaced too (information only)
   names          object names shared with training, by the eval command's own test (`--vote_names`,
-                 train_names_v3u.json: `task["object_name"] in names`)
-The training sentences are the `Task: "..."` lines of the scene rows; replay rows (public prompts with no scene
+                 train_names_v12.json: `task["object_name"] in names`)
+The training sentences are the `Task: "..."` lines of the scene rows; replay rows and size rows (prompts with no scene
 task) hold no task sentence and are only counted.
 
-    PYTHONPATH=. python -m scenespec.analysis.contamination --out scenespec/results/contamination_v0.json [--extra "generated 1,000=<tasks.jsonl>"] [--notes <table.md>]
+    PYTHONPATH=. python -m scenespec.analysis.contamination --out scenespec/results/contamination_v1.json [--extra "generated 1,000=<tasks.jsonl>"] [--notes <table.md>]
 """
 import argparse
 import collections
@@ -66,8 +66,8 @@ def count(tasks, train, names):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--train", default=str(DATA / "sft_v11.jsonl"))
-    ap.add_argument("--vote_names", default=str(DATA / "train_names_v3u.json"))
+    ap.add_argument("--train", default=str(DATA / "sft_v12.jsonl"))
+    ap.add_argument("--vote_names", default=str(DATA / "train_names_v12.json"))
     ap.add_argument("--extra", action="append", default=[], help="label=path of one more task file")
     ap.add_argument("--out", required=True)
     ap.add_argument("--notes", help="write the table as markdown here")
@@ -90,7 +90,7 @@ def main():
     result = dict(note="Sentences and names only; no model answer and no score.", training_file=Path(args.train).name,
                   near_duplicate=f"not an exact match, and the word-set Jaccard similarity with a training sentence is {NEAR} or more, on sentences in lower case with punctuation removed",
                   object_swapped="not an exact match, and equal to a training sentence once each side's own object phrase is replaced by a placeholder",
-                  training=dict(rows=rows, scene_rows=len(scenes), replay_rows=rows - len(scenes), distinct_sentences=len(sentences), distinct_sentences_object_masked=len(train["object_masked"]),
+                  training=dict(rows=rows, scene_rows=len(scenes), rows_with_no_task_sentence=rows - len(scenes), distinct_sentences=len(sentences), distinct_sentences_object_masked=len(train["object_masked"]),
                                 distinct_sentences_both_masked=len(train["both_masked"]), training_names=len(names)), sets=table)
     Path(args.out).write_text(json.dumps(result, indent=1) + "\n")
     lines = ["| Set | " + " | ".join(c.replace("_", " ") for c in COLUMNS) + " |", "|" + "---|" * (len(COLUMNS) + 1)] + [f"| {label} | " + " | ".join(str(v[c]) for c in COLUMNS) + " |" for label, v in table.items()]

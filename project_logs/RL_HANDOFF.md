@@ -1,25 +1,27 @@
-# RL handoff (2026-12-04)
+# RL handoff (2026-12-04; updated 2026-12-06: the RL work starts from the v12 seed 0 adapter)
 
 Facts and commands for the RL work. Nothing here is public. The test set (`scenespec/data/test_v0.jsonl`), the
 fresh set (`fresh_v0`) and set B of the bigger held-out set stay unscored and are never staged into a job.
 
-## Score an adapter on dev with the self-splice on
+## Score an adapter on dev with the official method on
 
-One H200, the Halo image (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`), from the repository root, about 11
-minutes (job `eval-af`: 659 s). `HF_TOKEN` is needed while the repos are private.
+One H200, the Halo image (`public.ecr.aws/whitecircle/halo:hopper-1.3.0`), from the repository root, about 13
+minutes (job `m_v12s0`: about 780 s for dev). `HF_TOKEN` is needed while the repos are private.
 
 ```bash
 python -m scenespec.eval --data scenespec/data/dev_v0_plus_dev2_v0.jsonl \
   --sizes scenespec/data/sizes_v3_names_reviewed.json --seed 0 --bootstrap_mujoco \
-  --adapter <adapter folder or Hub id> --self_splice --out <result.json>
+  --adapter <adapter folder or Hub id> --self_splice --donor_vote --out <result.json>
 ```
 
-- It prints one JSON line per system: `plain` first (the adapter alone), `self-splice` last. The last line is the
-  judged score. v3u gives 196 plain and 207 with the self-splice, of 257.
+- It prints one JSON line per system: `plain` first (the adapter alone), `self-splice`, then `donor vote` (three
+  fast donors). The last line is the judged score. The official adapter, v12 seed 0, gives 192 plain, 203 with the
+  self-splice and 213 with the donor vote, of 257.
 - The 257 tasks are dev (ids `dev_v0_*`, 182 tasks) and dev2 (ids `dev2_v0_*`, 75 tasks). The dev2 count is read
-  from `--out`: `self_splice.results` rows whose id starts with `dev2_v0_` and whose `passed` is true.
-- `--vote_names <names.json>` is the list of object names the adapter trained on; the self-splice leaves those
-  names alone. Default: `scenespec/data/train_names_v3u.json`. An adapter trained on other names passes its own list.
+  from `--out`: `donor_vote.results` rows whose id starts with `dev2_v0_` and whose `passed` is true.
+- `--vote_names <names.json>` is the list of object names with a scene row in training; the vote leaves those
+  names alone. Default: `scenespec/data/train_names_v12.json` (2,934 names). An adapter trained on other names passes
+  its own list.
 - With a local MuJoCo, `--menagerie <mujoco_menagerie folder>` replaces `--bootstrap_mujoco`.
 - Saved answers can be rescored on CPU: `--answers <outputs.json>` in place of `--adapter` (format
   `{"outputs": {id: {"greedy": text}}}`).
@@ -29,9 +31,11 @@ python -m scenespec.eval --data scenespec/data/dev_v0_plus_dev2_v0.jsonl \
 
 | What | Where |
 |---|---|
-| Official adapter (v3u) | Hub model repo `Chidera123/gemma4-26b-a4b-lora-main`, at the root (private) |
-| Training rows of v3u | `scenespec/data/sft_v3u.jsonl` (7,767 rows), with task fields in `sft_v3u_verified.jsonl` |
-| Training command | `python -m scenespec.train_plain --data scenespec/data/sft_v3u.jsonl --name <name> --out_dir <dir> --report <report.json> --epochs 2` |
+| Official adapter (v12 seed 0) | Hub model repo `Chidera123/gemma4-26b-a4b-lora-main`, at the root (private); on the Modal volume `halo-runs` at `adapters/run-v12s0`. Earlier adapters: folders `v11` and `v3u` |
+| Training rows of v12 | `scenespec/data/sft_v12.jsonl` (20,679 rows, not in git: `python -m scenespec.large_files --fetch sft_v12`); scene row task fields in `sft_v3u_verified.jsonl` and `sft_v12_scenes_verified.jsonl` |
+| Training command | `python -m scenespec.train_plain --data scenespec/data/sft_v12.jsonl --tools_field tools --name <name> --out_dir <dir> --report <report.json> --epochs 2 --seed 0` (about 52 minutes on one H200) |
+| Name split | `scenespec/data/names_v12_split.json`: 2,589 held-out names that must stay out of every training row and every RL prompt; the generator's unseen bucket draws only from them |
+| Fresh items | `python -m scenespec.make_items --n 1000 --seed <seed> --out items.jsonl --sizes_out items_sizes.json` |
 | Rescored answer pool | `scenespec/results/rl_pool_v0.jsonl`, 58.8 MB, not in git: `python -m scenespec.large_files --fetch rl_pool` |
 | Pool export script | `scenespec/analysis/rl_pool.py` |
 | Dev tasks | `scenespec/data/dev_v0_plus_dev2_v0.jsonl` |
@@ -50,9 +54,11 @@ width 259, out of bounds 175, wrong keys 15, target kind 2. No dev, test, fresh 
 
 ## Rule for a new adapter
 
-As logged in DECISIONS.md on 2026-12-04: it replaces v3u only if, with the official wrapper on, the mean of two
-seeds beats the official entry by 8 or more on the pooled 257 and is not below it on dev2. The official entry
-stands at 207 of 257 and 52 on dev2.
+As logged in DECISIONS.md on 2026-12-04: it replaces the official adapter only if, with the official method on,
+the mean of two seeds beats the official entry by 8 or more on the pooled 257 and is not below it on dev2. The
+official entry (v12 seed 0 with the donor vote) stands at 213 of 257 and 50 on dev2. Other marks of the entry: set A
+166 of 210, generated items of seed 20261206 689 of 1,000 (unseen 241), of seed 20261208 679 (unseen 235). After
+v13, the last training experiment, only a model from the RL work can replace the adapter (2026-12-06).
 
 ## Two points for the RL design
 

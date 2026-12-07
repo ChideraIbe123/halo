@@ -258,7 +258,7 @@ def main():
     ap.add_argument("--vote", action="store_true", help="after the plain score, also score the size vote (scenespec/vote.py): an extra system result; needs --adapter")
     ap.add_argument("--vote_adapter", default="", help=f"the vote's second adapter, a local folder; default: the '{AUX_FOLDER}' subfolder of --adapter")
     ap.add_argument("--vote_fewshot", default=str(DATA / "fewshot_v0.jsonl"))
-    ap.add_argument("--vote_names", default=str(DATA / "train_names_v3u.json"), help="object names the adapter trained on; the vote leaves them alone")
+    ap.add_argument("--vote_names", default=str(DATA / "train_names_v12.json"), help="object names with a scene row in the adapter's training set; the vote leaves them alone (train_names_v3u.json for the earlier v11 and v3u adapters)")
     ap.add_argument("--vote_fewshot_batch_size", type=int, default=4)
     ap.add_argument("--strip_code_fence", action="store_true", help="off by default and not used for Gemma: remove one Markdown code fence around each answer before the JSON stage (for a model that wraps its JSON in one)")
     ap.add_argument("--frozen_test_ok", action="store_true")

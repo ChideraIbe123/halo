@@ -1523,3 +1523,28 @@ Validation (1,000 scene policy, seed 0, 100 scenes): 56 with every frame, 73 wit
 | Our model (scale run, v11 seed 0, fast donors) | 1,773 | 395 of 500 (79.0) |
 
 Files: `scenespec/policy/` (env.py, split.py, split_v0.json, train.py, run_local.py, report.py, clip.py, yield_compare.py, yield_tasks_v0.jsonl, weights/nall_s0.npz), `scenespec/cloud/policy_job.py`, `scenespec/results/policy_v0.json`, `competition/writeup_material/10_policy_success.{md,csv,png}`, `10_policy_yield.{md,csv}`, `scenespec/media/policy_v0_clip.mp4`.
+
+## Policy test add-on: changed tasks (prepared; generation not run, waits for the participant)
+
+- Files: `scenespec/policy/changes.py` (tasks and report), `scenespec/policy/changes_tasks_v0.jsonl` (400 sentences: 100 seeds, 100 new object, 100 new target, 100 new layout), mode `changes` in `scenespec/cloud/policy_job.py`, `scenespec/policy/weights/nall_s1.npz`.
+- Generation, not run: the eval command with the official adapter on the 400 sentences, one H100: 38 sentences get the donors; estimate about 500 s, about 0.60 dollars.
+- CPU job estimate: 400 scenes, checks and 2 policies, 7 chunks, about 6 minutes, under 0.10 dollars.
+
+### Add-on run (2026-12-07): outcome, descriptive only, no rule
+
+| Job | Where | Estimate | Actual | Result |
+|---|---|---|---|---|
+| `p_chg` | `gpu-job`, H100 | about 650 s, 0.80 dollars | 890.7 s, about 1.06 dollars | 400 scenes written by v12 seed 0 with the donor vote (the eval's own lines against the size ranges: 335, 330, 330 of 400) |
+| changes | `cpu-job`, 7 chunks, 2 cores | about 6 minutes, under 0.10 dollars | about 5 minutes, about 0.06 dollars | 384 of 400 kept |
+
+Billing summary, ephemeral apps: 187.91 before, 191.13 after (other jobs ran alongside). Add-on total about 1.12 dollars of the 2.
+
+| Kind | Sentences | Kept (verified through stage 3) | Scripted controller | Policy seed 0 | Policy seed 1 | Policy mean, percent |
+|---|---|---|---|---|---|---|
+| Seed task, same sentence | 100 | 98 | 98 of 98 (100) | 88 (89.8) | 89 (90.8) | 90.3 |
+| Same task, reworded sentence | 100 | 95 | 95 of 95 (100) | 85 (89.5) | 89 (93.7) | 91.6 |
+| Same object, different target | 100 | 93 | 93 of 93 (100) | 82 (88.2) | 81 (87.1) | 87.7 |
+| New object, same target | 100 | 98 | 91 of 98 (92.9) | 72 (73.5) | 76 (77.6) | 75.5 |
+
+Reworded sentences: 35 of the 95 kept scenes have the same spec as the seed's scene; on the 60 that differ the policy mean is 94.2. The seeds' own scale-run scenes (v11): 91 and 94 of 100.
+Files: `scenespec/results/policy_changes_v0.json`, `competition/writeup_material/12_policy_changes.{md,csv,png}`.

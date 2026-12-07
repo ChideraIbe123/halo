@@ -1,5 +1,5 @@
 {
- "note": "Multi-object extension (spec v1), an experiment beside the entry. 300 generated test items (scenespec/multi/data/test_multi_v1.jsonl, seed 20261209), one greedy answer each, checker v1; passed = stages 1 to 3; stage 4 (the scripted arm does each pick in order) is counted among the passed. Model answers from scenespec/infer_plain.py on one Modal H200 (job m_m1), scored on the Mac. grok was not run: the xAI cap of the block is 0.",
+ "note": "Multi-object extension (spec v1), an experiment beside the entry. 300 generated test items (scenespec/multi/data/test_multi_v1.jsonl, seed 20261209), one greedy answer each, checker v1; passed = stages 1 to 3; stage 4 (the scripted arm does each pick in order) is counted among the passed. Model answers from scenespec/infer_plain.py on one Modal H200 (job m_m1), scored on the Mac.",
  "rule": "worth showing only if the tuned adapter beats base Gemma with the few-shot v1 prompt by 20 points or more on the 300 items",
  "rule_outcome": {
   "tuned_percent": 56.0,
@@ -287,6 +287,67 @@
     "stage2:target_size_plausible": 29,
     "stage2:nothing_overlaps_the_target_at_start": 7
    }
+  },
+  "grok-4.7, few-shot v1 prompt (context)": {
+   "all": {
+    "passed": 84,
+    "of": 300,
+    "stage1": 300,
+    "stage4": 73
+   },
+   "clutter": {
+    "passed": 35,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 34
+   },
+   "two": {
+    "passed": 49,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 39
+   },
+   "training_names": {
+    "passed": 46,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 39
+   },
+   "held_out_name": {
+    "passed": 38,
+    "of": 150,
+    "stage1": 150,
+    "stage4": 34
+   },
+   "training_names, clutter": {
+    "passed": 16,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 16
+   },
+   "training_names, two": {
+    "passed": 30,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 23
+   },
+   "held_out_name, clutter": {
+    "passed": 19,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 18
+   },
+   "held_out_name, two": {
+    "passed": 19,
+    "of": 75,
+    "stage1": 75,
+    "stage4": 16
+   },
+   "first_failed_check": {
+    "stage2:object_sizes_plausible": 169,
+    "stage2:target_size_plausible": 36,
+    "stage2:nothing_overlaps_the_target_at_start": 11
+   }
   }
  },
  "dev_v0_format": {
@@ -304,5 +365,220 @@
   "dollars": 2.2433,
   "model": "gpt-6.2-sol, default effort"
  },
- "pictures": "scenespec/media/multi_v1/ (six scenes written by the tuned adapter, two with a real shape; clip_two_objects.mp4)"
+ "pictures": "scenespec/media/multi_v1/ (six scenes written by the tuned adapter, two with a real shape; clip_two_objects.mp4)",
+ "grok": {
+  "dollars": 13.7468,
+  "model": "grok-4.7, default effort",
+  "note": "278 answers in the first pass (my stop line cut it off), the other 22 in a second pass"
+ },
+ "overlap": {
+  "test v1 (same grammar as training)": {
+   "all": {
+    "items": 300,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 21,
+    "template_shared": 169,
+    "same_object_name_set": 0,
+    "same_task_name_set": 49,
+    "shares_a_name_pair": 2
+   },
+   "clutter": {
+    "items": 150,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 6,
+    "template_shared": 77,
+    "same_object_name_set": 0,
+    "same_task_name_set": 49,
+    "shares_a_name_pair": 1
+   },
+   "two": {
+    "items": 150,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 15,
+    "template_shared": 92,
+    "same_object_name_set": 0,
+    "same_task_name_set": 0,
+    "shares_a_name_pair": 1
+   },
+   "distinct_templates": 267
+  },
+  "test v1b (templates in no training row)": {
+   "all": {
+    "items": 300,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 0,
+    "template_shared": 0,
+    "same_object_name_set": 0,
+    "same_task_name_set": 49,
+    "shares_a_name_pair": 1
+   },
+   "clutter": {
+    "items": 150,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 0,
+    "template_shared": 0,
+    "same_object_name_set": 0,
+    "same_task_name_set": 49,
+    "shares_a_name_pair": 1
+   },
+   "two": {
+    "items": 150,
+    "exact": 0,
+    "near": 0,
+    "names_swapped": 0,
+    "template_shared": 0,
+    "same_object_name_set": 0,
+    "same_task_name_set": 0,
+    "shares_a_name_pair": 0
+   },
+   "distinct_templates": 217
+  }
+ },
+ "second_test": {
+  "note": "test_multi_v1b.jsonl, seed 20261212: 300 items whose sentence templates appear in no v1 training row. Logged before scoring as the test that counts. Answers from one Modal H100 (job m_m1b, 1,211.1 s).",
+  "table": {
+   "Base Gemma, few-shot v1 prompt": {
+    "all": {
+     "passed": 14,
+     "of": 300,
+     "stage1": 260,
+     "stage4": 13
+    },
+    "clutter": {
+     "passed": 4,
+     "of": 150,
+     "stage1": 133,
+     "stage4": 3
+    },
+    "two": {
+     "passed": 10,
+     "of": 150,
+     "stage1": 127,
+     "stage4": 10
+    },
+    "training_names": {
+     "passed": 10,
+     "of": 150,
+     "stage1": 133,
+     "stage4": 9
+    },
+    "held_out_name": {
+     "passed": 4,
+     "of": 150,
+     "stage1": 127,
+     "stage4": 4
+    },
+    "training_names, clutter": {
+     "passed": 4,
+     "of": 75,
+     "stage1": 67,
+     "stage4": 3
+    },
+    "training_names, two": {
+     "passed": 6,
+     "of": 75,
+     "stage1": 66,
+     "stage4": 6
+    },
+    "held_out_name, clutter": {
+     "passed": 0,
+     "of": 75,
+     "stage1": 66,
+     "stage4": 0
+    },
+    "held_out_name, two": {
+     "passed": 4,
+     "of": 75,
+     "stage1": 61,
+     "stage4": 4
+    },
+    "first_failed_check": {
+     "stage2:object_sizes_plausible": 222,
+     "stage1:out_of_bounds": 28,
+     "stage2:target_size_plausible": 14,
+     "stage1:wrong_keys": 12,
+     "stage2:nothing_overlaps_the_target_at_start": 5,
+     "stage2:objects_do_not_overlap": 4,
+     "stage2:each_task_object_fits_target": 1
+    }
+   },
+   "Ours: adapter tuned on v12 plus 6,000 v1 rows, plain v1 prompt": {
+    "all": {
+     "passed": 155,
+     "of": 300,
+     "stage1": 293,
+     "stage4": 125
+    },
+    "clutter": {
+     "passed": 71,
+     "of": 150,
+     "stage1": 146,
+     "stage4": 63
+    },
+    "two": {
+     "passed": 84,
+     "of": 150,
+     "stage1": 147,
+     "stage4": 62
+    },
+    "training_names": {
+     "passed": 104,
+     "of": 150,
+     "stage1": 150,
+     "stage4": 84
+    },
+    "held_out_name": {
+     "passed": 51,
+     "of": 150,
+     "stage1": 143,
+     "stage4": 41
+    },
+    "training_names, clutter": {
+     "passed": 48,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 41
+    },
+    "training_names, two": {
+     "passed": 56,
+     "of": 75,
+     "stage1": 75,
+     "stage4": 43
+    },
+    "held_out_name, clutter": {
+     "passed": 23,
+     "of": 75,
+     "stage1": 71,
+     "stage4": 22
+    },
+    "held_out_name, two": {
+     "passed": 28,
+     "of": 75,
+     "stage1": 72,
+     "stage4": 19
+    },
+    "first_failed_check": {
+     "stage2:object_sizes_plausible": 125,
+     "stage1:out_of_bounds": 7,
+     "stage2:each_task_object_fits_target": 4,
+     "stage2:nothing_overlaps_the_target_at_start": 4,
+     "stage2:target_size_plausible": 2,
+     "stage2:objects_do_not_overlap": 2,
+     "stage2:task_objects_fit_together": 1
+    }
+   }
+  },
+  "rule_on_this_test": {
+   "tuned_percent": 51.7,
+   "base_fewshot_percent": 4.7,
+   "difference_points": 47.0,
+   "needed": 20,
+   "passes": true
+  }
+ }
 }

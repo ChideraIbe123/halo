@@ -1974,3 +1974,14 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   if every gate passes. The rehearsal trains from a fresh clone of the clean branch with seed 0, then runs the eval
   command on dev and answers the second multi-object test (the one that counts). For that the training set
   `scenespec/multi/data/sft_multi_v1.jsonl` goes to the private dataset repo and into the large files list now.
+- 2026-12-07, outcome. grok-4.7 with the few-shot v1 prompt on the first multi-object test: 84 of 300 (clutter 35,
+  two object 49; stage 4: 73); 13.75 dollars. (My stop line cut the first pass at 278 answers; the other 22 were
+  asked in a second pass.)
+- 2026-12-07, outcome. **Second multi-object test (the one that counts; templates in no training row):** tuned
+  adapter 155 of 300 (51.7 percent; clutter 71, two object 84; training names 104, held-out name 51; stage 4: 125),
+  base Gemma few-shot 14 (4.7; stage 4: 13). Difference 47 points; the first test gave 168 against 6 (54 points).
+  The 20 point rule holds on both (`scenespec/results/multi_v1_v0.json`).
+- 2026-12-07, outcome (the fork's work). Policy add-on, descriptive, no rule: kept scenes of 100 and policy mean
+  success: seed task 98, 90.3 percent; reworded sentence 95, 91.6; same object, different target 93, 87.7; new
+  object, same target 98, 75.5 (scripted controller 100, 100, 100 and 92.9). 35 of the 95 reworded sentences left
+  the scene unchanged (`scenespec/results/policy_changes_v0.json`). About 1.12 dollars.

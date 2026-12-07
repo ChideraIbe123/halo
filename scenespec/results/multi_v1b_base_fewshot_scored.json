@@ -1,0 +1,2902 @@
+{
+ "answers": "scenespec/results/modal/m_m1b_base_fewshot.json",
+ "summary": {
+  "by_cell": {
+   "all": {
+    "items": 300,
+    "stage1": 260,
+    "stage2": 14,
+    "passed": 14,
+    "stage4_ran": 14,
+    "stage4": 13
+   },
+   "clutter": {
+    "items": 150,
+    "stage1": 133,
+    "stage2": 4,
+    "passed": 4,
+    "stage4_ran": 4,
+    "stage4": 3
+   },
+   "training_names": {
+    "items": 150,
+    "stage1": 133,
+    "stage2": 10,
+    "passed": 10,
+    "stage4_ran": 10,
+    "stage4": 9
+   },
+   "training_names, clutter": {
+    "items": 75,
+    "stage1": 67,
+    "stage2": 4,
+    "passed": 4,
+    "stage4_ran": 4,
+    "stage4": 3
+   },
+   "two": {
+    "items": 150,
+    "stage1": 127,
+    "stage2": 10,
+    "passed": 10,
+    "stage4_ran": 10,
+    "stage4": 10
+   },
+   "training_names, two": {
+    "items": 75,
+    "stage1": 66,
+    "stage2": 6,
+    "passed": 6,
+    "stage4_ran": 6,
+    "stage4": 6
+   },
+   "held_out_name": {
+    "items": 150,
+    "stage1": 127,
+    "stage2": 4,
+    "passed": 4,
+    "stage4_ran": 4,
+    "stage4": 4
+   },
+   "held_out_name, clutter": {
+    "items": 75,
+    "stage1": 66,
+    "stage2": 0,
+    "passed": 0,
+    "stage4_ran": 0,
+    "stage4": 0
+   },
+   "held_out_name, two": {
+    "items": 75,
+    "stage1": 61,
+    "stage2": 4,
+    "passed": 4,
+    "stage4_ran": 4,
+    "stage4": 4
+   }
+  },
+  "first_failed_check": {
+   "stage2:object_sizes_plausible": 222,
+   "stage1:out_of_bounds": 28,
+   "stage2:target_size_plausible": 14,
+   "stage1:wrong_keys": 12,
+   "stage2:nothing_overlaps_the_target_at_start": 5,
+   "stage2:objects_do_not_overlap": 4,
+   "stage2:each_task_object_fits_target": 1
+  }
+ },
+ "results": {
+  "multi_20261212_0000": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0001": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0002": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0003": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0004": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0005": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0006": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0007": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0008": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0009": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0010": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0011": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0012": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0013": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0014": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0015": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0016": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0017": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0018": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0019": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0020": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0021": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0022": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0023": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0024": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0025": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0026": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0027": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0028": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0029": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0030": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0031": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0032": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0033": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible,objects_do_not_overlap,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0034": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0035": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0036": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0037": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0038": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0039": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0040": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0041": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0042": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0043": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0044": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0045": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0046": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0047": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0048": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0049": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0050": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0051": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0052": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0053": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0054": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0055": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": false,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": false,
+    "objects_carried": false,
+    "goal_reached": false,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0056": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0057": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0058": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0059": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0060": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0061": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0062": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0063": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0064": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0065": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0066": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0067": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0068": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0069": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0070": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0071": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0072": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0073": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0074": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0075": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0076": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0077": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0078": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0079": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0080": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0081": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0082": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0083": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0084": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0085": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0086": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0087": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0088": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0089": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0090": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0091": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0092": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0093": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0094": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0095": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0096": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0097": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0098": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0099": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0100": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0101": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0102": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0103": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:objects_do_not_overlap,nothing_overlaps_the_target_at_start,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0104": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0105": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0106": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0107": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0108": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0109": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0110": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0111": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0112": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0113": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0114": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0115": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0116": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0117": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0118": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0119": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0120": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0121": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0122": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0123": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0124": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0125": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0126": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0127": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0128": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0129": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0130": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0131": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0132": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0133": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0134": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0135": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0136": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0137": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0138": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0139": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0140": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0141": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0142": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0143": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0144": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0145": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0146": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0147": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0148": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0149": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0150": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0151": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0152": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0153": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0154": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0155": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0156": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0157": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0158": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0159": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0160": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0161": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0162": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0163": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0164": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0165": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0166": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0167": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0168": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0169": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0170": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0171": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0172": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0173": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0174": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0175": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0176": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0177": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0178": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0179": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0180": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0181": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0182": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0183": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0184": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0185": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0186": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0187": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0188": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0189": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0190": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0191": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0192": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0193": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0194": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0195": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0196": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0197": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0198": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0199": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0200": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0201": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0202": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0203": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0204": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0205": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0206": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0207": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0208": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0209": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0210": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0211": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0212": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0213": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0214": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0215": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0216": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0217": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0218": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0219": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0220": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0221": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0222": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0223": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0224": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0225": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0226": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0227": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0228": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0229": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0230": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0231": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0232": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0233": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0234": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0235": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0236": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0237": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0238": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0239": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0240": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0241": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0242": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0243": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0244": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0245": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0246": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0247": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0248": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0249": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0250": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0251": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,objects_do_not_overlap,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0252": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0253": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0254": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0255": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0256": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0257": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0258": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0259": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0260": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0261": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0262": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0263": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0264": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0265": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0266": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0267": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0268": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0269": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0270": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0271": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0272": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0273": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0274": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0275": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0276": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0277": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0278": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0279": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0280": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0281": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0282": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0283": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "stage4": true,
+   "passed": true,
+   "reason": "",
+   "stage4_checks": {
+    "path_reachable": true,
+    "objects_lifted": true,
+    "objects_carried": true,
+    "goal_reached": true,
+    "objects_released": true,
+    "objects_at_rest": true,
+    "clutter_stays": true
+   }
+  },
+  "multi_20261212_0284": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:objects_do_not_overlap,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0285": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0286": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:wrong_keys",
+   "stage4_checks": null
+  },
+  "multi_20261212_0287": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0288": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0289": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0290": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0291": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0292": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:objects_do_not_overlap",
+   "stage4_checks": null
+  },
+  "multi_20261212_0293": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0294": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,each_task_object_fits_target,task_objects_fit_together",
+   "stage4_checks": null
+  },
+  "multi_20261212_0295": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible,nothing_overlaps_the_target_at_start",
+   "stage4_checks": null
+  },
+  "multi_20261212_0296": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0297": {
+   "stage1": false,
+   "stage2": null,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage1:out_of_bounds",
+   "stage4_checks": null
+  },
+  "multi_20261212_0298": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible,target_size_plausible",
+   "stage4_checks": null
+  },
+  "multi_20261212_0299": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "stage4": null,
+   "passed": false,
+   "reason": "stage2:object_sizes_plausible",
+   "stage4_checks": null
+  }
+ }
+}

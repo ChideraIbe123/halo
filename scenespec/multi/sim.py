@@ -38,8 +38,8 @@ def body_names(spec):
     return {first: "obj", **{name: f"extra{k}" for k, name in enumerate(rest)}}
 
 
-def build_scene(spec, menagerie):
-    """The compiled MjModel of a v1 scene. Raises ValueError where build_model would silently change the spec."""
+def build_scene_spec(spec, menagerie):
+    """The editable MjSpec of a v1 scene. Raises ValueError where build_model would silently change the spec."""
     bodies, t = body_names(spec), spec.target
     first = spec.by_name(spec.task_objects[0])
     lx, ly, lz = first.size_m
@@ -55,7 +55,12 @@ def build_scene(spec, menagerie):
             support.type, support.size = mujoco.mjtGeom.mjGEOM_CYLINDER, [t.half_m, t.height_m / 2, 0]
         else:
             support.type, support.size = mujoco.mjtGeom.mjGEOM_BOX, [t.half_m, t.half_m, t.height_m / 2]
-    return scene.compile()
+    return scene
+
+
+def build_scene(spec, menagerie):
+    """The compiled MjModel of a v1 scene."""
+    return build_scene_spec(spec, menagerie).compile()
 
 
 def in_goal(model, data, body, relation):

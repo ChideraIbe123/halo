@@ -1,0 +1,79 @@
+{
+ "note": "Exact-match checks; no grader model.",
+ "models": {
+  "multi-object adapter": {
+   "knowledge_mmlu": [
+    817,
+    1000
+   ],
+   "math_gsm8k": [
+    290,
+    300
+   ],
+   "instruction_following_ifeval": [
+    171,
+    200
+   ],
+   "tool_use": [
+    164,
+    200
+   ],
+   "percent": {
+    "mmlu": 81.7,
+    "gsm8k": 96.7,
+    "ifeval": 85.5,
+    "tool": 82.0
+   },
+   "ifeval_instructions": [
+    270,
+    305
+   ],
+   "tool_detail": {
+    "made_one_call": 199,
+    "right_function": 199
+   },
+   "cut_at_token_limit": 3,
+   "answers_that_are_scene_specs": 0
+  },
+  "v12 seed 0": {
+   "knowledge_mmlu": [
+    816,
+    1000
+   ],
+   "math_gsm8k": [
+    293,
+    300
+   ],
+   "instruction_following_ifeval": [
+    170,
+    200
+   ],
+   "tool_use": [
+    166,
+    200
+   ],
+   "percent": {
+    "mmlu": 81.6,
+    "gsm8k": 97.7,
+    "ifeval": 85.0,
+    "tool": 83.0
+   },
+   "ifeval_instructions": [
+    273,
+    305
+   ],
+   "tool_detail": {
+    "made_one_call": 198,
+    "right_function": 198
+   },
+   "cut_at_token_limit": 2,
+   "answers_that_are_scene_specs": 0,
+   "points_against_multi-object adapter": {
+    "mmlu": -0.1,
+    "gsm8k": 1.0,
+    "ifeval": -0.5,
+    "tool": 1.0
+   }
+  }
+ }
+}

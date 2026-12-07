@@ -1985,3 +1985,8 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   success: seed task 98, 90.3 percent; reworded sentence 95, 91.6; same object, different target 93, 87.7; new
   object, same target 98, 75.5 (scripted controller 100, 100, 100 and 92.9). 35 of the 95 reworded sentences left
   the scene unchanged (`scenespec/results/policy_changes_v0.json`). About 1.12 dollars.
+- 2026-12-07, outcome. **Promotion gates for the multi-object adapter: all pass** (job `m_gate`, 4,887.3 s, one
+  H200). Set A, official method: 168 (needed 164; alone 171, self-splice 180). 1,000 generated items of seed
+  20261208, official method: 690 (needed 669), seen bucket 452 (needed 439), unseen 238 (alone 687, self-splice
+  702). General checks: MMLU 817 (bar 800), GSM8K 290 (287), IFEval 171 (165), tool use 164 (164)
+  (`scenespec/results/general_check_multi_v1.json`). The rehearsal decides next.

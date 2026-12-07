@@ -1832,3 +1832,18 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   the 15 needed. The scripted controller on the same scenes: 100 percent by selection
   (`scenespec/results/policy_v0.json`, chart `competition/writeup_material/10_policy_success.png`, clip
   `scenespec/media/policy_v0_clip.mp4`).
+- 2026-12-07, policy test, yield comparison (step 8), fixed before any of its numbers exist (Claude's choices):
+  - **Sentences.** 2,000 task sentences of the scale run (`scenespec/policy/yield_tasks_v0.jsonl`): the first 2,000
+    in hash order among all scale-run tasks whose object name is not a name of test set one, whatever their checks
+    gave.
+  - **Three systems, one answer per sentence.** Base Gemma with the plain prompt; base Gemma with the few-shot
+    prompt (`fewshot_v0.jsonl`, the examples the donor uses); our model: the scale run's own answers for these
+    sentences (the v11 seed 0 adapter with the fast donors; not regenerated with v12, to save about 7 dollars).
+  - **Usable recording.** The answer passes stage 1, the stage 2 checks that need no size reference and stage 3, and
+    the scripted controller does the task (stage 4): the scale run's own check. A name stage 4 gives no verdict on
+    yields no recording for any system.
+  - **One policy per pile.** The same network and settings, seed 0, on every usable recording of the pile (idle
+    frames left out), tested closed loop on test set one (500 scenes, run once). Test set one was written by our
+    model, which favours its pile; this is stated with the result. Information only: no rule.
+  - Cost estimate: base Gemma on 2,000 sentences twice (plain and few-shot) on one H100, about 3,900 s, about 4.65
+    dollars; checks and recordings on Modal CPU under 0.20 dollars.

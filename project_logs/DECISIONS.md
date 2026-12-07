@@ -2059,3 +2059,33 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   the rounds: about 17.84 dollars (1.33 cancelled, 2.92 lost on the A100, 4.25 answers, 9.34 training).
 - 2026-12-07, outcome. gpt-6.2-sol with the few-shot v1 prompt on the second multi-object test: 119 of 300
   (training names 72 of 150, held-out name 47 of 150; stage 4: 107); 2.24 dollars.
+- 2026-12-07, neutral policy test, design fixed before any policy score on it exists (Claude's choices; the
+  decision that this test counts, and that it is a descriptive report with no rule, is logged above by the main
+  thread). 500 test scenes that no model wrote (`scenespec/policy/neutral.py`, seed 20261209, one random stream per
+  draw number). No GPU and no model call.
+  - **Names.** Object names that are in no scale-run task sentence. Every policy training scene and all three yield
+    piles come from scale-run sentences, so such a name is in no training scene of any policy tested here (checked
+    against `scenespec/data/scale_tasks_v0.jsonl`). The name must have a size range on file
+    (`scenespec/size_lookup.load_chain`: the reviewed files first, then the size table; the source of each kept
+    scene is recorded), be supported by the scorer and read by the parser; the four names stage 4 gives no verdict
+    on are left out. Pool: 2,898 names (79 with a reviewed range, 2,819 from the size table). Drawn without
+    replacement, one name a draw.
+  - **Sizes.** Each sorted extent log-uniform inside its range on file, cut to the spec's bounds, whole
+    millimetres; the longest is the length and the other two are width and height in random order.
+  - **Targets.** "in" or "on", half each; the target a word of the generator's container or surface list, uniform;
+    its half-width and height uniform inside the ranges on file in the reviewed target list (the targets of
+    `load_chain`), cut to the spec's bounds; round or square, half each.
+  - **Yaw.** 0 for half the draws, uniform over the spec's range for the other half. All three scene writers write
+    yaw 0 for 86 to 99.7 percent of their scenes, so a test with drawn yaw only would mostly measure a case no
+    policy saw; the two halves are reported together and apart.
+  - **Positions.** Object and target xy uniform over the spec's x and y bounds (the arm's reach as the spec states
+    it), redrawn up to 50 times until the checker's start gap holds. No existing scene is read.
+  - **Kept.** A draw is kept when the real v0 checker passes it on stages 1 to 3 with the size references. Draws
+    go on, in draw order, until 500 are kept; the number drawn and the reasons for the others are reported. Nothing
+    is filtered on stage 4.
+  - **Ceiling.** The scripted controller's stage 4 result on the same 500 scenes; not 100 by selection here.
+  - **Policies, each run once, closed loop as in the policy test:** the three policies of the yield comparison
+    (base plain pile, base few-shot pile, our model's pile; seed 0, the saved weights) and the all scenes policy,
+    seeds 0 and 1. Reported next to their test set one numbers (11.6, 63.6, 79.0; 79.0 and 80.2).
+  - Where it runs: the draws and the checker on the Mac; the scripted controller and the policies on Modal CPU,
+    under 0.10 dollars.

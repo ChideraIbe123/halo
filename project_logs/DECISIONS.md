@@ -1810,3 +1810,16 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   the rule, which also asked that the arm and the object had stopped, gave 73 of 100; the final form gives 93 of
   100. The state, the action, the network, the training settings and the success test are unchanged. No test set
   scene was run for any of this. The eight policies are now trained and both test sets are run once.
+- 2026-12-07. Participant's add-on, received while the v1 adapter was training and before any score of the tuned v1
+  adapter or of base Gemma on test set v1 existed (sol with the few-shot prompt was already scored: 122 of 300).
+  **Self-improvement rounds, an extension. Runs only if the multi-object rule passes.** Deadline Wednesday December
+  9, noon Central. The entry is not touched. Hugging Face Jobs, cap 22 dollars; no Modal GPU for it. Round 0 is the
+  multi-object adapter. One round: 4,000 new multi-object tasks from a new seed, training-part names only, none
+  matching a test set v1 item; the current adapter writes one answer per task; checker v1 keeps the answers that
+  pass stages 1 to 3; the kept answers are added to the training set and a new adapter is trained from the base
+  model on everything. Two rounds. Rounds 0, 1 and 2 are scored on the fixed 300 item test set v1, which is never
+  used for training; the share of generated answers that pass is reported per round. No human label and no teacher
+  model is used inside the loop; the size ranges the checker uses come from the size table. One chart of the three
+  rounds goes in the writeup folder.
+  **Rule, before any score: self-improvement is shown only if round 2 beats round 0 by 5 points or more on the
+  test set.**

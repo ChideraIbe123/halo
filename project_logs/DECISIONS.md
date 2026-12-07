@@ -2006,3 +2006,11 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   self-splice 209, donor vote 223 (needed 208); second multi-object test 160 of 300 (needed 150; clutter 76, two
   object 84; stage 4: 128). The submitted adapter: dev 198, 212, 220; second test 155. **The entry moves to the
   multi-object adapter** (training set: the v12 rows plus the 6,000 v1 rows; seed 0; `adapters/run-m1`).
+- 2026-12-07, afternoon. Participant: 19.59 dollars are left on Hugging Face; that covers one round, so **one round
+  runs** and round 2 waits for funds; with one round the rule (round 2 against round 0) cannot be evaluated and is
+  reported as undecided. Round 1 answers (job `6b170399d4e4160c761bc6a9`, h200, 51 minutes, about 4.25 dollars;
+  about 730 s per 1,000 answers at batch 64): **2,664 of 4,000 kept (66.6 percent)**; clutter 1,252 of 2,000, two
+  object 1,412 of 2,000; first failed check: object sizes 1,042, a task object does not fit 91, overlap 72.
+  Training set of round 1: 29,343 rows. Job 2 (h200, about 7,150 s, about 9.9 dollars): train, then the first test
+  (batch 32, like lengths together, as the saved round 0 answers) and the second test (batch 8, as round 0's 155).
+  Before any round 1 score: both tests are reported; the second test is the one that counts, as logged.

@@ -1,0 +1,21 @@
+{
+ "round": 1,
+ "tasks": 4000,
+ "answered": 4000,
+ "kept": 2664,
+ "kept_percent": 66.6,
+ "kept_by_kind": {
+  "clutter": "1252 of 2000",
+  "two": "1412 of 2000"
+ },
+ "first_failed_check": {
+  "stage2:object_sizes_plausible": 1042,
+  "stage2:each_task_object_fits_target": 91,
+  "stage2:objects_do_not_overlap": 72,
+  "stage2:nothing_overlaps_the_target_at_start": 66,
+  "stage2:task_objects_fit_together": 34,
+  "stage2:target_size_plausible": 30
+ },
+ "answers": "scenespec/results/hf/s1_answers.json",
+ "size_ranges": "objects: the size table only; targets: the ranges on file for the target words"
+}

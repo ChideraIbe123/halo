@@ -2238,3 +2238,9 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     reflections on, 4x multisampling, a procedural plank texture made in code, one key light with shadows and one
     fill light, the Menagerie Panda's visual meshes; the arm's motion is the scripted controller's, played faster
     than real time (a 14.6 s attempt in about 5 s). H.264, yuv420p.
+- 2026-12-07, evening. The three helper agents stopped on a usage limit (resets December 13); Claude (now Opus 5.5)
+  carries their work on. Policy retest: the all scenes policy with resampled layouts scored 57.0 and 61.8 on the
+  first neutral test (mean 59.4, under 70), so the correction rounds apply. The first correction run stopped with
+  the agent during round 1 (its round 1 weights were trained but never scored). **The correction rounds restart
+  from round 0 with the logged procedure unchanged; the 3 hour time box counts from this restart.** Lost round 1
+  weights are not used.

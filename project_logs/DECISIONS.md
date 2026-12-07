@@ -2089,3 +2089,13 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     seeds 0 and 1. Reported next to their test set one numbers (11.6, 63.6, 79.0; 79.0 and 80.2).
   - Where it runs: the draws and the checker on the Mac; the scripted controller and the policies on Modal CPU,
     under 0.10 dollars.
+- 2026-12-07, outcome (the fork's work; its design block is above). **Neutral policy test, the one that counts for
+  comparing the three scene writers; descriptive, no rule.** 660 scenes drawn with no model, 500 kept on checker
+  stages 1 to 3 (500 different object names, none in any scale-run sentence; positions uniform over the spec's
+  bounds; yaw 0 in 261 and drawn in 239). Success of 500: scripted controller 432 (86.4 percent, not filtered on
+  stage 4); policy trained on base Gemma's scenes, plain prompt 60 (12.0); base Gemma few-shot 18 (3.6); our
+  model's scenes, same 2,000 sentences 16 (3.2); our model's scenes, all 4,583: 34 (6.8, seed 0) and 23 (4.6, seed
+  1). On test set one the same policies score 11.6, 63.6, 79.0, 79.0 and 80.2. With yaw drawn the policies trained
+  on few-shot or tuned scenes pass 0 to 2 of 239. Reading by the fork: the scene writers place objects in narrow,
+  repeated positions (our model: x 0.42 in 90 percent of scenes, yaw 0 in 97 percent), so positions drawn over the
+  whole range are outside what any policy saw (`scenespec/results/policy_neutral_v0.json`). About 0.09 dollars.

@@ -1663,3 +1663,12 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
 - 2026-12-06, late, before any v13 score. v13 training set: 38,641 rows (20,679 v12 rows, 5,186 range rows, 9,000 new
   scene rows of 10,913 built, 1,885 fit rows, 1,891 new replay rows; replay 4,154 rows, 10.8 percent; no held-out
   name in any row). The names file of the vote is unchanged.
+- 2026-12-06, late, before any v13 score (Claude's choice, forced by the 25 dollar limit). **My estimate of the v13
+  training time was wrong.** I assumed 0.15 s a row as on the H200; on the H100 the two jobs run at 2.59 steps a
+  second, about 7,460 s each for 38,641 rows (0.19 s a row), against 5,800 s estimated. The replay answers also took
+  2,263 s (about 2.9 dollars) against about 2.2 estimated. The plan as launched (training, then the adapter's
+  answers on dev, set A and the 1,000 generated items, both seeds) would cost about 28.8 dollars. To stay under 25:
+  the jobs run through training, dev and set A, and are stopped when both seeds' set A answers are saved (about
+  24.7 to 24.9 dollars in all). The donor vote on dev and set A is then scored on the Mac as logged. If the mean of
+  two seeds already misses the rule on dev (214) or set A (170), the rule is not met and the generated items are
+  not run. If both pass, the generated items (about 4.5 dollars more) are not run without the participant's go.

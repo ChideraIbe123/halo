@@ -1606,3 +1606,25 @@ second test.
 | Policy on our model's scenes, all 4,583 (seeds 0 and 1) | 6.8 and 4.6 | 79.0 and 80.2 |
 
 660 drawn, 500 kept. Our model writes the object at x 0.42 in 90 percent of its scenes and yaw 0 in 97 percent.
+
+## 2026-12-07, night. Submission dry run (check only; nothing public changed)
+
+| Check | Finding |
+|---|---|
+| Files over 10 MB, tracked on `work` and in its history | 5: `scenespec/data/sft_v5.jsonl` (18.9 MB), `sft_v6a.jsonl` (17.8), `sft_v3u.jsonl` (14.0), `sft_v7.jsonl` (14.0), `sft_v6b.jsonl` (11.7). The clean submission branch leaves them out (largest file there 8.3 MB). |
+| Secrets in the full history of `work` and the clean branch (14,901 blobs; known key values from .env and the key patterns) | 3 matches, all in one upstream Halo test file (`packages/whitehalo/tests/test_tcp_transport.py`, a dummy `user:` login in a URL); 0 real secrets. |
+| `submission.yaml` | Every template key present; the one extra key is `extra.model`, inside the free-form `extra` map. `run.command` trains, `finetune.eval_command` is the eval, `partner_tracks` modal, firecrawl, nebius, and `partner.used` names all three. Empty until later: `result.baseline`, `result.value`, `result.repeats`, `writeup`, `finetune.post`, `trajectories`, `partner.url`, `partner.video` (the `optimization.*` fields do not apply to ft-gemma). "Platforms used" belongs in the writeup. |
+| Card drafts | Both say they are for the White Circle Halo competition and that the model was trained with Halo. Licences still to check: the base model's terms, DROID metadata, YCB Table II, THINGS / Open Images / Objects365 / WordNet, the astra and grok size outputs, alpaca (CC BY-NC 4.0), glaive (Apache-2.0), and each card's own licence line. |
+| Eval command from a fresh clone of the clean branch (b81c6c3f), Halo image, no login, empty cache, on dev | Starts cleanly: the MuJoCo bootstrap, the size lookup and the base model download (12 files, public and not gated) ran with no login; it stopped only at moving the weights to a GPU, since this check ran on CPU. The adapter repo and the dataset repo are still private, so without a login the adapter download would fail today; they must be public on submission day. |
+
+**Checklist for submission day, in order:**
+1. Test run on the participant's go (plan of 2026-12-06, about 8.40 dollars): the judged command on the test set, three seeds, base and adapter; set B and the fresh set once. Fill `result.baseline`, `result.value`, `result.repeats`, and the test points.
+2. Confirm each licence still marked to check and set the cards' licence lines.
+3. Make public: the checkpoint repo `Chidera123/gemma4-26b-a4b-lora-main`, the dataset repo `Chidera123/gemma4-lora-main-files` (and the shape repo only if pictures are to be reproducible; it is not needed to train or score). Publish the two cards.
+4. Rerun the eval command from a fresh clone with no login on GPU (the final rerun of the plan) and check it scores.
+5. Writeup on a public Space or Lovable, with the team lead and a Platforms used section; put its address in `writeup`.
+6. X post; its address in `finetune.post`. Optional: the demo address in `partner.url`, the video in `partner.video` (make the demo public with DEMO_PUBLIC=1 and the publisher's private check lifted, only on the participant's word).
+7. Trajectories: rerun `scenespec/tools/prepare_trajectories.py` on the final session logs (seven known secrets to remove), check 0 left, attach, list in `trajectories`.
+8. Rebuild the clean branch, run the repo scan (no secret, no file over 10 MB, changed files under 100 MB), name the branch in `SUBMISSION.md`, set `final_review` only when the participant says so.
+9. Push to the public fork only on the participant's word, well before the deadline. Note: AGENTS.md says "well before Dec 10, 11:59 PM CET"; the participant confirmed December 13, 11:59 PM Pacific on 2026-12-06 — confirm which date the App applies before pushing late.
+10. Check the private copy's collaborators are exactly the team; push nothing after the cutoff.

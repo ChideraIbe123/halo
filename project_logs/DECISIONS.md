@@ -2306,3 +2306,9 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   private dataset repo. Writeup folder: the sameness, retest and API tables as reported, with seeds and item
   counts, and one plain sentence each in the policy and API notes; the earlier policy claim marked withdrawn.
   Submission dry run, check only.
+- 2026-12-07, night, outcome. Demo: live requests run as spawned jobs (cold: first reply 4.5 s, answer at 127.8 s;
+  warm: first reply 0.6 s, answer at 27.0 s; no reply long enough to meet Modal's redirect). Video v3: shot 1 =
+  dev_v0_0004, dev_v0_0005, dev_v0_0010 (all "fork", library shape), close camera; only shot 1 re-rendered; v2 kept;
+  v1 deleted from the private dataset repo. Writeup folder: the policy fact sentence, the earlier claim marked
+  withdrawn, the neutral test seeds, the unseen-names sentence. Dry run: findings and checklist in NOTES.md.
+  Modal for the block about 0.3 dollars (billing summary 211.00 to 211.08 so far; it lags), balance about 18.9.

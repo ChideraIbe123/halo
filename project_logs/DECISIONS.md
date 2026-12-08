@@ -2397,3 +2397,26 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   its end (its own resting pose is upright, so the pose rule let it through); for v11 the reel takes only objects
   lying down (height the smallest extent) that get a library shape: the toothbrush scene is replaced by the egg
   (dev_v0_0124). Library colours left as they are (the orange block shows dark green, the egg teal).
+
+## 2026-12-08. Freeze: the entry is final
+
+- Participant's decision: the current entry is final. No more training, data or model changes in this repo. Video v11
+  is the final video. Sumanth's work is a separate second submission and does not touch this repo, its HF repos or
+  its manifest.
+- Tag `freeze-v1` = commit 45b0786b (branch work, "Video v11, the delivery ..."). Commits after the tag add logs and
+  writeup material only, no code, data or model change.
+- Adapter: https://huggingface.co/Chidera123/gemma4-26b-a4b-lora-main, revision
+  3e13a23cd486dfa166b027abea09bf99e9f3dade (the adapter at the repo root; adapter_model.safetensors sha256
+  7c2400fb806e39219d8737dbd8d77cdfd4e0d46de5e2c9f474d128fb8185ff29). The v12, v11 and v3u folders in that repo are kept
+  and not used.
+- Training file: scenespec/multi/data/sft_multi_v1.jsonl (26,679 rows; training set v12 plus 6,000 multi-object
+  rows), in dataset repo Chidera123/gemma4-lora-main-files (revision c729eb13d63f35c14520f5ab7661977422cde87a), sha256
+  59f5e51e74e17d1c499dd063e97646204c0b3be82b9e57352a41852fd112f386. Training command: python -m scenespec.train_plain
+  --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools --name run-m1 --out_dir /tmp/ckpt --report
+  /tmp/ckpt/run-m1_train.json --epochs 2 --seed 0 (recipe scenespec/configs/gemma4-26b-a4b-sft-lora.yaml).
+- Eval command (judged): python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes
+  scenespec/data/sizes_v3_test_reviewed.json --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter
+  Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote. The last line printed is the judged score. Not run
+  on the sealed test set yet; the one test run waits for the participant's go.
+- Delivery video: v11, HF dataset Chidera123/gemma4-lora-main-files video_v0/entry_video_v11.mp4 (short cut
+  video_v0/entry_video_v11_short.mp4); loop, GIFs and frame sheet in scenespec/media/video_v11/.

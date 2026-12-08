@@ -1714,3 +1714,38 @@ bar 60.4-66.4; same sentences after fine-tuning 66.4-88.9; walls and fresh items
 `scenespec/media/video_v11/`. Same order as v10. Shapes: resting pose only, same kind only, one variant per object
 on both sides, else the plain box. New worst fits: dev_v0_0010 (fork), dev_v0_0120 (brush), dev2_v0_toothpaste_03,
 dev_v0_0048 (carrot). Details: `scenespec/results/video_v11.json`.
+
+## 2026-12-08. Freeze block: licences, test run cost, platforms, deadline wording (no paid call)
+
+**Licences, from each official source (cards not edited):**
+
+| Item | Licence | Source | Limit on use |
+|---|---|---|---|
+| google/gemma-4-26B-A4B-it | Apache 2.0 | HF card; ai.google.dev/gemma/docs/gemma_4_license | none beyond Apache notice |
+| DROID episode metadata | CC BY 4.0 | DROID paper (arXiv 2403.12945), authors' release statement | attribution |
+| YCB object and model set | CC BY 4.0 | AWS Open Data registry listing of YCB | attribution |
+| LVIS v1 category list | CC BY 4.0 (annotations) | lvisdataset.org (via mirrors; official page not fetched) | attribution |
+| Open Images class list | CC BY 4.0 (annotations, Google LLC) | storage.googleapis.com/openimages/web/factsfigures_v7.html | attribution |
+| Objects365 category list | annotations CC BY 4.0; page says "available for the academic purpose only" | objects365.org/download.html | academic-purpose wording; flag |
+| THINGS concept list | OSF lists "Other"; papers: freely available for academic purposes; parts CC0 | osf.io/jum2f | unclear; flag |
+| WordNet 3.1 | WordNet licence (permissive, commercial use allowed) | Princeton licence text (SPDX WordNet) | keep notice; no Princeton name in ads |
+| gpt-6.2-astra / sol outputs | OpenAI Services Agreement | openai.com/policies/services-agreement | no use of Output to develop models that compete with OpenAI (except Permitted Exceptions); flag |
+| grok-4.7 outputs | xAI Enterprise Terms | x.ai/legal/terms-of-service-enterprise (blocked to fetch; per search snippet) | current terms reportedly bar training AI on Output unless an Order Form allows; flag, participant to read |
+| tatsu-lab/alpaca | CC BY-NC 4.0 (data); research use only | HF card; stanford_alpaca README | non-commercial; flag |
+| glaiveai/glaive-function-calling-v2 | Apache 2.0 | HF card | none |
+| openai/gsm8k | MIT | HF card | none |
+| nvidia/USDCraft-10K | Apache 2.0 (each object also carries an asset_license field) | HF card | none |
+| MuJoCo Menagerie Franka Panda (370c4396) | Apache 2.0; Robotiq 2F-85 BSD-2-Clause | franka_emika_panda/LICENSE, robotiq_2f85/LICENSE | keep notices |
+
+**Test run cost (not run):** judged command on test_v0 (300 tasks), adapter about 1,050 s and base about 300 s per seed on
+one H200. Modal at 4.99 dollars an hour: one seed both sides about 1.90 dollars plus container starts (about 2.2);
+three seeds both sides about 5.60 (about 6.2 with starts). Nebius: no AI Cloud account or CLI in this project; the only
+Nebius access is Token Factory (inference API, about 1.48 of the 25 dollars of credit left), which cannot run the eval
+command. Nebius on-demand H200 is listed at 3.50 to 5.40 dollars an hour (sources disagree), similar cost if an
+account with credit existed. Modal balance: billing summary credits used 214.04 (ephemeral 212.35, deployed web-job
+1.69); earlier balances counted only ephemeral apps, so the balance is about 15.96, under the 17 floor.
+
+**Deadline wording in the repo:** README.md:28 "Dec 10, 11:59 PM CET (10:59 PM UTC) | Cutoff. Your final code must be
+in your public fork before this time"; README.md:217; AGENTS.md:37 and :218; competition/submission.yaml:9-10;
+competition/setup.sh:396. All say Dec 10, 11:59 PM CET. DECISIONS.md 2026-12-06 records the participant's reading of
+the guide and FAQ: December 13, 11:59 PM Pacific.

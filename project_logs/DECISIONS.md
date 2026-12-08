@@ -2296,3 +2296,13 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   208.59 to about 211.3; the library conversion, publish, sheets, demo re-render and one live request, the test
   render and three full renders), balance about 18.7 (floor 17). OpenAI 9.71 (sol, 1,000 items). xAI 16.77 (grok,
   1,000 items, 4.09 of it duplicate calls by my mistake). Hugging Face 0 in these blocks.
+- 2026-12-07, night. Participant's block "Demo fix, video fix, submission dry run". The entry, the judged eval
+  command and every score stay unchanged; no training, no scoring, no sealed sets; no helper agents; Modal up to 1
+  dollar in total, floor 17; no other paid calls. Demo: live requests answer at once with a job id, the work runs as
+  a spawned Modal job, the page polls it and shows a plain status line with elapsed seconds; on failure or after 5
+  minutes it says so and offers the stored example for the closest sentence, labelled as stored. Video v3: shot 1 =
+  the first three dev tasks in task id order that pass all four checks with the entry model and have a library
+  shape (the rule written in the shot list), camera closer in shot 1; v2 kept as the alternate; v1 deleted from the
+  private dataset repo. Writeup folder: the sameness, retest and API tables as reported, with seeds and item
+  counts, and one plain sentence each in the policy and API notes; the earlier policy claim marked withdrawn.
+  Submission dry run, check only.

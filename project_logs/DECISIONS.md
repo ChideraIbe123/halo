@@ -2434,3 +2434,10 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
 - Money: Modal floor 13 for this block only, cap 3 dollars. Balance before: 15.96 (credits used 214.04 of 230).
   Estimate about 1,600 s, about 2.20 dollars; job timeout 2,100 s so the worst case is about 2.95 and the balance
   stays at or above 13.
+- 2026-12-08, outcome of the test run (job t1, 1,256.5 s, about 2.01 dollars; credits used 214.04 to 216.05, balance
+  about 13.95, above this block's floor of 13). Test set, 300 tasks, 229 scored, 71 unsupported: base Gemma 79
+  (34.5%), adapter alone 177 (77.3%), self-splice 184 (80.3%), entry (donor vote, last line) 194 (84.7%). Against dev:
+  the entry 84.7 against 85.6 (0.9 points lower), base 34.5 against 29.2. Manifest: result.baseline 34.5, value 84.7,
+  repeats 1; four test points added. Not rerun. Cards: adapter card license apache-2.0 with a "Training data terms"
+  section; dataset card license other, with every source, its license and a link. Both stay drafts in competition/;
+  nothing published, every repo private.

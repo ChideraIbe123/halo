@@ -2,7 +2,20 @@
 
 Frozen at tag `freeze-v1` (45b0786b). Entry = adapter `Chidera123/gemma4-26b-a4b-lora-main` at revision 3e13a23c with `--self_splice --donor_vote`.
 Measure everywhere unless stated: tasks whose single greedy answer passes checker stages 1 to 3. Greedy decoding: "seed" is the eval command's `--seed` (0) and does not change answers.
-Test set (`scenespec/data/test_v0.jsonl`, 300), set B and the fresh set: **not scored; no number exists.**
+Set B and the fresh set: **not scored; no number exists.** The test set was scored once (section 0).
+
+## 0. Test set: the one test run (2026-12-08, job t1, one Modal H200, eval seed 0, the judged eval command)
+
+| system | passed / scored | percent (95% interval) | seen object /56 | unseen object /89 | unseen pair /84 | source |
+|---|---|---|---|---|---|---|
+| base Gemma (no --adapter) | 79 / 229 | 34.5 (28.6 to 40.9) | 18 | 39 | 22 | scenespec/results/modal/t1_base.json, t1_base_printed.jsonl |
+| adapter alone (first line) | 177 / 229 | 77.3 (71.4 to 82.2) | 50 | 52 | 75 | scenespec/results/modal/t1_entry.json, t1_entry_printed.jsonl |
+| self-splice (second line) | 184 / 229 | 80.3 (74.7 to 85.0) | 49 | 60 | 75 | same |
+| **entry, donor vote (last line, judged)** | **194 / 229** | **84.7 (79.5 to 88.8)** | 50 | 69 | 75 | same |
+| items | 300 tasks, 229 scored, 71 unsupported (no size range on file for the object or target) | | | | | scenespec/data/test_v0.jsonl |
+| against dev (257) | entry 84.7 test vs 85.6 dev (0.9 points lower); base 34.5 test vs 29.2 dev | | | | | section 1 |
+| run time | job 1,256.5 s: entry run 975.6 s (load 36, answers 353, strength 0.5 199, few-shot 316, direct 8), base run 266.9 s | | | | | scenespec/results/modal/t1_entry.json seconds |
+| cost | about 2.01 dollars (Modal credits used 214.04 to 216.05) | | | | | modal billing summary |
 
 ## 1. Before and after (base Gemma 4 26B-A4B against the entry)
 
@@ -30,7 +43,7 @@ Test set (`scenespec/data/test_v0.jsonl`, 300), set B and the fresh set: **not s
 | Generated, seed 20261208 | seen (training names) | 500 | 110 | 452 | 20261208 | competition/writeup_material/18_api_rows_generated.md |
 | Generated, seed 20261208 | unseen (229 held-out table names) | 500 | 46 (9.2%) | 238 (47.6%) | 20261208 | same |
 | Held-out set A | all unseen (70 names) | 210 | 59 | 168 | eval seed 0 | scenespec/results/entry_v2.json |
-| Test set buckets (not scored) | eval_seen / eval_unseen_object / eval_unseen_pair | 80 / 130 / 90 | not scored | not scored | n/a | scenespec/results/contamination_v1.json |
+| Test set, scored tasks | seen object / unseen object / unseen pair | 56 / 89 / 84 | 18 / 39 / 22 | 50 / 69 / 75 | eval seed 0 | scenespec/results/modal/t1_*.json |
 | Note | unseen names of seed 20261208 are the same 229 as seed 20261206 | 229 names | | | | competition/submission.yaml limitations |
 
 ## 4. General checks (no scene prompt, exact match)
@@ -102,4 +115,4 @@ Test set (`scenespec/data/test_v0.jsonl`, 300), set B and the fresh set: **not s
 | "Our scenes train a usable policy" | WITHDRAWN (2026-12-07) | project_logs/DECISIONS.md line 2113 |
 | 66% and 80% on policy test set one as a scaling result | WITHDRAWN as a scaling claim; kept in the folder labelled as measured on scenes our model laid out | project_logs/DECISIONS.md line 2114 |
 | Self-improvement round 1 | report only as one round with a gain inside the noise; rule undecided | project_logs/DECISIONS.md line 2115 |
-| Any test set, set B or fresh set score | does not exist; not to be quoted until the participant's test run | this sheet |
+| Any set B or fresh set score | does not exist | this sheet |

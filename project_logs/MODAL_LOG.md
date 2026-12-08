@@ -534,3 +534,12 @@ Billing summary: 208.78 dollars of ephemeral apps; 35.02 dollars in the blocks o
 - 2026-12-08. Video v11 render (app render-job): 1,534 wall tiles on CPU (39 chunks), 7 scene clips on T4, the proof
   clip and assembly; then a re-render of the colour reel and a second assembly. Estimate about 0.30 dollars. Ephemeral
   212.34 -> 212.81. Balance above the 17 floor.
+
+## 2026-12-08. The one test run
+
+| Job | App, GPU | What | Seconds | Dollars | Result |
+|---|---|---|---|---|---|
+| `t1` | `gpu-job`, H200 | the judged eval command on test_v0 (300 tasks), seed 0, with the adapter, then without | 1,256.5 | about 2.01 (credits used 214.04 to 216.05) | entry 194/229 (84.7), alone 177, self-splice 184; base 79/229 (34.5) |
+
+Started by Claude Code on the participant's go (block "Test run and cards"); estimate before: about 1,600 s, 2.20
+dollars, cap 3, floor 13 for the block. Balance after: about 13.95.

@@ -5,7 +5,7 @@ library_name: peft
 pipeline_tag: text-generation
 tags: [lora, halo, white-circle-halo-competition, robotics, mujoco, scene-generation]
 datasets: [Chidera123/gemma4-lora-main-files]
-# license: to set by the participant (the adapter follows the base model's terms; to check)
+license: apache-2.0
 ---
 
 # Gemma 4 26B-A4B LoRA adapter: simulator scene specs from robot task labels
@@ -98,19 +98,30 @@ of 300, IFEval 171 against 169 of 200, tool-call prompts 164 against 166 of 200.
   batchings.
 - Set A leans toward small food items; its size ranges come from two model labs and a hand review.
 
+## Training data terms
+
+The adapter weights are released under Apache 2.0, the license of the base model. The training data includes
+sources with non-commercial terms (`tatsu-lab/alpaca`, CC BY-NC 4.0) and academic-use terms (the Objects365 and
+THINGS name lists), and outputs of OpenAI models (gpt-6.2-sol, gpt-6.2-astra) and xAI models (grok-4.7), which
+are subject to those providers' terms. Check those terms before any commercial use. Every source, its license and
+a link are listed on the dataset card:
+[Chidera123/gemma4-lora-main-files](https://huggingface.co/datasets/Chidera123/gemma4-lora-main-files).
+
 ## Sources and licenses
 
 | Source | Use | License |
 |---|---|---|
-| `google/gemma-4-26B-A4B-it` | base model | to check (the base model's terms) |
-| DROID robot dataset, episode metadata | task sentences | to check (believed CC BY 4.0, not verified) |
+| `google/gemma-4-26B-A4B-it` | base model | Apache 2.0 |
+| DROID robot dataset, episode metadata | task sentences | CC BY 4.0 |
 | LVIS v1 category list | object names | CC BY 4.0 |
-| YCB object and model set, arXiv:1502.03143, Table II | published sizes for size ranges | to check |
-| THINGS concept list, Open Images boxable classes, Objects365 categories, WordNet 3.1 | object names of the size table | to check |
-| `openai: gpt-6.2-astra`, `xai: grok-4.7` | size ranges of the size table | model output; terms to check |
-| `tatsu-lab/alpaca` | replay prompts | CC BY-NC 4.0 by its dataset card (to confirm) |
+| YCB object and model set, arXiv:1502.03143, Table II | published sizes for size ranges | CC BY 4.0 |
+| Open Images boxable classes | object names of the size table | CC BY 4.0 |
+| WordNet 3.1 | object names of the size table | WordNet license |
+| Objects365 categories, THINGS concept list | object names of the size table | academic use |
+| `openai: gpt-6.2-sol`, `openai: gpt-6.2-astra`, `xai: grok-4.7` | scene answers, size ranges of the size table | model output, subject to OpenAI's and xAI's terms |
+| `tatsu-lab/alpaca` | replay prompts | CC BY-NC 4.0 (non-commercial) |
 | `openai/gsm8k`, train split | replay prompts | MIT |
-| `glaiveai/glaive-function-calling-v2` | replay prompts | Apache-2.0 by its dataset card (to confirm) |
+| `glaiveai/glaive-function-calling-v2` | replay prompts | Apache 2.0 |
 | MuJoCo 3.17.0 | checker stage 3 | Apache-2.0 |
 | MuJoCo Menagerie at commit 370c4396 | Franka Panda (Apache-2.0), Robotiq 2F-85 (BSD-2-Clause) | as listed |
 

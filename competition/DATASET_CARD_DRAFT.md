@@ -4,7 +4,8 @@ language: [en]
 task_categories: [text-generation]
 tags: [halo, white-circle-halo-competition, robotics, mujoco, scene-generation]
 size_categories: [1K<n<10K]
-# license: to set by the participant (the parts carry different licenses, see the table; to check)
+license: other
+license_name: mixed (each source keeps its own license; see "Sources and licenses")
 ---
 
 # Training files for the scene spec adapter (set v12 plus multi-object rows)
@@ -61,16 +62,27 @@ size_categories: [1K<n<10K]
 
 ## Sources and licenses
 
-| Source | Use | License |
-|---|---|---|
-| DROID robot dataset, episode metadata | task sentences | to check (believed CC BY 4.0, not verified) |
-| LVIS v1 category list | object names | CC BY 4.0 |
-| YCB object and model set, arXiv:1502.03143, Table II | object names and published sizes | to check |
-| `tatsu-lab/alpaca` | replay prompts | CC BY-NC 4.0 by its dataset card (to confirm) |
-| `openai/gsm8k`, train split | replay prompts | MIT |
-| `glaiveai/glaive-function-calling-v2` | replay prompts | Apache-2.0 by its dataset card (to confirm) |
-| `google/gemma-4-26B-A4B-it` | wrote scene answers and all replay answers | to check (the base model's terms) |
-| `openai: gpt-6.2-sol` | wrote scene answers | OpenAI terms of use |
-| Web pages read through Firecrawl | size evidence; only reviewed ranges are stored, with source links | per site |
+The dataset has no single license: each part keeps the license of its source. Rows built from `tatsu-lab/alpaca`
+prompts are CC BY-NC 4.0 (non-commercial). Names from Objects365 and THINGS are for academic use. Answers and size
+ranges written by OpenAI and xAI models are subject to those providers' terms. Check these before any commercial
+use.
+
+| Source | Use | License | Link |
+|---|---|---|---|
+| DROID robot dataset, episode metadata | task sentences | CC BY 4.0 | https://droid-dataset.github.io/ |
+| LVIS v1 category list | object names | CC BY 4.0 | https://www.lvisdataset.org/ |
+| YCB object and model set, arXiv:1502.03143, Table II | object names and published sizes | CC BY 4.0 | https://registry.opendata.aws/ycb-benchmarks |
+| Open Images V7 boxable classes | object names of the size table | CC BY 4.0 (annotations) | https://storage.googleapis.com/openimages/web/factsfigures_v7.html |
+| WordNet 3.1 | object names and definitions of the size table | WordNet license | https://wordnet.princeton.edu/license-and-commercial-use |
+| Objects365 categories | object names of the size table | CC BY 4.0 annotations; academic use only | https://www.objects365.org/download.html |
+| THINGS concept list | object names of the size table | academic use | https://osf.io/jum2f/ |
+| `tatsu-lab/alpaca` | replay prompts | **CC BY-NC 4.0 (non-commercial)**; these rows carry it | https://huggingface.co/datasets/tatsu-lab/alpaca |
+| `openai/gsm8k`, train split | replay prompts | MIT | https://huggingface.co/datasets/openai/gsm8k |
+| `glaiveai/glaive-function-calling-v2` | replay prompts | Apache 2.0 | https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2 |
+| `google/gemma-4-26B-A4B-it` | wrote scene answers and all replay answers | Apache 2.0 | https://ai.google.dev/gemma/docs/gemma_4_license |
+| `openai: gpt-6.2-sol`, `openai: gpt-6.2-astra` | scene answers; size ranges of the size table | model output, subject to OpenAI's terms | https://openai.com/policies/services-agreement/ |
+| `xai: grok-4.7` | size ranges of the size table | model output, subject to xAI's terms | https://x.ai/legal/terms-of-service-enterprise |
+| MuJoCo Menagerie at commit 370c4396 | Franka Panda (Apache 2.0) and Robotiq 2F-85 (BSD-2-Clause) models for the checker | Apache 2.0 / BSD-2-Clause | https://github.com/google-deepmind/mujoco_menagerie |
+| Web pages read through Firecrawl | size evidence; only reviewed ranges are stored, with source links | per site | the source link of each range |
 
 Team lead: @ChideraIbe123.

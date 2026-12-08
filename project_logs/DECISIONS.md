@@ -2420,3 +2420,17 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   on the sealed test set yet; the one test run waits for the participant's go.
 - Delivery video: v11, HF dataset Chidera123/gemma4-lora-main-files video_v0/entry_video_v11.mp4 (short cut
   video_v0/entry_video_v11_short.mp4); loop, GIFs and frame sheet in scenespec/media/video_v11/.
+
+## 2026-12-08. The one test run (participant's go: block "Test run and cards")
+
+- Written before the run starts. One job `t1` on one Modal H200 (`gpu-job`, JOB_ONLINE=1, JOB_EXTRA = test_v0.jsonl and
+  sizes_v3_test_reviewed.json): the judged eval command exactly as frozen, seed 0, first with the adapter, then the
+  same command without `--adapter` (base Gemma). `--out` is added to save raw outputs; it does not change scoring.
+  No set B, no fresh set, no few-shot row.
+- Rule for the manifest: `result.baseline` = base Gemma's printed percent, `result.value` = the last line printed by
+  the adapter run (donor vote), `result.repeats` = 1 (the participant asked for one seed; the template asks for 3, so
+  this is stated in the notes). Points added for the test set: alone, self-splice, donor vote. Whatever the numbers
+  are, they are reported and not rerun.
+- Money: Modal floor 13 for this block only, cap 3 dollars. Balance before: 15.96 (credits used 214.04 of 230).
+  Estimate about 1,600 s, about 2.20 dollars; job timeout 2,100 s so the worst case is about 2.95 and the balance
+  stays at or above 13.

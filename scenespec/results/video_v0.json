@@ -1,0 +1,34 @@
+{
+ "note": "The entry video (looks only). Every scene is a saved answer of the model named on screen; no layout was shuffled. Rendered on Modal (MuJoCo, EGL, one T4 per clip), 1920 x 1080, 30 frames a second, shadows and reflections, a procedural plank table, H.264.",
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v2.mp4",
+  "seconds": 78.5,
+  "bytes": 28349990
+ },
+ "short": {
+  "file": "scenespec/media/video_v0/entry_video_v2_short.mp4 (also in the dataset repo)",
+  "seconds": 22.5,
+  "bytes": 6745823
+ },
+ "gifs": [
+  "scenespec/media/video_v0/entry_video_v2_s1a.gif",
+  "scenespec/media/video_v0/entry_video_v2_s2a.gif",
+  "scenespec/media/video_v0/entry_video_v2_s3.gif"
+ ],
+ "frame_sheet": "scenespec/media/video_v0/entry_video_v2_frames.jpg (one still every two seconds)",
+ "shot_list": "scenespec/media/video_v0/entry_video_v2_shot_list.json",
+ "test_render": {
+  "file": "scenespec/media/video_v0/test_15s_current_meshes.mp4",
+  "frames": "scenespec/media/video_v0/test_15s_current_meshes_frames.jpg"
+ },
+ "versions": {
+  "v0": "current meshes; end card notes ran off the right edge",
+  "v1": "library shapes looked up by the bare noun: a cookie cutter drawn as a pipe cutter; superseded, still in the dataset repo",
+  "v2": "library shapes looked up by the sentence's phrase, as the demo does; end card fixed: the delivery"
+ },
+ "shapes_in_shot_1": {
+  "eraser": "library: Whiteboard Eraser",
+  "avocado": "earlier mesh table",
+  "lighter": "box (no close shape)"
+ }
+}

@@ -62,10 +62,11 @@ def shape_for(name, box_size):
     return None
 
 
-def attach(scene, body, box, name, key):
-    """Draw a real shape on a body in place of its box (looks only). Returns the shape's source or None."""
+def attach(scene, body, box, name, key, phrase=None):
+    """Draw a real shape on a body in place of its box (looks only). Returns the shape's source or None. The library is
+    asked with the phrase as the sentence gives it, as the demo does: a bare head noun matched other things."""
     if LIBRARY is not None:          # a library shape comes as one part per colour group
-        found = LIBRARY(name, 2 * np.asarray(box.size, float))
+        found = LIBRARY(phrase or name, 2 * np.asarray(box.size, float))
         if found and found.get("parts"):
             for k, (vertices, faces, rgb) in enumerate(found["parts"]):
                 asset = scene.add_mesh(name=f"{key}_shape{k}")
@@ -148,7 +149,7 @@ class Scene:
             box = next(g for g in scene.body(OBJECT_BODY).geoms if g.name == "obj_geom")
             rgb, _ = look.colour_of(task["contract"]["object"], look.DEFAULT_OBJECT)
             box.rgba = [*rgb, 1]
-            source = attach(scene, OBJECT_BODY, box, task["object_name"], "obj")
+            source = attach(scene, OBJECT_BODY, box, task["object_name"], "obj", phrase=task["contract"]["object"])
             if source:
                 self.shapes[task["object_name"]] = source
             self.object_bodies = [OBJECT_BODY]

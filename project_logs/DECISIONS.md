@@ -2284,3 +2284,15 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   library shape (claw hammer), adapter hash 7c2400fb806e, every check passes. A first request from a cold start took
   over 150 s and got Modal's redirect; resending the same sentence returned the stored answer. builds_on gains the
   NVIDIA set, pictures only.
+- 2026-12-07, outcome. **Video.** Test render of shot 1 (15 s, current meshes) and the full draft rendered on Modal
+  T4s. Delivery `entry_video_v2`: 78.5 s, 1080p, 30 frames a second; short cut 22.5 s; three GIFs (2.4 to 3.2 MB);
+  a frame sheet with one still every two seconds; a shot list with the task id and model of every scene
+  (`scenespec/results/video_v0.json`). The full video is in the private dataset repo (video_v0/), the small files in
+  `scenespec/media/video_v0/`. Fixes on review of frame sheets: the end card's notes ran off the frame (moved under
+  the numbers); library shapes were looked up by the bare noun, which drew a cookie cutter as a pipe cutter (now by
+  the sentence's phrase, as the demo does). Shot 1 under the logged rule: the eraser (library shape), the avocado
+  (earlier mesh), the lighter (box). No layout shuffled, no music, no policy claim.
+- 2026-12-07, money for the evening blocks. Modal: about 2.6 dollars since the evening block began (billing summary
+  208.59 to about 211.3; the library conversion, publish, sheets, demo re-render and one live request, the test
+  render and three full renders), balance about 18.7 (floor 17). OpenAI 9.71 (sol, 1,000 items). xAI 16.77 (grok,
+  1,000 items, 4.09 of it duplicate calls by my mistake). Hugging Face 0 in these blocks.

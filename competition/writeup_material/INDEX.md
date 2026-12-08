@@ -64,3 +64,6 @@ Rebuilt by `python -m scenespec.analysis.writeup_material`. Each table names its
 | `8_platform_usage.csv` | Platform usage | 2790 |
 | `8_platform_usage.md` | Platform usage | 3000 |
 | `9_commands.md` | Every command: train, eval, generate fresh items | 2289 |
+| `16_layout_sameness.md`, `.csv` | How often each scene writer repeats one object position and yaw 0 (saved answers) | `scenespec/results/layout_sameness_v0.json` |
+| `17_policy_retest.png`, `.md`, `.csv` | Policy retest on resampled layouts: curve, equal layouts, correction rounds, second neutral test (the numbers to quote) | `scenespec/results/policy_retest_v0.json` |
+| `18_api_rows_generated.md`, `.csv` | Base Gemma, the entry, sol and grok on the same 1,000 generated items | `scenespec/results/frontier_*_gen8_scored.json` |

@@ -322,7 +322,7 @@ def clip(args):
     width, height = (2 * (round(W * scale) // 2), round(H * scale)) if wide else (round(W * scale), round(H * scale))
     sink = Sink(out / f"{args.clip}.mp4", width, height)
     from scenespec.spec import parse_spec      # noqa: PLC0415
-    has_library = (lambda c: stage.LIBRARY(c["task"]["object_name"], sorted(parse_spec(c["spec"]).object.size_m, reverse=True)) is not None) if stage.LIBRARY else (lambda c: c["repo_shape"])          # the scene's own box
+    has_library = (lambda c: stage.LIBRARY(c["task"]["contract"]["object"], sorted(parse_spec(c["spec"]).object.size_m, reverse=True)) is not None) if stage.LIBRARY else (lambda c: c["repo_shape"])          # the scene's own box
     if args.clip in ("s1a", "s1b", "s1c"):
         rows = clip_s1(sink, shots, "abc".index(args.clip[2]), scale, args.seconds or None, has_library)
     elif args.clip in ("s2a", "s2b"):

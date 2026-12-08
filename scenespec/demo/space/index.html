@@ -57,7 +57,7 @@
       </div>
       <p class="cap">Both are kept in this browser only.</p>
     </details>
-    <p class="cap" id="limits">The examples above are stored answers and show at once. A new sentence runs the model live: about 20 to 40 seconds, and about a minute and a half after an idle period while the model loads.</p>
+    <p class="cap" id="limits">The examples above are stored answers and show at once. A new sentence runs the model live: about 20 to 40 seconds, and up to about two and a half minutes after an idle period while the GPU starts and the model loads.</p>
     <div id="status"></div>
     <div id="result">
       <div class="media"><img id="picture" alt="The compiled scene"><video id="clip" controls muted loop playsinline></video></div>
@@ -99,7 +99,9 @@ async function example(item) {
   $("sentence").value = item.sentence;
   try { const d = kept[norm(item.sentence)] || (kept[norm(item.sentence)] = await (await fetch(item.file)).json()); show(d, null); } catch (e) { $("status").textContent = "Could not load the stored example."; }
 }
+let exampleList = [];
 fetch("examples/index.json").then(r => r.json()).then(list => {
+  exampleList = list;
   for (const item of list) { const b = document.createElement("button"); b.className = "chip"; b.textContent = item.sentence; b.onclick = () => example(item); $("examples").appendChild(b); }
   if (list.length) example(list[0]);
 }).catch(() => {});
@@ -110,11 +112,19 @@ function limits() {
     isPublic = d.public === true;
     $("token").style.display = isPublic ? "none" : "";
     if (!isPublic && !$("token").value) $("access").open = true;
-    $("limits").textContent = "The examples above are stored answers and show at once. A new sentence runs the model live: about 20 to 40 seconds, and about a minute and a half after an idle period while the model loads. Live requests left today: " + d.left_today + " of " + d.daily_cap + ".";
+    $("limits").textContent = "The examples above are stored answers and show at once. A new sentence runs the model live: about 20 to 40 seconds, and up to about two and a half minutes after an idle period while the GPU starts and the model loads. Live requests left today: " + d.left_today + " of " + d.daily_cap + ".";
   }).catch(() => {});
 }
 limits();
 
+function closest(sentence) {          // the stored example whose words overlap the sentence most
+  const filler = new Set(["the", "a", "an", "put", "place", "move", "set", "drop", "pick", "up", "take", "get", "grab", "it", "and", "then", "in", "into", "inside", "on", "onto", "of", "top", "from", "to"]);
+  const words = t => new Set(norm(t).split(" ").filter(w => !filler.has(w))), a = words(sentence);
+  let best = null, score = -1;
+  for (const item of exampleList) { const b = words(item.sentence), common = [...a].filter(w => b.has(w)).length, s = common / Math.max(1, a.size + b.size - common); if (s > score) { score = s; best = item; } }
+  return best;
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function run() {
   const url = $("url").value.trim().replace(/\/$/, ""), token = $("token").value.trim();
   const stored = kept[norm($("sentence").value)];
@@ -122,19 +132,36 @@ async function run() {
   if (!url || (!token && !isPublic)) { $("access").open = true; $("status").textContent = "Enter the endpoint URL and the access token."; return; }
   store.set("demo_url", url); store.set("demo_token", token);
   $("go").disabled = true; $("result").style.display = "none";
-  const start = Date.now(), tick = setInterval(() => { $("status").textContent = "Working: " + Math.round((Date.now() - start) / 1000) + " s"; }, 500);
+  const headers = token ? { "content-type": "application/json", "x-demo-token": token } : { "content-type": "application/json" };
+  const start = Date.now(), seconds = () => Math.round((Date.now() - start) / 1000);
+  let stage = "sending", failed = null;
+  const tick = setInterval(() => { $("status").textContent = stage[0].toUpperCase() + stage.slice(1) + ": " + seconds() + " s"; }, 500);
   try {
-    const reply = await fetch(url + "/run", { method: "POST", headers: token ? { "content-type": "application/json", "x-demo-token": token } : { "content-type": "application/json" }, body: JSON.stringify({ sentence: $("sentence").value }) });
-    const d = await reply.json();
+    const reply = await fetch(url + "/run", { method: "POST", headers, body: JSON.stringify({ sentence: $("sentence").value }) });
+    let d = await reply.json();
     if (!reply.ok) throw new Error(d.detail || ("HTTP " + reply.status));
-    show(d, (Date.now() - start) / 1000);
-  } catch (e) { $("status").textContent = "Failed: " + e.message; }
-  clearInterval(tick); $("go").disabled = false; limits();
+    while (d.job && !d.done) {          // the work runs as a job on the GPU; ask every 3 seconds
+      stage = d.stage || "working";
+      if (seconds() > 300) { failed = "no answer after 5 minutes"; break; }
+      await sleep(3000);
+      const r = await fetch(url + "/job/" + d.job, { headers });
+      d = await r.json();
+      if (!r.ok) throw new Error(d.detail || ("HTTP " + r.status));
+    }
+    if (!failed && d.failed) failed = d.failed;
+    if (!failed) { clearInterval(tick); show(d, (Date.now() - start) / 1000); }
+  } catch (e) { failed = e.message; }
+  clearInterval(tick);
+  if (failed) {
+    const near = closest($("sentence").value);
+    $("status").textContent = "The live request did not finish: " + failed + "." + (near ? " Showing the stored example closest to your sentence instead (stored, not live): \"" + near.sentence + "\"." : "");
+    if (near) { try { const d = kept[norm(near.sentence)] || (kept[norm(near.sentence)] = await (await fetch(near.file)).json()); show(d, null, true); } catch (e) {} }
+  }
+  $("go").disabled = false; limits();
 }
-
-function show(d, seconds) {
+function show(d, seconds, fallback) {
   const parts = "model " + d.seconds.model + " s, checks " + d.seconds.vote_and_checks + " s, picture and clip " + d.seconds.picture_and_clip + " s";
-  $("status").textContent = seconds === null || d.live === false ? "Stored answer, no GPU used. When it was made: " + parts + "." : "Done in " + seconds.toFixed(1) + " s (" + parts + ").";
+  if (!fallback) $("status").textContent = seconds === null || d.live === false ? "Stored answer, no GPU used. When it was made: " + parts + "." : "Done in " + seconds.toFixed(1) + " s (" + parts + ").";
   $("picture").style.display = d.picture ? "block" : "none";
   if (d.picture) $("picture").src = "data:image/jpeg;base64," + d.picture;
   $("clip").style.display = d.clip ? "block" : "none";

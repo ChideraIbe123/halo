@@ -60,7 +60,9 @@ class Pipeline:
                 entry["size_direct"] = self._answer([{"role": "user", "content": build_size_question(task["contract"]["object"])}], DONOR_DIRECT_TOKENS)
         return entry
 
-    def run(self, sentence):
+    def run(self, sentence, progress=None):
+        """The answer for one sentence. `progress(stage)`, when given, is told each stage as it begins."""
+        say = progress or (lambda stage: None)      # noqa: E731
         from scenespec.cloud.check_scenes import check_one      # noqa: PLC0415 - needs mujoco
         from scenespec.simcheck import check_sim      # noqa: PLC0415
 
@@ -71,8 +73,10 @@ class Pipeline:
             seconds[name], clock = round(time.time() - clock, 2), time.time()
 
         task, _, status = one_sentence(sentence)          # raises SystemExit with the parser's reason for a sentence it cannot read
+        say("writing scene")
         entry = self.write(task)
         lap("model")
+        say("running checks")
         voted, steps = donor_voted_answers([task], {task["id"]: entry}, self.names, lambda spec, relation: check_sim(spec, relation, self.menagerie))
         spec_text = voted[task["id"]]["greedy"]
         row = check_one(task, spec_text, self.menagerie)
@@ -81,6 +85,7 @@ class Pipeline:
                    name_in_training_list=task["object_name"] in self.names, size_range_on_file=status, vote_step=next(iter(steps)), spec=spec_text, answers=entry,
                    checks={k: row[k] for k in ("stage1", "reference_free_geometry", "stage3", "verified", "stage4")}, failed=row["failed"] + row.get("stage4_failed", []), mjcf=row.get("mjcf"))
         if row["stage1"] and row["stage3"]:
+            say("drawing picture")
             out.update(render(spec_text, task, self.menagerie, clip=row["stage4"] is True))
         lap("picture_and_clip")
         return dict(out, seconds=seconds)

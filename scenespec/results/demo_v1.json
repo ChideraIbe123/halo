@@ -167,5 +167,40 @@
   "spend_estimate_dollars": 0.21,
   "spend_how": "one A100 session of about 275 s at 0.000747 a second",
   "hard_stop_dollars": 0.6
+ },
+ "async_jobs": {
+  "note": "2026-12-07 night: live requests answer at once with a job id; the work runs as a spawned Modal job; the page asks GET /job/<id> every 3 s and shows the stage and elapsed seconds; after a failure or 5 minutes it says so and shows the closest stored example, labelled stored.",
+  "cold": {
+   "sentence": "put the stapler in the blue tray",
+   "first_reply_s": 4.48,
+   "stages_s": {
+    "starting GPU": 3.4,
+    "writing scene": 78.0,
+    "running checks": 110.3,
+    "drawing picture": 113.6,
+    "ready": 123.2
+   },
+   "done_s": 127.8,
+   "slowest_reply_s": 4.48,
+   "model_load_s": 64.1
+  },
+  "warm": {
+   "sentence": "put the whisk on the white plate",
+   "first_reply_s": 0.61,
+   "stages_s": {
+    "writing scene": 3.4,
+    "running checks": 13.2,
+    "drawing picture": 16.4,
+    "ready": 26.3
+   },
+   "done_s": 27.0,
+   "slowest_reply_s": 0.61
+  },
+  "redirect": "no reply takes more than a few seconds, so Modal's 150 s web redirect is not reached",
+  "refusals": {
+   "unknown_job": 404,
+   "no_token": 401
+  },
+  "fallback": "tested offline only: the closest stored example by content words (filler words ignored); the failure path itself was not triggered live"
  }
 }

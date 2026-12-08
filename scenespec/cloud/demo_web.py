@@ -5,7 +5,8 @@
   Web     the GPU class: the model stays loaded while requests come, and the container stops after IDLE_S idle seconds.
           It has no web address of its own; only `front` calls it. One container at most.
 
-POST /run {"sentence": "..."} with the header `x-demo-token` (not needed when DEMO_PUBLIC=1); GET /status.
+POST /run {"sentence": "..."} with the header `x-demo-token` (not needed when DEMO_PUBLIC=1) answers at once: a stored
+answer, or a job id; GET /job/<id> (same header) gives the stage and elapsed seconds, then the answer. GET /status.
 The token is the Modal secret `web-token` (DEMO_TOKEN), also kept in the git-ignored .env; it is never in the repo.
 Settings are read from the environment at deploy time and fixed in the image:
 
@@ -57,7 +58,9 @@ if modal.is_local():
     front_image = front_image.add_local_dir(small, "/checkout/scenespec")
 volume = modal.Volume.from_name("halo-runs", version=2)
 counts = modal.Dict.from_name("web-job-counts", create_if_missing=True)          # {UTC date: live requests started}
-stored = modal.Dict.from_name("web-job-stored", create_if_missing=True)          # {settings and sentence: the answer}, so a repeated sentence needs no GPU
+stored = modal.Dict.from_name("web-job-stored", create_if_missing=True)
+jobs = modal.Dict.from_name("web-job-jobs", create_if_missing=True)          # {job id: the spawned call, its store key, its start time, its stage}
+JOB_LIMIT_S = 300          # a live request still running after this is reported as failed; the page offers a stored example          # {settings and sentence: the answer}, so a repeated sentence needs no GPU
 
 
 def _menagerie():
@@ -88,12 +91,16 @@ class Web:
         self.adapter_sha256 = hashlib.sha256((folder / "adapter_model.safetensors").read_bytes()).hexdigest()[:12]          # which adapter file answered
 
     @modal.method()
-    def run(self, sentence: str) -> dict:
+    def run(self, sentence: str, job: str = "") -> dict:
         import torch      # noqa: PLC0415
+
+        def stage(name):
+            if job:
+                jobs[job] = dict(jobs.get(job, {}), stage=name)
 
         Path(SHAPE_CACHE).mkdir(parents=True, exist_ok=True)
         before = sum(1 for _ in Path(SHAPE_CACHE).rglob("*.npz"))
-        answer = self.pipeline.run(sentence)
+        answer = self.pipeline.run(sentence, progress=stage)
         if sum(1 for _ in Path(SHAPE_CACHE).rglob("*.npz")) != before:          # a shape was fetched: keep it on the volume for the next container
             volume.commit()
         return dict(answer, model_load_seconds=self.load_seconds, gpu=GPU, adapter=ADAPTER_LABEL, adapter_sha256=self.adapter_sha256, gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1))
@@ -106,6 +113,8 @@ def front():
     import datetime      # noqa: PLC0415
     import hashlib      # noqa: PLC0415
     import hmac      # noqa: PLC0415
+    import time      # noqa: PLC0415
+    import uuid      # noqa: PLC0415
 
     from fastapi import FastAPI, Header, HTTPException      # noqa: PLC0415
     from fastapi.middleware.cors import CORSMiddleware      # noqa: PLC0415
@@ -148,9 +157,29 @@ def front():
         if used >= DAILY_CAP:
             raise HTTPException(status_code=429, detail=f"the daily limit of {DAILY_CAP} live requests is reached; the stored examples still work. It resets at 00:00 UTC.")
         counts[day] = used + 1
-        answer = Web().run.remote(sentence)
-        stored[key] = answer
-        return dict(answer, live=True)
+        job = uuid.uuid4().hex
+        jobs[job] = dict(key=key, started=time.time(), stage="starting GPU")
+        call = Web().run.spawn(sentence, job)          # answered at once; the page asks /job/<id> until the result is ready
+        jobs[job] = dict(jobs[job], call=call.object_id)
+        return dict(job=job, done=False, stage="starting GPU", elapsed_s=0)
+
+    @api.get("/job/{job}")
+    def job_state(job: str, x_demo_token: str = Header(default="")):
+        allowed(x_demo_token)
+        info = jobs.get(job)
+        if info is None or "call" not in info:
+            raise HTTPException(status_code=404, detail="no such job")
+        elapsed = round(time.time() - info["started"], 1)
+        try:
+            answer = modal.FunctionCall.from_id(info["call"]).get(timeout=0)
+        except TimeoutError:
+            if elapsed > JOB_LIMIT_S:
+                return dict(job=job, done=True, failed=f"no answer after {JOB_LIMIT_S // 60} minutes", elapsed_s=elapsed)
+            return dict(job=job, done=False, stage=info.get("stage", "starting GPU"), elapsed_s=elapsed)
+        except Exception as error:      # noqa: BLE001 - the job failed: say so plainly
+            return dict(job=job, done=True, failed=f"the job failed ({type(error).__name__})", elapsed_s=elapsed)
+        stored[info["key"]] = answer
+        return dict(answer, job=job, done=True, live=True, elapsed_s=elapsed)
 
     return api
 

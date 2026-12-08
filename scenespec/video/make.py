@@ -139,8 +139,20 @@ def select(args):
                           shot3=(item["id"], item["text"]), shot4=len(grid), shot5=[(p["episode"], p["sentence"]) for p in pairs]), indent=1))
 
 
-def play_single(sink, scene, sentence, model_name, colour, scale, seconds_play, limit=None, note=""):
-    """Typed sentence on an empty table, the target and the object drop in, then the arm does the task."""
+CLOSE_DISTANCE = 0.62          # shot 1 (v3): the camera sits this far from the point it follows
+
+
+def close_lookat(scene, share):
+    """Where the close camera looks: at the object while the arm picks it, then easing over to the target."""
+    (ox, oy), (tx, ty) = scene.spec.object.xy_m, scene.spec.target.xy_m
+    a = min(1.0, max(0.0, (share - 0.35) / 0.3))          # the first third of the attempt is the pick
+    a = a * a * (3 - 2 * a)
+    return (ox + (tx - ox) * a, oy + (ty - oy) * a, 0.06)
+
+
+def play_single(sink, scene, sentence, model_name, colour, scale, seconds_play, limit=None, note="", close=False):
+    """Typed sentence on an empty table, the target and the object drop in, then the arm does the task. With `close`
+    the camera is near the object during the pick and follows it to the target."""
     w, h = round(W * scale), round(H * scale)
     states, checks = scene.attempt()
     player = stage.Player(scene, w, h)
@@ -153,16 +165,25 @@ def play_single(sink, scene, sentence, model_name, colour, scale, seconds_play, 
         azimuth = 152 - 14 * t / total
         if t < type_s + build_s:
             lift = dict(target=stage.drop(t, type_s), objects=stage.drop(t, type_s + 0.6))
-            image = player.frame(states[0], azimuth, lift=lift)
+            image = player.frame(states[0], azimuth, lift=lift, **(dict(distance=CLOSE_DISTANCE + 0.25 * (1 - t / (type_s + build_s)), lookat=close_lookat(scene, 0.0)) if close else {}))
         else:
-            k = min(len(states) - 1, int((t - type_s - build_s) / seconds_play * (len(states) - 1)))
-            image = player.frame(states[k], azimuth)
+            share = (t - type_s - build_s) / seconds_play
+            k = min(len(states) - 1, int(share * (len(states) - 1)))
+            image = player.frame(states[k], azimuth, **(dict(distance=CLOSE_DISTANCE, lookat=close_lookat(scene, share)) if close else {}))
         sink.add(stage.caption(image, sentence, typed=min(1.0, t / (type_s - 0.3)), tags=tags, scale=scale))
     player.close()
     return checks
 
 
 def clip_s1(sink, shots, which, scale, limit, library_first):
+    if "shot1_v3" in shots["clips"]:          # v3: the three tasks fixed by the participant's rule, close camera
+        c = shots["clips"]["shot1_v3"]["tasks"][which]
+        from scenespec.spec import parse_spec      # noqa: PLC0415
+
+        scene = stage.Scene(parse_spec(c["spec"]), c["task"], os.environ["SCENESPEC_MENAGERIE"])
+        checks = play_single(sink, scene, c["task"]["text"], ENTRY, BLUE, scale, 5.2, limit, close=True)
+        return [dict(shot=1, task_id=c["id"], sentence=c["task"]["text"], model=ENTRY + " (donor vote)", layout_sampler=False, source=c["source"], shapes=scene.shapes, arm=checks,
+                     rule=shots["clips"]["shot1_v3"]["rule"])]
     chosen, relations = [], set()
     pool = shots["clips"]["shot1_candidates"]
     ranked = sorted(pool, key=lambda c: (not library_first(c), pool.index(c)))

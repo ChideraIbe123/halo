@@ -853,6 +853,68 @@
     ]
    ],
    "sources": "competition/submission.yaml, competition/writeup_material (13_entry_now, 11_multi_object, 5_scale_run)"
+  },
+  "shot1_v3": {
+   "rule": "The first three dev tasks in task id order (the dev set's own order: dev_v0 by id, then dev2_v0 by id) that pass all four checks with the entry model (the adapter with the donor vote, saved answers in scenespec/results/modal/m_m1_dev.json; stages 1 to 3 and the scripted arm) and have a library shape for the object phrase at the scene's box.",
+   "tasks": [
+    {
+     "id": "dev_v0_0004",
+     "task": {
+      "id": "dev_v0_0004",
+      "text": "put the fork on the mat on the table",
+      "contract": {
+       "object": "fork",
+       "target": "mat",
+       "relation": "on"
+      },
+      "object_name": "fork",
+      "target_name": "mat",
+      "bucket": "eval_unseen_object",
+      "headline": true
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.015], \"xy_m\": [0.42, -0.17], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.005, \"xy_m\": [0.55, 0.12]}}",
+     "source": "scenespec/results/modal/m_m1_dev.json (donor vote)",
+     "library_shape": "Fork: Kids training fork, 14 cm long, in stainless steel with four short rounded tines and a chunky molded blue ABS handle..."
+    },
+    {
+     "id": "dev_v0_0005",
+     "task": {
+      "id": "dev_v0_0005",
+      "text": "put the fork inside the red bowl",
+      "contract": {
+       "object": "fork",
+       "target": "red bowl",
+       "relation": "in"
+      },
+      "object_name": "fork",
+      "target_name": "bowl",
+      "bucket": "eval_unseen_object",
+      "headline": true
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.015], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.58, 0.14]}}",
+     "source": "scenespec/results/modal/m_m1_dev.json (donor vote)",
+     "library_shape": "Fork: Kids training fork, 14 cm long, in stainless steel with four short rounded tines and a chunky molded blue ABS handle..."
+    },
+    {
+     "id": "dev_v0_0010",
+     "task": {
+      "id": "dev_v0_0010",
+      "text": "put the fork in the bowl",
+      "contract": {
+       "object": "fork",
+       "target": "bowl",
+       "relation": "in"
+      },
+      "object_name": "fork",
+      "target_name": "bowl",
+      "bucket": "eval_unseen_object",
+      "headline": true
+     },
+     "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.015], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.065, \"xy_m\": [0.56, 0.12]}}",
+     "source": "scenespec/results/modal/m_m1_dev.json (donor vote)",
+     "library_shape": "Fork: Kids training fork, 14 cm long, in stainless steel with four short rounded tines and a chunky molded blue ABS handle..."
+    }
+   ]
   }
  }
 }

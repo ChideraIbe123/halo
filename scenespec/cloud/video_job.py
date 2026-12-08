@@ -113,7 +113,7 @@ def assemble(folder: str, clips: list, name: str, extras: bool, upload: bool) ->
 
 
 @app.local_entrypoint()
-def main(mode: str = "test", out: str = "scenespec/media/video_v0", library: str = "", scale: float = 1.0, name: str = ""):
+def main(mode: str = "test", out: str = "scenespec/media/video_v0", library: str = "", scale: float = 1.0, name: str = "", clips: str = ""):
     import json      # noqa: PLC0415
 
     if mode == "test":
@@ -121,12 +121,12 @@ def main(mode: str = "test", out: str = "scenespec/media/video_v0", library: str
         jobs = [dict(clip="s1a", folder=folder, library=library, scale=scale), dict(clip="s1b", folder=folder, library=library, scale=scale, seconds=6.5)]
     else:
         folder, name = "full", name or "entry_video_v0"
-        jobs = [dict(clip=c, folder=folder, library=library, scale=scale) for c in ORDER]
+        jobs = [dict(clip=c, folder=folder, library=library, scale=scale) for c in ORDER if not clips or c in clips.split(",")]          # --clips: re-render only these; the others are reused from the folder
     results = list(render.map(jobs))
     for r in results:
         print(json.dumps({k: (v if k != "log" or r["returncode"] else "") for k, v in r.items() if k != "info"}))
     assert all(r["returncode"] == 0 for r in results), "a clip failed"
-    done = assemble.remote(folder, [j["clip"] for j in jobs], name, mode == "full", mode == "full")
+    done = assemble.remote(folder, list(ORDER) if mode == "full" else [j["clip"] for j in jobs], name, mode == "full", mode == "full")
     Path(out).mkdir(parents=True, exist_ok=True)
     for f, data in done["files"].items():
         (Path(out) / f).write_bytes(data)

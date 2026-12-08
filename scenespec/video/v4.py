@@ -347,6 +347,21 @@ def clip_p4(sink, shots, scale, tiles_folder, part="a"):
 def clip_p5(sink, shots, scale):
     from scenespec.multi.spec import parse_spec      # noqa: PLC0415
 
+    if "shot5_candidates" in shots:          # v6: the first candidate whose own recorded run passes every arm check; same-kind library matches only
+        os.environ["VIDEO_LIBRARY_STRICT"] = "1"
+        tried = []
+        for c in shots["shot5_candidates"]:
+            scene = stage.Scene(parse_spec(c["spec"]), c["task"], os.environ["SCENESPEC_MENAGERIE"], multi=True)
+            _, checks = scene.attempt()
+            tried.append(dict(id=c["id"], arm=checks))
+            if all(checks.values()):
+                break
+        else:
+            raise RuntimeError(f"no candidate's recorded run passes every arm check: {tried}")
+        checks = play_single(sink, scene, c["task"]["text"], ENTRY, BLUE, scale, 8.5)          # the run recorded for the video
+        assert all(checks.values()), checks
+        return [dict(shot=5, task_id=c["id"], sentence=c["task"]["text"], model=ENTRY + " (multi-object format, plain prompt)", source=c["source"], shapes=scene.shapes, arm=checks,
+                     library_matches=c["matches"], objects=c["objects"], candidates_tried=tried, rule=shots["rules"]["shot5"])]
     v3 = shots.get("shot5") or json.loads((Path(__file__).with_name("shots_v0.json")).read_text())["clips"]["shot3"]
     scene = stage.Scene(parse_spec(v3["spec"]), v3["task"], os.environ["SCENESPEC_MENAGERIE"], multi=True)
     checks = play_single(sink, scene, v3["task"]["text"], ENTRY, BLUE, scale, 8.5)

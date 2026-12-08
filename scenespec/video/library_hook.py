@@ -4,6 +4,8 @@ Returns the library shape for an object name, fitted to its box, as one part per
 falls back to the earlier meshes and then the box. Shapes come from the Modal volume (library/meshes, NVIDIA
 USDCraft-10K, Apache 2.0); nothing from the set is kept on a machine without that folder.
 """
+import os
+
 import numpy as np
 
 from scenespec.library import shapes
@@ -11,6 +13,8 @@ from scenespec.library import shapes
 
 def shape(name, box_size):
     row = shapes.lookup(name, box_size)
+    if row and os.environ.get("VIDEO_LIBRARY_STRICT") and row.get("match_level", 0) < 4:          # only the same kind of object: the category is the name or has its head noun
+        return None
     mesh = shapes.fitted(row, box_size) if row else None
     if mesh is None:
         return None

@@ -1628,3 +1628,21 @@ second test.
 8. Rebuild the clean branch, run the repo scan (no secret, no file over 10 MB, changed files under 100 MB), name the branch in `SUBMISSION.md`, set `final_review` only when the participant says so.
 9. Push to the public fork only on the participant's word, well before the deadline. Note: AGENTS.md says "well before Dec 10, 11:59 PM CET"; the participant confirmed December 13, 11:59 PM Pacific on 2026-12-06 — confirm which date the App applies before pushing late.
 10. Check the private copy's collaborators are exactly the team; push nothing after the cutoff.
+
+## 2026-12-07, night. Delivery video: v6
+
+**The delivery video is v6:** private dataset repo `video_v0/entry_video_v6.mp4` (79.5 s, 1080p, 30 frames a
+second), short cut `scenespec/media/video_v6/entry_video_v6_short.mp4` (24 s), frame sheet
+`scenespec/media/video_v6/entry_video_v6_frames.jpg`, shot list `scenespec/media/video_v6/entry_video_v6_shot_list.json`
+(its first row marks it as the delivery). v0, v2, v3, v4 and v5 stay in the dataset repo as alternates; v1 was
+deleted.
+
+| Shot | Seconds | Task ids |
+|---|---|---|
+| 1 Pipeline (answer panel, four check badges, close camera) | 9.0 | dev_v0_0004 |
+| 2 Base beside ours: wrong size, no scene built, target too small | 15.0 | dev_v0_0075, dev_v0_0063, dev_v0_0005 |
+| 3 Colour reel, 12 library categories | 12.0 | dev_v0_0004, 0016, 0017, 0047, 0082, 0088, 0120, 0124, 0132, 0143, 0154, 0168 |
+| 4 Scoreboard wall (75 / 220, 59 / 168, 14 / 155) | 19.5 | every task of dev, held-out set A and the second multi-object test |
+| 5 Multi-object | 11.8 | multi_20261212_0017 (cherry tomato and safety padlock from the library, ten rod a box; the recorded run passes every arm check) |
+| 6 Real next to sim | 9.2 | droid_02540, droid_02783, droid_02569, droid_02249 |
+| 7 End card | 3.0 | numbers from the manifest and the writeup folder |

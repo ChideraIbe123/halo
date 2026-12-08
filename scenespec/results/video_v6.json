@@ -1,0 +1,46 @@
+{
+ "note": "Video v6, THE DELIVERY VIDEO: v5 with shot 5 chosen by the stricter rule (the recorded run passes every arm check; same-kind library matches only). Only shot 5 was re-rendered.",
+ "delivery": true,
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v6.mp4",
+  "seconds": 79.5,
+  "bytes": 27085891
+ },
+ "short": {
+  "file": "scenespec/media/video_v6/entry_video_v6_short.mp4 (also in the dataset repo)",
+  "seconds": 24.0,
+  "bytes": 6470153
+ },
+ "frame_sheet": "scenespec/media/video_v6/entry_video_v6_frames.jpg",
+ "shot_list": "scenespec/media/video_v6/entry_video_v6_shot_list.json",
+ "shot5": {
+  "task_id": "multi_20261212_0017",
+  "sentence": "You can see a cherry tomato, a safety padlock and a ten rod on the table. Pick the ten rod from the counter, and insert it onto the pink book.",
+  "library_matches": {
+   "cherry tomato": "Tomato",
+   "safety padlock": "Industrial Padlock"
+  },
+  "objects": 3,
+  "drawn_as_boxes": [
+   "ten rod"
+  ],
+  "recorded_arm_run": {
+   "path_reachable": true,
+   "objects_lifted": true,
+   "objects_carried": true,
+   "goal_reached": true,
+   "objects_released": true,
+   "objects_at_rest": true,
+   "clutter_stays": true
+  },
+  "rule": "The first multi-object task in task id order on the second multi-object test (test_multi_v1b.jsonl) that passes all checks with the entry (checker v1 stages 1 to 3 and the scripted arm), whose run recorded for the video also passes every arm check including goal reached, and where every object's library match is the same kind of object as its name (the library category equals the name, or has the same head noun: match level 4 or 5; title and description matches do not count); if none meets it with every object matched, the first that meets it with the most objects matched.",
+  "note": "no item of the second multi-object test passing all checks has every object matched with the same kind; this is the first with the most (2 of 3)"
+ },
+ "kept": [
+  "entry_video_v5.mp4",
+  "entry_video_v4.mp4",
+  "entry_video_v3.mp4",
+  "entry_video_v2.mp4",
+  "entry_video_v0.mp4"
+ ]
+}

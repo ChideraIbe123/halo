@@ -2334,3 +2334,10 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   close to the held object during the pick, at a distance set from its longest side (about a quarter of the frame
   height; the 18 cm fork already fills that at the wide distance), then easing back. End card 3 s. Only the changed
   clips were re-rendered. Modal about 0.12 dollars.
+- 2026-12-07, night, part 4. Participant's block "Final video fix". Shot 5 rule tightened: the run recorded for the
+  video must pass every arm check including goal reached, and a library match counts only when it is the same kind
+  of object as the name (match level 4 or 5: the category is the name or has its head noun); unmatched objects are
+  drawn as boxes. No passing item of the second multi-object test has every object matched, so the first with the
+  most (2 of 3) was taken: multi_20261212_0017 (cherry tomato as Tomato, safety padlock as Industrial Padlock, ten
+  rod a box); its recorded run passes every arm check. Only shot 5 re-rendered; v6 is the delivery video; v5 kept.
+  Modal about 0.06 dollars.

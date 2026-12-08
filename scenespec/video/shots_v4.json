@@ -5,7 +5,7 @@
   "shot2": "For each kind of base failure, the first dev task where base Gemma fails that way (its first failed check) and the entry passes; no object name twice.",
   "shot3": "Entry tasks that pass all four checks and have a library shape, skipping a library category already used and any object name already used, until 12; dev first, then held-out set A, then the generated items of seed 20261208 when dev runs out.",
   "wall": "Every task: the 257 dev tasks, the 210 items of held-out set A, the 300 items of the second multi-object test.",
-  "shot5": "The first multi-object task in task id order (the second multi-object test, test_multi_v1b.jsonl) that passes all checks with the entry (checker v1 stages 1 to 3 and the scripted arm) and where every object finds a library shape; if none, the passing task where the most objects find one."
+  "shot5": "The first multi-object task in task id order on the second multi-object test (test_multi_v1b.jsonl) that passes all checks with the entry (checker v1 stages 1 to 3 and the scripted arm), whose run recorded for the video also passes every arm check including goal reached, and where every object's library match is the same kind of object as its name (the library category equals the name, or has the same head noun: match level 4 or 5; title and description matches do not count); if none meets it with every object matched, the first that meets it with the most objects matched."
  },
  "shot1": {
   "id": "dev_v0_0004",
@@ -373,34 +373,414 @@
   }
  ],
  "shot3_beyond_dev": [],
- "shot5": {
-  "id": "multi_20261212_0260",
-  "task": {
-   "id": "multi_20261212_0260",
-   "kind": "two",
-   "bucket": "held_out_name",
-   "text": "remove the camera lens and the stepper motor from the table, and then toss them on the pan",
-   "contract": {
-    "objects": [
-     "camera lens",
-     "stepper motor"
-    ],
-    "task": [
-     "camera lens",
-     "stepper motor"
-    ],
-    "target": "pan",
-    "relation": "on"
+ "shot5_candidates": [
+  {
+   "id": "multi_20261212_0017",
+   "task": {
+    "id": "multi_20261212_0017",
+    "kind": "clutter",
+    "bucket": "training_names",
+    "text": "You can see a cherry tomato, a safety padlock and a ten rod on the table. Pick the ten rod from the counter, and insert it onto the pink book.",
+    "contract": {
+     "objects": [
+      "cherry tomato",
+      "safety padlock",
+      "ten rod"
+     ],
+     "task": [
+      "ten rod"
+     ],
+     "target": "pink book",
+     "relation": "on"
+    },
+    "target_name": "book",
+    "held_out_name": null,
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
    },
-   "target_name": "pan",
-   "held_out_name": "camera lens",
-   "held_out_name_moves": true,
-   "generator": {
-    "seed": 20261212
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"cherry tomato\", \"shape\": \"box\", \"size_m\": [0.023, 0.021, 0.019], \"xy_m\": [0.33, 0.01], \"yaw_rad\": 0.0}, {\"name\": \"safety padlock\", \"shape\": \"box\", \"size_m\": [0.071, 0.042, 0.025], \"xy_m\": [0.33, 0.26], \"yaw_rad\": 0.0}, {\"name\": \"ten rod\", \"shape\": \"box\", \"size_m\": [0.009, 0.009, 0.1], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.075, \"height_m\": 0.025, \"xy_m\": [0.58, 0.12]}, \"task_objects\": [\"ten rod\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 2,
+   "objects": 3,
+   "matches": {
+    "cherry tomato": "Tomato",
+    "safety padlock": "Industrial Padlock"
    }
   },
-  "spec": "{\"version\": 1, \"objects\": [{\"name\": \"stepper motor\", \"shape\": \"box\", \"size_m\": [0.06, 0.045, 0.045], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, {\"name\": \"camera lens\", \"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.077], \"xy_m\": [0.33, 0.26], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.04, \"xy_m\": [0.56, 0.12]}, \"task_objects\": [\"camera lens\", \"stepper motor\"]}",
-  "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
-  "objects_with_a_library_shape": "2 of 2 (stepper motor, camera lens)"
- }
+  {
+   "id": "multi_20261212_0007",
+   "task": {
+    "id": "multi_20261212_0007",
+    "kind": "clutter",
+    "bucket": "training_names",
+    "text": "In front of the robot are a combination square and a tong. Toss the tong inside the bin.",
+    "contract": {
+     "objects": [
+      "combination square",
+      "tong"
+     ],
+     "task": [
+      "tong"
+     ],
+     "target": "bin",
+     "relation": "in"
+    },
+    "target_name": "bin",
+    "held_out_name": null,
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"combination square\", \"shape\": \"box\", \"size_m\": [0.187, 0.016, 0.077], \"xy_m\": [0.33, -0.06], \"yaw_rad\": 0.0}, {\"name\": \"tong\", \"shape\": \"box\", \"size_m\": [0.24, 0.05, 0.03], \"xy_m\": [0.42, -0.18], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.14, \"height_m\": 0.25, \"xy_m\": [0.58, 0.15]}, \"task_objects\": [\"tong\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 2,
+   "matches": {
+    "tong": "Kitchen Tongs"
+   }
+  },
+  {
+   "id": "multi_20261212_0034",
+   "task": {
+    "id": "multi_20261212_0034",
+    "kind": "clutter",
+    "bucket": "training_names",
+    "text": "You can see an apple and a tonometer on the table. Remove the apple from the desk, and toss it inside the bowl.",
+    "contract": {
+     "objects": [
+      "apple",
+      "tonometer"
+     ],
+     "task": [
+      "apple"
+     ],
+     "target": "bowl",
+     "relation": "in"
+    },
+    "target_name": "bowl",
+    "held_out_name": null,
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"apple\", \"shape\": \"box\", \"size_m\": [0.074, 0.072, 0.068], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, {\"name\": \"tonometer\", \"shape\": \"box\", \"size_m\": [0.155, 0.049, 0.085], \"xy_m\": [0.33, 0.27], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.085, \"xy_m\": [0.58, 0.12]}, \"task_objects\": [\"apple\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 2,
+   "matches": {
+    "apple": "Apple"
+   }
+  },
+  {
+   "id": "multi_20261212_0051",
+   "task": {
+    "id": "multi_20261212_0051",
+    "kind": "clutter",
+    "bucket": "training_names",
+    "text": "In front of the robot are a graham condenser, a felt pen, an uv filter and an espresso cup. Toss the uv filter inside the wooden lunchbox.",
+    "contract": {
+     "objects": [
+      "graham condenser",
+      "felt pen",
+      "uv filter",
+      "espresso cup"
+     ],
+     "task": [
+      "uv filter"
+     ],
+     "target": "wooden lunchbox",
+     "relation": "in"
+    },
+    "target_name": "lunchbox",
+    "held_out_name": null,
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"graham condenser\", \"shape\": \"box\", \"size_m\": [0.032, 0.035, 0.3], \"xy_m\": [0.33, 0.27], \"yaw_rad\": 0.0}, {\"name\": \"felt pen\", \"shape\": \"box\", \"size_m\": [0.141, 0.013, 0.011], \"xy_m\": [0.33, -0.05], \"yaw_rad\": 0.0}, {\"name\": \"uv filter\", \"shape\": \"box\", \"size_m\": [0.064, 0.064, 0.006], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, {\"name\": \"espresso cup\", \"shape\": \"box\", \"size_m\": [0.085, 0.064, 0.058], \"xy_m\": [0.66, -0.19], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.065, \"xy_m\": [0.56, 0.12]}, \"task_objects\": [\"uv filter\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 4,
+   "matches": {
+    "espresso cup": "Coffee Mug"
+   }
+  },
+  {
+   "id": "multi_20261212_0076",
+   "task": {
+    "id": "multi_20261212_0076",
+    "kind": "two",
+    "bucket": "training_names",
+    "text": "pick the key vise and the camera, and throw them inside the pink lunchbox",
+    "contract": {
+     "objects": [
+      "key vise",
+      "camera"
+     ],
+     "task": [
+      "key vise",
+      "camera"
+     ],
+     "target": "pink lunchbox",
+     "relation": "in"
+    },
+    "target_name": "lunchbox",
+    "held_out_name": null,
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"camera\", \"shape\": \"box\", \"size_m\": [0.105, 0.04, 0.06], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, {\"name\": \"key vise\", \"shape\": \"box\", \"size_m\": [0.12, 0.052, 0.035], \"xy_m\": [0.33, 0.27], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.08, \"height_m\": 0.075, \"xy_m\": [0.58, 0.12]}, \"task_objects\": [\"key vise\", \"camera\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 2,
+   "matches": {
+    "camera": "Digital Camera"
+   }
+  },
+  {
+   "id": "multi_20261212_0113",
+   "task": {
+    "id": "multi_20261212_0113",
+    "kind": "two",
+    "bucket": "training_names",
+    "text": "insert the pen and the root vegetable inside the green bowl",
+    "contract": {
+     "objects": [
+      "pen",
+      "root vegetable"
+     ],
+     "task": [
+      "pen",
+      "root vegetable"
+     ],
+     "target": "green bowl",
+     "relation": "in"
+    },
+    "target_name": "bowl",
+    "held_out_name": null,
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"pen\", \"shape\": \"box\", \"size_m\": [0.145, 0.012, 0.012], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, {\"name\": \"root vegetable\", \"shape\": \"box\", \"size_m\": [0.141, 0.057, 0.042], \"xy_m\": [0.33, 0.27], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.06, \"xy_m\": [0.58, 0.14]}, \"task_objects\": [\"pen\", \"root vegetable\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 2,
+   "matches": {
+    "pen": "Fountain Pen"
+   }
+  },
+  {
+   "id": "multi_20261212_0123",
+   "task": {
+    "id": "multi_20261212_0123",
+    "kind": "two",
+    "bucket": "training_names",
+    "text": "remove the stepper motor and the hardbake, and then insert them inside of the white basket",
+    "contract": {
+     "objects": [
+      "stepper motor",
+      "hardbake"
+     ],
+     "task": [
+      "stepper motor",
+      "hardbake"
+     ],
+     "target": "white basket",
+     "relation": "in"
+    },
+    "target_name": "basket",
+    "held_out_name": null,
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"stepper motor\", \"shape\": \"box\", \"size_m\": [0.06, 0.045, 0.034], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, {\"name\": \"hardbake\", \"shape\": \"box\", \"size_m\": [0.017, 0.032, 0.085], \"xy_m\": [0.33, 0.26], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.56, 0.14]}, \"task_objects\": [\"stepper motor\", \"hardbake\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 2,
+   "matches": {
+    "stepper motor": "Electric Motor"
+   }
+  },
+  {
+   "id": "multi_20261212_0155",
+   "task": {
+    "id": "multi_20261212_0155",
+    "kind": "clutter",
+    "bucket": "held_out_name",
+    "text": "In front of the robot are a can, a magnetometer, a loupe and a cooking utensil. Remove the magnetometer, and then toss it into the container.",
+    "contract": {
+     "objects": [
+      "can",
+      "magnetometer",
+      "loupe",
+      "cooking utensil"
+     ],
+     "task": [
+      "magnetometer"
+     ],
+     "target": "container",
+     "relation": "in"
+    },
+    "target_name": "container",
+    "held_out_name": "cooking utensil",
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"can\", \"shape\": \"box\", \"size_m\": [0.066, 0.066, 0.122], \"xy_m\": [0.33, 0.26], \"yaw_rad\": 0.0}, {\"name\": \"magnetometer\", \"shape\": \"box\", \"size_m\": [0.141, 0.042, 0.074], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, {\"name\": \"loupe\", \"shape\": \"box\", \"size_m\": [0.025, 0.032, 0.046], \"xy_m\": [0.33, 0.03], \"yaw_rad\": 0.0}, {\"name\": \"cooking utensil\", \"shape\": \"box\", \"size_m\": [0.019, 0.069, 0.3], \"xy_m\": [0.67, -0.1], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}, \"task_objects\": [\"magnetometer\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 4,
+   "matches": {
+    "can": "Jerry Can"
+   }
+  },
+  {
+   "id": "multi_20261212_0158",
+   "task": {
+    "id": "multi_20261212_0158",
+    "kind": "clutter",
+    "bucket": "held_out_name",
+    "text": "The things on the table are a jelly bean and a clip. Pick the jelly bean from the desk, and then throw it inside of the cup.",
+    "contract": {
+     "objects": [
+      "jelly bean",
+      "clip"
+     ],
+     "task": [
+      "jelly bean"
+     ],
+     "target": "cup",
+     "relation": "in"
+    },
+    "target_name": "cup",
+    "held_out_name": "jelly bean",
+    "held_out_name_moves": true,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"jelly bean\", \"shape\": \"box\", \"size_m\": [0.014, 0.01, 0.021], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, {\"name\": \"clip\", \"shape\": \"box\", \"size_m\": [0.032, 0.025, 0.012], \"xy_m\": [0.42, 0.02], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}, \"task_objects\": [\"jelly bean\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 2,
+   "matches": {
+    "clip": "Binder Clip"
+   }
+  },
+  {
+   "id": "multi_20261212_0165",
+   "task": {
+    "id": "multi_20261212_0165",
+    "kind": "clutter",
+    "bucket": "held_out_name",
+    "text": "The things on the table are a pedometer, a sultana and a cap opener. Remove the cap opener from the counter, and then throw it in the pink bowl.",
+    "contract": {
+     "objects": [
+      "pedometer",
+      "sultana",
+      "cap opener"
+     ],
+     "task": [
+      "cap opener"
+     ],
+     "target": "pink bowl",
+     "relation": "in"
+    },
+    "target_name": "bowl",
+    "held_out_name": "pedometer",
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"pedometer\", \"shape\": \"box\", \"size_m\": [0.065, 0.045, 0.018], \"xy_m\": [0.33, 0.27], \"yaw_rad\": 0.0}, {\"name\": \"sultana\", \"shape\": \"box\", \"size_m\": [0.017, 0.014, 0.021], \"xy_m\": [0.36, 0.01], \"yaw_rad\": 0.0}, {\"name\": \"cap opener\", \"shape\": \"box\", \"size_m\": [0.006, 0.028, 0.113], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}, \"task_objects\": [\"cap opener\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 3,
+   "matches": {
+    "cap opener": "Bottle Opener"
+   }
+  },
+  {
+   "id": "multi_20261212_0173",
+   "task": {
+    "id": "multi_20261212_0173",
+    "kind": "clutter",
+    "bucket": "held_out_name",
+    "text": "You can see a desk clock and a frech-fry on the table. Remove the desk clock, and then throw it inside of the yellow basket.",
+    "contract": {
+     "objects": [
+      "desk clock",
+      "frech-fry"
+     ],
+     "task": [
+      "desk clock"
+     ],
+     "target": "yellow basket",
+     "relation": "in"
+    },
+    "target_name": "basket",
+    "held_out_name": "frech-fry",
+    "held_out_name_moves": false,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"desk clock\", \"shape\": \"box\", \"size_m\": [0.127, 0.057, 0.092], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, {\"name\": \"frech-fry\", \"shape\": \"box\", \"size_m\": [0.009, 0.008, 0.077], \"xy_m\": [0.33, 0.01], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.56, 0.14]}, \"task_objects\": [\"desk clock\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 2,
+   "matches": {
+    "desk clock": "Analog Alarm Clock"
+   }
+  },
+  {
+   "id": "multi_20261212_0180",
+   "task": {
+    "id": "multi_20261212_0180",
+    "kind": "clutter",
+    "bucket": "held_out_name",
+    "text": "You can see a protein bar, a gourd, a chalk pencil and a scissor on the table. Toss the gourd inside of the container.",
+    "contract": {
+     "objects": [
+      "protein bar",
+      "gourd",
+      "chalk pencil",
+      "scissor"
+     ],
+     "task": [
+      "gourd"
+     ],
+     "target": "container",
+     "relation": "in"
+    },
+    "target_name": "container",
+    "held_out_name": "gourd",
+    "held_out_name_moves": true,
+    "generator": {
+     "seed": 20261212
+    }
+   },
+   "spec": "{\"version\": 1, \"objects\": [{\"name\": \"protein bar\", \"shape\": \"box\", \"size_m\": [0.12, 0.041, 0.019], \"xy_m\": [0.33, 0.27], \"yaw_rad\": 0.0}, {\"name\": \"gourd\", \"shape\": \"box\", \"size_m\": [0.141, 0.071, 0.063], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, {\"name\": \"chalk pencil\", \"shape\": \"box\", \"size_m\": [0.139, 0.008, 0.008], \"xy_m\": [0.33, -0.03], \"yaw_rad\": 0.0}, {\"name\": \"scissor\", \"shape\": \"box\", \"size_m\": [0.18, 0.065, 0.012], \"xy_m\": [0.67, -0.26], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.06, \"xy_m\": [0.56, 0.14]}, \"task_objects\": [\"gourd\"]}",
+   "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+   "matched": 1,
+   "objects": 4,
+   "matches": {
+    "scissor": "Kitchen Scissors"
+   }
+  }
+ ]
 }

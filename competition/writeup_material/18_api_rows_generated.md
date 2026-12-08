@@ -8,5 +8,7 @@
 | gpt-6.2-sol, few-shot prompt | 677 | 411 | 266 |
 | grok-4.7, few-shot prompt (first answer per task; see DECISIONS.md) | 567 | 346 | 221 |
 
+On unseen names sol passes 266 of 500 and the entry 238 of 500.
+
 Test scenes: written by each listed model for the 1,000 task sentences our generator made with seed 20261208 (half with names from the size table's held-out part). API costs: sol 9.71 dollars, grok 12.68 for the counted answers.
 Sources: scenespec/results/modal/m_g8_base.json, m_gate_g8.json, scenespec/results/frontier_sol_fewshot_v1_gen8_scored.json, frontier_grok_fewshot_v1_gen8_scored.json.

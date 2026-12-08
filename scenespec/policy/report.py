@@ -63,6 +63,7 @@ def main():
             "| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(str(v) for v in line) + " |" for line in lines]
     text += ["", "Percent of scenes where the learned policy passes the stage 4 test, closed loop. Test set one: 500 scenes with object names in no training scene. Test set two: 300 scenes with training names in new layouts.",
              f'Rule: {rule["text"]}. All scenes {rule["all_scenes_mean_percent"]}, 50 scenes {rule["fifty_scenes_mean_percent"]}, gain {gain} points (mean of two seeds): {"met" if rule["met"] else "not met"}.',
+             'Withdrawn (2026-12-07): the earlier claim that the scenes our model writes train a usable policy. These numbers were measured on scenes our model laid out; the neutral tests are the ones that count.', "",
              "Where the test scenes came from: both test sets are scale-run scenes written by our own model (the v11 adapter with the fast donors) in which the scripted controller succeeded. That favours a policy trained on our model's scenes; the neutral test (14_policy_neutral.md) uses scenes no model wrote.",
              "Source: scenespec/results/policy_v0.json (scenespec/policy/report.py)."]
     (material / "10_policy_success.md").write_text("\n".join(text) + "\n")

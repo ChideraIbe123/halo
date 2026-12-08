@@ -157,6 +157,7 @@ def step_report(args):
         csv.writer(file).writerows([header] + lines)
     text = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)] + ["| " + " | ".join(str(v) for v in line) + " |" for line in lines]
     text += ["", WHERE, f'Drawn {summary["drawn"]}, kept {summary["kept"]}. Yaw 0: {summary["yaw"].get("yaw 0", 0)} scenes; yaw drawn: {summary["yaw"].get("yaw drawn", 0)} scenes. Test set one, for comparison, was built from scenes our own model wrote.',
+             'Withdrawn (2026-12-07): the earlier claim that the scenes our model writes train a usable policy. These numbers were measured on scenes our model laid out; the neutral tests are the ones that count.', "",
              "Descriptive report, no pass or fail rule. Source: scenespec/results/policy_neutral_v0.json (scenespec/policy/neutral.py)."]
     (material / "14_policy_neutral.md").write_text("\n".join(text) + "\n")
     figure, axis = plt.subplots(figsize=(9, 4.8), dpi=150)

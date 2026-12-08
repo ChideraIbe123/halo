@@ -13,8 +13,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt      # noqa: E402
 
 OLD = {"base_plain": 12.0, "base_fewshot": 3.6, "ours": 3.2, "nall_s0": 6.8, "nall_s1": 4.6, "scripted": 86.4}          # scenespec/results/policy_neutral_v0.json
-ONE = "Where the test scenes came from: the first neutral test, 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3)."
-TWO = "Where the test scenes came from: the second neutral test, 500 more scenes that no model wrote, built by the same rules with a new seed and names that are in neither the first neutral test nor any training scene; run once, after every policy was final."
+FACT = 'With layouts equal, the scene writer changes the policy result by about 3 points (53.4, 56.4 and 54.4 on the second neutral test), and the entry gives no edge.'
+WITHDRAWN = 'Withdrawn (2026-12-07): the earlier claim that the scenes our model writes train a usable policy. These numbers were measured on scenes our model laid out; the neutral tests are the ones that count.'
+ONE = "Where the test scenes came from: the first neutral test (seed 20261209; 660 drawn, 500 kept), 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3)."
+TWO = "Where the test scenes came from: the second neutral test (seed 20261210; 666 drawn, 500 kept), 500 more scenes that no model wrote, built by the same rules with a new seed and names that are in neither the first neutral test nor any training scene; run once, after every policy was final."
 PILES = (("base_plain", "Base Gemma's scenes, plain prompt"), ("base_fewshot", "Base Gemma's scenes, few-shot prompt"), ("ours", "Our model's scenes, same 2,000 sentences"))
 
 
@@ -74,6 +76,7 @@ def main():
                  **{f"eq_{key}_all_s0": f"{label}, resampled layouts" for key, label in PILES}}
         lines = [["Scripted controller (ceiling)", final["scripted_controller"]["percent"], final["scripted_controller"]["passed"]]] + [[names.get(k, k), v["percent"], v["passed"]] for k, v in final.items() if k != "scripted_controller"]
         text += ["Final policies on the second neutral test, run once: the numbers to quote", ""] + table(material / "17_policy_retest_final", header, lines, [TWO])
+    text += [FACT, "", WITHDRAWN, ""]
     text += ["Descriptive report, no pass or fail rule. Source: scenespec/results/policy_retest_v0.json (scenespec/policy/retest_report.py)."]
     (material / "17_policy_retest.md").write_text("\n".join(text) + "\n")
     figure, (left, right) = plt.subplots(1, 2, figsize=(11, 4.6), dpi=150, gridspec_kw=dict(width_ratios=[1.15, 1]))

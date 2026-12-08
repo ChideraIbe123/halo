@@ -94,7 +94,7 @@
   "all": 4517
  },
  "first_neutral_test": {
-  "where": "Where the test scenes came from: the first neutral test, 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3).",
+  "where": "Where the test scenes came from: the first neutral test (seed 20261209; 660 drawn, 500 kept), 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3).",
   "scripted_controller_percent": 86.4,
   "resampled_layouts": {
    "50": {
@@ -280,7 +280,7 @@
   "window_frames": 20
  },
  "second_neutral_test": {
-  "where": "Where the test scenes came from: the second neutral test, 500 more scenes that no model wrote, built by the same rules with a new seed and names that are in neither the first neutral test nor any training scene; run once, after every policy was final.",
+  "where": "Where the test scenes came from: the second neutral test (seed 20261210; 666 drawn, 500 kept), 500 more scenes that no model wrote, built by the same rules with a new seed and names that are in neither the first neutral test nor any training scene; run once, after every policy was final.",
   "scenes": {
    "seed": 20261210,
    "names_in_the_pool": 2238,

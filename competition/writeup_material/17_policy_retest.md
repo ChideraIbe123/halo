@@ -8,7 +8,7 @@ Policies trained on scenes with resampled layouts, on the first neutral test (th
 | 4,517 | 57.0 | 61.8 | 59.4 | 6.8 / 4.6 |
 | Scripted controller (ceiling) | 86.4 | 86.4 | 86.4 |  |
 
-Where the test scenes came from: the first neutral test, 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3).
+Where the test scenes came from: the first neutral test (seed 20261209; 660 drawn, 500 kept), 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3).
 
 Equal layouts for the three scene writers (one policy a pile, seed 0), on the first neutral test
 
@@ -18,7 +18,7 @@ Equal layouts for the three scene writers (one policy a pile, seed 0), on the fi
 | Base Gemma's scenes, few-shot prompt | 1539 | 54.4 | 3.6 |
 | Our model's scenes, same 2,000 sentences | 1746 | 55.8 | 3.2 |
 
-Where the test scenes came from: the first neutral test, 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3).
+Where the test scenes came from: the first neutral test (seed 20261209; 660 drawn, 500 kept), 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3).
 
 Correction rounds with the scripted controller as the teacher (all scenes policies); stopped because: 5 rounds run
 
@@ -31,7 +31,7 @@ Correction rounds with the scripted controller as the teacher (all scenes polici
 | 4 | 60.4 | 60.6 | 60.5 | 1815379 | 16.3 |
 | 5 | 65.2 | 62.0 | 63.6 | 2087379 | 20.4 |
 
-Where the test scenes came from: the first neutral test, 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3).
+Where the test scenes came from: the first neutral test (seed 20261209; 660 drawn, 500 kept), 500 scenes that no model wrote (names in no training scene, sizes drawn inside the reference range, targets from the reviewed list, positions and yaw drawn at random; kept on checker stages 1 to 3).
 
 Final policies on the second neutral test, run once: the numbers to quote
 
@@ -44,6 +44,10 @@ Final policies on the second neutral test, run once: the numbers to quote
 | Base Gemma's scenes, few-shot prompt, resampled layouts | 56.4 | 282 |
 | Our model's scenes, same 2,000 sentences, resampled layouts | 54.4 | 272 |
 
-Where the test scenes came from: the second neutral test, 500 more scenes that no model wrote, built by the same rules with a new seed and names that are in neither the first neutral test nor any training scene; run once, after every policy was final.
+Where the test scenes came from: the second neutral test (seed 20261210; 666 drawn, 500 kept), 500 more scenes that no model wrote, built by the same rules with a new seed and names that are in neither the first neutral test nor any training scene; run once, after every policy was final.
+
+With layouts equal, the scene writer changes the policy result by about 3 points (53.4, 56.4 and 54.4 on the second neutral test), and the entry gives no edge.
+
+Withdrawn (2026-12-07): the earlier claim that the scenes our model writes train a usable policy. These numbers were measured on scenes our model laid out; the neutral tests are the ones that count.
 
 Descriptive report, no pass or fail rule. Source: scenespec/results/policy_retest_v0.json (scenespec/policy/retest_report.py).

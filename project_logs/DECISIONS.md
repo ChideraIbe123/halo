@@ -2374,3 +2374,11 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   "not a valid output" for the broken output and "object already in the goal" in place of v8's "object starts in the
   goal". Only h1, pr3, f5, of8 and loop re-rendered (scenespec.video.v8 --version 9); the rest reused. v8 kept; v9 is
   the delivery.
+- 2026-12-07, night, part 8. Participant: "we dont want a voiceover you should just add that to the video then". The
+  on-screen text rules are widened for v10 to explanation: an explainer card of what the model does (sentence ->
+  Gemma writes the scene -> simulator builds it -> scripted arm tries it; the four checks; how it was fine-tuned) and
+  short section cards. Voiceover gaps and the captions file dropped. Labels per scene cut to: before/after label,
+  model, failed check in plain words, the four badges, one number line, how picked and the checker note (top right,
+  two short rows), disclosure. Failure scenes 4 s each. The one take moved after the explainer. Shot 9 re-rendered
+  with the same labels (the first 6 colour reel scenes whose recorded run passes all four checks, and the
+  multi-object scene). v9 kept; v10 is the delivery.

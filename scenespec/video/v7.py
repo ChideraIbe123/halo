@@ -309,7 +309,7 @@ def clip_o6(sink, shots, s):
     return [dict(shot=6, task_id=c["id"], sentence=c["task"]["text"], model=AFTER[1] + " (donor vote)", badges=dict(zip(BADGES, results)), arm=arm, speed="real speed", source=c["source"])]
 
 
-def wall(sink, shots, s, tiles_folder, walls, seconds):
+def wall(sink, shots, s, tiles_folder, walls, seconds, legend=""):
     """Every task as a tile, before on the left and after on the right, with the counters climbing."""
     tiles = {}
     for path in sorted(Path(tiles_folder).glob("*.npz")):
@@ -360,7 +360,8 @@ def wall(sink, shots, s, tiles_folder, walls, seconds):
                 y = box(draw, (x0, 24 * s), label, 46 * s, bg=rgb, bold=True, pad=12 * s)
                 y = box(draw, (x0, y), model, 24 * s, fg=(232, 234, 237), pad=7 * s)
                 draw.text((x0, y + 4 * s), f"{label.split()[0]}: {counts[side]} of {n} pass", font=font(40 * s, True), fill=(255, 255, 255))
-            draw.text((w / 2 - draw.textlength(wl["name"], font=font(24 * s)) / 2, h - 60 * s), wl["name"], font=font(24 * s), fill=(189, 193, 198))
+            caption = wl["name"] + (f"   |   {legend}" if legend else "")
+            draw.text((w / 2 - draw.textlength(caption, font=font(28 * s)) / 2, h - 64 * s), caption, font=font(28 * s), fill=(220, 222, 226))
             frame = np.asarray(image).copy()
             frame[:, half - 2: half + 2] = 90
             sink.add(frame)

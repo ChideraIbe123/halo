@@ -1,0 +1,50 @@
+{
+ "note": "Video v10, THE DELIVERY VIDEO: understandable without a voiceover. Every scene a saved output of the model named on screen; rules in scenespec/video/shots_v8.json.",
+ "delivery": true,
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v10.mp4",
+  "seconds": 121.4,
+  "bytes": 37009684
+ },
+ "short": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v10_short.mp4",
+  "seconds": 25.0,
+  "parts": "hook, the first 4 fix pairs, the dev wall"
+ },
+ "loop": "scenespec/media/video_v10/entry_video_v10_loop.mp4",
+ "gifs": [
+  "entry_video_v10_h1.gif (1.7 MB)",
+  "entry_video_v10_loop.gif (3.5 MB)",
+  "entry_video_v10_ex2.gif (0.07 MB, the explainer)"
+ ],
+ "frame_sheet": "scenespec/media/video_v10/entry_video_v10_frames.jpg",
+ "shot_list": "scenespec/media/video_v10/entry_video_v10_shot_list.json",
+ "order": [
+  "hook 0-5",
+  "explainer 5-15",
+  "one example card and the one take 15-33.4",
+  "before card and failures 33.4-60.4",
+  "failure bar 60.4-66.4",
+  "after card and the fix 66.4-88.9",
+  "walls and fresh items 88.9-100.9",
+  "still fails 100.9-106.9",
+  "more scenes 106.9-118.4",
+  "end card 118.4-121.4"
+ ],
+ "explainer": [
+  "1 A task sentence",
+  "2 Gemma writes the scene: object size, container size, positions",
+  "3 A physics simulator builds it: MuJoCo",
+  "4 A scripted arm tries the task: the model never moves the arm",
+  "A scene passes only if all four checks pass",
+  "Fine-tuning: a LoRA adapter on Gemma, trained on scene answers that pass these checks.",
+  "Every scene in this video is a saved answer of the model named on screen."
+ ],
+ "worst_fit": [
+  "dev_v0_0030",
+  "dev_v0_0047",
+  "dev_v0_0180",
+  "dev2_v0_toothpaste_02"
+ ],
+ "kept": "v9 and earlier, in the dataset repo"
+}

@@ -1697,3 +1697,12 @@ captions file, all in `scenespec/media/video_v8/`. Numbers: `scenespec/results/v
 `video_v0/entry_video_v9_short.mp4` (23.5 s); loop, GIFs, frame sheet, shot list (first row marks the delivery) and
 empty captions in `scenespec/media/video_v9/`. Same scenes and timing as v8 (table above): no footprint plate, failed
 checks in plain words. Details: `scenespec/results/video_v9.json`.
+
+## 2026-12-07, night. Delivery video: v10 (replaces v9 as the delivery; v9 kept)
+
+**The delivery video is v10:** private dataset repo `video_v0/entry_video_v10.mp4` (121.4 s) and
+`video_v0/entry_video_v10_short.mp4` (25 s). Loop, GIFs, frame sheet and shot list (first row marks the delivery) are
+in `scenespec/media/video_v10/`. No voiceover: the explanation is on screen. Order: hook 0-5 s; explainer 5-15; one
+example at real speed 15-33.4; before fine-tuning (4 worst fits, already in goal, broken output) 33.4-60.4; failure
+bar 60.4-66.4; same sentences after fine-tuning 66.4-88.9; walls and fresh items 88.9-100.9; still fails
+100.9-106.9; more scenes 106.9-118.4; end card 118.4-121.4. Details: `scenespec/results/video_v10.json`.

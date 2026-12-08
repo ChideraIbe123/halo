@@ -104,7 +104,7 @@ def size_chart(shots):
         plt.close(fig)
 
 
-def fresh_bar():
+def fresh_bar(note="seed 20261208; checker stages 1 to 3; sol and grok with a few-shot prompt", name="fresh_bar.png"):
     rows = [("Before fine-tuning\nGemma 4 26B", 156, GREY), ("After fine-tuning\nGemma 4 26B + our LoRA", 690, BLUE), ("gpt-6.2-sol\nfew-shot", 677, "#f4b400"), ("grok-4.7\nfew-shot", 567, "#34a853")]
     fig = figure()
     ax = fig.add_axes([0.08, 0.16, 0.86, 0.6], facecolor=BG)
@@ -120,8 +120,8 @@ def fresh_bar():
     for side in ("left", "bottom"):
         ax.spines[side].set_color(GREY)
     fig.text(0.06, 0.88, "1,000 fresh generated items: tasks that pass", color=FG, fontsize=40, weight="bold")
-    fig.text(0.06, 0.83, "seed 20261208; checker stages 1 to 3; sol and grok with a few-shot prompt", color=DIM, fontsize=22)
-    fig.savefig(OUT / "fresh_bar.png", facecolor=BG)
+    fig.text(0.06, 0.83, note, color=DIM, fontsize=22)
+    fig.savefig(OUT / name, facecolor=BG)
     plt.close(fig)
 
 
@@ -132,6 +132,7 @@ def main():
     failure_bar_v8(shots)
     size_chart(shots)
     fresh_bar()
+    fresh_bar("generated after training (seed 20261208); the other two models were given worked examples", "fresh_bar_v10.png")
     print(sorted(p.name for p in OUT.glob("*.png")))
 
 

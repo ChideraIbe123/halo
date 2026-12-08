@@ -37,15 +37,16 @@ IDLE_S = int(os.environ.get("DEMO_IDLE_S", "60"))
 DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "25"))
 PUBLIC = os.environ.get("DEMO_PUBLIC", "") == "1"
 SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_ADAPTER_LABEL": ADAPTER_LABEL, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_DAILY_CAP": str(DAILY_CAP), "DEMO_PUBLIC": "1" if PUBLIC else "0"}
+SHAPE_CACHE = f"{MOUNT}/shape_cache"          # shapes for pictures are fetched from the private shape repo on first use and kept here on the volume
 MAX_CHARS = 300
 NEVER = ("results", "__pycache__", "*.pyc", "sft_*", "train_v*", "*test_v0*", "*fresh_v0*", "*heldout_v1*", "*heldout_v2*", "heldout_rare*", "rl_pool*", "broad_v10*", "name_pool*", "meshes_v0", "gallery_v3u", "compare_v0", "pictures",
          "clips", "*.png.bak", "mesh_sheet*", "scenes_v0_montage.jpg", "trial", "space")
-FRONT_ONLY = ("media", "sim", "analysis", "teacher", "tests", "configs", "sizes", "cloud", "demo", "replay_*", "mesh_table*", "*.jsonl", "*.csv", "*evidence*", "*estimates*")          # the front needs the parser and the size ranges only
+FRONT_ONLY = ("media", "library", "sim", "analysis", "teacher", "tests", "configs", "sizes", "cloud", "demo", "replay_*", "mesh_table*", "*.jsonl", "*.csv", "*evidence*", "*estimates*")          # the front needs the parser and the size ranges only
 
 app = modal.App("web-job")
 image = (modal.Image.from_registry(HALO_IMAGE).entrypoint([]).apt_install("fonts-dejavu-core", "ffmpeg", "libegl1", "libgl1", "libosmesa6", "libglfw3")
          .run_commands("pip install 'mujoco==3.17.0' 'fastapi[standard]>=0.115'")
-         .env({"HF_HOME": f"{MOUNT}/hf", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PYTHONPATH": "/checkout", "MUJOCO_GL": os.environ.get("DEMO_GL", "egl"), **SETTINGS}))
+         .env({"HF_HOME": f"{MOUNT}/hf", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "PYTHONPATH": "/checkout", "MUJOCO_GL": os.environ.get("DEMO_GL", "egl"), "SCENESPEC_SHAPE_DIR": SHAPE_CACHE, **SETTINGS}))
 front_image = modal.Image.debian_slim(python_version="3.12").pip_install("fastapi[standard]>=0.115").env({"PYTHONPATH": "/checkout", **SETTINGS})
 if modal.is_local():
     staged = Path(tempfile.mkdtemp(prefix="web_job_")) / "scenespec"
@@ -90,7 +91,12 @@ class Web:
     def run(self, sentence: str) -> dict:
         import torch      # noqa: PLC0415
 
-        return dict(self.pipeline.run(sentence), model_load_seconds=self.load_seconds, gpu=GPU, adapter=ADAPTER_LABEL, adapter_sha256=self.adapter_sha256, gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1))
+        Path(SHAPE_CACHE).mkdir(parents=True, exist_ok=True)
+        before = sum(1 for _ in Path(SHAPE_CACHE).rglob("*.npz"))
+        answer = self.pipeline.run(sentence)
+        if sum(1 for _ in Path(SHAPE_CACHE).rglob("*.npz")) != before:          # a shape was fetched: keep it on the volume for the next container
+            volume.commit()
+        return dict(answer, model_load_seconds=self.load_seconds, gpu=GPU, adapter=ADAPTER_LABEL, adapter_sha256=self.adapter_sha256, gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1))
 
 
 @app.function(image=front_image, cpu=0.25, memory=512, secrets=[modal.Secret.from_name("web-token")], max_containers=2, scaledown_window=60, timeout=700)

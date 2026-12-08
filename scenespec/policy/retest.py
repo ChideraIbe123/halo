@@ -137,10 +137,11 @@ def step_correct(args):
         if mean >= TARGET_PERCENT or time.time() - start > TIME_BOX_S:
             break
         chosen = [scenes[ids[(j % len(ids))]] for j in range((k - 1) * ROUND_SCENES, k * ROUND_SCENES)]
+        stems = {name: Path(weights[name]).stem for name in names}          # the rows name each policy by its weights file
         visited = run(chosen, list(weights.values()), args.menagerie, teacher=True)
-        training_success = {name: percent(visited, name) for name in names}
+        training_success = {name: percent(visited, stems[name]) for name in names}
         for name in names:
-            pairs = [r["pairs"][name] for r in visited if name in r.get("pairs", {})]
+            pairs = [r["pairs"][stems[name]] for r in visited if stems[name] in r.get("pairs", {})]
             extra[name].append((np.concatenate([p[0] for p in pairs]), np.concatenate([p[1] for p in pairs])))
             states, actions = np.concatenate([base[0]] + [e[0] for e in extra[name]]), np.concatenate([base[1]] + [e[1] for e in extra[name]])
             new, _ = train(states, actions, int(name[-1]), "cpu")

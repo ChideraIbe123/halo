@@ -2254,3 +2254,33 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   all, about 4.09 of them duplicate calls) and the two runs kept different copies (565 and 578 passed). Rule used:
   the first answer asked for each task counts. With it grok passes 567 (seen 346, unseen 221); 12.68 dollars for
   the counted answers. sol was not affected (1,000 rows, one per task, 677).
+- 2026-12-07, outcome. **Policy retest (descriptive, no rule).** Layout sampler applied to the scale-run scenes;
+  policies on resampled layouts, first neutral test (mean of two seeds): 50 scenes 2.2, 200 scenes 30.0, 1,000
+  scenes 51.2, all 4,517 scenes 59.4 (before the layout fix 6.8 and 4.6); scripted ceiling 86.4. Equal layouts for
+  the three writers (one policy each): base Gemma plain 52.0, base few-shot 54.4, our model 55.8. The all scenes
+  policy was under 70, so correction rounds ran: 5 rounds (the round limit), first neutral test mean by round 59.4,
+  57.9, 60.0, 63.2, 60.5, 63.6. (The round-2 crash of the first attempt was a naming bug in the correction step,
+  fixed; the rounds then reran from round 0 and reproduced round 1 exactly.) **Second neutral test, scored once at
+  the end, the number to quote:** all scenes policy after the corrections 62.0 and 57.8 (mean 59.9); equal-layout
+  policies: base Gemma plain 53.4, base few-shot 56.4, our model 54.4; scripted controller 87.6
+  (`scenespec/results/policy_retest_v0.json`). Reading: with layouts equalised, the scene writer makes little
+  difference to the policy (53 to 56 percent), and our model's scenes give no advantage.
+- 2026-12-07, outcome. **Shape library.** nvidia/USDCraft-10K (public, Apache 2.0, arXiv:2610.11322): 10,000 objects
+  in the manifest; 5,280 handheld or tabletop converted on Modal, 0 failed, 1,188 reduced, 528 categories; private
+  repo `Chidera123/shapes-private`, 5,285 files, 623 MB, with the licence and a notice; index
+  `scenespec/library/index_v0.json` (3.9 MB). The first full conversion hit the Hub's request limit and stopped
+  with the agent; it resumed from its per-object records. Lookup fixed on review of the contact sheet (Claude's
+  choices): no match on the description alone (it gave a chainsaw for "battery", a peeler for "carrot", an eraser
+  for "marker", a desk phone for "microphone"); title matches only for titles of five words or fewer; "tin" no
+  longer read as "can"; categories rejected for one head word: knife block, concrete masonry block (block), towel
+  bar, crowbar (bar), tape measure (tape), watering can (can), trophy cup (cup), binoculars (glass, glasses),
+  kitchen timer (magnet), welding torch (torch). Name coverage after the fixes (library shape / library or the
+  earlier mesh table): dev names 21 / 38 of 48; training names 49 / 54 of 146; scale-run names 179 / 191 of 2,229.
+  Contact sheet: `scenespec/media/library_v0/contact_sheet.jpg` (24 scenes, old beside new). Left as is: an egg
+  drawn as a blue egg variant (an odd colour among the egg variants, not a wrong object).
+- 2026-12-07, outcome. Private demo: gallery (32 scenes) and the six stored examples re-rendered on Modal CPU with
+  library shapes; live requests fetch shapes from the private repo and cache them on the volume
+  (`/mnt/halo/shape_cache`); the page names the source. One live request checked ("put the hammer in the box"):
+  library shape (claw hammer), adapter hash 7c2400fb806e, every check passes. A first request from a cold start took
+  over 150 s and got Modal's redirect; resending the same sentence returned the stored answer. builds_on gains the
+  NVIDIA set, pictures only.

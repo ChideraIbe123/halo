@@ -53,7 +53,7 @@ def shape_for(name, box_size):
     object library first, then the meshes already in the repo."""
     if LIBRARY is not None:
         found = LIBRARY(name, box_size)
-        if found:
+        if found and "vertices" in found:
             return found["vertices"], found["faces"], found.get("uv"), found.get("texture"), found.get("rgb"), found.get("source", "library")
     found = meshes.fitted(name, box_size)
     if found:
@@ -64,6 +64,17 @@ def shape_for(name, box_size):
 
 def attach(scene, body, box, name, key):
     """Draw a real shape on a body in place of its box (looks only). Returns the shape's source or None."""
+    if LIBRARY is not None:          # a library shape comes as one part per colour group
+        found = LIBRARY(name, 2 * np.asarray(box.size, float))
+        if found and found.get("parts"):
+            for k, (vertices, faces, rgb) in enumerate(found["parts"]):
+                asset = scene.add_mesh(name=f"{key}_shape{k}")
+                asset.uservert, asset.userface = np.asarray(vertices, np.float32).ravel().tolist(), np.asarray(faces, np.int32).ravel().tolist()
+                asset.inertia = mujoco.mjtMeshInertia.mjMESH_INERTIA_SHELL
+                geom = scene.body(body).add_geom(name=f"{key}_shape{k}_geom", type=mujoco.mjtGeom.mjGEOM_MESH, meshname=f"{key}_shape{k}", pos=list(box.pos), quat=list(box.quat), rgba=[*rgb, 1.0])
+                geom.mass, geom.contype, geom.conaffinity = 0.0, 0, 0
+            box.rgba = [*list(box.rgba)[:3], 0.0]
+            return found.get("source", "library")
     found = shape_for(name, 2 * np.asarray(box.size, float))
     if found is None:
         return None

@@ -130,13 +130,25 @@ class Scene:
 
     def __init__(self, spec, task, menagerie, tag="", tag_rgb=(40, 40, 40), mesh=None):
         """`mesh` is off by default. "looks": a real shape is drawn where the table has one (scenespec/analysis/meshes.py)
-        and the box stays the collision shape; "physical": the shape's convex hull collides, for demo clips only. A mesh
+        and the box stays the collision shape; "library": the same, with a shape from the shape library tried first; "physical": the shape's convex hull collides, for demo clips only. A mesh
         keeps its texture unless the sentence names a colour it does not show; then it is tinted with the named colour."""
         self.spec, self.task = spec, task
         named, word = colour_of(task["contract"]["object"], None)
-        self.model, self.has_mesh = meshes.build(spec, task, menagerie, mesh, named if word else None) if mesh else (build_scene(spec, menagerie), False)
+        library = None
+        if mesh == "library":          # a shape from the library (scenespec/library/shapes.py), else the mesh table, else the box; looks only
+            from scenespec.library import shapes      # noqa: PLC0415 - only this mode needs the library
+
+            self.model, self.shape_source, library = shapes.build(spec, task, menagerie, named if word else None)
+            self.has_mesh = self.shape_source != "box"
+        else:
+            self.model, self.has_mesh = meshes.build(spec, task, menagerie, mesh, named if word else None) if mesh else (build_scene(spec, menagerie), False)
+            self.shape_source = "mesh table" if self.has_mesh else "box"
         obj, target = dress(self.model, task)
-        if self.has_mesh and self.model.geom_matid[self.model.geom(meshes.MESH_GEOM).id] >= 0:          # a textured mesh keeps its own colours; an untextured one takes the named colour
+        if library:          # the library shape keeps its own colours
+            for name, rgb in library["geoms"]:
+                self.model.geom_rgba[self.model.geom(name).id, :3] = rgb
+            obj, self.library_row = library["geoms"][0][1], library["row"]
+        elif self.has_mesh and self.model.geom_matid[self.model.geom(meshes.MESH_GEOM).id] >= 0:          # a textured mesh keeps its own colours; an untextured one takes the named colour
             self.model.geom_rgba[self.model.geom(meshes.MESH_GEOM).id, :3] = 1.0
             obj = meshes.mesh_colour(task["object_name"])          # the legend shows what the mesh shows
         self.shape, self.geom = "box" if self.has_mesh else shape_of(task["object_name"]), self.model.geom("obj_geom").id          # a scene without a mesh keeps the rounder drawn shape

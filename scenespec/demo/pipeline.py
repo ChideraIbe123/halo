@@ -95,8 +95,9 @@ def find_font():
 
 
 def render(spec_text, task, menagerie, clip=True):
-    """{"picture": JPEG as base64, "clip": H.264 MP4 as base64 or None, "mesh": bool}: cosmetic, with a real shape where
-    the mesh table has one (looks only: the physics uses the box)."""
+    """{"picture": JPEG as base64, "clip": H.264 MP4 as base64 or None, "mesh": bool, "shape_source", "shape"}: cosmetic,
+    with a real shape where one exists: the shape library first (scenespec/library/shapes.py), then the mesh table,
+    then the box (looks only: the physics uses the box)."""
     from PIL import Image      # noqa: PLC0415
 
     from scenespec.analysis import look      # noqa: PLC0415 - needs mujoco and a GL backend
@@ -104,10 +105,11 @@ def render(spec_text, task, menagerie, clip=True):
 
     if not Path(look.FONT).exists():
         look.FONT = find_font()
-    scene = look.Scene(parse_spec(spec_text), task, Path(menagerie), mesh="looks")
+    scene = look.Scene(parse_spec(spec_text), task, Path(menagerie), mesh="library")
     buffer = io.BytesIO()
     Image.fromarray(scene.still()).save(buffer, "JPEG", quality=88)
-    out = dict(picture=base64.b64encode(buffer.getvalue()).decode(), clip=None, mesh=scene.has_mesh)
+    row = getattr(scene, "library_row", None)
+    out = dict(picture=base64.b64encode(buffer.getvalue()).decode(), clip=None, mesh=scene.has_mesh, shape_source=scene.shape_source, shape=f'{row["category"]}: {row["title"]}' if row else None)
     if clip:
         _, frames = scene.attempt()
         frames = frames[:: max(1, round(len(frames) / (CLIP_FPS * CLIP_SECONDS)))]

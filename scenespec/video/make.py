@@ -292,10 +292,10 @@ def clip_s6(sink, shots, scale):
     draw = ImageDraw.Draw(card)
     big, mid, small = stage.font(round(92 * scale), bold=True), stage.font(round(44 * scale)), stage.font(round(40 * scale))
     for k, (label, value, other) in enumerate(shots["clips"]["shot6"]["lines"]):
-        y = round((150 + 200 * k) * scale)
+        y = round((110 + 220 * k) * scale)
         draw.text((round(180 * scale), y + round(30 * scale)), label, font=mid, fill=(189, 193, 198))
         draw.text((round(760 * scale), y), value, font=big, fill=(255, 255, 255))
-        draw.text((round(760 * scale) + draw.textlength(value, font=big) + round(50 * scale), y + round(36 * scale)), other, font=small, fill=(154, 160, 166))
+        draw.text((round(760 * scale), y + round(110 * scale)), other, font=small, fill=(154, 160, 166))          # under the number, so a long note stays inside the frame
     frame = np.asarray(card)
     for _ in range(round(6.0 * FPS)):
         sink.add(frame)
@@ -321,7 +321,8 @@ def clip(args):
     wide = args.clip.startswith(("s2", "s5"))
     width, height = (2 * (round(W * scale) // 2), round(H * scale)) if wide else (round(W * scale), round(H * scale))
     sink = Sink(out / f"{args.clip}.mp4", width, height)
-    has_library = (lambda c: stage.LIBRARY is not None and stage.LIBRARY(c["task"]["object_name"], [0.1, 0.05, 0.05]) is not None) if stage.LIBRARY else (lambda c: c["repo_shape"])
+    from scenespec.spec import parse_spec      # noqa: PLC0415
+    has_library = (lambda c: stage.LIBRARY(c["task"]["object_name"], sorted(parse_spec(c["spec"]).object.size_m, reverse=True)) is not None) if stage.LIBRARY else (lambda c: c["repo_shape"])          # the scene's own box
     if args.clip in ("s1a", "s1b", "s1c"):
         rows = clip_s1(sink, shots, "abc".index(args.clip[2]), scale, args.seconds or None, has_library)
     elif args.clip in ("s2a", "s2b"):

@@ -76,7 +76,7 @@
       <div class="stat"><b>5,383 of 5,482</b><span>where the scripted arm also does the task</span></div>
       <div class="stat"><b>$0.0024</b><span>per verified scene</span></div>
     </div>
-    <p class="cap">Verified: strict JSON and bounds, the geometry checks that need no size reference, and the scene compiles and settles in MuJoCo. A real shape is drawn where one exists; the physics and every check use the box.</p>
+    <p class="cap">Verified: strict JSON and bounds, the geometry checks that need no size reference, and the scene compiles and settles in MuJoCo. A real shape is drawn where one exists; the physics and every check use the box. Shapes: converted from NVIDIA USDCraft-10K (Apache 2.0, arXiv:2610.11322), used for pictures only; where it has none, YCB, Google Scanned Objects or Objaverse.</p>
     <div class="grid" id="gallery"></div>
   </div>
 
@@ -145,7 +145,7 @@ function show(d, seconds) {
     a.textContent = WORDS[key]; b.textContent = v === true ? "pass" : v === false ? "fail" : "no verdict"; b.className = v === true ? "ok" : v === false ? "bad" : "na";
     tr.append(a, b); $("checks").appendChild(tr);
   }
-  $("meta").textContent = "Object: " + d.object + " (name: " + d.object_name + (d.name_in_training_list ? ", in the training list" : ", not in the training list: " + d.vote_step) + "). Target: " + d.target + ", relation: " + d.relation + "." + (d.failed.length ? " Failed checks: " + d.failed.join(", ") + "." : "") + (d.mesh ? " A real shape is drawn; the physics uses the box." : "");
+  $("meta").textContent = "Object: " + d.object + " (name: " + d.object_name + (d.name_in_training_list ? ", in the training list" : ", not in the training list: " + d.vote_step) + "). Target: " + d.target + ", relation: " + d.relation + "." + (d.failed.length ? " Failed checks: " + d.failed.join(", ") + "." : "") + (d.mesh ? " A real shape is drawn" + (d.shape ? " (" + d.shape + ", NVIDIA USDCraft-10K)" : "") + "; the physics uses the box." : "");
   $("download").style.display = d.mjcf ? "inline" : "none";
   if (d.mjcf) $("download").href = URL.createObjectURL(new Blob([d.mjcf], { type: "application/xml" }));
   $("spec").textContent = d.spec;

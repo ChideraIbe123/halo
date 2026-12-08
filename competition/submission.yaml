@@ -174,6 +174,7 @@ builds_on:
   - "tatsu-lab/alpaca, openai/gsm8k (train split) and glaiveai/glaive-function-calling-v2 (public prompts for the replay rows of the training set). Official model depends on it."
   - "MMLU, GSM8K (test split), google/IFEval with the lm-evaluation-harness checkers, glaive-function-calling-v2 (general-ability checks). Experiments only."
   - "Google Scanned Objects and Objaverse 1.0, LVIS-labelled part (CC BY 4.0 meshes, pictures only; authors in scenespec/data/mesh_table_v1.json). Experiments only."
+  - "nvidia/USDCraft-10K, arXiv:2610.11322 (Apache 2.0; 5,280 handheld and tabletop object shapes converted for pictures and the demo only; the box does the physics and every check). Pictures only."
 # template field:   builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results

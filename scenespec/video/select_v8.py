@@ -38,6 +38,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--menagerie", default=os.environ.get("SCENESPEC_MENAGERIE"))
+    ap.add_argument("--lying", action="store_true", help="video v11: the entry's object lies in its natural pose (height its smallest extent) and the entry's opening is wider than base's")
     args = ap.parse_args()
     men = Path(args.menagerie)
     tasks = read(DATA / "dev_v0_plus_dev2_v0.jsonl")
@@ -68,6 +69,8 @@ def main():
             ranked.append(row(t))
         except SpecError:
             continue
+    if args.lying:
+        ranked = [r for r in ranked if min(json.loads(r["spec"])["object"]["size_m"]) == json.loads(r["spec"])["object"]["size_m"][2] and r["entry_opening_m"] > r["base_opening_m"]]
     ranked.sort(key=lambda r: -r["ratio"])
     worst, names, tried = [], set(), []
     for r in ranked:
@@ -96,10 +99,12 @@ def main():
                  worst_fit="Among dev tasks where base Gemma's first failed check is object_fits_target and the entry passes, ranked by the ratio of the object's footprint to the target's opening "
                            "(as the checker measures them: footprint at the object's yaw, its diagonal in a round container, against twice half_m; on a surface the narrow side against twice half_m); "
                            "the top 4 whose base scene builds and where the scripted arm fails at least one check, in the run recorded for the video; no object name twice; names stage 4 gives no verdict on (pen, pencil, straw, chopstick: the simulated gripper cannot hold them) skipped.",
+                 lying=("Only tasks where the entry's object lies in its natural pose (its height is its smallest extent, not stood on end) and the entry's target opening is wider than base's; "
+                        f"{len(ranked)} of the {len(fit_first)} qualify.") if args.lying else "",
                  already_in_goal="The first dev task where base Gemma's first failed check is not_in_goal_at_start and the entry passes.",
                  hook=f"{HOOK} (fork into the red bowl), named by the participant; " + ("it is among the 4 worst fits." if any(r["id"] == HOOK for r in worst) else "not among the 4 worst fits, labelled 'picked as the opening example'."),
                  broken=v7["rules"]["broken"], ours=v7["rules"]["ours"], real_next_to_sim=v7["rules"]["real_next_to_sim"])
-    out = dict(rules=rules, hook=hook, hook_in_worst=any(r["id"] == HOOK for r in worst[:4]), worst_fit=worst[:4], worst_fit_candidates=worst, fit_failures=len(fit_first), fit_first_failures_total=v7["failure_bar"]["stage2:object_fits_target"],
+    out = dict(rules=rules, hook=hook, hook_in_worst=any(r["id"] == HOOK for r in worst[:4]), worst_fit=worst[:4], worst_fit_candidates=worst, fit_failures=len(fit_first), fit_pool=len(ranked), fit_first_failures_total=v7["failure_bar"]["stage2:object_fits_target"],
                worst_fit_tried=tried, already_in_goal=goal_row, broken=v7["broken"], ours=v7["ours"], failure_bar=v7["failure_bar"], failures=v7["failures"], dev_tasks=v7["dev_tasks"],
                real_next_to_sim=v7["real_next_to_sim"])
     Path(args.out).write_text(json.dumps(out, indent=1) + "\n")

@@ -1,0 +1,146 @@
+{
+ "note": "Video v11, THE DELIVERY VIDEO: v10 with shapes that make sense (resting pose only, same kind only, one variant per object on both sides, else the plain box) and new fit examples.",
+ "delivery": true,
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v11.mp4",
+  "seconds": 121.4,
+  "bytes": 38329393
+ },
+ "short": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v11_short.mp4",
+  "seconds": 25.0
+ },
+ "loop": "scenespec/media/video_v11/entry_video_v11_loop.mp4",
+ "gifs": [
+  "entry_video_v11_h1.gif (1.7 MB)",
+  "entry_video_v11_loop.gif (3.5 MB)",
+  "entry_video_v11_f6.gif (3.3 MB)"
+ ],
+ "frame_sheet": "scenespec/media/video_v11/entry_video_v11_frames.jpg",
+ "shot_list": "scenespec/media/video_v11/entry_video_v11_shot_list.json",
+ "worst_fit": [
+  {
+   "task_id": "dev_v0_0010",
+   "sentence": "put the fork in the bowl",
+   "object": "fork",
+   "target": "bowl",
+   "base_footprint_m": 0.202,
+   "base_opening_m": 0.12,
+   "entry_footprint_m": 0.182,
+   "entry_opening_m": 0.24,
+   "ratio": 1.69,
+   "base_arm_failed_in_video": [
+    "goal_reached"
+   ],
+   "shapes": {
+    "fork": "library: Fork"
+   }
+  },
+  {
+   "task_id": "dev_v0_0120",
+   "sentence": "put the brush in the brown bowl",
+   "object": "brush",
+   "target": "bowl",
+   "base_footprint_m": 0.155,
+   "base_opening_m": 0.12,
+   "entry_footprint_m": 0.165,
+   "entry_opening_m": 0.22,
+   "ratio": 1.29,
+   "base_arm_failed_in_video": [
+    "goal_reached"
+   ],
+   "shapes": {}
+  },
+  {
+   "task_id": "dev2_v0_toothpaste_03",
+   "sentence": "pick up the toothpaste from the counter and put it in the container",
+   "object": "toothpaste",
+   "target": "container",
+   "base_footprint_m": 0.18,
+   "base_opening_m": 0.14,
+   "entry_footprint_m": 0.18,
+   "entry_opening_m": 0.22,
+   "ratio": 1.29,
+   "base_arm_failed_in_video": [
+    "goal_reached"
+   ],
+   "shapes": {}
+  },
+  {
+   "task_id": "dev_v0_0048",
+   "sentence": "put the carrot in the red bowl",
+   "object": "carrot",
+   "target": "bowl",
+   "base_footprint_m": 0.153,
+   "base_opening_m": 0.12,
+   "entry_footprint_m": 0.153,
+   "entry_opening_m": 0.22,
+   "ratio": 1.27,
+   "base_arm_failed_in_video": [
+    "goal_reached"
+   ],
+   "shapes": {}
+  }
+ ],
+ "fit_rule": "Among dev tasks where base Gemma's first failed check is object_fits_target and the entry passes, ranked by the ratio of the object's footprint to the target's opening (as the checker measures them: footprint at the object's yaw, its diagonal in a round container, against twice half_m; on a surface the narrow side against twice half_m); the top 4 whose base scene builds and where the scripted arm fails at least one check, in the run recorded for the video; no object name twice; names stage 4 gives no verdict on (pen, pencil, straw, chopstick: the simulated gripper cannot hold them) skipped. Only tasks where the entry's object lies in its natural pose (its height is its smallest extent, not stood on end) and the entry's target opening is wider than base's; 32 of the 72 qualify.",
+ "plain_boxes": [
+  {
+   "clip": "pr4",
+   "task_id": "dev_v0_0120",
+   "part": "worst fit"
+  },
+  {
+   "clip": "pr4",
+   "task_id": "dev2_v0_toothpaste_03",
+   "part": "worst fit"
+  },
+  {
+   "clip": "pr4",
+   "task_id": "dev_v0_0048",
+   "part": "worst fit"
+  },
+  {
+   "clip": "pr4",
+   "task_id": "dev_v0_0000",
+   "part": "already in goal"
+  },
+  {
+   "clip": "f6",
+   "task_id": "dev_v0_0120",
+   "part": ""
+  },
+  {
+   "clip": "f6",
+   "task_id": "dev2_v0_toothpaste_03",
+   "part": ""
+  },
+  {
+   "clip": "f6",
+   "task_id": "dev_v0_0048",
+   "part": ""
+  },
+  {
+   "clip": "f6",
+   "task_id": "dev_v0_0000",
+   "part": ""
+  },
+  {
+   "clip": "of8",
+   "task_id": "dev_v0_0022",
+   "part": ""
+  },
+  {
+   "clip": "of8",
+   "task_id": "dev_v0_0059",
+   "part": ""
+  }
+ ],
+ "plain_box_elsewhere": [
+  "the 2 still-fails scenes (salt cellar, glass: no same-kind match)",
+  "most of the 6,000 grid (standing pens, pencils, a spatula, a brush and others)",
+  "wall tiles whose shape would be turned or a loose match (63 turned and 20 loose under the old rules)"
+ ],
+ "reel_change": "the toothbrush scene (an electric toothbrush shape standing on its end) replaced by the egg scene; the reel takes only objects lying down with a library shape",
+ "colour_notes": "library colours kept: the orange block is drawn dark green and the egg teal (the variants' own colours)",
+ "kept": "v10 and earlier"
+}

@@ -531,3 +531,6 @@ Billing summary: 208.78 dollars of ephemeral apps; 35.02 dollars in the blocks o
 - 2026-12-07, night, part 8. Video v10 render (app render-job): 6 scene clips on T4 and 5 CPU clips, assembly; then a
   re-render of 7 clips after layout fixes, and a second assembly. Estimate 0.20 to 0.30 dollars per pass. Ephemeral
   212.03 -> 212.42. Balance above the 17 floor.
+- 2026-12-08. Video v11 render (app render-job): 1,534 wall tiles on CPU (39 chunks), 7 scene clips on T4, the proof
+  clip and assembly; then a re-render of the colour reel and a second assembly. Estimate about 0.30 dollars. Ephemeral
+  212.34 -> 212.81. Balance above the 17 floor.

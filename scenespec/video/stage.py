@@ -3,6 +3,7 @@ only what the renderer reads is added (a table material, a floor, a sky, lights,
 with the box kept as the collision shape). Needs mujoco and a GL backend.
 """
 import math
+import os
 import tempfile
 from pathlib import Path
 
@@ -55,6 +56,8 @@ def shape_for(name, box_size):
         found = LIBRARY(name, box_size)
         if found and "vertices" in found:
             return found["vertices"], found["faces"], found.get("uv"), found.get("texture"), found.get("rgb"), found.get("source", "library")
+    if os.environ.get("VIDEO_NATURAL"):          # library shapes in their resting pose only; otherwise the plain box
+        return None
     found = meshes.fitted(name, box_size)
     if found:
         vertices, faces, uv, image = found

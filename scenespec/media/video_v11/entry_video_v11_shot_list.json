@@ -1,0 +1,993 @@
+[
+ {
+  "clip": "header",
+  "delivery_video": true,
+  "seconds": 121.4,
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v11.mp4",
+  "note": "v11 is the delivery video. No voiceover and no music: the explanation is on screen. Library shapes only in their resting pose and of the same kind of object, one variant per object on both sides; otherwise the plain box.",
+  "changes_from_v10": "library shapes only in their resting pose and only of the same kind of object; one variant per object on both sides of every before/after shot and the walls, chosen from the entry's box, else the plain box on both sides; the old mesh table fallback off; new worst fits (entry's object lying, entry's opening wider); all wall tiles and the 6,000 grid redrawn under these rules; colour reel limited to lying objects with a library shape"
+ },
+ {
+  "clip": "h1",
+  "start_s": 0.0,
+  "shot": 1,
+  "task_id": "dev_v0_0005",
+  "sentence": "put the fork inside the red bowl",
+  "model": "Gemma 4 26B",
+  "failed_check": "object_fits_target",
+  "shown_as": "fails: object doesn't fit the target",
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": false,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "shapes": {
+   "fork": "library: Fork"
+  },
+  "arm_failed": [
+   "goal_reached"
+  ],
+  "speed": "2.9x speed",
+  "source": "scenespec/results/hf/o_base.json",
+  "how_picked": "picked as the opening example",
+  "line": "fork: 0.20 m across  |  bowl opening: 0.16 m",
+  "rule": "dev_v0_0005 (fork into the red bowl), named by the participant; not among the 4 worst fits, labelled 'picked as the opening example'.",
+  "end_s": 5.0
+ },
+ {
+  "clip": "ex2",
+  "start_s": 5.0,
+  "shot": 2,
+  "part": "explainer",
+  "model": "",
+  "text": [
+   "1  A task sentence: \u201cput the fork inside the red bowl\u201d",
+   "2  Gemma writes the scene: object size, container size, positions",
+   "3  A physics simulator builds it: MuJoCo",
+   "4  A scripted arm tries the task: the model never moves the arm"
+  ],
+  "reused": "video_v10/ex2.mp4 (unchanged)",
+  "end_s": 15.0
+ },
+ {
+  "clip": "k_one",
+  "start_s": 15.0,
+  "shot": "k_one",
+  "model": "",
+  "text": [
+   "One example, start to finish",
+   "after fine-tuning, at real speed"
+  ],
+  "reused": "video_v10/k_one.mp4 (unchanged)",
+  "end_s": 17.0
+ },
+ {
+  "clip": "o6",
+  "start_s": 17.0,
+  "shot": 6,
+  "task_id": "dev_v0_0004",
+  "sentence": "put the fork on the mat on the table",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "speed": "real speed",
+  "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "reused": "video_v7/o6.mp4 (unchanged)",
+  "end_s": 33.4
+ },
+ {
+  "clip": "k_before",
+  "start_s": 33.4,
+  "shot": "k_before",
+  "model": "",
+  "text": [
+   "Before fine-tuning",
+   "Gemma 4 26B fails 182 of 257 dev tasks. The worst kind:",
+   "the object does not fit the container it wrote."
+  ],
+  "reused": "video_v10/k_before.mp4 (unchanged)",
+  "end_s": 36.4
+ },
+ {
+  "clip": "pr4",
+  "start_s": 36.4,
+  "shot": 4,
+  "part": "worst fit",
+  "ratio": 1.69,
+  "task_id": "dev_v0_0010",
+  "sentence": "put the fork in the bowl",
+  "model": "Gemma 4 26B",
+  "failed_check": "object_fits_target",
+  "shown_as": "fails: object doesn't fit the target",
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": false,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "shapes": {
+   "fork": "library: Fork"
+  },
+  "arm_failed": [
+   "goal_reached"
+  ],
+  "speed": "3.6x speed",
+  "source": "scenespec/results/hf/o_base.json",
+  "how_picked": "4 worst fits among 32 the entry fixes with the object lying and a wider opening (90 fit failures in all)",
+  "line": "fork: 0.20 m across  |  bowl opening: 0.12 m",
+  "rule": "Among dev tasks where base Gemma's first failed check is object_fits_target and the entry passes, ranked by the ratio of the object's footprint to the target's opening (as the checker measures them: footprint at the object's yaw, its diagonal in a round container, against twice half_m; on a surface the narrow side against twice half_m); the top 4 whose base scene builds and where the scripted arm fails at least one check, in the run recorded for the video; no object name twice; names stage 4 gives no verdict on (pen, pencil, straw, chopstick: the simulated gripper cannot hold them) skipped.",
+  "candidates_tried": [
+   {
+    "id": "dev_v0_0010",
+    "recorded_arm_failed": [
+     "goal_reached"
+    ]
+   },
+   {
+    "id": "dev_v0_0120",
+    "recorded_arm_failed": [
+     "goal_reached"
+    ]
+   },
+   {
+    "id": "dev2_v0_toothpaste_03",
+    "recorded_arm_failed": [
+     "goal_reached"
+    ]
+   },
+   {
+    "id": "dev_v0_0048",
+    "recorded_arm_failed": [
+     "goal_reached"
+    ]
+   }
+  ],
+  "end_s": 40.4
+ },
+ {
+  "clip": "pr4",
+  "start_s": 40.4,
+  "shot": 4,
+  "part": "worst fit",
+  "ratio": 1.29,
+  "task_id": "dev_v0_0120",
+  "sentence": "put the brush in the brown bowl",
+  "model": "Gemma 4 26B",
+  "failed_check": "object_fits_target",
+  "shown_as": "fails: object doesn't fit the target",
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": false,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "shapes": {},
+  "arm_failed": [
+   "goal_reached"
+  ],
+  "speed": "3.6x speed",
+  "source": "scenespec/results/hf/o_base.json",
+  "how_picked": "4 worst fits among 32 the entry fixes with the object lying and a wider opening (90 fit failures in all)",
+  "line": "brush: 0.15 m across  |  bowl opening: 0.12 m",
+  "rule": "Among dev tasks where base Gemma's first failed check is object_fits_target and the entry passes, ranked by the ratio of the object's footprint to the target's opening (as the checker measures them: footprint at the object's yaw, its diagonal in a round container, against twice half_m; on a surface the narrow side against twice half_m); the top 4 whose base scene builds and where the scripted arm fails at least one check, in the run recorded for the video; no object name twice; names stage 4 gives no verdict on (pen, pencil, straw, chopstick: the simulated gripper cannot hold them) skipped.",
+  "end_s": 44.4
+ },
+ {
+  "clip": "pr4",
+  "start_s": 44.4,
+  "shot": 4,
+  "part": "worst fit",
+  "ratio": 1.29,
+  "task_id": "dev2_v0_toothpaste_03",
+  "sentence": "pick up the toothpaste from the counter and put it in the container",
+  "model": "Gemma 4 26B",
+  "failed_check": "object_fits_target",
+  "shown_as": "fails: object doesn't fit the target",
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": false,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "shapes": {},
+  "arm_failed": [
+   "goal_reached"
+  ],
+  "speed": "3.6x speed",
+  "source": "scenespec/results/hf/o_base.json",
+  "how_picked": "4 worst fits among 32 the entry fixes with the object lying and a wider opening (90 fit failures in all)",
+  "line": "toothpaste: 0.18 m across  |  container opening: 0.14 m",
+  "rule": "Among dev tasks where base Gemma's first failed check is object_fits_target and the entry passes, ranked by the ratio of the object's footprint to the target's opening (as the checker measures them: footprint at the object's yaw, its diagonal in a round container, against twice half_m; on a surface the narrow side against twice half_m); the top 4 whose base scene builds and where the scripted arm fails at least one check, in the run recorded for the video; no object name twice; names stage 4 gives no verdict on (pen, pencil, straw, chopstick: the simulated gripper cannot hold them) skipped.",
+  "end_s": 48.4
+ },
+ {
+  "clip": "pr4",
+  "start_s": 48.4,
+  "shot": 4,
+  "part": "worst fit",
+  "ratio": 1.27,
+  "task_id": "dev_v0_0048",
+  "sentence": "put the carrot in the red bowl",
+  "model": "Gemma 4 26B",
+  "failed_check": "object_fits_target",
+  "shown_as": "fails: object doesn't fit the target",
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": false,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "shapes": {},
+  "arm_failed": [
+   "goal_reached"
+  ],
+  "speed": "3.6x speed",
+  "source": "scenespec/results/hf/o_base.json",
+  "how_picked": "4 worst fits among 32 the entry fixes with the object lying and a wider opening (90 fit failures in all)",
+  "line": "carrot: 0.15 m across  |  bowl opening: 0.12 m",
+  "rule": "Among dev tasks where base Gemma's first failed check is object_fits_target and the entry passes, ranked by the ratio of the object's footprint to the target's opening (as the checker measures them: footprint at the object's yaw, its diagonal in a round container, against twice half_m; on a surface the narrow side against twice half_m); the top 4 whose base scene builds and where the scripted arm fails at least one check, in the run recorded for the video; no object name twice; names stage 4 gives no verdict on (pen, pencil, straw, chopstick: the simulated gripper cannot hold them) skipped.",
+  "end_s": 52.4
+ },
+ {
+  "clip": "pr4",
+  "start_s": 52.4,
+  "shot": 4,
+  "part": "already in goal",
+  "task_id": "dev_v0_0000",
+  "sentence": "pick up the white plush toy and put it in the pot",
+  "model": "Gemma 4 26B",
+  "failed_check": "not_in_goal_at_start",
+  "shown_as": "fails: object already in the goal",
+  "badges": {
+   "valid output": true,
+   "sizes in range": false,
+   "scene settles": false,
+   "arm places it": false
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": false,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "shapes": {},
+  "arm_failed": [
+   "goal_reached"
+  ],
+  "speed": "3.6x speed",
+  "source": "scenespec/results/hf/o_base.json",
+  "how_picked": "first failure of this kind in task id order",
+  "line": "the toy starts 0.03 m inside the pot",
+  "rule": "The first dev task where base Gemma's first failed check is not_in_goal_at_start and the entry passes.",
+  "end_s": 56.4
+ },
+ {
+  "clip": "pr4",
+  "start_s": 56.4,
+  "shot": 4,
+  "part": "broken output",
+  "task_id": "dev_v0_0045",
+  "sentence": "put the lemon in the box",
+  "model": "Gemma 4 26B",
+  "failed_check": "unknown_value",
+  "shown_as": "fails: not a valid output: no scene is built",
+  "source": "scenespec/results/hf/o_base.json",
+  "how_picked": "the first dev task where base's answer builds no scene",
+  "end_s": 60.4
+ },
+ {
+  "clip": "bar4",
+  "start_s": 60.4,
+  "shot": 4,
+  "part": "failure bar",
+  "model": "Gemma 4 26B",
+  "numbers": {
+   "stage2:object_fits_target": 90,
+   "stage2:target_size_plausible": 35,
+   "stage2:not_in_goal_at_start": 21,
+   "stage2:object_size_plausible": 20,
+   "stage1:unknown_value": 12,
+   "stage2:kind_matches_relation": 4
+  },
+  "reused": "video_v8/bar4.mp4 (unchanged)",
+  "end_s": 66.4
+ },
+ {
+  "clip": "k_after",
+  "start_s": 66.4,
+  "shot": "k_after",
+  "model": "",
+  "text": [
+   "Same sentences, after fine-tuning",
+   "Left: before. Right: after."
+  ],
+  "reused": "video_v10/k_after.mp4 (unchanged)",
+  "end_s": 68.9
+ },
+ {
+  "clip": "f6",
+  "start_s": 68.9,
+  "shot": 6,
+  "task_id": "dev_v0_0010",
+  "sentence": "put the fork in the bowl",
+  "number_line": "fork across: before 0.20 m, after 0.18 m  |  bowl opening: before 0.12 m, after 0.24 m",
+  "shapes_before": {
+   "fork": "library: Fork"
+  },
+  "shapes_after": {
+   "fork": "library: Fork"
+  },
+  "model": "left: Gemma 4 26B, right: Gemma 4 26B + our LoRA (donor vote)",
+  "badges_before": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "badges_after": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm_after": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "source": "scenespec/results/hf/o_base.json; scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "speed": "3.6x speed",
+  "end_s": 72.9
+ },
+ {
+  "clip": "f6",
+  "start_s": 72.9,
+  "shot": 6,
+  "task_id": "dev_v0_0120",
+  "sentence": "put the brush in the brown bowl",
+  "number_line": "brush across: before 0.15 m, after 0.17 m  |  bowl opening: before 0.12 m, after 0.22 m",
+  "shapes_before": {},
+  "shapes_after": {},
+  "model": "left: Gemma 4 26B, right: Gemma 4 26B + our LoRA (donor vote)",
+  "badges_before": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "badges_after": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm_after": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "source": "scenespec/results/hf/o_base.json; scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "speed": "3.6x speed",
+  "end_s": 76.9
+ },
+ {
+  "clip": "f6",
+  "start_s": 76.9,
+  "shot": 6,
+  "task_id": "dev2_v0_toothpaste_03",
+  "sentence": "pick up the toothpaste from the counter and put it in the container",
+  "number_line": "toothpaste across: before 0.18 m, after 0.18 m  |  container opening: before 0.14 m, after 0.22 m",
+  "shapes_before": {},
+  "shapes_after": {},
+  "model": "left: Gemma 4 26B, right: Gemma 4 26B + our LoRA (donor vote)",
+  "badges_before": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "badges_after": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm_after": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "source": "scenespec/results/hf/o_base.json; scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "speed": "3.6x speed",
+  "end_s": 80.9
+ },
+ {
+  "clip": "f6",
+  "start_s": 80.9,
+  "shot": 6,
+  "task_id": "dev_v0_0048",
+  "sentence": "put the carrot in the red bowl",
+  "number_line": "carrot across: before 0.15 m, after 0.15 m  |  bowl opening: before 0.12 m, after 0.22 m",
+  "shapes_before": {},
+  "shapes_after": {},
+  "model": "left: Gemma 4 26B, right: Gemma 4 26B + our LoRA (donor vote)",
+  "badges_before": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": false
+  },
+  "badges_after": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm_after": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "source": "scenespec/results/hf/o_base.json; scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "speed": "3.6x speed",
+  "end_s": 84.9
+ },
+ {
+  "clip": "f6",
+  "start_s": 84.9,
+  "shot": 6,
+  "task_id": "dev_v0_0000",
+  "sentence": "pick up the white plush toy and put it in the pot",
+  "number_line": "toy: before starts 0.03 m inside the pot, after starts 0.16 m away from the pot",
+  "shapes_before": {},
+  "shapes_after": {},
+  "model": "left: Gemma 4 26B, right: Gemma 4 26B + our LoRA (donor vote)",
+  "badges_before": {
+   "valid output": true,
+   "sizes in range": false,
+   "scene settles": false,
+   "arm places it": false
+  },
+  "badges_after": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm_after": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "source": "scenespec/results/hf/o_base.json; scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "speed": "3.6x speed",
+  "end_s": 88.9
+ },
+ {
+  "clip": "pf7",
+  "start_s": 88.9,
+  "shot": 7,
+  "part": "wall",
+  "model": "left: Gemma 4 26B, right: Gemma 4 26B + our LoRA",
+  "wall": "dev, 257 tasks",
+  "tasks": 257,
+  "before_passed": 75,
+  "after_passed": 220,
+  "seconds": 4.0,
+  "rule": "every task",
+  "end_s": 92.9
+ },
+ {
+  "clip": "pf7",
+  "start_s": 92.9,
+  "shot": 7,
+  "part": "wall",
+  "model": "left: Gemma 4 26B, right: Gemma 4 26B + our LoRA",
+  "wall": "new object names (held-out set A), 210 items",
+  "tasks": 210,
+  "before_passed": 59,
+  "after_passed": 168,
+  "seconds": 2.5,
+  "rule": "every task",
+  "end_s": 95.4
+ },
+ {
+  "clip": "pf7",
+  "start_s": 95.4,
+  "shot": 7,
+  "part": "wall",
+  "model": "left: Gemma 4 26B, right: Gemma 4 26B + our LoRA",
+  "wall": "multi-object, 300 items (base Gemma with examples)",
+  "tasks": 300,
+  "before_passed": 14,
+  "after_passed": 155,
+  "seconds": 2.5,
+  "rule": "every task",
+  "end_s": 97.9
+ },
+ {
+  "clip": "pf7",
+  "start_s": 97.9,
+  "shot": 7,
+  "part": "1,000 fresh items",
+  "numbers": {
+   "before fine-tuning": 156,
+   "after fine-tuning": 690,
+   "gpt-6.2-sol few-shot": 677,
+   "grok-4.7 few-shot": 567
+  },
+  "end_s": 100.9
+ },
+ {
+  "clip": "of8",
+  "start_s": 100.9,
+  "shot": 8,
+  "task_id": "dev_v0_0022",
+  "sentence": "put the salt cellar in the red cup",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "failed_check": "object_size_plausible",
+  "badges": {
+   "valid output": true,
+   "sizes in range": false,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "speed": "4.8x speed",
+  "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "end_s": 103.9
+ },
+ {
+  "clip": "of8",
+  "start_s": 103.9,
+  "shot": 8,
+  "task_id": "dev_v0_0059",
+  "sentence": "pick up the glass, then put it in the lunchbox",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "failed_check": "target_size_plausible",
+  "badges": {
+   "valid output": true,
+   "sizes in range": false,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "speed": "4.8x speed",
+  "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "end_s": 106.9
+ },
+ {
+  "clip": "g9",
+  "start_s": 106.9,
+  "shot": 9,
+  "part": "colour reel",
+  "task_id": "dev_v0_0004",
+  "sentence": "put the fork on the mat on the table",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "shapes": {
+   "fork": "library: Fork"
+  },
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "end_s": 107.9
+ },
+ {
+  "clip": "g9",
+  "start_s": 107.9,
+  "shot": 9,
+  "part": "colour reel",
+  "task_id": "dev_v0_0016",
+  "sentence": "put the toy lemon in the bowl",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "shapes": {
+   "lemon": "library: Lemon"
+  },
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "end_s": 108.9
+ },
+ {
+  "clip": "g9",
+  "start_s": 108.9,
+  "shot": 9,
+  "part": "colour reel",
+  "task_id": "dev_v0_0017",
+  "sentence": "put the remote in the green storage box",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "shapes": {
+   "remote": "library: Garage Door Opener Remote"
+  },
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "end_s": 109.9
+ },
+ {
+  "clip": "g9",
+  "start_s": 109.9,
+  "shot": 9,
+  "part": "colour reel",
+  "task_id": "dev_v0_0082",
+  "sentence": "pick up the orange block from the table and put it in the tray",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "shapes": {
+   "block": "library: Toy Building Block"
+  },
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "end_s": 110.9
+ },
+ {
+  "clip": "g9",
+  "start_s": 110.9,
+  "shot": 9,
+  "part": "colour reel",
+  "task_id": "dev_v0_0088",
+  "sentence": "put the white spoon on the white plate",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "shapes": {
+   "spoon": "library: Spoon"
+  },
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "end_s": 111.9
+ },
+ {
+  "clip": "g9",
+  "start_s": 111.9,
+  "shot": 9,
+  "part": "colour reel",
+  "task_id": "dev_v0_0124",
+  "sentence": "pick up the egg from the table and place it in the red bowl",
+  "model": "Gemma 4 26B + our LoRA (donor vote)",
+  "shapes": {
+   "egg": "library: Egg"
+  },
+  "badges": {
+   "valid output": true,
+   "sizes in range": true,
+   "scene settles": true,
+   "arm places it": true
+  },
+  "arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "end_s": 112.9
+ },
+ {
+  "clip": "g9",
+  "start_s": 112.9,
+  "shot": 9,
+  "part": "multi-object",
+  "task_id": "multi_20261212_0017",
+  "sentence": "You can see a cherry tomato, a safety padlock and a ten rod on the table. Pick the ten rod from the counter, and insert it onto the pink book.",
+  "model": "Gemma 4 26B + our LoRA (multi-object format)",
+  "shapes": {
+   "cherry tomato": "library: Tomato",
+   "safety padlock": "library: Industrial Padlock"
+  },
+  "arm": {
+   "path_reachable": true,
+   "objects_lifted": true,
+   "objects_carried": true,
+   "goal_reached": true,
+   "objects_released": true,
+   "objects_at_rest": true,
+   "clutter_stays": true
+  },
+  "end_s": 115.4
+ },
+ {
+  "clip": "r9",
+  "start_s": 115.4,
+  "shot": 9,
+  "part": "real next to sim",
+  "task_id": "droid_02249",
+  "sentence": "Put the green block in the bowl",
+  "model": "left: a DROID frame; right: Gemma 4 26B + earlier adapter (v11), fast donors (scale run)",
+  "shapes": {
+   "block": "library: Toy Building Block"
+  },
+  "reused": "video_v7/r9.mp4 (unchanged)",
+  "end_s": 116.9
+ },
+ {
+  "clip": "m9",
+  "start_s": 116.9,
+  "shot": 9,
+  "part": "6,000 scenes",
+  "model": "Gemma 4 26B + earlier adapter (v11), fast donors (scale run)",
+  "scenes": [
+   {
+    "task_id": "droid_00000",
+    "sentence": "get a sweet from the counter and put it in the basket",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00002",
+    "sentence": "get the black spoon and put it in the colourless glass",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00003",
+    "sentence": "get the carrot plush toy and place it in the silver pan",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00004",
+    "sentence": "get the glue stick from the table and put it inside the cup",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00006",
+    "sentence": "get the marker from the table and place it in the blue cup",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00020",
+    "sentence": "get the orange cup and place it in the black bowl",
+    "shapes": {
+     "cup": "library: Coffee Mug"
+    }
+   },
+   {
+    "task_id": "droid_00022",
+    "sentence": "get the orange screwdriver and put it in the colourless",
+    "shapes": {
+     "screwdriver": "library: Screwdriver"
+    }
+   },
+   {
+    "task_id": "droid_00032",
+    "sentence": "get the purple raspberry from the table and put it in the white bowl",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00034",
+    "sentence": "get the red sauce bottle and put in the blue cup",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00035",
+    "sentence": "get the toy banana and put it in the black bowl",
+    "shapes": {
+     "banana": "library: Banana"
+    }
+   },
+   {
+    "task_id": "droid_00036",
+    "sentence": "get the toy squishy watermelon and put it in the green pot",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00038",
+    "sentence": "get the yellow block and place it in the blue cup",
+    "shapes": {
+     "block": "library: Toy Building Block"
+    }
+   },
+   {
+    "task_id": "droid_00043",
+    "sentence": "lift the battery and put it in the white remote",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00044",
+    "sentence": "lift the blue clip and put it in the green bowl",
+    "shapes": {
+     "clip": "library: Binder Clip"
+    }
+   },
+   {
+    "task_id": "droid_00046",
+    "sentence": "lift the blue small cube on the top most left from the table and put it in the green bowl",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00048",
+    "sentence": "lift the coke and put it in the black bowl",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00050",
+    "sentence": "lift the drink can and put it in the black bowl",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00053",
+    "sentence": "lift the grey pillow case cover and put it in the washing basket",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00062",
+    "sentence": "lift the salt shaker and put it in the cup",
+    "shapes": {
+     "shaker": "library: Salt Shaker"
+    }
+   },
+   {
+    "task_id": "droid_00063",
+    "sentence": "lift the scissors to the right from the table and put it in the black stationary cup",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00065",
+    "sentence": "lift the snickers chocolate and put it in the bowl",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00075",
+    "sentence": "move the plate on top of the silver container",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00076",
+    "sentence": "move the toy bread in the container to the left",
+    "shapes": {}
+   },
+   {
+    "task_id": "droid_00078",
+    "sentence": "move the white box in the clear container to the left",
+    "shapes": {}
+   }
+  ],
+  "source": "scale run scenes.jsonl (private dataset repo, scenes_v0/)",
+  "end_s": 118.4
+ },
+ {
+  "clip": "e10",
+  "start_s": 118.4,
+  "shot": 10,
+  "model": "numbers from competition/submission.yaml and competition/writeup_material",
+  "reused": "video_v7/e10.mp4 (unchanged)",
+  "end_s": 121.4
+ }
+]

@@ -11,11 +11,45 @@ import numpy as np
 from scenespec.library import shapes
 
 
+pinned = {}          # phrase -> library row, or None for the plain box: one variant for an object across both sides of a shot
+
+
+def natural_row(name, box_size):
+    """The library row for a phrase whose shape fits this box in its resting pose (no turn onto a side or an end), within
+    the stretch limit; None when there is none (the plain box is drawn)."""
+    row = shapes.lookup(name, box_size, upright_only=True)
+    if not row or (os.environ.get("VIDEO_LIBRARY_STRICT") and row.get("match_level", 0) < 4):
+        return None
+    return row
+
+
+def pin(name, entry_box, other_boxes):
+    """Fix one variant for a phrase from the entry's box; the plain box on every side when any side cannot show it in
+    its resting pose. Returns the row or None."""
+    row = natural_row(name, entry_box)
+    if row is not None and not all(fits_naturally(row, b) for b in other_boxes):
+        row = None
+    pinned[name] = row
+    return row
+
+
+def fits_naturally(row, box_size):
+    return shapes.stretch(row["size_m"], box_size, upright_only=True)[0] <= shapes.MAX_STRETCH
+
+
 def shape(name, box_size):
-    row = shapes.lookup(name, box_size)
+    natural = bool(os.environ.get("VIDEO_NATURAL"))
+    if name in pinned:
+        row = pinned[name]
+        if row is not None and not fits_naturally(row, box_size):
+            row = None
+    elif natural:
+        row = natural_row(name, box_size)
+    else:
+        row = shapes.lookup(name, box_size)
     if row and os.environ.get("VIDEO_LIBRARY_STRICT") and row.get("match_level", 0) < 4:          # only the same kind of object: the category is the name or has its head noun
         return None
-    mesh = shapes.fitted(row, box_size) if row else None
+    mesh = shapes.fitted(row, box_size, upright_only=natural or name in pinned) if row else None
     if mesh is None:
         return None
     v, f, g, rgb = mesh

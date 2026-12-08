@@ -312,8 +312,9 @@ def clip_o6(sink, shots, s):
 def wall(sink, shots, s, tiles_folder, walls, seconds, legend=""):
     """Every task as a tile, before on the left and after on the right, with the counters climbing."""
     tiles = {}
-    for path in sorted(Path(tiles_folder).glob("*.npz")):
-        tiles.update(dict(np.load(path)))
+    for folder in str(tiles_folder).split(os.pathsep):          # later folders override earlier ones
+        for path in sorted(Path(folder).glob("*.npz")):
+            tiles.update(dict(np.load(path)))
     w, h = round(W * s), round(H * s)
     half = w // 2
     out = []

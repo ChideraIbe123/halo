@@ -2382,3 +2382,18 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   two short rows), disclosure. Failure scenes 4 s each. The one take moved after the explainer. Shot 9 re-rendered
   with the same labels (the first 6 colour reel scenes whose recorded run passes all four checks, and the
   multi-object scene). v9 kept; v10 is the delivery.
+- 2026-12-07, night, part 9. Participant's block "Video v11: shapes that make sense". Rules applied in every shot:
+  a library shape is drawn only in its resting pose (the shape's up axis stays up; scenespec/library/shapes.py
+  stretch(upright_only)) and within the usual stretch limit, else the plain box with no caption; one variant per
+  object on both sides of a before/after shot (and both sides of the walls), chosen from the entry's box; when either
+  side cannot show it in its resting pose, both sides get the plain box. My own decisions: (1) only same-kind library
+  matches (match level 4 or 5) in every shot, as in v6 shot 5; (2) the older repo mesh table is no longer used as a
+  fallback (it can turn meshes and carries no caption): every other object is a plain box; (3) all wall tiles
+  re-rendered under these rules (63 tiles had a turned shape and 20 a loose match under the old rules); (4) the 6,000
+  montage (a v0 picture with standing pens, pencils and a spatula) replaced by the same 24 scale-run scenes redrawn
+  under these rules. New fit rule: shots_v11.json via select_v8 --lying (entry's object height its smallest extent;
+  entry's opening wider than base's); 32 of the 72 qualify.
+- 2026-12-08, v11 frame check. The colour reel's toothbrush (dev_v0_0047) was an electric toothbrush shape standing on
+  its end (its own resting pose is upright, so the pose rule let it through); for v11 the reel takes only objects
+  lying down (height the smallest extent) that get a library shape: the toothbrush scene is replaced by the egg
+  (dev_v0_0124). Library colours left as they are (the orange block shows dark green, the egg teal).

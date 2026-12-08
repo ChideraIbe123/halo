@@ -1,7 +1,9 @@
 """Video v10: v9 made understandable without a voiceover. An explainer of what the model does, section cards, fewer
 labels per scene, slower failure scenes. Every scene is a saved output of the model named on screen (shots_v8.json).
 
-    python -m scenespec.video.v10 clip --clip h1 --out <folder> [--tiles <folder>] [--scale 0.5]
+    python -m scenespec.video.v10 clip --clip h1 --out <folder> [--tiles <folder>[:<override folder>]] [--scale 0.5] [--version 11 --shots shots_v11.json]
+Version 11: library shapes only in their resting pose and only of the same kind of object, one variant per object on
+both sides of a shot (chosen from the entry's box), else the plain box; the montage redrawn by the same rule (m9).
 Clips: h1 hook, ex2 explainer, k_one / k_before / k_after cards, pr4 problem, f6 fix, pf7 proof, of8 where it still
 fails, g9 gallery (colour reel and multi-object scene), loop. The one take, failure bar, real next to sim pair,
 6,000 montage and end card are reused from v7, v8 and v0.
@@ -15,7 +17,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from scenespec.video import stage, v7, v8
+from scenespec.video import library_hook, stage, v7, v8
 from scenespec.video.make import Sink, use_library
 from scenespec.video.stage import FPS, H, REC_DT, W
 from scenespec.video.v4 import CROSS, FAIL_RGB, PASS_RGB, SHAPE_NOTE, TICK, note, pick_camera, tile_rows
@@ -26,6 +28,18 @@ HERE = Path(__file__).parent
 STEPS = (("1  A task sentence", "“put the fork inside the red bowl”"), ("2  Gemma writes the scene", "object size, container size, positions"),
          ("3  A physics simulator builds it", "MuJoCo"), ("4  A scripted arm tries the task", "the model never moves the arm"))
 REEL = 6
+version = {"n": 10}          # set by --version
+
+
+def pin_task(r):
+    """Version 11: one library variant for this task's object on both sides, from the entry's box (or the plain box)."""
+    library_hook.pinned.clear()
+    if version["n"] >= 11:
+        library_hook.pin(r["task"]["contract"]["object"], json.loads(r["spec"])["object"]["size_m"], [json.loads(r["base_spec"])["object"]["size_m"]])
+
+
+def unpin():
+    library_hook.pinned.clear()
 
 
 def across(r, who):
@@ -68,12 +82,13 @@ def before_view(sink, r, seconds, s, picked, line, result_text=None, recorded=No
     for image in sim_frames(scene, states, round(W * s), round(H * s), seconds):
         image = overlay(image, s, side=BEFORE, result=(False, result_text or f"fails: {said(check)}"), badges=results, lines=[line], picked=f"picked: {picked}", reject=reject, speed=speed)
         sink.add(note(stage.caption(image, r["task"]["text"], scale=s), scene, s))
-    return dict(task_id=r["id"], sentence=r["task"]["text"], model=BEFORE[1], failed_check=check, shown_as=result_text or f"fails: {said(check)}", badges=dict(zip(BADGES, results)), arm=arm,
+    return dict(task_id=r["id"], sentence=r["task"]["text"], model=BEFORE[1], failed_check=check, shown_as=result_text or f"fails: {said(check)}", badges=dict(zip(BADGES, results)), arm=arm, shapes=scene.shapes,
                 arm_failed=[k for k, v in arm.items() if not v], speed=speed, source=r["base_source"], how_picked=picked, line=line)
 
 
 def clip_h1(sink, shots, s):
     r = shots["hook"]
+    pin_task(r)
     recorded, failed = arm_fails(r, False)
     assert failed, "the hook's recorded arm run does not fail"
     return [dict(shot=1, **before_view(sink, r, 5.0, s, "picked as the opening example", fit_before_line(r), recorded=recorded), rule=shots["rules"]["hook"])]
@@ -162,7 +177,10 @@ def raw_answer(sink, r, seconds, s):
 def clip_pr4(sink, shots, s, out):
     rows, t, tried = [], 0.0, []
     picked = f"4 worst fits of {shots['fit_first_failures_total']} (ranked among the {shots['fit_failures']} the entry fixes)"
+    if shots.get("fit_pool") is not None:
+        picked = f"4 worst fits among {shots['fit_pool']} the entry fixes with the object lying and a wider opening ({shots['fit_first_failures_total']} fit failures in all)"
     for r in shots["worst_fit_candidates"]:
+        pin_task(r)
         recorded, failed = arm_fails(r, False)
         tried.append(dict(id=r["id"], recorded_arm_failed=[k for k, v in recorded[2].items() if not v]))
         if not failed:
@@ -175,6 +193,7 @@ def clip_pr4(sink, shots, s, out):
     (Path(out) / CHOSEN).write_text(json.dumps(dict(worst_fit=[r["task_id"] for r in rows], tried=tried), indent=1))
     rows[0]["candidates_tried"] = tried
     g = shots["already_in_goal"]
+    pin_task(g)
     rows.append(dict(shot=4, part="already in goal", start_in_clip=t, **before_view(sink, g, 4.0, s, "first failure of this kind in task id order", f"the {g['task']['object_name']} {goal_line(g, 'base')}",
                                                                                   result_text=f"fails: {said('not_in_goal_at_start')}"), rule=shots["rules"]["already_in_goal"]))
     t += 4.0
@@ -188,6 +207,7 @@ def clip_f6(sink, shots, s, out):
     fits = v8.chosen_fits(shots, out)
     for r in fits + [shots["already_in_goal"]]:
         fit = r in fits
+        pin_task(r)
         (bs, bst, barm), (es, est, earm) = scene_of(r["base_spec"], r["task"], False), scene_of(r["spec"], r["task"], False)
         assert not all(barm.values()), f"{r['id']}: base's recorded arm run passes here"
         bres, eres = checks_of(r["base_spec"], r["task"], ref, barm, men), checks_of(r["spec"], r["task"], ref, earm, men)
@@ -208,7 +228,7 @@ def clip_f6(sink, shots, s, out):
             if library:
                 frame = shape_note(frame, s)
             sink.add(stage.caption(frame, r["task"]["text"], scale=s))
-        rows.append(dict(shot=6, start_in_clip=4.0 * len(rows), task_id=r["id"], sentence=r["task"]["text"], number_line=line, model=f"left: {BEFORE[1]}, right: {AFTER[1]} (donor vote)",
+        rows.append(dict(shot=6, start_in_clip=4.0 * len(rows), task_id=r["id"], sentence=r["task"]["text"], number_line=line, shapes_before=bs.shapes, shapes_after=es.shapes, model=f"left: {BEFORE[1]}, right: {AFTER[1]} (donor vote)",
                          badges_before=dict(zip(BADGES, bres)), badges_after=dict(zip(BADGES, eres)), arm_after=earm, source=f"{r['base_source']}; {r['source']}", speed=speed))
     return rows
 
@@ -224,6 +244,7 @@ def clip_pf7(sink, shots, s, tiles_folder):
 
 
 def clip_of8(sink, shots, s):
+    unpin()
     rows, men, ref = [], os.environ["SCENESPEC_MENAGERIE"], sizes_ref()
     for r in shots["ours"]:
         scene, states, arm = scene_of(r["spec"], r["task"], False)
@@ -252,11 +273,17 @@ def clip_g9(sink, shots, s):
     from scenespec.multi.spec import parse_spec as parse_multi      # noqa: PLC0415
     from scenespec.spec import parse_spec      # noqa: PLC0415
 
+    unpin()
     v4 = json.loads((HERE / "shots_v4.json").read_text())
     w, h = round(W * s), round(H * s)
     rows, men, ref, title = [], os.environ["SCENESPEC_MENAGERIE"], sizes_ref(), "More scenes written by the fine-tuned model"
     for c in v4["shot3"]:
+        size = json.loads(c["spec"])["object"]["size_m"]
+        if version["n"] >= 11 and size[2] != min(size):          # version 11: only objects lying down (a toothbrush stood on its end looks wrong even as an upright shape)
+            continue
         scene = stage.Scene(parse_spec(c["spec"]), c["task"], men)
+        if version["n"] >= 11 and not scene.shapes:
+            continue
         states, arm = scene.attempt()
         results = checks_of(c["spec"], c["task"], ref, arm, men)
         if not all(results):
@@ -295,9 +322,89 @@ def clip_g9(sink, shots, s):
     return rows
 
 
+def clip_m9(sink, shots, s):
+    """The scale run's grid (the 24 scenes of the v0 montage, shots_v0.json) redrawn under the shape rule, held 1.5 s."""
+    from scenespec.spec import parse_spec      # noqa: PLC0415
+
+    unpin()
+    c = json.loads((HERE / "shots_v0.json").read_text())["clips"]["shot4"]
+    cols, rows_n = 6, 4
+    w, h = round(W * s), round(H * s)
+    tw, th = w // cols, h // rows_n
+    grid = np.zeros((h, w, 3), np.uint8)
+    rows = []
+    for i, sc in enumerate(c["scenes"][: cols * rows_n]):
+        scene = stage.Scene(parse_spec(sc["spec"]), sc["task"], os.environ["SCENESPEC_MENAGERIE"])
+        player = stage.Player(scene, tw, th)
+        tile = Image.fromarray(player.frame(scene.settle(0.05)[0], 150, distance=1.3))
+        player.close()
+        draw = ImageDraw.Draw(tile)
+        draw.rectangle([0, th - 26 * s, tw, th], fill=(40, 42, 46))
+        draw.text((6 * s, th - 23 * s), sc["task"]["text"][:48], font=font(17 * s), fill=(232, 234, 237))
+        grid[(i // cols) * th: (i // cols + 1) * th, (i % cols) * tw: (i % cols + 1) * tw] = np.asarray(tile)
+        rows.append(dict(task_id=sc["id"], sentence=sc["task"]["text"], shapes=scene.shapes))
+    image = Image.fromarray(grid)
+    draw = ImageDraw.Draw(image)
+    y = 30 * s
+    for text in ("6,000 scenes", "5,826 pass every check (97 percent)", "Gemma 4 26B + earlier adapter (v11), scale run"):
+        y = box(draw, (40 * s, y), text, 44 * s, bold=True, pad=14 * s)
+    frame = np.asarray(image)
+    if any(str(v).startswith("library") for r in rows for v in r["shapes"].values()):
+        frame = shape_note(frame, s, above=60)
+    for _ in range(round(1.5 * FPS)):
+        sink.add(frame)
+    return [dict(shot=9, part="6,000 scenes", model="Gemma 4 26B + earlier adapter (v11), fast donors (scale run)", scenes=rows, source=c["source"])]
+
+
+def pin_tile(r):
+    """Version 11 wall tiles: each object keeps one variant on both sides of the wall, chosen from the entry's box."""
+    library_hook.pinned.clear()
+    try:
+        mine, entry = json.loads(r["text"]), json.loads(r["entry"])
+    except (TypeError, ValueError):
+        return
+    if not isinstance(mine, dict) or not isinstance(entry, dict):
+        return
+    if r["multi"]:
+        sizes = lambda d: {o.get("name"): o.get("size_m") for o in d.get("objects", []) if isinstance(o, dict)}      # noqa: E731
+        theirs, ours = sizes(mine), sizes(entry)
+        pairs = [(name, ours.get(name) or box, box) for name, box in theirs.items()]
+    else:
+        pairs = [(r["task"]["contract"]["object"], (entry.get("object") or {}).get("size_m"), (mine.get("object") or {}).get("size_m"))]
+    for name, entry_box, box in pairs:
+        if isinstance(entry_box, list) and isinstance(box, list) and len(entry_box) == len(box) == 3:
+            library_hook.pin(name, entry_box, [box])
+
+
+def render_tiles(rows, out):
+    """Version 11 wall tiles: {key: small still}, the same view as v4's tiles, shapes by the version 11 rule."""
+    from scenespec.multi.spec import parse_spec as parse_multi      # noqa: PLC0415
+    from scenespec.spec import SpecError, parse_spec      # noqa: PLC0415
+    from scenespec.video.make import close_lookat      # noqa: PLC0415
+    from scenespec.video.v4 import TILE      # noqa: PLC0415
+
+    men, tiles = os.environ["SCENESPEC_MENAGERIE"], {}
+    for r in rows:
+        try:
+            spec = (parse_multi if r["multi"] else parse_spec)(r["text"])
+        except (SpecError, ValueError, KeyError, TypeError):
+            continue
+        pin_tile(r)
+        try:
+            scene = stage.Scene(spec, r["task"], men, multi=r["multi"])
+            player = stage.Player(scene, *TILE)
+            tiles[r["key"]] = player.frame(scene.settle(0.05)[0], 146, distance=1.0 if r["multi"] else 0.62, lookat=None if r["multi"] else close_lookat(scene, 0.0))
+            player.close()
+        except Exception:      # noqa: BLE001 - a scene the compiler refuses: no tile
+            continue
+    np.savez_compressed(out, **tiles)
+    return len(tiles)
+
+
 def clip_loop(out, shots):
     """10 s for social posts, 1280 x 720: the hook's base answer beside its fixed version, crossfaded so it loops."""
     r = shots["hook"]
+    pin_task(r)
     w, h, s = 1280, 720, 1280 / W
     (bs, bst, barm), (es, est, _) = scene_of(r["base_spec"], r["task"], False), scene_of(r["spec"], r["task"], False)
     assert not all(barm.values()), "the hook's recorded arm run does not fail"
@@ -326,14 +433,22 @@ def clip_loop(out, shots):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=("clip",))
-    ap.add_argument("--clip", required=True)
+    ap.add_argument("step", choices=("clip", "tiles"))
+    ap.add_argument("--clip", default="")
+    ap.add_argument("--rows", default="")
     ap.add_argument("--shots", default=str(HERE / "shots_v8.json"))
     ap.add_argument("--tiles", default="")
     ap.add_argument("--out", required=True)
     ap.add_argument("--scale", type=float, default=1.0)
+    ap.add_argument("--version", type=int, default=10, choices=(10, 11))
     args = ap.parse_args()
+    version["n"] = args.version
+    if args.version >= 11:
+        os.environ.update(VIDEO_NATURAL="1", VIDEO_LIBRARY_STRICT="1")
     use_library()
+    if args.step == "tiles":
+        print(json.dumps(dict(tiles=render_tiles(json.loads(Path(args.rows).read_text()), args.out))))
+        return
     v8.style.update(plate=False, plain=True)
     shots = json.loads(Path(args.shots).read_text())
     v7.SHOTS.update(shots)
@@ -345,7 +460,7 @@ def main():
         sink = Sink(out / f"{args.clip}.mp4", round(W * args.scale) // 2 * 2, round(H * args.scale))
         work = dict(h1=lambda: clip_h1(sink, shots, args.scale), ex2=lambda: clip_ex2(sink, shots, args.scale), pr4=lambda: clip_pr4(sink, shots, args.scale, out),
                     f6=lambda: clip_f6(sink, shots, args.scale, out), pf7=lambda: clip_pf7(sink, shots, args.scale, args.tiles), of8=lambda: clip_of8(sink, shots, args.scale),
-                    g9=lambda: clip_g9(sink, shots, args.scale), **{k: (lambda k=k: clip_card(sink, k, args.scale)) for k in CARDS})
+                    g9=lambda: clip_g9(sink, shots, args.scale), m9=lambda: clip_m9(sink, shots, args.scale), **{k: (lambda k=k: clip_card(sink, k, args.scale)) for k in CARDS})
         rows = work[args.clip]()
         info = sink.close()
     (out / f"{args.clip}.json").write_text(json.dumps(dict(clip=args.clip, **info, rows=rows), indent=1) + "\n")

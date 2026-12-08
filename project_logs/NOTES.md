@@ -1706,3 +1706,11 @@ in `scenespec/media/video_v10/`. No voiceover: the explanation is on screen. Ord
 example at real speed 15-33.4; before fine-tuning (4 worst fits, already in goal, broken output) 33.4-60.4; failure
 bar 60.4-66.4; same sentences after fine-tuning 66.4-88.9; walls and fresh items 88.9-100.9; still fails
 100.9-106.9; more scenes 106.9-118.4; end card 118.4-121.4. Details: `scenespec/results/video_v10.json`.
+
+## 2026-12-08. Delivery video: v11 (replaces v10 as the delivery; v10 kept)
+
+**The delivery video is v11:** private dataset repo `video_v0/entry_video_v11.mp4` (121.4 s) and
+`video_v0/entry_video_v11_short.mp4` (25 s); loop, GIFs, frame sheet and shot list (first row marks the delivery) in
+`scenespec/media/video_v11/`. Same order as v10. Shapes: resting pose only, same kind only, one variant per object
+on both sides, else the plain box. New worst fits: dev_v0_0010 (fork), dev_v0_0120 (brush), dev2_v0_toothpaste_03,
+dev_v0_0048 (carrot). Details: `scenespec/results/video_v11.json`.

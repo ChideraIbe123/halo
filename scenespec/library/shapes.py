@@ -54,9 +54,10 @@ def rows():
     return _rows
 
 
-def stretch(extents, box):
+def stretch(extents, box, upright_only=False):
     """(least stretch, axis map) to put a shape with these extents (x, y, z; z up) into a box (length, width, height).
-    The map sends shape axis m to box axis map[m]. The shape stays upright unless a turn needs much less stretch."""
+    The map sends shape axis m to box axis map[m]. The shape stays upright unless a turn needs much less stretch;
+    with `upright_only` it always stays upright (its resting pose), however much stretch that needs."""
     e, b = np.maximum(np.asarray(extents, float), 1e-4), np.maximum(np.asarray(box, float), 1e-4)
     best, upright = None, None
     for perm in itertools.permutations(range(3)):
@@ -66,7 +67,7 @@ def stretch(extents, box):
             best = (value, perm)
         if perm[2] == 2 and (upright is None or value < upright[0]):
             upright = (value, perm)
-    return upright if upright[0] <= UPRIGHT_SLACK * best[0] else best
+    return upright if upright_only or upright[0] <= UPRIGHT_SLACK * best[0] else best
 
 
 def tier(phrase_words, row):
@@ -87,7 +88,7 @@ def tier(phrase_words, row):
     return 0
 
 
-def lookup(phrase, box_size=None, max_stretch=MAX_STRETCH):
+def lookup(phrase, box_size=None, max_stretch=MAX_STRETCH, upright_only=False):
     """The best library object for an object phrase, or None when nothing is close. Category and title words first,
     then the description; among equal matches the variant that needs the least stretch to fill `box_size`
     (length, width, height in metres). With a box, an object that needs more than `max_stretch` is not returned."""
@@ -104,8 +105,8 @@ def lookup(phrase, box_size=None, max_stretch=MAX_STRETCH):
             found = [r for r in found if len(r["_category"]) == least]
         if box_size is None:
             return found[0]
-        best = min(found, key=lambda r: stretch(r["size_m"], box_size)[0])
-        if stretch(best["size_m"], box_size)[0] <= max_stretch:
+        best = min(found, key=lambda r: stretch(r["size_m"], box_size, upright_only)[0])
+        if stretch(best["size_m"], box_size, upright_only)[0] <= max_stretch:
             return dict(best, match_level=level)
     return None
 
@@ -133,7 +134,7 @@ def fetch(row):
     return path if path.exists() else None
 
 
-def fitted(row, box_size):
+def fitted(row, box_size, upright_only=False):
     """(vertices in the box frame, faces, group per face, group colours) of the shape scaled axis by axis to fill the box, or None."""
     path = fetch(row)
     if path is None:
@@ -141,7 +142,7 @@ def fitted(row, box_size):
     d = np.load(path)
     v, f, g, rgb = d["v"].astype(float), d["f"], d["g"], d["rgb"].astype(float)
     low, high = v.min(0), v.max(0)
-    value, perm = stretch(high - low, box_size)
+    value, perm = stretch(high - low, box_size, upright_only)
     if value > MAX_STRETCH:
         return None
     v = v - (low + high) / 2

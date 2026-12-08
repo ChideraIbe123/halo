@@ -1,0 +1,375 @@
+{
+ "rules": {
+  "order": "Task id order is the dev set's own order: dev_v0 by id, then dev2_v0 by id.",
+  "shot1": "The first dev task that passes all four checks with the entry model and has a library shape.",
+  "shot2": "For each kind of base failure, the first dev task where base Gemma fails that way (its first failed check) and the entry passes; no object name twice.",
+  "shot3": "Entry tasks that pass all four checks and have a library shape, skipping a library category already used and any object name already used, until 12; dev first, then held-out set A, then the generated items of seed 20261208 when dev runs out.",
+  "wall": "Every task: the 257 dev tasks, the 210 items of held-out set A, the 300 items of the second multi-object test."
+ },
+ "shot1": {
+  "id": "dev_v0_0004",
+  "task": {
+   "id": "dev_v0_0004",
+   "text": "put the fork on the mat on the table",
+   "contract": {
+    "object": "fork",
+    "target": "mat",
+    "relation": "on"
+   },
+   "object_name": "fork",
+   "target_name": "mat",
+   "bucket": "eval_unseen_object",
+   "headline": true
+  },
+  "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.015], \"xy_m\": [0.42, -0.17], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.005, \"xy_m\": [0.55, 0.12]}}",
+  "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "library_shape": "Fork"
+ },
+ "shot2": [
+  {
+   "id": "dev_v0_0075",
+   "task": {
+    "id": "dev_v0_0075",
+    "text": "pick up the yellow toy lemon from the table and put it in the green bowl",
+    "contract": {
+     "object": "yellow toy lemon",
+     "target": "green bowl",
+     "relation": "in"
+    },
+    "object_name": "lemon",
+    "target_name": "bowl",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.05, 0.05], \"xy_m\": [0.42, -0.14], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.065, \"xy_m\": [0.58, 0.14]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "kind": "wrong size",
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.04, 0.04], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, -0.1]}}",
+   "base_reason": "stage2:object_size_plausible",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "failed_check": "object_size_plausible",
+   "size_range_m": {
+    "low": [
+     0.045,
+     0.045,
+     0.055
+    ],
+    "high": [
+     0.065,
+     0.065,
+     0.09
+    ],
+    "source": "scenespec/data/sizes_v3_names_reviewed.json (the range the checker uses for this name)"
+   }
+  },
+  {
+   "id": "dev_v0_0063",
+   "task": {
+    "id": "dev_v0_0063",
+    "text": "put the strawberry in the box",
+    "contract": {
+     "object": "strawberry",
+     "target": "box",
+     "relation": "in"
+    },
+    "object_name": "strawberry",
+    "target_name": "box",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.025, 0.025], \"xy_m\": [0.4, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.06, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "kind": "no scene: the answer does not pass stage 1",
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"strawberry\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.5, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.5, -0.1]}}",
+   "base_reason": "stage1:unknown_value",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "failed_check": "unknown_value",
+   "size_range_m": {
+    "low": [
+     0.02,
+     0.025,
+     0.03
+    ],
+    "high": [
+     0.04,
+     0.045,
+     0.055
+    ],
+    "source": "scenespec/data/sizes_v3_names_reviewed.json (the range the checker uses for this name)"
+   }
+  },
+  {
+   "id": "dev_v0_0005",
+   "task": {
+    "id": "dev_v0_0005",
+    "text": "put the fork inside the red bowl",
+    "contract": {
+     "object": "fork",
+     "target": "red bowl",
+     "relation": "in"
+    },
+    "object_name": "fork",
+    "target_name": "bowl",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.015], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.58, 0.14]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "kind": "target too small to place into",
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.78}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+   "base_reason": "stage2:object_fits_target",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "failed_check": "object_fits_target",
+   "size_range_m": {
+    "low": [
+     0.005,
+     0.02,
+     0.15
+    ],
+    "high": [
+     0.02,
+     0.03,
+     0.21
+    ],
+    "source": "scenespec/data/sizes_v3_names_reviewed.json (the range the checker uses for this name)"
+   }
+  }
+ ],
+ "shot2_kinds_found": {
+  "wrong size": true,
+  "no scene: the answer does not pass stage 1": true,
+  "object off the table or falling": false,
+  "target too small to place into": true
+ },
+ "shot3": [
+  {
+   "id": "dev_v0_0004",
+   "task": {
+    "id": "dev_v0_0004",
+    "text": "put the fork on the mat on the table",
+    "contract": {
+     "object": "fork",
+     "target": "mat",
+     "relation": "on"
+    },
+    "object_name": "fork",
+    "target_name": "mat",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.015], \"xy_m\": [0.42, -0.17], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.12, \"height_m\": 0.005, \"xy_m\": [0.55, 0.12]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Fork: Kids training fork, 14 cm long, in stainless steel with four short rounded tines and a chunky molded blue ABS handle..."
+  },
+  {
+   "id": "dev_v0_0016",
+   "task": {
+    "id": "dev_v0_0016",
+    "text": "put the toy lemon in the bowl",
+    "contract": {
+     "object": "toy lemon",
+     "target": "bowl",
+     "relation": "in"
+    },
+    "object_name": "lemon",
+    "target_name": "bowl",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.06, 0.05, 0.05], \"xy_m\": [0.42, -0.14], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.09, \"height_m\": 0.075, \"xy_m\": [0.58, 0.12]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Lemon: Ponderosa lemon about 12 cm long and 9.5 cm wide, a giant lumpy lemon with thick bumpy pale yellow rind, a broad blun..."
+  },
+  {
+   "id": "dev_v0_0017",
+   "task": {
+    "id": "dev_v0_0017",
+    "text": "put the remote in the green storage box",
+    "contract": {
+     "object": "remote",
+     "target": "green storage box",
+     "relation": "in"
+    },
+    "object_name": "remote",
+    "target_name": "box",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.05, 0.02], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.08, \"xy_m\": [0.58, 0.14]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Garage Door Opener Remote: Garage remote with a slide cover, 8 x 4 x 1.6 cm, in silver ABS with one large square button under a sliding black co..."
+  },
+  {
+   "id": "dev_v0_0047",
+   "task": {
+    "id": "dev_v0_0047",
+    "text": "put the toothbrush inside the silver cup",
+    "contract": {
+     "object": "toothbrush",
+     "target": "silver cup",
+     "relation": "in"
+    },
+    "object_name": "toothbrush",
+    "target_name": "cup",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.18], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.038, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Electric Toothbrush: Sonic Toothbrush"
+  },
+  {
+   "id": "dev_v0_0082",
+   "task": {
+    "id": "dev_v0_0082",
+    "text": "pick up the orange block from the table and put it in the tray",
+    "contract": {
+     "object": "orange block",
+     "target": "tray",
+     "relation": "in"
+    },
+    "object_name": "block",
+    "target_name": "tray",
+    "bucket": "eval_unseen_pair",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.04, 0.03], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.025, \"xy_m\": [0.55, 0.12]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Toy Building Block: Round 2x2 Brick"
+  },
+  {
+   "id": "dev_v0_0088",
+   "task": {
+    "id": "dev_v0_0088",
+    "text": "put the white spoon on the white plate",
+    "contract": {
+     "object": "white spoon",
+     "target": "white plate",
+     "relation": "on"
+    },
+    "object_name": "spoon",
+    "target_name": "plate",
+    "bucket": "eval_unseen_pair",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.038, 0.018], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.125, \"height_m\": 0.02, \"xy_m\": [0.55, 0.12]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Spoon: Kids feeding spoon, 13 cm long, in stainless steel with a small shallow round bowl and a chunky molded orange ABS han..."
+  },
+  {
+   "id": "dev_v0_0120",
+   "task": {
+    "id": "dev_v0_0120",
+    "text": "put the brush in the brown bowl",
+    "contract": {
+     "object": "brush",
+     "target": "brown bowl",
+     "relation": "in"
+    },
+    "object_name": "brush",
+    "target_name": "bowl",
+    "bucket": "eval_unseen_pair",
+    "headline": false
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.04, 0.025], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.065, \"xy_m\": [0.58, 0.14]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Hairbrush: Skeleton vent brush"
+  },
+  {
+   "id": "dev_v0_0124",
+   "task": {
+    "id": "dev_v0_0124",
+    "text": "pick up the egg from the table and place it in the red bowl",
+    "contract": {
+     "object": "egg",
+     "target": "red bowl",
+     "relation": "in"
+    },
+    "object_name": "egg",
+    "target_name": "bowl",
+    "bucket": "eval_unseen_pair",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.058, 0.044, 0.044], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Egg: Blue Egg"
+  },
+  {
+   "id": "dev_v0_0132",
+   "task": {
+    "id": "dev_v0_0132",
+    "text": "put the orange bottle on the plate to the right",
+    "contract": {
+     "object": "orange bottle",
+     "target": "plate",
+     "relation": "on"
+    },
+    "object_name": "bottle",
+    "target_name": "plate",
+    "bucket": "eval_unseen_pair",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.21], \"xy_m\": [0.45, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.02, \"xy_m\": [0.55, 0.16]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Spray Bottle: Fine-mist perfume atomizer"
+  },
+  {
+   "id": "dev_v0_0143",
+   "task": {
+    "id": "dev_v0_0143",
+    "text": "pick up the clear plastic cup and put it in the clear storage container",
+    "contract": {
+     "object": "clear plastic cup",
+     "target": "clear storage container",
+     "relation": "in"
+    },
+    "object_name": "cup",
+    "target_name": "container",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.1], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.15, \"xy_m\": [0.58, 0.15]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Measuring Cup: Angled measuring cup, 500 ml and 11 cm tall, in clear rigid Tritan plastic with an internal sloped ramp printed with..."
+  },
+  {
+   "id": "dev_v0_0154",
+   "task": {
+    "id": "dev_v0_0154",
+    "text": "place the spatula inside the jar",
+    "contract": {
+     "object": "spatula",
+     "target": "jar",
+     "relation": "in"
+    },
+    "object_name": "spatula",
+    "target_name": "jar",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.012, 0.24], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.18, \"xy_m\": [0.58, 0.15]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Spatula: Hard Nylon Turner"
+  },
+  {
+   "id": "dev_v0_0168",
+   "task": {
+    "id": "dev_v0_0168",
+    "text": "put the screwdriver into the plastic box",
+    "contract": {
+     "object": "screwdriver",
+     "target": "plastic box",
+     "relation": "in"
+    },
+    "object_name": "screwdriver",
+    "target_name": "box",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.03], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.11, \"height_m\": 0.08, \"xy_m\": [0.56, 0.12]}}",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "library_shape": "Screwdriver: Square-drive screwdriver, 20 cm long, with a hardened steel shaft ending in a square tip and a fat green translucent..."
+  }
+ ],
+ "shot3_beyond_dev": []
+}

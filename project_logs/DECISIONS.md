@@ -2312,3 +2312,16 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   v1 deleted from the private dataset repo. Writeup folder: the policy fact sentence, the earlier claim marked
   withdrawn, the neutral test seeds, the unseen-names sentence. Dry run: findings and checklist in NOTES.md.
   Modal for the block about 0.3 dollars (billing summary 211.00 to 211.08 so far; it lags), balance about 18.9.
+- 2026-12-07, night, part 2. Participant's block "Video v4 that shows the improvement, in color" (saved outputs
+  only, no helper agents, Modal up to 1.50 dollars, floor 17). Outcome: v4 rendered, 82.5 s
+  (`scenespec/results/video_v4.json`). Selection by the stated rules in the dev set's own order (dev, then dev2),
+  written in `scenespec/video/shots_v4.json` and the shot list: shot 1 dev_v0_0004 (fork, library shape); shot 2
+  wrong size dev_v0_0075, no scene (the answer fails stage 1: unknown_value) dev_v0_0063, target too small
+  (object_fits_target) dev_v0_0005; **"object off the table or falling" was not found**: no base dev answer fails
+  first at stage 3, since stage 2 catches those answers before the physics runs; shot 3 dev_v0_0004, 0016, 0017,
+  0047, 0082, 0088, 0120, 0124, 0132, 0143, 0154, 0168 (12 library categories, all from dev); the wall every task of
+  dev (75 and 220), held-out set A (59 and 168) and the second multi-object test (14 and 155). Base Gemma's saved set
+  A answers had no per-task verdicts on file; they were scored once with the eval command's --answers path (59, as
+  before; no new model answers). Fix on review of the preview: library shapes were off in v4's own module (now on)
+  and the answer panel sat under the badge row (moved down). Modal for the block about 0.82 dollars by the billing
+  summary (211.08 to 211.90), balance about 18.1.

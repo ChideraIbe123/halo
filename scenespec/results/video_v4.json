@@ -1,0 +1,83 @@
+{
+ "note": "Video v4 (looks only): the improvement, in colour. Every scene is a saved output of the model named on screen; no layout shuffled; no music; no policy claim. Rendered on Modal (scene clips on T4 with EGL; wall tiles, wall and end card on CPU), 1920 x 1080, 30 frames a second.",
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v4.mp4",
+  "seconds": 82.5,
+  "bytes": 26467845
+ },
+ "short": {
+  "file": "scenespec/media/video_v4/entry_video_v4_short.mp4 (also in the dataset repo)",
+  "clips": "shot 1, the wrong-size comparison of shot 2, the dev wall of shot 4",
+  "seconds": 24.0,
+  "bytes": 6492882
+ },
+ "gifs": [
+  "scenespec/media/video_v4/entry_video_v4_p1.gif",
+  "scenespec/media/video_v4/entry_video_v4_p2a.gif",
+  "scenespec/media/video_v4/entry_video_v4_p4a.gif"
+ ],
+ "frame_sheet": "scenespec/media/video_v4/entry_video_v4_frames.jpg",
+ "shot_list": "scenespec/media/video_v4/entry_video_v4_shot_list.json",
+ "rules": {
+  "order": "Task id order is the dev set's own order: dev_v0 by id, then dev2_v0 by id.",
+  "shot1": "The first dev task that passes all four checks with the entry model and has a library shape.",
+  "shot2": "For each kind of base failure, the first dev task where base Gemma fails that way (its first failed check) and the entry passes; no object name twice.",
+  "shot3": "Entry tasks that pass all four checks and have a library shape, skipping a library category already used and any object name already used, until 12; dev first, then held-out set A, then the generated items of seed 20261208 when dev runs out.",
+  "wall": "Every task: the 257 dev tasks, the 210 items of held-out set A, the 300 items of the second multi-object test."
+ },
+ "shot1": "dev_v0_0004",
+ "shot2": {
+  "wrong size": "dev_v0_0075",
+  "no scene: the answer does not pass stage 1": "dev_v0_0063",
+  "target too small to place into": "dev_v0_0005"
+ },
+ "shot2_kinds_found": {
+  "wrong size": true,
+  "no scene: the answer does not pass stage 1": true,
+  "object off the table or falling": false,
+  "target too small to place into": true
+ },
+ "shot3": [
+  "dev_v0_0004",
+  "dev_v0_0016",
+  "dev_v0_0017",
+  "dev_v0_0047",
+  "dev_v0_0082",
+  "dev_v0_0088",
+  "dev_v0_0120",
+  "dev_v0_0124",
+  "dev_v0_0132",
+  "dev_v0_0143",
+  "dev_v0_0154",
+  "dev_v0_0168"
+ ],
+ "wall": [
+  {
+   "wall": "dev, 257 tasks",
+   "tasks": 257,
+   "base_passed": 75,
+   "ours_passed": 220
+  },
+  {
+   "wall": "new object names (held-out set A), 210 items",
+   "tasks": 210,
+   "base_passed": 59,
+   "ours_passed": 168
+  },
+  {
+   "wall": "multi-object, 300 items (base Gemma with examples)",
+   "tasks": 300,
+   "base_passed": 14,
+   "ours_passed": 155
+  }
+ ],
+ "wall_tiles": {
+  "rows": 1534,
+  "rendered": 1464,
+  "note": "70 answers build no scene and show as dark tiles"
+ },
+ "shot5": "multi_20261212_0019 (no library shape matched its object names)",
+ "shot6": "real next to sim, the v3 clip s5",
+ "shot7": "end card with the notes at 50 px",
+ "base_set_a_verdicts": "scenespec/results/base_set_a_rescored.json: base Gemma's saved set A answers (m_a_base.json) scored with the eval command's --answers path: 59 of 210"
+}

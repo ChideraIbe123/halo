@@ -1,0 +1,79 @@
+{
+ "note": "Video v9, THE DELIVERY VIDEO: v8 with no footprint plate or size-range boxes, and failed checks in plain words. Same scenes, same timing.",
+ "delivery": true,
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v9.mp4",
+  "seconds": 93.9,
+  "bytes": 32318438
+ },
+ "short": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v9_short.mp4",
+  "seconds": 23.5
+ },
+ "loop": "scenespec/media/video_v9/entry_video_v9_loop.mp4",
+ "gifs": [
+  "entry_video_v9_h1.gif (1.7 MB)",
+  "entry_video_v9_loop.gif (3.5 MB)",
+  "entry_video_v9_f5.gif (2.5 MB)"
+ ],
+ "frame_sheet": "scenespec/media/video_v9/entry_video_v9_frames.jpg",
+ "shot_list": "scenespec/media/video_v9/entry_video_v9_shot_list.json",
+ "captions": "scenespec/media/video_v9/entry_video_v9_captions.vtt",
+ "voiceover_gaps_s": [
+  [
+   5.0,
+   7.5
+  ],
+  [
+   25.0,
+   31.0
+  ],
+  [
+   62.4,
+   64.9
+  ],
+  [
+   90.9,
+   93.9
+  ]
+ ],
+ "re_rendered": [
+  "h1",
+  "pr3",
+  "f5",
+  "of8",
+  "loop"
+ ],
+ "reused": {
+  "video_v8": [
+   "bar4",
+   "pf7"
+  ],
+  "video_v7": [
+   "t2",
+   "o6",
+   "r9",
+   "e10"
+  ],
+  "v6/v0": [
+   "p3",
+   "p5",
+   "s4"
+  ]
+ },
+ "worst_fit": [
+  "dev_v0_0030",
+  "dev_v0_0047",
+  "dev_v0_0180",
+  "dev2_v0_toothpaste_02"
+ ],
+ "plain_words": {
+  "object_fits_target": "object doesn't fit the target",
+  "target_size_plausible": "target wrong size",
+  "not_in_goal_at_start": "object already in the goal",
+  "object_size_plausible": "object wrong size",
+  "unknown_value": "not a valid output",
+  "kind_matches_relation": "wrong kind of target"
+ },
+ "kept": "v8 and earlier, in the dataset repo"
+}

@@ -2369,3 +2369,8 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   fits are the first 4 of the ranked candidates whose run recorded for the video fails; the problem clip chooses them
   and the fix clip refuses to render if a base run passes there. The spatula is replaced by dev2_v0_toothpaste_02
   (ratio 1.93).
+- 2026-12-07, night, part 7. Participant's block "Video v9: two small fixes to v8". The footprint plate and its
+  caption removed (v8 used no size-range boxes); failed checks shown in the failure bar's plain words, including
+  "not a valid output" for the broken output and "object already in the goal" in place of v8's "object starts in the
+  goal". Only h1, pr3, f5, of8 and loop re-rendered (scenespec.video.v8 --version 9); the rest reused. v8 kept; v9 is
+  the delivery.

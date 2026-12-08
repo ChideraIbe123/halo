@@ -183,13 +183,13 @@ def clip_t2(sink, shots, s):
     return [dict(shot=2, model="", vo_gap=[0.0, 2.5])]
 
 
-def raw_answer(sink, r, seconds, s):
+def raw_answer(sink, r, seconds, s, label=None):
     """A base answer that builds no scene: the raw answer, the bad field in red."""
     image = Image.new("RGB", (round(W * s), round(H * s)), (18, 20, 24))
     draw = ImageDraw.Draw(image)
     y = box(draw, (34 * s, 26 * s), BEFORE[0], 56 * s, bg=BEFORE[2], bold=True, pad=14 * s)
     y = box(draw, (34 * s, y), BEFORE[1], 28 * s, fg=(232, 234, 237), pad=8 * s)
-    check = r["base_reason"].split(":", 1)[1]
+    check = label or r["base_reason"].split(":", 1)[1]
     y = box(draw, (34 * s, y), f"{CROSS} fails: {check}: no scene is built", 32 * s, bg=FAIL_RGB, bold=True, pad=10 * s)
     badge_row(draw, 34 * s, y, [False, None, None, None], s)
     face = font(30 * s)

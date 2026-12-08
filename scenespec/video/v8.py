@@ -1,7 +1,8 @@
 """Video v8: the story told through fit failures. Every scene is a saved output of the model named on screen
 (shots_v8.json). Helpers, labels and the walls come from v7.
 
-    python -m scenespec.video.v8 clip --clip h1 --out <folder> [--tiles <folder>] [--scale 0.5]
+    python -m scenespec.video.v8 clip --clip h1 --out <folder> [--tiles <folder>] [--scale 0.5] [--version 9]
+Version 9: no footprint plate, and failed checks in plain words (the failure bar's wording).
 Clips: h1 hook, pr3 problem, bar4 failure bar, f5 fix, pf7 proof, of8 where it still fails, loop (10 s, 1280 x 720).
 The title card, the one take, the real next to sim pair and the end card are v7's clips; the colour reel, the
 multi-object scene and the 6,000 montage are cut from v6 and v0 when the video is assembled.
@@ -24,6 +25,18 @@ from scenespec.video.v7 import AFTER, ASSETS, BADGES, BEFORE, box, card, checks_
 HERE = Path(__file__).parent
 PLATE_NOTE = "faint plate: the object's footprint, over the target's opening"
 GOAL_NOTE = "object starts in the goal"
+PLAIN = {"object_fits_target": "object doesn't fit the target", "target_size_plausible": "target wrong size", "not_in_goal_at_start": "object already in the goal",
+         "object_size_plausible": "object wrong size", "unknown_value": "not a valid output", "kind_matches_relation": "wrong kind of target"}          # the failure bar's wording
+style = {"plate": True, "plain": False}          # set by --version
+
+
+def said(check):
+    """A failed check as shown on screen: its code name in v8, plain words in v9."""
+    return PLAIN.get(check, check) if style["plain"] else check
+
+
+def fit_lines(r):
+    return [fit_line(r, r["task"])] + ([PLATE_NOTE] if style["plate"] else [])
 
 
 def plate(spec):
@@ -38,7 +51,7 @@ def scene_of(spec_text, task, with_plate):
     from scenespec.spec import parse_spec      # noqa: PLC0415
 
     spec = parse_spec(spec_text)
-    scene = stage.Scene(spec, task, os.environ["SCENESPEC_MENAGERIE"], ghosts=plate(spec) if with_plate else ())
+    scene = stage.Scene(spec, task, os.environ["SCENESPEC_MENAGERIE"], ghosts=plate(spec) if with_plate and style["plate"] else ())
     states, arm = scene.attempt()
     return scene, states, arm
 
@@ -85,7 +98,7 @@ def before_view(sink, r, seconds, s, picked, lines, with_plate, result_text=None
     check = r["base_reason"].split(":", 1)[1].split(",")[0]
     speed = speed_of(states, seconds)
     for image in sim_frames(scene, states, round(W * s), round(H * s), seconds):
-        image = overlay(image, s, side=BEFORE, result=(False, result_text or f"fails: {check}"), badges=results, lines=lines, picked=picked, reject=True, speed=speed)
+        image = overlay(image, s, side=BEFORE, result=(False, result_text or f"fails: {said(check)}"), badges=results, lines=lines, picked=picked, reject=True, speed=speed)
         sink.add(note(stage.caption(image, r["task"]["text"], scale=s), scene, s))
     return dict(task_id=r["id"], sentence=r["task"]["text"], model=BEFORE[1], failed_check=check, badges=dict(zip(BADGES, results)), arm=arm,
                 arm_failed=[k for k, v in arm.items() if not v], speed=speed, source=r["base_source"], how_picked=picked, lines=lines)
@@ -100,7 +113,7 @@ def clip_h1(sink, shots, s):
     recorded, failed = arm_fails(r)
     assert failed, "the hook's recorded arm run does not fail"
     picked = picked_fit(shots) if shots["hook_in_worst"] else "picked as the opening example"
-    return [dict(shot=1, **before_view(sink, r, 5.0, s, picked, [fit_line(r, r["task"]), PLATE_NOTE], True, recorded=recorded), rule=shots["rules"]["hook"])]
+    return [dict(shot=1, **before_view(sink, r, 5.0, s, picked, fit_lines(r), True, recorded=recorded), rule=shots["rules"]["hook"])]
 
 
 def clip_pr3(sink, shots, s, out):
@@ -110,7 +123,7 @@ def clip_pr3(sink, shots, s, out):
         tried.append(dict(id=r["id"], recorded_arm_failed=[k for k, v in recorded[2].items() if not v]))
         if not failed:
             continue
-        rows.append(dict(shot=3, part="worst fit", start_in_clip=t, ratio=r["ratio"], **before_view(sink, r, 3.0, s, picked_fit(shots), [fit_line(r, r["task"]), PLATE_NOTE], True, recorded=recorded),
+        rows.append(dict(shot=3, part="worst fit", start_in_clip=t, ratio=r["ratio"], **before_view(sink, r, 3.0, s, picked_fit(shots), fit_lines(r), True, recorded=recorded),
                          rule=shots["rules"]["worst_fit"]))
         t += 3.0
         if len(rows) == 4:
@@ -119,10 +132,10 @@ def clip_pr3(sink, shots, s, out):
     (Path(out) / CHOSEN).write_text(json.dumps(dict(worst_fit=[r["task_id"] for r in rows], tried=tried), indent=1))
     rows[0]["candidates_tried"] = tried
     g = shots["already_in_goal"]
-    rows.append(dict(shot=3, part="already in goal", start_in_clip=t, **before_view(sink, g, 3.0, s, "picked: first base failure of this kind in task id order", [goal_line(g)], False, result_text=f"fails: {GOAL_NOTE}"),
+    rows.append(dict(shot=3, part="already in goal", start_in_clip=t, **before_view(sink, g, 3.0, s, "picked: first base failure of this kind in task id order", [goal_line(g)], False, result_text=f"fails: {said('not_in_goal_at_start') if style['plain'] else GOAL_NOTE}"),
                      rule=shots["rules"]["already_in_goal"]))
     t += 3.0
-    rows.append(dict(shot=3, part="broken output", start_in_clip=t, **v7.raw_answer(sink, shots["broken"], 2.5, s)))
+    rows.append(dict(shot=3, part="broken output", start_in_clip=t, **v7.raw_answer(sink, shots["broken"], 2.5, s, label=said("unknown_value") if style["plain"] else None)))
     return rows
 
 
@@ -141,7 +154,7 @@ def clip_f5(sink, shots, s, out):
         assert not all(barm.values()), f"{r['id']}: base's recorded arm run passes here"
         bres, eres = checks_of(r["base_spec"], r["task"], ref, barm, men), checks_of(r["spec"], r["task"], ref, earm, men)
         line = fit_line(r, r["task"]) if fit else goal_line(r)
-        check = GOAL_NOTE if not fit else r["base_reason"].split(":", 1)[1].split(",")[0]
+        check = (said("not_in_goal_at_start") if style["plain"] else GOAL_NOTE) if not fit else said(r["base_reason"].split(":", 1)[1].split(",")[0])
         speed = speed_of(est, 3.0)
         for left, right in zip(sim_frames(bs, bst, half, round(H * s), 3.0), sim_frames(es, est, half, round(H * s), 3.0)):
             left = note(overlay(left, s * 0.62, side=BEFORE, result=(False, f"fails: {check}"), badges=bres, reject=True, speed=speed), bs, s * 0.62)
@@ -178,7 +191,7 @@ def clip_of8(sink, shots, s):
         results = checks_of(r["spec"], r["task"], ref, arm, men)
         speed = speed_of(states, 3.0)
         for image in sim_frames(scene, states, round(W * s), round(H * s), 3.0):
-            image = overlay(image, s, side=AFTER, result=(False, f"after fine-tuning: still fails: {r['failed_check']}"), badges=results, picked="picked: first 2 dev failures of ours, one per check", reject=True, speed=speed)
+            image = overlay(image, s, side=AFTER, result=(False, f"after fine-tuning: still fails: {said(r['failed_check'])}"), badges=results, picked="picked: first 2 dev failures of ours, one per check", reject=True, speed=speed)
             sink.add(note(stage.caption(image, r["task"]["text"], scale=s), scene, s))
         rows.append(dict(shot=8, start_in_clip=3.0 * len(rows), task_id=r["id"], sentence=r["task"]["text"], model=AFTER[1] + " (donor vote)", failed_check=r["failed_check"], badges=dict(zip(BADGES, results)),
                          arm=arm, speed=speed, source=r["source"]))
@@ -192,7 +205,7 @@ def clip_loop(out, shots):
     (bs, bst, barm), (es, est, _) = scene_of(r["base_spec"], r["task"], True), scene_of(r["spec"], r["task"], True)
     assert not all(barm.values()), "the hook's recorded arm run does not fail"
     seconds, fade = 10.0, 15
-    line, check = fit_line(r, r["task"]), r["base_reason"].split(":", 1)[1].split(",")[0]
+    line, check = fit_line(r, r["task"]), said(r["base_reason"].split(":", 1)[1].split(",")[0])
     frames = []
     for left, right in zip(sim_frames(bs, bst, w // 2, h, seconds + fade / FPS), sim_frames(es, est, w // 2, h, seconds + fade / FPS)):
         left = overlay(left, s * 0.7, side=BEFORE, result=(False, f"fails: {check}"), reject=True, speed=speed_of(bst, seconds))
@@ -222,7 +235,9 @@ def main():
     ap.add_argument("--tiles", default="")
     ap.add_argument("--out", required=True)
     ap.add_argument("--scale", type=float, default=1.0)
+    ap.add_argument("--version", type=int, default=8, choices=(8, 9))
     args = ap.parse_args()
+    style.update(plate=args.version == 8, plain=args.version == 9)
     use_library()
     shots = json.loads(Path(args.shots).read_text())
     v7.SHOTS.update(shots)

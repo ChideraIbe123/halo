@@ -1690,3 +1690,10 @@ captions file, all in `scenespec/media/video_v8/`. Numbers: `scenespec/results/v
 | 8 Still fails | 74.4-80.4 | dev_v0_0022, dev_v0_0059 |
 | 9 What you get | 80.4-90.9 | 6 colour reel scenes, multi-object, real next to sim (episode 60), 6,000 montage |
 | 10 End card | 90.9-93.9 | voiceover gap |
+
+## 2026-12-07, night. Delivery video: v9 (replaces v8 as the delivery; v8 kept)
+
+**The delivery video is v9:** private dataset repo `video_v0/entry_video_v9.mp4` (93.9 s) and
+`video_v0/entry_video_v9_short.mp4` (23.5 s); loop, GIFs, frame sheet, shot list (first row marks the delivery) and
+empty captions in `scenespec/media/video_v9/`. Same scenes and timing as v8 (table above): no footprint plate, failed
+checks in plain words. Details: `scenespec/results/video_v9.json`.

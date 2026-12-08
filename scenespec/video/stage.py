@@ -227,6 +227,8 @@ class Player:
         """`lift`: {group name: metres above its place}; a group lifted by 50 or more is out of sight."""
         self.data.qpos[:] = qpos
         mujoco.mj_forward(self.model, self.data)
+        if callable(lookat):          # a point that follows the simulation, for example the held object
+            lookat = lookat(self.data)
         self.cam.lookat[:] = lookat if lookat is not None else self.scene.centre
         self.cam.distance, self.cam.azimuth, self.cam.elevation = distance, azimuth, elevation
         self.renderer.update_scene(self.data, self.cam)

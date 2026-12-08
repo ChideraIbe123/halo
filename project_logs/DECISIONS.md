@@ -2325,3 +2325,12 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   before; no new model answers). Fix on review of the preview: library shapes were off in v4's own module (now on)
   and the answer panel sat under the badge row (moved down). Modal for the block about 0.82 dollars by the billing
   summary (211.08 to 211.90), balance about 18.1.
+- 2026-12-07, night, part 3. Participant's block "Video v5 polish". Outcome: v5, 79.5 s, next to v4 (kept) in the
+  private dataset repo (`scenespec/results/video_v5.json`). Shot 5 by the new rule: multi_20261212_0260, the first
+  item of the second multi-object test in id order that passes all checks with the entry and where every object
+  finds a library shape (2 of 2: stepper motor as an electric motor, camera lens as a digital camera). In the video's
+  own simulation the arm lifts, carries and releases both objects onto the pan but goal_reached comes out false; the
+  scored run of the same answer passes every arm check; kept as the rule chose it and noted. Camera in shots 1 and 3:
+  close to the held object during the pick, at a distance set from its longest side (about a quarter of the frame
+  height; the 18 cm fork already fills that at the wide distance), then easing back. End card 3 s. Only the changed
+  clips were re-rendered. Modal about 0.12 dollars.

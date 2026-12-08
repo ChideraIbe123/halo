@@ -148,7 +148,7 @@ def assemble(name: str, upload: bool) -> dict:
 
 
 @app.local_entrypoint()
-def main(mode: str = "preview", out: str = "scenespec/media/video_v4", name: str = "entry_video_v4", skip_tiles: bool = False):
+def main(mode: str = "preview", out: str = "scenespec/media/video_v4", name: str = "entry_video_v4", skip_tiles: bool = False, clips: str = ""):
     import base64      # noqa: PLC0415
 
     Path(out).mkdir(parents=True, exist_ok=True)
@@ -160,8 +160,9 @@ def main(mode: str = "preview", out: str = "scenespec/media/video_v4", name: str
         jobs = [dict(clip="p1", folder="preview"), dict(clip="p3", folder="preview", env=dict(V4_REEL_LIMIT="1"))]
         cpu = [dict(clip="p4a", folder="preview", env=dict(V4_STILL="1"))]
     else:
-        jobs = [dict(clip=c, folder="full") for c in GPU_CLIPS]
-        cpu = [dict(clip=c, folder="full") for c in CPU_CLIPS]
+        keep = set(clips.split(",")) if clips else None          # --clips: re-render only these; the others are reused from the folder
+        jobs = [dict(clip=c, folder="full") for c in GPU_CLIPS if keep is None or c in keep]
+        cpu = [dict(clip=c, folder="full") for c in CPU_CLIPS if keep is None or c in keep]
     results = list(render_gpu.map(jobs)) + list(render_cpu.map(cpu))
     for r in results:
         print(json.dumps({k: (v if k != "log" or r["returncode"] else "") for k, v in r.items()}))

@@ -1,0 +1,26 @@
+{
+ "note": "Video v5: v4 with three changes (shot 5 by the new rule; shots 1 and 3 with the camera close to the held object during the pick, then easing back; end card 3 s). Only p1, p3, p5 and p7 were re-rendered; the other clips are v4's.",
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v5.mp4",
+  "seconds": 79.5,
+  "bytes": 27304523
+ },
+ "short": {
+  "file": "scenespec/media/video_v5/entry_video_v5_short.mp4 (also in the dataset repo)",
+  "clips": "shot 1, the wrong-size comparison, the dev wall",
+  "seconds": 24.0,
+  "bytes": 6470153
+ },
+ "frame_sheet": "scenespec/media/video_v5/entry_video_v5_frames.jpg",
+ "shot_list": "scenespec/media/video_v5/entry_video_v5_shot_list.json",
+ "shot5": {
+  "task_id": "multi_20261212_0260",
+  "rule": "The first multi-object task in task id order (the second multi-object test, test_multi_v1b.jsonl) that passes all checks with the entry (checker v1 stages 1 to 3 and the scripted arm) and where every object finds a library shape; if none, the passing task where the most objects find one.",
+  "objects_with_a_library_shape": "2 of 2: stepper motor (library: Electric Motor), camera lens (library: Digital Camera)",
+  "arm_in_the_video_run": "lifted, carried, released and at rest, but goal_reached false in the video's own simulation; the scored run of the same answer passes every arm check"
+ },
+ "camera": "close distance set so the held object's longest side is about a quarter of the frame height (from 0.22 m up to the wide 0.75 m), following the object until the lift ends, then easing back during the carry",
+ "kept": {
+  "v4": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v4.mp4"
+ }
+}

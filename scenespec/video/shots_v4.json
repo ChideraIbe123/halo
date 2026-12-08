@@ -4,7 +4,8 @@
   "shot1": "The first dev task that passes all four checks with the entry model and has a library shape.",
   "shot2": "For each kind of base failure, the first dev task where base Gemma fails that way (its first failed check) and the entry passes; no object name twice.",
   "shot3": "Entry tasks that pass all four checks and have a library shape, skipping a library category already used and any object name already used, until 12; dev first, then held-out set A, then the generated items of seed 20261208 when dev runs out.",
-  "wall": "Every task: the 257 dev tasks, the 210 items of held-out set A, the 300 items of the second multi-object test."
+  "wall": "Every task: the 257 dev tasks, the 210 items of held-out set A, the 300 items of the second multi-object test.",
+  "shot5": "The first multi-object task in task id order (the second multi-object test, test_multi_v1b.jsonl) that passes all checks with the entry (checker v1 stages 1 to 3 and the scripted arm) and where every object finds a library shape; if none, the passing task where the most objects find one."
  },
  "shot1": {
   "id": "dev_v0_0004",
@@ -371,5 +372,35 @@
    "library_shape": "Screwdriver: Square-drive screwdriver, 20 cm long, with a hardened steel shaft ending in a square tip and a fat green translucent..."
   }
  ],
- "shot3_beyond_dev": []
+ "shot3_beyond_dev": [],
+ "shot5": {
+  "id": "multi_20261212_0260",
+  "task": {
+   "id": "multi_20261212_0260",
+   "kind": "two",
+   "bucket": "held_out_name",
+   "text": "remove the camera lens and the stepper motor from the table, and then toss them on the pan",
+   "contract": {
+    "objects": [
+     "camera lens",
+     "stepper motor"
+    ],
+    "task": [
+     "camera lens",
+     "stepper motor"
+    ],
+    "target": "pan",
+    "relation": "on"
+   },
+   "target_name": "pan",
+   "held_out_name": "camera lens",
+   "held_out_name_moves": true,
+   "generator": {
+    "seed": 20261212
+   }
+  },
+  "spec": "{\"version\": 1, \"objects\": [{\"name\": \"stepper motor\", \"shape\": \"box\", \"size_m\": [0.06, 0.045, 0.045], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, {\"name\": \"camera lens\", \"shape\": \"box\", \"size_m\": [0.065, 0.065, 0.077], \"xy_m\": [0.33, 0.26], \"yaw_rad\": 0.0}], \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.04, \"xy_m\": [0.56, 0.12]}, \"task_objects\": [\"camera lens\", \"stepper motor\"]}",
+  "source": "scenespec/results/modal/m_m1b_tuned.json (the second multi-object test, plain v1 prompt)",
+  "objects_with_a_library_shape": "2 of 2 (stepper motor, camera lens)"
+ }
 }

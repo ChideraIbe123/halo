@@ -22,6 +22,27 @@ TICK, CROSS = "✓", "✗"
 SHAPE_NOTE = "shapes from NVIDIA USDCraft-10K, for looks; physics uses the predicted box"
 STAGES = ("strict JSON", "geometry and sizes", "compiles and settles", "arm does the task")
 TILE = (240, 135)
+PICK_END, BACK_END, FAR_M = 0.48, 0.66, 0.75          # shares of the scripted attempt: the lift ends, the camera is back; the wide distance
+
+
+def smooth(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def pick_camera(scene, share):
+    """(distance, lookat) of the close camera: near the held object during the pick, so the object's longest side is
+    about a quarter of the frame height, then easing back during the carry to show the target."""
+    longest = max(scene.spec.object.size_m)
+    near = min(FAR_M, max(0.22, 4 * longest / (2 * np.tan(np.radians(scene.model.vis.global_.fovy) / 2))))
+    if share < 0.15:
+        distance = FAR_M + (near - FAR_M) * smooth(share / 0.15)
+    else:
+        distance = near + (FAR_M - near) * smooth((share - PICK_END) / (BACK_END - PICK_END))
+    body = scene.model.body("obj").id
+    a = smooth((share - PICK_END) / (BACK_END - PICK_END))
+    tx, ty = scene.spec.target.xy_m
+    return distance, (lambda data: (1 - a) * data.xpos[body] + a * np.array([tx, ty, 0.06]))
 
 
 def mark(ok):
@@ -95,10 +116,11 @@ def clip_p1(sink, shots, scale):
         t = f / FPS
         if t < build + 0.6:
             lift = dict(target=stage.drop(t, build), objects=stage.drop(t, build + 0.3))
-            image = player.frame(states[0], 150, distance=0.75, lift=lift, lookat=close_lookat(scene, 0.0))
+            image = player.frame(states[0], 150, distance=FAR_M, lift=lift, lookat=close_lookat(scene, 0.0))
         else:
             share = min(1.0, max(0.0, (t - arm0) / (total - arm0 - 0.3)))
-            image = player.frame(states[min(len(states) - 1, int(share * (len(states) - 1)))], 150 - 6 * share, distance=0.62, lookat=close_lookat(scene, share))
+            distance, lookat = pick_camera(scene, share)
+            image = player.frame(states[min(len(states) - 1, int(share * (len(states) - 1)))], 150 - 6 * share, distance=distance, lookat=lookat)
         if t < build:
             image = (image * 0.45).astype(np.uint8)          # the model is still writing: the scene is not built yet
         image = panel(image, lines, min(len(lines), int(max(0.0, t - 0.6) / 1.5 * len(lines))), scale)
@@ -186,8 +208,9 @@ def clip_p3(sink, shots, scale):
         states, checks = scene.attempt()
         player = stage.Player(scene, w, h)
         for f in range(FPS):
-            share = 0.42 + 0.45 * f / FPS          # the carry and the set-down
-            image = player.frame(states[min(len(states) - 1, int(share * (len(states) - 1)))], 146, distance=0.62, lookat=close_lookat(scene, share))
+            share = 0.30 + 0.50 * f / FPS          # the grasp and lift close up, then the carry and set-down
+            distance, lookat = pick_camera(scene, share)
+            image = player.frame(states[min(len(states) - 1, int(share * (len(states) - 1)))], 146, distance=distance, lookat=lookat)
             tags = [(ENTRY, BLUE, "left", 0), (f"{TICK} passes all four checks", PASS_RGB, "left", 1)]
             sink.add(note(stage.caption(image, c["task"]["text"], tags=tags, scale=scale), scene, scale))
         player.close()
@@ -324,10 +347,11 @@ def clip_p4(sink, shots, scale, tiles_folder, part="a"):
 def clip_p5(sink, shots, scale):
     from scenespec.multi.spec import parse_spec      # noqa: PLC0415
 
-    v3 = json.loads((Path(__file__).with_name("shots_v0.json")).read_text())["clips"]["shot3"]
+    v3 = shots.get("shot5") or json.loads((Path(__file__).with_name("shots_v0.json")).read_text())["clips"]["shot3"]
     scene = stage.Scene(parse_spec(v3["spec"]), v3["task"], os.environ["SCENESPEC_MENAGERIE"], multi=True)
     checks = play_single(sink, scene, v3["task"]["text"], ENTRY, BLUE, scale, 8.5)
-    return [dict(shot=5, task_id=v3["id"], sentence=v3["task"]["text"], model=ENTRY + " (multi-object format, plain prompt)", source=v3["source"], shapes=scene.shapes, arm=checks)]
+    return [dict(shot=5, task_id=v3["id"], sentence=v3["task"]["text"], model=ENTRY + " (multi-object format, plain prompt)", source=v3["source"], shapes=scene.shapes, arm=checks,
+                 rule=shots.get("rules", {}).get("shot5", ""))]
 
 
 def clip_p7(sink, shots, scale):
@@ -343,7 +367,7 @@ def clip_p7(sink, shots, scale):
         draw.text((round(740 * scale), y), value, font=big, fill=(255, 255, 255))
         draw.text((round(740 * scale), y + round(112 * scale)), other, font=small, fill=(200, 204, 209))
     frame = np.asarray(card)
-    for _ in range(round(6.0 * FPS)):
+    for _ in range(round(float(os.environ.get("V4_CARD_SECONDS", "3.0")) * FPS)):
         sink.add(frame)
     return [dict(shot=7, model="numbers from competition/submission.yaml and competition/writeup_material", source=lines["sources"])]
 

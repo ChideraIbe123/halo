@@ -1646,3 +1646,25 @@ deleted.
 | 5 Multi-object | 11.8 | multi_20261212_0017 (cherry tomato and safety padlock from the library, ten rod a box; the recorded run passes every arm check) |
 | 6 Real next to sim | 9.2 | droid_02540, droid_02783, droid_02569, droid_02249 |
 | 7 End card | 3.0 | numbers from the manifest and the writeup folder |
+
+## 2026-12-07, night. Delivery video: v7 (replaces v6 as the delivery; v6 kept)
+
+**The delivery video is v7:** private dataset repo `video_v0/entry_video_v7.mp4` (114.4 s, 1080p). Short cut
+`video_v0/entry_video_v7_short.mp4` (26 s: shot 1, shot 5, the dev wall). Social loop
+`scenespec/media/video_v7/entry_video_v7_loop.mp4` (10 s, 1280 x 720). GIFs `entry_video_v7_{h1,loop,o6}.gif`, all
+under 5 MB. Frame sheet `entry_video_v7_frames.jpg`, one still every 2 s. Shot list `entry_video_v7_shot_list.json`
+(its first row marks it as the delivery). Empty captions `entry_video_v7_captions.vtt`. Selection and numbers are in
+`scenespec/results/video_v7.json`; the rules are in `scenespec/video/shots_v7.json`.
+
+| Shot | Seconds | Content |
+|---|---|---|
+| 1 Hook | 0.0-5.0 | dev2_v0_lighter_00, base, sizes in range fails |
+| 2 Title card | 5.0-7.5 | voiceover gap |
+| 3 Problem | 7.5-28.0 | 4 more worst size errors, 2 worst fits (dev_v0_0005, 0010), broken output dev_v0_0045, failure bar (gap 25.0-28.0) |
+| 4 Why | 28.0-38.0 | size chart, base 82.4% in band, ours 92.5% (gap) |
+| 5 Fix | 38.0-53.0 | the 5 worst size errors, before and after, with number lines |
+| 6 One take | 53.0-69.4 | dev_v0_0004 at real speed |
+| 7 Proof | 69.4-88.4 | definition (gap 69.4-72.4), three walls, the 1,000 fresh items bar |
+| 8 Still fails | 88.4-96.4 | dev_v0_0022 (object size), dev_v0_0059 (target size) |
+| 9 What you get | 96.4-111.4 | colour reel, multi-object, real next to sim (episode 60 only), 6,000 montage |
+| 10 End card | 111.4-114.4 | gap |

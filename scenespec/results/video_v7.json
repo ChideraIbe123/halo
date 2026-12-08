@@ -1,0 +1,169 @@
+{
+ "note": "Video v7, THE DELIVERY VIDEO: why fine-tuning is needed. Every scene a saved output of the model named on screen; selection rules in scenespec/video/shots_v7.json.",
+ "delivery": true,
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v7.mp4",
+  "seconds": 114.4,
+  "bytes": 35112260
+ },
+ "short": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v7_short.mp4",
+  "seconds": 26.0,
+  "parts": "shot 1, shot 5, the dev wall"
+ },
+ "loop": {
+  "file": "scenespec/media/video_v7/entry_video_v7_loop.mp4",
+  "seconds": 10.0,
+  "size": "1280 x 720"
+ },
+ "gifs": [
+  "entry_video_v7_h1.gif",
+  "entry_video_v7_loop.gif",
+  "entry_video_v7_o6.gif"
+ ],
+ "frame_sheet": "scenespec/media/video_v7/entry_video_v7_frames.jpg (one still every 2 s, 58 stills)",
+ "shot_list": "scenespec/media/video_v7/entry_video_v7_shot_list.json",
+ "captions": "scenespec/media/video_v7/entry_video_v7_captions.vtt (empty cues at the voiceover gaps)",
+ "voiceover_gaps_s": [
+  [
+   5.0,
+   7.5
+  ],
+  [
+   25.0,
+   28.0
+  ],
+  [
+   28.0,
+   38.0
+  ],
+  [
+   69.4,
+   72.4
+  ],
+  [
+   111.4,
+   114.4
+  ]
+ ],
+ "worst_size": [
+  {
+   "task_id": "dev2_v0_lighter_00",
+   "object": "lighter",
+   "sentence": "put the lighter on top of the black bin",
+   "off_by": 2.75,
+   "line": "lighter: longest side 0.02 m, real 0.06 to 0.09 m",
+   "base_longest_m": 0.02,
+   "entry_longest_m": 0.08,
+   "real_longest_m": [
+    0.055,
+    0.085
+   ]
+  },
+  {
+   "task_id": "dev2_v0_milk_03",
+   "object": "milk",
+   "sentence": "put the milk in the crate",
+   "off_by": 2.4,
+   "line": "crate height: 0.050 m, real 0.120 to 0.300 m",
+   "target_height_m_base": 0.05,
+   "target_height_m_entry": 0.23,
+   "real": [
+    0.12,
+    0.3
+   ]
+  },
+  {
+   "task_id": "dev2_v0_teabag_04",
+   "object": "teabag",
+   "sentence": "put the teabag inside the crate",
+   "off_by": 2.4,
+   "line": "crate height: 0.050 m, real 0.120 to 0.300 m",
+   "target_height_m_base": 0.05,
+   "target_height_m_entry": 0.12,
+   "real": [
+    0.12,
+    0.3
+   ]
+  },
+  {
+   "task_id": "dev_v0_0006",
+   "object": "toy",
+   "sentence": "put the carrot plush toy on the pan",
+   "off_by": 2.0,
+   "line": "pan height: 0.020 m, real 0.040 to 0.070 m",
+   "target_height_m_base": 0.02,
+   "target_height_m_entry": 0.045,
+   "real": [
+    0.04,
+    0.07
+   ]
+  },
+  {
+   "task_id": "dev_v0_0013",
+   "object": "carrot",
+   "sentence": "put the carrot on the silver pan",
+   "off_by": 2.0,
+   "line": "pan height: 0.020 m, real 0.040 to 0.070 m",
+   "target_height_m_base": 0.02,
+   "target_height_m_entry": 0.045,
+   "real": [
+    0.04,
+    0.07
+   ]
+  }
+ ],
+ "opening": "dev2_v0_lighter_00",
+ "worst_fit": [
+  {
+   "task_id": "dev_v0_0005",
+   "line": "fork: longest side 0.20 m; bowl inner half width 0.080 m"
+  },
+  {
+   "task_id": "dev_v0_0010",
+   "line": "fork: longest side 0.20 m; bowl inner half width 0.060 m"
+  }
+ ],
+ "broken": {
+  "task_id": "dev_v0_0045",
+  "reason": "stage1:unknown_value"
+ },
+ "ours": [
+  {
+   "task_id": "dev_v0_0022",
+   "sentence": "put the salt cellar in the red cup",
+   "failed_check": "object_size_plausible"
+  },
+  {
+   "task_id": "dev_v0_0059",
+   "sentence": "pick up the glass, then put it in the lunchbox",
+   "failed_check": "target_size_plausible"
+  }
+ ],
+ "failure_bar": {
+  "stage2:object_fits_target": 90,
+  "stage2:target_size_plausible": 35,
+  "stage2:not_in_goal_at_start": 21,
+  "stage2:object_size_plausible": 20,
+  "stage1:unknown_value": 12,
+  "stage2:kind_matches_relation": 4
+ },
+ "failures": 182,
+ "dev_tasks": 257,
+ "size_band": {
+  "base": {
+   "in_range": 202,
+   "of": 245,
+   "percent": 82.4
+  },
+  "entry": {
+   "in_range": 235,
+   "of": 254,
+   "percent": 92.5
+  }
+ },
+ "real_next_to_sim": "Duck not found. No later pair has a same-kind match, so the duck and both marker pairs are dropped with no replacement; only episode 60 (green block) is shown.",
+ "kept": [
+  "entry_video_v6.mp4 and earlier, in the dataset repo"
+ ]
+}

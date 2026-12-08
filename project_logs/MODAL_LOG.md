@@ -519,3 +519,6 @@ Block of 2026-12-07 (cap 26 dollars; at least 30 must stay; balance before about
 | demo | `web-job`, A100 | switch to the new adapter, six examples recomputed | 0.25 | about 275 of GPU | about 0.21 dollars |
 
 Billing summary: 208.78 dollars of ephemeral apps; 35.02 dollars in the blocks of December 7 (from 173.76). Balance about 21.22.
+- 2026-12-07, night, part 5. Video v7 render (app render-job): 7 scene clips on T4, 4 card and wall clips on CPU,
+  assembly on CPU; then a re-render of the proof clip (title fix) and a second assembly. Estimate 0.30 to 0.45
+  dollars; spent about 0.19 (Ephemeral 211.61 -> 211.80). Balance about 18.20, above the 17 floor.

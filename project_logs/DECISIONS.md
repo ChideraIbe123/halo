@@ -2341,3 +2341,15 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   most (2 of 3) was taken: multi_20261212_0017 (cherry tomato as Tomato, safety padlock as Industrial Padlock, ten
   rod a box); its recorded run passes every arm check. Only shot 5 re-rendered; v6 is the delivery video; v5 kept.
   Modal about 0.06 dollars.
+- 2026-12-07, night, part 5. Participant's block "Video v7: a story that shows why fine-tuning is needed". No training,
+  no scoring, no sealed sets. Selection from saved dev answers only (scenespec/video/select_v7.py, shots_v7.json):
+  base = scenespec/results/hf/o_base.json, entry = m_m1_dev.json donor_vote_outputs; "the entry passes" = stages 1 to 3.
+  Size error ratio = distance from the nearest edge of the real range (object extents sorted, target half width and
+  height), as a ratio; 88 dev tasks qualify; top 5 with distinct object names. Size chart: longest side against the
+  real range of the longest side; "in band" = every extent in range with no tolerance. My own decisions: (1) the
+  opening clip follows the rule (largest ratio, buildable): dev2_v0_lighter_00; the base arm still places it, so the
+  hook shows the size check failing, not the arm; (2) before and after views use one fixed camera distance (not the
+  close camera, which hides size) and faint boxes for the real size range on object-size errors; (3) real next to sim:
+  no same-kind duck; no later DROID pair has a same-kind match, so only episode 60 (green block) is kept; (4) shot 6
+  runs 16.4 s, not about 10, because the arm at real speed takes 12.3 s; (5) the voiceover gaps are the title card,
+  the failure bar, the size chart, the definition card and the end card. v6 kept; v7 is the delivery.

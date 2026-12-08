@@ -131,7 +131,7 @@ class Scene:
     and which real shapes were drawn."""
 
     def __init__(self, spec, task, menagerie, multi=False, ghosts=()):
-        """`ghosts`: faint boxes [(size in metres, xy, alpha)] drawn on the table, looks only (no collisions): the
+        """`ghosts`: faint boxes [(size in metres, xy, alpha[, height of the base above the table])] drawn on the table, looks only (no collisions): the
         real size range of an object, for comparison."""
         self.spec, self.task, self.multi, self.shapes = spec, task, multi, {}
         folder = tempfile.mkdtemp(prefix="video_")
@@ -158,8 +158,8 @@ class Scene:
         target_rgb, _ = look.colour_of(task["contract"]["target"], look.DEFAULT_TARGET)
         for g in scene.body(TARGET_BODY).geoms:
             g.rgba = [*target_rgb, 1]
-        for k, (size, xy, alpha) in enumerate(ghosts):
-            scene.worldbody.add_geom(name=f"ghost{k}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[v / 2 for v in size], pos=[xy[0], xy[1], TABLE_TOP_M + size[2] / 2 + 0.001],
+        for k, (size, xy, alpha, *above) in enumerate(ghosts):          # an optional fourth value: the height of its base above the table
+            scene.worldbody.add_geom(name=f"ghost{k}", type=mujoco.mjtGeom.mjGEOM_BOX, size=[v / 2 for v in size], pos=[xy[0], xy[1], TABLE_TOP_M + (above[0] if above else 0.0) + size[2] / 2 + 0.001],
                                      rgba=[1.0, 1.0, 1.0, alpha], contype=0, conaffinity=0)
         dress(scene, folder)
         self.model = scene.compile()

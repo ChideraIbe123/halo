@@ -1,0 +1,1003 @@
+{
+ "rules": {
+  "order": "Task id order is the dev set's own order: dev_v0 by id, then dev2_v0 by id.",
+  "worst_fit": "Among dev tasks where base Gemma's first failed check is object_fits_target and the entry passes, ranked by the ratio of the object's footprint to the target's opening (as the checker measures them: footprint at the object's yaw, its diagonal in a round container, against twice half_m; on a surface the narrow side against twice half_m); the top 4 whose base scene builds and where the scripted arm fails at least one check, in the run recorded for the video; no object name twice; names stage 4 gives no verdict on (pen, pencil, straw, chopstick: the simulated gripper cannot hold them) skipped.",
+  "already_in_goal": "The first dev task where base Gemma's first failed check is not_in_goal_at_start and the entry passes.",
+  "hook": "dev_v0_0005 (fork into the red bowl), named by the participant; not among the 4 worst fits, labelled 'picked as the opening example'.",
+  "broken": "The first dev task where base's answer builds no scene (it fails stage 1).",
+  "ours": "The first 2 dev tasks where the entry fails, one per failed check where possible.",
+  "real_next_to_sim": "Each v6 pair's object looked up with the same-kind rule of v6 shot 5 (library match level 4 or 5). A pair with no such match is replaced by the next DROID pair in episode order whose object has one."
+ },
+ "hook": {
+  "id": "dev_v0_0005",
+  "task": {
+   "id": "dev_v0_0005",
+   "text": "put the fork inside the red bowl",
+   "contract": {
+    "object": "fork",
+    "target": "red bowl",
+    "relation": "in"
+   },
+   "object_name": "fork",
+   "target_name": "bowl",
+   "bucket": "eval_unseen_object",
+   "headline": true
+  },
+  "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.78}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.08, \"height_m\": 0.05, \"xy_m\": [0.6, 0.0]}}",
+  "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.03, 0.015], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.07, \"xy_m\": [0.58, 0.14]}}",
+  "base_reason": "stage2:object_fits_target",
+  "entry_reason": "",
+  "base_source": "scenespec/results/hf/o_base.json",
+  "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "base_footprint_m": 0.202,
+  "base_opening_m": 0.16,
+  "entry_footprint_m": 0.182,
+  "entry_opening_m": 0.24,
+  "ratio": 1.26,
+  "target_kind": "container",
+  "base_arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": false,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "base_arm_failed": [
+   "goal_reached"
+  ],
+  "entry_arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  }
+ },
+ "hook_in_worst": false,
+ "worst_fit": [
+  {
+   "id": "dev_v0_0030",
+   "task": {
+    "id": "dev_v0_0030",
+    "text": "put the fork in the coffee cup on the right",
+    "contract": {
+     "object": "fork",
+     "target": "coffee cup",
+     "relation": "in"
+    },
+    "object_name": "fork",
+    "target_name": "cup",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.78}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.015, 0.18], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.095, \"xy_m\": [0.55, 0.15]}}",
+   "base_reason": "stage2:object_fits_target",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.202,
+   "base_opening_m": 0.08,
+   "entry_footprint_m": 0.034,
+   "entry_opening_m": 0.08,
+   "ratio": 2.53,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0047",
+   "task": {
+    "id": "dev_v0_0047",
+    "text": "put the toothbrush inside the silver cup",
+    "contract": {
+     "object": "toothbrush",
+     "target": "silver cup",
+     "relation": "in"
+    },
+    "object_name": "toothbrush",
+    "target_name": "cup",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.02, 0.015], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.785}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.18], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.038, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.191,
+   "base_opening_m": 0.08,
+   "entry_footprint_m": 0.025,
+   "entry_opening_m": 0.076,
+   "ratio": 2.39,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0154",
+   "task": {
+    "id": "dev_v0_0154",
+    "text": "place the spatula inside the jar",
+    "contract": {
+     "object": "spatula",
+     "target": "jar",
+     "relation": "in"
+    },
+    "object_name": "spatula",
+    "target_name": "jar",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.01], \"xy_m\": [0.4, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.12, \"xy_m\": [0.5, 0.0]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.012, 0.24], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.18, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target,target_size_plausible",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.255,
+   "base_opening_m": 0.12,
+   "entry_footprint_m": 0.051,
+   "entry_opening_m": 0.09,
+   "ratio": 2.12,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0180",
+   "task": {
+    "id": "dev_v0_0180",
+    "text": "put the black knife into the mug cup",
+    "contract": {
+     "object": "black knife",
+     "target": "mug cup",
+     "relation": "in"
+    },
+    "object_name": "knife",
+    "target_name": "mug",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.78}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.022, 0.008, 0.19], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.095, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target,target_size_plausible",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.202,
+   "base_opening_m": 0.1,
+   "entry_footprint_m": 0.023,
+   "entry_opening_m": 0.08,
+   "ratio": 2.02,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  }
+ ],
+ "worst_fit_candidates": [
+  {
+   "id": "dev_v0_0030",
+   "task": {
+    "id": "dev_v0_0030",
+    "text": "put the fork in the coffee cup on the right",
+    "contract": {
+     "object": "fork",
+     "target": "coffee cup",
+     "relation": "in"
+    },
+    "object_name": "fork",
+    "target_name": "cup",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.01], \"xy_m\": [0.4, 0.0], \"yaw_rad\": 0.78}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.015, 0.18], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.095, \"xy_m\": [0.55, 0.15]}}",
+   "base_reason": "stage2:object_fits_target",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.202,
+   "base_opening_m": 0.08,
+   "entry_footprint_m": 0.034,
+   "entry_opening_m": 0.08,
+   "ratio": 2.53,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0047",
+   "task": {
+    "id": "dev_v0_0047",
+    "text": "put the toothbrush inside the silver cup",
+    "contract": {
+     "object": "toothbrush",
+     "target": "silver cup",
+     "relation": "in"
+    },
+    "object_name": "toothbrush",
+    "target_name": "cup",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.02, 0.015], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.785}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.02, 0.015, 0.18], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.038, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.191,
+   "base_opening_m": 0.08,
+   "entry_footprint_m": 0.025,
+   "entry_opening_m": 0.076,
+   "ratio": 2.39,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0154",
+   "task": {
+    "id": "dev_v0_0154",
+    "text": "place the spatula inside the jar",
+    "contract": {
+     "object": "spatula",
+     "target": "jar",
+     "relation": "in"
+    },
+    "object_name": "spatula",
+    "target_name": "jar",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.25, 0.05, 0.01], \"xy_m\": [0.4, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.12, \"xy_m\": [0.5, 0.0]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.012, 0.24], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.18, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target,target_size_plausible",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.255,
+   "base_opening_m": 0.12,
+   "entry_footprint_m": 0.051,
+   "entry_opening_m": 0.09,
+   "ratio": 2.12,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0180",
+   "task": {
+    "id": "dev_v0_0180",
+    "text": "put the black knife into the mug cup",
+    "contract": {
+     "object": "black knife",
+     "target": "mug cup",
+     "relation": "in"
+    },
+    "object_name": "knife",
+    "target_name": "mug",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.2, 0.03, 0.01], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.78}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, 0.0]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.022, 0.008, 0.19], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.095, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target,target_size_plausible",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.202,
+   "base_opening_m": 0.1,
+   "entry_footprint_m": 0.023,
+   "entry_opening_m": 0.08,
+   "ratio": 2.02,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev2_v0_toothpaste_02",
+   "task": {
+    "id": "dev2_v0_toothpaste_02",
+    "text": "pick the toothpaste and put it in the cup",
+    "contract": {
+     "object": "toothpaste",
+     "target": "cup",
+     "relation": "in"
+    },
+    "object_name": "toothpaste",
+    "target_name": "cup",
+    "synthetic": false,
+    "bucket": "eval_unseen_object",
+    "evidence": "one_source",
+    "confidence": "high",
+    "name_list": "sizes_names_v3_review"
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.19, 0.035, 0.035], \"xy_m\": [0.5, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.08, \"xy_m\": [0.5, -0.2]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.18], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target,target_size_plausible",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.193,
+   "base_opening_m": 0.1,
+   "entry_footprint_m": 0.057,
+   "entry_opening_m": 0.08,
+   "ratio": 1.93,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0158",
+   "task": {
+    "id": "dev_v0_0158",
+    "text": "place the white spoon inside the mug",
+    "contract": {
+     "object": "white spoon",
+     "target": "mug",
+     "relation": "in"
+    },
+    "object_name": "spoon",
+    "target_name": "mug",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.01], \"xy_m\": [0.5, 0.2], \"yaw_rad\": 0.785}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.5, -0.1]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.03, 0.012, 0.145], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.095, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target,object_size_plausible",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.151,
+   "base_opening_m": 0.08,
+   "entry_footprint_m": 0.032,
+   "entry_opening_m": 0.08,
+   "ratio": 1.89,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0150",
+   "task": {
+    "id": "dev_v0_0150",
+    "text": "place the black marker inside the coffee cup",
+    "contract": {
+     "object": "black marker",
+     "target": "coffee cup",
+     "relation": "in"
+    },
+    "object_name": "marker",
+    "target_name": "cup",
+    "bucket": "eval_seen",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.14, 0.015, 0.015], \"xy_m\": [0.5, 0.1], \"yaw_rad\": 0.785}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.5, -0.1]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.13], \"xy_m\": [0.45, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.095, \"xy_m\": [0.5, 0.15]}}",
+   "base_reason": "stage2:object_fits_target",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.141,
+   "base_opening_m": 0.08,
+   "entry_footprint_m": 0.021,
+   "entry_opening_m": 0.08,
+   "ratio": 1.76,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0051",
+   "task": {
+    "id": "dev_v0_0051",
+    "text": "put the black remote in the red cup",
+    "contract": {
+     "object": "black remote",
+     "target": "red cup",
+     "relation": "in"
+    },
+    "object_name": "remote",
+    "target_name": "cup",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.05, 0.015], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.78}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, -0.1]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.02, 0.15], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.12, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target,target_size_plausible",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.168,
+   "base_opening_m": 0.1,
+   "entry_footprint_m": 0.054,
+   "entry_opening_m": 0.09,
+   "ratio": 1.68,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev2_v0_syringe_01",
+   "task": {
+    "id": "dev2_v0_syringe_01",
+    "text": "put the syringe in the can",
+    "contract": {
+     "object": "syringe",
+     "target": "can",
+     "relation": "in"
+    },
+    "object_name": "syringe",
+    "target_name": "can",
+    "synthetic": true,
+    "swapped_from": "train_v1_01732",
+    "bucket": "eval_unseen_object",
+    "evidence": "reviewer_only",
+    "confidence": "medium",
+    "name_list": "sizes_names_v3_review"
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.02, 0.02], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.05, \"height_m\": 0.1, \"xy_m\": [0.6, -0.1]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.015, 0.015, 0.12], \"xy_m\": [0.42, -0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.032, \"height_m\": 0.12, \"xy_m\": [0.58, 0.15]}}",
+   "base_reason": "stage2:object_fits_target,target_size_plausible",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.151,
+   "base_opening_m": 0.1,
+   "entry_footprint_m": 0.021,
+   "entry_opening_m": 0.064,
+   "ratio": 1.51,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  },
+  {
+   "id": "dev_v0_0120",
+   "task": {
+    "id": "dev_v0_0120",
+    "text": "put the brush in the brown bowl",
+    "contract": {
+     "object": "brush",
+     "target": "brown bowl",
+     "relation": "in"
+    },
+    "object_name": "brush",
+    "target_name": "bowl",
+    "bucket": "eval_unseen_pair",
+    "headline": false
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.04, 0.04], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.78}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.06, \"height_m\": 0.05, \"xy_m\": [0.6, -0.1]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.16, 0.04, 0.025], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.11, \"height_m\": 0.065, \"xy_m\": [0.58, 0.14]}}",
+   "base_reason": "stage2:object_fits_target",
+   "entry_reason": "",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "base_footprint_m": 0.155,
+   "base_opening_m": 0.12,
+   "entry_footprint_m": 0.165,
+   "entry_opening_m": 0.22,
+   "ratio": 1.29,
+   "target_kind": "container",
+   "base_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": false,
+    "object_released": true,
+    "object_at_rest": true
+   },
+   "base_arm_failed": [
+    "goal_reached"
+   ],
+   "entry_arm": {
+    "path_reachable": true,
+    "object_lifted": true,
+    "object_carried": true,
+    "goal_reached": true,
+    "object_released": true,
+    "object_at_rest": true
+   }
+  }
+ ],
+ "fit_failures": 72,
+ "fit_first_failures_total": 90,
+ "worst_fit_tried": [
+  {
+   "id": "dev_v0_0030",
+   "object": "fork",
+   "ratio": 2.53,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0047",
+   "object": "toothbrush",
+   "ratio": 2.39,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0154",
+   "object": "spatula",
+   "ratio": 2.12,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0180",
+   "object": "knife",
+   "ratio": 2.02,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev2_v0_toothpaste_02",
+   "object": "toothpaste",
+   "ratio": 1.93,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0158",
+   "object": "spoon",
+   "ratio": 1.89,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0150",
+   "object": "marker",
+   "ratio": 1.76,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0051",
+   "object": "remote",
+   "ratio": 1.68,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev2_v0_syringe_01",
+   "object": "syringe",
+   "ratio": 1.51,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0120",
+   "object": "brush",
+   "ratio": 1.29,
+   "built": true,
+   "arm_failed": [
+    "goal_reached"
+   ]
+  }
+ ],
+ "already_in_goal": {
+  "id": "dev_v0_0000",
+  "task": {
+   "id": "dev_v0_0000",
+   "text": "pick up the white plush toy and put it in the pot",
+   "contract": {
+    "object": "white plush toy",
+    "target": "pot",
+    "relation": "in"
+   },
+   "object_name": "toy",
+   "target_name": "pot",
+   "bucket": "eval_unseen_object",
+   "headline": false
+  },
+  "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.15, 0.06, 0.1], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.12, \"height_m\": 0.1, \"xy_m\": [0.55, 0.0]}}",
+  "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.12, 0.07, 0.07], \"xy_m\": [0.42, -0.16], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.12, \"xy_m\": [0.58, 0.14]}}",
+  "base_reason": "stage2:not_in_goal_at_start,object_size_plausible",
+  "entry_reason": "",
+  "base_source": "scenespec/results/hf/o_base.json",
+  "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "base_footprint_m": 0.162,
+  "base_opening_m": 0.24,
+  "entry_footprint_m": 0.139,
+  "entry_opening_m": 0.2,
+  "ratio": 0.67,
+  "target_kind": "container",
+  "base_arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": false,
+   "object_released": true,
+   "object_at_rest": true
+  },
+  "base_arm_failed": [
+   "goal_reached"
+  ],
+  "entry_arm": {
+   "path_reachable": true,
+   "object_lifted": true,
+   "object_carried": true,
+   "goal_reached": true,
+   "object_released": true,
+   "object_at_rest": true
+  }
+ },
+ "broken": {
+  "id": "dev_v0_0045",
+  "task": {
+   "id": "dev_v0_0045",
+   "text": "put the lemon in the box",
+   "contract": {
+    "object": "lemon",
+    "target": "box",
+    "relation": "in"
+   },
+   "object_name": "lemon",
+   "target_name": "box",
+   "bucket": "eval_unseen_object",
+   "headline": true
+  },
+  "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"lemon\", \"size_m\": [0.06, 0.05, 0.04], \"xy_m\": [0.4, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.5, 0.0]}}",
+  "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.08, 0.05, 0.05], \"xy_m\": [0.4, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.08, \"xy_m\": [0.58, 0.12]}}",
+  "base_reason": "stage1:unknown_value",
+  "entry_reason": "",
+  "base_source": "scenespec/results/hf/o_base.json",
+  "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+  "raw": "{\"version\": 0, \"object\": {\"shape\": \"lemon\", \"size_m\": [0.06, 0.05, 0.04], \"xy_m\": [0.4, 0.2], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.05, \"height_m\": 0.05, \"xy_m\": [0.5, 0.0]}}"
+ },
+ "ours": [
+  {
+   "id": "dev_v0_0022",
+   "task": {
+    "id": "dev_v0_0022",
+    "text": "put the salt cellar in the red cup",
+    "contract": {
+     "object": "salt cellar",
+     "target": "red cup",
+     "relation": "in"
+    },
+    "object_name": "cellar",
+    "target_name": "cup",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.07], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.04, \"height_m\": 0.1, \"xy_m\": [0.6, -0.1]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.039, 0.035, 0.032], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.045, \"height_m\": 0.11, \"xy_m\": [0.58, 0.12]}}",
+   "base_reason": "stage2:object_fits_target",
+   "entry_reason": "stage2:object_size_plausible",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "failed_check": "object_size_plausible",
+   "entry_buildable": true,
+   "arm": {
+    "base": {
+     "ok": true,
+     "failed": []
+    },
+    "ours": {
+     "ok": true,
+     "failed": []
+    }
+   }
+  },
+  {
+   "id": "dev_v0_0059",
+   "task": {
+    "id": "dev_v0_0059",
+    "text": "pick up the glass, then put it in the lunchbox",
+    "contract": {
+     "object": "glass",
+     "target": "lunchbox",
+     "relation": "in"
+    },
+    "object_name": "glass",
+    "target_name": "lunchbox",
+    "bucket": "eval_unseen_object",
+    "headline": true
+   },
+   "base_spec": "{\"version\": 0, \"object\": {\"shape\": \"cylinder\", \"size_m\": [0.07, 0.07, 0.15], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.05, \"xy_m\": [0.6, -0.1]}}",
+   "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.07, 0.07, 0.12], \"xy_m\": [0.42, -0.15], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"square\", \"half_m\": 0.09, \"height_m\": 0.12, \"xy_m\": [0.58, 0.12]}}",
+   "base_reason": "stage1:unknown_value",
+   "entry_reason": "stage2:target_size_plausible",
+   "base_source": "scenespec/results/hf/o_base.json",
+   "source": "scenespec/results/modal/m_m1_dev.json (donor_vote_outputs)",
+   "failed_check": "target_size_plausible",
+   "entry_buildable": true,
+   "arm": {
+    "base": {
+     "ok": null,
+     "failed": "SpecError"
+    },
+    "ours": {
+     "ok": true,
+     "failed": []
+    }
+   }
+  }
+ ],
+ "failure_bar": {
+  "stage2:object_fits_target": 90,
+  "stage2:target_size_plausible": 35,
+  "stage2:not_in_goal_at_start": 21,
+  "stage2:object_size_plausible": 20,
+  "stage1:unknown_value": 12,
+  "stage2:kind_matches_relation": 4
+ },
+ "failures": 182,
+ "dev_tasks": 257,
+ "real_next_to_sim": {
+  "rule": "Each v6 pair's object looked up with the same-kind rule of v6 shot 5 (library match level 4 or 5). A pair with no such match is replaced by the next DROID pair in episode order whose object has one.",
+  "checked": {
+   "0 marker (droid_02540)": "no same-kind match",
+   "21 orange rubber duck (droid_02783)": "no same-kind match",
+   "54 marker (droid_02569)": "no same-kind match",
+   "60 green block (droid_02249)": "Toy Building Block (level 4)",
+   "66": "live demo, no scale-run scene",
+   "91 yellow cube (droid_03832)": "no same-kind match",
+   "96 marker (droid_00008)": "no same-kind match"
+  },
+  "result": "Duck not found. No later pair has a same-kind match, so the duck and both marker pairs are dropped with no replacement; only episode 60 (green block) is shown.",
+  "pairs": [
+   {
+    "episode": 60,
+    "sentence": "Put the green block in the bowl",
+    "real": "pairs/ep060_real.jpg",
+    "id": "droid_02249",
+    "task": {
+     "text": "put the green block in the bowl",
+     "object_name": "block",
+     "contract": {
+      "object": "green block",
+      "target": "bowl",
+      "relation": "in"
+     }
+    },
+    "spec": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.04, 0.04, 0.04], \"xy_m\": [0.42, -0.12], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"container\", \"footprint\": \"round\", \"half_m\": 0.075, \"height_m\": 0.06, \"xy_m\": [0.58, 0.12]}}"
+   }
+  ]
+ }
+}

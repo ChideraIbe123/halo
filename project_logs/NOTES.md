@@ -1668,3 +1668,25 @@ under 5 MB. Frame sheet `entry_video_v7_frames.jpg`, one still every 2 s. Shot l
 | 8 Still fails | 88.4-96.4 | dev_v0_0022 (object size), dev_v0_0059 (target size) |
 | 9 What you get | 96.4-111.4 | colour reel, multi-object, real next to sim (episode 60 only), 6,000 montage |
 | 10 End card | 111.4-114.4 | gap |
+
+## 2026-12-07, night. Delivery video: v8 (replaces v7 as the delivery; v7 kept)
+
+**The delivery video is v8:** private dataset repo `video_v0/entry_video_v8.mp4` (93.9 s, 1080p). Short cut
+`video_v0/entry_video_v8_short.mp4` (23.5 s: shot 1, shot 5, the dev wall). Social loop
+`scenespec/media/video_v8/entry_video_v8_loop.mp4` (10 s, 1280 x 720, the hook beside its fixed version). GIFs
+`entry_video_v8_{h1,loop,f5}.gif`, all under 5 MB. Frame sheet, shot list (first row marks the delivery), and empty
+captions file, all in `scenespec/media/video_v8/`. Numbers: `scenespec/results/video_v8.json`; rules:
+`scenespec/video/shots_v8.json`.
+
+| Shot | Seconds | Content |
+|---|---|---|
+| 1 Hook | 0.0-5.0 | dev_v0_0005 fork into the red bowl, base, arm fails (picked as the opening example) |
+| 2 Title card | 5.0-7.5 | voiceover gap |
+| 3 Problem | 7.5-25.0 | 4 worst fits (dev_v0_0030, 0047, 0180, dev2_v0_toothpaste_02), already in goal dev_v0_0000, broken output dev_v0_0045 |
+| 4 Failure bar | 25.0-31.0 | voiceover gap |
+| 5 Fix | 31.0-46.0 | the same 5 sentences before and after |
+| 6 One take | 46.0-62.4 | dev_v0_0004, real speed |
+| 7 Proof | 62.4-74.4 | definition (gap 62.4-64.9), walls, fresh-items bar |
+| 8 Still fails | 74.4-80.4 | dev_v0_0022, dev_v0_0059 |
+| 9 What you get | 80.4-90.9 | 6 colour reel scenes, multi-object, real next to sim (episode 60), 6,000 montage |
+| 10 End card | 90.9-93.9 | voiceover gap |

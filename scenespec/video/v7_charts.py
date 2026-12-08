@@ -43,6 +43,26 @@ def failure_bar(shots):
     plt.close(fig)
 
 
+WORDS_V8 = {"stage2:object_fits_target": "object doesn't fit the target", "stage2:target_size_plausible": "target wrong size", "stage2:not_in_goal_at_start": "object already in the goal",
+            "stage2:object_size_plausible": "object wrong size", "stage1:unknown_value": "not a valid output", "stage2:kind_matches_relation": "wrong kind of target"}
+
+
+def failure_bar_v8(shots):
+    """Video v8's bar: plain labels with the count in the label."""
+    fig = figure()
+    ax = fig.add_axes([0.36, 0.14, 0.58, 0.6], facecolor=BG)
+    items = list(shots["failure_bar"].items())[::-1]
+    ax.barh([f"{WORDS_V8[k]}  {v}" for k, v in items], [v for _, v in items], color=RED)
+    ax.tick_params(colors=FG, labelsize=26, length=0)
+    for side in ("top", "right", "bottom", "left"):
+        ax.spines[side].set_visible(False)
+    ax.set_xticks([])
+    fig.text(0.06, 0.86, f"Before fine-tuning: {shots['failures']} of {shots['dev_tasks']} dev tasks fail", color=FG, fontsize=46, weight="bold")
+    fig.text(0.06, 0.80, "by first failed check (Gemma 4 26B, saved dev answers)", color=DIM, fontsize=24)
+    fig.savefig(OUT / "failure_bar_v8.png", facecolor=BG)
+    plt.close(fig)
+
+
 def size_chart(shots):
     pts = shots["size_points"]
     band = shots["size_band"]
@@ -109,6 +129,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     shots = json.loads((HERE / "shots_v7.json").read_text())
     failure_bar(shots)
+    failure_bar_v8(shots)
     size_chart(shots)
     fresh_bar()
     print(sorted(p.name for p in OUT.glob("*.png")))

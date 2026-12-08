@@ -2353,3 +2353,19 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   no same-kind duck; no later DROID pair has a same-kind match, so only episode 60 (green block) is kept; (4) shot 6
   runs 16.4 s, not about 10, because the arm at real speed takes 12.3 s; (5) the voiceover gaps are the title card,
   the failure bar, the size chart, the definition card and the end card. v6 kept; v7 is the delivery.
+- 2026-12-07, night, part 6. Participant's block "Video v8: rebuild the story around fit failures". No training, no
+  scoring, no sealed sets. Selection scenespec/video/select_v8.py -> shots_v8.json, saved dev answers only. Fit ratio =
+  the object's footprint over the target's opening as the checker measures them (footprint at the object's yaw, the
+  diagonal in a round container, against twice half_m; on a surface the narrow side). "Arm visibly fails" = the
+  scripted arm fails at least one of its checks on base's scene. My own decisions: (1) objects stage 4 gives no
+  verdict on (pen, pencil, straw, chopstick) are skipped, since the simulated gripper cannot hold them at all, so their
+  arm failure says nothing about fit (this removed dev_v0_0077, chopstick, ratio 2.25); (2) the ranking pool is the 72
+  fit-first failures the entry fixes, not all 90 (dev_v0_0036 ties the top ratio but the entry fails it), so the label
+  reads "4 worst fits of 90 (ranked among the 72 the entry fixes)"; (3) the fix line shows both numbers, footprint and
+  opening, because in 4 of the 5 the entry stands the object upright rather than widening the cup; (4) the
+  already-in-goal line shows the checker's start gap. v7 kept; v8 is the delivery.
+- 2026-12-07, night, part 6, after the first v8 render. dev_v0_0154 (spatula) fails the scripted arm locally but its
+  recorded run on Modal passes (a borderline physics result that differs between machines). Rule applied: the 4 worst
+  fits are the first 4 of the ranked candidates whose run recorded for the video fails; the problem clip chooses them
+  and the fix clip refuses to render if a base run passes there. The spatula is replaced by dev2_v0_toothpaste_02
+  (ratio 1.93).

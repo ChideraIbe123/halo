@@ -1,0 +1,211 @@
+{
+ "note": "Video v8, THE DELIVERY VIDEO: the story told through fit failures. Every scene a saved output of the model named on screen; rules in scenespec/video/shots_v8.json.",
+ "delivery": true,
+ "full": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v8.mp4",
+  "seconds": 93.9,
+  "bytes": 31861163
+ },
+ "short": {
+  "file": "hf://datasets/Chidera123/gemma4-lora-main-files/video_v0/entry_video_v8_short.mp4",
+  "seconds": 23.5,
+  "parts": "shot 1, shot 5, the dev wall"
+ },
+ "loop": {
+  "file": "scenespec/media/video_v8/entry_video_v8_loop.mp4",
+  "seconds": 10.0,
+  "size": "1280 x 720",
+  "content": "the hook dev_v0_0005 beside its fixed version"
+ },
+ "gifs": [
+  "entry_video_v8_h1.gif (1.6 MB)",
+  "entry_video_v8_loop.gif (3.6 MB)",
+  "entry_video_v8_f5.gif (2.6 MB)"
+ ],
+ "frame_sheet": "scenespec/media/video_v8/entry_video_v8_frames.jpg (one still every 2 s)",
+ "shot_list": "scenespec/media/video_v8/entry_video_v8_shot_list.json",
+ "captions": "scenespec/media/video_v8/entry_video_v8_captions.vtt (empty cues at the voiceover gaps)",
+ "voiceover_gaps_s": [
+  [
+   5.0,
+   7.5
+  ],
+  [
+   25.0,
+   31.0
+  ],
+  [
+   62.4,
+   64.9
+  ],
+  [
+   90.9,
+   93.9
+  ]
+ ],
+ "worst_fit": [
+  {
+   "task_id": "dev_v0_0030",
+   "object": "fork",
+   "target": "cup",
+   "sentence": "put the fork in the coffee cup on the right",
+   "base_footprint_m": 0.202,
+   "base_opening_m": 0.08,
+   "entry_footprint_m": 0.034,
+   "entry_opening_m": 0.08,
+   "ratio": 2.53,
+   "base_object_size_m": [
+    0.2,
+    0.03,
+    0.01
+   ],
+   "entry_object_size_m": [
+    0.03,
+    0.015,
+    0.18
+   ],
+   "base_arm_failed_in_video": [
+    "goal_reached"
+   ]
+  },
+  {
+   "task_id": "dev_v0_0047",
+   "object": "toothbrush",
+   "target": "cup",
+   "sentence": "put the toothbrush inside the silver cup",
+   "base_footprint_m": 0.191,
+   "base_opening_m": 0.08,
+   "entry_footprint_m": 0.025,
+   "entry_opening_m": 0.076,
+   "ratio": 2.39,
+   "base_object_size_m": [
+    0.19,
+    0.02,
+    0.015
+   ],
+   "entry_object_size_m": [
+    0.02,
+    0.015,
+    0.18
+   ],
+   "base_arm_failed_in_video": [
+    "goal_reached"
+   ]
+  },
+  {
+   "task_id": "dev_v0_0180",
+   "object": "knife",
+   "target": "mug",
+   "sentence": "put the black knife into the mug cup",
+   "base_footprint_m": 0.202,
+   "base_opening_m": 0.1,
+   "entry_footprint_m": 0.023,
+   "entry_opening_m": 0.08,
+   "ratio": 2.02,
+   "base_object_size_m": [
+    0.2,
+    0.03,
+    0.01
+   ],
+   "entry_object_size_m": [
+    0.022,
+    0.008,
+    0.19
+   ],
+   "base_arm_failed_in_video": [
+    "goal_reached"
+   ]
+  },
+  {
+   "task_id": "dev2_v0_toothpaste_02",
+   "object": "toothpaste",
+   "target": "cup",
+   "sentence": "pick the toothpaste and put it in the cup",
+   "base_footprint_m": 0.193,
+   "base_opening_m": 0.1,
+   "entry_footprint_m": 0.057,
+   "entry_opening_m": 0.08,
+   "ratio": 1.93,
+   "base_object_size_m": [
+    0.19,
+    0.035,
+    0.035
+   ],
+   "entry_object_size_m": [
+    0.04,
+    0.04,
+    0.18
+   ],
+   "base_arm_failed_in_video": [
+    "goal_reached"
+   ]
+  }
+ ],
+ "worst_fit_candidates_tried_in_video": [
+  {
+   "id": "dev_v0_0030",
+   "recorded_arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0047",
+   "recorded_arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev_v0_0154",
+   "recorded_arm_failed": []
+  },
+  {
+   "id": "dev_v0_0180",
+   "recorded_arm_failed": [
+    "goal_reached"
+   ]
+  },
+  {
+   "id": "dev2_v0_toothpaste_02",
+   "recorded_arm_failed": [
+    "goal_reached"
+   ]
+  }
+ ],
+ "hook": {
+  "task_id": "dev_v0_0005",
+  "sentence": "put the fork inside the red bowl",
+  "ratio": 1.26,
+  "base_footprint_m": 0.202,
+  "base_opening_m": 0.16,
+  "entry_footprint_m": 0.182,
+  "entry_opening_m": 0.24,
+  "in_worst_4": false,
+  "label": "picked as the opening example",
+  "base_arm_failed_in_video": [
+   "goal_reached"
+  ]
+ },
+ "already_in_goal": {
+  "task_id": "dev_v0_0000",
+  "sentence": "pick up the white plush toy and put it in the pot",
+  "base_arm_failed_in_video": [
+   "goal_reached"
+  ]
+ },
+ "broken": {
+  "task_id": "dev_v0_0045"
+ },
+ "ours": [
+  {
+   "task_id": "dev_v0_0022",
+   "failed_check": "object_size_plausible"
+  },
+  {
+   "task_id": "dev_v0_0059",
+   "failed_check": "target_size_plausible"
+  }
+ ],
+ "fit_first_failures": 90,
+ "fit_first_failures_entry_passes": 72,
+ "kept": "v7 and earlier, in the dataset repo"
+}

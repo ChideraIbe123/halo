@@ -522,3 +522,7 @@ Billing summary: 208.78 dollars of ephemeral apps; 35.02 dollars in the blocks o
 - 2026-12-07, night, part 5. Video v7 render (app render-job): 7 scene clips on T4, 4 card and wall clips on CPU,
   assembly on CPU; then a re-render of the proof clip (title fix) and a second assembly. Estimate 0.30 to 0.45
   dollars; spent about 0.19 (Ephemeral 211.61 -> 211.80). Balance about 18.20, above the 17 floor.
+- 2026-12-07, night, part 6. Video v8 render (app render-job): 5 scene clips on T4, 2 CPU clips, assembly; then a
+  re-render of the problem, fix, hook and loop clips after the spatula's recorded arm run passed on Modal (the worst
+  fits are now chosen from the recorded runs), and a second assembly. Estimate 0.15 to 0.25 dollars. Ephemeral
+  211.81 -> 211.98. Balance above the 17 floor.

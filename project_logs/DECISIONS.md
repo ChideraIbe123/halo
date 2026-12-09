@@ -2535,3 +2535,31 @@ Entry, eval command and scores unchanged; demo only. Written before the deploy a
   Live: "put the marker in the cup" 115 s (cold, to start the GPU), then "put the mug on the plate" 62 s warm; both
   sides shown, base red on "sizes and fit" with matching text, entry passes all four; limits counted 3/15 -> 2/14 ->
   1/13; counters reset to 0 afterwards. Credits used 216.47 -> 216.67 (about 0.20, lags); balance about 13.33.
+
+## 2026-12-09. Final model card and dataset card (block "Final model card and dataset card")
+
+No training, no scoring, no paid calls. Both Hugging Face repos stay private.
+
+- Files: `competition/MODEL_CARD_DRAFT.md` and `competition/DATASET_CARD_DRAFT.md` renamed to `MODEL_CARD.md` and
+  `DATASET_CARD.md` and rewritten; each uploaded as README.md (model repo commit 4d5b3c1b, dataset repo commit
+  9231d4bc). The adapter weights are unchanged; only README.md was added.
+- `base_model: google/gemma-4-26B-A4B-it`, the `MODEL` of `scenespec/eval.py` (revision 4d7ae498, named in the
+  card's code). Added `base_model_relation: adapter`.
+- Score numbers from `competition/writeup_material/FACTS.md`. Numbers not on the sheet come from the repo files
+  named next to them: row counts (counted from the files, which match the Hub copies byte for byte), the size table
+  and held-out counts (`size_table_v1.json`, `names_v12_split.json`, `sft_v12_summary.json`), the contamination
+  result (`scenespec/results/contamination_v2.json`, against `sft_multi_v1.jsonl`: 0 exact matches in every set).
+- How to use: the example is dev task `dev_v0_0084` "put the blue pen in the bowl" (an unseen object and target
+  pair), the adapter's saved greedy answer from `scenespec/results/modal/m_m1_dev.json`. Chosen because the adapter
+  alone passes it and its answer is also the judged (donor vote) answer, so the snippet (plain adapter, eval prompt
+  via `build_prompt`) gives exactly that output. The build-and-check line was run locally on CPU: stages 1 to 3 pass.
+- Frontier table: the multi-object column's base Gemma entry is its few-shot row (14), the only base row of that
+  test. No API dollars are on the facts sheet for the multi-object rows, so none are shown.
+- Model repo folder `aux` (the second adapter of `--vote`) is now described; the draft did not mention it.
+- Dataset card: `size_categories` corrected to 10K<n<100K (26,679 rows). Configs `sft_multi_v1` (default),
+  `sft_v12`, `scenes_6000`. Mesh, video frame and shape sources added to the license table (YCB, Google Scanned
+  Objects, Objaverse per NOTICE.txt; lerobot/droid_100; nvidia/USDCraft-10K). `MUJOCO_LOG.TXT` in the dataset repo is
+  a stray log; listed as such, not deleted.
+- Viewer: Hugging Face shows no dataset viewer for private datasets on a free account ("only supported for PRO users
+  and Enterprise Hub organizations"). The three configs load with `datasets.load_dataset` from the Hub (26,679,
+  20,679 and 6,000 rows), so the viewer should work once the repo is public; it is not checked live.

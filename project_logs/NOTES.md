@@ -1142,7 +1142,7 @@ Object size in range: over all tasks of the set, the answer passes stage 1 and t
 
 Covers work through 2026-12-05. Per-block entries are in `scenespec/results/platform_usage_v0.json`.
 
-**Card drafts** (not published): `competition/MODEL_CARD_DRAFT.md`, `competition/DATASET_CARD_DRAFT.md`.
+**Card drafts** (not published): `competition/MODEL_CARD.md`, `competition/DATASET_CARD.md` (final since 2026-12-09; were the drafts).
 
 **Trajectories, prepared only** (`scenespec/tools/prepare_trajectories.py`, `scenespec/results/trajectories_prepare_v0.json`; nothing uploaded).
 

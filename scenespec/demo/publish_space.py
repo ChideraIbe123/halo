@@ -13,6 +13,8 @@ from pathlib import Path
 
 from huggingface_hub import HfApi
 
+from scenespec.demo.pipeline import rejudge
+
 HERE = Path(__file__).parent
 REPO = HERE.parents[1]
 README = "---\ntitle: Task sentence to checked robot scene\nemoji: 📦\ncolorFrom: blue\ncolorTo: gray\nsdk: static\npinned: false\n---\n\nTask sentence to checked robot scene.\n"
@@ -30,7 +32,7 @@ def build(story, folder, endpoint):
     (folder / "README.md").write_text(README)
 
     def media(side, into):
-        out = dict(side)
+        out = rejudge(side)
         for field in ("picture", "clip"):
             if side.get(field):
                 shutil.copy(story / side[field], static / into / side[field])

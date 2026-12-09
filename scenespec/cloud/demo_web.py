@@ -17,7 +17,7 @@ Settings are read from the environment at deploy time and fixed in the image:
     DEMO_GPU        GPU type                                                  (default: GPU below)
     DEMO_IDLE_S     seconds the GPU container stays up after a request        (default 30)
     DEMO_DAILY_CAP  live requests a day, UTC; stored answers do not count    (default 3)
-    DEMO_TOTAL_CAP  live requests in all, ever; a hard stop                   (default 7)
+    DEMO_TOTAL_CAP  live requests in all, ever; a hard stop                   (default 15)
 
     modal deploy scenespec/cloud/demo_web.py                      # deploy (prints the URL of `front`)
     modal run scenespec/cloud/demo_web.py::render_test            # CPU-only check of the picture and clip path
@@ -38,7 +38,7 @@ NAMES = os.environ.get("DEMO_NAMES", "scenespec/data/train_names_v12.json")     
 GPU = os.environ.get("DEMO_GPU", "A100-80GB")          # 80 GB fits the model (54.4 GB peak); same request times as an H100 at 2.69 against 4.29 dollars an hour
 IDLE_S = int(os.environ.get("DEMO_IDLE_S", "30"))
 DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "3"))
-TOTAL_CAP = int(os.environ.get("DEMO_TOTAL_CAP", "7"))
+TOTAL_CAP = int(os.environ.get("DEMO_TOTAL_CAP", "15"))
 ORIGINS = ["https://chidera123-demo.static.hf.space", "https://chidera123-demo.hf.space"]          # the demo Space's page (a static Space is served from the first)
 RUNS_PER_MINUTE = 4          # live-request attempts a minute, all callers together
 GPU_LIMIT_S = 180          # one live request's GPU call is stopped after this (a warm request takes about 55 s)
@@ -188,6 +188,8 @@ def front():
             return dict(job=job, done=False, stage=info.get("stage", "starting GPU"), elapsed_s=elapsed)
         except Exception as error:      # noqa: BLE001 - the job failed: say so plainly
             return dict(job=job, done=True, failed=f"the job failed ({type(error).__name__})", elapsed_s=elapsed)
+        if not (isinstance(answer, dict) and any(isinstance(answer.get(s), dict) and answer[s].get("badges") and not answer[s].get("no_answer") for s in ("before", "after"))):
+            return dict(job=job, done=True, failed="the model gave no answer this time", elapsed_s=elapsed, limits=limits())          # never stored: asking again runs again
         stored[info["key"]] = answer
         return dict(answer, job=job, done=True, live=True, elapsed_s=elapsed, limits=limits())
 

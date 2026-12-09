@@ -553,3 +553,11 @@ dollars, cap 3, floor 13 for the block. Balance after: about 13.95.
 
 Estimate before: about 0.80, cap 1.50. Credits used 215.94 -> 216.53; balance about 13.47 (floor 12 for this block).
 Live limits: 3 a day, 7 in all; worst case to December 18 about 4.84 dollars.
+
+### 2026-12-09. Demo v2 fixes
+
+Estimate before: about 0.25 dollars (one cold request to start the GPU, then one warm test); cap 0.50, floor 12.
+Credits used before: 216.47 (balance about 13.53). Re-judging stored answers and rebuilding the Space cost nothing.
+| live test | `web-job`, A100 80 GB | marker in the cup 115 s (cold), mug on the plate 62 s (warm) | | about 0.20 (credits 216.47 -> 216.67, lags) | badges match the failure text |
+
+Live limits now 3 a day, 15 in all; worst case to December 18 about 8.15 dollars. Counters reset after the test.

@@ -362,5 +362,45 @@
   "spent_about": 0.59,
   "balance_about": 13.47,
   "note": "the billing summary lags"
+ },
+ "fixes_2026_12_09": {
+  "badge_2": "renamed 'sizes and fit'; red when any stage 2 check fails (badges_of in scenespec/demo/pipeline.py); failure text grouped by badge, so a badge is red exactly when it has failure text",
+  "rechecked": "9 stored examples (18 sides) and 4 live answers kept on Modal, re-judged from saved checks; all consistent; 6 base sides of the stored examples and the banana's base side turned 'sizes and fit' red (object doesn't fit / already in the goal)",
+  "empty_banana": "not empty: the live job returned both sides (kept on Modal; base fails fit and the arm, entry passes all four); the test report never read the page after that run. Guard added: a reply with no answer on either side is not stored and the page says 'The model gave no answer this time.' and shows the closest stored example; a side with an empty model output says so in its column",
+  "limits": {
+   "daily": 3,
+   "total": 15
+  },
+  "worst_case": {
+   "per_request_s": 510,
+   "gpu_dollars": 6.2,
+   "front_dollars": 1.95,
+   "total": 8.15,
+   "note": "above the earlier 5 dollar bound; could take the balance below the 12 floor"
+  },
+  "live_test": [
+   {
+    "sentence": "put the marker in the cup",
+    "kind": "cold (starts the GPU)",
+    "seconds": 115,
+    "before": "fails: sizes and fit (object doesn't fit the target, target wrong size)",
+    "after": "passes all four"
+   },
+   {
+    "sentence": "put the mug on the plate",
+    "kind": "warm",
+    "seconds": 62,
+    "before": "fails: sizes and fit (object wrong size)",
+    "after": "passes all four"
+   }
+  ],
+  "counters_reset_after": true,
+  "money": {
+   "credits_used_before": 216.47,
+   "credits_used_after": 216.67,
+   "spent_about": 0.2,
+   "balance_about": 13.33,
+   "note": "the billing summary lags"
+  }
  }
 }

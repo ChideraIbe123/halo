@@ -19,8 +19,8 @@ DATA = Path(__file__).parents[1] / "data"
 ADAPTER = "Chidera123/gemma4-26b-a4b-lora-main"          # defaults; the endpoint passes its own (scenespec/cloud/demo_web.py)
 NAMES = DATA / "train_names_v12.json"
 STRENGTH, NEW_TOKENS, CLIP_FPS, CLIP_SECONDS = 0.5, 256, 15, 8
-BADGES = ("valid output", "sizes in range", "scene settles", "arm places it")          # video v11's four checks
-SIZE_CHECKS = ("object_size_plausible", "target_size_plausible")
+BADGES = ("valid output", "sizes and fit", "scene settles", "arm places it")          # video v11's four checks; the second covers every stage 2 check
+NO_ANSWER = "the model gave no answer this time"
 PLAIN = {"object_fits_target": "object doesn't fit the target", "target_size_plausible": "target wrong size", "not_in_goal_at_start": "object already in the goal",
          "object_size_plausible": "object wrong size", "kind_matches_relation": "wrong kind of target", "graspable_width": "too wide for the gripper",
          "compiles": "scene doesn't build", "model_is_trusted": "scene not trusted", "no_penetration_at_start": "things overlap at the start",
@@ -35,11 +35,40 @@ def plain(check):
     return PLAIN.get(check, "not a valid output" if check.startswith("stage1:") else check)
 
 
+def badges_of(valid, checks, sim, arm):
+    """{badges, reasons, failed}: badge k is red exactly when reasons[k] is not empty. valid: False for an answer that is
+    not a valid spec; checks: stage 2 {check: True/False/None}; sim: stage 3 {check: bool}; arm: {check: bool}, or None
+    where the arm did not run. failed is the reasons in badge order, each once."""
+    if not valid:
+        reasons = [["not a valid output"], [], [], []]
+        return dict(badges=[False, None, None, None], reasons=reasons, failed=reasons[0])
+    reasons = [[], [plain(k) for k, v in (checks or {}).items() if v is False], [plain(k) for k, v in (sim or {}).items() if not v], [plain(f"arm:{k}") for k, v in (arm or {}).items() if not v]]
+    badges = [True, (not reasons[1]) if checks else None, (not reasons[2]) if sim else None, (not reasons[3]) if arm else None]
+    failed = list(dict.fromkeys(text for group in reasons for text in group))
+    return dict(badges=badges, reasons=reasons, failed=failed)
+
+
+ARM_TEXT = {text: key.removeprefix("arm:") for key, text in PLAIN.items() if key.startswith("arm:")}
+
+
+def rejudge(saved):
+    """A side judged before badges_of existed, with its badges, reasons and failed recomputed from its saved checks and
+    sim; the arm's checks come from its saved arm badge and failure text when the side has no `arm`."""
+    if saved.get("no_answer") or not saved.get("badges") or saved["badges"][0] is not True:
+        return dict(saved, **({} if saved.get("no_answer") else badges_of(False, None, None, None)))
+    arm = saved.get("arm")
+    if arm is None and saved["badges"][3] is not None:
+        arm = {ARM_TEXT[t]: False for t in saved.get("failed", []) if t in ARM_TEXT} or {"all": True}
+    return dict(saved, arm=arm, **badges_of(True, saved.get("checks"), saved.get("sim"), arm))
+
+
 def side(task, text, sizes, menagerie, verdict=None):
-    """One answer judged as video v11 shows it: {badges: [valid output, sizes in range, scene settles, arm places it]
-    (True, False or None for no verdict), failed: checks that failed in plain words (checker first, then the arm),
-    passes: checker stages 1 to 3, as the eval command counts them}. `verdict`, when given, is a saved result row of
-    the eval command and supplies stages 1 to 3 (stored examples); the arm always runs here."""
+    """One answer judged as video v11 shows it: badges_of's {badges: [valid output, sizes and fit, scene settles, arm
+    places it], reasons, failed} plus passes: checker stages 1 to 3, as the eval command counts them. `verdict`, when
+    given, is a saved result row of the eval command and supplies stages 1 to 3 (stored examples); the arm always runs
+    here. An empty answer says so (NO_ANSWER) instead of a parse error."""
+    if not (text or "").strip():
+        return dict(badges_of(False, None, None, None), failed=[NO_ANSWER], reasons=[[NO_ANSWER], [], [], []], passes=False, mjcf=None, no_answer=True)
     from scenespec.compile import build_scene_spec      # noqa: PLC0415 - needs mujoco
     from scenespec.controller import check_controller      # noqa: PLC0415
     from scenespec.geometry import STAGE4_UNSUPPORTED_OBJECTS, Contract, check_geometry      # noqa: PLC0415
@@ -49,25 +78,21 @@ def side(task, text, sizes, menagerie, verdict=None):
     try:
         spec = parse_spec(text or "")
     except SpecError as error:
-        return dict(badges=[False, None, None, None], failed=[plain(f"stage1:{error.reason}")], passes=False, mjcf=None, stage1_reason=error.reason)
+        return dict(badges_of(False, None, None, None), passes=False, mjcf=None, stage1_reason=error.reason)
     contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
     geometry = dict(verdict["checks"]) if verdict else check_geometry(spec, contract, sizes)
     sim, _ = check_sim(spec, contract.relation, Path(menagerie))
     settles = all(sim.values())
-    sizes_seen = [geometry.get(k) for k in SIZE_CHECKS if geometry.get(k) is not None]
-    sizes_ok = None if not sizes_seen else all(sizes_seen)
-    arm, arm_failed = None, []
+    arm = None
     if settles and contract.object_name not in STAGE4_UNSUPPORTED_OBJECTS:
-        checks4, _ = check_controller(spec, contract.relation, Path(menagerie))
-        arm, arm_failed = all(checks4.values()), [f"arm:{k}" for k, v in checks4.items() if not v]
-    failed = [k for k, v in geometry.items() if v is False] + [k for k, v in sim.items() if not v]
+        arm, _ = check_controller(spec, contract.relation, Path(menagerie))
     passes = verdict["passed"] if verdict else (all(v is not False for v in geometry.values()) and settles)
     mjcf = None
     if settles:
         scene = build_scene_spec(spec, Path(menagerie))
         scene.compile()
         mjcf = scene.to_xml()
-    return dict(badges=[True, sizes_ok, settles, arm], failed=[plain(k) for k in failed + arm_failed], passes=passes, mjcf=mjcf, checks=geometry, sim=sim)
+    return dict(badges_of(True, geometry, sim, arm), passes=passes, mjcf=mjcf, checks=geometry, sim=sim, arm=arm)
 
 
 def object_box(text):

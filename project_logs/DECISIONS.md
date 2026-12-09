@@ -2505,3 +2505,33 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
     wide), from the published files served locally with headless Chrome (CORS checks off so the live limits load);
     the published `index.html` is byte-identical to the local copy. The extension cannot take full-page captures.
   - Money: credits used 215.94 -> 216.53, about 0.59 dollars (the summary lags); balance about 13.47, floor 12.
+
+## 2026-12-09. Demo v2 fixes (block "Demo v2 fixes", December 8 night)
+
+Entry, eval command and scores unchanged; demo only. Written before the deploy and the live test.
+
+- **Badge 2 is "sizes and fit".** It is red when any stage 2 check fails: object or target wrong size, object doesn't
+  fit the target, object already in the goal, wrong kind of target, too wide for the gripper. One function
+  (`badges_of` in `scenespec/demo/pipeline.py`) makes the four badges and, for each badge, the failed checks in plain
+  words, so a badge is red exactly when it has failure text. The page writes the failure text grouped by badge.
+  Stored examples are re-judged from their saved checks (`rejudge`) when the Space is built; the live answers already
+  kept on Modal (3 sentences) are re-judged the same way in place. No re-render, no money.
+- **The "empty" banana result.** Finding: the live job for "pick up the banana and put it in the bowl" returned a
+  full answer on both sides (kept on Modal: base fails fit and the arm, the entry passes all four), and the page shows
+  it. The empty cells were in Claude's report of the test, not in the page: the page was not looked at after that
+  run. Guard added anyway: a job whose reply has no answer on either side is reported as "the model gave no answer
+  this time", is not stored, and the page shows that sentence with the closest stored example, labelled as stored. A
+  side whose model output is empty shows "The model gave no answer this time." in its column, never an empty column.
+- **Limits:** 3 live requests a day (UTC), total raised from 7 to 15 (participant's number). Worst case to December
+  18: 15 x (300 + 180 + 30 s) x 0.00081 = 6.20 dollars of GPU, plus the CPU front kept awake 1.95; total 8.15. This
+  is above the earlier 5 dollar bound, and against a balance of about 13.53 it could take the balance to about 5.4,
+  below the 12 floor. Flagged to the participant; the number is theirs.
+- **Live test:** one warm sentence. A warm GPU needs one request just before, so two live requests are sent (one to
+  start the GPU, then the test sentence within the 30 s idle window). Estimate about 0.25 dollars; cap 0.50. Counters
+  reset afterwards.
+- 2026-12-09, outcome. Deployed (total cap 15) and the Space rebuilt (still private). Page checks: on all 9 stored
+  examples the red badges equal the badges named in the failure text; a faked empty reply shows "The model gave no
+  answer this time." and the closest stored example; a faked one-sided empty reply shows that sentence in its column.
+  Live: "put the marker in the cup" 115 s (cold, to start the GPU), then "put the mug on the plate" 62 s warm; both
+  sides shown, base red on "sizes and fit" with matching text, entry passes all four; limits counted 3/15 -> 2/14 ->
+  1/13; counters reset to 0 afterwards. Credits used 216.47 -> 216.67 (about 0.20, lags); balance about 13.33.

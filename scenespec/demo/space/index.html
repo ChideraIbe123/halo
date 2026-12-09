@@ -117,7 +117,9 @@
 </main>
 <script>
 const API = "__ENDPOINT__";          // the live model (Modal); no token: its daily and total caps bound the cost
-const BADGES = ["valid output", "sizes in range", "scene settles", "arm places it"];
+const BADGES = ["valid output", "sizes and fit", "scene settles", "arm places it"];
+const NO_ANSWER = "The model gave no answer this time.";
+const answered = s => !!(s && Array.isArray(s.badges) && !s.no_answer);
 const SIDES = { before: ["Before fine-tuning", "Gemma 4 26B"], after: ["After fine-tuning", "Gemma 4 26B + our LoRA"] };
 const $ = id => document.getElementById(id);
 const norm = text => text.trim().replace(/\s+/g, " ").toLowerCase();
@@ -135,11 +137,20 @@ function panel(name, s, live) {
   let html = `<h3>${title}</h3><p class="who">${who}</p>`;
   const pic = s.picture_url || (s.picture ? "data:image/jpeg;base64," + s.picture : "");
   const clip = s.clip_url || (s.clip ? "data:video/mp4;base64," + s.clip : "");
+  if (!answered(s)) {          // never an empty column: say plainly that this side has no answer
+    html += `<div class="noscene">${NO_ANSWER}</div>`;
+    html += `<div class="badges">${BADGES.map((b, k) => badge(b, k === 0 ? false : null)).join("")}</div>`;
+    html += `<p class="failed">Failed: valid output: ${esc(NO_ANSWER.slice(0, -1).toLowerCase())}</p>`;
+    if (live) html += `<p class="verdict"><a href="#" onclick="nearest(); return false;">Show the closest stored example</a></p>`;
+    return html;
+  }
   if (clip) html += `<video src="${clip}" controls muted loop playsinline autoplay ${pic ? `poster="${pic}"` : ""}></video>`;
   else if (pic) html += `<img src="${pic}" alt="${title}: the compiled scene">`;
   else html += `<div class="noscene">No scene: the answer is not a valid scene spec.</div>`;
-  html += `<div class="badges">${BADGES.map((b, k) => badge(b, s.badges ? s.badges[k] : null)).join("")}</div>`;
-  if (s.failed && s.failed.length) html += `<p class="failed">Failed: ${s.failed.map(esc).join("; ")}</p>`;
+  html += `<div class="badges">${BADGES.map((b, k) => badge(b, s.badges[k])).join("")}</div>`;
+  const reasons = s.reasons || [];          // reasons[k]: why badge k is red; the red badges and this text always agree
+  const lines = BADGES.map((b, k) => reasons[k] && reasons[k].length ? `${b}: ${reasons[k].map(esc).join(", ")}` : "").filter(Boolean);
+  if (lines.length) html += `<p class="failed">Failed: ${lines.join("; ")}</p>`;
   html += `<p class="verdict">${s.passes ? "The checker accepts this scene." : (clip ? "The checker rejects this answer; the arm's run is shown to illustrate." : "The checker rejects this answer.")}</p>`;
   if (s.shape) html += `<p class="cap">Shape drawn: ${esc(s.shape.split(":")[0])}</p>`;
   html += `<details><summary>Scene spec</summary><pre>${esc(s.spec || "")}</pre>${s.mjcf ? `<a download="${name}_scene.xml" href="data:application/xml;charset=utf-8,${encodeURIComponent(s.mjcf)}">Download the MuJoCo file</a>` : ""}</details>`;
@@ -189,6 +200,7 @@ function fallback(message) {
   const near = closest($("sentence").value);
   if (near) { const typed = $("sentence").value; example(near, `Stored example, not a live result: the closest stored sentence to "${typed}". Saved outputs on the dev set.`); }
 }
+function nearest() { fallback(NO_ANSWER + " Showing the closest stored example instead."); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function run() {
   const sentence = $("sentence").value;
@@ -213,10 +225,11 @@ async function run() {
       d = await r.json();
       if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : ("HTTP " + r.status));
     }
-    if (d.failed) failed = "The live run failed: " + d.failed + ".";
+    if (d.failed) failed = d.failed === "the model gave no answer this time" ? NO_ANSWER : "The live run failed: " + d.failed + ".";
   } catch (e) { failed = String(e.message || e); }
   clearInterval(tick);
   $("go").disabled = false;
+  if (!failed && !answered(d.before) && !answered(d.after)) failed = NO_ANSWER;          // a reply with no answer on either side is never shown as empty columns
   if (failed) { fallback(failed + " Showing the closest stored example instead."); return; }
   if (d.limits) showLimits(d.limits);
   kept[norm(sentence)] = d;

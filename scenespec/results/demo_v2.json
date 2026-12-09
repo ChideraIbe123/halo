@@ -1,0 +1,366 @@
+{
+ "note": "Demo v2 (2026-12-08): stored content drawn on Modal CPU under the video v11 rules, live measurements and the 3 browser tests. Demo only: no score comes from here.",
+ "space": "https://huggingface.co/spaces/Chidera123/demo (private, static)",
+ "endpoint_app": "web-job (front on CPU, Web on one A100 80 GB)",
+ "badges": [
+  "valid output",
+  "sizes in range",
+  "scene settles",
+  "arm places it"
+ ],
+ "examples": {
+  "ex0": {
+   "task_id": "dev_v0_0005",
+   "sentence": "put the fork inside the red bowl",
+   "why": "the opening example of video v11",
+   "before": {
+    "badges": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "failed": [
+     "object doesn't fit the target",
+     "arm doesn't get it into the goal"
+    ],
+    "passes": false,
+    "shape": "library"
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "library"
+   }
+  },
+  "ex1": {
+   "task_id": "dev_v0_0010",
+   "sentence": "put the fork in the bowl",
+   "why": "fit failure, video v11",
+   "before": {
+    "badges": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "failed": [
+     "object doesn't fit the target",
+     "object already in the goal",
+     "arm doesn't get it into the goal"
+    ],
+    "passes": false,
+    "shape": "library"
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "library"
+   }
+  },
+  "ex2": {
+   "task_id": "dev_v0_0120",
+   "sentence": "put the brush in the brown bowl",
+   "why": "fit failure, video v11",
+   "before": {
+    "badges": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "failed": [
+     "object doesn't fit the target",
+     "arm doesn't get it into the goal"
+    ],
+    "passes": false,
+    "shape": "box"
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "box"
+   }
+  },
+  "ex3": {
+   "task_id": "dev2_v0_toothpaste_03",
+   "sentence": "pick up the toothpaste from the counter and put it in the container",
+   "why": "fit failure, video v11",
+   "before": {
+    "badges": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "failed": [
+     "object doesn't fit the target",
+     "arm doesn't get it into the goal"
+    ],
+    "passes": false,
+    "shape": "box"
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "box"
+   }
+  },
+  "ex4": {
+   "task_id": "dev_v0_0048",
+   "sentence": "put the carrot in the red bowl",
+   "why": "fit failure, video v11",
+   "before": {
+    "badges": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "failed": [
+     "object doesn't fit the target",
+     "arm doesn't get it into the goal"
+    ],
+    "passes": false,
+    "shape": "box"
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "box"
+   }
+  },
+  "ex5": {
+   "task_id": "dev_v0_0000",
+   "sentence": "pick up the white plush toy and put it in the pot",
+   "why": "already in the goal, video v11",
+   "before": {
+    "badges": [
+     true,
+     false,
+     false,
+     null
+    ],
+    "failed": [
+     "object already in the goal",
+     "object wrong size",
+     "things overlap at the start",
+     "object touches the target at the start",
+     "object slides or falls",
+     "things overlap at rest"
+    ],
+    "passes": false,
+    "shape": "box"
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "box"
+   }
+  },
+  "ex6": {
+   "task_id": "dev_v0_0045",
+   "sentence": "put the lemon in the box",
+   "why": "broken output, video v11",
+   "before": {
+    "badges": [
+     false,
+     null,
+     null,
+     null
+    ],
+    "failed": [
+     "not a valid output"
+    ],
+    "passes": false,
+    "shape": null
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "library"
+   }
+  },
+  "ex7": {
+   "task_id": "dev_v0_0001",
+   "sentence": "pick up the pineapple plush toy and put it in the bowl",
+   "why": "both pass: the first 2 such dev tasks in task id order",
+   "before": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "box"
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "box"
+   }
+  },
+  "ex8": {
+   "task_id": "dev_v0_0002",
+   "sentence": "put the purple toy into the dish",
+   "why": "both pass: the first 2 such dev tasks in task id order",
+   "before": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "box"
+   },
+   "after": {
+    "badges": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "failed": [],
+    "passes": true,
+    "shape": "box"
+   }
+  }
+ },
+ "gallery": {
+  "scenes": 24,
+  "shape_source": {
+   "library": 24,
+   "box": 0
+  }
+ },
+ "pairs": [
+  "ep060 (green block)"
+ ],
+ "live_measurements": [
+  {
+   "sentence": "put the stapler in the basket",
+   "kind": "cold, first start on a newly deployed image",
+   "result": "no answer within 300 s (container start about 4 minutes before the model loaded); not shown"
+  },
+  {
+   "sentence": "put the spoon in the cup",
+   "kind": "warm",
+   "seconds_total": 55.3,
+   "seconds": {
+    "model": 22.62,
+    "checks_and_pictures": 12.48
+   },
+   "model_load_seconds": 64.6,
+   "gpu_peak_gb": 54.4,
+   "adapter_sha256": "7c2400fb806e",
+   "before": "fails: object doesn't fit the target; target wrong size; arm doesn't get it into the goal",
+   "after": "passes all four"
+  }
+ ],
+ "browser_tests": [
+  {
+   "sentence": "put the stapler in the basket",
+   "kind": "cold",
+   "seconds": 220,
+   "before": "fails: object already in the goal; target wrong size; things overlap at the start; object touches the target at the start; things overlap at rest",
+   "after": "passes all four",
+   "limits_after": "2 of 3 today, 6 of 7 in all"
+  },
+  {
+   "sentence": "put the apple on the plate",
+   "kind": "warm",
+   "seconds": 39,
+   "before": "passes all four",
+   "after": "passes all four",
+   "limits_after": "1 of 3 today, 5 of 7 in all"
+  },
+  {
+   "sentence": "pick up the banana and put it in the bowl",
+   "kind": "warm",
+   "seconds": 34,
+   "limits_after": "0 of 3 today, 4 of 7 in all"
+  },
+  {
+   "sentence": "put the red fork in the bowl",
+   "kind": "over the daily limit",
+   "result": "refused on CPU; the page said so and showed the closest stored example (fork into the red bowl), labelled as stored"
+  }
+ ],
+ "limits": {
+  "daily": 3,
+  "total": 7,
+  "gpu_run_limit_s": 180,
+  "gpu_startup_limit_s": 300,
+  "gpu_idle_s": 30,
+  "runs_per_minute": 4,
+  "front": "0.125 CPU, 256 MB, one container, 2 s idle",
+  "counters_reset_after_tests": true
+ },
+ "worst_case": {
+  "rate_dollars_per_gpu_second_all_in": 0.00081,
+  "per_request_s": "300 startup + 180 run + 30 idle = 510",
+  "per_request_dollars": 0.41,
+  "gpu_dollars": 2.87,
+  "front_dollars_if_kept_awake_until_dec18": 1.95,
+  "total": 4.82
+ },
+ "money": {
+  "credits_used_before": 215.94,
+  "credits_used_after": 216.53,
+  "spent_about": 0.59,
+  "balance_about": 13.47,
+  "note": "the billing summary lags"
+ }
+}

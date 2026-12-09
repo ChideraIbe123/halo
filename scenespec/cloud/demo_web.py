@@ -1,21 +1,23 @@
-"""The live demo as two Modal functions in one app. Private by default.
+"""The live demo as two Modal functions in one app.
 
-  front   a small CPU web function. It checks every request (the token while private, the sentence with the task
-          parser, the daily cap) and answers refusals, /status and repeated sentences by itself. No GPU starts for them.
+  front   a small CPU web function. It checks every request (the sentence with the task parser, a throttle, the daily
+          and total caps) and answers refusals, /status and repeated sentences by itself. No GPU starts for them.
+          There is no token: the caps, enforced here, are what bound the money. Browsers are allowed only from the
+          demo Space's own address (CORS).
   Web     the GPU class: the model stays loaded while requests come, and the container stops after IDLE_S idle seconds.
           It has no web address of its own; only `front` calls it. One container at most.
 
-POST /run {"sentence": "..."} with the header `x-demo-token` (not needed when DEMO_PUBLIC=1) answers at once: a stored
-answer, or a job id; GET /job/<id> (same header) gives the stage and elapsed seconds, then the answer. GET /status.
-The token is the Modal secret `web-token` (DEMO_TOKEN), also kept in the git-ignored .env; it is never in the repo.
+POST /run {"sentence": "..."} answers at once: a stored
+answer, or a job id; GET /job/<id> (same header) gives the stage and elapsed seconds, then the answer: base Gemma
+("before", the adapter off) and the entry ("after") for the same sentence. GET /status gives the limits.
 Settings are read from the environment at deploy time and fixed in the image:
 
     DEMO_ADAPTER    the adapter: a Hub ID or a folder on the volume          (default: ADAPTER below)
     DEMO_NAMES      the names file the vote uses, a repo path                 (default: NAMES below)
     DEMO_GPU        GPU type                                                  (default: GPU below)
-    DEMO_IDLE_S     seconds the GPU container stays up after a request        (default 60)
-    DEMO_DAILY_CAP  live requests a day, UTC; stored answers do not count    (default 25)
-    DEMO_PUBLIC     1: visitors need no token. Anything else: private         (default private)
+    DEMO_IDLE_S     seconds the GPU container stays up after a request        (default 30)
+    DEMO_DAILY_CAP  live requests a day, UTC; stored answers do not count    (default 3)
+    DEMO_TOTAL_CAP  live requests in all, ever; a hard stop                   (default 7)
 
     modal deploy scenespec/cloud/demo_web.py                      # deploy (prints the URL of `front`)
     modal run scenespec/cloud/demo_web.py::render_test            # CPU-only check of the picture and clip path
@@ -34,10 +36,14 @@ ADAPTER = os.environ.get("DEMO_ADAPTER", "Chidera123/gemma4-26b-a4b-lora-main") 
 ADAPTER_LABEL = os.environ.get("DEMO_ADAPTER_LABEL", "v12 plus multi-object rows, seed 0")                     # part of the key of stored answers: change it with the adapter, so no answer of an earlier adapter comes back
 NAMES = os.environ.get("DEMO_NAMES", "scenespec/data/train_names_v12.json")              # its names file (the names with a scene row in training set v12): the vote leaves these names alone
 GPU = os.environ.get("DEMO_GPU", "A100-80GB")          # 80 GB fits the model (54.4 GB peak); same request times as an H100 at 2.69 against 4.29 dollars an hour
-IDLE_S = int(os.environ.get("DEMO_IDLE_S", "60"))
-DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "25"))
-PUBLIC = os.environ.get("DEMO_PUBLIC", "") == "1"
-SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_ADAPTER_LABEL": ADAPTER_LABEL, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_DAILY_CAP": str(DAILY_CAP), "DEMO_PUBLIC": "1" if PUBLIC else "0"}
+IDLE_S = int(os.environ.get("DEMO_IDLE_S", "30"))
+DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "3"))
+TOTAL_CAP = int(os.environ.get("DEMO_TOTAL_CAP", "7"))
+ORIGINS = ["https://chidera123-demo.static.hf.space", "https://chidera123-demo.hf.space"]          # the demo Space's page (a static Space is served from the first)
+RUNS_PER_MINUTE = 4          # live-request attempts a minute, all callers together
+GPU_LIMIT_S = 180          # one live request's GPU call is stopped after this (a warm request takes about 55 s)
+STARTUP_LIMIT_S = 300          # a GPU container that has not loaded the model by then is stopped (a first start on a new image took about 260 s)
+SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_ADAPTER_LABEL": ADAPTER_LABEL, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_DAILY_CAP": str(DAILY_CAP), "DEMO_TOTAL_CAP": str(TOTAL_CAP)}
 SHAPE_CACHE = f"{MOUNT}/shape_cache"          # shapes for pictures are fetched from the private shape repo on first use and kept here on the volume
 MAX_CHARS = 300
 NEVER = ("results", "__pycache__", "*.pyc", "sft_*", "train_v*", "*test_v0*", "*fresh_v0*", "*heldout_v1*", "*heldout_v2*", "heldout_rare*", "rl_pool*", "broad_v10*", "name_pool*", "meshes_v0", "gallery_v3u", "compare_v0", "pictures",
@@ -57,10 +63,11 @@ if modal.is_local():
     shutil.copytree(Path(__file__).resolve().parents[1], small, ignore=shutil.ignore_patterns(*NEVER, *FRONT_ONLY))
     front_image = front_image.add_local_dir(small, "/checkout/scenespec")
 volume = modal.Volume.from_name("halo-runs", version=2)
-counts = modal.Dict.from_name("web-job-counts", create_if_missing=True)          # {UTC date: live requests started}
+counts = modal.Dict.from_name("web-job-counts", create_if_missing=True)          # {UTC date: live requests started, "total v2": live requests started since demo v2}
 stored = modal.Dict.from_name("web-job-stored", create_if_missing=True)
 jobs = modal.Dict.from_name("web-job-jobs", create_if_missing=True)          # {job id: the spawned call, its store key, its start time, its stage}
-JOB_LIMIT_S = 300          # a live request still running after this is reported as failed; the page offers a stored example          # {settings and sentence: the answer}, so a repeated sentence needs no GPU
+JOB_LIMIT_S = 500          # a live request still running after this is reported as failed; the page offers a stored example
+TOTAL_KEY = "total v2"
 
 
 def _menagerie():
@@ -69,7 +76,7 @@ def _menagerie():
     return bootstrap_menagerie(tempfile.mkdtemp(prefix="web_"))["root"]
 
 
-@app.cls(image=image, gpu=GPU, volumes={MOUNT: volume}, secrets=[modal.Secret.from_name("huggingface-secret")], max_containers=1, scaledown_window=IDLE_S, timeout=600)
+@app.cls(image=image, gpu=GPU, volumes={MOUNT: volume}, secrets=[modal.Secret.from_name("huggingface-secret")], max_containers=1, scaledown_window=IDLE_S, timeout=GPU_LIMIT_S, startup_timeout=STARTUP_LIMIT_S)
 @modal.concurrent(max_inputs=1)
 class Web:
     @modal.enter()
@@ -106,17 +113,16 @@ class Web:
         return dict(answer, model_load_seconds=self.load_seconds, gpu=GPU, adapter=ADAPTER_LABEL, adapter_sha256=self.adapter_sha256, gpu_peak_gb=round(torch.cuda.max_memory_allocated() / 1e9, 1))
 
 
-@app.function(image=front_image, cpu=0.25, memory=512, secrets=[modal.Secret.from_name("web-token")], max_containers=2, scaledown_window=60, timeout=700)
+@app.function(image=front_image, cpu=0.125, memory=256, max_containers=1, scaledown_window=2, timeout=60)
 @modal.concurrent(max_inputs=16)
 @modal.asgi_app()
 def front():
     import datetime      # noqa: PLC0415
     import hashlib      # noqa: PLC0415
-    import hmac      # noqa: PLC0415
     import time      # noqa: PLC0415
     import uuid      # noqa: PLC0415
 
-    from fastapi import FastAPI, Header, HTTPException      # noqa: PLC0415
+    from fastapi import FastAPI, HTTPException      # noqa: PLC0415
     from fastapi.middleware.cors import CORSMiddleware      # noqa: PLC0415
     from pydantic import BaseModel      # noqa: PLC0415
 
@@ -126,21 +132,23 @@ def front():
         sentence: str
 
     api = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    api.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["POST", "GET"], allow_headers=["*"])
+    api.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["POST", "GET"], allow_headers=["content-type"])
     today = lambda: datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")      # noqa: E731
 
-    def allowed(token):
-        if not PUBLIC and (not token or not hmac.compare_digest(token.encode(), os.environ["DEMO_TOKEN"].encode())):
-            raise HTTPException(status_code=401, detail="missing or wrong x-demo-token")
+    def limits():
+        used, total = counts.get(today(), 0), counts.get(TOTAL_KEY, 0)
+        return dict(daily_cap=DAILY_CAP, used_today=used, left_today=max(0, DAILY_CAP - used), total_cap=TOTAL_CAP, used_total=total, left_total=max(0, TOTAL_CAP - total))
 
     @api.get("/status")
-    def status():          # no token and no GPU: what the page needs to know
-        used = counts.get(today(), 0)
-        return dict(public=PUBLIC, daily_cap=DAILY_CAP, used_today=used, left_today=max(0, DAILY_CAP - used), gpu=GPU, idle_window_seconds=IDLE_S, adapter=ADAPTER_LABEL)
+    def status():          # no GPU: what the page needs to know
+        return dict(limits(), gpu=GPU, idle_window_seconds=IDLE_S, adapter=ADAPTER_LABEL)
 
     @api.post("/run")
-    def run(ask: Ask, x_demo_token: str = Header(default="")):
-        allowed(x_demo_token)
+    def run(ask: Ask):
+        recent = [t for t in counts.get("recent runs", []) if time.time() - t < 60]
+        if len(recent) >= RUNS_PER_MINUTE:
+            raise HTTPException(status_code=429, detail=dict(limit="minute", message="Too many live requests in the last minute; please wait a minute. The stored examples still work."))
+        counts["recent runs"] = recent + [time.time()]
         sentence = " ".join(ask.sentence.split())
         if not sentence or len(sentence) > MAX_CHARS:
             raise HTTPException(status_code=422, detail=f"the sentence must have 1 to {MAX_CHARS} characters")
@@ -148,38 +156,40 @@ def front():
             one_sentence(sentence)
         except SystemExit as stop:          # the task parser cannot read the sentence: refused here, on CPU
             raise HTTPException(status_code=422, detail=str(stop)) from None
-        key = hashlib.sha256(f"{ADAPTER}|{ADAPTER_LABEL}|{NAMES}|{sentence.lower()}".encode()).hexdigest()
+        key = hashlib.sha256(f"v2|{ADAPTER}|{ADAPTER_LABEL}|{NAMES}|{sentence.lower()}".encode()).hexdigest()          # v2: both sides; no single-side answer of v1 comes back
         kept = stored.get(key)
         if kept is not None:
             return dict(kept, live=False)
-        day = today()
-        used = counts.get(day, 0)
-        if used >= DAILY_CAP:
-            raise HTTPException(status_code=429, detail=f"the daily limit of {DAILY_CAP} live requests is reached; the stored examples still work. It resets at 00:00 UTC.")
-        counts[day] = used + 1
+        day, now = today(), limits()
+        if now["left_total"] <= 0:
+            raise HTTPException(status_code=429, detail=dict(limit="total", message=f"The demo's total limit of {TOTAL_CAP} live requests is used up. The stored examples still work."))
+        if now["left_today"] <= 0:
+            raise HTTPException(status_code=429, detail=dict(limit="daily", message=f"Today's limit of {DAILY_CAP} live requests is used up. It resets at 00:00 UTC; the stored examples still work."))
+        counts[day], counts[TOTAL_KEY] = now["used_today"] + 1, now["used_total"] + 1
         job = uuid.uuid4().hex
         jobs[job] = dict(key=key, started=time.time(), stage="starting GPU")
         call = Web().run.spawn(sentence, job)          # answered at once; the page asks /job/<id> until the result is ready
         jobs[job] = dict(jobs[job], call=call.object_id)
-        return dict(job=job, done=False, stage="starting GPU", elapsed_s=0)
+        return dict(job=job, done=False, stage="starting GPU", elapsed_s=0, limits=limits())
 
     @api.get("/job/{job}")
-    def job_state(job: str, x_demo_token: str = Header(default="")):
-        allowed(x_demo_token)
+    def job_state(job: str):
         info = jobs.get(job)
         if info is None or "call" not in info:
             raise HTTPException(status_code=404, detail="no such job")
         elapsed = round(time.time() - info["started"], 1)
         try:
             answer = modal.FunctionCall.from_id(info["call"]).get(timeout=0)
-        except TimeoutError:
+        except modal.exception.FunctionTimeoutError:          # the GPU call hit its limit (a subclass of TimeoutError: caught first)
+            return dict(job=job, done=True, failed=f"the GPU time limit of {GPU_LIMIT_S} s was reached", elapsed_s=elapsed)
+        except TimeoutError:          # not finished yet
             if elapsed > JOB_LIMIT_S:
-                return dict(job=job, done=True, failed=f"no answer after {JOB_LIMIT_S // 60} minutes", elapsed_s=elapsed)
+                return dict(job=job, done=True, failed=f"no answer after {JOB_LIMIT_S} s", elapsed_s=elapsed)
             return dict(job=job, done=False, stage=info.get("stage", "starting GPU"), elapsed_s=elapsed)
         except Exception as error:      # noqa: BLE001 - the job failed: say so plainly
             return dict(job=job, done=True, failed=f"the job failed ({type(error).__name__})", elapsed_s=elapsed)
         stored[info["key"]] = answer
-        return dict(answer, job=job, done=True, live=True, elapsed_s=elapsed)
+        return dict(answer, job=job, done=True, live=True, elapsed_s=elapsed, limits=limits())
 
     return api
 

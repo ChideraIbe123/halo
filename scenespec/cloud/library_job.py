@@ -326,6 +326,26 @@ def render_row(row: dict) -> dict:
     return dict(id=row["id"], **out)
 
 
+@app.function(image=image, volumes={MOUNT: volume}, secrets=[secret], timeout=1800, cpu=2, memory=6144, retries=0, max_containers=24)
+def render_story(row: dict) -> dict:
+    """Demo v2 (scenespec/demo/stored_v2.py): an example's two sides (base Gemma and the entry, judged and drawn with one
+    variant), or one gallery or pair scene, under the video v11 rules."""
+    import sys
+    import tempfile
+
+    sys.path.insert(0, "/checkout")
+    from scenespec.bootstrap import bootstrap_menagerie
+    from scenespec.demo.pipeline import both_sides, object_box, render
+    from scenespec.library import shapes
+
+    volume.reload()
+    men = bootstrap_menagerie(tempfile.mkdtemp(prefix="lib_"))["root"]
+    if row["kind"] == "example":
+        return dict(id=row["id"], **both_sides(row["task"], row["base"], row["entry"], {}, men, verdicts=(row["base_verdict"], row["entry_verdict"])))
+    picked = shapes.resting_row(row["task"]["contract"]["object"], object_box(row["entry"]))
+    return dict(id=row["id"], after=render(row["entry"], row["task"], men, clip=False, pinned=True, row=picked))
+
+
 @app.local_entrypoint()
 def main(mode: str = "scan", step: int = 250, out: str = ""):
     if mode == "scan":
@@ -342,6 +362,24 @@ def main(mode: str = "scan", step: int = 250, out: str = ""):
             report.append(dict(id=result["id"], mesh=result["mesh"], shape_source=result["shape_source"], shape=result["shape"], clip=bool(result.get("clip"))))
         (folder / "render.json").write_text(json.dumps(report, indent=1) + "\n")
         print(json.dumps(dict(rendered=len(report), by_source={k: sum(r["shape_source"] == k for r in report) for k in ("library", "mesh table", "box")})))
+    elif mode == "story":          # `out`: rows.json of scenespec/demo/stored_v2.py; writes <id>_<side>.jpg / .mp4 and story.json beside it
+        import base64
+
+        rows, folder, report = json.loads(Path(out).read_text()), Path(out).parent, {}
+        for result in render_story.map(rows, order_outputs=False):
+            entry = {}
+            for name in ("before", "after"):
+                got = result.get(name)
+                if got is None:
+                    continue
+                for field, ext in (("picture", "jpg"), ("clip", "mp4")):
+                    if got.get(field):
+                        (folder / f'{result["id"]}_{name}.{ext}').write_bytes(base64.b64decode(got.pop(field)))
+                        got[field] = f'{result["id"]}_{name}.{ext}'
+                entry[name] = got
+            report[result["id"]] = entry
+        (folder / "story.json").write_text(json.dumps(report, indent=1) + "\n")
+        print(json.dumps({k: {n: dict(badges=v.get("badges"), failed=v.get("failed"), passes=v.get("passes"), shape=v.get("shape_source")) for n, v in e.items()} for k, e in report.items() if k.startswith("ex")}))
     elif mode == "sheet":
         rows = json.loads(Path(out).read_text())          # `out`: a JSON file with the scene rows; the sheet is written beside it
         result = sheet.remote(rows)

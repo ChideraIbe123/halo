@@ -2441,3 +2441,67 @@ Block of December 6, night (reply to the report at d38512aa). Logged before any 
   repeats 1; four test points added. Not rerun. Cards: adapter card license apache-2.0 with a "Training data terms"
   section; dataset card license other, with every source, its license and a link. Both stay drafts in competition/;
   nothing published, every repo private.
+
+## 2026-12-08. Demo v2: anyone can use it, before vs after
+
+- Participant's block "Demo v2". The entry, the eval command and every score stay unchanged; no training; no helper
+  agents; push only to origin, branch work; the Space stays private until submission day. Money: Modal up to 1.50
+  dollars for building, floor 12; worst-case live spend from now to December 18 at most 5 dollars.
+- Balance before: about 14.06 (billing summary: credits used 215.94).
+- Estimate before any spend: CPU renders of 9 examples (both sides, with clips), 24 gallery scenes and 1 pair, about
+  0.25 dollars; measuring a cold and a warm live request on the A100 80 GB, about 0.25; the 3 live test sentences,
+  about 0.30; total about 0.80, cap 1.50.
+- Claude's choices, written before anything is drawn or measured:
+  - Token: the Space becomes a Docker Space with a small backend (`scenespec/demo/space/app.py`) that serves the
+    page and forwards to the Modal endpoint. The endpoint URL and the token are Space secrets; the page calls only
+    the Space's own `/api/*`. The Modal front still refuses any request without the token, so the endpoint cannot be
+    used directly even if its URL leaks. The backend throttles live requests (4 a minute in all, 2 per visitor) and
+    caches the limits for 60 s, so a flood cannot keep the endpoint's CPU front awake.
+  - Caps are enforced on Modal (authoritative): a daily cap (UTC) and a total cap since demo v2; a repeated sentence
+    is answered from the store and counts for neither. Each GPU call is stopped after 240 s; the GPU idle window is
+    30 s; the CPU front shrinks to 0.125 CPU, 256 MB, one container, 2 s idle. The cap values are set after the cold
+    and warm measurement so that the worst case (every request cold, each hitting the 240 s limit) plus the CPU
+    front stays at most 5 dollars.
+  - Live requests run base Gemma with the plain prompt and the adapter off, and the entry (adapter with the donor
+    vote), in one GPU job. Each side shows video v11's four checks (valid output, sizes in range, scene settles, arm
+    places it) and every failed check in plain words in red. Sizes for a live sentence come from the size table, as
+    in the eval command's hand-written path (`make_items.one_sentence`); no range on file shows "no verdict".
+  - Stored examples (rules in `scenespec/demo/stored_v2.py`): dev_v0_0005 (fork into the red bowl), the 4 fit
+    failures of video v11, its already-in-goal task (plush toy), its broken output (lemon), then the first 2 dev
+    tasks in task id order where both pass checker stages 1 to 3: 9 in all. Stages 1 to 3 are the saved verdicts;
+    the arm runs on CPU.
+  - Shapes (video v11 rule, `shapes.resting_row`): one library variant per object, chosen from the entry's box, only
+    of the same kind (match level 4 or 5) and only if it fills every side's box in its resting pose; otherwise the
+    plain box on both sides (no mesh table, no rounded stand-in shape).
+  - Gallery: the 6,000-scene run, verified scenes where the arm also does the task, in id order, one per object name,
+    object lying in its resting pose with a same-kind resting variant; the first 24. Real next to sim: video v11's
+    pairs (only episode 60, the green block).
+  - The Space `Chidera123/demo-private` is moved to `Chidera123/demo` so that the word "private" is not in its
+    address; it stays private.
+- 2026-12-08, outcome (`scenespec/results/demo_v2.json`).
+  - **Token, changed from the plan:** Hugging Face gives this free account no quota for a Docker Space (403
+    "cpu-basic quota limit" with its only Space paused), so a backend in the Space would need a paid plan. Claude's
+    choice instead: the Space stays static and there is no token at all. The page calls the Modal endpoint, which
+    accepts no token; the caps enforced on Modal are what bound the money. Also on the front: 4 live-request attempts
+    a minute in all, and CORS limited to the Space's own address (`chidera123-demo.static.hf.space`). Secrets of the
+    Docker attempt removed from the Space. The Modal secret `web-token` and `DEMO_TOKEN` in .env are no longer used
+    (left in place).
+  - **Limits chosen:** 3 live requests a day (UTC), 7 in all since demo v2; GPU startup stopped at 300 s, a run at
+    180 s, idle window 30 s. Worst case to December 18: 7 requests x (300 + 180 + 30 s) x 0.00081 dollars a GPU second
+    (all in, from the billing summary) = 2.89, plus the CPU front kept awake for the whole 10.3 days = 1.95; total
+    4.84, under 5. Counters were reset after the tests, so visitors start at 3 and 7.
+  - **Cost per live request** (both models in one job): warm 34 to 55 s, about 0.06 dollars with the idle window;
+    cold 220 s in the browser test, about 0.20. The first cold start on a newly deployed image took about 4 minutes
+    before the model loaded and did not answer within 300 s (measurement only; the limits above were set after it).
+  - **Tests in the browser:** stapler (cold) 220 s, apple 39 s, banana 34 s; both sides shown with the four checks
+    and failed checks in red; the limits counted down 3/7 -> 2/6 -> 1/5 -> 0/4; a fourth sentence was refused on CPU
+    with the plain daily-limit message and the closest stored example, labelled as stored. Network: the page's only
+    other host is the Modal endpoint (`GET /status` with no query and no auth header); no token in the page source.
+  - Stored examples: 9; base fails as video v11 shows (fit x5, already in goal, not valid), entry passes all four;
+    both-pass examples dev_v0_0001 (pineapple plush toy) and dev_v0_0002 (purple toy). Gallery 24, all library shapes
+    in resting pose. Fix on review: a scene that builds but does not settle (the plush toy's base answer) is now drawn;
+    "the arm's run is shown" only where a clip exists.
+  - Screenshots: `scenespec/media/demo_v2/demo_v2_desktop_full.png` (1280 wide) and `demo_v2_phone_full.png` (390
+    wide), from the published files served locally with headless Chrome (CORS checks off so the live limits load);
+    the published `index.html` is byte-identical to the local copy. The extension cannot take full-page captures.
+  - Money: credits used 215.94 -> 216.53, about 0.59 dollars (the summary lags); balance about 13.47, floor 12.

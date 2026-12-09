@@ -543,3 +543,13 @@ Billing summary: 208.78 dollars of ephemeral apps; 35.02 dollars in the blocks o
 
 Started by Claude Code on the participant's go (block "Test run and cards"); estimate before: about 1,600 s, 2.20
 dollars, cap 3, floor 13 for the block. Balance after: about 13.95.
+
+## 2026-12-08. Demo v2
+
+| Job | App, GPU | What | Seconds | Dollars | Result |
+|---|---|---|---|---|---|
+| story renders | `cpu-job`, CPU | 9 examples (both sides, clips), 24 gallery scenes, 1 pair; then one example again | | about 0.15 (ephemeral 214.24 -> 214.39) | `scenespec/results/demo_v2.json` |
+| live measurement and tests | `web-job`, A100 80 GB | cold (no answer in 300 s, new image) and warm (55.3 s) measurement; browser tests 220, 39, 34 s | | about 0.44 (deployed 1.70 -> 2.14, lags) | both sides shown each time |
+
+Estimate before: about 0.80, cap 1.50. Credits used 215.94 -> 216.53; balance about 13.47 (floor 12 for this block).
+Live limits: 3 a day, 7 in all; worst case to December 18 about 4.84 dollars.

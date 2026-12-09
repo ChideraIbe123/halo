@@ -128,17 +128,17 @@ def finish(frame, overlay):
 class Scene:
     """One compiled scene, dressed, with its renderer."""
 
-    def __init__(self, spec, task, menagerie, tag="", tag_rgb=(40, 40, 40), mesh=None):
+    def __init__(self, spec, task, menagerie, tag="", tag_rgb=(40, 40, 40), mesh=None, row=None):
         """`mesh` is off by default. "looks": a real shape is drawn where the table has one (scenespec/analysis/meshes.py)
         and the box stays the collision shape; "library": the same, with a shape from the shape library tried first; "physical": the shape's convex hull collides, for demo clips only. A mesh
         keeps its texture unless the sentence names a colour it does not show; then it is tinted with the named colour."""
         self.spec, self.task = spec, task
         named, word = colour_of(task["contract"]["object"], None)
         library = None
-        if mesh == "library":          # a shape from the library (scenespec/library/shapes.py), else the mesh table, else the box; looks only
-            from scenespec.library import shapes      # noqa: PLC0415 - only this mode needs the library
+        if mesh in ("library", "pinned"):          # a shape from the library (scenespec/library/shapes.py), else the mesh table, else the box; "pinned": only `row` in its resting pose, else the plain box (video v11 rule); looks only
+            from scenespec.library import shapes      # noqa: PLC0415 - only these modes need the library
 
-            self.model, self.shape_source, library = shapes.build(spec, task, menagerie, named if word else None)
+            self.model, self.shape_source, library = shapes.build(spec, task, menagerie, named if word else None, pinned=mesh == "pinned", row=row)
             self.has_mesh = self.shape_source != "box"
         else:
             self.model, self.has_mesh = meshes.build(spec, task, menagerie, mesh, named if word else None) if mesh else (build_scene(spec, menagerie), False)
@@ -151,7 +151,7 @@ class Scene:
         elif self.has_mesh and self.model.geom_matid[self.model.geom(meshes.MESH_GEOM).id] >= 0:          # a textured mesh keeps its own colours; an untextured one takes the named colour
             self.model.geom_rgba[self.model.geom(meshes.MESH_GEOM).id, :3] = 1.0
             obj = meshes.mesh_colour(task["object_name"])          # the legend shows what the mesh shows
-        self.shape, self.geom = "box" if self.has_mesh else shape_of(task["object_name"]), self.model.geom("obj_geom").id          # a scene without a mesh keeps the rounder drawn shape
+        self.shape, self.geom = "box" if self.has_mesh or mesh == "pinned" else shape_of(task["object_name"]), self.model.geom("obj_geom").id          # a scene without a mesh keeps the rounder drawn shape, except under the pinned rule (a plain box)
         legend = ((obj, task["contract"]["object"]), (target, task["contract"]["target"]))
         self.renderer, self.cam, self.overlay = mujoco.Renderer(self.model, HEIGHT, WIDTH), camera(spec), caption(task["text"], tag, tag_rgb, legend)
 

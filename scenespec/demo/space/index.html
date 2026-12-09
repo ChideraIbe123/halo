@@ -3,119 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task sentence to checked scene</title>
+<title>Task sentence to checked robot scene</title>
 <style>
-  :root { --bg: #f7f7f4; --card: #ffffff; --ink: #1b1d21; --dim: #5d636d; --line: #dcdcd6; --ok: #1f7a43; --bad: #b3261e; --accent: #20508f; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --card: #1e2125; --ink: #ecedee; --dim: #a2a8b1; --line: #33373d; --ok: #58c486; --bad: #f08a80; --accent: #86b3f0; } }
+  :root { --bg: #f7f7f4; --card: #ffffff; --ink: #1b1d21; --dim: #5d636d; --line: #dcdcd6; --ok: #1f7a43; --okbg: #e3f3e8; --bad: #b3261e; --badbg: #fbe5e3; --na: #6b7079; --nabg: #ececea; --accent: #1a73e8; --before: #5f6368; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #15171a; --card: #1e2125; --ink: #ecedee; --dim: #a2a8b1; --line: #33373d; --ok: #58c486; --okbg: #1c3326; --bad: #f08a80; --badbg: #3a2220; --na: #a2a8b1; --nabg: #2a2d31; --accent: #86b3f0; --before: #b4b8be; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
-  h1 { font-size: 26px; margin: 0 0 4px; } h2 { font-size: 19px; margin: 36px 0 10px; }
-  p.sub { color: var(--dim); margin: 0 0 18px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; } h2 { font-size: 19px; margin: 36px 0 10px; }
+  p.sub { color: var(--dim); margin: 0 0 16px; max-width: 760px; }
+  .links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; margin: 0 0 18px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  input[type=text], input[type=password] { flex: 1 1 260px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+  input[type=text] { flex: 1 1 260px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
   button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
   @media (prefers-color-scheme: dark) { button { color: #10141a; } }
-  button.chip { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 5px 10px; font-size: 14px; }
+  button.chip { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 6px 10px; font-size: 14px; text-align: left; line-height: 1.3; }
+  button.chip small { display: block; color: var(--dim); font-size: 12px; }
   button:disabled { opacity: .5; cursor: default; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
-  details { margin-top: 12px; color: var(--dim); font-size: 14px; } details .row { margin-top: 8px; }
-  #status { margin: 12px 0 0; color: var(--dim); font-size: 14px; min-height: 21px; }
+  .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; margin: 12px 0 0; }
+  #status { margin: 12px 0 0; font-size: 15px; min-height: 22px; }
+  #status.warn { color: var(--bad); font-weight: 600; }
+  .cap { font-size: 14px; color: var(--dim); margin: 6px 0 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .stat b { display: block; font-size: 24px; line-height: 1.2; } .stat b span { color: var(--before); font-weight: 500; font-size: 17px; } .stat em { font-style: normal; color: var(--dim); font-size: 14px; }
+  .stat.main { border-color: var(--accent); } .stat.main b { font-size: 30px; }
+  .video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   #result { display: none; margin-top: 16px; }
-  .media { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
-  .media img, .media video { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; }
-  table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 15px; }
-  td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .ok { color: var(--ok); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; } .na { color: var(--dim); }
-  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 13px; margin: 12px 0 0; white-space: pre-wrap; word-break: break-word; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-  .stat b { display: block; font-size: 24px; } .stat span { color: var(--dim); font-size: 14px; }
+  #source { font-size: 14px; font-weight: 600; margin: 0 0 8px; padding: 4px 10px; border-radius: 6px; display: inline-block; background: var(--nabg); }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .sides { grid-template-columns: 1fr; } }
+  .side { border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; }
+  .side h3 { margin: 0; font-size: 18px; } .side .who { color: var(--dim); font-size: 14px; margin: 0 0 8px; }
+  .side.before h3 { color: var(--before); } .side.after h3 { color: var(--accent); }
+  .side img, .side video { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; margin-top: 8px; }
+  .noscene { border: 1px dashed var(--line); border-radius: 8px; padding: 20px 12px; text-align: center; color: var(--dim); margin-top: 8px; }
+  .badges { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+  .badge { font-size: 14px; padding: 5px 8px; border-radius: 6px; }
+  .badge.ok { background: var(--okbg); color: var(--ok); } .badge.bad { background: var(--badbg); color: var(--bad); font-weight: 600; } .badge.na { background: var(--nabg); color: var(--na); }
+  .failed { color: var(--bad); font-weight: 600; margin: 10px 0 0; font-size: 15px; }
+  .verdict { font-size: 14px; margin: 8px 0 0; }
+  details { margin-top: 8px; font-size: 14px; color: var(--dim); }
+  pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 12px; margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; color: var(--ink); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 12px; }
-  .grid img { width: 100%; border-radius: 6px; display: block; border: 1px solid var(--line); }
+  .grid figure { margin: 0; } .grid img { width: 100%; border-radius: 6px; display: block; border: 1px solid var(--line); }
+  .grid figcaption { font-size: 13px; color: var(--dim); margin-top: 2px; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; } .pair img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
-  .cap { font-size: 14px; color: var(--dim); margin: 4px 0 0; }
   a { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <h1>Task sentence to checked scene</h1>
-  <p class="sub">One robot task sentence in. A scene spec, a compiled MuJoCo scene, its checks, a picture and a clip out. Private demo.</p>
+  <h1>Task sentence to checked robot scene</h1>
+  <p class="sub">In: one robot task sentence, such as "put the fork in the bowl". Out: a scene spec that a physics simulator (MuJoCo) builds and checks. The physics uses boxes, and a scripted arm tries the task.</p>
+  <div class="links">
+    <a href="https://huggingface.co/Chidera123/gemma4-26b-a4b-lora-main">Model</a>
+    <a href="https://huggingface.co/datasets/Chidera123/gemma4-lora-main-files">Dataset</a>
+    <a href="https://github.com/ChideraIbe123/halo">Code</a>
+    <span>Writeup: <a href="#" id="writeup">link to come</a></span>
+  </div>
 
+  <div class="stats">
+    <div class="stat main"><b>84.7% <span>vs 34.5%</span></b><em>sealed test set, 229 tasks: fine-tuned vs base Gemma 4 26B</em></div>
+    <div class="stat"><b>85.6% <span>vs 29.2%</span></b><em>dev set, 257 tasks</em></div>
+    <div class="stat"><b>80.0% <span>vs 28.1%</span></b><em>new object names: 210 tasks, 70 names in no training row</em></div>
+    <div class="stat"><b>69.0% <span>vs 15.6%</span></b><em>1,000 freshly generated tasks</em></div>
+    <div class="stat"><b>51.7% <span>vs 4.7%</span></b><em>scenes with 2 to 4 objects, 300 tasks (base with examples in the prompt)</em></div>
+  </div>
+  <p class="cap">Share of tasks whose single answer passes the checker: valid output, geometry and real-life size ranges, and the scene builds and settles in MuJoCo.</p>
+
+  <h2>Try it</h2>
   <div class="card">
     <div class="row">
-      <input id="sentence" type="text" value="put the marker in the cup" aria-label="Task sentence">
-      <button id="go">Build scene</button>
+      <input id="sentence" type="text" value="put the marker in the cup" aria-label="Task sentence" maxlength="300">
+      <button id="go">Build both scenes</button>
     </div>
+    <p class="cap">Forms it reads: "put the &lt;object&gt; in / on the &lt;target&gt;" and "pick up the &lt;object&gt; and put it in / on the &lt;target&gt;". A new sentence runs both models live: about 1 minute, and 2 to 5 minutes after an idle period while the GPU starts and the model loads. <span id="limits"></span></p>
+    <p class="cap" style="margin-top:12px">Stored examples (saved outputs on the dev set, shown at once):</p>
     <div class="chips" id="examples"></div>
-    <details id="access">
-      <summary>Access</summary>
-      <div class="row">
-        <input id="url" type="text" placeholder="Endpoint URL" aria-label="Endpoint URL">
-        <input id="token" type="password" placeholder="Access token" aria-label="Access token">
-      </div>
-      <p class="cap">Both are kept in this browser only.</p>
-    </details>
-    <p class="cap" id="limits">The examples above are stored answers and show at once. A new sentence runs the model live: about 20 to 40 seconds, and up to about two and a half minutes after an idle period while the GPU starts and the model loads.</p>
-    <div id="status"></div>
+    <div id="status" role="status"></div>
     <div id="result">
-      <div class="media"><img id="picture" alt="The compiled scene"><video id="clip" controls muted loop playsinline></video></div>
-      <table id="checks"></table>
-      <p class="cap" id="meta"></p>
-      <p><a id="download" download="scene.xml">Download the MuJoCo file</a> <span class="cap">(robot meshes: MuJoCo Menagerie at commit 370c4396)</span></p>
-      <pre id="spec"></pre>
+      <div id="source"></div>
+      <div class="sides">
+        <div class="side before" id="before"></div>
+        <div class="side after" id="after"></div>
+      </div>
+      <p class="cap">Pictures: a real shape is drawn only where the shape library has the same kind of object in its natural resting pose, the same one on both sides; otherwise a plain box. The physics and every check use the box. Shapes: NVIDIA USDCraft-10K (Apache 2.0), for pictures only. Robot: MuJoCo Menagerie at commit 370c4396.</p>
     </div>
   </div>
+
+  <h2>The video</h2>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kJhezc3-rQQ" title="Video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 
   <h2>Scenes at scale</h2>
   <div class="card">
     <div class="stats">
-      <div class="stat"><b>6,000</b><span>scenes built from task sentences</span></div>
-      <div class="stat"><b>5,826</b><span>verified in the simulator (97.1 percent)</span></div>
-      <div class="stat"><b>5,383 of 5,482</b><span>where the scripted arm also does the task</span></div>
-      <div class="stat"><b>$0.0024</b><span>per verified scene</span></div>
+      <div class="stat"><b>6,000</b><em>scenes built from task sentences</em></div>
+      <div class="stat"><b>5,826</b><em>pass the checker without size references (97.1%)</em></div>
+      <div class="stat"><b>5,383 of 5,482</b><em>where the scripted arm also does the task</em></div>
+      <div class="stat"><b>$0.0024</b><em>per verified scene</em></div>
     </div>
-    <p class="cap">Verified: strict JSON and bounds, the geometry checks that need no size reference, and the scene compiles and settles in MuJoCo. A real shape is drawn where one exists; the physics and every check use the box. Shapes: converted from NVIDIA USDCraft-10K (Apache 2.0, arXiv:2610.11322), used for pictures only; where it has none, YCB, Google Scanned Objects or Objaverse.</p>
+    <p class="cap">Made with an earlier adapter (v11) and three fast donors. Shown below: scenes where the arm does the task and the object lies in its natural pose, one per object name, in task order; the first 24.</p>
     <div class="grid" id="gallery"></div>
   </div>
 
   <h2>Real next to sim</h2>
   <div class="card">
-    <p class="cap">Left: one frame of a real DROID episode. Right: our scene for the same task sentence. Frames: the public sample <code>lerobot/droid_100</code> (MIT on its dataset card; DROID itself is CC BY 4.0).</p>
+    <p class="cap">Left: one frame of a real DROID episode. Right: our scene for the same task sentence. The same pair as the video. Frames: the public sample <code>lerobot/droid_100</code> (MIT on its dataset card; DROID itself is CC BY 4.0).</p>
     <div id="pairs"></div>
   </div>
 </main>
 <script>
-const WORDS = {stage1: "Stage 1: strict JSON and bounds", reference_free_geometry: "Stage 2: geometry checks that need no size reference", stage3: "Stage 3: compiles and settles in MuJoCo", verified: "Verified: all three", stage4: "Stage 4: the scripted arm does the task"};
+const API = "__ENDPOINT__";          // the live model (Modal); no token: its daily and total caps bound the cost
+const BADGES = ["valid output", "sizes in range", "scene settles", "arm places it"];
+const SIDES = { before: ["Before fine-tuning", "Gemma 4 26B"], after: ["After fine-tuning", "Gemma 4 26B + our LoRA"] };
 const $ = id => document.getElementById(id);
-const store = { get: k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
-$("url").value = store.get("demo_url") || "__ENDPOINT__";
-$("token").value = store.get("demo_token");
-let isPublic = false;
-const kept = {};          // stored answers of the example sentences: shown with no request to the endpoint
 const norm = text => text.trim().replace(/\s+/g, " ").toLowerCase();
-async function example(item) {
-  $("sentence").value = item.sentence;
-  try { const d = kept[norm(item.sentence)] || (kept[norm(item.sentence)] = await (await fetch(item.file)).json()); show(d, null); } catch (e) { $("status").textContent = "Could not load the stored example."; }
-}
+const esc = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 let exampleList = [];
+const kept = {};
+
+function badge(name, value) {
+  const cls = value === true ? "ok" : value === false ? "bad" : "na";
+  const mark = value === true ? "✓" : value === false ? "✗" : "–";
+  return `<div class="badge ${cls}">${mark} ${name}${value === null || value === undefined ? " (no verdict)" : ""}</div>`;
+}
+function panel(name, s, live) {
+  const [title, who] = SIDES[name];
+  let html = `<h3>${title}</h3><p class="who">${who}</p>`;
+  const pic = s.picture_url || (s.picture ? "data:image/jpeg;base64," + s.picture : "");
+  const clip = s.clip_url || (s.clip ? "data:video/mp4;base64," + s.clip : "");
+  if (clip) html += `<video src="${clip}" controls muted loop playsinline autoplay ${pic ? `poster="${pic}"` : ""}></video>`;
+  else if (pic) html += `<img src="${pic}" alt="${title}: the compiled scene">`;
+  else html += `<div class="noscene">No scene: the answer is not a valid scene spec.</div>`;
+  html += `<div class="badges">${BADGES.map((b, k) => badge(b, s.badges ? s.badges[k] : null)).join("")}</div>`;
+  if (s.failed && s.failed.length) html += `<p class="failed">Failed: ${s.failed.map(esc).join("; ")}</p>`;
+  html += `<p class="verdict">${s.passes ? "The checker accepts this scene." : (clip ? "The checker rejects this answer; the arm's run is shown to illustrate." : "The checker rejects this answer.")}</p>`;
+  if (s.shape) html += `<p class="cap">Shape drawn: ${esc(s.shape.split(":")[0])}</p>`;
+  html += `<details><summary>Scene spec</summary><pre>${esc(s.spec || "")}</pre>${s.mjcf ? `<a download="${name}_scene.xml" href="data:application/xml;charset=utf-8,${encodeURIComponent(s.mjcf)}">Download the MuJoCo file</a>` : ""}</details>`;
+  return html;
+}
+function show(d, label) {
+  $("source").textContent = label;
+  $("before").innerHTML = panel("before", d.before || {}, d.live);
+  $("after").innerHTML = panel("after", d.after || {}, d.live);
+  $("result").style.display = "block";
+}
+async function example(item, label) {
+  $("sentence").value = item.sentence;
+  try {
+    const d = kept[norm(item.sentence)] || (kept[norm(item.sentence)] = await (await fetch(item.file)).json());
+    show(d, label || `Stored example: ${item.label}. Saved outputs on the dev set.`);
+  } catch (e) { $("status").textContent = "Could not load the stored example."; }
+}
 fetch("examples/index.json").then(r => r.json()).then(list => {
   exampleList = list;
-  for (const item of list) { const b = document.createElement("button"); b.className = "chip"; b.textContent = item.sentence; b.onclick = () => example(item); $("examples").appendChild(b); }
+  for (const item of list) {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.innerHTML = `${esc(item.sentence)}<small>${esc(item.label)}</small>`;
+    b.onclick = () => { $("status").textContent = ""; $("status").className = ""; example(item); };
+    $("examples").appendChild(b);
+  }
   if (list.length) example(list[0]);
 }).catch(() => {});
-function limits() {
-  const url = $("url").value.trim().replace(/\/$/, "");
-  if (!url || url.startsWith("__")) return;
-  fetch(url + "/status").then(r => r.json()).then(d => {
-    isPublic = d.public === true;
-    $("token").style.display = isPublic ? "none" : "";
-    if (!isPublic && !$("token").value) $("access").open = true;
-    $("limits").textContent = "The examples above are stored answers and show at once. A new sentence runs the model live: about 20 to 40 seconds, and up to about two and a half minutes after an idle period while the GPU starts and the model loads. Live requests left today: " + d.left_today + " of " + d.daily_cap + ".";
-  }).catch(() => {});
+
+function showLimits(d) {
+  if (!d || d.left_today === undefined) return;
+  $("limits").textContent = `Live requests left today: ${d.left_today} of ${d.daily_cap}; in all: ${d.left_total} of ${d.total_cap}.`;
 }
-limits();
+fetch(API + "/status").then(r => r.ok ? r.json() : null).then(showLimits).catch(() => {});
 
 function closest(sentence) {          // the stored example whose words overlap the sentence most
   const filler = new Set(["the", "a", "an", "put", "place", "move", "set", "drop", "pick", "up", "take", "get", "grab", "it", "and", "then", "in", "into", "inside", "on", "onto", "of", "top", "from", "to"]);
@@ -124,65 +183,55 @@ function closest(sentence) {          // the stored example whose words overlap 
   for (const item of exampleList) { const b = words(item.sentence), common = [...a].filter(w => b.has(w)).length, s = common / Math.max(1, a.size + b.size - common); if (s > score) { score = s; best = item; } }
   return best;
 }
+function fallback(message) {
+  $("status").textContent = message;
+  $("status").className = "warn";
+  const near = closest($("sentence").value);
+  if (near) { const typed = $("sentence").value; example(near, `Stored example, not a live result: the closest stored sentence to "${typed}". Saved outputs on the dev set.`); }
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function run() {
-  const url = $("url").value.trim().replace(/\/$/, ""), token = $("token").value.trim();
-  const stored = kept[norm($("sentence").value)];
-  if (stored) { show(stored, null); return; }
-  if (!url || (!token && !isPublic)) { $("access").open = true; $("status").textContent = "Enter the endpoint URL and the access token."; return; }
-  store.set("demo_url", url); store.set("demo_token", token);
-  $("go").disabled = true; $("result").style.display = "none";
-  const headers = token ? { "content-type": "application/json", "x-demo-token": token } : { "content-type": "application/json" };
+  const sentence = $("sentence").value;
+  const near = exampleList.find(item => norm(item.sentence) === norm(sentence));
+  if (near) { example(near); return; }
+  if (kept[norm(sentence)]) { show(kept[norm(sentence)], "Live result (computed earlier in this page)."); return; }
+  $("go").disabled = true; $("result").style.display = "none"; $("status").className = "";
   const start = Date.now(), seconds = () => Math.round((Date.now() - start) / 1000);
-  let stage = "sending", failed = null;
+  let stage = "sending", failed = null, d = null;
   const tick = setInterval(() => { $("status").textContent = stage[0].toUpperCase() + stage.slice(1) + ": " + seconds() + " s"; }, 500);
   try {
-    const reply = await fetch(url + "/run", { method: "POST", headers, body: JSON.stringify({ sentence: $("sentence").value }) });
-    let d = await reply.json();
-    if (!reply.ok) throw new Error(d.detail || ("HTTP " + reply.status));
-    while (d.job && !d.done) {          // the work runs as a job on the GPU; ask every 3 seconds
+    const reply = await fetch(API + "/run", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ sentence }) });
+    d = await reply.json();
+    if (reply.status === 429) { clearInterval(tick); const m = d.detail && d.detail.message ? d.detail.message : d.detail; fallback(m); $("go").disabled = false; fetch(API + "/status").then(r => r.ok ? r.json() : null).then(showLimits).catch(() => {}); return; }
+    if (!reply.ok) throw new Error(typeof d.detail === "string" ? d.detail : ("HTTP " + reply.status));
+    if (d.limits) showLimits(d.limits);
+    while (d.job && !d.done) {          // both models run as one job on the GPU; ask every 3 seconds
       stage = d.stage || "working";
-      if (seconds() > 300) { failed = "no answer after 5 minutes"; break; }
+      if (seconds() > 520) { failed = "No answer after about 8 minutes."; break; }
       await sleep(3000);
-      const r = await fetch(url + "/job/" + d.job, { headers });
+      const r = await fetch(API + "/job/" + d.job);
       d = await r.json();
-      if (!r.ok) throw new Error(d.detail || ("HTTP " + r.status));
+      if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : ("HTTP " + r.status));
     }
-    if (!failed && d.failed) failed = d.failed;
-    if (!failed) { clearInterval(tick); show(d, (Date.now() - start) / 1000); }
-  } catch (e) { failed = e.message; }
+    if (d.failed) failed = "The live run failed: " + d.failed + ".";
+  } catch (e) { failed = String(e.message || e); }
   clearInterval(tick);
-  if (failed) {
-    const near = closest($("sentence").value);
-    $("status").textContent = "The live request did not finish: " + failed + "." + (near ? " Showing the stored example closest to your sentence instead (stored, not live): \"" + near.sentence + "\"." : "");
-    if (near) { try { const d = kept[norm(near.sentence)] || (kept[norm(near.sentence)] = await (await fetch(near.file)).json()); show(d, null, true); } catch (e) {} }
-  }
-  $("go").disabled = false; limits();
-}
-function show(d, seconds, fallback) {
-  const parts = "model " + d.seconds.model + " s, checks " + d.seconds.vote_and_checks + " s, picture and clip " + d.seconds.picture_and_clip + " s";
-  if (!fallback) $("status").textContent = seconds === null || d.live === false ? "Stored answer, no GPU used. When it was made: " + parts + "." : "Done in " + seconds.toFixed(1) + " s (" + parts + ").";
-  $("picture").style.display = d.picture ? "block" : "none";
-  if (d.picture) $("picture").src = "data:image/jpeg;base64," + d.picture;
-  $("clip").style.display = d.clip ? "block" : "none";
-  if (d.clip) { $("clip").src = "data:video/mp4;base64," + d.clip; $("clip").play().catch(() => {}); }
-  $("checks").innerHTML = "";
-  for (const key of Object.keys(WORDS)) {
-    const v = d.checks[key], tr = document.createElement("tr"), a = document.createElement("td"), b = document.createElement("td");
-    a.textContent = WORDS[key]; b.textContent = v === true ? "pass" : v === false ? "fail" : "no verdict"; b.className = v === true ? "ok" : v === false ? "bad" : "na";
-    tr.append(a, b); $("checks").appendChild(tr);
-  }
-  $("meta").textContent = "Object: " + d.object + " (name: " + d.object_name + (d.name_in_training_list ? ", in the training list" : ", not in the training list: " + d.vote_step) + "). Target: " + d.target + ", relation: " + d.relation + "." + (d.failed.length ? " Failed checks: " + d.failed.join(", ") + "." : "") + (d.mesh ? " A real shape is drawn" + (d.shape ? " (" + d.shape + ", NVIDIA USDCraft-10K)" : "") + "; the physics uses the box." : "");
-  $("download").style.display = d.mjcf ? "inline" : "none";
-  if (d.mjcf) $("download").href = URL.createObjectURL(new Blob([d.mjcf], { type: "application/xml" }));
-  $("spec").textContent = d.spec;
-  $("result").style.display = "block";
+  $("go").disabled = false;
+  if (failed) { fallback(failed + " Showing the closest stored example instead."); return; }
+  if (d.limits) showLimits(d.limits);
+  kept[norm(sentence)] = d;
+  $("status").textContent = d.live === false ? "Live result (this sentence was asked before; no GPU used)." : `Live result in ${Math.round(d.elapsed_s || seconds())} s.`;
+  show(d, d.live === false ? "Live result, asked before: both models' answers for this sentence." : "Live result: both models answered this sentence just now.");
 }
 $("go").onclick = run;
 $("sentence").addEventListener("keydown", e => { if (e.key === "Enter") run(); });
 
-fetch("gallery/index.json").then(r => r.json()).then(list => { for (const item of list) { const img = document.createElement("img"); img.loading = "lazy"; img.src = item.picture; img.alt = item.task; img.title = item.task; $("gallery").appendChild(img); } }).catch(() => {});
-fetch("pairs.json").then(r => r.json()).then(list => { for (const p of list) { if (!p.sim) continue; const box = document.createElement("div"); box.className = "pair"; for (const src of [p.real, p.sim]) { const img = document.createElement("img"); img.loading = "lazy"; img.src = src; img.alt = p.sentence; box.appendChild(img); } const cap = document.createElement("p"); cap.className = "cap"; cap.textContent = p.sentence + " (DROID sample episode " + p.episode + ")"; $("pairs").append(box, cap); } }).catch(() => {});
+fetch("gallery/index.json").then(r => r.json()).then(list => {
+  for (const s of list) $("gallery").insertAdjacentHTML("beforeend", `<figure><img loading="lazy" src="${s.picture}" alt="${esc(s.task)}"><figcaption>${esc(s.task)}</figcaption></figure>`);
+}).catch(() => {});
+fetch("pairs.json").then(r => r.json()).then(list => {
+  for (const p of list) $("pairs").insertAdjacentHTML("beforeend", `<p class="cap" style="margin-top:12px">${esc(p.sentence)}</p><div class="pair"><img loading="lazy" src="${p.real}" alt="Real DROID frame"><img loading="lazy" src="${p.sim}" alt="Our scene"></div>`);
+}).catch(() => {});
 </script>
 </body>
 </html>

@@ -1,6 +1,7 @@
-"""The live demo's pipeline: one task sentence in; the scene spec, every check, a picture, a clip and the MuJoCo
-file out. The model is loaded once and kept; prompts, the donor vote (three fast donors) and the checks are the
-eval command's own functions. Private demo only: no score comes from here.
+"""The live demo's pipeline: one task sentence in; for base Gemma (adapter off) and for the entry (the adapter with the
+donor vote), the scene spec, the four checks of video v11, a picture, a clip and the MuJoCo file out. The model is
+loaded once and kept; prompts, the donor vote (three fast donors) and the checks are the eval command's own
+functions. Demo only: no score comes from here.
 """
 import base64
 import io
@@ -10,7 +11,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from scenespec.eval import DONOR_BATCH, DONOR_DIRECT_TOKENS, MODEL, REVISION, donor_voted_answers
+from scenespec.eval import DONOR_DIRECT_TOKENS, MODEL, REVISION, donor_voted_answers
 from scenespec.make_items import one_sentence
 from scenespec.prompt import build_fewshot_messages, build_prompt, build_size_question
 
@@ -18,6 +19,87 @@ DATA = Path(__file__).parents[1] / "data"
 ADAPTER = "Chidera123/gemma4-26b-a4b-lora-main"          # defaults; the endpoint passes its own (scenespec/cloud/demo_web.py)
 NAMES = DATA / "train_names_v12.json"
 STRENGTH, NEW_TOKENS, CLIP_FPS, CLIP_SECONDS = 0.5, 256, 15, 8
+BADGES = ("valid output", "sizes in range", "scene settles", "arm places it")          # video v11's four checks
+SIZE_CHECKS = ("object_size_plausible", "target_size_plausible")
+PLAIN = {"object_fits_target": "object doesn't fit the target", "target_size_plausible": "target wrong size", "not_in_goal_at_start": "object already in the goal",
+         "object_size_plausible": "object wrong size", "kind_matches_relation": "wrong kind of target", "graspable_width": "too wide for the gripper",
+         "compiles": "scene doesn't build", "model_is_trusted": "scene not trusted", "no_penetration_at_start": "things overlap at the start",
+         "object_clear_of_target_at_start": "object touches the target at the start", "robot_clear_of_scene_at_start": "arm touches the scene at the start",
+         "object_stays_put": "object slides or falls", "object_at_rest": "object doesn't come to rest", "object_on_table": "object falls off the table",
+         "no_penetration_at_rest": "things overlap at rest", "not_in_goal_at_rest": "object ends up in the goal by itself",
+         "arm:path_reachable": "arm can't reach", "arm:object_lifted": "arm doesn't lift it", "arm:object_carried": "arm drops it",
+         "arm:goal_reached": "arm doesn't get it into the goal", "arm:object_released": "arm doesn't let go", "arm:object_at_rest": "object doesn't settle after placing"}          # the failure bar's wording, extended to every check
+
+
+def plain(check):
+    return PLAIN.get(check, "not a valid output" if check.startswith("stage1:") else check)
+
+
+def side(task, text, sizes, menagerie, verdict=None):
+    """One answer judged as video v11 shows it: {badges: [valid output, sizes in range, scene settles, arm places it]
+    (True, False or None for no verdict), failed: checks that failed in plain words (checker first, then the arm),
+    passes: checker stages 1 to 3, as the eval command counts them}. `verdict`, when given, is a saved result row of
+    the eval command and supplies stages 1 to 3 (stored examples); the arm always runs here."""
+    from scenespec.compile import build_scene_spec      # noqa: PLC0415 - needs mujoco
+    from scenespec.controller import check_controller      # noqa: PLC0415
+    from scenespec.geometry import STAGE4_UNSUPPORTED_OBJECTS, Contract, check_geometry      # noqa: PLC0415
+    from scenespec.simcheck import check_sim      # noqa: PLC0415
+    from scenespec.spec import SpecError, parse_spec      # noqa: PLC0415
+
+    try:
+        spec = parse_spec(text or "")
+    except SpecError as error:
+        return dict(badges=[False, None, None, None], failed=[plain(f"stage1:{error.reason}")], passes=False, mjcf=None, stage1_reason=error.reason)
+    contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
+    geometry = dict(verdict["checks"]) if verdict else check_geometry(spec, contract, sizes)
+    sim, _ = check_sim(spec, contract.relation, Path(menagerie))
+    settles = all(sim.values())
+    sizes_seen = [geometry.get(k) for k in SIZE_CHECKS if geometry.get(k) is not None]
+    sizes_ok = None if not sizes_seen else all(sizes_seen)
+    arm, arm_failed = None, []
+    if settles and contract.object_name not in STAGE4_UNSUPPORTED_OBJECTS:
+        checks4, _ = check_controller(spec, contract.relation, Path(menagerie))
+        arm, arm_failed = all(checks4.values()), [f"arm:{k}" for k, v in checks4.items() if not v]
+    failed = [k for k, v in geometry.items() if v is False] + [k for k, v in sim.items() if not v]
+    passes = verdict["passed"] if verdict else (all(v is not False for v in geometry.values()) and settles)
+    mjcf = None
+    if settles:
+        scene = build_scene_spec(spec, Path(menagerie))
+        scene.compile()
+        mjcf = scene.to_xml()
+    return dict(badges=[True, sizes_ok, settles, arm], failed=[plain(k) for k in failed + arm_failed], passes=passes, mjcf=mjcf, checks=geometry, sim=sim)
+
+
+def object_box(text):
+    try:
+        size = json.loads(text)["object"]["size_m"]
+    except (TypeError, ValueError, KeyError):
+        return None
+    return size if isinstance(size, list) and len(size) == 3 and all(isinstance(v, (int, float)) for v in size) else None
+
+
+def pinned_row(task, entry_text, base_text):
+    """Video v11: one library variant for the object on both sides, chosen from the entry's box, only of the same kind and
+    only in its resting pose on every side that builds a scene; None draws the plain box on both sides."""
+    from scenespec.library import shapes      # noqa: PLC0415
+
+    entry_box, base_box = object_box(entry_text), object_box(base_text)
+    if entry_box is None:
+        return None
+    return shapes.resting_row(task["contract"]["object"], entry_box, [base_box] if base_box is not None else [])
+
+
+def both_sides(task, base_text, entry_text, sizes, menagerie, verdicts=(None, None), clip=True):
+    """{"before": ..., "after": ...}: each side judged and drawn with the same variant (video v11's rule)."""
+    row = pinned_row(task, entry_text, base_text)
+    out = {}
+    for name, text, verdict in (("before", base_text, verdicts[0]), ("after", entry_text, verdicts[1])):
+        judged = side(task, text, sizes, menagerie, verdict)
+        judged["spec"] = text
+        if judged.get("sim", {}).get("compiles"):          # a scene that builds is drawn; the arm's clip only where it settles
+            judged.update(render(text, task, menagerie, clip=clip and judged["badges"][2], pinned=True, row=row))
+        out[name] = judged
+    return out
 
 
 class Pipeline:
@@ -44,10 +126,12 @@ class Pipeline:
         return self.tokenizer.decode(rows[0][encoded["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
     def write(self, task):
-        """The answers the eval command would make for one task: full strength, and for a name outside the training
-        list the three fast donors."""
+        """The answers the eval command would make for one task: base Gemma with the plain prompt (the adapter off),
+        the adapter at full strength, and for a name outside the training list the three fast donors."""
         prompt = [{"role": "user", "content": build_prompt(task["text"], task["contract"])}]
         entry = dict(greedy=self._answer(prompt, NEW_TOKENS))
+        with self.model.disable_adapter():
+            entry["base"] = self._answer(prompt, NEW_TOKENS)
         if task["object_name"] not in self.names:
             for module, original in self.layers:
                 for name, value in original.items():
@@ -61,10 +145,9 @@ class Pipeline:
         return entry
 
     def run(self, sentence, progress=None):
-        """The answer for one sentence. `progress(stage)`, when given, is told each stage as it begins."""
+        """Both answers for one sentence. `progress(stage)`, when given, is told each stage as it begins."""
         say = progress or (lambda stage: None)      # noqa: E731
-        from scenespec.cloud.check_scenes import check_one      # noqa: PLC0415 - needs mujoco
-        from scenespec.simcheck import check_sim      # noqa: PLC0415
+        from scenespec.simcheck import check_sim      # noqa: PLC0415 - needs mujoco
 
         clock, seconds = time.time(), {}
 
@@ -72,23 +155,16 @@ class Pipeline:
             nonlocal clock
             seconds[name], clock = round(time.time() - clock, 2), time.time()
 
-        task, _, status = one_sentence(sentence)          # raises SystemExit with the parser's reason for a sentence it cannot read
-        say("writing scene")
+        task, sizes, status = one_sentence(sentence)          # raises SystemExit with the parser's reason for a sentence it cannot read
+        say("writing both scenes")
         entry = self.write(task)
         lap("model")
         say("running checks")
         voted, steps = donor_voted_answers([task], {task["id"]: entry}, self.names, lambda spec, relation: check_sim(spec, relation, self.menagerie))
-        spec_text = voted[task["id"]]["greedy"]
-        row = check_one(task, spec_text, self.menagerie)
-        lap("vote_and_checks")
-        out = dict(sentence=sentence, object=task["contract"]["object"], target=task["contract"]["target"], relation=task["contract"]["relation"], object_name=task["object_name"],
-                   name_in_training_list=task["object_name"] in self.names, size_range_on_file=status, vote_step=next(iter(steps)), spec=spec_text, answers=entry,
-                   checks={k: row[k] for k in ("stage1", "reference_free_geometry", "stage3", "verified", "stage4")}, failed=row["failed"] + row.get("stage4_failed", []), mjcf=row.get("mjcf"))
-        if row["stage1"] and row["stage3"]:
-            say("drawing picture")
-            out.update(render(spec_text, task, self.menagerie, clip=row["stage4"] is True))
-        lap("picture_and_clip")
-        return dict(out, seconds=seconds)
+        sides = both_sides(task, entry["base"], voted[task["id"]]["greedy"], sizes, self.menagerie)
+        lap("checks_and_pictures")
+        return dict(sentence=sentence, object=task["contract"]["object"], target=task["contract"]["target"], relation=task["contract"]["relation"], object_name=task["object_name"],
+                    name_in_training_list=task["object_name"] in self.names, size_range_on_file=status, vote_step=next(iter(steps)), answers=entry, seconds=seconds, **sides)
 
 
 def find_font():
@@ -99,10 +175,10 @@ def find_font():
     raise RuntimeError("no DejaVuSans.ttf in the container: install fonts-dejavu-core")
 
 
-def render(spec_text, task, menagerie, clip=True):
-    """{"picture": JPEG as base64, "clip": H.264 MP4 as base64 or None, "mesh": bool, "shape_source", "shape"}: cosmetic,
-    with a real shape where one exists: the shape library first (scenespec/library/shapes.py), then the mesh table,
-    then the box (looks only: the physics uses the box)."""
+def render(spec_text, task, menagerie, clip=True, pinned=False, row=None):
+    """{"picture": JPEG as base64, "clip": H.264 MP4 as base64 or None, "mesh": bool, "shape_source", "shape"}: cosmetic.
+    Without `pinned`: the shape library first (scenespec/library/shapes.py), then the mesh table, then the box. With
+    `pinned` (video v11): `row` in its resting pose, else the plain box. Looks only: the physics uses the box."""
     from PIL import Image      # noqa: PLC0415
 
     from scenespec.analysis import look      # noqa: PLC0415 - needs mujoco and a GL backend
@@ -110,11 +186,11 @@ def render(spec_text, task, menagerie, clip=True):
 
     if not Path(look.FONT).exists():
         look.FONT = find_font()
-    scene = look.Scene(parse_spec(spec_text), task, Path(menagerie), mesh="library")
+    scene = look.Scene(parse_spec(spec_text), task, Path(menagerie), mesh="pinned" if pinned else "library", row=row)
     buffer = io.BytesIO()
     Image.fromarray(scene.still()).save(buffer, "JPEG", quality=88)
-    row = getattr(scene, "library_row", None)
-    out = dict(picture=base64.b64encode(buffer.getvalue()).decode(), clip=None, mesh=scene.has_mesh, shape_source=scene.shape_source, shape=f'{row["category"]}: {row["title"]}' if row else None)
+    used = getattr(scene, "library_row", None)
+    out = dict(picture=base64.b64encode(buffer.getvalue()).decode(), clip=None, mesh=scene.has_mesh, shape_source=scene.shape_source, shape=f'{used["category"]}: {used["title"]}' if used else None)
     if clip:
         _, frames = scene.attempt()
         frames = frames[:: max(1, round(len(frames) / (CLIP_FPS * CLIP_SECONDS)))]

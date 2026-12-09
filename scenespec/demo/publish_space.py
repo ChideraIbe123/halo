@@ -1,7 +1,8 @@
-"""Put the demo page in a PRIVATE static Hugging Face Space (free hardware). The page holds no token: the visitor
-types the access token, which stays in the browser. Refuses to continue if the Space is not private.
+"""Put the demo page in a static Hugging Face Space (free). The page calls the Modal endpoint directly; there is no
+token anywhere (the endpoint's daily and total caps bound the cost). Refuses to continue unless the Space is private
+(it goes public on submission day).
 
-    HF_TOKEN=... python -m scenespec.demo.publish_space --space <user>/<name> --endpoint <URL> --pictures <folder with pictures/ and pictures.json> --pairs <folder with pairs.json and pairs/> --examples <folder of saved /run answers, one JSON each>
+    HF_TOKEN=... python -m scenespec.demo.publish_space --space <user>/<name> --endpoint <URL> --story <folder of stored_v2 renders>
 """
 import argparse
 import json
@@ -12,49 +13,77 @@ from pathlib import Path
 
 from huggingface_hub import HfApi
 
-PAGE = Path(__file__).parent / "space" / "index.html"
-GALLERY = 36
-README = "---\ntitle: Demo\nemoji: 📦\ncolorFrom: blue\ncolorTo: gray\nsdk: static\npinned: false\n---\n\nPrivate demo page.\n"
+HERE = Path(__file__).parent
+REPO = HERE.parents[1]
+README = "---\ntitle: Task sentence to checked robot scene\nemoji: 📦\ncolorFrom: blue\ncolorTo: gray\nsdk: static\npinned: false\n---\n\nTask sentence to checked robot scene.\n"
+LABELS = {"the opening example of video v11": "fork into the red bowl", "fit failure, video v11": "base: object doesn't fit", "already in the goal, video v11": "base: object already in the goal",
+          "broken output, video v11": "base: not a valid output", "both pass: the first 2 such dev tasks in task id order": "both pass"}
+
+
+def build(story, folder, endpoint):
+    """The Space's files in `folder` from the stored_v2 renders in `story` (rows.json, story.json and the pictures)."""
+    rows, drawn = json.loads((story / "rows.json").read_text()), json.loads((story / "story.json").read_text())
+    static = folder
+    for name in ("examples", "gallery", "pairs"):
+        (static / name).mkdir(parents=True)
+    (static / "index.html").write_text((HERE / "space" / "index.html").read_text().replace("__ENDPOINT__", endpoint.rstrip("/")))
+    (folder / "README.md").write_text(README)
+
+    def media(side, into):
+        out = dict(side)
+        for field in ("picture", "clip"):
+            if side.get(field):
+                shutil.copy(story / side[field], static / into / side[field])
+                out[f"{field}_url"] = f"{into}/{side[field]}"
+                out.pop(field)
+        return out
+
+    index, gallery, pairs = [], [], []
+    for r in rows:
+        got = drawn[r["id"]]
+        if r["kind"] == "example":
+            assert "after" in got and "before" in got, r["id"]
+            answer = dict(sentence=r["task"]["text"], label=LABELS[r["why"]], why=r["why"], task_id=r["task"]["id"], live=False, base_source=r["base_source"], entry_source=r["entry_source"],
+                          before=media(got["before"], "examples"), after=media(got["after"], "examples"))
+            (static / "examples" / f'{r["id"]}.json').write_text(json.dumps(answer))
+            index.append(dict(sentence=answer["sentence"], label=answer["label"], file=f'examples/{r["id"]}.json'))
+        elif r["kind"] == "gallery":
+            shutil.copy(story / got["after"]["picture"], static / "gallery" / got["after"]["picture"])
+            gallery.append(dict(task=r["task"]["text"], picture=f'gallery/{got["after"]["picture"]}', shape=got["after"].get("shape_source")))
+        else:
+            real = Path(r["real"]).name
+            shutil.copy(REPO / "scenespec" / "video" / r["real"], static / "pairs" / real)
+            shutil.copy(story / got["after"]["picture"], static / "pairs" / got["after"]["picture"])
+            pairs.append(dict(sentence=r["sentence"], real=f"pairs/{real}", sim=f'pairs/{got["after"]["picture"]}'))
+    (static / "examples" / "index.json").write_text(json.dumps(index))
+    (static / "gallery" / "index.json").write_text(json.dumps(gallery))
+    (static / "pairs.json").write_text(json.dumps(pairs))
+    return dict(examples=len(index), gallery=len(gallery), pairs=len(pairs))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--space", required=True)
-    ap.add_argument("--endpoint", default="")
-    ap.add_argument("--pictures", required=True)
-    ap.add_argument("--pairs", default="")
-    ap.add_argument("--examples", default="", help="saved answers of the endpoint for the example sentences (1.json, 2.json, ...): the page shows them with no request")
+    ap.add_argument("--endpoint", required=True)
+    ap.add_argument("--story", required=True)
+    ap.add_argument("--dry_run", default="", help="write the Space's files to this folder and stop")
     args = ap.parse_args()
+    folder = Path(args.dry_run or tempfile.mkdtemp(prefix="space_"))
+    counts = build(Path(args.story), folder, args.endpoint)
+    if args.dry_run:
+        print(json.dumps(dict(folder=str(folder), **counts)))
+        return
     api = HfApi(token=os.environ["HF_TOKEN"])
     api.create_repo(args.space, repo_type="space", space_sdk="static", private=True, exist_ok=True)
     assert api.space_info(args.space).private, "the Space is not private"
-    folder = Path(tempfile.mkdtemp(prefix="space_"))
-    (folder / "index.html").write_text(PAGE.read_text().replace("__ENDPOINT__", args.endpoint))
-    (folder / "README.md").write_text(README)
-    (folder / "gallery").mkdir()
-    scenes = json.loads((Path(args.pictures) / "pictures.json").read_text())["scenes"]
-    chosen = [s for s in scenes if s["mesh"]][: GALLERY // 2] + [s for s in scenes if not s["mesh"]][: GALLERY // 2]
-    for s in chosen:
-        shutil.copy(Path(args.pictures) / s["picture"], folder / "gallery" / Path(s["picture"]).name)
-    (folder / "gallery" / "index.json").write_text(json.dumps([dict(task=s["task"], picture="gallery/" + Path(s["picture"]).name) for s in chosen]))
-    if args.pairs:
-        shutil.copytree(Path(args.pairs) / "pairs", folder / "pairs")
-        shutil.copy(Path(args.pairs) / "pairs.json", folder / "pairs.json")
-    else:
-        (folder / "pairs.json").write_text("[]")
-    (folder / "examples").mkdir()
-    saved = sorted(Path(args.examples).glob("*.json"), key=lambda p: int(p.stem)) if args.examples else []
-    index = []
-    for k, path in enumerate(saved):
-        answer = json.loads(path.read_text())
-        assert answer.get("spec") and answer.get("picture"), path
-        answer.pop("answers", None)
-        (folder / "examples" / f"{k}.json").write_text(json.dumps(dict(answer, live=False)))
-        index.append(dict(sentence=answer["sentence"], file=f"examples/{k}.json"))
-    (folder / "examples" / "index.json").write_text(json.dumps(index))
-    api.upload_folder(repo_id=args.space, repo_type="space", folder_path=str(folder), commit_message="Demo page")
+    for name in ("DEMO_TOKEN", "DEMO_ENDPOINT"):          # secrets of the Docker attempt: nothing secret remains
+        try:
+            api.delete_space_secret(args.space, name)
+        except Exception:      # noqa: BLE001 - not there
+            pass
+    api.upload_folder(repo_id=args.space, repo_type="space", folder_path=str(folder), commit_message="Demo v2", delete_patterns=["*"])
     info = api.space_info(args.space)
-    print(json.dumps(dict(space=f"https://huggingface.co/spaces/{args.space}", private=info.private, sdk=info.sdk, files=len(list(folder.rglob("*"))), examples=len(index))))
+    print(json.dumps(dict(space=f"https://huggingface.co/spaces/{args.space}", private=info.private, sdk=info.sdk, **counts)))
 
 
 if __name__ == "__main__":

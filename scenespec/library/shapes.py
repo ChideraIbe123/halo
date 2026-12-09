@@ -111,6 +111,18 @@ def lookup(phrase, box_size=None, max_stretch=MAX_STRETCH, upright_only=False):
     return None
 
 
+def resting_row(phrase, entry_box, other_boxes=()):
+    """The video v11 rule: one library variant for a phrase, chosen from the entry's box, only of the same kind of object
+    (match level 4 or 5) and only if it fills every box given in its resting pose (no turn onto a side or an end);
+    None means the plain box on every side."""
+    row = lookup(phrase, entry_box, upright_only=True)
+    if not row or row.get("match_level", 0) < 4:
+        return None
+    if not all(isinstance(b, (list, tuple)) and len(b) == 3 and stretch(row["size_m"], b, upright_only=True)[0] <= MAX_STRETCH for b in other_boxes):
+        return None
+    return row
+
+
 def shape_dir():
     """Where shape files may be kept: SCENESPEC_SHAPE_DIR, else the Modal volume folder when it exists, else nowhere."""
     folder = os.environ.get("SCENESPEC_SHAPE_DIR") or (VOLUME_DIR if Path(VOLUME_DIR).exists() else "")
@@ -156,14 +168,16 @@ def fitted(row, box_size, upright_only=False):
     return out, f, g, rgb
 
 
-def attach(scene, body, box, phrase, named_rgb=None, prefix=None):
+def attach(scene, body, box, phrase, named_rgb=None, prefix=None, row=None):
     """Draw the library shape for `phrase` on an MjSpec body in place of its box geom (which stays the collision shape,
-    hidden). Returns dict(row, geoms=[(geom name, rgb)]) or None when the library has no close shape."""
+    hidden). Returns dict(row, geoms=[(geom name, rgb)]) or None when the library has no close shape. A given `row`
+    (from resting_row) is drawn in its resting pose instead of looking one up."""
     import mujoco      # noqa: PLC0415
 
     size = 2 * np.asarray(box.size, float)
-    row = lookup(phrase, size)
-    mesh = fitted(row, size) if row else None
+    upright = row is not None
+    row = row if upright else lookup(phrase, size)
+    mesh = fitted(row, size, upright_only=upright) if row else None
     if mesh is None:
         return None
     v, f, g, rgb = mesh
@@ -191,11 +205,24 @@ def attach(scene, body, box, phrase, named_rgb=None, prefix=None):
     return dict(row={k: v for k, v in row.items() if not k.startswith("_")}, geoms=geoms)
 
 
-def build(spec, task, menagerie, named_rgb=None):
+def build(spec, task, menagerie, named_rgb=None, pinned=False, row=None):
     """(compiled model, source, shape) for a v0 scene: source is "library", "mesh table" or "box"; shape is the
-    attach() result for a library shape."""
+    attach() result for a library shape. With `pinned` (the video v11 rule) only `row` is drawn, in its resting
+    pose, and otherwise the plain box: no other lookup and no mesh table."""
     from scenespec.analysis import meshes      # noqa: PLC0415 - needs mujoco
-    from scenespec.compile import OBJECT_BODY, OBJECT_GEOM, build_scene_spec      # noqa: PLC0415
+    from scenespec.compile import OBJECT_BODY, OBJECT_GEOM, build_scene, build_scene_spec      # noqa: PLC0415
+
+    if pinned:
+        if row is not None:
+            scene = build_scene_spec(spec, menagerie)
+            box = next(g for g in scene.body(OBJECT_BODY).geoms if g.name == OBJECT_GEOM)
+            try:
+                shape = attach(scene, OBJECT_BODY, box, task["contract"]["object"], named_rgb, prefix="obj", row=row)
+                if shape:
+                    return scene.compile(), "library", shape
+            except Exception:      # noqa: BLE001 - a shape that will not compile is not used
+                pass
+        return build_scene(spec, menagerie), "box", None
 
     for phrase in (task["contract"]["object"],):          # the phrase as the sentence gives it; the bare head noun alone is not tried (it matched other things)
         scene = build_scene_spec(spec, menagerie)

@@ -220,6 +220,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color
     <li><strong>The checks.</strong> The checker makes sure the output is valid, the sizes are realistic, the object fits, and the scene settles under gravity. A scripted arm then tries the task, and we report that separately.</li>
   </ol>
   <p>A task passes when the output is valid, the sizes and fit are right, and the scene settles. That is the score everywhere on this page. We also built a version for scenes with 2 to 4 objects.</p>
+  <p>The arm is left out of the pass on purpose. The model only writes the scene and the arm runs fixed scripted code, so a missed grasp would mostly measure the controller, not the model. The size check needs a real size range for the object and the target. 71 of the 300 test tasks name something with no range on file, so they can't be graded, and we score the test out of 229.</p>
 </section>
 
 <section id="results">

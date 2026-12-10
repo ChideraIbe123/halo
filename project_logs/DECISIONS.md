@@ -2634,3 +2634,6 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   Source Serif 4 fonts, the writeup's palette, dark mode). Only the style block and font links changed; the script,
   endpoint, limits and stored examples are byte-identical to the live Space. Uploaded index.html alone, since
   publish_space refuses a public Space. No live request sent, no GPU or Modal spend.
+- Same day, at the participant's request: writeup "What we built" gains one paragraph saying why the scripted arm is
+  not part of the pass and why the test is scored out of 229 (71 tasks have no size range to grade against). No
+  score or rule changed; both facts were already stated elsewhere on the page.

@@ -1,0 +1,208 @@
+{
+ "job": "m_fresh50",
+ "date": "2026-12-09",
+ "where": "Modal gpu-job, one H200, fresh clone of origin work at fae333a1, Hub on, token from the Modal secret only",
+ "commands": [
+  "python -m scenespec.make_items --n 50 --seed 20261209 --out /tmp/fresh_tasks.jsonl",
+  "python -m scenespec.eval --data /tmp/fresh_tasks.jsonl --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote"
+ ],
+ "job_seconds": 220.4,
+ "printed": [
+  {
+   "items": 50,
+   "seed": 20261209,
+   "by_bucket": {
+    "eval_unseen_object": 25,
+    "eval_seen": 25
+   },
+   "distinct_object_names": {
+    "eval_unseen_object": 25,
+    "eval_seen": 25
+   },
+   "unseen_names_available": 229,
+   "seen_names_available": 146
+  },
+  {
+   "metric": "pass_rate_percent",
+   "value": 68.0,
+   "system": "plain",
+   "stages": "1-3",
+   "stage3": "bootstrapped mujoco 3.17.0 in 6.1 s",
+   "seed": 0,
+   "decoding": "greedy, one try",
+   "passes": 1,
+   "model": "google/gemma-4-26B-A4B-it",
+   "adapter": "Chidera123/gemma4-26b-a4b-lora-main",
+   "data": "/tmp/fresh_tasks.jsonl",
+   "tasks": 50,
+   "scored": 50,
+   "unsupported": 0,
+   "by_group": {
+    "all": {
+     "passed": 34,
+     "scored": 50,
+     "percent": 68.0,
+     "interval95": [
+      54.2,
+      79.2
+     ]
+    },
+    "seen_object": {
+     "passed": 25,
+     "scored": 25,
+     "percent": 100.0,
+     "interval95": [
+      86.7,
+      100.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 9,
+     "scored": 25,
+     "percent": 36.0,
+     "interval95": [
+      20.2,
+      55.5
+     ]
+    }
+   },
+   "seconds": {
+    "load": 43.2,
+    "answers": 70.3,
+    "self_splice_donor": 34.6,
+    "donor_vote_fewshot": 46.0,
+    "donor_vote_direct": 1.5,
+    "donor_vote_think": 0.0,
+    "score_plain": 2.4,
+    "total": 202.1
+   }
+  },
+  {
+   "metric": "pass_rate_percent",
+   "value": 68.0,
+   "system": "self-splice",
+   "stages": "1-3",
+   "stage3": "bootstrapped mujoco 3.17.0 in 6.1 s",
+   "seed": 0,
+   "decoding": "greedy, one try",
+   "passes": 1,
+   "model": "google/gemma-4-26B-A4B-it",
+   "adapter": "Chidera123/gemma4-26b-a4b-lora-main",
+   "data": "/tmp/fresh_tasks.jsonl",
+   "tasks": 50,
+   "scored": 50,
+   "unsupported": 0,
+   "by_group": {
+    "all": {
+     "passed": 34,
+     "scored": 50,
+     "percent": 68.0,
+     "interval95": [
+      54.2,
+      79.2
+     ]
+    },
+    "seen_object": {
+     "passed": 25,
+     "scored": 25,
+     "percent": 100.0,
+     "interval95": [
+      86.7,
+      100.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 9,
+     "scored": 25,
+     "percent": 36.0,
+     "interval95": [
+      20.2,
+      55.5
+     ]
+    }
+   },
+   "self_splice_steps": {
+    "reduced-strength size in the full-strength scene": 20,
+    "neither passed the reference-free check: plain answer": 4,
+    "reduced-strength answer as written": 1,
+    "training name: plain answer": 25
+   },
+   "seconds": {
+    "load": 43.2,
+    "answers": 70.3,
+    "self_splice_donor": 34.6,
+    "donor_vote_fewshot": 46.0,
+    "donor_vote_direct": 1.5,
+    "donor_vote_think": 0.0,
+    "score_plain": 2.4,
+    "self_splice_check": 1.3,
+    "score_self-splice": 2.1,
+    "total": 205.4
+   }
+  },
+  {
+   "metric": "pass_rate_percent",
+   "value": 68.0,
+   "system": "donor vote",
+   "stages": "1-3",
+   "stage3": "bootstrapped mujoco 3.17.0 in 6.1 s",
+   "seed": 0,
+   "decoding": "greedy, one try",
+   "passes": 1,
+   "model": "google/gemma-4-26B-A4B-it",
+   "adapter": "Chidera123/gemma4-26b-a4b-lora-main",
+   "data": "/tmp/fresh_tasks.jsonl",
+   "tasks": 50,
+   "scored": 50,
+   "unsupported": 0,
+   "by_group": {
+    "all": {
+     "passed": 34,
+     "scored": 50,
+     "percent": 68.0,
+     "interval95": [
+      54.2,
+      79.2
+     ]
+    },
+    "seen_object": {
+     "passed": 25,
+     "scored": 25,
+     "percent": 100.0,
+     "interval95": [
+      86.7,
+      100.0
+     ]
+    },
+    "unseen_object": {
+     "passed": 9,
+     "scored": 25,
+     "percent": 36.0,
+     "interval95": [
+      20.2,
+      55.5
+     ]
+    }
+   },
+   "donor_vote_steps": {
+    "voted size in the full-strength scene": 21,
+    "neither passed the reference-free check: plain answer": 4,
+    "training name: plain answer": 25
+   },
+   "seconds": {
+    "load": 43.2,
+    "answers": 70.3,
+    "self_splice_donor": 34.6,
+    "donor_vote_fewshot": 46.0,
+    "donor_vote_direct": 1.5,
+    "donor_vote_think": 0.0,
+    "score_plain": 2.4,
+    "self_splice_check": 1.3,
+    "score_self-splice": 2.1,
+    "donor_vote_check": 1.3,
+    "score_donor vote": 2.1,
+    "total": 208.9
+   }
+  }
+ ]
+}

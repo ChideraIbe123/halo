@@ -561,3 +561,10 @@ Credits used before: 216.47 (balance about 13.53). Re-judging stored answers and
 | live test | `web-job`, A100 80 GB | marker in the cup 115 s (cold), mug on the plate 62 s (warm) | | about 0.20 (credits 216.47 -> 216.67, lags) | badges match the failure text |
 
 Live limits now 3 a day, 15 in all; worst case to December 18 about 8.15 dollars. Counters reset after the test.
+
+### 2026-12-09. Check of the writeup's run commands
+
+Estimate before: about 0.50 to 0.70 dollars (one H200, 6 to 8 minutes); cap 1, floor 11. Credits used before: 216.67.
+| `m_fresh50` | `gpu-job`, H200 | from a fresh clone of origin work (fae333a1): make_items --n 50 --seed 20261209, then the eval command on those items with the adapter, as written in the block | 220.4 | about 0.39 (credits 216.67 -> 217.06, lags) | plain 34, self-splice 34, donor vote 34 of 50 (seen 25 of 25, unseen 9 of 25) |
+
+Balance about 12.94. Raw printed lines: `scenespec/results/modal/m_fresh50.json`.

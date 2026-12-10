@@ -2563,3 +2563,16 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Viewer: Hugging Face shows no dataset viewer for private datasets on a free account ("only supported for PRO users
   and Enterprise Hub organizations"). The three configs load with `datasets.load_dataset` from the Hub (26,679,
   20,679 and 6,000 rows), so the viewer should work once the repo is public; it is not checked live.
+
+## 2026-12-09. Check of the writeup's run commands
+
+- No score is governed by this check: the entry, the eval command and every reported score stay as they are.
+- run.command in competition/submission.yaml equals finetune.command, and both appear unchanged in
+  competition/writeup_material/9_commands.md, competition/SUBMISSION.md and competition/MODEL_CARD.md; every flag
+  exists in scenespec/train_plain.py. finetune.eval_command appears unchanged in the same three files; every flag
+  exists in scenespec/eval.py. Neither was run.
+- Fresh tasks (`m_fresh50`): both commands ran exactly as written from a fresh clone on one Modal H200, the adapter
+  read with the Modal secret's token. 34 of 50 for all three lines. This is a smoke check of the commands, not a
+  reported result.
+- Found, not changed: competition/WRITEUP_DRAFT.md "How to reproduce" still shows the older generic command with
+  `--vote`; 9_commands.md gives the training time as about 52 minutes where the manifest says 85.

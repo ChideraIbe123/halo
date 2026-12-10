@@ -2576,3 +2576,16 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   reported result.
 - Found, not changed: competition/WRITEUP_DRAFT.md "How to reproduce" still shows the older generic command with
   `--vote`; 9_commands.md gives the training time as about 52 minutes where the manifest says 85.
+
+## 2026-12-09. Demo page stripped to the demo
+
+- Only `scenespec/demo/space/index.html` changed. The endpoint, its limits (3 a day, 15 in all) and the stored
+  examples are unchanged. No GPU, no Modal call.
+- Removed: the five headline number cards and their caption, the Model / Dataset / Code links and the writeup
+  placeholder, the "Try it" heading, the embedded video, "Scenes at scale" with its numbers and gallery, and "Real
+  next to sim". The two in-page actions that were anchors ("Show the closest stored example" and the MuJoCo file
+  download) are now buttons, so the page has no links. The pictures caption (shape library licence, robot commit) stays.
+- Checked locally against a stub endpoint: a stored example loads with badges, failure text and clips; the live box
+  sends POST /run with {"sentence": ...} as JSON, which the stub recorded and did not forward. No overflow at 390 px.
+- Uploaded to the Space (still private); the downloaded index.html equals the repo page with the endpoint filled in.
+  publish_space.py still uploads the gallery and pairs files, which the page no longer reads.

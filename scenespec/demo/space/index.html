@@ -12,7 +12,6 @@
   main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
   h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; } h2 { font-size: 19px; margin: 36px 0 10px; }
   p.sub { color: var(--dim); margin: 0 0 16px; max-width: 760px; }
-  .links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 15px; margin: 0 0 18px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; }
   input[type=text] { flex: 1 1 260px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
@@ -25,12 +24,6 @@
   #status { margin: 12px 0 0; font-size: 15px; min-height: 22px; }
   #status.warn { color: var(--bad); font-weight: 600; }
   .cap { font-size: 14px; color: var(--dim); margin: 6px 0 0; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-  .stat b { display: block; font-size: 24px; line-height: 1.2; } .stat b span { color: var(--before); font-weight: 500; font-size: 17px; } .stat em { font-style: normal; color: var(--dim); font-size: 14px; }
-  .stat.main { border-color: var(--accent); } .stat.main b { font-size: 30px; }
-  .video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #000; }
-  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   #result { display: none; margin-top: 16px; }
   #source { font-size: 14px; font-weight: 600; margin: 0 0 8px; padding: 4px 10px; border-radius: 6px; display: inline-block; background: var(--nabg); }
   .sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -45,36 +38,15 @@
   .badge.ok { background: var(--okbg); color: var(--ok); } .badge.bad { background: var(--badbg); color: var(--bad); font-weight: 600; } .badge.na { background: var(--nabg); color: var(--na); }
   .failed { color: var(--bad); font-weight: 600; margin: 10px 0 0; font-size: 15px; }
   .verdict { font-size: 14px; margin: 8px 0 0; }
+  button.link { background: none; color: var(--accent); padding: 0; text-decoration: underline; font-size: 14px; }
   details { margin-top: 8px; font-size: 14px; color: var(--dim); }
   pre { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; font-size: 12px; margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; color: var(--ink); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 12px; }
-  .grid figure { margin: 0; } .grid img { width: 100%; border-radius: 6px; display: block; border: 1px solid var(--line); }
-  .grid figcaption { font-size: 13px; color: var(--dim); margin-top: 2px; }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; } .pair img { width: 100%; border-radius: 6px; border: 1px solid var(--line); display: block; }
-  a { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
   <h1>Task sentence to checked robot scene</h1>
   <p class="sub">In: one robot task sentence, such as "put the fork in the bowl". Out: a scene spec that a physics simulator (MuJoCo) builds and checks. The physics uses boxes, and a scripted arm tries the task.</p>
-  <div class="links">
-    <a href="https://huggingface.co/Chidera123/gemma4-26b-a4b-lora-main">Model</a>
-    <a href="https://huggingface.co/datasets/Chidera123/gemma4-lora-main-files">Dataset</a>
-    <a href="https://github.com/ChideraIbe123/halo">Code</a>
-    <span>Writeup: <a href="#" id="writeup">link to come</a></span>
-  </div>
-
-  <div class="stats">
-    <div class="stat main"><b>84.7% <span>vs 34.5%</span></b><em>sealed test set, 229 tasks: fine-tuned vs base Gemma 4 26B</em></div>
-    <div class="stat"><b>85.6% <span>vs 29.2%</span></b><em>dev set, 257 tasks</em></div>
-    <div class="stat"><b>80.0% <span>vs 28.1%</span></b><em>new object names: 210 tasks, 70 names in no training row</em></div>
-    <div class="stat"><b>69.0% <span>vs 15.6%</span></b><em>1,000 freshly generated tasks</em></div>
-    <div class="stat"><b>51.7% <span>vs 4.7%</span></b><em>scenes with 2 to 4 objects, 300 tasks (base with examples in the prompt)</em></div>
-  </div>
-  <p class="cap">Share of tasks whose single answer passes the checker: valid output, geometry and real-life size ranges, and the scene builds and settles in MuJoCo.</p>
-
-  <h2>Try it</h2>
   <div class="card">
     <div class="row">
       <input id="sentence" type="text" value="put the marker in the cup" aria-label="Task sentence" maxlength="300">
@@ -94,26 +66,6 @@
     </div>
   </div>
 
-  <h2>The video</h2>
-  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/kJhezc3-rQQ" title="Video" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-
-  <h2>Scenes at scale</h2>
-  <div class="card">
-    <div class="stats">
-      <div class="stat"><b>6,000</b><em>scenes built from task sentences</em></div>
-      <div class="stat"><b>5,826</b><em>pass the checker without size references (97.1%)</em></div>
-      <div class="stat"><b>5,383 of 5,482</b><em>where the scripted arm also does the task</em></div>
-      <div class="stat"><b>$0.0024</b><em>per verified scene</em></div>
-    </div>
-    <p class="cap">Made with an earlier adapter (v11) and three fast donors. Shown below: scenes where the arm does the task and the object lies in its natural pose, one per object name, in task order; the first 24.</p>
-    <div class="grid" id="gallery"></div>
-  </div>
-
-  <h2>Real next to sim</h2>
-  <div class="card">
-    <p class="cap">Left: one frame of a real DROID episode. Right: our scene for the same task sentence. The same pair as the video. Frames: the public sample <code>lerobot/droid_100</code> (MIT on its dataset card; DROID itself is CC BY 4.0).</p>
-    <div id="pairs"></div>
-  </div>
 </main>
 <script>
 const API = "__ENDPOINT__";          // the live model (Modal); no token: its daily and total caps bound the cost
@@ -141,7 +93,7 @@ function panel(name, s, live) {
     html += `<div class="noscene">${NO_ANSWER}</div>`;
     html += `<div class="badges">${BADGES.map((b, k) => badge(b, k === 0 ? false : null)).join("")}</div>`;
     html += `<p class="failed">Failed: valid output: ${esc(NO_ANSWER.slice(0, -1).toLowerCase())}</p>`;
-    if (live) html += `<p class="verdict"><a href="#" onclick="nearest(); return false;">Show the closest stored example</a></p>`;
+    if (live) html += `<p class="verdict"><button class="link" onclick="nearest()">Show the closest stored example</button></p>`;
     return html;
   }
   if (clip) html += `<video src="${clip}" controls muted loop playsinline autoplay ${pic ? `poster="${pic}"` : ""}></video>`;
@@ -153,10 +105,19 @@ function panel(name, s, live) {
   if (lines.length) html += `<p class="failed">Failed: ${lines.join("; ")}</p>`;
   html += `<p class="verdict">${s.passes ? "The checker accepts this scene." : (clip ? "The checker rejects this answer; the arm's run is shown to illustrate." : "The checker rejects this answer.")}</p>`;
   if (s.shape) html += `<p class="cap">Shape drawn: ${esc(s.shape.split(":")[0])}</p>`;
-  html += `<details><summary>Scene spec</summary><pre>${esc(s.spec || "")}</pre>${s.mjcf ? `<a download="${name}_scene.xml" href="data:application/xml;charset=utf-8,${encodeURIComponent(s.mjcf)}">Download the MuJoCo file</a>` : ""}</details>`;
+  html += `<details><summary>Scene spec</summary><pre>${esc(s.spec || "")}</pre>${s.mjcf ? `<button class="link" onclick="saveScene('${name}')">Download the MuJoCo file</button>` : ""}</details>`;
   return html;
 }
+let shown = {};
+function saveScene(name) {          // the MuJoCo file of the side on screen, saved from memory
+  const a = document.createElement("a");
+  a.download = `${name}_scene.xml`;
+  a.href = URL.createObjectURL(new Blob([shown[name].mjcf], { type: "application/xml" }));
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
 function show(d, label) {
+  shown = { before: d.before || {}, after: d.after || {} };
   $("source").textContent = label;
   $("before").innerHTML = panel("before", d.before || {}, d.live);
   $("after").innerHTML = panel("after", d.after || {}, d.live);
@@ -238,13 +199,6 @@ async function run() {
 }
 $("go").onclick = run;
 $("sentence").addEventListener("keydown", e => { if (e.key === "Enter") run(); });
-
-fetch("gallery/index.json").then(r => r.json()).then(list => {
-  for (const s of list) $("gallery").insertAdjacentHTML("beforeend", `<figure><img loading="lazy" src="${s.picture}" alt="${esc(s.task)}"><figcaption>${esc(s.task)}</figcaption></figure>`);
-}).catch(() => {});
-fetch("pairs.json").then(r => r.json()).then(list => {
-  for (const p of list) $("pairs").insertAdjacentHTML("beforeend", `<p class="cap" style="margin-top:12px">${esc(p.sentence)}</p><div class="pair"><img loading="lazy" src="${p.real}" alt="Real DROID frame"><img loading="lazy" src="${p.sim}" alt="Our scene"></div>`);
-}).catch(() => {});
 </script>
 </body>
 </html>

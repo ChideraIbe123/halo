@@ -2599,3 +2599,6 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - The page now says so: the pictures caption names the fallback (a plain box at the exact dimensions the model wrote,
   e.g. the brush, toothpaste and carrot), and each side with no library shape says it under its picture. Page text
   only; republished to the private Space. No Modal call.
+- Later the same night: page text cut down at the participant's request (one-line intro, short hint and limits line,
+  "Examples:", one-line pictures caption that keeps the box statement and the credits; per-side shape lines and the
+  "rejects" lines dropped, since the badges and failure text say it). Republished to the private Space.

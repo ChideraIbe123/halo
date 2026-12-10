@@ -46,14 +46,14 @@
 <body>
 <main>
   <h1>Task sentence to checked robot scene</h1>
-  <p class="sub">In: one robot task sentence, such as "put the fork in the bowl". Out: a scene spec that a physics simulator (MuJoCo) builds and checks. The physics uses boxes, and a scripted arm tries the task.</p>
+  <p class="sub">Type a robot task. Base Gemma and our fine-tuned Gemma each build the scene, and a physics simulator checks it.</p>
   <div class="card">
     <div class="row">
       <input id="sentence" type="text" value="put the marker in the cup" aria-label="Task sentence" maxlength="300">
       <button id="go">Build both scenes</button>
     </div>
-    <p class="cap">Forms it reads: "put the &lt;object&gt; in / on the &lt;target&gt;" and "pick up the &lt;object&gt; and put it in / on the &lt;target&gt;". A new sentence runs both models live: about 1 minute, and 2 to 5 minutes after an idle period while the GPU starts and the model loads. <span id="limits"></span></p>
-    <p class="cap" style="margin-top:12px">Stored examples (saved outputs on the dev set, shown at once):</p>
+    <p class="cap">Try "put the &lt;object&gt; in the &lt;target&gt;". About 1 minute, up to 5 if idle. <span id="limits"></span></p>
+    <p class="cap" style="margin-top:12px">Examples:</p>
     <div class="chips" id="examples"></div>
     <div id="status" role="status"></div>
     <div id="result">
@@ -62,7 +62,7 @@
         <div class="side before" id="before"></div>
         <div class="side after" id="after"></div>
       </div>
-      <p class="cap">Pictures: where our shape library has the same kind of object, its real shape is drawn in its natural resting pose, fitted to the model's box, the same shape on both sides. Where the library has no such object (the brush, toothpaste and carrot, for example), the picture shows a plain box with the exact dimensions the model wrote. The physics and every check always use the box. Shapes: NVIDIA USDCraft-10K (Apache 2.0), for pictures only. Robot: MuJoCo Menagerie at commit 370c4396.</p>
+      <p class="cap">Objects not in our shape library show as a box of the same size. Checks always use the box. Shapes: NVIDIA USDCraft-10K (Apache 2.0). Robot: MuJoCo Menagerie.</p>
     </div>
   </div>
 
@@ -93,19 +93,17 @@ function panel(name, s, live) {
     html += `<div class="noscene">${NO_ANSWER}</div>`;
     html += `<div class="badges">${BADGES.map((b, k) => badge(b, k === 0 ? false : null)).join("")}</div>`;
     html += `<p class="failed">Failed: valid output: ${esc(NO_ANSWER.slice(0, -1).toLowerCase())}</p>`;
-    if (live) html += `<p class="verdict"><button class="link" onclick="nearest()">Show the closest stored example</button></p>`;
+    if (live) html += `<p class="verdict"><button class="link" onclick="nearest()">Show the closest example</button></p>`;
     return html;
   }
   if (clip) html += `<video src="${clip}" controls muted loop playsinline autoplay ${pic ? `poster="${pic}"` : ""}></video>`;
   else if (pic) html += `<img src="${pic}" alt="${title}: the compiled scene">`;
-  else html += `<div class="noscene">No scene: the answer is not a valid scene spec.</div>`;
+  else html += `<div class="noscene">No scene: not a valid spec.</div>`;
   html += `<div class="badges">${BADGES.map((b, k) => badge(b, s.badges[k])).join("")}</div>`;
   const reasons = s.reasons || [];          // reasons[k]: why badge k is red; the red badges and this text always agree
   const lines = BADGES.map((b, k) => reasons[k] && reasons[k].length ? `${b}: ${reasons[k].map(esc).join(", ")}` : "").filter(Boolean);
   if (lines.length) html += `<p class="failed">Failed: ${lines.join("; ")}</p>`;
-  html += `<p class="verdict">${s.passes ? "The checker accepts this scene." : (clip ? "The checker rejects this answer; the arm's run is shown to illustrate." : "The checker rejects this answer.")}</p>`;
-  if (s.shape) html += `<p class="cap">Shape drawn: ${esc(s.shape.split(":")[0])}</p>`;
-  else if (clip || pic) html += `<p class="cap">No object of this kind in our shape library: drawn as a plain box at the dimensions the model wrote.</p>`;
+  if (s.passes) html += `<p class="verdict">Passes every check.</p>`;
   html += `<details><summary>Scene spec</summary><pre>${esc(s.spec || "")}</pre>${s.mjcf ? `<button class="link" onclick="saveScene('${name}')">Download the MuJoCo file</button>` : ""}</details>`;
   return html;
 }
@@ -128,8 +126,8 @@ async function example(item, label) {
   $("sentence").value = item.sentence;
   try {
     const d = kept[norm(item.sentence)] || (kept[norm(item.sentence)] = await (await fetch(item.file)).json());
-    show(d, label || `Stored example: ${item.label}. Saved outputs on the dev set.`);
-  } catch (e) { $("status").textContent = "Could not load the stored example."; }
+    show(d, label || `Example: ${item.label}`);
+  } catch (e) { $("status").textContent = "Could not load the example."; }
 }
 fetch("examples/index.json").then(r => r.json()).then(list => {
   exampleList = list;
@@ -145,7 +143,7 @@ fetch("examples/index.json").then(r => r.json()).then(list => {
 
 function showLimits(d) {
   if (!d || d.left_today === undefined) return;
-  $("limits").textContent = `Live requests left today: ${d.left_today} of ${d.daily_cap}; in all: ${d.left_total} of ${d.total_cap}.`;
+  $("limits").textContent = `Live tries left: ${d.left_today} today, ${d.left_total} in all.`;
 }
 fetch(API + "/status").then(r => r.ok ? r.json() : null).then(showLimits).catch(() => {});
 
@@ -160,15 +158,15 @@ function fallback(message) {
   $("status").textContent = message;
   $("status").className = "warn";
   const near = closest($("sentence").value);
-  if (near) { const typed = $("sentence").value; example(near, `Stored example, not a live result: the closest stored sentence to "${typed}". Saved outputs on the dev set.`); }
+  if (near) { const typed = $("sentence").value; example(near, `Closest example to "${typed}" (not live)`); }
 }
-function nearest() { fallback(NO_ANSWER + " Showing the closest stored example instead."); }
+function nearest() { fallback(NO_ANSWER + " Showing the closest example."); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function run() {
   const sentence = $("sentence").value;
   const near = exampleList.find(item => norm(item.sentence) === norm(sentence));
   if (near) { example(near); return; }
-  if (kept[norm(sentence)]) { show(kept[norm(sentence)], "Live result (computed earlier in this page)."); return; }
+  if (kept[norm(sentence)]) { show(kept[norm(sentence)], "Live result"); return; }
   $("go").disabled = true; $("result").style.display = "none"; $("status").className = "";
   const start = Date.now(), seconds = () => Math.round((Date.now() - start) / 1000);
   let stage = "sending", failed = null, d = null;
@@ -192,11 +190,11 @@ async function run() {
   clearInterval(tick);
   $("go").disabled = false;
   if (!failed && !answered(d.before) && !answered(d.after)) failed = NO_ANSWER;          // a reply with no answer on either side is never shown as empty columns
-  if (failed) { fallback(failed + " Showing the closest stored example instead."); return; }
+  if (failed) { fallback(failed + " Showing the closest example."); return; }
   if (d.limits) showLimits(d.limits);
   kept[norm(sentence)] = d;
-  $("status").textContent = d.live === false ? "Live result (this sentence was asked before; no GPU used)." : `Live result in ${Math.round(d.elapsed_s || seconds())} s.`;
-  show(d, d.live === false ? "Live result, asked before: both models' answers for this sentence." : "Live result: both models answered this sentence just now.");
+  $("status").textContent = d.live === false ? "Asked before." : `Live result in ${Math.round(d.elapsed_s || seconds())} s.`;
+  show(d, d.live === false ? "Live result (asked before)" : "Live result");
 }
 $("go").onclick = run;
 $("sentence").addEventListener("keydown", e => { if (e.key === "Enter") run(); });

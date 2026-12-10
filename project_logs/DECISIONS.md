@@ -2630,3 +2630,7 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   public so the writeup's frame can load it (a private static Space answers 401 to a frame). Checked: the frame now
   shows the demo inside the writeup. The writeup Space, the model, dataset and policy repos stay private. Endpoint
   and its limits unchanged.
+- Same day, at the participant's request: demo page restyled to match the writeup (Cormorant Garamond and
+  Source Serif 4 fonts, the writeup's palette, dark mode). Only the style block and font links changed; the script,
+  endpoint, limits and stored examples are byte-identical to the live Space. Uploaded index.html alone, since
+  publish_space refuses a public Space. No live request sent, no GPU or Modal spend.

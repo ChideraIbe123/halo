@@ -62,7 +62,7 @@
         <div class="side before" id="before"></div>
         <div class="side after" id="after"></div>
       </div>
-      <p class="cap">Pictures: a real shape is drawn only where the shape library has the same kind of object in its natural resting pose, the same one on both sides; otherwise a plain box. The physics and every check use the box. Shapes: NVIDIA USDCraft-10K (Apache 2.0), for pictures only. Robot: MuJoCo Menagerie at commit 370c4396.</p>
+      <p class="cap">Pictures: where our shape library has the same kind of object, its real shape is drawn in its natural resting pose, fitted to the model's box, the same shape on both sides. Where the library has no such object (the brush, toothpaste and carrot, for example), the picture shows a plain box with the exact dimensions the model wrote. The physics and every check always use the box. Shapes: NVIDIA USDCraft-10K (Apache 2.0), for pictures only. Robot: MuJoCo Menagerie at commit 370c4396.</p>
     </div>
   </div>
 
@@ -105,6 +105,7 @@ function panel(name, s, live) {
   if (lines.length) html += `<p class="failed">Failed: ${lines.join("; ")}</p>`;
   html += `<p class="verdict">${s.passes ? "The checker accepts this scene." : (clip ? "The checker rejects this answer; the arm's run is shown to illustrate." : "The checker rejects this answer.")}</p>`;
   if (s.shape) html += `<p class="cap">Shape drawn: ${esc(s.shape.split(":")[0])}</p>`;
+  else if (clip || pic) html += `<p class="cap">No object of this kind in our shape library: drawn as a plain box at the dimensions the model wrote.</p>`;
   html += `<details><summary>Scene spec</summary><pre>${esc(s.spec || "")}</pre>${s.mjcf ? `<button class="link" onclick="saveScene('${name}')">Download the MuJoCo file</button>` : ""}</details>`;
   return html;
 }

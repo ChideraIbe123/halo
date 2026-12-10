@@ -2589,3 +2589,13 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   sends POST /run with {"sentence": ...} as JSON, which the stub recorded and did not forward. No overflow at 390 px.
 - Uploaded to the Space (still private); the downloaded index.html equals the repo page with the endpoint filled in.
   publish_space.py still uploads the gallery and pairs files, which the page no longer reads.
+
+## 2026-12-09. Demo pictures: box fallback kept and stated
+
+- Of the 9 stored examples, only the forks and the lemon (fine-tuned side) match an object in the shape library. The
+  library has no toothpaste, carrot or plush toy, and "brush" matches hairbrushes only by title, below the rule's bar.
+- Decided with the participant: no generated meshes (they would show more than the checked box, need review, GPU and a
+  licence line). Simple per-kind primitives were considered and not done. The box fallback stays.
+- The page now says so: the pictures caption names the fallback (a plain box at the exact dimensions the model wrote,
+  e.g. the brush, toothpaste and carrot), and each side with no library shape says it under its picture. Page text
+  only; republished to the private Space. No Modal call.

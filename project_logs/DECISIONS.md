@@ -2615,3 +2615,11 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Fresh-folder test on CPU: new venv (Python 3.12, mujoco 3.17.0), download from the HF repo only, Menagerie fetched
   at 370c4396: seed 0 and seed 1 both pass the example scene, 0.4 s per rollout. No GPU, no Modal, no sealed test.
   The weights are not in git.
+
+## 2026-12-10. Writeup published as a private Hugging Face static Space
+
+- index.html and README.md taken unedited from the participant's download, copied to competition/writeup_space/ and
+  uploaded to the private static Space Chidera123/writeup. submission.yaml writeup field set to its address.
+- Checked logged in: the page and the YouTube embed load. The demo frame (https://chidera123-demo.hf.space) shows a
+  Hugging Face 404. Static Spaces are served at <owner>-<name>.static.hf.space; a public static Space also returns
+  404 at the plain .hf.space name. Left unedited as instructed; reported to the participant.

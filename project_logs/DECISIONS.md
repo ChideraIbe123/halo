@@ -2602,3 +2602,16 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Later the same night: page text cut down at the participant's request (one-line intro, short hint and limits line,
   "Examples:", one-line pictures caption that keeps the box statement and the credits; per-side shape lines and the
   "rejects" lines dropped, since the badges and failure text say it). Republished to the private Space.
+
+## 2026-12-09. Final arm policies shared for Sumanth's demo, in a separate repo
+
+- At the participant's choice the policies go to a new private dataset repo, `Chidera123/arm-policies-v0`, not to the
+  entry's repo `Chidera123/gemma4-lora-main-files`, which stays untouched (standing rule: Sumanth's work does not
+  touch this repo's HF repos). Sumanth's read token needs access to the new repo; the participant grants that.
+- Files: the two final policies of the second neutral test (62.0 and 57.8), `final_nall_s0/s1.npz` from the local
+  correction-round folder (identical to round 5; the second test loaded these paths and credits 310 and 289), with a
+  config.json each, the code needed to run them (18 files under code/scenespec, including the new
+  scenespec/policy/run_one.py), one example scene from the second neutral test, and a README.
+- Fresh-folder test on CPU: new venv (Python 3.12, mujoco 3.17.0), download from the HF repo only, Menagerie fetched
+  at 370c4396: seed 0 and seed 1 both pass the example scene, 0.4 s per rollout. No GPU, no Modal, no sealed test.
+  The weights are not in git.

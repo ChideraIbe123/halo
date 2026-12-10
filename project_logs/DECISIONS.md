@@ -2626,3 +2626,7 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Same day, at the participant's request: layout widened by CSS only (column 680 to 1040 px, three score bars and
   the result pairs side by side, shorter section gaps; page 13,338 to 10,959 px tall at 1459 px wide, no sideways
   scroll at 390 px). Demo frame address changed to https://chidera123-demo.static.hf.space. No wording changed.
+- Same day, on the participant's explicit instruction ("make it public"): the demo Space Chidera123/demo was made
+  public so the writeup's frame can load it (a private static Space answers 401 to a frame). Checked: the frame now
+  shows the demo inside the writeup. The writeup Space, the model, dataset and policy repos stay private. Endpoint
+  and its limits unchanged.

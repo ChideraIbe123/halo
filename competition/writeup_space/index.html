@@ -46,17 +46,17 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap;font-family:"Cormorant Garamond"
 nav .links a{color:var(--accent);text-decoration:none}
 nav .links a:hover{text-decoration:underline}
 @media (max-width:720px){nav .links{display:none}}
-main{max-width:680px;margin:0 auto;padding:0 16px 120px}
-.wide{max-width:900px;margin-left:50%;transform:translateX(-50%);width:calc(100vw - 32px)}
-header{padding:72px 0 8px}
+main{max-width:1040px;margin:0 auto;padding:0 16px 80px}
+.wide{max-width:1200px;margin-left:50%;transform:translateX(-50%);width:calc(100vw - 32px)}
+header{padding:44px 0 4px}
 .kicker{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--accent);font-size:17px;margin:0 0 14px}
 h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,6vw,56px);line-height:1.08;margin:0 0 26px;letter-spacing:-.3px}
 h1 em{color:var(--accent);font-weight:500}
 h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;color:var(--accent);font-size:34px;line-height:1.2;margin:0 0 18px}
 h3{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px;margin:34px 0 10px}
 .part{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--muted);font-size:17px;margin:0 0 4px}
-section{padding-top:64px}
-section::before{content:"";display:block;width:36px;border-top:1px solid var(--accent-soft);margin-bottom:34px}
+section{padding-top:40px}
+section::before{content:"";display:block;width:36px;border-top:1px solid var(--accent-soft);margin-bottom:22px}
 p{margin:0 0 18px}
 strong{font-weight:600}
 .lede{font-size:18.5px}
@@ -115,8 +115,14 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.84em;backgro
 pre code{background:none;padding:0;font-size:inherit}
 .task{font-style:italic}
 .small{font-size:15px;color:var(--muted)}
-footer{max-width:680px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color:var(--muted)}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color:var(--muted)}
 .theme{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+@media (min-width:820px){
+  .bars{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}
+  #results > div[style*="border-top"]{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+  #training ol, #partners ul{columns:2;column-gap:36px}
+  #training li, #partners li{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -165,7 +171,7 @@ footer{max-width:680px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color:
 </header>
 
 <section>
-  <figure class="wide" style="max-width:820px">
+  <figure class="wide" style="max-width:1040px">
     <div class="frame video">
       <iframe src="https://www.youtube-nocookie.com/embed/kJhezc3-rQQ" title="Entry video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
     </div>
@@ -197,7 +203,7 @@ footer{max-width:680px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color:
   <p>Type a task. The demo runs base Gemma and our model on the same sentence, builds both scenes and runs the checks. Requests are rate limited, so a run may take a few seconds to start.</p>
   <figure class="wide">
     <div class="frame demo">
-      <iframe src="https://chidera123-demo.hf.space" title="Live demo" loading="lazy" allow="clipboard-write; fullscreen"></iframe>
+      <iframe src="https://chidera123-demo.static.hf.space" title="Live demo" loading="lazy" allow="clipboard-write; fullscreen"></iframe>
     </div>
     <figcaption>If the frame does not load, open the demo on <a href="https://huggingface.co/spaces/Chidera123/demo">its own page</a>.</figcaption>
   </figure>

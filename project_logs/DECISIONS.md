@@ -2623,3 +2623,6 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Checked logged in: the page and the YouTube embed load. The demo frame (https://chidera123-demo.hf.space) shows a
   Hugging Face 404. Static Spaces are served at <owner>-<name>.static.hf.space; a public static Space also returns
   404 at the plain .hf.space name. Left unedited as instructed; reported to the participant.
+- Same day, at the participant's request: layout widened by CSS only (column 680 to 1040 px, three score bars and
+  the result pairs side by side, shorter section gaps; page 13,338 to 10,959 px tall at 1459 px wide, no sideways
+  scroll at 390 px). Demo frame address changed to https://chidera123-demo.static.hf.space. No wording changed.

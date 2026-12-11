@@ -2640,3 +2640,11 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - 2026-12-11, on the participant's explicit instruction ("make it public"): the writeup Space Chidera123/writeup was
   made public so a teammate (and later the judges) can open it without signing in. The model, dataset and policy
   repos stay private.
+- 2026-12-11, at the participant's request: a second, draft writeup layout published as a separate public static
+  Space, Chidera123/writeup-v2 (source competition/writeup_v2/). Style modelled on another public entry's look
+  (light grotesk sans, mono labels, tabbed benchmarks with a sortable leaderboard) using free Google fonts, not that
+  page's licensed font files, code or text. Every number comes from competition/writeup_material (2_leaderboard,
+  13_entry_now, 18_api_rows_generated) or the current writeup. The manifest still points at Chidera123/writeup.
+- Found while building it: the current writeup's "cost per passing scene" for sol ($0.0098) and grok ($0.0165) are
+  per-answer costs; per passing scene on the 1,000 tasks they are $0.0143 (9.71/677) and $0.0224 (12.68/567).
+  The draft uses the per-passing figures; the current writeup is unchanged pending the participant.

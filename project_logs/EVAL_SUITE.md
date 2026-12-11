@@ -22,6 +22,21 @@ The policy can be anything that maps the environment's 24 state numbers to its 6
 (`scenesuite/policies.py`). The task can be any development task with a checked scene, or a task file of your own
 (`scenesuite/tasks.py`).
 
+## Where Halo comes in
+
+| Step | What runs it | Halo |
+|---|---|---|
+| Training the scene writer | Halo SFT, a LoRA on Gemma 4 26B-A4B: the team's entry | Yes |
+| The scene of a development task | The entry's saved answers, made in the Halo image | The Halo-trained model |
+| The scene of a new sentence | `scenesuite/gemma.py`: the entry's own model code in the Halo image on a Modal GPU, with base Gemma's answer checked beside it | The Halo-trained model, live. Written on Dec 11 and not yet run: the workspace `sumanthk123` refuses every GPU type until a payment method is on file |
+| The planner | An OpenAI model (gpt-6.2-astra, or gpt-6.2-sol) | No |
+| Building, checking, simulating, reporting | Python, and MuJoCo on Modal CPUs | No |
+| The policies under test | Small networks trained with the team's own code, and a hand-written controller | No |
+
+The suite depends on Halo through the model that writes its scenes, and nowhere else. The suite's own steps train
+nothing. The one place left where Halo could carry more is the planner: a Gemma planner post-trained with Halo on
+accepted plans would replace the outside model. That has not been started.
+
 ## How to run it
 
 From the repository root:
@@ -178,8 +193,9 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
   policy.
 - Every object is a box.
 - One object and one target per scene, relations "in" and "on".
-- Tasks come with a scene the tuned Gemma model already wrote. A new sentence needs a scene from that model first
-  (a task file takes one from any source).
+- Tasks come with a scene the tuned Gemma model already wrote. For a new sentence `scenesuite/gemma.py` runs the
+  model live, which needs a GPU; until that has run, new sentences are untested. A task file also takes a scene
+  from any other source.
 - A cell within about 5 points of the pool with nothing changed can flip between draws. The report marks those.
 - Telling two training recipes apart takes more than two seeds each.
 
@@ -197,6 +213,10 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
   the stance said; the independent check caught them. A plan is now accepted only after a small trial build.
 - **Dec 11.** The blind test as a command (`planted`), run on two new tasks. A planner-free mode. The research
   folder retired: the package gives its results again from committed outcomes.
+- **Dec 11.** The live scene step (`gemma.py`) written: the entry's `Pipeline` and donor vote in the Halo image,
+  the token passed as a secret of the run. The Halo image built in the workspace (11 minutes). The run stopped
+  there: Modal answers "Please add a payment method" for every GPU type in `sumanthk123`. Nothing was downloaded.
+  An object name the model never wrote before now goes through planning and building (it broke both).
 - **Dec 11, spending.** About 5.90 dollars of Modal credit (15 suite runs with three policies at about 0.30 each, two
   runs of the 32 blind-test policies at 0.73 and 0.47, small checks) and 4.38 dollars on OpenAI for ten planner
   calls (seven plans by gpt-6.2-astra at 0.49 to 0.80, one by gpt-6.2-sol at 0.14).

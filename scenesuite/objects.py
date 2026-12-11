@@ -183,7 +183,7 @@ def names_for_task(library, relation, original, quota=CLASS_QUOTA):
             ),
         )
         chosen += names[:limit]
-    if original not in chosen and original in library["objects"]:
+    if original not in chosen:  # also a name the model never wrote before: its scene carries its size
         chosen.append(original)
     how = dict(
         rule=names_for_task.__doc__.split("\n\n")[1].replace("\n    ", " ").strip(),
@@ -191,7 +191,9 @@ def names_for_task(library, relation, original, quota=CLASS_QUOTA):
         relation=relation,
         qualifying=sum(len(v) for v in by_class.values()),
         qualifying_by_class={k: len(v) for k, v in by_class.items()},
-        chosen_by_class=collections.Counter(size_class(library["objects"][n]["median_sorted_m"]) for n in chosen),
+        chosen_by_class=collections.Counter(
+            size_class(library["objects"][n]["median_sorted_m"]) for n in chosen if n in library["objects"]
+        ),
     )
     return sorted(chosen), how
 

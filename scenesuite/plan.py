@@ -444,7 +444,10 @@ def prompt(task, base, contract, sizes, library, offered, findings=None):
         + "\n"
         + "\n".join(f"  - {k}: {v}" for k, v in DERIVED.items())
     )
-    objects = "; ".join(f"{n} {'x'.join(_cm(v) for v in library['objects'][n]['median_sorted_m'])}" for n in offered)
+    written = lambda n: (
+        library["objects"][n]["median_sorted_m"] if n in library["objects"] else sorted(base["object"]["size_m"])
+    )  # noqa: E731
+    listed = "; ".join(f"{n} {'x'.join(_cm(v) for v in written(n))}" for n in offered)
     t = base["target"]
     fit_hint = (
         f" (in this {contract['target_name']}, whose inner half-width is {t['half_m']} m, a round footprint needs hypot(L, W)/2 at most {t['half_m'] - CONST['clearance']:.3f} m in the stance used)"
@@ -483,7 +486,7 @@ def prompt(task, base, contract, sizes, library, offered, findings=None):
         room_tsize=room["target_size_scale"],
         room_theight=room["target_height_scale"],
         list_rule=list_rule,
-        objects=objects,
+        objects=listed,
         fit_hint=fit_hint,
         quantities=qs,
         **CONST,

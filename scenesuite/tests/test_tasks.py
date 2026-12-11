@@ -70,3 +70,27 @@ def test_a_suite_without_a_planner_holds_the_standard_conditions_and_a_random_po
     pool = [r for r in records if r["mode"] == "sweep" and r["varied"] == "other_objects" and r["status"] == "built"]
     assert len(pool) == build.scaled(0.1)["pool"] and len({r["object"] for r in pool}) > 15
     assert saved["dollars"] == 0.0 and saved["attempts"] == []
+
+
+def test_an_object_the_model_never_wrote_before_still_gets_a_plan_and_a_suite(tmp_path):
+    task, scene, _ = tasks.load_task("dev_v0_0011")
+    contract = dict(task["contract"], object="brass harmonica", object_name="harmonica")
+    own = tmp_path / "harmonica.json"
+    own.write_text(
+        json.dumps(
+            dict(
+                id="harmonica_in_bowl",
+                text="put the brass harmonica in the white bowl",
+                contract=contract,
+                scene=scene,
+            )
+        )
+    )
+    ctx = plan.context_for(str(own))
+    assert "harmonica" not in ctx["library"]["objects"] and "harmonica" in ctx["offered"]
+    text = plan.prompt(ctx["task"]["text"], ctx["base"], contract, ctx["sizes"], ctx["library"], ctx["offered"])
+    assert "harmonica 5x5x6" in text and 'The default level must be exactly ["harmonica"]' in text
+    saved = plan.baseline_plan("harmonica_in_bowl", str(own))
+    _, records, scenes = build.build_suite(saved, "harmonica_in_bowl", size=build.scaled(0.1))
+    assert sum(r["mode"] == "default" and r["status"] == "built" for r in records) == build.scaled(0.1)["default_pool"]
+    assert all(r["object"] == "harmonica" for r in records if r["mode"] == "default") and len(scenes) > 200

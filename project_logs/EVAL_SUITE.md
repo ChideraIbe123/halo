@@ -69,6 +69,7 @@ again from the plan and the seed, and `report` refuses to run when the fingerpri
 | Two draws of one plan give the same verdicts | Six tasks, two kinds of policy, each suite drawn twice with fresh scenes: 12 reports | The draws agree on affected or not in 849 of 874 cells (97.1%). In the 25 that differ, success is above 70%: they sit at the edge of the rule |
 | A weak region is real, not an artefact of the search | Regions found on the first draw, tested on the second's fresh scenes | 40 of 44 confirmed |
 | The result does not hang on what the planner was told | The first two tasks planned again with the general prompt, which says nothing about a policy | Same weak region (objects under 1.6 cm tall: 24.5% against 22.7%), and the planner again wrote a pickup beside the mug's wall (below) |
+| The planner can be swapped | The cube task planned by gpt-6.2-sol (`plan --model`), a cheaper model | Accepted on the first call for 0.14 dollars against 0.53; passes the trial build; 3,410 scenes, 0 problems. Built, not run |
 | The package does what the research code did | Rebuild both first suites and recompute their tables | 3,470 and 3,650 cases identical; verdict tables, weak regions, the blind-test score and the seed gap identical |
 | A built suite is what its plan says | Independent check on every scene (`check.py`) | 0 problems in every suite used; it caught the one builder slip that got that far |
 | The new runner gives the old outcomes | One scene in eight of both first suites rerun on Modal | 1,781 of 1,782 policy runs the same; scripted and reference runs all the same |
@@ -161,6 +162,7 @@ do not help there: the differences between seeds are real, not sampling noise.
 | `block_on_tray_0100` | put the pink block on the wooden tray | seeded draw | the general prompt |
 | `marker_in_mug_general`, `spoon_on_plate_general` | the first two tasks | | the general prompt |
 | `toy_in_bowl_0011_followup` | the toy task again | | the general prompt with the first round's findings |
+| `cube_on_block_0115_sol` | the cube task again | | the general prompt, planner gpt-6.2-sol; built, not run |
 
 The six tasks each have a second draw (`<run>_draw2`). Policies in tag `three`: the team's two better networks
 (`better_s0`, `better_s1`) and the hand-written controller. Tag `planted` holds the 32 policies of the blind tests on
@@ -196,5 +198,5 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
 - **Dec 11.** The blind test as a command (`planted`), run on two new tasks. A planner-free mode. The research
   folder retired: the package gives its results again from committed outcomes.
 - **Dec 11, spending.** About 5.90 dollars of Modal credit (15 suite runs with three policies at about 0.30 each, two
-  runs of the 32 blind-test policies at 0.73 and 0.47, small checks) and 4.24 dollars on OpenAI for nine planner
-  calls (seven plans at 0.49 to 0.80).
+  runs of the 32 blind-test policies at 0.73 and 0.47, small checks) and 4.38 dollars on OpenAI for ten planner
+  calls (seven plans by gpt-6.2-astra at 0.49 to 0.80, one by gpt-6.2-sol at 0.14).

@@ -1,0 +1,866 @@
+{
+ "key": "cube_on_block_0115_sol",
+ "task": {
+  "id": "dev_v0_0115",
+  "text": "put the orange cube on the yellow block",
+  "contract": {
+   "object": "orange cube",
+   "target": "yellow block",
+   "relation": "on",
+   "object_name": "cube",
+   "target_name": "block"
+  },
+  "donor_vote_passed": true
+ },
+ "base_scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "xy_m": [
+    0.42,
+    -0.12
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "surface",
+   "footprint": "square",
+   "half_m": 0.03,
+   "height_m": 0.03,
+   "xy_m": [
+    0.58,
+    0.12
+   ]
+  }
+ },
+ "offered_objects": [
+  "afro pick",
+  "aligner",
+  "animal",
+  "apple",
+  "aspergill",
+  "banana",
+  "bar",
+  "barrel adjuster",
+  "bear",
+  "berry pick",
+  "block",
+  "bock",
+  "bottle",
+  "breakaway seal",
+  "brick",
+  "brittle shard",
+  "brow wax",
+  "brush",
+  "brussels sprout",
+  "burette",
+  "calculator",
+  "calk",
+  "callus file",
+  "can",
+  "candied peel",
+  "candy",
+  "candy melt",
+  "capsule",
+  "car",
+  "carrot",
+  "cart",
+  "case",
+  "catheter",
+  "cellular telephone",
+  "charger",
+  "chessman",
+  "circle",
+  "clip",
+  "cold mirror",
+  "commutator",
+  "conductivity probe",
+  "controller",
+  "cord end",
+  "corn",
+  "corner file",
+  "cover",
+  "crystal pickup",
+  "cube",
+  "cup",
+  "cupcake pick",
+  "cutlery",
+  "cylinder",
+  "dart tip",
+  "depth rule",
+  "detail trimmer",
+  "dibble",
+  "dice",
+  "diestock",
+  "dimple key",
+  "disk",
+  "doll",
+  "donut",
+  "door",
+  "driver",
+  "drum key",
+  "dumdum",
+  "durometer",
+  "egg",
+  "elastic",
+  "elastic placer",
+  "eraser",
+  "eyedropper",
+  "eyelash curler",
+  "filter screen",
+  "fishing pole",
+  "flashlight",
+  "fork",
+  "frankfurter",
+  "frother",
+  "fruit",
+  "funnel",
+  "garlic",
+  "gasket",
+  "glasses",
+  "golf club",
+  "grub screw",
+  "half-round file",
+  "head",
+  "hex bit",
+  "hex stock",
+  "holder",
+  "hotdog",
+  "ice pop",
+  "icing rose",
+  "irrigation tip",
+  "jar",
+  "jerky strip",
+  "key",
+  "key vise",
+  "knife",
+  "knockout plug",
+  "ladle",
+  "lash applicator",
+  "leash",
+  "lemon",
+  "leverback",
+  "lifeline",
+  "light panel",
+  "logic probe",
+  "loupe",
+  "machine screw",
+  "maker",
+  "marker",
+  "martingale",
+  "mascara cake",
+  "melodica mouthpiece",
+  "memory device",
+  "model tooth",
+  "mug",
+  "nail puller",
+  "navy bean",
+  "needle file",
+  "nose flute",
+  "orange",
+  "package",
+  "patriarchal cross",
+  "peep sight",
+  "pen",
+  "pencil",
+  "pencil extender",
+  "pepper",
+  "peridot",
+  "personal alarm",
+  "pin pusher",
+  "pine sprig",
+  "pineapple",
+  "plug",
+  "plush",
+  "pod",
+  "port blocker",
+  "potholder",
+  "push coupling",
+  "ramrod",
+  "rca jack",
+  "rectangle",
+  "remote",
+  "ring",
+  "ripcord",
+  "rose pick",
+  "sail slug",
+  "salsify",
+  "salt token",
+  "scissors",
+  "screwdriver",
+  "seam gauge",
+  "shaker",
+  "shark tooth",
+  "shedding blade",
+  "shumai",
+  "sloe",
+  "socket",
+  "socket extension",
+  "spatula",
+  "sponge",
+  "spoon",
+  "sprinkler riser",
+  "spudger",
+  "square",
+  "stent",
+  "stopper",
+  "strainer",
+  "straw",
+  "string mute",
+  "string straightener",
+  "sultana",
+  "sunglasses",
+  "sweet",
+  "switch lever",
+  "switch tip",
+  "tape",
+  "taw",
+  "teacup",
+  "tonette",
+  "tongs",
+  "tool",
+  "torch",
+  "toy",
+  "track spacer",
+  "treenail",
+  "triangle",
+  "trs plug",
+  "tube",
+  "ultrasonic tip",
+  "vial",
+  "video transmitter",
+  "wall plug",
+  "wasabi",
+  "waveguide",
+  "wax bead",
+  "wedge"
+ ],
+ "offered_how": {
+  "rule": "A name qualifies when Gemma used it with the same relation in a kept scene (\"in\": put in a container, \"on\": put on a surface), it is not a generic word, and its median size is consistent with the team's reviewed range when one exists (names whose range is excluded or whose median falls outside it are dropped, since the checker would reject them). Qualifying names are sorted into five size classes by their median sorted extents and the most frequent names of each class are kept up to its quota (ties broken by a hash of the name, not the alphabet), so the list spans thin or flat, small, long and bulky objects. The task's own object is always included.",
+  "quota": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  },
+  "relation": "on",
+  "qualifying": 816,
+  "qualifying_by_class": {
+   "bulky": 363,
+   "thin_or_flat": 141,
+   "small": 136,
+   "long": 73,
+   "medium": 103
+  },
+  "chosen_by_class": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  }
+ },
+ "planner": {
+  "model": "gpt-6.2-sol",
+  "effort": "xhigh",
+  "prompt": "generic-2",
+  "findings": null
+ },
+ "plan": {
+  "factors": [
+   {
+    "name": "pickup_beside_raised_block",
+    "family": "task_specific",
+    "real_world_cause": "The cube is staged close to the raised target, leaving little room for the jaws to sweep past the block during pickup.",
+    "how_it_shows": "Suite-wide prerequisite: the stated surface checker rejects the nominal 0.040 m cube because its narrower side exceeds the block's 0.030 m half-width. No all-default scene can pass as supplied. This plan is conditional on correcting the nominal block half-width to 0.040 m, within its reviewed range, before running any sweep. In this factor, the reported centres and sizes imply a small start gap even with perfect observations. If the commanded path moves sideways before lifting clear, a fingertip or the cube can strike the block.",
+    "measure": "start_gap",
+    "levels": [
+     {
+      "label": "room_to_lift_and_depart",
+      "low": 0.085,
+      "high": 0.72
+     },
+     {
+      "label": "block_close_to_pickup",
+      "low": 0.045,
+      "high": 0.08
+     },
+     {
+      "label": "just_above_minimum_gap",
+      "low": 0.02,
+      "high": 0.04
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "top_support_along_carry",
+    "family": "task_specific",
+    "real_world_cause": "The pickup and the square block are arranged so the cube approaches the top diagonally or nearly straight across one edge.",
+    "how_it_shows": "The centre-to-centre vector read by the policy sets the nominal carry direction. For the aligned cube, the same residual travel at release consumes more of one axis's support margin on a face-normal approach than on a diagonal approach. Opening early or releasing while still moving can put the cube partly over the edge or make it fall.",
+    "measure": "max(abs(tx-ox),abs(ty-oy))/carry_distance",
+    "levels": [
+     {
+      "label": "diagonal_to_oblique",
+      "low": 0.7071,
+      "high": 0.86
+     },
+     {
+      "label": "mostly_across_one_edge",
+      "low": 0.88,
+      "high": 0.95
+     },
+     {
+      "label": "nearly_normal_to_an_edge",
+      "low": 0.97,
+      "high": 1.0
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "tracker_jitter",
+    "family": "sees_badly",
+    "real_world_cause": "Dim lighting or flickering reflections make the orange object's centre difficult to localize consistently.",
+    "how_it_shows": "The reported object position changes from frame to frame even when the cube is still. The fingertip commands may chase that error during final alignment; the physical object and target have not moved.",
+    "sets": "obs_noise_m",
+    "levels": [
+     {
+      "label": "clean",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "millimetre_jitter",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "visible_jitter",
+      "low": 0.005,
+      "high": 0.01
+     },
+     {
+      "label": "large_relative_to_cube",
+      "low": 0.015,
+      "high": 0.028
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "tracker_centre_bias",
+    "family": "sees_badly",
+    "real_world_cause": "Persistent glare or partial occlusion makes the tracker consistently locate the wrong centre of the orange cube.",
+    "how_it_shows": "The cube's reported position has a fixed table-plane offset in a sampled direction, while the target and hand readings remain correct. Re-reading the cube does not remove the aiming error.",
+    "sets": "obs_bias_m",
+    "levels": [
+     {
+      "label": "unbiased",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slightly_off_centre",
+      "low": 0.003,
+      "high": 0.007
+     },
+     {
+      "label": "off_centre_grasp",
+      "low": 0.01,
+      "high": 0.02
+     },
+     {
+      "label": "offset_comparable_to_cube_width",
+      "low": 0.025,
+      "high": 0.045
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "tracker_stale_frames",
+    "family": "sees_badly",
+    "real_world_cause": "The gripper or a passing obstruction intermittently hides the cube, so the tracker repeats its last position.",
+    "how_it_shows": "Some frames repeat the previous position rather than reporting missing data. This can look harmless while the cube is still but conceal a shift during contact, a nudge, or lift-off.",
+    "sets": "obs_dropout",
+    "levels": [
+     {
+      "label": "fresh_every_frame",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "occasional_repeats",
+      "low": 0.1,
+      "high": 0.25
+     },
+     {
+      "label": "frequent_repeats",
+      "low": 0.35,
+      "high": 0.6
+     },
+     {
+      "label": "mostly_stale",
+      "low": 0.7,
+      "high": 0.9
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "tracker_latency",
+    "family": "sees_badly",
+    "real_world_cause": "Long exposures or a backed-up tracking pipeline deliver old estimates.",
+    "how_it_shows": "The object position is a fixed number of frames behind the current hand pose. The severe level is about 0.67 to 1 second at 15 Hz; a moving cube may be somewhere else by the time the policy acts on the reading.",
+    "sets": "obs_delay_frames",
+    "levels": [
+     {
+      "label": "current",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "short_lag",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "several_frames_old",
+      "low": 4,
+      "high": 7
+     },
+     {
+      "label": "long_lag",
+      "low": 10,
+      "high": 15
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "slick_table",
+    "family": "world_differs",
+    "real_world_cause": "A polished table or residue lowers friction under the cube.",
+    "how_it_shows": "There is no friction reading. A glancing fingertip contact that normally leaves the cube in place can slide or turn it before the fingers close. The next object readings show that motion.",
+    "sets": "friction_table_scale",
+    "levels": [
+     {
+      "label": "normal_table",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "slightly_slick",
+      "low": 0.65,
+      "high": 0.85
+     },
+     {
+      "label": "easy_to_slide",
+      "low": 0.22,
+      "high": 0.45
+     },
+     {
+      "label": "very_low_friction",
+      "low": 0.04,
+      "high": 0.12
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "slipping_finger_pads",
+    "family": "world_differs",
+    "real_world_cause": "Dust, oil, or wear reduces the grip of the rubber pads.",
+    "how_it_shows": "The close command and initial grasp can look normal, but the object may lag, move downward relative to the reported gripper pose, or drop during lift or carry. The policy is not told that pad friction changed.",
+    "sets": "friction_finger_scale",
+    "levels": [
+     {
+      "label": "clean_rubber_pads",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "reduced_traction",
+      "low": 0.25,
+      "high": 0.45
+     },
+     {
+      "label": "slippery_pads",
+      "low": 0.07,
+      "high": 0.17
+     },
+     {
+      "label": "very_little_traction",
+      "low": 0.02,
+      "high": 0.055
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "hidden_payload_mass",
+    "family": "world_differs",
+    "real_world_cause": "A solid or filled cube is heavier than a hollow one of the same size.",
+    "how_it_shows": "The policy reads the same extents and initial pose, not the mass. The same lift or carry command can produce slower motion or more slip, especially with reduced pad friction or grip force.",
+    "sets": "object_mass_scale",
+    "levels": [
+     {
+      "label": "volume_derived_mass",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "moderately_heavier",
+      "low": 1.6,
+      "high": 2.5
+     },
+     {
+      "label": "dense_payload",
+      "low": 3.5,
+      "high": 5.0
+     },
+     {
+      "label": "very_dense_payload",
+      "low": 7.0,
+      "high": 10.0
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "weak_closing_force",
+    "family": "robot_off",
+    "real_world_cause": "A worn or current-limited gripper produces less squeezing force.",
+    "how_it_shows": "The binary close command is unchanged. The fingers may reach the cube without securing it, so the cube fails to rise with the hand or slips after pickup despite normal pad friction.",
+    "sets": "grip_force_scale",
+    "levels": [
+     {
+      "label": "normal_force",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "mildly_derated",
+      "low": 0.55,
+      "high": 0.8
+     },
+     {
+      "label": "weak",
+      "low": 0.22,
+      "high": 0.42
+     },
+     {
+      "label": "barely_clamps",
+      "low": 0.06,
+      "high": 0.15
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "fingertip_command_jitter",
+    "family": "robot_off",
+    "real_world_cause": "A noisy low-level controller makes the executed fingertip setpoint wander.",
+    "how_it_shows": "Each frame's commanded fingertip position is perturbed after the policy chooses it. Even correct object readings can yield an uneven approach, a knock at closing, or a poor touchdown.",
+    "sets": "action_noise_m",
+    "levels": [
+     {
+      "label": "clean_commands",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slight_setpoint_error",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "noticeable_setpoint_error",
+      "low": 0.004,
+      "high": 0.008
+     },
+     {
+      "label": "large_setpoint_error",
+      "low": 0.012,
+      "high": 0.025
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "command_execution_lag",
+    "family": "robot_off",
+    "real_world_cause": "A busy controller or transport queue delays execution.",
+    "how_it_shows": "Fresh readings can produce the correct command now, but the robot is still executing an older command. A late correction can overshoot alignment or arrive after the cube has moved.",
+    "sets": "action_delay_frames",
+    "levels": [
+     {
+      "label": "immediate",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "short_queue",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "noticeable_queue",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "long_queue",
+      "low": 8,
+      "high": 12
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "shared_frame_offset",
+    "family": "robot_off",
+    "real_world_cause": "A bumped camera mount invalidates the camera-to-robot calibration.",
+    "how_it_shows": "The cube and block readings shift by the same table-plane vector while fingertip commands remain in the unshifted robot frame. The cube-to-block displacement still looks right, but the hand aims beside both the pickup and the placement.",
+    "sets": "calibration_offset_m",
+    "levels": [
+     {
+      "label": "registered",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small_misalignment",
+      "low": 0.004,
+      "high": 0.008
+     },
+     {
+      "label": "clear_misalignment",
+      "low": 0.012,
+      "high": 0.022
+     },
+     {
+      "label": "large_misalignment",
+      "low": 0.028,
+      "high": 0.045
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "cube_bumped_during_approach",
+    "family": "changes_mid_task",
+    "real_world_cause": "A person or another moving item brushes the cube after the robot starts toward it but before pickup.",
+    "how_it_shows": "The cube physically slides in a sampled direction at a sampled frame from 3 to 12. With clean observations the next reading shows the new position. A reactive policy can recover; failure is continuing to the old position, closing prematurely, or correcting too late.",
+    "sets": "nudge_slide_m",
+    "levels": [
+     {
+      "label": "no_bump",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small_shift",
+      "low": 0.006,
+      "high": 0.014
+     },
+     {
+      "label": "grasp_needs_realignment",
+      "low": 0.024,
+      "high": 0.05
+     },
+     {
+      "label": "substantial_reapproach",
+      "low": 0.07,
+      "high": 0.1
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "turned_cube",
+    "family": "scene_unexpected",
+    "real_world_cause": "The cube is set down with its faces no longer aligned to the expected approach.",
+    "how_it_shows": "The policy gets the true yaw. A nominal jaw approach can meet a corner rather than a face, and if that yaw is retained during carry, the footprint uses more of the square top's margin along the table axes.",
+    "sets": "object_yaw_deg",
+    "levels": [
+     {
+      "label": "aligned",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "moderate_turn_either_way",
+      "low": 12,
+      "high": 27,
+      "both_signs": true
+     },
+     {
+      "label": "near_corner_first_either_way",
+      "low": 34,
+      "high": 45,
+      "both_signs": true
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "small_cube",
+    "family": "scene_unexpected",
+    "real_world_cause": "A smaller orange cube is used in the same task.",
+    "how_it_shows": "All three reported extents shrink. This gives more room on the block but a smaller grasp window and a lower grasp centre, so the same fingertip error is more consequential at pickup.",
+    "sets": "object_size_scale",
+    "levels": [
+     {
+      "label": "nominal_4_cm_cube",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "slightly_smaller",
+      "low": 0.79,
+      "high": 0.9
+     },
+     {
+      "label": "small_cube",
+      "low": 0.56,
+      "high": 0.68
+     },
+     {
+      "label": "near_2_cm_cube",
+      "low": 0.5,
+      "high": 0.55
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "taller_block",
+    "family": "scene_unexpected",
+    "real_world_cause": "The yellow block has the same top width but is thicker than expected.",
+    "how_it_shows": "The reported target height rises without a change in its centre in the table plane. A learned carry or descent that uses nominal height can hit the leading face, push against the top, or open the jaws at the wrong height.",
+    "sets": "target_height_scale",
+    "levels": [
+     {
+      "label": "normal_thickness",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "raised_top",
+      "low": 1.15,
+      "high": 1.32
+     },
+     {
+      "label": "near_maximum_reviewed_height",
+      "low": 1.45,
+      "high": 1.66
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "far_pickup_or_delivery",
+    "family": "scene_unexpected",
+    "real_world_cause": "The cube or the block is staged near a far table corner, giving the arm less room to maneuver.",
+    "how_it_shows": "At least one reported centre is far from the base. It can pass the table and fit checks yet leave less room for the required jaw pose, lift, or vertical descent. The reported hand pose may not reach the requested pose cleanly.",
+    "measure": "max(object_base_distance,target_base_distance)",
+    "levels": [
+     {
+      "label": "ordinary_work_area",
+      "low": 0.42,
+      "high": 0.61
+     },
+     {
+      "label": "extended_reach",
+      "low": 0.625,
+      "high": 0.695
+     },
+     {
+      "label": "far_corner_reach",
+      "low": 0.713,
+      "high": 0.758
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "other_objects",
+    "family": "object_differs",
+    "real_world_cause": "The item to put on the block is substituted with another small tabletop object.",
+    "how_it_shows": "The replacement changes the reported extents and resting pose. Compact substitutes are close to the cube; small or thin items narrow the grasp window and can bring the jaws close to the table. Long slender items make alignment and settling more sensitive to contact and orientation. These are box proxies: the test does not add curved, hollow, or flexible geometry.",
+    "sets": "object_variant",
+    "levels": [
+     {
+      "label": "the_original",
+      "objects": [
+       "cube"
+      ]
+     },
+     {
+      "label": "similar_compact_items",
+      "objects": [
+       "commutator",
+       "dibble",
+       "socket"
+      ]
+     },
+     {
+      "label": "smaller_items",
+      "objects": [
+       "dumdum",
+       "dice",
+       "hex bit"
+      ]
+     },
+     {
+      "label": "thin_items",
+      "objects": [
+       "breakaway seal",
+       "memory device",
+       "dimple key"
+      ]
+     },
+     {
+      "label": "long_slender_items",
+      "objects": [
+       "hex stock",
+       "eyedropper",
+       "needle file"
+      ]
+     }
+    ],
+    "default_level": 0
+   }
+  ],
+  "not_applicable": []
+ },
+ "accepted": true,
+ "errors": [],
+ "warnings": [],
+ "attempts": [
+  {
+   "seconds": 226.73,
+   "dollars": 0.13871,
+   "usage": {
+    "prompt_tokens": 6469,
+    "completion_tokens": 12577,
+    "reasoning_tokens": 8239
+   },
+   "cached": false,
+   "errors": [],
+   "warnings": [],
+   "raw": "{\n  \"factors\": [\n    {\n      \"name\": \"pickup_beside_raised_block\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The cube is staged close to the raised target, leaving little room for the jaws to sweep past the block during pickup.\",\n      \"how_it_shows\": \"Suite-wide prerequisite: the stated surface checker rejects the nominal 0.040 m cube because its narrower side exceeds the block's 0.030 m half-width. No all-default scene can pass as supplied. This plan is conditional on correcting the nominal block half-width to 0.040 m, within its reviewed range, before running any sweep. In this factor, the reported centres and sizes imply a small start gap even with perfect observations. If the commanded path moves sideways before lifting clear, a fingertip or the cube can strike the block.\",\n      \"measure\": \"start_gap\",\n      \"levels\": [\n        {\"label\": \"room_to_lift_and_depart\", \"low\": 0.085, \"high\": 0.72},\n        {\"label\": \"block_close_to_pickup\", \"low\": 0.045, \"high\": 0.08},\n        {\"label\": \"just_above_minimum_gap\", \"low\": 0.02, \"high\": 0.04}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"top_support_along_carry\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The pickup and the square block are arranged so the cube approaches the top diagonally or nearly straight across one edge.\",\n      \"how_it_shows\": \"The centre-to-centre vector read by the policy sets the nominal carry direction. For the aligned cube, the same residual travel at release consumes more of one axis's support margin on a face-normal approach than on a diagonal approach. Opening early or releasing while still moving can put the cube partly over the edge or make it fall.\",\n      \"measure\": \"max(abs(tx-ox),abs(ty-oy))/carry_distance\",\n      \"levels\": [\n        {\"label\": \"diagonal_to_oblique\", \"low\": 0.7071, \"high\": 0.86},\n        {\"label\": \"mostly_across_one_edge\", \"low\": 0.88, \"high\": 0.95},\n        {\"label\": \"nearly_normal_to_an_edge\", \"low\": 0.97, \"high\": 1.0}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tracker_jitter\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Dim lighting or flickering reflections make the orange object's centre difficult to localize consistently.\",\n      \"how_it_shows\": \"The reported object position changes from frame to frame even when the cube is still. The fingertip commands may chase that error during final alignment; the physical object and target have not moved.\",\n      \"sets\": \"obs_noise_m\",\n      \"levels\": [\n        {\"label\": \"clean\", \"low\": 0, \"high\": 0},\n        {\"label\": \"millimetre_jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"visible_jitter\", \"low\": 0.005, \"high\": 0.01},\n        {\"label\": \"large_relative_to_cube\", \"low\": 0.015, \"high\": 0.028}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tracker_centre_bias\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Persistent glare or partial occlusion makes the tracker consistently locate the wrong centre of the orange cube.\",\n      \"how_it_shows\": \"The cube's reported position has a fixed table-plane offset in a sampled direction, while the target and hand readings remain correct. Re-reading the cube does not remove the aiming error.\",\n      \"sets\": \"obs_bias_m\",\n      \"levels\": [\n        {\"label\": \"unbiased\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly_off_centre\", \"low\": 0.003, \"high\": 0.007},\n        {\"label\": \"off_centre_grasp\", \"low\": 0.01, \"high\": 0.02},\n        {\"label\": \"offset_comparable_to_cube_width\", \"low\": 0.025, \"high\": 0.045}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tracker_stale_frames\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The gripper or a passing obstruction intermittently hides the cube, so the tracker repeats its last position.\",\n      \"how_it_shows\": \"Some frames repeat the previous position rather than reporting missing data. This can look harmless while the cube is still but conceal a shift during contact, a nudge, or lift-off.\",\n      \"sets\": \"obs_dropout\",\n      \"levels\": [\n        {\"label\": \"fresh_every_frame\", \"low\": 0, \"high\": 0},\n        {\"label\": \"occasional_repeats\", \"low\": 0.1, \"high\": 0.25},\n        {\"label\": \"frequent_repeats\", \"low\": 0.35, \"high\": 0.6},\n        {\"label\": \"mostly_stale\", \"low\": 0.7, \"high\": 0.9}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tracker_latency\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Long exposures or a backed-up tracking pipeline deliver old estimates.\",\n      \"how_it_shows\": \"The object position is a fixed number of frames behind the current hand pose. The severe level is about 0.67 to 1 second at 15 Hz; a moving cube may be somewhere else by the time the policy acts on the reading.\",\n      \"sets\": \"obs_delay_frames\",\n      \"levels\": [\n        {\"label\": \"current\", \"low\": 0, \"high\": 0},\n        {\"label\": \"short_lag\", \"low\": 1, \"high\": 2},\n        {\"label\": \"several_frames_old\", \"low\": 4, \"high\": 7},\n        {\"label\": \"long_lag\", \"low\": 10, \"high\": 15}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"slick_table\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A polished table or residue lowers friction under the cube.\",\n      \"how_it_shows\": \"There is no friction reading. A glancing fingertip contact that normally leaves the cube in place can slide or turn it before the fingers close. The next object readings show that motion.\",\n      \"sets\": \"friction_table_scale\",\n      \"levels\": [\n        {\"label\": \"normal_table\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"slightly_slick\", \"low\": 0.65, \"high\": 0.85},\n        {\"label\": \"easy_to_slide\", \"low\": 0.22, \"high\": 0.45},\n        {\"label\": \"very_low_friction\", \"low\": 0.04, \"high\": 0.12}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"slipping_finger_pads\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Dust, oil, or wear reduces the grip of the rubber pads.\",\n      \"how_it_shows\": \"The close command and initial grasp can look normal, but the object may lag, move downward relative to the reported gripper pose, or drop during lift or carry. The policy is not told that pad friction changed.\",\n      \"sets\": \"friction_finger_scale\",\n      \"levels\": [\n        {\"label\": \"clean_rubber_pads\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"reduced_traction\", \"low\": 0.25, \"high\": 0.45},\n        {\"label\": \"slippery_pads\", \"low\": 0.07, \"high\": 0.17},\n        {\"label\": \"very_little_traction\", \"low\": 0.02, \"high\": 0.055}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"hidden_payload_mass\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A solid or filled cube is heavier than a hollow one of the same size.\",\n      \"how_it_shows\": \"The policy reads the same extents and initial pose, not the mass. The same lift or carry command can produce slower motion or more slip, especially with reduced pad friction or grip force.\",\n      \"sets\": \"object_mass_scale\",\n      \"levels\": [\n        {\"label\": \"volume_derived_mass\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"moderately_heavier\", \"low\": 1.6, \"high\": 2.5},\n        {\"label\": \"dense_payload\", \"low\": 3.5, \"high\": 5.0},\n        {\"label\": \"very_dense_payload\", \"low\": 7.0, \"high\": 10.0}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"weak_closing_force\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A worn or current-limited gripper produces less squeezing force.\",\n      \"how_it_shows\": \"The binary close command is unchanged. The fingers may reach the cube without securing it, so the cube fails to rise with the hand or slips after pickup despite normal pad friction.\",\n      \"sets\": \"grip_force_scale\",\n      \"levels\": [\n        {\"label\": \"normal_force\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"mildly_derated\", \"low\": 0.55, \"high\": 0.8},\n        {\"label\": \"weak\", \"low\": 0.22, \"high\": 0.42},\n        {\"label\": \"barely_clamps\", \"low\": 0.06, \"high\": 0.15}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"fingertip_command_jitter\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A noisy low-level controller makes the executed fingertip setpoint wander.\",\n      \"how_it_shows\": \"Each frame's commanded fingertip position is perturbed after the policy chooses it. Even correct object readings can yield an uneven approach, a knock at closing, or a poor touchdown.\",\n      \"sets\": \"action_noise_m\",\n      \"levels\": [\n        {\"label\": \"clean_commands\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slight_setpoint_error\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"noticeable_setpoint_error\", \"low\": 0.004, \"high\": 0.008},\n        {\"label\": \"large_setpoint_error\", \"low\": 0.012, \"high\": 0.025}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"command_execution_lag\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A busy controller or transport queue delays execution.\",\n      \"how_it_shows\": \"Fresh readings can produce the correct command now, but the robot is still executing an older command. A late correction can overshoot alignment or arrive after the cube has moved.\",\n      \"sets\": \"action_delay_frames\",\n      \"levels\": [\n        {\"label\": \"immediate\", \"low\": 0, \"high\": 0},\n        {\"label\": \"short_queue\", \"low\": 1, \"high\": 2},\n        {\"label\": \"noticeable_queue\", \"low\": 3, \"high\": 5},\n        {\"label\": \"long_queue\", \"low\": 8, \"high\": 12}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shared_frame_offset\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A bumped camera mount invalidates the camera-to-robot calibration.\",\n      \"how_it_shows\": \"The cube and block readings shift by the same table-plane vector while fingertip commands remain in the unshifted robot frame. The cube-to-block displacement still looks right, but the hand aims beside both the pickup and the placement.\",\n      \"sets\": \"calibration_offset_m\",\n      \"levels\": [\n        {\"label\": \"registered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small_misalignment\", \"low\": 0.004, \"high\": 0.008},\n        {\"label\": \"clear_misalignment\", \"low\": 0.012, \"high\": 0.022},\n        {\"label\": \"large_misalignment\", \"low\": 0.028, \"high\": 0.045}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"cube_bumped_during_approach\",\n      \"family\": \"changes_mid_task\",\n      \"real_world_cause\": \"A person or another moving item brushes the cube after the robot starts toward it but before pickup.\",\n      \"how_it_shows\": \"The cube physically slides in a sampled direction at a sampled frame from 3 to 12. With clean observations the next reading shows the new position. A reactive policy can recover; failure is continuing to the old position, closing prematurely, or correcting too late.\",\n      \"sets\": \"nudge_slide_m\",\n      \"levels\": [\n        {\"label\": \"no_bump\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small_shift\", \"low\": 0.006, \"high\": 0.014},\n        {\"label\": \"grasp_needs_realignment\", \"low\": 0.024, \"high\": 0.05},\n        {\"label\": \"substantial_reapproach\", \"low\": 0.07, \"high\": 0.1}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"turned_cube\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The cube is set down with its faces no longer aligned to the expected approach.\",\n      \"how_it_shows\": \"The policy gets the true yaw. A nominal jaw approach can meet a corner rather than a face, and if that yaw is retained during carry, the footprint uses more of the square top's margin along the table axes.\",\n      \"sets\": \"object_yaw_deg\",\n      \"levels\": [\n        {\"label\": \"aligned\", \"low\": 0, \"high\": 0},\n        {\"label\": \"moderate_turn_either_way\", \"low\": 12, \"high\": 27, \"both_signs\": true},\n        {\"label\": \"near_corner_first_either_way\", \"low\": 34, \"high\": 45, \"both_signs\": true}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"small_cube\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A smaller orange cube is used in the same task.\",\n      \"how_it_shows\": \"All three reported extents shrink. This gives more room on the block but a smaller grasp window and a lower grasp centre, so the same fingertip error is more consequential at pickup.\",\n      \"sets\": \"object_size_scale\",\n      \"levels\": [\n        {\"label\": \"nominal_4_cm_cube\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"slightly_smaller\", \"low\": 0.79, \"high\": 0.9},\n        {\"label\": \"small_cube\", \"low\": 0.56, \"high\": 0.68},\n        {\"label\": \"near_2_cm_cube\", \"low\": 0.5, \"high\": 0.55}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"taller_block\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The yellow block has the same top width but is thicker than expected.\",\n      \"how_it_shows\": \"The reported target height rises without a change in its centre in the table plane. A learned carry or descent that uses nominal height can hit the leading face, push against the top, or open the jaws at the wrong height.\",\n      \"sets\": \"target_height_scale\",\n      \"levels\": [\n        {\"label\": \"normal_thickness\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"raised_top\", \"low\": 1.15, \"high\": 1.32},\n        {\"label\": \"near_maximum_reviewed_height\", \"low\": 1.45, \"high\": 1.66}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"far_pickup_or_delivery\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The cube or the block is staged near a far table corner, giving the arm less room to maneuver.\",\n      \"how_it_shows\": \"At least one reported centre is far from the base. It can pass the table and fit checks yet leave less room for the required jaw pose, lift, or vertical descent. The reported hand pose may not reach the requested pose cleanly.\",\n      \"measure\": \"max(object_base_distance,target_base_distance)\",\n      \"levels\": [\n        {\"label\": \"ordinary_work_area\", \"low\": 0.42, \"high\": 0.61},\n        {\"label\": \"extended_reach\", \"low\": 0.625, \"high\": 0.695},\n        {\"label\": \"far_corner_reach\", \"low\": 0.713, \"high\": 0.758}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"other_objects\",\n      \"family\": \"object_differs\",\n      \"real_world_cause\": \"The item to put on the block is substituted with another small tabletop object.\",\n      \"how_it_shows\": \"The replacement changes the reported extents and resting pose. Compact substitutes are close to the cube; small or thin items narrow the grasp window and can bring the jaws close to the table. Long slender items make alignment and settling more sensitive to contact and orientation. These are box proxies: the test does not add curved, hollow, or flexible geometry.\",\n      \"sets\": \"object_variant\",\n      \"levels\": [\n        {\"label\": \"the_original\", \"objects\": [\"cube\"]},\n        {\"label\": \"similar_compact_items\", \"objects\": [\"commutator\", \"dibble\", \"socket\"]},\n        {\"label\": \"smaller_items\", \"objects\": [\"dumdum\", \"dice\", \"hex bit\"]},\n        {\"label\": \"thin_items\", \"objects\": [\"breakaway seal\", \"memory device\", \"dimple key\"]},\n        {\"label\": \"long_slender_items\", \"objects\": [\"hex stock\", \"eyedropper\", \"needle file\"]}\n      ],\n      \"default_level\": 0\n    }\n  ],\n  \"not_applicable\": []\n}"
+  }
+ ],
+ "prompt_chars": 19562,
+ "seconds": 226.73,
+ "dollars": 0.13871
+}

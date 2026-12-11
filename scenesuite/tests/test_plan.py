@@ -1,0 +1,103 @@
+"""The plan validator accepts the saved plans and names what is wrong with a broken one."""
+
+import copy
+
+import pytest
+
+from scenesuite import plan, runs
+from scenesuite.settings import STANDARD
+
+KEYS = ("marker_in_mug", "spoon_on_plate")
+
+
+@pytest.fixture(scope="module", params=KEYS)
+def saved(request):
+    return runs.read_json(runs.run_dir(request.param) / runs.PLAN)
+
+
+def errors_of(saved, change):
+    broken = copy.deepcopy(saved["plan"])
+    change(broken)
+    return plan.validate(broken, offered=saved["offered_objects"], original=saved["task"]["contract"]["object_name"])[
+        0
+    ]
+
+
+def factor(p, sets):
+    return next(f for f in p["factors"] if f.get("sets") == sets)
+
+
+def test_saved_plans_are_accepted_with_their_context(saved):
+    errors, _, _ = plan.validate(
+        saved["plan"],
+        offered=saved["offered_objects"],
+        original=saved["task"]["contract"]["object_name"],
+        context=plan.saved_context(saved),
+    )
+    assert errors == []
+
+
+def test_unknown_setting_is_named(saved):
+    errors = errors_of(saved, lambda p: factor(p, "obs_noise_m").update(sets="camera_blur"))
+    assert any("unknown setting" in e and "camera_blur" in e for e in errors)
+
+
+def test_default_level_of_a_scale_must_hold_the_normal_value(saved):
+    def change(p):
+        f = factor(p, "friction_finger_scale")
+        f["levels"][f["default_level"]].update(low=0.5, high=0.8)
+
+    assert any("must contain its normal value 1.0" in e for e in errors_of(saved, change))
+
+
+def test_a_setting_may_have_one_factor_only(saved):
+    errors = errors_of(
+        saved, lambda p: p["factors"].append(dict(copy.deepcopy(factor(p, "obs_noise_m")), name="second_noise"))
+    )
+    assert any("already set by factor" in e for e in errors)
+
+
+def test_object_names_must_come_from_the_offered_list(saved):
+    def change(p):
+        f = factor(p, "object_variant")
+        f["levels"][-1]["objects"].append("grand piano")
+
+    assert any("grand piano" in e and "not in the list of objects given" in e for e in errors_of(saved, change))
+
+
+def test_a_family_left_out_must_be_explained(saved):
+    def change(p):
+        p["factors"] = [f for f in p["factors"] if f["family"] != "changes_mid_task"]
+        p["not_applicable"] = []
+
+    assert any("changes_mid_task" in e for e in errors_of(saved, change))
+
+
+def test_a_measure_must_be_arithmetic(saved):
+    errors = errors_of(
+        saved, lambda p: next(f for f in p["factors"] if f.get("measure")).update(measure="__import__('os')")
+    )
+    assert any("rejected" in e for e in errors)
+
+
+def test_suite_plan_puts_the_standard_conditions_first_and_keeps_the_planner_factors(saved):
+    suite_plan = plan.standard_plan(saved)
+    standard = [f for f in suite_plan["factors"] if f["source"] == "standard"]
+    assert [f["sets"] for f in standard] == list(STANDARD)
+    assert suite_plan["factors"][: len(standard)] == standard
+    assert all(f["levels"][0]["label"] == "normal" and f["default_level"] == 0 for f in standard)
+    own = {
+        f["name"] for f in saved["plan"]["factors"] if not (isinstance(f.get("sets"), str) and f["sets"] in STANDARD)
+    }
+    assert {f["name"] for f in suite_plan["factors"] if f["source"] == "planner"} == own
+    pool = factor(suite_plan, "object_variant")["levels"][-1]
+    grouped = {o for level in factor(saved["plan"], "object_variant")["levels"] for o in level["objects"]}
+    assert pool["random_pool"] and set(pool["objects"]) == set(saved["offered_objects"]) - grouped
+
+
+def test_prompt_states_the_task_and_carries_findings_only_when_given(saved):
+    ctx = plan.saved_context(saved)
+    args = (saved["task"]["text"], ctx["base"], ctx["contract"], ctx["sizes"], ctx["library"], ctx["offered"])
+    plain, follow_up = plan.prompt(*args), plan.prompt(*args, findings="fails when the object is under 2 cm tall")
+    assert saved["task"]["text"] in plain and "earlier round" not in plain and "{" + "findings" + "}" not in plain
+    assert "fails when the object is under 2 cm tall" in follow_up and "earlier round" in follow_up

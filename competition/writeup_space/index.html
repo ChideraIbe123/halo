@@ -162,11 +162,11 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color
   </div>
 
   <div class="linkrow">
-    <a href="https://youtu.be/kJhezc3-rQQ">Video</a><span>·</span>
+    <a href="https://youtu.be/kJhezc3-rQQ" target="_blank" rel="noopener">Video</a><span>·</span>
     <a href="#demo">Live demo</a><span>·</span>
-    <a href="https://huggingface.co/Chidera123/gemma4-26b-a4b-lora-main">Model</a><span>·</span>
-    <a href="https://huggingface.co/datasets/Chidera123/gemma4-lora-main-files">Training data</a><span>·</span>
-    <a href="https://github.com/ChideraIbe123/halo">Code</a>
+    <a href="https://huggingface.co/Chidera123/gemma4-26b-a4b-lora-main" target="_blank" rel="noopener">Model</a><span>·</span>
+    <a href="https://huggingface.co/datasets/Chidera123/gemma4-lora-main-files" target="_blank" rel="noopener">Training data</a><span>·</span>
+    <a href="https://github.com/ChideraIbe123/halo" target="_blank" rel="noopener">Code</a>
   </div>
 </header>
 
@@ -205,7 +205,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color
     <div class="frame demo">
       <iframe src="https://chidera123-demo.static.hf.space" title="Live demo" loading="lazy" allow="clipboard-write; fullscreen"></iframe>
     </div>
-    <figcaption>If the frame does not load, open the demo on <a href="https://huggingface.co/spaces/Chidera123/demo">its own page</a>.</figcaption>
+    <figcaption>If the frame does not load, open the demo on <a href="https://huggingface.co/spaces/Chidera123/demo" target="_blank" rel="noopener">its own page</a>.</figcaption>
   </figure>
 </section>
 
@@ -317,7 +317,7 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color
 <section id="useful">
   <p class="part">Applications</p>
   <h2>Why it's useful</h2>
-  <p>We've worked in robotics simulation, and the hardest part we keep running into is building scenes quickly. The toughest piece of that is getting object sizes right. A scene only works if every object is close to its real size: a fork a few centimeters too long won't fit the bowl, and the arm fails. Tools that build scenes with AI, like <a href="https://scenesmith.github.io/">SceneSmith</a>, use several agents across multiple stages to make one scene, and language models on their own often get sizes wrong. We wanted something simpler for the basic setups people use all the time in sim: one sentence in, a tabletop scene out, with sizes checked against real objects. Anyone with a GPU can use it to make checked robot scenes in bulk, for about a quarter of a cent each.</p>
+  <p>We've worked in robotics simulation, and the hardest part we keep running into is building scenes quickly. The toughest piece of that is getting object sizes right. A scene only works if every object is close to its real size: a fork a few centimeters too long won't fit the bowl, and the arm fails. Tools that build scenes with AI, like <a href="https://scenesmith.github.io/" target="_blank" rel="noopener">SceneSmith</a>, use several agents across multiple stages to make one scene, and language models on their own often get sizes wrong. We wanted something simpler for the basic setups people use all the time in sim: one sentence in, a tabletop scene out, with sizes checked against real objects. Anyone with a GPU can use it to make checked robot scenes in bulk, for about a quarter of a cent each.</p>
   <ul>
     <li><strong>Scale.</strong> We ran 6,000 task sentences, 4,012 from DROID and 1,988 generated. 97.1% of the scenes passed, for $14.20 in total. That run used an earlier adapter, and many of its 2,229 object names had no size range on file, so the size check couldn't apply to those.</li>
     <li><strong>Training a policy.</strong> Once we spread out object positions with a layout sampler, a pick-and-place policy trained on these scenes scored 57.8% and 62.0% across two training seeds on a held-back test. The scripted arm reaches 87.6% there.</li>

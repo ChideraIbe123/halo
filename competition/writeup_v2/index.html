@@ -23,10 +23,10 @@ b,strong{font-weight:500}
 
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
+nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
 .brand{font-family:"Inter Tight",sans-serif;font-weight:400;font-size:19px;letter-spacing:-.3px;white-space:nowrap}
 .brand small{font-family:Inter,sans-serif;font-size:12.5px;color:var(--muted);margin-left:10px;font-weight:300;letter-spacing:0}
-.tabs{display:flex;gap:20px;margin-left:8px}
+.tabs{display:flex;gap:16px;margin-left:4px}
 .tabs a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;font-weight:400;padding:17px 0;border-bottom:2px solid transparent}
 .tabs a.on{color:var(--ink);border-bottom-color:var(--ink)}
 .navbtns{margin-left:auto;display:flex;gap:8px}
@@ -34,6 +34,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;height:56px}
 .pill.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pill:hover{border-color:var(--ink)}
 .pill.big{padding:11px 22px;font-size:15px}
+.brand small{display:none}
 @media (max-width:900px){.tabs{display:none}}
 @media (max-width:560px){.navbtns .pill:not(.dark){display:none}.brand small{display:none}}
 
@@ -88,10 +89,10 @@ p{margin:0 0 14px;color:var(--soft)}
 
 table{border-collapse:collapse;width:100%;font-size:14px}
 .tscroll{overflow-x:auto}
-th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:10.5px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);text-align:right;padding:13px 18px;border-bottom:1px solid var(--rule);white-space:nowrap;cursor:pointer;user-select:none}
+th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:10.5px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);text-align:right;padding:13px 18px;border-bottom:1px solid var(--rule);vertical-align:bottom;overflow-wrap:anywhere;cursor:pointer;user-select:none}
 th:first-child,td:first-child{text-align:left}
 th.sorted{color:var(--ink)}
-td{padding:11px 18px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:13px}
+td{padding:11px 18px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top;overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:13px}
 td:first-child{font-family:Inter,sans-serif;font-size:14.5px;font-weight:400}
 tr:last-child td{border-bottom:0}
 tr.ours td{background:var(--cream);color:var(--ours)}
@@ -136,7 +137,7 @@ tr.ours .badge{border-color:#b9d9c2;color:var(--ours);background:var(--ours-soft
 ul,ol{padding-left:20px;margin:0 0 14px;color:var(--soft)}
 li{margin:0 0 8px}
 li b{color:var(--ink)}
-pre{font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.6;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:8px 0 16px;color:var(--ink)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.6;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:8px 0 16px;color:var(--ink)}
 code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:1px 5px}
 pre code{background:none;border:0;padding:0;font-size:inherit}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 18px}
@@ -145,6 +146,13 @@ pre code{background:none;border:0;padding:0;font-size:inherit}
 .stat .v{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:28px;letter-spacing:-.5px;line-height:1.1}
 .stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
 .hero>*,.two>*,.steps>*,.stats>*{min-width:0}
+td.l{text-align:left;font-family:Inter,sans-serif;font-size:13.5px}
+.nb{white-space:nowrap}
+@media (max-width:640px){
+  th,td{padding:9px 8px;font-size:11.5px} td:first-child{font-size:13px} th{font-size:9.5px}
+  .cellbar .track{display:none} .badge{display:block;margin:3px 0 0;width:max-content;max-width:100%}
+  .boxbar{padding:12px} .tnote{padding:12px} .card{padding:16px 12px 12px} .rank{grid-template-columns:1fr 34px 1fr 52px;gap:6px;padding:7px 6px}
+}
 footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -153,7 +161,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 <nav><div class="wrap">
   <div class="brand">Task-to-Scene<small>Gemma 4 26B-A4B · Halo 1.3.0</small></div>
   <div class="tabs" id="tabs">
-    <a href="#problem">Problem</a><a href="#demo">Live demo</a><a href="#benchmarks">Benchmarks</a><a href="#method">Method</a><a href="#honest">Evals</a><a href="#reproduce">Reproduce</a>
+    <a href="#problem">Problem</a><a href="#demo">Live demo</a><a href="#benchmarks">Benchmarks</a><a href="#method">Method</a><a href="#honest">Evals</a><a href="#useful">Why</a><a href="#reproduce">Reproduce</a>
   </div>
   <div class="navbtns">
     <a class="pill" href="https://youtu.be/kJhezc3-rQQ" target="_blank" rel="noopener">Video ↗</a>
@@ -333,27 +341,33 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </section>
 
 <section id="useful">
-  <div class="head"><div><p class="num mono">06 Why it matters</p><h2>Checked scenes, in bulk, for a quarter of a cent.</h2></div></div>
-  <p>The hardest part of robotics simulation is building scenes quickly, and the toughest piece of that is getting sizes right: a fork a few centimetres too long won't fit the bowl, and the arm fails. Tools like <a href="https://scenesmith.github.io/" target="_blank" rel="noopener">SceneSmith</a> use several agents across stages per scene, and language models alone often get sizes wrong. We wanted something simpler for the setups people use all the time.</p>
+  <div class="head"><div><p class="num mono">06 Applications</p><h2>Why it's useful.</h2></div></div>
+  <p>We've worked in robotics simulation, and the hardest part we keep running into is building scenes quickly. The toughest piece of that is getting object sizes right. A scene only works if every object is close to its real size: a fork a few centimeters too long won't fit the bowl, and the arm fails. Tools that build scenes with AI, like <a href="https://scenesmith.github.io/" target="_blank" rel="noopener">SceneSmith</a>, use several agents across multiple stages to make one scene, and language models on their own often get sizes wrong. We wanted something simpler for the basic setups people use all the time in sim: one sentence in, a tabletop scene out, with sizes checked against real objects. Anyone with a GPU can use it to make checked robot scenes in bulk, for about a quarter of a cent each.</p>
   <div class="stats">
     <div class="stat"><div class="v">6,000</div><div class="l">task sentences in one run, 97.1% passed</div></div>
     <div class="stat"><div class="v">$14.20</div><div class="l">total for that run on Modal</div></div>
     <div class="stat"><div class="v">62.0%</div><div class="l">pick-and-place policy trained on our scenes (scripted arm: 87.6%)</div></div>
     <div class="stat"><div class="v">Offline</div><div class="l">open weights, no API bill</div></div>
   </div>
-  <p class="cap">The 6,000-scene run used an earlier adapter, and many of its 2,229 names had no size range on file. The policy scored 57.8% and 62.0% across two training seeds on a held-back test.</p>
+  <ul>
+    <li><b>Scale.</b> We ran 6,000 task sentences, 4,012 from DROID and 1,988 generated. 97.1% of the scenes passed, for $14.20 in total. That run used an earlier adapter, and many of its 2,229 object names had no size range on file, so the size check couldn't apply to those.</li>
+    <li><b>Training a policy.</b> Once we spread out object positions with a layout sampler, a pick-and-place policy trained on these scenes scored 57.8% and 62.0% across two training seeds on a held-back test. The scripted arm reaches 87.6% there.</li>
+    <li><b>Runs offline.</b> The weights are open, so a lab can make data without an API bill or sending anything out.</li>
+  </ul>
+</section>
 
-  <h4>What didn't work</h4>
+<section id="limits">
+  <div class="head"><div><p class="num mono">07 Limits</p><h2>What didn't work.</h2></div></div>
   <ul>
     <li><b>Not better scene for scene.</b> A policy trained on our scenes does about as well as one trained on base Gemma's passing scenes, 54.4% against 53.4 to 56.4%. Our advantage is yield: 85.6% of our scenes pass, against 29.2% for base Gemma.</li>
     <li><b>Repeated layouts.</b> The model puts the object in the same spot in 47% of scenes.</li>
-    <li><b>Unseen names.</b> gpt-6.2-sol beats us on names we never trained on, 266 to 238. grok-4.7 does not, at 221.</li>
-    <li><b>Boxes only.</b> Physics runs on the predicted box. The demo and video scale a real shape from NVIDIA's USDCraft-10K to fit that box, for looks only.</li>
+    <li><b>Unseen names.</b> gpt-6.2-sol beats our model on object names it never trained on, 266 to 238. grok-4.7 does not, at 221.</li>
+    <li><b>Boxes only.</b> The physics runs on the box sizes the model predicts. For the demo and video, we take a real 3D shape of the same kind of object from NVIDIA's USDCraft-10K set and scale it to fit that box, so it looks real while the physics stays the same.</li>
   </ul>
 </section>
 
 <section id="reproduce">
-  <div class="head"><div><p class="num mono">07 Reproduce</p><h2>Three commands.</h2></div></div>
+  <div class="head"><div><p class="num mono">08 Reproduce</p><h2>Three commands.</h2></div></div>
   <p>Everything runs from our public repo in the Halo 1.3.0 container. The training recipe is <code>scenespec/configs/gemma4-26b-a4b-sft-lora.yaml</code>.</p>
   <h4>1. Train the model</h4>
 <pre><code>python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools \
@@ -368,7 +382,7 @@ python -m scenespec.eval --data /tmp/fresh_tasks.jsonl --seed 0 --bootstrap_mujo
 </section>
 
 <section id="partners">
-  <div class="head"><div><p class="num mono">08 Platforms</p><h2>Modal, Firecrawl and Nebius.</h2></div></div>
+  <div class="head"><div><p class="num mono">09 Platforms</p><h2>Modal, Firecrawl and Nebius.</h2></div></div>
   <div class="two">
     <div>
       <h4>Modal · about $216 of credit</h4>
@@ -391,25 +405,25 @@ python -m scenespec.eval --data /tmp/fresh_tasks.jsonl --seed 0 --bootstrap_mujo
   <h4>Spend by platform</h4>
   <div class="box"><div class="tscroll"><table><thead><tr><th>Platform</th><th style="text-align:left">What ran there</th><th>Usage</th></tr></thead>
   <tbody>
-    <tr><td>Halo</td><td style="text-align:left;font-family:Inter;font-size:13.5px">SFT with LoRA, Halo 1.3.0</td><td>framework</td></tr>
-    <tr><td>Modal</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Training, evals, sealed test, scale run, demo, shapes, video</td><td>~$216 credit</td></tr>
-    <tr><td>Hugging Face</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Early H200 training jobs; hosts model, data, writeup, demo</td><td>~$139 credit</td></tr>
-    <tr><td>OpenAI</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Size ranges (astra); teacher, page reader, grader, baseline (sol)</td><td>~$299 API</td></tr>
-    <tr><td>xAI</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Second lab for size ranges; baseline with grok-4.7</td><td>~$160 API</td></tr>
-    <tr><td>Nebius</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Five open models for comparison</td><td>$23.52 API</td></tr>
-    <tr><td>Firecrawl</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Search and scrapes behind the size table</td><td>8,997 credits</td></tr>
+    <tr><td>Halo</td><td class="l">SFT with LoRA, Halo 1.3.0</td><td>framework</td></tr>
+    <tr><td>Modal</td><td class="l">Training, evals, sealed test, scale run, demo, shapes, video</td><td>~$216 credit</td></tr>
+    <tr><td>Hugging Face</td><td class="l">Early H200 training jobs; hosts model, data, writeup, demo</td><td>~$139 credit</td></tr>
+    <tr><td>OpenAI</td><td class="l">Size ranges (astra); teacher, page reader, grader, baseline (sol)</td><td>~$299 API</td></tr>
+    <tr><td>xAI</td><td class="l">Second lab for size ranges; baseline with grok-4.7</td><td>~$160 API</td></tr>
+    <tr><td>Nebius</td><td class="l">Five open models for comparison</td><td>$23.52 API</td></tr>
+    <tr><td>Firecrawl</td><td class="l">Search and scrapes behind the size table</td><td>8,997 credits</td></tr>
   </tbody></table></div></div>
 
   <h4>Third-party materials</h4>
   <div class="box"><div class="tscroll"><table><thead><tr><th>Component</th><th style="text-align:left">Use and version</th><th>License</th></tr></thead>
   <tbody>
-    <tr><td>Gemma 4 26B-A4B</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Base model, google/gemma-4-26B-A4B-it at 4d7ae498</td><td>Apache 2.0</td></tr>
-    <tr><td>MuJoCo, Menagerie</td><td style="text-align:left;font-family:Inter;font-size:13.5px">MuJoCo 3.17.0; Franka arm, Menagerie 370c4396</td><td>Apache 2.0 / BSD-2</td></tr>
-    <tr><td>DROID</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Task sentences and camera frames, lerobot/droid_100</td><td>CC BY 4.0</td></tr>
-    <tr><td>YCB</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Benchmark object names and measured sizes</td><td>CC BY 4.0</td></tr>
-    <tr><td>LVIS, Open Images, Objects365, THINGS, WordNet</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Object name sources</td><td>CC BY 4.0; academic; WordNet</td></tr>
-    <tr><td>Alpaca, GSM8K, Glaive</td><td style="text-align:left;font-family:Inter;font-size:13.5px">General replay rows</td><td>CC BY-NC 4.0 / MIT / Apache 2.0</td></tr>
-    <tr><td>NVIDIA USDCraft-10K</td><td style="text-align:left;font-family:Inter;font-size:13.5px">Object shapes for the demo and video only</td><td>Apache 2.0</td></tr>
+    <tr><td>Gemma 4 26B-A4B</td><td class="l">Base model, google/gemma-4-26B-A4B-it at 4d7ae498</td><td>Apache 2.0</td></tr>
+    <tr><td>MuJoCo, Menagerie</td><td class="l">MuJoCo 3.17.0; Franka arm, Menagerie 370c4396</td><td>Apache 2.0 / BSD-2</td></tr>
+    <tr><td>DROID</td><td class="l">Task sentences and camera frames, lerobot/droid_100</td><td>CC BY 4.0</td></tr>
+    <tr><td>YCB</td><td class="l">Benchmark object names and measured sizes</td><td>CC BY 4.0</td></tr>
+    <tr><td>LVIS, Open Images, Objects365, THINGS, WordNet</td><td class="l">Object name sources</td><td>CC BY 4.0; academic; WordNet</td></tr>
+    <tr><td>Alpaca, GSM8K, Glaive</td><td class="l">General replay rows</td><td>CC BY-NC 4.0 / MIT / Apache 2.0</td></tr>
+    <tr><td>NVIDIA USDCraft-10K</td><td class="l">Object shapes for the demo and video only</td><td>Apache 2.0</td></tr>
   </tbody></table></div></div>
 </section>
 
@@ -489,7 +503,7 @@ card("dev");
 // underline the nav tab of the section in view
 const links = [...document.querySelectorAll("#tabs a")];
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
-["problem","demo","benchmarks","method","honest","reproduce"].forEach(id => obs.observe(document.getElementById(id)));
+["problem","demo","benchmarks","method","honest","useful","reproduce"].forEach(id => obs.observe(document.getElementById(id)));
 </script>
 </body>
 </html>

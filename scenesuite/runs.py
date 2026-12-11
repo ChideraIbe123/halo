@@ -5,14 +5,7 @@ import json
 from pathlib import Path
 
 RUNS = Path(__file__).resolve().parent / "runs"
-PLAN, SUITE_PLAN, SUITE, SCENES, CASES = (
-    "plan.json",
-    "suite_plan.json",
-    "suite.jsonl",
-    "scenes.jsonl",
-    "cases.jsonl.gz",
-)
-BUILD, REPORT, REPORT_TEXT = "build.json", "report.json", "report.txt"
+PLAN, SUITE_PLAN, SCENES, BUILD = "plan.json", "suite_plan.json", "scenes.jsonl", "build.json"
 
 
 def run_dir(key):

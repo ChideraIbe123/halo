@@ -22,22 +22,28 @@ MIN_SIDE = 25
 ALPHA = 0.001
 
 
-def undisturbed(key, suite_plan, records, outcomes, pool_only=False):
-    """(cases, rows) of the scenes with no disturbance that the scripted controller solves, in suite order: the pool
-    with nothing changed, the random pool of objects and, unless `pool_only`, the planner's scene and object cells."""
+def quiet(suite_plan, records):
+    """The cases with no disturbance, in suite order: the pool with nothing changed, the random pool of objects and
+    the planner's scene and object cells."""
     family = {f["name"]: f["family"] for f in suite_plan["factors"]}
+    return [
+        c
+        for c in records
+        if c["status"] == "built"
+        and (c["mode"] == "default" or (c["mode"] == "sweep" and family[c["varied"]] in QUIET))
+    ]
+
+
+def undisturbed(key, suite_plan, records, outcomes, pool_only=False):
+    """(cases, rows) of the scenes with no disturbance that the scripted controller solves, in suite order; with
+    `pool_only` none of the planner's cells but the random pool."""
     sim = {r["id"]: r for r in outcomes}
     cases, rows = [], []
-    for c in records:
+    for c in quiet(suite_plan, records):
         r = sim.get(f"{key}-{c['case_id']}")
-        if c["status"] != "built" or r is None or not r.get("scripted"):
+        if r is None or not r.get("scripted"):
             continue
-        random_pool = c["mode"] == "sweep" and c["labels"].get(c["varied"]) == REST
-        if (
-            c["mode"] == "default"
-            or random_pool
-            or (not pool_only and c["mode"] == "sweep" and family[c["varied"]] in QUIET)
-        ):
+        if not pool_only or c["mode"] == "default" or c["labels"].get(c["varied"]) == REST:
             cases.append(c)
             rows.append(r)
     return cases, rows

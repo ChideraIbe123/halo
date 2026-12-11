@@ -1,7 +1,9 @@
 """The comparison with peers: same numbers as the rule file frozen before the second blind test, a planted weakness
 found, and peers that differ only by chance left alone."""
 
+import hashlib
 import importlib.util
+import json
 from pathlib import Path
 
 import numpy as np
@@ -10,7 +12,9 @@ import pytest
 from scenesuite import peers
 from scenesuite.features import FEATURES
 
-FROZEN = Path(__file__).resolve().parents[1] / "research" / "orchestrator" / "floor_rule_v5.py"
+FROZEN = (
+    Path(__file__).resolve().parent / "frozen" / "floor_rule_v5.py"
+)  # with the two modules it imports, as they were
 NAMES = list(FEATURES)
 
 
@@ -34,6 +38,11 @@ def frozen():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def test_the_rule_file_is_the_one_frozen_before_the_second_blind_test():
+    record = json.loads(FROZEN.with_name("floor_v5_protocol.json").read_text())
+    assert hashlib.sha256(FROZEN.read_bytes()).hexdigest() == record["sha256"]
 
 
 def test_same_numbers_as_the_frozen_rule(frozen):

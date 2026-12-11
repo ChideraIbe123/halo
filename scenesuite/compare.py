@@ -70,6 +70,30 @@ def table(key, suite_plan, records, outcomes, a, b):
     return result
 
 
+def gaps(result):
+    """How far apart the two sides are over the cells: all of them, and those where success is neither near 0 nor
+    near 100 (between 10% and 90% on average), where a difference has room to show."""
+
+    def summary(cells):
+        values = sorted(abs(c["difference"]) for c in cells)
+        if not values:
+            return None
+        at = lambda share: values[min(len(values) - 1, round(share * (len(values) - 1)))]  # noqa: E731
+        return dict(
+            cells=len(values),
+            median=at(0.5),
+            percentile_90=at(0.9),
+            largest=values[-1],
+            beyond_chance=sum(c["verdict"] != "no difference" for c in cells),
+        )
+
+    cells = [c for c in result["cells"] if c["scenes"]]
+    return dict(
+        every_cell=summary(cells),
+        mid_range_cells=summary([c for c in cells if 10 < (c["a_percent"] + c["b_percent"]) / 2 < 90]),
+    )
+
+
 def lines(result):
     """The comparison as text lines: the totals, then every cell where the two differ."""
     first, second = ", ".join(result["first"]), ", ".join(result["second"])
@@ -96,6 +120,11 @@ def lines(result):
             + (["  none"] if not hit else [])
             + [""]
         )
+    for name, g in gaps(result).items():
+        if g:
+            out.append(
+                f"{name.replace('_', ' ')}: {g['cells']} cells, apart by {g['median']} points at the median, {g['percentile_90']} at the 90th percentile, {g['largest']} at most."
+            )
     same = sum(c["verdict"] == "no difference" for c in result["cells"])
     out.append(f"No difference beyond chance in {same} of {len(result['cells'])} cells.")
     return out

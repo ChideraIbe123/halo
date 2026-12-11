@@ -123,15 +123,21 @@ def run(
     more_time: bool = True,
     reference: bool = True,
     raw: bool = False,
+    undisturbed: bool = False,
 ):
     """Run the scenes of runs/<key> (or of a scenes file) and write runs/<key>/outcomes_<tag>.json.gz.
     `--no-more-time` skips the second, longer run of a policy that failed; `--no-reference` skips the reference
-    controller; `--raw` keeps every field of a row, not only what the analysis reads."""
+    controller; `--raw` keeps every field of a row, not only what the analysis reads; `--undisturbed` runs only
+    the scenes with no simulator setting changed; `--policies planted` names the planted-weakness policies."""
     sys.path.insert(0, str(REPO))
     from scenesuite import runs  # noqa: PLC0415 - the entry point is loaded from its file, before the repository is on the path
 
     names = [p for p in policies.split(",") if p]
+    if policies == "planted":  # read here, not through scenesuite.planted: the entry point runs without numpy
+        recipes = json.loads((REPO / "scenesuite" / "data" / "planted.json").read_text())
+        names = recipes["normals"] + [seed for recipe in recipes["recipes"] for seed in recipe["seeds"]]
     lines = runs.read_jsonl(scenes or runs.run_dir(key) / runs.SCENES)[: limit or None]
+    lines = [r for r in lines if not undisturbed or set(r.get("sim") or {}) <= {"seed"}]
     lines = [
         dict(
             id=r["id"],

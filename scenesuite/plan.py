@@ -13,7 +13,19 @@ from scenespec import spec as S
 from scenespec.geometry import GRIPPER_MAX_WIDTH_M
 from scenesuite import objects
 from scenesuite.llm import ask
-from scenesuite.quantities import BASIC, CONST, DERIVED, POSITION_NAMES, X_M, Y_M, ExprError, compile_expr, quantities
+from scenesuite.quantities import (
+    BASIC,
+    CONST,
+    DERIVED,
+    MAX_EXPR_CHARS,
+    MAX_NODES,
+    POSITION_NAMES,
+    X_M,
+    Y_M,
+    ExprError,
+    compile_expr,
+    quantities,
+)
 from scenesuite.settings import (
     DRAWN,
     FAMILIES,
@@ -32,7 +44,7 @@ from scenesuite.tasks import load_sizes, load_task, size_room
 
 MIN_LEVELS, MAX_LEVELS = 2, 5  # what a planner may write; the standard grids are finer (SUITE_MAX_LEVELS)
 SUITE_MAX_LEVELS = 8
-PLANNER, EFFORT, PROMPT_VERSION = "gpt-6.2-astra", "xhigh", "generic-1"
+PLANNER, EFFORT, PROMPT_VERSION = "gpt-6.2-astra", "xhigh", "generic-2"
 FINDINGS = """
 What an earlier round of this suite found for the policy under test:
 {findings}
@@ -372,7 +384,7 @@ The default level must be exactly ["{object_name}"]. Code picks one name of a ca
 Measures. Besides setting things, a factor may name a "measure": an arithmetic expression over the scene quantities below; code draws object and target centres at random and keeps a scene only when every measure lies in its case's level range [low, high]. Use measures for positions, distances, directions and fit (family scene_unexpected or task_specific).
 Quantities:
 {quantities}
-Expressions may use numbers, these names, + - * / ** and parentheses, unary minus, and the functions min, max, abs, sqrt, hypot, sin, cos, radians, degrees, atan2. Nothing else. Angles inside sin and cos are radians.
+Expressions may use numbers, these names, + - * / ** and parentheses, unary minus, and the functions min, max, abs, sqrt, hypot, sin, cos, radians, degrees, atan2. Nothing else. Angles inside sin and cos are radians. Keep an expression short: code rejects one longer than {max_chars} characters or with more than {max_nodes} parts (every number, name, operator and call counts as one).
 
 How cases are built. In a one-factor-at-a-time sweep one factor takes a non-default level and every other factor sits at its default level. In combined cases all factors take levels at once (code redraws levels that cannot coexist). So:
 - the default level of every scale setting must be exactly the normal value: "low": 1.0, "high": 1.0; of every error or nudge setting exactly 0 (low 0, high 0);
@@ -444,6 +456,8 @@ def prompt(task, base, contract, sizes, library, offered, findings=None):
         task=task,
         fps=FPS,
         findings=_findings_block(findings),
+        max_chars=MAX_EXPR_CHARS,
+        max_nodes=MAX_NODES,
         families="\n".join(f"- {k}: {v}" for k, v in FAMILIES.items()),
         settings=settings,
         gripper_open_cm=CONST["gripper_open"] * 100,
@@ -563,6 +577,48 @@ def ask_plan(key, ref, cache_dir, ledger, cap_dollars, findings=None, model=PLAN
         prompt_chars=len(messages[0]["content"]),
         seconds=sum(a["seconds"] for a in tried),
         dollars=sum(a["dollars"] for a in tried),
+    )
+
+
+def baseline_plan(key, ref):
+    """A plan file's content with no planner: the object factor alone. The suite built from it still holds the
+    standard conditions, a pool with nothing changed and a random pool over every offered object."""
+    ctx = context_for(ref)
+    original = ctx["task"]["contract"]["object_name"]
+    written = dict(
+        factors=[
+            dict(
+                name="other_objects",
+                family="object_differs",
+                real_world_cause="another object is used in the task",
+                how_it_shows="the object's size differs",
+                sets=VARIANT,
+                levels=[dict(label="the original", objects=[original])],
+                default_level=0,
+            )
+        ],
+        not_applicable=[
+            dict(
+                family="scene_unexpected",
+                why="no planner wrote scene factors; positions are drawn at random over the table",
+            )
+        ],
+    )
+    return dict(
+        key=key,
+        task=ctx["task"],
+        base_scene=ctx["base"],
+        offered_objects=ctx["offered"],
+        offered_how=ctx["how"],
+        planner=dict(model=None, effort=None, prompt="none", findings=None),
+        plan=written,
+        accepted=True,
+        errors=[],
+        warnings=[],
+        attempts=[],
+        prompt_chars=0,
+        seconds=0.0,
+        dollars=0.0,
     )
 
 

@@ -1,0 +1,880 @@
+{
+ "key": "marker_in_mug_general",
+ "task": {
+  "id": "dev_v0_0145",
+  "text": "put the red marker in the mug",
+  "contract": {
+   "object": "red marker",
+   "target": "mug",
+   "relation": "in",
+   "object_name": "marker",
+   "target_name": "mug"
+  },
+  "donor_vote_passed": true
+ },
+ "base_scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.015,
+    0.015,
+    0.13
+   ],
+   "xy_m": [
+    0.45,
+    -0.2
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "container",
+   "footprint": "round",
+   "half_m": 0.04,
+   "height_m": 0.095,
+   "xy_m": [
+    0.5,
+    0.15
+   ]
+  }
+ },
+ "offered_objects": [
+  "aligner chewie",
+  "animal",
+  "apple",
+  "bait punch",
+  "bamboo stake",
+  "banana",
+  "bar",
+  "bat",
+  "battery",
+  "bear",
+  "bevel gauge",
+  "bit driver",
+  "bit extension",
+  "blade",
+  "blob",
+  "block",
+  "blowgun",
+  "bock",
+  "bottle",
+  "broccoli",
+  "brush",
+  "cable needle",
+  "calculator",
+  "can",
+  "candy",
+  "capsule",
+  "car",
+  "carrot",
+  "cart",
+  "case",
+  "cat wand",
+  "cellar",
+  "center punch",
+  "chain",
+  "charger",
+  "chips",
+  "chocolate raisin",
+  "chopstick",
+  "churro",
+  "cigar",
+  "cigarillo",
+  "circle",
+  "clip",
+  "clip lead",
+  "coin sinker",
+  "comedone extractor",
+  "compass module",
+  "core",
+  "corn",
+  "crayon",
+  "cube",
+  "cue",
+  "cup",
+  "cutlery",
+  "cylinder",
+  "dam clamp",
+  "dental mirror",
+  "dice",
+  "dilator",
+  "disc",
+  "disk",
+  "distaff",
+  "doll",
+  "driver",
+  "driver bit",
+  "duck",
+  "dumbbell",
+  "egg",
+  "electrode",
+  "eraser",
+  "extension wand",
+  "ferrite choke",
+  "fingerprint reader",
+  "foam",
+  "focusing gear",
+  "fork",
+  "frech-fry",
+  "fruit",
+  "garlic",
+  "garnish pick",
+  "gathering foot",
+  "glasses",
+  "glue",
+  "glue-stick",
+  "gluestick",
+  "grape",
+  "grinder blade",
+  "gummy vitamin",
+  "hair elastic",
+  "heart valve",
+  "hookah mouthpiece",
+  "implant analog",
+  "jabuticaba",
+  "jar",
+  "javelin",
+  "key",
+  "key stamp",
+  "kirpan",
+  "knife",
+  "ladle",
+  "lash",
+  "lemon",
+  "mainspring barrel",
+  "maize",
+  "maker",
+  "maraschino",
+  "marker",
+  "markup",
+  "meniscus lens",
+  "metal",
+  "micropipette",
+  "millefiori bead",
+  "motorcycle key",
+  "mug",
+  "music nib",
+  "nail",
+  "nail form",
+  "nailhead",
+  "niblick",
+  "oblique holder",
+  "open sight",
+  "oral airway",
+  "orange",
+  "otoscope",
+  "pack",
+  "package",
+  "paintbrush",
+  "pallino",
+  "pen",
+  "pen barrel",
+  "pencil",
+  "pepper",
+  "pimento",
+  "pineapple",
+  "plaque",
+  "plum",
+  "plush",
+  "pod",
+  "pony bead",
+  "ponytail loop",
+  "pouch",
+  "ravehook",
+  "remote",
+  "ricciarello",
+  "riffler",
+  "ring",
+  "rubber tee",
+  "ruler",
+  "sail shackle",
+  "scissors",
+  "screwdriver",
+  "security screw",
+  "semiconductor device",
+  "set screw",
+  "shaker",
+  "sheep bell",
+  "shutter release",
+  "sick",
+  "slice",
+  "spatula",
+  "sphere",
+  "spoon",
+  "spray tip",
+  "square",
+  "staple puller",
+  "stirrer",
+  "stopper",
+  "strap hinge",
+  "straw",
+  "strawberry",
+  "sunglasses",
+  "sweet",
+  "takoyaki",
+  "tape",
+  "tatting shuttle",
+  "tea pick",
+  "teddy",
+  "telescoping gauge",
+  "thermometer cover",
+  "threading insert",
+  "thyristor",
+  "tomato",
+  "tongs",
+  "tongue barbell",
+  "tool",
+  "toothbrush",
+  "toothpaste",
+  "toy",
+  "trifocal lens",
+  "try square",
+  "tube",
+  "tuning bit",
+  "vanillekipferl",
+  "vial",
+  "violin mute",
+  "watch crown",
+  "wheel hex",
+  "whisk",
+  "wick threader",
+  "wrench"
+ ],
+ "offered_how": {
+  "rule": "A name qualifies when Gemma used it with the same relation in a kept scene (\"in\": put in a container, \"on\": put on a surface), it is not a generic word, and its median size is consistent with the team's reviewed range when one exists (names whose range is excluded or whose median falls outside it are dropped, since the checker would reject them). Qualifying names are sorted into five size classes by their median sorted extents and the most frequent names of each class are kept up to its quota (ties broken by a hash of the name, not the alphabet), so the list spans thin or flat, small, long and bulky objects. The task's own object is always included.",
+  "quota": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  },
+  "relation": "in",
+  "qualifying": 1397,
+  "qualifying_by_class": {
+   "small": 256,
+   "bulky": 553,
+   "thin_or_flat": 245,
+   "long": 114,
+   "medium": 229
+  },
+  "chosen_by_class": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  }
+ },
+ "planner": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "prompt": "generic-1",
+  "findings": null
+ },
+ "plan": {
+  "factors": [
+   {
+    "name": "tracker_jitter",
+    "family": "sees_badly",
+    "real_world_cause": "In dim light, the tracker localizes the narrow marker inconsistently.",
+    "how_it_shows": "Even with the marker stationary, its reported position wanders afresh at 15 Hz. An arm that follows each reading can keep moving its fingers sideways just as it should close.",
+    "sets": "obs_noise_m",
+    "levels": [
+     {
+      "label": "steady",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "millimetric jitter",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "jitter near half a marker width",
+      "low": 0.005,
+      "high": 0.009
+     },
+     {
+      "label": "jitter exceeding a marker width",
+      "low": 0.016,
+      "high": 0.032
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "wrong_marker_center",
+    "family": "sees_badly",
+    "real_world_cause": "Glare hides one edge of the marker, or the tracker locks onto a displaced highlight.",
+    "how_it_shows": "The marker coordinates have a steady table-plane offset for the episode; the mug and hand coordinates do not. Averaging more frames will not correct the apparent grasp point.",
+    "sets": "obs_bias_m",
+    "levels": [
+     {
+      "label": "centered",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slightly off center",
+      "low": 0.002,
+      "high": 0.005
+     },
+     {
+      "label": "near or beyond the marker edge",
+      "low": 0.007,
+      "high": 0.014
+     },
+     {
+      "label": "locked beside the marker",
+      "low": 0.021,
+      "high": 0.045
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "intermittent_marker_visibility",
+    "family": "sees_badly",
+    "real_world_cause": "A passing hand or the gripper fingers intermittently hide the marker from the tracker.",
+    "how_it_shows": "On affected frames the policy gets the previous object position, not a missing-value flag. This can be harmless at rest but conceal a knock or slip when the policy needs to correct it.",
+    "sets": "obs_dropout",
+    "levels": [
+     {
+      "label": "fresh readings",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "occasional repeats",
+      "low": 0.1,
+      "high": 0.25
+     },
+     {
+      "label": "frequent repeats",
+      "low": 0.45,
+      "high": 0.65
+     },
+     {
+      "label": "rare fresh readings",
+      "low": 0.82,
+      "high": 0.94
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "late_marker_track",
+    "family": "sees_badly",
+    "real_world_cause": "The tracking pipeline buffers frames before publishing a position.",
+    "how_it_shows": "Unlike an occasional repeated reading, the entire marker track trails the motion by a fixed number of frames. The policy can aim for where the marker was before a push even while receiving regular updates.",
+    "sets": "obs_delay_frames",
+    "levels": [
+     {
+      "label": "current frame",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "one or two frames behind",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "several frames behind",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "about half to one second behind",
+      "low": 8,
+      "high": 15
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "table_traction",
+    "family": "world_differs",
+    "real_world_cause": "A grippy mat resists sliding, whereas a polished or oily tabletop lets the marker skate away at first finger contact.",
+    "how_it_shows": "There is no traction input. The test orders surfaces by susceptibility to sliding: watch whether the observed marker position stays at the grasp point or moves before the fingers finish closing. On the grippy surface the marker may tip instead of sliding.",
+    "sets": "friction_table_scale",
+    "levels": [
+     {
+      "label": "slide-resistant mat",
+      "low": 1.4,
+      "high": 2.0
+     },
+     {
+      "label": "ordinary table",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "smooth tabletop",
+      "low": 0.22,
+      "high": 0.45
+     },
+     {
+      "label": "very slick tabletop",
+      "low": 0.025,
+      "high": 0.09
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "pad_traction",
+    "family": "world_differs",
+    "real_world_cause": "Worn or contaminated rubber pads no longer hold a smooth marker barrel reliably.",
+    "how_it_shows": "The hand can reach the right point and receive a close command, yet the object's height fails to follow the hand on lift, or starts following and then falls during transport.",
+    "sets": "friction_finger_scale",
+    "levels": [
+     {
+      "label": "clean rubber",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "worn rubber",
+      "low": 0.45,
+      "high": 0.65
+     },
+     {
+      "label": "dusty pads",
+      "low": 0.12,
+      "high": 0.24
+     },
+     {
+      "label": "severely contaminated pads",
+      "low": 0.02,
+      "high": 0.065
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "hidden_payload",
+    "family": "world_differs",
+    "real_world_cause": "A hollow body, a dense refill, or a weighted barrel changes the load without changing the external dimensions.",
+    "how_it_shows": "The size numbers give no warning of the mass change. For the same grasp and lift command, compare whether the object rises with the hand and stays with it through acceleration toward the mug.",
+    "sets": "object_mass_scale",
+    "levels": [
+     {
+      "label": "light load to lift",
+      "low": 0.35,
+      "high": 0.65
+     },
+     {
+      "label": "usual load",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "dense refill",
+      "low": 1.7,
+      "high": 2.8
+     },
+     {
+      "label": "weighted body",
+      "low": 4.0,
+      "high": 7.0
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "weak_closure",
+    "family": "robot_off",
+    "real_world_cause": "A current limit or a failing gripper actuator reduces the squeeze available from a close command.",
+    "how_it_shows": "The policy still issues the same close command at the same coordinates. Closing force is reduced, not reported as an input; the diagnostic is a well-aimed grasp followed by failure to lift or retain the marker.",
+    "sets": "grip_force_scale",
+    "levels": [
+     {
+      "label": "rated force",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "derated",
+      "low": 0.55,
+      "high": 0.75
+     },
+     {
+      "label": "weak",
+      "low": 0.22,
+      "high": 0.38
+     },
+     {
+      "label": "barely squeezing",
+      "low": 0.05,
+      "high": 0.12
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "fingertip_command_jitter",
+    "family": "robot_off",
+    "real_world_cause": "An unsteady position controller introduces small, rapidly varying execution errors.",
+    "how_it_shows": "It is the commanded fingertip point that gets perturbed each frame, not the observed marker. The hand can knock the marker during acquisition or sway into the mug wall on entry.",
+    "sets": "action_noise_m",
+    "levels": [
+     {
+      "label": "steady commands",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "fine jitter",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "grasp-scale jitter",
+      "low": 0.005,
+      "high": 0.009
+     },
+     {
+      "label": "rim-threatening jitter",
+      "low": 0.015,
+      "high": 0.027
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "command_backlog",
+    "family": "robot_off",
+    "real_world_cause": "Commands queue up on the path to the arm controller.",
+    "how_it_shows": "The observed hand motion responds to earlier outputs. A correction intended to stop at the marker or above the opening can take effect after the hand has passed that point.",
+    "sets": "action_delay_frames",
+    "levels": [
+     {
+      "label": "prompt execution",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "one or two queued frames",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "noticeable backlog",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "long backlog",
+      "low": 8,
+      "high": 13
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "shifted_camera_registration",
+    "family": "robot_off",
+    "real_world_cause": "The camera mount is bumped after hand-eye calibration.",
+    "how_it_shows": "Both the marker and mug coordinates shift together relative to the hand; their apparent separation stays correct. Commands are not shifted, so even a plausible-looking transfer vector can have the wrong physical pickup and release points.",
+    "sets": "calibration_offset_m",
+    "levels": [
+     {
+      "label": "registered",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small registration error",
+      "low": 0.002,
+      "high": 0.005
+     },
+     {
+      "label": "off by about a barrel width",
+      "low": 0.01,
+      "high": 0.018
+     },
+     {
+      "label": "off by about a mug radius",
+      "low": 0.03,
+      "high": 0.048
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "knocked_before_closure",
+    "family": "changes_mid_task",
+    "real_world_cause": "Someone brushes the marker while the hand is approaching it.",
+    "how_it_shows": "The true object position moves at a pre-pickup frame, with direction and timing left random. With fresh observations the next frame can reveal the displacement: test whether the hand retargets before closing, not just whether the original grasp point would miss.",
+    "sets": "nudge_slide_m",
+    "levels": [
+     {
+      "label": "undisturbed",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small shift under the fingers",
+      "low": 0.006,
+      "high": 0.014
+     },
+     {
+      "label": "several barrel widths",
+      "low": 0.028,
+      "high": 0.055
+     },
+     {
+      "label": "requires a new approach",
+      "low": 0.08,
+      "high": 0.14
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "shorter_marker_body",
+    "family": "scene_unexpected",
+    "real_world_cause": "A shorter model has the same barrel width but less body available above the tabletop and mug rim.",
+    "how_it_shows": "For the upright marker, the reported height and resting center height decrease without widening the space around the barrel at insertion. A policy using its familiar pinch height can close too high.",
+    "sets": "object_length_scale",
+    "levels": [
+     {
+      "label": "usual length",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "somewhat shorter",
+      "low": 0.93,
+      "high": 0.97
+     },
+     {
+      "label": "short end of marker range",
+      "low": 0.85,
+      "high": 0.9
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "mug_opening",
+    "family": "scene_unexpected",
+    "real_world_cause": "Mugs of similar height can have different usable mouth diameters.",
+    "how_it_shows": "A smaller reported inner radius leaves less room for lateral error at release. The original 13 cm marker fits this round opening upright, not flat; yaw alone does not tighten its centered round-wall fit.",
+    "sets": "target_size_scale",
+    "levels": [
+     {
+      "label": "generous mouth",
+      "low": 1.07,
+      "high": 1.125
+     },
+     {
+      "label": "usual mouth",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "narrower mouth",
+      "low": 0.93,
+      "high": 0.97
+     },
+     {
+      "label": "small end of mug range",
+      "low": 0.875,
+      "high": 0.91
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "rim_height",
+    "family": "scene_unexpected",
+    "real_world_cause": "A tall-sided mug puts the lip higher in the path of the carried marker.",
+    "how_it_shows": "The target height increases while its opening can stay unchanged. Centering the hand in x and y is not enough: if lateral travel begins with the marker bottom too low, it can strike the outside wall instead of passing over the lip.",
+    "sets": "target_height_scale",
+    "levels": [
+     {
+      "label": "low rim",
+      "low": 0.85,
+      "high": 0.92
+     },
+     {
+      "label": "usual rim",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "raised rim",
+      "low": 1.06,
+      "high": 1.12
+     },
+     {
+      "label": "tall rim",
+      "low": 1.16,
+      "high": 1.21
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "reach_at_release",
+    "family": "scene_unexpected",
+    "real_world_cause": "The mug stands near the far part of the workspace rather than comfortably in front of the robot.",
+    "how_it_shows": "The target coordinates require greater reach from the base specifically at the precise lowering and opening step, even if the pickup was easy.",
+    "measure": "target_base_distance",
+    "levels": [
+     {
+      "label": "comfortable reach",
+      "low": 0.3,
+      "high": 0.6
+     },
+     {
+      "label": "extended reach",
+      "low": 0.6,
+      "high": 0.67
+     },
+     {
+      "label": "far reach",
+      "low": 0.67,
+      "high": 0.75
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "desk_cup_substitutes",
+    "family": "object_differs",
+    "real_world_cause": "A desk mug holds other writing, drawing, and craft supplies in place of the marker.",
+    "how_it_shows": "There is no color or name cue. The box extents and resulting resting pose change: pen-like shafts preserve a familiar pinch, compact supplies change pick height, fine shafts narrow the contact target, and asymmetric tools change both the pinch geometry and the footprint to clear the rim.",
+    "sets": "object_variant",
+    "levels": [
+     {
+      "label": "the original",
+      "objects": [
+       "marker"
+      ]
+     },
+     {
+      "label": "similar shafts",
+      "objects": [
+       "pen",
+       "pen barrel"
+      ]
+     },
+     {
+      "label": "shorter broader supplies",
+      "objects": [
+       "glue-stick",
+       "eraser"
+      ]
+     },
+     {
+      "label": "fine drawing shafts",
+      "objects": [
+       "crayon",
+       "pencil"
+      ]
+     },
+     {
+      "label": "long tools with asymmetric cross sections",
+      "objects": [
+       "ruler",
+       "paintbrush"
+      ]
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "lift_room_beside_mug",
+    "family": "task_specific",
+    "real_world_cause": "The marker starts right beside the mug. A diagonal lift toward the opening can hit the wall before the marker has risen enough to clear it.",
+    "how_it_shows": "Compare the initial free horizontal gap with the wall height, using true sizes and positions. A small ratio calls for lifting first rather than immediately blending the lift with travel toward the mug; the two objects still start separated.",
+    "measure": "start_gap / target_height",
+    "levels": [
+     {
+      "label": "at least a wall height of run-up",
+      "low": 1.0,
+      "high": 10.0
+     },
+     {
+      "label": "half to one wall height",
+      "low": 0.5,
+      "high": 1.0
+     },
+     {
+      "label": "pickup tight beside wall",
+      "low": 0.22,
+      "high": 0.5
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "mug_in_pickup_approach",
+    "family": "task_specific",
+    "real_world_cause": "The mug can stand between the robot and the marker, obstructing a low straight-in approach even when the marker itself is well away from the mug.",
+    "how_it_shows": "Both positions are read correctly. The measure is the planar distance from the mug center to the base-to-marker segment, minus the mug's outer radius. Near zero, the fingers may graze the wall; below zero, a straight approach along that segment needs height clearance or a detour.",
+    "measure": "hypot(ox*ty - oy*tx, max(0, (tx-ox)*ox + (ty-oy)*oy)) / object_base_distance - target_half - wall",
+    "levels": [
+     {
+      "label": "approach line clear of mug",
+      "low": 0.02,
+      "high": 0.73
+     },
+     {
+      "label": "approach line skims outside wall",
+      "low": 0.0,
+      "high": 0.02
+     },
+     {
+      "label": "mug crosses approach line",
+      "low": -0.055,
+      "high": 0.0
+     }
+    ],
+    "default_level": 0
+   }
+  ],
+  "not_applicable": []
+ },
+ "accepted": true,
+ "errors": [],
+ "warnings": [],
+ "attempts": [
+  {
+   "seconds": 316.19,
+   "dollars": 0.47543,
+   "usage": {
+    "prompt_tokens": 6464,
+    "completion_tokens": 10593,
+    "reasoning_tokens": 6358
+   },
+   "cached": false,
+   "errors": [
+    "factor 'mug_in_pickup_approach': measure 'hypot(tx - ox * min(1, max(0, (ox*tx + oy*ty) / object_base_distance**2)), ty - oy * min(1, max(0, (ox*tx + oy*ty) / object_base_distance**2))) - target_half - wall' rejected: more than 80 syntax nodes"
+   ],
+   "warnings": [],
+   "raw": "{\n  \"factors\": [\n    {\n      \"name\": \"tracker_jitter\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"In dim light, the tracker localizes the narrow marker inconsistently.\",\n      \"how_it_shows\": \"Even with the marker stationary, its reported position wanders afresh at 15 Hz. An arm that follows each reading can keep moving its fingers sideways just as it should close.\",\n      \"sets\": \"obs_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady\", \"low\": 0, \"high\": 0},\n        {\"label\": \"millimetric jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"jitter near half a marker width\", \"low\": 0.005, \"high\": 0.009},\n        {\"label\": \"jitter exceeding a marker width\", \"low\": 0.016, \"high\": 0.032}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"wrong_marker_center\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Glare hides one edge of the marker, or the tracker locks onto a displaced highlight.\",\n      \"how_it_shows\": \"The marker coordinates have a steady table-plane offset for the episode; the mug and hand coordinates do not. Averaging more frames will not correct the apparent grasp point.\",\n      \"sets\": \"obs_bias_m\",\n      \"levels\": [\n        {\"label\": \"centered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly off center\", \"low\": 0.002, \"high\": 0.005},\n        {\"label\": \"near or beyond the marker edge\", \"low\": 0.007, \"high\": 0.014},\n        {\"label\": \"locked beside the marker\", \"low\": 0.021, \"high\": 0.045}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"intermittent_marker_visibility\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"A passing hand or the gripper fingers intermittently hide the marker from the tracker.\",\n      \"how_it_shows\": \"On affected frames the policy gets the previous object position, not a missing-value flag. This can be harmless at rest but conceal a knock or slip when the policy needs to correct it.\",\n      \"sets\": \"obs_dropout\",\n      \"levels\": [\n        {\"label\": \"fresh readings\", \"low\": 0, \"high\": 0},\n        {\"label\": \"occasional repeats\", \"low\": 0.10, \"high\": 0.25},\n        {\"label\": \"frequent repeats\", \"low\": 0.45, \"high\": 0.65},\n        {\"label\": \"rare fresh readings\", \"low\": 0.82, \"high\": 0.94}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"late_marker_track\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The tracking pipeline buffers frames before publishing a position.\",\n      \"how_it_shows\": \"Unlike an occasional repeated reading, the entire marker track trails the motion by a fixed number of frames. The policy can aim for where the marker was before a push even while receiving regular updates.\",\n      \"sets\": \"obs_delay_frames\",\n      \"levels\": [\n        {\"label\": \"current frame\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one or two frames behind\", \"low\": 1, \"high\": 2},\n        {\"label\": \"several frames behind\", \"low\": 3, \"high\": 5},\n        {\"label\": \"about half to one second behind\", \"low\": 8, \"high\": 15}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"table_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A grippy mat resists sliding, whereas a polished or oily tabletop lets the marker skate away at first finger contact.\",\n      \"how_it_shows\": \"There is no traction input. The test orders surfaces by susceptibility to sliding: watch whether the observed marker position stays at the grasp point or moves before the fingers finish closing. On the grippy surface the marker may tip instead of sliding.\",\n      \"sets\": \"friction_table_scale\",\n      \"levels\": [\n        {\"label\": \"slide-resistant mat\", \"low\": 1.4, \"high\": 2.0},\n        {\"label\": \"ordinary table\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"smooth tabletop\", \"low\": 0.22, \"high\": 0.45},\n        {\"label\": \"very slick tabletop\", \"low\": 0.025, \"high\": 0.09}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"pad_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Worn or contaminated rubber pads no longer hold a smooth marker barrel reliably.\",\n      \"how_it_shows\": \"The hand can reach the right point and receive a close command, yet the object's height fails to follow the hand on lift, or starts following and then falls during transport.\",\n      \"sets\": \"friction_finger_scale\",\n      \"levels\": [\n        {\"label\": \"clean rubber\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"worn rubber\", \"low\": 0.45, \"high\": 0.65},\n        {\"label\": \"dusty pads\", \"low\": 0.12, \"high\": 0.24},\n        {\"label\": \"severely contaminated pads\", \"low\": 0.02, \"high\": 0.065}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"hidden_payload\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A hollow body, a dense refill, or a weighted barrel changes the load without changing the external dimensions.\",\n      \"how_it_shows\": \"The size numbers give no warning of the mass change. For the same grasp and lift command, compare whether the object rises with the hand and stays with it through acceleration toward the mug.\",\n      \"sets\": \"object_mass_scale\",\n      \"levels\": [\n        {\"label\": \"light load to lift\", \"low\": 0.35, \"high\": 0.65},\n        {\"label\": \"usual load\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"dense refill\", \"low\": 1.7, \"high\": 2.8},\n        {\"label\": \"weighted body\", \"low\": 4.0, \"high\": 7.0}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"weak_closure\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A current limit or a failing gripper actuator reduces the squeeze available from a close command.\",\n      \"how_it_shows\": \"The policy still issues the same close command at the same coordinates. Closing force is reduced, not reported as an input; the diagnostic is a well-aimed grasp followed by failure to lift or retain the marker.\",\n      \"sets\": \"grip_force_scale\",\n      \"levels\": [\n        {\"label\": \"rated force\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"derated\", \"low\": 0.55, \"high\": 0.75},\n        {\"label\": \"weak\", \"low\": 0.22, \"high\": 0.38},\n        {\"label\": \"barely squeezing\", \"low\": 0.05, \"high\": 0.12}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"fingertip_command_jitter\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"An unsteady position controller introduces small, rapidly varying execution errors.\",\n      \"how_it_shows\": \"It is the commanded fingertip point that gets perturbed each frame, not the observed marker. The hand can knock the marker during acquisition or sway into the mug wall on entry.\",\n      \"sets\": \"action_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady commands\", \"low\": 0, \"high\": 0},\n        {\"label\": \"fine jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"grasp-scale jitter\", \"low\": 0.005, \"high\": 0.009},\n        {\"label\": \"rim-threatening jitter\", \"low\": 0.015, \"high\": 0.027}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"command_backlog\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"Commands queue up on the path to the arm controller.\",\n      \"how_it_shows\": \"The observed hand motion responds to earlier outputs. A correction intended to stop at the marker or above the opening can take effect after the hand has passed that point.\",\n      \"sets\": \"action_delay_frames\",\n      \"levels\": [\n        {\"label\": \"prompt execution\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one or two queued frames\", \"low\": 1, \"high\": 2},\n        {\"label\": \"noticeable backlog\", \"low\": 3, \"high\": 5},\n        {\"label\": \"long backlog\", \"low\": 8, \"high\": 13}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shifted_camera_registration\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The camera mount is bumped after hand-eye calibration.\",\n      \"how_it_shows\": \"Both the marker and mug coordinates shift together relative to the hand; their apparent separation stays correct. Commands are not shifted, so even a plausible-looking transfer vector can have the wrong physical pickup and release points.\",\n      \"sets\": \"calibration_offset_m\",\n      \"levels\": [\n        {\"label\": \"registered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small registration error\", \"low\": 0.002, \"high\": 0.005},\n        {\"label\": \"off by about a barrel width\", \"low\": 0.010, \"high\": 0.018},\n        {\"label\": \"off by about a mug radius\", \"low\": 0.030, \"high\": 0.048}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"knocked_before_closure\",\n      \"family\": \"changes_mid_task\",\n      \"real_world_cause\": \"Someone brushes the marker while the hand is approaching it.\",\n      \"how_it_shows\": \"The true object position moves at a pre-pickup frame, with direction and timing left random. With fresh observations the next frame can reveal the displacement: test whether the hand retargets before closing, not just whether the original grasp point would miss.\",\n      \"sets\": \"nudge_slide_m\",\n      \"levels\": [\n        {\"label\": \"undisturbed\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small shift under the fingers\", \"low\": 0.006, \"high\": 0.014},\n        {\"label\": \"several barrel widths\", \"low\": 0.028, \"high\": 0.055},\n        {\"label\": \"requires a new approach\", \"low\": 0.080, \"high\": 0.140}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shorter_marker_body\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A shorter model has the same barrel width but less body available above the tabletop and mug rim.\",\n      \"how_it_shows\": \"For the upright marker, the reported height and resting center height decrease without widening the space around the barrel at insertion. A policy using its familiar pinch height can close too high.\",\n      \"sets\": \"object_length_scale\",\n      \"levels\": [\n        {\"label\": \"usual length\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"somewhat shorter\", \"low\": 0.93, \"high\": 0.97},\n        {\"label\": \"short end of marker range\", \"low\": 0.85, \"high\": 0.90}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"mug_opening\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Mugs of similar height can have different usable mouth diameters.\",\n      \"how_it_shows\": \"A smaller reported inner radius leaves less room for lateral error at release. The original 13 cm marker fits this round opening upright, not flat; yaw alone does not tighten its centered round-wall fit.\",\n      \"sets\": \"target_size_scale\",\n      \"levels\": [\n        {\"label\": \"generous mouth\", \"low\": 1.07, \"high\": 1.125},\n        {\"label\": \"usual mouth\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"narrower mouth\", \"low\": 0.93, \"high\": 0.97},\n        {\"label\": \"small end of mug range\", \"low\": 0.875, \"high\": 0.91}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"rim_height\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A tall-sided mug puts the lip higher in the path of the carried marker.\",\n      \"how_it_shows\": \"The target height increases while its opening can stay unchanged. Centering the hand in x and y is not enough: if lateral travel begins with the marker bottom too low, it can strike the outside wall instead of passing over the lip.\",\n      \"sets\": \"target_height_scale\",\n      \"levels\": [\n        {\"label\": \"low rim\", \"low\": 0.85, \"high\": 0.92},\n        {\"label\": \"usual rim\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"raised rim\", \"low\": 1.06, \"high\": 1.12},\n        {\"label\": \"tall rim\", \"low\": 1.16, \"high\": 1.21}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"reach_at_release\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The mug stands near the far part of the workspace rather than comfortably in front of the robot.\",\n      \"how_it_shows\": \"The target coordinates require greater reach from the base specifically at the precise lowering and opening step, even if the pickup was easy.\",\n      \"measure\": \"target_base_distance\",\n      \"levels\": [\n        {\"label\": \"comfortable reach\", \"low\": 0.30, \"high\": 0.60},\n        {\"label\": \"extended reach\", \"low\": 0.60, \"high\": 0.67},\n        {\"label\": \"far reach\", \"low\": 0.67, \"high\": 0.75}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"desk_cup_substitutes\",\n      \"family\": \"object_differs\",\n      \"real_world_cause\": \"A desk mug holds other writing, drawing, and craft supplies in place of the marker.\",\n      \"how_it_shows\": \"There is no color or name cue. The box extents and resulting resting pose change: pen-like shafts preserve a familiar pinch, compact supplies change pick height, fine shafts narrow the contact target, and asymmetric tools change both the pinch geometry and the footprint to clear the rim.\",\n      \"sets\": \"object_variant\",\n      \"levels\": [\n        {\"label\": \"the original\", \"objects\": [\"marker\"]},\n        {\"label\": \"similar shafts\", \"objects\": [\"pen\", \"pen barrel\"]},\n        {\"label\": \"shorter broader supplies\", \"objects\": [\"glue-stick\", \"eraser\"]},\n        {\"label\": \"fine drawing shafts\", \"objects\": [\"crayon\", \"pencil\"]},\n        {\"label\": \"long tools with asymmetric cross sections\", \"objects\": [\"ruler\", \"paintbrush\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"lift_room_beside_mug\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The marker starts right beside the mug. A diagonal lift toward the opening can hit the wall before the marker has risen enough to clear it.\",\n      \"how_it_shows\": \"Compare the initial free horizontal gap with the wall height, using true sizes and positions. A small ratio calls for lifting first rather than immediately blending the lift with travel toward the mug; the two objects still start separated.\",\n      \"measure\": \"start_gap / target_height\",\n      \"levels\": [\n        {\"label\": \"at least a wall height of run-up\", \"low\": 1.0, \"high\": 10.0},\n        {\"label\": \"half to one wall height\", \"low\": 0.5, \"high\": 1.0},\n        {\"label\": \"pickup tight beside wall\", \"low\": 0.22, \"high\": 0.5}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"mug_in_pickup_approach\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The mug can stand between the robot and the marker, obstructing a low straight-in approach even when the marker itself is well away from the mug.\",\n      \"how_it_shows\": \"Both positions are read correctly. The measure is the planar distance from the mug center to the base-to-marker segment, minus the mug's outer radius. Near zero, the fingers may graze the wall; below zero, a straight approach along that segment needs height clearance or a detour.\",\n      \"measure\": \"hypot(tx - ox * min(1, max(0, (ox*tx + oy*ty) / object_base_distance**2)), ty - oy * min(1, max(0, (ox*tx + oy*ty) / object_base_distance**2))) - target_half - wall\",\n      \"levels\": [\n        {\"label\": \"approach line clear of mug\", \"low\": 0.02, \"high\": 0.73},\n        {\"label\": \"approach line skims outside wall\", \"low\": 0.0, \"high\": 0.02},\n        {\"label\": \"mug crosses approach line\", \"low\": -0.055, \"high\": 0.0}\n      ],\n      \"default_level\": 0\n    }\n  ],\n  \"not_applicable\": []\n}"
+  },
+  {
+   "seconds": 54.11,
+   "dollars": 0.26682,
+   "usage": {
+    "prompt_tokens": 10728,
+    "completion_tokens": 4525,
+    "reasoning_tokens": 394
+   },
+   "cached": false,
+   "errors": [],
+   "warnings": [],
+   "raw": "{\n  \"factors\": [\n    {\n      \"name\": \"tracker_jitter\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"In dim light, the tracker localizes the narrow marker inconsistently.\",\n      \"how_it_shows\": \"Even with the marker stationary, its reported position wanders afresh at 15 Hz. An arm that follows each reading can keep moving its fingers sideways just as it should close.\",\n      \"sets\": \"obs_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady\", \"low\": 0, \"high\": 0},\n        {\"label\": \"millimetric jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"jitter near half a marker width\", \"low\": 0.005, \"high\": 0.009},\n        {\"label\": \"jitter exceeding a marker width\", \"low\": 0.016, \"high\": 0.032}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"wrong_marker_center\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Glare hides one edge of the marker, or the tracker locks onto a displaced highlight.\",\n      \"how_it_shows\": \"The marker coordinates have a steady table-plane offset for the episode; the mug and hand coordinates do not. Averaging more frames will not correct the apparent grasp point.\",\n      \"sets\": \"obs_bias_m\",\n      \"levels\": [\n        {\"label\": \"centered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly off center\", \"low\": 0.002, \"high\": 0.005},\n        {\"label\": \"near or beyond the marker edge\", \"low\": 0.007, \"high\": 0.014},\n        {\"label\": \"locked beside the marker\", \"low\": 0.021, \"high\": 0.045}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"intermittent_marker_visibility\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"A passing hand or the gripper fingers intermittently hide the marker from the tracker.\",\n      \"how_it_shows\": \"On affected frames the policy gets the previous object position, not a missing-value flag. This can be harmless at rest but conceal a knock or slip when the policy needs to correct it.\",\n      \"sets\": \"obs_dropout\",\n      \"levels\": [\n        {\"label\": \"fresh readings\", \"low\": 0, \"high\": 0},\n        {\"label\": \"occasional repeats\", \"low\": 0.10, \"high\": 0.25},\n        {\"label\": \"frequent repeats\", \"low\": 0.45, \"high\": 0.65},\n        {\"label\": \"rare fresh readings\", \"low\": 0.82, \"high\": 0.94}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"late_marker_track\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The tracking pipeline buffers frames before publishing a position.\",\n      \"how_it_shows\": \"Unlike an occasional repeated reading, the entire marker track trails the motion by a fixed number of frames. The policy can aim for where the marker was before a push even while receiving regular updates.\",\n      \"sets\": \"obs_delay_frames\",\n      \"levels\": [\n        {\"label\": \"current frame\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one or two frames behind\", \"low\": 1, \"high\": 2},\n        {\"label\": \"several frames behind\", \"low\": 3, \"high\": 5},\n        {\"label\": \"about half to one second behind\", \"low\": 8, \"high\": 15}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"table_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A grippy mat resists sliding, whereas a polished or oily tabletop lets the marker skate away at first finger contact.\",\n      \"how_it_shows\": \"There is no traction input. The test orders surfaces by susceptibility to sliding: watch whether the observed marker position stays at the grasp point or moves before the fingers finish closing. On the grippy surface the marker may tip instead of sliding.\",\n      \"sets\": \"friction_table_scale\",\n      \"levels\": [\n        {\"label\": \"slide-resistant mat\", \"low\": 1.4, \"high\": 2.0},\n        {\"label\": \"ordinary table\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"smooth tabletop\", \"low\": 0.22, \"high\": 0.45},\n        {\"label\": \"very slick tabletop\", \"low\": 0.025, \"high\": 0.09}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"pad_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Worn or contaminated rubber pads no longer hold a smooth marker barrel reliably.\",\n      \"how_it_shows\": \"The hand can reach the right point and receive a close command, yet the object's height fails to follow the hand on lift, or starts following and then falls during transport.\",\n      \"sets\": \"friction_finger_scale\",\n      \"levels\": [\n        {\"label\": \"clean rubber\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"worn rubber\", \"low\": 0.45, \"high\": 0.65},\n        {\"label\": \"dusty pads\", \"low\": 0.12, \"high\": 0.24},\n        {\"label\": \"severely contaminated pads\", \"low\": 0.02, \"high\": 0.065}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"hidden_payload\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A hollow body, a dense refill, or a weighted barrel changes the load without changing the external dimensions.\",\n      \"how_it_shows\": \"The size numbers give no warning of the mass change. For the same grasp and lift command, compare whether the object rises with the hand and stays with it through acceleration toward the mug.\",\n      \"sets\": \"object_mass_scale\",\n      \"levels\": [\n        {\"label\": \"light load to lift\", \"low\": 0.35, \"high\": 0.65},\n        {\"label\": \"usual load\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"dense refill\", \"low\": 1.7, \"high\": 2.8},\n        {\"label\": \"weighted body\", \"low\": 4.0, \"high\": 7.0}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"weak_closure\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A current limit or a failing gripper actuator reduces the squeeze available from a close command.\",\n      \"how_it_shows\": \"The policy still issues the same close command at the same coordinates. Closing force is reduced, not reported as an input; the diagnostic is a well-aimed grasp followed by failure to lift or retain the marker.\",\n      \"sets\": \"grip_force_scale\",\n      \"levels\": [\n        {\"label\": \"rated force\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"derated\", \"low\": 0.55, \"high\": 0.75},\n        {\"label\": \"weak\", \"low\": 0.22, \"high\": 0.38},\n        {\"label\": \"barely squeezing\", \"low\": 0.05, \"high\": 0.12}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"fingertip_command_jitter\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"An unsteady position controller introduces small, rapidly varying execution errors.\",\n      \"how_it_shows\": \"It is the commanded fingertip point that gets perturbed each frame, not the observed marker. The hand can knock the marker during acquisition or sway into the mug wall on entry.\",\n      \"sets\": \"action_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady commands\", \"low\": 0, \"high\": 0},\n        {\"label\": \"fine jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"grasp-scale jitter\", \"low\": 0.005, \"high\": 0.009},\n        {\"label\": \"rim-threatening jitter\", \"low\": 0.015, \"high\": 0.027}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"command_backlog\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"Commands queue up on the path to the arm controller.\",\n      \"how_it_shows\": \"The observed hand motion responds to earlier outputs. A correction intended to stop at the marker or above the opening can take effect after the hand has passed that point.\",\n      \"sets\": \"action_delay_frames\",\n      \"levels\": [\n        {\"label\": \"prompt execution\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one or two queued frames\", \"low\": 1, \"high\": 2},\n        {\"label\": \"noticeable backlog\", \"low\": 3, \"high\": 5},\n        {\"label\": \"long backlog\", \"low\": 8, \"high\": 13}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shifted_camera_registration\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The camera mount is bumped after hand-eye calibration.\",\n      \"how_it_shows\": \"Both the marker and mug coordinates shift together relative to the hand; their apparent separation stays correct. Commands are not shifted, so even a plausible-looking transfer vector can have the wrong physical pickup and release points.\",\n      \"sets\": \"calibration_offset_m\",\n      \"levels\": [\n        {\"label\": \"registered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small registration error\", \"low\": 0.002, \"high\": 0.005},\n        {\"label\": \"off by about a barrel width\", \"low\": 0.010, \"high\": 0.018},\n        {\"label\": \"off by about a mug radius\", \"low\": 0.030, \"high\": 0.048}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"knocked_before_closure\",\n      \"family\": \"changes_mid_task\",\n      \"real_world_cause\": \"Someone brushes the marker while the hand is approaching it.\",\n      \"how_it_shows\": \"The true object position moves at a pre-pickup frame, with direction and timing left random. With fresh observations the next frame can reveal the displacement: test whether the hand retargets before closing, not just whether the original grasp point would miss.\",\n      \"sets\": \"nudge_slide_m\",\n      \"levels\": [\n        {\"label\": \"undisturbed\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small shift under the fingers\", \"low\": 0.006, \"high\": 0.014},\n        {\"label\": \"several barrel widths\", \"low\": 0.028, \"high\": 0.055},\n        {\"label\": \"requires a new approach\", \"low\": 0.080, \"high\": 0.140}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shorter_marker_body\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A shorter model has the same barrel width but less body available above the tabletop and mug rim.\",\n      \"how_it_shows\": \"For the upright marker, the reported height and resting center height decrease without widening the space around the barrel at insertion. A policy using its familiar pinch height can close too high.\",\n      \"sets\": \"object_length_scale\",\n      \"levels\": [\n        {\"label\": \"usual length\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"somewhat shorter\", \"low\": 0.93, \"high\": 0.97},\n        {\"label\": \"short end of marker range\", \"low\": 0.85, \"high\": 0.90}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"mug_opening\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Mugs of similar height can have different usable mouth diameters.\",\n      \"how_it_shows\": \"A smaller reported inner radius leaves less room for lateral error at release. The original 13 cm marker fits this round opening upright, not flat; yaw alone does not tighten its centered round-wall fit.\",\n      \"sets\": \"target_size_scale\",\n      \"levels\": [\n        {\"label\": \"generous mouth\", \"low\": 1.07, \"high\": 1.125},\n        {\"label\": \"usual mouth\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"narrower mouth\", \"low\": 0.93, \"high\": 0.97},\n        {\"label\": \"small end of mug range\", \"low\": 0.875, \"high\": 0.91}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"rim_height\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A tall-sided mug puts the lip higher in the path of the carried marker.\",\n      \"how_it_shows\": \"The target height increases while its opening can stay unchanged. Centering the hand in x and y is not enough: if lateral travel begins with the marker bottom too low, it can strike the outside wall instead of passing over the lip.\",\n      \"sets\": \"target_height_scale\",\n      \"levels\": [\n        {\"label\": \"low rim\", \"low\": 0.85, \"high\": 0.92},\n        {\"label\": \"usual rim\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"raised rim\", \"low\": 1.06, \"high\": 1.12},\n        {\"label\": \"tall rim\", \"low\": 1.16, \"high\": 1.21}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"reach_at_release\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The mug stands near the far part of the workspace rather than comfortably in front of the robot.\",\n      \"how_it_shows\": \"The target coordinates require greater reach from the base specifically at the precise lowering and opening step, even if the pickup was easy.\",\n      \"measure\": \"target_base_distance\",\n      \"levels\": [\n        {\"label\": \"comfortable reach\", \"low\": 0.30, \"high\": 0.60},\n        {\"label\": \"extended reach\", \"low\": 0.60, \"high\": 0.67},\n        {\"label\": \"far reach\", \"low\": 0.67, \"high\": 0.75}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"desk_cup_substitutes\",\n      \"family\": \"object_differs\",\n      \"real_world_cause\": \"A desk mug holds other writing, drawing, and craft supplies in place of the marker.\",\n      \"how_it_shows\": \"There is no color or name cue. The box extents and resulting resting pose change: pen-like shafts preserve a familiar pinch, compact supplies change pick height, fine shafts narrow the contact target, and asymmetric tools change both the pinch geometry and the footprint to clear the rim.\",\n      \"sets\": \"object_variant\",\n      \"levels\": [\n        {\"label\": \"the original\", \"objects\": [\"marker\"]},\n        {\"label\": \"similar shafts\", \"objects\": [\"pen\", \"pen barrel\"]},\n        {\"label\": \"shorter broader supplies\", \"objects\": [\"glue-stick\", \"eraser\"]},\n        {\"label\": \"fine drawing shafts\", \"objects\": [\"crayon\", \"pencil\"]},\n        {\"label\": \"long tools with asymmetric cross sections\", \"objects\": [\"ruler\", \"paintbrush\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"lift_room_beside_mug\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The marker starts right beside the mug. A diagonal lift toward the opening can hit the wall before the marker has risen enough to clear it.\",\n      \"how_it_shows\": \"Compare the initial free horizontal gap with the wall height, using true sizes and positions. A small ratio calls for lifting first rather than immediately blending the lift with travel toward the mug; the two objects still start separated.\",\n      \"measure\": \"start_gap / target_height\",\n      \"levels\": [\n        {\"label\": \"at least a wall height of run-up\", \"low\": 1.0, \"high\": 10.0},\n        {\"label\": \"half to one wall height\", \"low\": 0.5, \"high\": 1.0},\n        {\"label\": \"pickup tight beside wall\", \"low\": 0.22, \"high\": 0.5}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"mug_in_pickup_approach\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The mug can stand between the robot and the marker, obstructing a low straight-in approach even when the marker itself is well away from the mug.\",\n      \"how_it_shows\": \"Both positions are read correctly. The measure is the planar distance from the mug center to the base-to-marker segment, minus the mug's outer radius. Near zero, the fingers may graze the wall; below zero, a straight approach along that segment needs height clearance or a detour.\",\n      \"measure\": \"hypot(ox*ty - oy*tx, max(0, (tx-ox)*ox + (ty-oy)*oy)) / object_base_distance - target_half - wall\",\n      \"levels\": [\n        {\"label\": \"approach line clear of mug\", \"low\": 0.02, \"high\": 0.73},\n        {\"label\": \"approach line skims outside wall\", \"low\": 0.0, \"high\": 0.02},\n        {\"label\": \"mug crosses approach line\", \"low\": -0.055, \"high\": 0.0}\n      ],\n      \"default_level\": 0\n    }\n  ],\n  \"not_applicable\": []\n}"
+  }
+ ],
+ "prompt_chars": 19445,
+ "seconds": 370.3,
+ "dollars": 0.7422500000000001
+}

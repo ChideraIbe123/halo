@@ -1,0 +1,71 @@
+=== marker_in_mug
+1045 undisturbed scenes the scripted controller solves; normal seeds solve 88.5% to 92.9%; noise floor 10.79.
+Named 3 of 11 recipes, flagged without naming 0; 1 of 45 pairs of normal seeds get a finding.
+
+left out of training                           scenes inside  planted  normal   cost       z  result
+object height (cm) >= 7                                  853    18.0%   97.9%   79.9   27.11  found and named: object height (cm) > 9.0
+carry distance (cm) <= 26.827                            529    69.2%   91.5%   22.3   21.48  found and named: carry distance (cm) <= 18.5
+target x (cm) >= 58.9                                     44    78.4%   98.0%   19.6    8.44  missed
+object y, to the robot's left (cm) >= 14                 281    73.5%   89.8%   16.3   12.80  found and named: object y, to the robot's left (cm) > 20.7
+target y (cm) >= 13.28                                   273    88.3%   91.8%    3.5    5.83  missed
+gripped width (cm) <= 3                                  987    89.8%   90.7%    0.9    8.74  missed
+target height (cm) <= 5.5                                  0                           10.37  missed (no scene of this pool lies in the region)
+object turned from straight (deg) >= 36.497                0                            7.08  missed (no scene of this pool lies in the region)
+object length (cm) >= 12                                   0                            5.10  missed (no scene of this pool lies in the region)
+target half-width (cm) >= 12                               0                            7.77  missed (no scene of this pool lies in the region)
+object x, away from the robot (cm) >= 59                  42   100.0%   98.3%   -1.7    4.66  missed
+false alarm: blind_control_s0, blind_control_s3: object height (cm) > 8.0 (z 10.62 against a floor of 8.45)
+
+=== spoon_on_plate
+1229 undisturbed scenes the scripted controller solves; normal seeds solve 76.9% to 91.0%; noise floor 11.98.
+Named 1 of 11 recipes, flagged without naming 0; 6 of 45 pairs of normal seeds get a finding.
+
+left out of training                           scenes inside  planted  normal   cost       z  result
+object turned from straight (deg) >= 36.497               60    33.3%   90.7%   57.4   21.20  found and named: object turned from straight (deg) > 29.5
+target x (cm) >= 58.9                                    142    67.6%   88.8%   21.2    9.71  missed
+gripped width (cm) <= 3                                  171    31.9%   44.0%   12.1    4.54  missed
+object height (cm) >= 7                                   29    84.5%   96.6%   12.1    4.09  missed
+object x, away from the robot (cm) >= 59                 153    87.3%   94.4%    7.1    8.82  missed
+carry distance (cm) <= 26.827                            181    76.2%   83.0%    6.8    7.52  missed
+object length (cm) >= 12                                1036    85.7%   92.3%    6.6   10.76  missed
+target height (cm) <= 5.5                               1229    84.0%   88.2%    4.2    8.16  missed
+object y, to the robot's left (cm) >= 14                 392    89.3%   90.5%    1.2    5.21  missed
+target half-width (cm) >= 12                            1169    87.8%   88.1%    0.3    6.26  missed
+target y (cm) >= 13.28                                   375    89.3%   85.7%   -3.6    5.43  missed
+false alarm: blind_control_s1, blind_control_s2: target x (cm) > 49.0 (z 9.44 against a floor of 8.91)
+false alarm: blind_control_s2, blind_control_s3: target x (cm) > 49.0 (z 10.31 against a floor of 8.14)
+false alarm: blind_control_s2, blind_control_s5: target x (cm) > 49.0 (z 10.41 against a floor of 8.31)
+false alarm: blind_control_s2, blind_control_s7: object y, to the robot's left (cm) <= -4.8 (z 9.63 against a floor of 8.75)
+false alarm: blind_control_s2, blind_control_s8: target x (cm) > 49.0 (z 9.55 against a floor of 8.51)
+false alarm: blind_control_s2, blind_control_s9: target x (cm) > 49.0 (z 9.74 against a floor of 8.5)
+
+=== neutral
+870 undisturbed scenes the scripted controller solves; normal seeds solve 61.6% to 69.4%; noise floor 6.32.
+Named 3 of 11 recipes, flagged without naming 0; 1 of 45 pairs of normal seeds get a finding.
+
+left out of training                           scenes inside  planted  normal   cost       z  result
+object turned from straight (deg) >= 36.497              249    28.3%   66.1%   37.8   16.77  found and named: object turned from straight (deg) > 53.0
+carry distance (cm) <= 26.827                            239    36.2%   65.1%   28.9   11.13  found and named: carry distance (cm) <= 25.6
+gripped width (cm) <= 3                                  520    41.8%   57.7%   15.9    6.93  found and named: gripped width (cm) <= 2.4
+target x (cm) >= 58.9                                    296    51.2%   64.2%   13.0    5.46  missed
+target height (cm) <= 5.5                                449    61.0%   69.4%    8.4    5.36  missed
+object height (cm) >= 7                                   78    75.6%   83.7%    8.1    4.22  missed
+object length (cm) >= 12                                 244    65.2%   72.0%    6.8    5.42  missed
+object x, away from the robot (cm) >= 59                 254    65.7%   71.9%    6.2    5.41  missed
+object y, to the robot's left (cm) >= 14                 235    62.1%   67.9%    5.8    4.08  missed
+target half-width (cm) >= 12                             329    65.8%   71.2%    5.4    4.40  missed
+target y (cm) >= 13.28                                   280    67.1%   67.4%    0.3    3.00  missed
+false alarm: blind_control_s5, blind_control_s8: object height (cm) <= 4.8 (z 6.1 against a floor of 5.66)
+
+IN AT LEAST ONE OF THE 3 POOLS: {'found and named': 5, 'flagged, not named': 0, 'missed': 6}
+  blind_hole1    found and named
+  blind_hole2    found and named
+  blind_hole3    missed
+  blind_hole4    found and named
+  blind_hole5    found and named
+  blind_hole6    missed
+  blind_hole7    found and named
+  blind_hole8    missed
+  blind_hole9    missed
+  blind_hole10   missed
+  blind_hole11   missed

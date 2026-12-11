@@ -20,7 +20,7 @@ import random
 import sys
 from pathlib import Path
 
-from scenesuite import build, check, compare, objects, plan, report, runs, scorecard, tasks
+from scenesuite import build, check, compare, objects, plan, planted, regions, report, runs, scorecard, tasks
 
 PLANNER_CAP_DOLLARS = 12.0
 
@@ -39,15 +39,18 @@ def make_plan(args):
     key = args.key or tasks.default_key(task)
     folder = runs.run_dir(key)
     findings = Path(args.findings).read_text(encoding="utf-8") if args.findings else None
-    saved = plan.ask_plan(
-        key,
-        args.task,
-        runs.RUNS / "_planner_cache",
-        runs.RUNS / "planner_ledger.json",
-        PLANNER_CAP_DOLLARS,
-        findings=findings,
-        model=args.model,
-    )
+    if args.no_planner:
+        saved = plan.baseline_plan(key, args.task)
+    else:
+        saved = plan.ask_plan(
+            key,
+            args.task,
+            runs.RUNS / "_planner_cache",
+            runs.RUNS / "planner_ledger.json",
+            PLANNER_CAP_DOLLARS,
+            findings=findings,
+            model=args.model,
+        )
     runs.write_json(folder / runs.PLAN, saved)
     print(
         f'{key}: "{task["text"]}" accepted {saved["accepted"]} after {len(saved["attempts"])} call(s), {saved["seconds"]:.0f} s, ${saved["dollars"]:.2f}'
@@ -125,6 +128,34 @@ def make_comparison(args):
     print(text)
 
 
+def make_planted(args):
+    result = {}
+    for key in args.keys:
+        _, made, suite_plan, records = report.rebuilt(key)
+        outcomes = runs.read_json(runs.run_dir(key) / f"outcomes_{args.tag}.json.gz")["rows"]
+        result[key] = planted.score(
+            planted.pool_of_run(*regions.undisturbed(made["task_key"], suite_plan, records, outcomes))
+        )
+    if args.neutral:
+        result["neutral"] = planted.score(
+            planted.neutral_pool(runs.read_json(runs.run_dir("neutral") / f"outcomes_{args.tag}.json.gz")["rows"])
+        )
+    anywhere = planted.in_any_pool(list(result.values()))
+    counts = {
+        verdict: sum(v == verdict for v in anywhere.values())
+        for verdict in ("found and named", "flagged, not named", "missed")
+    }
+    text = "".join(f"=== {name}\n" + "\n".join(planted.lines(scored)) + "\n\n" for name, scored in result.items())
+    text += f"IN AT LEAST ONE OF THE {len(result)} POOLS: {counts}\n" + "".join(
+        f"  {name:14} {verdict}\n" for name, verdict in anywhere.items()
+    )
+    runs.write_json(
+        runs.RUNS / f"planted_{args.name}.json", dict(pools=result, in_any_pool=anywhere, counts=counts), indent=None
+    )
+    (runs.RUNS / f"planted_{args.name}.txt").write_text(text, encoding="utf-8")
+    print(text)
+
+
 def main():
     ap = argparse.ArgumentParser(
         prog="python -m scenesuite", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -139,6 +170,11 @@ def main():
     p.add_argument("--key", default="", help="the run's name (default: object, relation, target and the id's digits)")
     p.add_argument("--findings", default="", help="a text file with what an earlier round found, for a follow-up plan")
     p.add_argument("--model", default=plan.PLANNER)
+    p.add_argument(
+        "--no-planner",
+        action="store_true",
+        help="no model call: the standard conditions and a random pool of objects only",
+    )
     p.set_defaults(run=make_plan)
     p = sub.add_parser("build", help="build the suite of a run from its plan")
     p.add_argument("key")
@@ -163,6 +199,16 @@ def main():
     p.add_argument("--second", required=True, help="comma-separated policy names")
     p.add_argument("--name", required=True, help="a name for the comparison's files")
     p.set_defaults(run=make_comparison)
+    p = sub.add_parser(
+        "planted", help="score the planted-weakness recipes on runs whose outcomes hold all their policies"
+    )
+    p.add_argument("keys", nargs="+")
+    p.add_argument("--tag", required=True)
+    p.add_argument("--name", required=True, help="a name for the score's files")
+    p.add_argument(
+        "--neutral", action="store_true", help="add the pool of the team's two neutral tests (runs/neutral)"
+    )
+    p.set_defaults(run=make_planted)
     p = sub.add_parser("scorecard", help="every example run side by side, from the reports already written")
     p.add_argument("--tag", default="main")
     p.set_defaults(run=lambda a: print(scorecard.make(a.tag)))

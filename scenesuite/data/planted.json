@@ -1,0 +1,142 @@
+{
+ "note": "Eleven training recipes of the blind tests (2026-12-10). Each leaves out of training every scene on one side of one scene quantity's 30th or 70th percentile; quantity and side were drawn by code. Two seeds each. The normal recipe, trained on every scene, has ten seeds: blind_control_s0 to s9.",
+ "hole_seeds": [
+  20261212,
+  20261213
+ ],
+ "normals": [
+  "blind_control_s0",
+  "blind_control_s1",
+  "blind_control_s2",
+  "blind_control_s3",
+  "blind_control_s4",
+  "blind_control_s5",
+  "blind_control_s6",
+  "blind_control_s7",
+  "blind_control_s8",
+  "blind_control_s9"
+ ],
+ "recipes": [
+  {
+   "name": "blind_hole1",
+   "quantity": "object y, to the robot's left (cm)",
+   "side": "high",
+   "threshold": 14.0,
+   "left_out_percent": 30.1,
+   "seeds": [
+    "blind_hole1",
+    "blind_hole1_s1"
+   ]
+  },
+  {
+   "name": "blind_hole2",
+   "quantity": "carry distance (cm)",
+   "side": "low",
+   "threshold": 26.827,
+   "left_out_percent": 30.0,
+   "seeds": [
+    "blind_hole2",
+    "blind_hole2_s1"
+   ]
+  },
+  {
+   "name": "blind_hole3",
+   "quantity": "target height (cm)",
+   "side": "low",
+   "threshold": 5.5,
+   "left_out_percent": 32.4,
+   "seeds": [
+    "blind_hole3",
+    "blind_hole3_s1"
+   ]
+  },
+  {
+   "name": "blind_hole4",
+   "quantity": "gripped width (cm)",
+   "side": "low",
+   "threshold": 3.0,
+   "left_out_percent": 31.8,
+   "seeds": [
+    "blind_hole4",
+    "blind_hole4_s1"
+   ]
+  },
+  {
+   "name": "blind_hole5",
+   "quantity": "object turned from straight (deg)",
+   "side": "high",
+   "threshold": 36.497,
+   "left_out_percent": 30.0,
+   "seeds": [
+    "blind_hole5",
+    "blind_hole5_s1"
+   ]
+  },
+  {
+   "name": "blind_hole6",
+   "quantity": "target x (cm)",
+   "side": "high",
+   "threshold": 58.9,
+   "left_out_percent": 30.1,
+   "seeds": [
+    "blind_hole6",
+    "blind_hole6_s1"
+   ]
+  },
+  {
+   "name": "blind_hole7",
+   "quantity": "object height (cm)",
+   "side": "high",
+   "threshold": 7.0,
+   "left_out_percent": 32.9,
+   "seeds": [
+    "blind_hole7",
+    "blind_hole7_s1"
+   ]
+  },
+  {
+   "name": "blind_hole8",
+   "quantity": "object length (cm)",
+   "side": "high",
+   "threshold": 12.0,
+   "left_out_percent": 33.8,
+   "seeds": [
+    "blind_hole8",
+    "blind_hole8_s1"
+   ]
+  },
+  {
+   "name": "blind_hole9",
+   "quantity": "object x, away from the robot (cm)",
+   "side": "high",
+   "threshold": 59.0,
+   "left_out_percent": 30.2,
+   "seeds": [
+    "blind_hole9",
+    "blind_hole9_s1"
+   ]
+  },
+  {
+   "name": "blind_hole10",
+   "quantity": "target y (cm)",
+   "side": "high",
+   "threshold": 13.28,
+   "left_out_percent": 30.0,
+   "seeds": [
+    "blind_hole10",
+    "blind_hole10_s1"
+   ]
+  },
+  {
+   "name": "blind_hole11",
+   "quantity": "target half-width (cm)",
+   "side": "high",
+   "threshold": 12.0,
+   "left_out_percent": 30.1,
+   "seeds": [
+    "blind_hole11",
+    "blind_hole11_s1"
+   ]
+  }
+ ]
+}

@@ -98,7 +98,7 @@ measured at 54.5% on fresh scenes. The report gives the fresh number.
 
 Policies were trained with part of the training scenes left out on one side of one scene quantity, and the suite had
 to say which. The rule was written and hashed before any policy of the second test existed
-(`research/orchestrator/floor_rule_v5.py`). Ten normal policies (seeds 0 to 9) give the noise floor.
+(`scenesuite/tests/frozen/floor_rule_v5.py`, checked against its recorded hash by a test). Ten normal policies (seeds 0 to 9) give the noise floor.
 
 - Every planting that cost 16 points or more somewhere was named, except far targets (21 points in the spoon task),
   which one normal seed shows by luck.
@@ -133,7 +133,7 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
 
 ## Log
 
-- **Dec 9 to 10.** Research code and both blind tests (`scenesuite/research/`, as it ran).
+- **Dec 9 to 10.** Research code and both blind tests. The code as it ran is in commit c84f908; the package now reproduces its results.
 - **Dec 11.** Packaged as `scenesuite/`. Tasks are an input, the planner's prompt is general, a policy is any callable
   on the environment's state, library versions and the math library's kernel are pinned on Modal.
 - **Dec 11.** Two new tasks end to end, a hand-written policy, the paired comparison, the second draw inside the

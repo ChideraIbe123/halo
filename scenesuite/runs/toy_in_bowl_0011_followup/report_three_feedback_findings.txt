@@ -1,0 +1,7 @@
+- tracker_scatter (sets obs_noise_m): success drops from level "just below 3 cm", down to 0.0% at "large scatter"; the policy succeeds when given three times the time limit.
+- wrong_toy_centre (sets obs_bias_m): success drops from level "2 cm and above", down to 16.7% at "near 4.5 cm"; a careful controller fails as well.
+- buffered_tracker (sets obs_delay_frames): success drops from level "7–8 frames old", down to 0.0% at "about a second old"; the policy's own weakness (a careful controller copes).
+- queued_commands (sets action_delay_frames): success drops from level "8 frames", down to 3.3% at "8 frames"; the policy's own weakness (a careful controller copes).
+- shifted_camera_registration (sets calibration_offset_m): success drops from level "just below 2 cm", down to 13.3% at "near 4.5 cm"; the policy's own weakness (a careful controller copes).
+- play_and_sort_pieces (sets object_variant): success drops from level "compact sorting pieces", down to 40.0% at "compact sorting pieces"; a careful controller fails as well.
+- no effect over the whole range tested: occluded_updates, table_contact, pad_traction, hidden_ballast, weak_closure, unsteady_fingertip_command, knock_during_approach, piece_size_near_contact_floor, axial_span_control, which_dimension_is_vertical, jaw_heading, bowl_release_room, bowl_depth, lift_runway_to_rim, loaded_trip_to_bowl.

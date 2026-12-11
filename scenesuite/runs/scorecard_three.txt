@@ -1,38 +1,58 @@
 EXAMPLES
 run                      policies   scenes cells short check plan calls plan $  run $ base % affected factors (standard, planner) regions  two draws: verdicts agree, regions confirmed
+block_on_tray_0100       better       7540    80     0     0          1   0.60   0.55   99.8                 8 ( 6,  2)              3  95.0% (kappa 0.851), 3 of 3
+block_on_tray_0100       feedback     7540    80     0     0          1   0.60   0.55  100.0                 7 ( 6,  1)              3  98.8% (kappa 0.945), 3 of 3
 cube_on_block_0115       better       6640    65     0     0          1   0.53   0.58   99.1                11 ( 8,  3)              7  96.9% (kappa 0.933), 6 of 7
 cube_on_block_0115       feedback     6640    65     0     0          1   0.53   0.58  100.0                 8 ( 7,  1)              3  96.9% (kappa 0.898), 3 of 3
 marker_in_mug            better       6940    70     0     0          2   0.78   0.59  100.0                 9 ( 7,  2)              3  97.1% (kappa 0.932), 3 of 3
 marker_in_mug            feedback     6940    70     0     0          2   0.78   0.59  100.0                 8 ( 7,  1)              3  98.6% (kappa 0.963), 3 of 3
+marker_in_mug_general    better       3440    69     0     0          2   0.74   0.30  100.0                 9 ( 7,  2)              3  one draw only
+marker_in_mug_general    feedback     3440    69     0     0          2   0.74   0.30  100.0                 8 ( 7,  1)              3  one draw only
 spoon_on_plate           better       7300    76     0     0          2   0.87   0.58  100.0                 8 ( 7,  1)              6  96.1% (kappa 0.884), 5 of 6
 spoon_on_plate           feedback     7300    76     0     0          2   0.87   0.58  100.0                 6 ( 5,  1)              4  100.0% (kappa 1.0), 3 of 4
+spoon_on_plate_general   better       3530    72     0     0          1   0.49   0.30  100.0                 8 ( 7,  1)              4  one draw only
+spoon_on_plate_general   feedback     3530    72     0     0          1   0.49   0.30  100.0                 6 ( 5,  1)              3  one draw only
+toothpaste_in_cup_2001   better       6880    69     0     0          2   0.80   0.67   91.0                13 ( 9,  4)              3  92.8% (kappa 0.831), 2 of 3
+toothpaste_in_cup_2001   feedback     6880    69     0     0          2   0.80   0.67  100.0                11 (10,  1)              3  98.6% (kappa 0.965), 3 of 3
 toy_in_bowl_0011         better       7360    77     0     0          1   0.51   0.62  100.0                 8 ( 6,  2)              3  97.4% (kappa 0.925), 3 of 3
 toy_in_bowl_0011         feedback     7360    77     0     0          1   0.51   0.62  100.0                 7 ( 6,  1)              3  97.4% (kappa 0.894), 3 of 3
+toy_in_bowl_0011_followu better       3060    73     0     0          1   0.57   0.24  100.0                 8 ( 0,  8)              3  one draw only
+toy_in_bowl_0011_followu feedback     3060    73     0     0          1   0.57   0.24  100.0                 6 ( 0,  6)              3  one draw only
 
-Over the 8 reports with two draws: the draws agree on affected or not in 562 of 576 cells (97.6%), and 29 of 32 weak regions found on the first draw are confirmed on the second's fresh scenes.
+Over the 12 reports with two draws: the draws agree on affected or not in 849 of 874 cells (97.1%), and 40 of 44 weak regions found on the first draw are confirmed on the second's fresh scenes.
 
 EVERY STANDARD CONDITION ACROSS THE EXAMPLES (first level with an effect; WEAK = the policy's own weakness, limit = a careful controller fails too)
-                    cube_on_bloc:better    cube_on_bloc:feedback  marker_in_mu:better    marker_in_mu:feedback  spoon_on_pla:better    spoon_on_pla:feedback  toy_in_bowl_:better    toy_in_bowl_:feedback  
-reading_jitter      WEAK 2 cm              slow 3 cm              WEAK 3 cm              WEAK 2 cm              WEAK 1 cm              slow 3 cm              WEAK 3 cm              slow 3 cm              
-reading_offset      WEAK 1.5 cm            WEAK 2 cm              limit 1.5 cm           limit 1.5 cm           mixed 3 cm             limit 3 cm             mixed 1.5 cm           mixed 1.5 cm           
-stale_readings      .                      slow 90% of frames     .                      .                      .                      .                      .                      .                      
-late_readings       .                      WEAK 10 frames         .                      WEAK 10 frames         .                      WEAK 10 frames         .                      WEAK 10 frames         
-table_friction      .                      .                      .                      .                      .                      .                      .                      .                      
-pad_friction        WEAK 0.03 times normal .                      WEAK 0.03 times normal mixed 0.03 times norma WEAK 0.2 times normal  .                      .                      .                      
-object_mass         .                      .                      .                      .                      .                      .                      .                      .                      
-grip_force          WEAK 0.075 times norma .                      .                      .                      .                      .                      .                      .                      
-command_jitter      limit 2 cm             .                      limit 2 cm             .                      limit 2 cm             .                      limit 2 cm             .                      
-command_delay       slow 5 frames          WEAK 8 frames          slow 5 frames          WEAK 8 frames          slow 5 frames          WEAK 8 frames          slow 5 frames          WEAK 8 frames          
-calibration_error   WEAK 2 cm              limit 3 cm             limit 1.5 cm           limit 1.5 cm           WEAK 3 cm              limit 4.5 cm           limit 2 cm             slow 1.5 cm            
-knock               WEAK 3 cm              limit 12 cm            limit 1 cm             limit 1 cm             mixed 12 cm            .                      WEAK 3 cm              limit 12 cm            
-other objects       WEAK compact pieces    WEAK small pinches     WEAK low block or flat limit tiny even when s WEAK very low utensils mixed low and narrower WEAK small sorting pie WEAK bulky or elongate 
+                    block_on_tra:better    block_on_tra:feedback  cube_on_bloc:better    cube_on_bloc:feedback  marker_in_mu:better    marker_in_mu:feedback  marker_in_mu:better    marker_in_mu:feedback  spoon_on_pla:better    spoon_on_pla:feedback  spoon_on_pla:better    spoon_on_pla:feedback  toothpaste_i:better    toothpaste_i:feedback  toy_in_bowl_:better    toy_in_bowl_:feedback  toy_in_bowl_:better    toy_in_bowl_:feedback  
+reading_jitter      WEAK 2 cm              slow 3 cm              WEAK 2 cm              slow 3 cm              WEAK 3 cm              WEAK 2 cm              WEAK 3 cm              slow 3 cm              WEAK 1 cm              slow 3 cm              WEAK 2 cm              slow 3 cm              WEAK 1 cm              WEAK 1 cm              WEAK 3 cm              slow 3 cm              WEAK just below 3 cm   slow just below 3 cm   
+reading_offset      WEAK 1.5 cm            limit 3 cm             WEAK 1.5 cm            WEAK 2 cm              limit 1.5 cm           limit 1.5 cm           limit 1.5 cm           limit 1.5 cm           mixed 3 cm             limit 3 cm             mixed 3 cm             limit 3 cm             WEAK 0.5 cm            limit 1.5 cm           mixed 1.5 cm           mixed 1.5 cm           limit 2 cm and above   limit 2 cm and above   
+stale_readings      .                      slow 90% of frames     .                      slow 90% of frames     .                      .                      .                      .                      .                      .                      .                      .                      .                      WEAK 90% of frames     .                      .                      .                      .                      
+late_readings       .                      WEAK 10 frames         .                      WEAK 10 frames         .                      WEAK 10 frames         .                      WEAK 10 frames         .                      WEAK 10 frames         .                      WEAK 10 frames         WEAK 10 frames         WEAK 10 frames         .                      WEAK 10 frames         .                      WEAK 7–8 frames old    
+table_friction      .                      .                      .                      .                      .                      .                      .                      .                      .                      .                      .                      .                      WEAK 2 times normal    .                      .                      .                      .                      .                      
+pad_friction        .                      .                      WEAK 0.03 times normal .                      WEAK 0.03 times normal mixed 0.03 times norma limit 0.03 times norma mixed 0.03 times norma WEAK 0.2 times normal  .                      WEAK 0.1 times normal  .                      .                      WEAK 0.03 times normal .                      .                      .                      .                      
+object_mass         .                      .                      .                      .                      .                      .                      .                      .                      .                      .                      .                      .                      WEAK 6 times normal    WEAK 6 times normal    .                      .                      .                      .                      
+grip_force          .                      .                      WEAK 0.075 times norma .                      .                      .                      .                      .                      .                      .                      .                      .                      .                      WEAK 0.075 times norma .                      .                      WEAK barely squeezing  .                      
+command_jitter      limit 2 cm             .                      limit 2 cm             .                      limit 2 cm             .                      mixed 2 cm             .                      limit 2 cm             .                      limit 2 cm             .                      limit 2 cm             limit 1 cm             limit 2 cm             .                      limit just below 2 cm  .                      
+command_delay       slow 5 frames          WEAK 8 frames          slow 5 frames          WEAK 8 frames          slow 5 frames          WEAK 8 frames          slow 5 frames          WEAK 8 frames          slow 5 frames          WEAK 8 frames          slow 5 frames          WEAK 8 frames          slow 5 frames          .                      slow 5 frames          WEAK 8 frames          slow below onset       WEAK 8 frames          
+calibration_error   WEAK 2 cm              limit 3 cm             WEAK 2 cm              limit 3 cm             limit 1.5 cm           limit 1.5 cm           limit 1.5 cm           limit 1.5 cm           WEAK 3 cm              limit 4.5 cm           WEAK 3 cm              limit 3 cm             limit 3 cm             limit 1.5 cm           limit 2 cm             slow 1.5 cm            mixed just below 2 cm  WEAK just below 2 cm   
+knock               mixed 6 cm             .                      WEAK 3 cm              limit 12 cm            limit 1 cm             limit 1 cm             limit 1 cm             limit 1 cm             mixed 12 cm            .                      limit 12 cm            .                      limit 1 cm             limit 1 cm             WEAK 3 cm              limit 12 cm            WEAK below 3 cm        .                      
+other objects       WEAK small pinch       WEAK small pinch       WEAK compact pieces    WEAK small pinches     WEAK low block or flat limit tiny even when s WEAK objects the plann mixed objects the plan WEAK very low utensils mixed low and narrower WEAK thin blade or nar mixed objects the plan WEAK short_compact_ite mixed objects the plan WEAK small sorting pie WEAK bulky or elongate WEAK low broad counter limit compact sorting  
 
 WHAT THE PLANNER'S OWN FACTORS FOUND (beyond the standard conditions and the object groups)
+  block_on_tray_0100       better     block_bulk (WEAK from "smallest stock")
+  block_on_tray_0100       feedback   nothing
   cube_on_block_0115       better     cube_edge_length (WEAK from "near the small end of cube stock"); cube_turn (WEAK from "near corner first")
   cube_on_block_0115       feedback   nothing
   marker_in_mug            better     pickup_beside_mug_wall (WEAK from "pickup alongside wall")
   marker_in_mug            feedback   nothing
+  marker_in_mug_general    better     lift_room_beside_mug (mixed from "pickup tight beside wall")
+  marker_in_mug_general    feedback   nothing
   spoon_on_plate           better     nothing
   spoon_on_plate           feedback   nothing
+  spoon_on_plate_general   better     nothing
+  spoon_on_plate_general   feedback   nothing
+  toothpaste_in_cup_2001   better     cup_mouth (WEAK from "near_fit_limit"); rim_height_relative_to_tube (WEAK from "low_lip_long_tube"); open_jaw_space_beside_rim (WEAK from "rim_beside_open_pad")
+  toothpaste_in_cup_2001   feedback   nothing
   toy_in_bowl_0011         better     lift_before_transfer (WEAK from "lift first")
   toy_in_bowl_0011         feedback   nothing
+  toy_in_bowl_0011_followu better     tracker_scatter (WEAK from "just below 3 cm"); wrong_toy_centre (limit from "2 cm and above"); weak_closure (WEAK from "barely squeezing"); unsteady_fingertip_command (limit from "just below 2 cm"); queued_commands (slow from "below onset"); shifted_camera_registration (mixed from "just below 2 cm"); knock_during_approach (WEAK from "below 3 cm")
+  toy_in_bowl_0011_followu feedback   tracker_scatter (slow from "just below 3 cm"); wrong_toy_centre (limit from "2 cm and above"); buffered_tracker (WEAK from "7–8 frames old"); queued_commands (WEAK from "8 frames"); shifted_camera_registration (WEAK from "just below 2 cm")

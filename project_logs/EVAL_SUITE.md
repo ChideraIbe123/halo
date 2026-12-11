@@ -64,49 +64,90 @@ again from the plan and the seed, and `report` refuses to run when the fingerpri
 
 | Property | How it was checked | Result |
 |---|---|---|
-| It runs on a task it was not built around | Two new tasks drawn by a seeded rule, planned with the general prompt, no code edited | Both plans accepted on the first call; 3,680 and 3,320 scenes built, no cell short, 0 problems in the independent check |
-| It runs on a policy of another kind | A hand-written closed-loop controller (`policies.Feedback`) beside the trained networks | Its report differs where its design says it should (below) |
-| Two draws of one plan give the same verdicts | Every example drawn twice with fresh scenes, 8 reports | The draws agree on affected or not in 562 of 576 cells (97.6%); the 14 that differ sit at the edge of the rule |
-| A weak region is real, not an artefact of the search | Regions found on the first draw, tested on the second's fresh scenes | 29 of 32 confirmed |
-| The package does what the research code did | Rebuild both first suites and recompute their tables | 3,470 and 3,650 cases identical; verdict tables and weak regions identical |
-| A built suite is what its plan says | Independent check on every scene (`check.py`) | 0 problems in 28,240 scenes; a tampered suite is caught |
+| It runs on tasks it was not built around | Four tasks drawn by a seeded rule, planned with the general prompt | All four run end to end. They exposed three bugs in code that had only seen the first two tasks; each is fixed with a test (log, Dec 11) |
+| It runs on a policy of another kind | A hand-written closed-loop controller (`policies.Feedback`) beside the trained networks | Its reports differ where its design says they should (below) |
+| Two draws of one plan give the same verdicts | Six tasks, two kinds of policy, each suite drawn twice with fresh scenes: 12 reports | The draws agree on affected or not in 849 of 874 cells (97.1%). In the 25 that differ, success is above 70%: they sit at the edge of the rule |
+| A weak region is real, not an artefact of the search | Regions found on the first draw, tested on the second's fresh scenes | 40 of 44 confirmed |
+| The result does not hang on what the planner was told | The first two tasks planned again with the general prompt, which says nothing about a policy | Same weak region (objects under 1.6 cm tall: 24.5% against 22.7%), and the planner again wrote a pickup beside the mug's wall (below) |
+| The package does what the research code did | Rebuild both first suites and recompute their tables | 3,470 and 3,650 cases identical; verdict tables, weak regions, the blind-test score and the seed gap identical |
+| A built suite is what its plan says | Independent check on every scene (`check.py`) | 0 problems in every suite used; it caught the one builder slip that got that far |
 | The new runner gives the old outcomes | One scene in eight of both first suites rerun on Modal | 1,781 of 1,782 policy runs the same; scripted and reference runs all the same |
 | A rerun gives the same outcomes | The same 891 scenes run twice with pinned libraries | 891 of 891 identical, 40 of them on the other CPU type |
-| It finds a weakness it was not told about | Two blind tests with rules frozen before training (below) | 5 of 11 planted weaknesses named, none named wrongly |
-| It does not cry wolf | The same search on normal policies | 8 of 135 two-seed checks, 6 of them one unlucky seed |
+| It finds a weakness it was not told about | Blind tests with rules frozen before training (below) | Dec 10 pools: 5 of 11 planted weaknesses named, none named wrongly. Two new tasks: 2 named, 1 flagged under another quantity |
+| It does not cry wolf | The same search on pairs of normal policies | Dec 10 pools: 8 of 135 checks, 6 of them one unlucky seed. Two new tasks: 0 of 90 |
 
-### Two kinds of policy on four tasks (Dec 11)
+### Two kinds of policy on six tasks (Dec 11)
 
 `scenesuite/runs/scorecard_three.txt` holds the table. What it shows:
 
-- Stale readings, table friction and object mass affect neither kind of policy on any task.
+- Table friction and object mass affect neither kind of policy on five of the six tasks. The exception is the tall
+  toothpaste tube that has to go into a narrow cup: a grippier table and a heavier tube cost the networks about 20
+  points each, and a heavier tube costs the hand-written controller 26.
 - Late commands: the networks finish with more time on every task (slow, not wrong, from 5 frames). The hand-written
-  controller fails from 8 frames on every task.
-- Late readings (0.67 s) break only the hand-written controller, on every task. It checks the object's height after
-  the lift, reads the old height, and starts over.
+  controller is untouched at 5 frames and drops at 8 frames on five of the six tasks, to under 9% on four of them.
+- Late readings (0.67 s) break the hand-written controller on every task (0%). It checks the object's height after
+  the lift, reads the old height, and starts over. The networks are unaffected on five tasks.
 - A knock: the hand-written controller follows the object to the grasp and copes up to 6 cm on the toy and cube
-  tasks, where the networks drop to 41% and 3%. On the marker task the marker falls over and nobody copes.
+  tasks, where the networks drop to 41% and 3%. On the marker and toothpaste tasks the object falls over and nobody
+  copes.
 - A reading offset or a calibration error of 2 to 3 cm is a limit both kinds share with the reference.
 - Small, thin and low objects are the weak region of both kinds on every task, and it holds on fresh scenes.
-- The planner's own task factors found something for the networks on three of the four tasks: a pickup beside the
-  mug's wall, a small cube, a cube turned corner first, a lift that has to come before the carry.
+- The planner's own task factors found something for the networks on five of the six tasks: a pickup beside the
+  mug's wall, a small cube, a cube turned corner first, a lift that has to come before the carry, a cup mouth near
+  the fit limit, a small block.
+- With nothing changed the networks solve 99% to 100% on five tasks and 91% on the toothpaste task. The
+  hand-written controller solves 100% on all six.
 
 The first draw's search overstates a region. An object under 1.5 cm tall was found at 49.5% on the toy task and
 measured at 54.5% on fresh scenes. The report gives the fresh number.
 
-### Blind tests (Dec 10)
+### Does the result hang on what the planner was told? (Dec 11)
+
+The first two plans were written on Dec 9 with a prompt that named two policies' known weak spot (thin, low
+objects). Both tasks were planned again with the general prompt (`marker_in_mug_general`, `spoon_on_plate_general`).
+
+- Standard conditions: the verdicts agree with the first plans' in 96% to 100% of cells, as two draws of one plan do.
+- Marker task: the new plan did not group thin objects, and the random pool with the region search still finds the
+  region (under 1.6 cm tall: 24.5% against 98.6% elsewhere; first plan 22.7% against 99.1%). The planner again
+  wrote a factor for a pickup tight beside the mug's wall, and it again shows an effect.
+- Spoon task: the new plan groups thin blades and narrow picks on its own, and that group is weak.
+
+### A follow-up round (Dec 11)
+
+A report writes its findings as plain lines. `plan --findings` gives them to the planner, and the suite built from
+that plan keeps the planner's levels for the standard conditions. Tried once, on the toy task for the networks
+(`toy_in_bowl_0011_followup`): accepted on the first call. The planner placed levels around the first round's
+breaking points and the second round measured them:
+
+- reading jitter: 100% at 1 to 2 cm, 88% just below 3 cm, 75% at 3 cm, 30% above;
+- late commands: 90% just below the onset, 3% at 5 frames;
+- a knock: 80% below 3 cm already, 3% near 12 cm;
+- grip force: 77% at 0.05 to 0.08 of normal, at and below the first round's lowest level, where the first round saw
+  no effect;
+- its probes of the toy's own size, length and stance show no effect: the weak region is other, smaller objects.
+
+One round with one plan; it has no second draw.
+
+### Blind tests (Dec 10, and on two new tasks Dec 11)
 
 Policies were trained with part of the training scenes left out on one side of one scene quantity, and the suite had
 to say which. The rule was written and hashed before any policy of the second test existed
-(`scenesuite/tests/frozen/floor_rule_v5.py`, checked against its recorded hash by a test). Ten normal policies (seeds 0 to 9) give the noise floor.
+(`scenesuite/tests/frozen/floor_rule_v5.py`, checked against its recorded hash by a test). Ten normal policies
+(seeds 0 to 9) give the noise floor. `python -m scenesuite planted` scores any run with that rule.
 
-- Every planting that cost 16 points or more somewhere was named, except far targets (21 points in the spoon task),
-  which one normal seed shows by luck.
-- Five of the six misses made the policy at most 8 points worse inside the left-out region.
+- Dec 10, three pools: every planting that cost 16 points or more somewhere was named, except far targets (21 points
+  in the spoon task), which one normal seed shows by luck. Five of the six misses made the policy at most 8 points
+  worse inside the left-out region.
+- Dec 11, the toy and cube tasks, same rule, nothing tuned: 2 of 11 named (tall objects, a short carry), 1 flagged
+  under another quantity (low targets: every scene of the cube task has a low target, so the quantity cannot be
+  named there). Plantings that cost 17 to 29 points there were missed: far targets, narrow objects, a turned
+  object. The normal seeds differ more on these tasks (63% to 86% on the cube task), so the floor is
+  higher. No false alarm in 90 checks.
 - Training seed alone moves results: ten normal seeds score 77% to 91% on the spoon scenes. In a 40-scene cell with
   mid-range success two seeds differ by 12 points at the median and up to 38.
 
-So a number about one policy is solid, and a claim about a training recipe needs several seeds.
+So a number about one policy is solid, and a claim about a training recipe needs more than two seeds. More scenes
+do not help there: the differences between seeds are real, not sampling noise.
 
 ## Examples so far
 
@@ -115,13 +156,18 @@ So a number about one policy is solid, and a claim about a training recipe needs
 | `marker_in_mug` | put the red marker in the mug | by hand, Dec 9 | an earlier prompt that still held findings about two policies |
 | `spoon_on_plate` | put the spoon on the white plate on the table | by hand, Dec 9 | the same |
 | `toy_in_bowl_0011` | put the purple toy in the white bowl | seeded draw, Dec 11 | the general prompt |
-| `cube_on_block_0115` | put the orange cube on the yellow block | seeded draw, Dec 11 | the general prompt |
+| `cube_on_block_0115` | put the orange cube on the yellow block | seeded draw | the general prompt |
+| `toothpaste_in_cup_2001` | put the toothpaste in the metal cup | seeded draw | the general prompt |
+| `block_on_tray_0100` | put the pink block on the wooden tray | seeded draw | the general prompt |
+| `marker_in_mug_general`, `spoon_on_plate_general` | the first two tasks | | the general prompt |
+| `toy_in_bowl_0011_followup` | the toy task again | | the general prompt with the first round's findings |
 
-Each has a second draw (`<run>_draw2`). Policies in tag `three`: the team's two better networks (`better_s0`,
-`better_s1`) and the hand-written controller. Tags `main` and `blind1` on the first two runs are the Dec 10 outcomes.
+The six tasks each have a second draw (`<run>_draw2`). Policies in tag `three`: the team's two better networks
+(`better_s0`, `better_s1`) and the hand-written controller. Tag `planted` holds the 32 policies of the blind tests on
+undisturbed scenes. Tags `main` and `blind1` on the first two runs are the Dec 10 outcomes.
 
 The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 20261211) and take the first two
-"in" and the first two "on" tasks whose target and object were not used before. Two of the four are run so far.
+"in" and the first two "on" tasks whose target and object were not used before.
 
 ## Limits
 
@@ -130,6 +176,10 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
   policy.
 - Every object is a box.
 - One object and one target per scene, relations "in" and "on".
+- Tasks come with a scene the tuned Gemma model already wrote. A new sentence needs a scene from that model first
+  (a task file takes one from any source).
+- A cell within about 5 points of the pool with nothing changed can flip between draws. The report marks those.
+- Telling two training recipes apart takes more than two seeds each.
 
 ## Log
 
@@ -137,5 +187,14 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
 - **Dec 11.** Packaged as `scenesuite/`. Tasks are an input, the planner's prompt is general, a policy is any callable
   on the environment's state, library versions and the math library's kernel are pinned on Modal.
 - **Dec 11.** Two new tasks end to end, a hand-written policy, the paired comparison, the second draw inside the
-  report, the scorecard. Spend that day: about 2.75 dollars of Modal credit (eight suite runs with three policies at
-  about 0.30 each, plus small checks) and 1.04 dollars on OpenAI for two plans.
+  report, the scorecard.
+- **Dec 11.** Two more tasks, and three bugs they exposed. (1) The tray of the block task is exactly as low as its
+  real-size range allows, and a rounding margin clipped away the multiplier of 1: 474 of 3,770 cases built, none with
+  nothing changed. (2) The toothpaste plan holds a factor that sets two settings at once, which the verdict table
+  could not read. (3) The follow-up plan paired a stance with a shortened length, and two scenes no longer lay as
+  the stance said; the independent check caught them. A plan is now accepted only after a small trial build.
+- **Dec 11.** The blind test as a command (`planted`), run on two new tasks. A planner-free mode. The research
+  folder retired: the package gives its results again from committed outcomes.
+- **Dec 11, spending.** About 5.90 dollars of Modal credit (15 suite runs with three policies at about 0.30 each, two
+  runs of the 32 blind-test policies at 0.73 and 0.47, small checks) and 4.24 dollars on OpenAI for nine planner
+  calls (seven plans at 0.49 to 0.80).

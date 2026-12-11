@@ -1,0 +1,9 @@
+- tracker_scatter (sets obs_noise_m): success drops from level "just below 3 cm", down to 30.0% at "large scatter"; the policy's own weakness (a careful controller copes).
+- wrong_toy_centre (sets obs_bias_m): success drops from level "2 cm and above", down to 11.7% at "near 4.5 cm"; a careful controller fails as well.
+- weak_closure (sets grip_force_scale): success drops from level "barely squeezing", down to 76.7% at "barely squeezing"; the policy's own weakness (a careful controller copes).
+- unsteady_fingertip_command (sets action_noise_m): success drops from level "just below 2 cm", down to 80.0% at "at the break"; a careful controller fails as well.
+- queued_commands (sets action_delay_frames): success drops from level "below onset", down to 0.0% at "6–7 frames"; the policy succeeds when given three times the time limit.
+- shifted_camera_registration (sets calibration_offset_m): success drops from level "just below 2 cm", down to 13.3% at "near 4.5 cm"; partly the policy, partly a limit a careful controller shares.
+- knock_during_approach (sets nudge_slide_m): success drops from level "below 3 cm", down to 3.3% at "near 12 cm"; the policy's own weakness (a careful controller copes).
+- play_and_sort_pieces (sets object_variant): success drops from level "low broad counters", down to 20.0% at "compact sorting pieces"; the policy's own weakness (a careful controller copes).
+- no effect over the whole range tested: occluded_updates, buffered_tracker, table_contact, pad_traction, hidden_ballast, piece_size_near_contact_floor, axial_span_control, which_dimension_is_vertical, jaw_heading, bowl_release_room, bowl_depth, lift_runway_to_rim, loaded_trip_to_bowl.

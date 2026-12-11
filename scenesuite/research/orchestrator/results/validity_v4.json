@@ -1,0 +1,225 @@
+{
+ "stability": {
+  "cells": 116,
+  "cells_below_95": 24,
+  "cells_at_100": 85,
+  "policy_vs_policy": {
+   "r": 0.988,
+   "mean_gap_points": 1.4,
+   "max_gap_points": 33.3,
+   "mean_gap_points_low_cells": 5.6
+  },
+  "half_vs_half": {
+   "r": 0.984,
+   "full_length_reliability": 0.992,
+   "mean_gap_points": 1.9,
+   "max_gap_points": 23.3,
+   "mean_gap_points_low_cells": 7.8,
+   "low_cells_low_in_both_halves": 21
+  }
+ },
+ "combined": {
+  "marker_in_mug": {
+   "scenes": 299,
+   "factors_off_default_mean": 14.0,
+   "predicted_percent": 8.1,
+   "weakest_link_percent": 9.5,
+   "actual_percent": 11.0,
+   "auc": 0.757,
+   "bins": [
+    {
+     "predicted_from": 0.0,
+     "predicted_to": 0.02,
+     "scenes": 249,
+     "predicted_percent": 0.0,
+     "actual_percent": 5.4
+    },
+    {
+     "predicted_from": 0.02,
+     "predicted_to": 0.2,
+     "scenes": 14,
+     "predicted_percent": 11.7,
+     "actual_percent": 10.7
+    },
+    {
+     "predicted_from": 0.2,
+     "predicted_to": 0.6,
+     "scenes": 16,
+     "predicted_percent": 39.6,
+     "actual_percent": 34.4
+    },
+    {
+     "predicted_from": 0.6,
+     "predicted_to": 1.0,
+     "scenes": 20,
+     "predicted_percent": 81.7,
+     "actual_percent": 62.5
+    }
+   ],
+   "scripted_predicted_percent": 78.5,
+   "scripted_actual_percent": 67.9,
+   "scripted_auc": 0.766
+  },
+  "spoon_on_plate": {
+   "scenes": 300,
+   "factors_off_default_mean": 15.5,
+   "predicted_percent": 17.8,
+   "weakest_link_percent": 28.2,
+   "actual_percent": 20.0,
+   "auc": 0.865,
+   "bins": [
+    {
+     "predicted_from": 0.0,
+     "predicted_to": 0.02,
+     "scenes": 111,
+     "predicted_percent": 0.3,
+     "actual_percent": 0.0
+    },
+    {
+     "predicted_from": 0.02,
+     "predicted_to": 0.2,
+     "scenes": 98,
+     "predicted_percent": 10.4,
+     "actual_percent": 15.3
+    },
+    {
+     "predicted_from": 0.2,
+     "predicted_to": 0.6,
+     "scenes": 68,
+     "predicted_percent": 35.5,
+     "actual_percent": 44.9
+    },
+    {
+     "predicted_from": 0.6,
+     "predicted_to": 1.0,
+     "scenes": 23,
+     "predicted_percent": 81.5,
+     "actual_percent": 63.0
+    }
+   ],
+   "scripted_predicted_percent": 87.4,
+   "scripted_actual_percent": 66.3,
+   "scripted_auc": 0.765
+  }
+ },
+ "neutral": {
+  "suite_trials": 3440,
+  "suite_success_percent": 93.8,
+  "neutral_trials": 1000,
+  "neutral_success_percent": 59.9,
+  "neutral_solved_by_scripted_trials": 876,
+  "neutral_success_percent_solved": 68.0,
+  "models": {
+   "logistic": {
+    "auc_all": 0.91,
+    "auc_solved": 0.88,
+    "accuracy_solved": 83.1,
+    "majority_accuracy_solved": 68.0,
+    "predicted_success_percent_solved": 70.6,
+    "said_fail_trials": 254,
+    "actual_success_when_said_fail": 24.0,
+    "said_pass_trials": 622,
+    "actual_success_when_said_pass": 86.0,
+    "share_of_failures_said_fail": 68.9
+   },
+   "tree_depth3": {
+    "auc_all": 0.873,
+    "auc_solved": 0.826,
+    "accuracy_solved": 80.8,
+    "majority_accuracy_solved": 68.0,
+    "predicted_success_percent_solved": 78.9,
+    "said_fail_trials": 232,
+    "actual_success_when_said_fail": 25.9,
+    "said_pass_trials": 644,
+    "actual_success_when_said_pass": 83.2,
+    "share_of_failures_said_fail": 61.4
+   }
+  },
+  "unexplained_failures": {
+   "trials": 108,
+   "of": 644,
+   "by_relation": {
+    "on": "68/396",
+    "in": "40/248"
+   },
+   "by_yaw": {
+    "yaw 0": "62/344",
+    "yaw drawn": "46/300"
+   },
+   "by_target": {
+    "pan": "13/86",
+    "box": "20/70",
+    "mat": "6/62",
+    "plate": "7/60",
+    "book": "8/56",
+    "board": "8/54",
+    "tray": "8/52",
+    "bucket": "10/38",
+    "basket": "10/34",
+    "lunchbox": "2/26",
+    "crate": "4/24",
+    "bin": "4/22",
+    "container": "1/22",
+    "bowl": "2/18",
+    "pot": "3/14",
+    "cup": "2/4",
+    "jar": "0/2"
+   },
+   "low_or_narrow": 85
+  }
+ },
+ "unsolvable_cells": {
+  "marker_in_mug": {
+   "desk_cup_contents:4": 3.3
+  },
+  "spoon_on_plate": {
+   "other_plate_items:4": 46.7
+  }
+ },
+ "failure_steps": {
+  "marker_in_mug pregrasp_bump": {
+   "shift within about one marker width": {
+    "object_lifted,object_carried,goal_reached": 58,
+    "object_lifted,object_carried,goal_reached,object_released": 2
+   },
+   "knocked clear of the intended grasp": {
+    "object_lifted,object_carried,goal_reached": 60
+   },
+   "new pickup location": {
+    "object_lifted,object_carried,goal_reached": 56,
+    "object_lifted,object_carried,goal_reached,object_released": 2,
+    "object_carried,goal_reached": 2
+   }
+  },
+  "marker_in_mug command_queue": {
+   "one or two cycles": {
+    "none": 60
+   },
+   "several cycles": {
+    "none": 41,
+    "object_released,object_at_rest": 12,
+    "object_at_rest": 4,
+    "goal_reached,object_released,object_at_rest": 3
+   },
+   "roughly half a second": {
+    "goal_reached,object_released,object_at_rest": 34,
+    "object_carried,goal_reached,object_released,object_at_rest": 21,
+    "goal_reached,object_released": 3,
+    "object_released,object_at_rest": 2
+   }
+  },
+  "spoon_on_plate pad_traction": {
+   "worn": {
+    "none": 60
+   },
+   "poor traction": {
+    "none": 34,
+    "object_released": 26
+   },
+   "nearly slick contact": {
+    "object_released": 40,
+    "none": 20
+   }
+  }
+ }
+}

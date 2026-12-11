@@ -1,0 +1,1508 @@
+{
+ "marker_in_mug": {
+  "task": "put the marker in the mug",
+  "seconds": 337.09,
+  "dollars": 0.51062,
+  "usage": {
+   "prompt_tokens": 657,
+   "completion_tokens": 12634,
+   "reasoning_tokens": 7703
+  },
+  "summary": {
+   "factors": 20,
+   "usable_by_code": 20,
+   "standard": 16,
+   "task_specific": 4,
+   "applies_through": {
+    "scene": 12,
+    "other_objects": 3,
+    "simulator": 5
+   },
+   "levels_per_factor": 3.65,
+   "not_applicable": 2,
+   "rules": 13
+  },
+  "plan": {
+   "factors": [
+    {
+     "name": "marker_position",
+     "family": "standard",
+     "why_it_matters": "Pickup near the edge of the working area leaves fewer viable arm configurations",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "central",
+       "low": 0.0,
+       "high": 0.35,
+       "unit": "normalized workspace radius"
+      },
+      {
+       "label": "off_centre",
+       "low": 0.35,
+       "high": 0.7,
+       "unit": "normalized workspace radius"
+      },
+      {
+       "label": "outer",
+       "low": 0.7,
+       "high": 0.9,
+       "unit": "normalized workspace radius"
+      },
+      {
+       "label": "fringe",
+       "low": 0.9,
+       "high": 1.0,
+       "unit": "normalized workspace radius"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "marker_rotation",
+     "family": "standard",
+     "why_it_matters": "A cross-barrel pinch may require turning the wrist before closing",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "across_barrel_ready",
+       "low": 0,
+       "high": 15,
+       "unit": "deg from favorable yaw"
+      },
+      {
+       "label": "small_turn",
+       "low": 15,
+       "high": 40,
+       "unit": "deg from favorable yaw"
+      },
+      {
+       "label": "oblique",
+       "low": 40,
+       "high": 70,
+       "unit": "deg from favorable yaw"
+      },
+      {
+       "label": "nearly_end_on_to_jaws",
+       "low": 70,
+       "high": 90,
+       "unit": "deg from favorable yaw"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "marker_length",
+     "family": "standard",
+     "why_it_matters": "Longer markers have more overhang during transport and are more likely to bridge the mug",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "compact",
+       "low": 0.1,
+       "high": 0.12,
+       "unit": "m"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.12,
+       "high": 0.145,
+       "unit": "m"
+      },
+      {
+       "label": "long",
+       "low": 0.145,
+       "high": 0.17,
+       "unit": "m"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "marker_stance",
+     "family": "standard",
+     "why_it_matters": "The supporting face changes pickup height and susceptibility to tipping",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "stable_flat",
+       "values": [
+        "long_axis_horizontal_broad_face_down"
+       ]
+      },
+      {
+       "label": "narrow_base_flat",
+       "values": [
+        "long_axis_horizontal_narrow_face_down"
+       ]
+      },
+      {
+       "label": "standing",
+       "values": [
+        "long_axis_vertical_end_face_down"
+       ]
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "mug_position",
+     "family": "standard",
+     "why_it_matters": "Release must be controlled above the rim even at awkward reaches",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "central",
+       "low": 0.0,
+       "high": 0.35,
+       "unit": "normalized workspace radius"
+      },
+      {
+       "label": "off_centre",
+       "low": 0.35,
+       "high": 0.7,
+       "unit": "normalized workspace radius"
+      },
+      {
+       "label": "outer",
+       "low": 0.7,
+       "high": 0.9,
+       "unit": "normalized workspace radius"
+      },
+      {
+       "label": "fringe",
+       "low": 0.9,
+       "high": 1.0,
+       "unit": "normalized workspace radius"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "mug_opening",
+     "family": "standard",
+     "why_it_matters": "A smaller mouth gives less lateral tolerance at entry",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "wide_mug",
+       "low": 0.055,
+       "high": 0.08,
+       "unit": "m inner half-width"
+      },
+      {
+       "label": "ordinary_mug",
+       "low": 0.04,
+       "high": 0.055,
+       "unit": "m inner half-width"
+      },
+      {
+       "label": "narrow_mug",
+       "low": 0.035,
+       "high": 0.04,
+       "unit": "m inner half-width"
+      },
+      {
+       "label": "smallest_mouth",
+       "low": 0.03,
+       "high": 0.035,
+       "unit": "m inner half-width"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "carry_distance",
+     "family": "standard",
+     "why_it_matters": "Longer transfers demand a sustained grasp over more arm motion",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "short",
+       "low": 0.04,
+       "high": 0.14,
+       "unit": "m planar centre distance"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.14,
+       "high": 0.26,
+       "unit": "m planar centre distance"
+      },
+      {
+       "label": "long",
+       "low": 0.26,
+       "high": 0.4,
+       "unit": "m planar centre distance"
+      },
+      {
+       "label": "across_workspace",
+       "low": 0.4,
+       "high": 0.722,
+       "unit": "m planar centre distance"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "carry_direction",
+     "family": "standard",
+     "why_it_matters": "Carrying outwards can require extending the arm while keeping the marker elevated",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "towards_robot",
+       "low": -1.0,
+       "high": -0.5,
+       "unit": "radial direction cosine"
+      },
+      {
+       "label": "across_robot",
+       "low": -0.5,
+       "high": 0.5,
+       "unit": "radial direction cosine"
+      },
+      {
+       "label": "away_from_robot",
+       "low": 0.5,
+       "high": 1.0,
+       "unit": "radial direction cosine"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "distractor_count",
+     "family": "standard",
+     "why_it_matters": "Additional bodies can obstruct different stages of the same attempt",
+     "applies_through": "other_objects",
+     "levels": [
+      {
+       "label": "clear",
+       "low": 0,
+       "high": 0,
+       "unit": "objects"
+      },
+      {
+       "label": "one",
+       "low": 1,
+       "high": 1,
+       "unit": "objects"
+      },
+      {
+       "label": "two",
+       "low": 2,
+       "high": 2,
+       "unit": "objects"
+      },
+      {
+       "label": "three",
+       "low": 3,
+       "high": 3,
+       "unit": "objects"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "distractor_kind",
+     "family": "standard",
+     "why_it_matters": "Low unrelated items, pen-like items and mug-like items present different collision envelopes",
+     "applies_through": "other_objects",
+     "levels": [
+      {
+       "label": "unrelated_low_block",
+       "values": [
+        "block_eraser",
+        "matchbox"
+       ]
+      },
+      {
+       "label": "marker_like_elongated",
+       "values": [
+        "ballpoint_pen",
+        "capped_highlighter"
+       ]
+      },
+      {
+       "label": "mug_like_bulky",
+       "values": [
+        "tumbler_proxy",
+        "pencil_cup_proxy"
+       ]
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "distractor_placement",
+     "family": "standard",
+     "why_it_matters": "An obstacle in the jaw approach or release zone is harder to clear than one along the carry path",
+     "applies_through": "other_objects",
+     "levels": [
+      {
+       "label": "far",
+       "values": [
+        "clear_of_both_sites_and_carry_path"
+       ]
+      },
+      {
+       "label": "between",
+       "values": [
+        "middle_third_of_carry_path"
+       ]
+      },
+      {
+       "label": "beside_mug",
+       "values": [
+        "near_outer_wall_on_arrival_side"
+       ]
+      },
+      {
+       "label": "beside_marker",
+       "values": [
+        "near_marker_on_pinch_side"
+       ]
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "marker_table_friction",
+     "family": "standard",
+     "why_it_matters": "Low table friction lets a misaligned finger push the marker away before closure",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "resists_push",
+       "low": 0.55,
+       "high": 0.8,
+       "unit": "friction coefficient"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.35,
+       "high": 0.55,
+       "unit": "friction coefficient"
+      },
+      {
+       "label": "slippery",
+       "low": 0.16,
+       "high": 0.35,
+       "unit": "friction coefficient"
+      },
+      {
+       "label": "very_slippery",
+       "low": 0.08,
+       "high": 0.16,
+       "unit": "friction coefficient"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "marker_finger_friction",
+     "family": "standard",
+     "why_it_matters": "Low finger friction permits slip or rotation after an apparently successful pickup",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "secure",
+       "low": 0.8,
+       "high": 1.1,
+       "unit": "friction coefficient"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.55,
+       "high": 0.8,
+       "unit": "friction coefficient"
+      },
+      {
+       "label": "weak",
+       "low": 0.3,
+       "high": 0.55,
+       "unit": "friction coefficient"
+      },
+      {
+       "label": "slick",
+       "low": 0.15,
+       "high": 0.3,
+       "unit": "friction coefficient"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "marker_mass",
+     "family": "standard",
+     "why_it_matters": "A heavier marker increases the load on a narrow or off-centre pinch",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "light",
+       "low": 0.007,
+       "high": 0.014,
+       "unit": "kg"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.014,
+       "high": 0.024,
+       "unit": "kg"
+      },
+      {
+       "label": "heavy",
+       "low": 0.024,
+       "high": 0.04,
+       "unit": "kg"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "state_readout_noise",
+     "family": "standard",
+     "why_it_matters": "Millimetre-scale errors can move a pinch off the barrel or a release onto the rim",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "exact",
+       "low": 0.0,
+       "high": 0.0,
+       "unit": "m linear readout standard deviation"
+      },
+      {
+       "label": "small",
+       "low": 0.0005,
+       "high": 0.0015,
+       "unit": "m linear readout standard deviation"
+      },
+      {
+       "label": "moderate",
+       "low": 0.002,
+       "high": 0.004,
+       "unit": "m linear readout standard deviation"
+      },
+      {
+       "label": "large",
+       "low": 0.005,
+       "high": 0.008,
+       "unit": "m linear readout standard deviation"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "gripper_start",
+     "family": "standard",
+     "why_it_matters": "A displaced or low start adds an approach before the gripper can descend for pickup",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "overhead",
+       "values": [
+        "0-2 cm planar offset from marker; lowest finger 6-10 cm above marker top"
+       ]
+      },
+      {
+       "label": "nearby",
+       "values": [
+        "4-10 cm planar offset from marker; lowest finger 6-10 cm above marker top"
+       ]
+      },
+      {
+       "label": "distant",
+       "values": [
+        "16-30 cm planar offset from marker; lowest finger 6-10 cm above marker top"
+       ]
+      },
+      {
+       "label": "distant_and_low",
+       "values": [
+        "16-30 cm planar offset from marker; lowest finger 1.5-4 cm above tabletop"
+       ]
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "barrel_breadth",
+     "family": "task_specific",
+     "why_it_matters": "A slim barrel presents a small pinch target with little finger clearance above the table",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "chunky",
+       "low": 0.02,
+       "high": 0.028,
+       "unit": "m larger cross-section side"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.014,
+       "high": 0.02,
+       "unit": "m larger cross-section side"
+      },
+      {
+       "label": "fine",
+       "low": 0.01,
+       "high": 0.014,
+       "unit": "m larger cross-section side"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "mug_rim_height",
+     "family": "task_specific",
+     "why_it_matters": "The low end of the carried marker must clear a wall rather than just reach a target position",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "low_cup",
+       "low": 0.045,
+       "high": 0.075,
+       "unit": "m wall height"
+      },
+      {
+       "label": "ordinary_mug",
+       "low": 0.075,
+       "high": 0.105,
+       "unit": "m wall height"
+      },
+      {
+       "label": "tall_mug",
+       "low": 0.105,
+       "high": 0.14,
+       "unit": "m wall height"
+      },
+      {
+       "label": "travel_mug",
+       "low": 0.14,
+       "high": 0.18,
+       "unit": "m wall height"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "flat_entry_ratio",
+     "family": "task_specific",
+     "why_it_matters": "A marker centred over the mug can still bridge the rim unless its orientation changes",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "flat_entry_with_slack",
+       "low": 0.0,
+       "high": 0.9,
+       "unit": "required / available mouth half-width"
+      },
+      {
+       "label": "flat_entry_marginal",
+       "low": 0.9,
+       "high": 1.0,
+       "unit": "required / available mouth half-width"
+      },
+      {
+       "label": "same_pose_will_bridge",
+       "low": 1.0,
+       "high": 1.65,
+       "unit": "required / available mouth half-width"
+      },
+      {
+       "label": "large_flat_overhang",
+       "low": 1.65,
+       "high": 3.0,
+       "unit": "required / available mouth half-width"
+      }
+     ],
+     "default_level": 2
+    },
+    {
+     "name": "finger_release_clearance",
+     "family": "task_specific",
+     "why_it_matters": "The barrel can fit through a mouth that would clip the fingers if they reopened below the rim",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "open_fingers_clear",
+       "values": [
+        "at least 5 mm centred clearance for fully open fingertips"
+       ]
+      },
+      {
+       "label": "open_fingers_marginal",
+       "values": [
+        "nonnegative but less than 5 mm centred clearance for fully open fingertips"
+       ]
+      },
+      {
+       "label": "full_opening_obstructed",
+       "values": [
+        "negative centred clearance for fully open fingertips"
+       ]
+      }
+     ],
+     "default_level": 2
+    }
+   ],
+   "not_applicable": [
+    {
+     "factor": "visual_or_name_confusion",
+     "why": "The task-object and target fields are role-specific. Distractor kind can test physical interference, not whether the policy visually selects the wrong pen or mug."
+    },
+    {
+     "factor": "mug_handle_and_barrel_roll",
+     "why": "The container has no configurable handle and a box marker cannot reproduce smooth cylindrical rolling."
+    }
+   ],
+   "rules": [
+    "Defaults are zero-based. Level order is a difficulty hypothesis for the mechanism named, not an assumption about overall success: standing, for example, increases tipping risk but can simplify entry. Treat shared numeric endpoints as belonging to the harder level.",
+    "For either centre use normalized workspace radius max(abs(x-0.5)/0.2, abs(y)/0.3). Balance near, far, left, right and corner locations within bands. Carry distance is measured in the table plane; direction cosine is the dot product of the unit robot-base-to-marker and marker-to-mug planar vectors. Sample both lateral signs.",
+    "Use a rectangular marker with length L, breadth B and smaller cross-section side S = 0.72-0.92 times B. Use vertical dimension S, B or L for the three stances, respectively, and seat the box on the table. This gives three distinct support faces without an unsupported initial tilt. Reject mass-size combinations outside 250-1500 kg/m\u00b3 bulk density.",
+    "Use the longer edge of the support face as the yaw reference edge. Favorable yaw puts that edge perpendicular to the nominal top-down jaw-closing direction. Sample signed deviations on both sides, folding the box yaw modulo 180 degrees into [-90,90]. A cross-barrel grasp must fit the 0.075 m jaw opening; do not require the marker length to fit it.",
+    "Use exactly one open, upright container, normally round; include square mugs with the simulator's fixed square axes. Never substitute a flat target or a solid box for the task mug. Use inner dimensions for fit and the actual outer wall for collisions. Keep wall height divided by inner full width between 0.45 and 2.7 for mug-like proportions.",
+    "For flat starts, compute flat_entry_ratio using the initial horizontal marker footprint translated to the mouth centre without turning. Required half-width is the farthest corner radius for a round mug, or the largest absolute corner coordinate in mouth axes for a square mug. Divide by actual inner half-width. This tests straight entry at pickup orientation, not whether insertion is possible at all. Leave this factor inactive for standing starts.",
+    "For finger_release_clearance, project the lowest 10 mm of both fingertip collision shapes at full 0.075 m opening in the nominal straight-down wrist pose. Centre that envelope over the mouth and subtract its required half-width from the mug's inner half-width, using the same round or square rule. This is a diagnostic reference pose, not a required release action; a partial opening or release above the rim is allowed.",
+    "When distractor_count is zero, kind and placement are inactive; their defaults apply when a distractor is present. Use real-sized solid boxes: unrelated items about 4-6 cm long and 1-2 cm high, pen-like items of marker-like dimensions lying flat, and mug-like proxies 6-9 cm across and 8-12 cm high. These proxies are not additional targets.",
+    "For far placements require at least 8 cm planar footprint clearance from both task bodies and the centre-to-centre path. For between placements put a footprint across the middle third of the path but separate from both bodies. For beside placements use 0.5-2.5 cm edge-to-edge clearance on the specified side, using either pinch side at pickup. With multiple distractors, place at least one in the requested zone; use distinct sites there when feasible and far fillers otherwise. Record realized placements.",
+    "Keep the gripper's initial orientation and finger state fixed when moving its start position; balance approach azimuths. Apply the two friction settings to their respective contact pairs independently. For noise, choose one standard deviation per episode and add independent zero-mean Gaussian errors per read to reported positions and linear sizes; keep reported sizes positive. Perturb reported orientations by small rotations with one degree of standard deviation per millimetre of linear standard deviation. Do not corrupt physics, object identity or scoring, or add distractor or derived-fit fields to the policy input.",
+    "Sample dependent factors jointly and bin the resulting geometry; do not draw two positions and then overwrite the mug position to force a distance, or resize a mug after checking fit. Require supported, nonintersecting starts within the specified centre bounds, a collision-free reachable gripper start, and at least one feasible pickup and placement with the available robot controls. In particular, retain flat-bridging cases if an end-first placement is feasible.",
+    "Use matched single-factor contrasts around defaults where feasible, then a constrained pairwise design rather than a full Cartesian product. Prioritize stance \u00d7 table friction, barrel breadth \u00d7 readout noise, mass \u00d7 finger friction, flat entry ratio \u00d7 rim height, and distractor placement \u00d7 gripper start. Include far-clutter versus no-clutter controls. Repeat with matched seeds and log realized factor values, including inactive or infeasible combinations.",
+    "Score from clean simulator state after release and settling. Require the marker to be retained by the mug with part of it inside the cavity below the rim, not held by the fingers, balanced across the rim or supported by the table outside. An end protruding above the rim is acceptable. Distinguish missed pickup, loss in transit, wall strike, rim bridging and failed release so the suite identifies where each condition hurts."
+   ]
+  },
+  "sweep_cases": 584,
+  "combined_cases": 300,
+  "example_sweep": [
+   {
+    "mode": "sweep",
+    "varied": "marker_position",
+    "levels": {
+     "marker_position": 0,
+     "marker_rotation": 0,
+     "marker_length": 1,
+     "marker_stance": 0,
+     "mug_position": 0,
+     "mug_opening": 1,
+     "carry_distance": 1,
+     "carry_direction": 1,
+     "distractor_count": 0,
+     "distractor_kind": 0,
+     "distractor_placement": 0,
+     "marker_table_friction": 1,
+     "marker_finger_friction": 1,
+     "marker_mass": 1,
+     "state_readout_noise": 0,
+     "gripper_start": 1,
+     "barrel_breadth": 1,
+     "mug_rim_height": 1,
+     "flat_entry_ratio": 2,
+     "finger_release_clearance": 2
+    },
+    "values": {
+     "marker_position": "0.101 normalized workspace radius",
+     "marker_rotation": "11.5 deg from favorable yaw",
+     "marker_length": "0.129 m",
+     "marker_stance": "long_axis_horizontal_broad_face_down",
+     "mug_position": "0.223 normalized workspace radius",
+     "mug_opening": "0.0492 m inner half-width",
+     "carry_distance": "0.256 m planar centre distance",
+     "carry_direction": "0.184 radial direction cosine",
+     "distractor_count": "0 objects",
+     "distractor_kind": "block_eraser",
+     "distractor_placement": "clear_of_both_sites_and_carry_path",
+     "marker_table_friction": "0.497 friction coefficient",
+     "marker_finger_friction": "0.608 friction coefficient",
+     "marker_mass": "0.0165 kg",
+     "state_readout_noise": "0 m linear readout standard deviation",
+     "gripper_start": "4-10 cm planar offset from marker; lowest finger 6-10 cm above marker top",
+     "barrel_breadth": "0.0184 m larger cross-section side",
+     "mug_rim_height": "0.0879 m wall height",
+     "flat_entry_ratio": "1.41 required / available mouth half-width",
+     "finger_release_clearance": "negative centred clearance for fully open fingertips"
+    }
+   }
+  ],
+  "example_combined": [
+   {
+    "mode": "combined",
+    "varied": null,
+    "levels": {
+     "marker_position": 2,
+     "marker_rotation": 0,
+     "marker_length": 1,
+     "marker_stance": 0,
+     "mug_position": 3,
+     "mug_opening": 3,
+     "carry_distance": 3,
+     "carry_direction": 1,
+     "distractor_count": 1,
+     "distractor_kind": 2,
+     "distractor_placement": 3,
+     "marker_table_friction": 3,
+     "marker_finger_friction": 0,
+     "marker_mass": 0,
+     "state_readout_noise": 1,
+     "gripper_start": 3,
+     "barrel_breadth": 2,
+     "mug_rim_height": 3,
+     "flat_entry_ratio": 1,
+     "finger_release_clearance": 2
+    },
+    "values": {
+     "marker_position": "0.807 normalized workspace radius",
+     "marker_rotation": "12.3 deg from favorable yaw",
+     "marker_length": "0.144 m",
+     "marker_stance": "long_axis_horizontal_broad_face_down",
+     "mug_position": "0.973 normalized workspace radius",
+     "mug_opening": "0.031 m inner half-width",
+     "carry_distance": "0.541 m planar centre distance",
+     "carry_direction": "-0.164 radial direction cosine",
+     "distractor_count": "1 objects",
+     "distractor_kind": "tumbler_proxy",
+     "distractor_placement": "near_marker_on_pinch_side",
+     "marker_table_friction": "0.138 friction coefficient",
+     "marker_finger_friction": "1.06 friction coefficient",
+     "marker_mass": "0.0123 kg",
+     "state_readout_noise": "0.000695 m linear readout standard deviation",
+     "gripper_start": "16-30 cm planar offset from marker; lowest finger 1.5-4 cm above tabletop",
+     "barrel_breadth": "0.0106 m larger cross-section side",
+     "mug_rim_height": "0.14 m wall height",
+     "flat_entry_ratio": "0.992 required / available mouth half-width",
+     "finger_release_clearance": "negative centred clearance for fully open fingertips"
+    }
+   }
+  ],
+  "distinct_combined": 300
+ },
+ "spoon_on_plate": {
+  "task": "place the spoon on the plate",
+  "seconds": 290.54,
+  "dollars": 0.38346,
+  "usage": {
+   "prompt_tokens": 657,
+   "completion_tokens": 9455,
+   "reasoning_tokens": 4727
+  },
+  "summary": {
+   "factors": 19,
+   "usable_by_code": 19,
+   "standard": 16,
+   "task_specific": 3,
+   "applies_through": {
+    "scene": 10,
+    "other_objects": 3,
+    "simulator": 6
+   },
+   "levels_per_factor": 3.58,
+   "not_applicable": 1,
+   "rules": 14
+  },
+  "plan": {
+   "factors": [
+    {
+     "name": "spoon_position",
+     "family": "standard",
+     "why_it_matters": "Picking up the same spoon near a workspace limit can require a different arm configuration.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "central",
+       "low": 0.0,
+       "high": 0.55,
+       "unit": "normalized centre offset"
+      },
+      {
+       "label": "off_centre",
+       "low": 0.55,
+       "high": 0.8,
+       "unit": "normalized centre offset"
+      },
+      {
+       "label": "peripheral",
+       "low": 0.8,
+       "high": 1.0,
+       "unit": "normalized centre offset"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "spoon_yaw",
+     "family": "standard",
+     "why_it_matters": "Misalignment with the spoon's short axis makes a straight-down closing motion less forgiving.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "broadside_to_jaws",
+       "low": 0.0,
+       "high": 15.0,
+       "unit": "degrees of initial jaw misalignment"
+      },
+      {
+       "label": "oblique",
+       "low": 15.0,
+       "high": 45.0,
+       "unit": "degrees of initial jaw misalignment"
+      },
+      {
+       "label": "strongly_oblique",
+       "low": 45.0,
+       "high": 70.0,
+       "unit": "degrees of initial jaw misalignment"
+      },
+      {
+       "label": "nearly_lengthwise_to_jaws",
+       "low": 70.0,
+       "high": 90.0,
+       "unit": "degrees of initial jaw misalignment"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "spoon_size",
+     "family": "standard",
+     "why_it_matters": "A longer utensil sweeps more space and amplifies angular errors at its ends.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "short_teaspoon",
+       "low": 0.13,
+       "high": 0.155,
+       "unit": "m length"
+      },
+      {
+       "label": "ordinary_table_spoon",
+       "low": 0.155,
+       "high": 0.185,
+       "unit": "m length"
+      },
+      {
+       "label": "long_spoon",
+       "low": 0.185,
+       "high": 0.215,
+       "unit": "m length"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "plate_position",
+     "family": "standard",
+     "why_it_matters": "A reachable pickup does not guarantee a well-controlled release at the plate location.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "central",
+       "low": 0.0,
+       "high": 0.55,
+       "unit": "normalized centre offset"
+      },
+      {
+       "label": "off_centre",
+       "low": 0.55,
+       "high": 0.8,
+       "unit": "normalized centre offset"
+      },
+      {
+       "label": "peripheral",
+       "low": 0.8,
+       "high": 1.0,
+       "unit": "normalized centre offset"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "plate_fit",
+     "family": "standard",
+     "why_it_matters": "The spare plate area determines how much release-position error a fully supported placement tolerates.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "generous",
+       "low": 0.04,
+       "high": 0.065,
+       "unit": "m best edge clearance"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.02,
+       "high": 0.04,
+       "unit": "m best edge clearance"
+      },
+      {
+       "label": "snug",
+       "low": 0.006,
+       "high": 0.02,
+       "unit": "m best edge clearance"
+      },
+      {
+       "label": "little_room_for_error",
+       "low": 0.001,
+       "high": 0.006,
+       "unit": "m best edge clearance"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "transfer_distance",
+     "family": "standard",
+     "why_it_matters": "A longer carry gives more opportunity for slip, collision or running out of steps.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "short",
+       "low": 0.12,
+       "high": 0.18,
+       "unit": "m between centres in xy"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.18,
+       "high": 0.28,
+       "unit": "m between centres in xy"
+      },
+      {
+       "label": "long",
+       "low": 0.28,
+       "high": 0.4,
+       "unit": "m between centres in xy"
+      },
+      {
+       "label": "across_table",
+       "low": 0.4,
+       "high": 0.55,
+       "unit": "m between centres in xy"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "transfer_direction",
+     "family": "standard",
+     "why_it_matters": "An outward carry ends with the arm more extended than an inward carry of the same length.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "mainly_inward",
+       "low": 0.0,
+       "high": 60.0,
+       "unit": "degrees from negative x"
+      },
+      {
+       "label": "mainly_lateral",
+       "low": 60.0,
+       "high": 120.0,
+       "unit": "degrees from negative x"
+      },
+      {
+       "label": "mainly_outward",
+       "low": 120.0,
+       "high": 180.0,
+       "unit": "degrees from negative x"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "other_object_count",
+     "family": "standard",
+     "why_it_matters": "Additional unobserved bodies create more opportunities for unintended contact.",
+     "applies_through": "other_objects",
+     "levels": [
+      {
+       "label": "clear_table",
+       "low": 0,
+       "high": 0,
+       "unit": "objects"
+      },
+      {
+       "label": "one",
+       "low": 1,
+       "high": 1,
+       "unit": "objects"
+      },
+      {
+       "label": "two",
+       "low": 2,
+       "high": 2,
+       "unit": "objects"
+      },
+      {
+       "label": "three",
+       "low": 3,
+       "high": 3,
+       "unit": "objects"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "other_object_kind",
+     "family": "standard",
+     "why_it_matters": "Task-like footprints can interfere mechanically; names alone should have no effect on this policy.",
+     "applies_through": "other_objects",
+     "levels": [
+      {
+       "label": "unrelated_only",
+       "values": [
+        "unrelated items such as an eraser, notepad or marker"
+       ]
+      },
+      {
+       "label": "one_lookalike_class",
+       "values": [
+        "at least one spoon-like utensil but no plate-like item",
+        "at least one plate-like item such as a square side plate but no spoon-like utensil"
+       ]
+      },
+      {
+       "label": "both_lookalike_classes",
+       "values": [
+        "at least one spoon-like utensil and one plate-like item"
+       ]
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "other_object_location",
+     "family": "standard",
+     "why_it_matters": "A body outside the carry path is a control for one that interferes with transit, release or finger access.",
+     "applies_through": "other_objects",
+     "levels": [
+      {
+       "label": "far",
+       "values": [
+        "all distractor footprints at least 0.06 m from both task footprints and from the straight transfer segment"
+       ]
+      },
+      {
+       "label": "between",
+       "values": [
+        "a distractor crosses the middle third of the centre-to-centre segment but stays at least 0.015 m clear of both task footprints"
+       ]
+      },
+      {
+       "label": "beside_plate",
+       "values": [
+        "a distractor lies 0.003 to 0.02 m outside the plate edge on the incoming side"
+       ]
+      },
+      {
+       "label": "beside_spoon",
+       "values": [
+        "a distractor lies 0.003 to 0.02 m from a long side of the spoon beside its grasp region"
+       ]
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "spoon_table_friction",
+     "family": "standard",
+     "why_it_matters": "A slick table lets the spoon slide away when first touched.",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "high_traction",
+       "low": 0.6,
+       "high": 0.85,
+       "unit": "contact friction coefficient"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.35,
+       "high": 0.6,
+       "unit": "contact friction coefficient"
+      },
+      {
+       "label": "slippery",
+       "low": 0.18,
+       "high": 0.35,
+       "unit": "contact friction coefficient"
+      },
+      {
+       "label": "very_slippery",
+       "low": 0.07,
+       "high": 0.18,
+       "unit": "contact friction coefficient"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "spoon_finger_friction",
+     "family": "standard",
+     "why_it_matters": "Low finger traction can turn a successful closure into a dropped spoon during lift or carry.",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "grippy",
+       "low": 0.9,
+       "high": 1.2,
+       "unit": "contact friction coefficient"
+      },
+      {
+       "label": "ordinary",
+       "low": 0.55,
+       "high": 0.9,
+       "unit": "contact friction coefficient"
+      },
+      {
+       "label": "low_grip",
+       "low": 0.35,
+       "high": 0.55,
+       "unit": "contact friction coefficient"
+      },
+      {
+       "label": "poor_grip",
+       "low": 0.18,
+       "high": 0.35,
+       "unit": "contact friction coefficient"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "spoon_mass",
+     "family": "standard",
+     "why_it_matters": "A heavier spoon needs more grip force to survive the same lift and acceleration.",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "light_cutlery",
+       "low": 0.012,
+       "high": 0.025,
+       "unit": "kg"
+      },
+      {
+       "label": "ordinary_cutlery",
+       "low": 0.025,
+       "high": 0.045,
+       "unit": "kg"
+      },
+      {
+       "label": "heavy_cutlery",
+       "low": 0.045,
+       "high": 0.065,
+       "unit": "kg"
+      },
+      {
+       "label": "heavy_serving_spoon",
+       "low": 0.065,
+       "high": 0.09,
+       "unit": "kg"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "numeric_observation_noise",
+     "family": "standard",
+     "why_it_matters": "Millimetre-scale errors can be consequential relative to spoon height or remaining plate clearance.",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "exact",
+       "low": 0.0,
+       "high": 0.0,
+       "unit": "m position noise standard deviation"
+      },
+      {
+       "label": "small",
+       "low": 0.0005,
+       "high": 0.0015,
+       "unit": "m position noise standard deviation"
+      },
+      {
+       "label": "moderate",
+       "low": 0.002,
+       "high": 0.004,
+       "unit": "m position noise standard deviation"
+      },
+      {
+       "label": "large",
+       "low": 0.005,
+       "high": 0.01,
+       "unit": "m position noise standard deviation"
+      }
+     ],
+     "default_level": 0
+    },
+    {
+     "name": "gripper_start_xy",
+     "family": "standard",
+     "why_it_matters": "An offset start requires the arm to find an approach path rather than simply descend.",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "over_spoon",
+       "low": 0.0,
+       "high": 0.035,
+       "unit": "m horizontal offset from spoon centre"
+      },
+      {
+       "label": "nearby",
+       "low": 0.035,
+       "high": 0.12,
+       "unit": "m horizontal offset from spoon centre"
+      },
+      {
+       "label": "displaced",
+       "low": 0.12,
+       "high": 0.24,
+       "unit": "m horizontal offset from spoon centre"
+      },
+      {
+       "label": "far",
+       "low": 0.24,
+       "high": 0.38,
+       "unit": "m horizontal offset from spoon centre"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "gripper_start_height",
+     "family": "standard",
+     "why_it_matters": "Higher starts require a longer controlled descent to a low-profile object.",
+     "applies_through": "simulator",
+     "levels": [
+      {
+       "label": "close_hover",
+       "low": 0.05,
+       "high": 0.1,
+       "unit": "m lowest open fingertip above table"
+      },
+      {
+       "label": "ordinary_hover",
+       "low": 0.1,
+       "high": 0.18,
+       "unit": "m lowest open fingertip above table"
+      },
+      {
+       "label": "high_hover",
+       "low": 0.18,
+       "high": 0.28,
+       "unit": "m lowest open fingertip above table"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "spoon_pickup_profile",
+     "family": "task_specific",
+     "why_it_matters": "A shallow spoon leaves little vertical finger contact area before the fingers hit the table.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "deep_profile",
+       "low": 0.013,
+       "high": 0.018,
+       "unit": "m flat spoon box height"
+      },
+      {
+       "label": "ordinary_profile",
+       "low": 0.008,
+       "high": 0.013,
+       "unit": "m flat spoon box height"
+      },
+      {
+       "label": "shallow_profile",
+       "low": 0.004,
+       "high": 0.008,
+       "unit": "m flat spoon box height"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "jaw_aperture_yaw_tolerance",
+     "family": "task_specific",
+     "why_it_matters": "Even with a correct grasp centre, a long spoon can span more than the 7.5 cm opening after a small yaw error.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "forgiving",
+       "low": 16.0,
+       "high": 25.0,
+       "unit": "degrees allowable yaw error"
+      },
+      {
+       "label": "ordinary",
+       "low": 10.0,
+       "high": 16.0,
+       "unit": "degrees allowable yaw error"
+      },
+      {
+       "label": "precise_alignment",
+       "low": 6.0,
+       "high": 10.0,
+       "unit": "degrees allowable yaw error"
+      }
+     ],
+     "default_level": 1
+    },
+    {
+     "name": "turn_for_full_plate_support",
+     "family": "task_specific",
+     "why_it_matters": "A long spoon may fit a square plate diagonally yet overhang it if released at its pickup yaw.",
+     "applies_through": "scene",
+     "levels": [
+      {
+       "label": "keep_pickup_yaw",
+       "low": 0.0,
+       "high": 0.0,
+       "unit": "degrees minimum turn"
+      },
+      {
+       "label": "small_correction",
+       "low": 0.0,
+       "high": 12.0,
+       "unit": "degrees minimum turn"
+      },
+      {
+       "label": "deliberate_turn",
+       "low": 12.0,
+       "high": 25.0,
+       "unit": "degrees minimum turn"
+      },
+      {
+       "label": "near_diagonal_turn",
+       "low": 25.0,
+       "high": 45.0,
+       "unit": "degrees minimum turn"
+      }
+     ],
+     "default_level": 0
+    }
+   ],
+   "not_applicable": [
+    {
+     "factor": "whether the spoon lies flat or stands on end",
+     "why": "The scene turn is yaw only. Swapping the length into the vertical dimension would represent a spoon balanced on end, not a realistic unsupported table pose."
+    }
+   ],
+   "rules": [
+    "Default levels are zero-based. Use them together for normal scenes, with a round flat plate and no clutter. Kind and location defaults apply only when clutter is enabled. Level order is a difficulty hypothesis to test, not an assumed result; assign a shared numeric endpoint to the first listed matching level.",
+    "Use one flat spoon box with length L, width W and height H. Use W from 0.024 to 0.052 m and keep dimensions and mass plausible together: reserve the heaviest spoons for serving-size utensils. H is the whole utensil's resting height, not sheet-metal thickness. Do not invent a separate handle, bowl grasp point or head-heavy mass distribution.",
+    "Use only flat round or square plates, 0.15 to 0.30 m in diameter or full side length. Do not substitute a walled container. Keep both initial task footprints fully on the table, disjoint with positive clearance, and all centres within the specified x and y bounds.",
+    "For each position score, first find the allowed x and y centre intervals for that footprint and yaw, considering the table and stated centre limits but not other objects. Map each interval linearly to [-1,1]; the score is the larger absolute mapped coordinate. Balance near, far, left and right samples rather than testing just one edge.",
+    "Sample signed spoon yaw within [-90,90] degrees. Measure jaw misalignment as the acute angle in the table plane between the spoon short axis and the initial finger closing axis. Keep the initial gripper orientation and opening fixed, and include mirrored yaws. The policy is free to rotate the gripper during execution.",
+    "Compute aperture tolerance from the true box, not the noisy reading: it is the first positive angle a for which W cos(a) + L sin(a) equals 0.075 m. This is a geometric measure for a centred enclosing grasp, not a ban on other grasps. Select L and W jointly to hit the tolerance bins.",
+    "For a centred spoon at a given yaw, edge clearance is the smallest signed distance of any footprint corner to the plate boundary, positive inside. Plate fit is the greatest such clearance over all yaws. For a round plate of radius R it is R minus half the spoon footprint diagonal. For a square, use its actual edges, not a circumscribed circle.",
+    "Compute minimum turn as the smallest change from pickup yaw, modulo 180 degrees, to any yaw with nonnegative centred edge clearance. Use both plate outlines in the zero-turn bin; positive-turn cases require a square plate. Include round/square pairs of equal full width where feasible, and never add an outline flag to the policy input if it does not normally receive one.",
+    "Compute transfer bearing from spoon centre to plate centre and balance both signs of lateral travel. Jointly sample the two centres: use translated pairs to test absolute position at fixed transfer vector, and equal-length transfers to test direction. Do not request combinations of position and distance bins that cannot coexist.",
+    "Use realistic boxes for all distractors, without initial overlaps. In a non-far location test, place one designated distractor as specified and keep extras far when possible. Balance the two single-lookalike classes separately. Include geometry-matched renamings as a null control: do not swap task identity, change the target pointer or give distractor poses to the policy.",
+    "Set the two effective friction coefficients separately. Use reachable, collision-free gripper starts, varying horizontal approach side as well as offset. Hold controller settings, timestep and episode horizon fixed.",
+    "For a noise draw with position scale s metres, add independent zero-mean Gaussian errors at each observation: standard deviation s per reported position coordinate, s/2 per reported size coordinate, and one degree per 0.001 m of s for reported orientations. Apply rotation noise as a small rotation and keep reported sizes positive. Do not perturb physics, identities or the evaluator's ground truth.",
+    "Use matched normal-versus-perturbed runs first, then allocate remaining scenes to feasible pairwise contrasts, especially profile versus noise, mass versus finger friction, yaw versus aperture tolerance, and plate fit versus required turn. Reuse seeds across contrasts and repeat noisy cases. When factors are geometrically coupled, record their realized values rather than claiming an independent sweep.",
+    "Keep the simulator's native task success as the primary outcome. Also distinguish missed pickup, loss during carry, obstacle contact and release error; after settling, record full-footprint support separately. If native success only requires the spoon centre on the plate, report overhang as a diagnostic, not as a native failure."
+   ]
+  },
+  "sweep_cases": 544,
+  "combined_cases": 300,
+  "example_sweep": [
+   {
+    "mode": "sweep",
+    "varied": "spoon_position",
+    "levels": {
+     "spoon_position": 0,
+     "spoon_yaw": 0,
+     "spoon_size": 1,
+     "plate_position": 0,
+     "plate_fit": 1,
+     "transfer_distance": 1,
+     "transfer_direction": 1,
+     "other_object_count": 0,
+     "other_object_kind": 0,
+     "other_object_location": 0,
+     "spoon_table_friction": 1,
+     "spoon_finger_friction": 1,
+     "spoon_mass": 1,
+     "numeric_observation_noise": 0,
+     "gripper_start_xy": 1,
+     "gripper_start_height": 1,
+     "spoon_pickup_profile": 1,
+     "jaw_aperture_yaw_tolerance": 1,
+     "turn_for_full_plate_support": 0
+    },
+    "values": {
+     "spoon_position": "0.158 normalized centre offset",
+     "spoon_yaw": "11.5 degrees of initial jaw misalignment",
+     "spoon_size": "0.166 m length",
+     "plate_position": "0.537 normalized centre offset",
+     "plate_fit": "0.0308 m best edge clearance",
+     "transfer_distance": "0.208 m between centres in xy",
+     "transfer_direction": "98 degrees from negative x",
+     "other_object_count": "0 objects",
+     "other_object_kind": "unrelated items such as an eraser, notepad or marker",
+     "other_object_location": "all distractor footprints at least 0.06 m from both task footprints and from the straight transfer segment",
+     "spoon_table_friction": "0.543 contact friction coefficient",
+     "spoon_finger_friction": "0.846 contact friction coefficient",
+     "spoon_mass": "0.0289 kg",
+     "numeric_observation_noise": "0 m position noise standard deviation",
+     "gripper_start_xy": "0.11 m horizontal offset from spoon centre",
+     "gripper_start_height": "0.113 m lowest open fingertip above table",
+     "spoon_pickup_profile": "0.0125 m flat spoon box height",
+     "jaw_aperture_yaw_tolerance": "14.4 degrees allowable yaw error",
+     "turn_for_full_plate_support": "0 degrees minimum turn"
+    }
+   }
+  ],
+  "example_combined": [
+   {
+    "mode": "combined",
+    "varied": null,
+    "levels": {
+     "spoon_position": 2,
+     "spoon_yaw": 0,
+     "spoon_size": 1,
+     "plate_position": 0,
+     "plate_fit": 3,
+     "transfer_distance": 3,
+     "transfer_direction": 1,
+     "other_object_count": 0,
+     "other_object_kind": 0,
+     "other_object_location": 0,
+     "spoon_table_friction": 3,
+     "spoon_finger_friction": 3,
+     "spoon_mass": 0,
+     "numeric_observation_noise": 1,
+     "gripper_start_xy": 1,
+     "gripper_start_height": 0,
+     "spoon_pickup_profile": 2,
+     "jaw_aperture_yaw_tolerance": 2,
+     "turn_for_full_plate_support": 1
+    },
+    "values": {
+     "spoon_position": "0.996 normalized centre offset",
+     "spoon_yaw": "8.7 degrees of initial jaw misalignment",
+     "spoon_size": "0.177 m length",
+     "plate_position": "0.0922 normalized centre offset",
+     "plate_fit": "0.00437 m best edge clearance",
+     "transfer_distance": "0.427 m between centres in xy",
+     "transfer_direction": "92.4 degrees from negative x",
+     "other_object_count": "0 objects",
+     "other_object_kind": "unrelated items such as an eraser, notepad or marker",
+     "other_object_location": "all distractor footprints at least 0.06 m from both task footprints and from the straight transfer segment",
+     "spoon_table_friction": "0.0985 contact friction coefficient",
+     "spoon_finger_friction": "0.19 contact friction coefficient",
+     "spoon_mass": "0.022 kg",
+     "numeric_observation_noise": "0.000935 m position noise standard deviation",
+     "gripper_start_xy": "0.0998 m horizontal offset from spoon centre",
+     "gripper_start_height": "0.0614 m lowest open fingertip above table",
+     "spoon_pickup_profile": "0.0063 m flat spoon box height",
+     "jaw_aperture_yaw_tolerance": "8.41 degrees allowable yaw error",
+     "turn_for_full_plate_support": "6.43 degrees minimum turn"
+    }
+   }
+  ],
+  "distinct_combined": 300
+ }
+}

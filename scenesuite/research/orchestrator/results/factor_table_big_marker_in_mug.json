@@ -1,0 +1,568 @@
+{
+ "task": "marker_in_mug",
+ "policies": [
+  "better_s0",
+  "better_s1"
+ ],
+ "default_pool": {
+  "scenes": 150,
+  "settles": 150,
+  "scripted_solves": 150,
+  "trials": 300,
+  "wins": 300,
+  "percent": 100.0,
+  "by_policy": {
+   "better_s0": 150,
+   "better_s1": 150
+  }
+ },
+ "factors": {
+  "pickup_reach": {
+   "family": "standard",
+   "measure": "object_base_distance",
+   "sets": null,
+   "levels": [
+    {
+     "label": "comfortable reach",
+     "default": true
+    },
+    {
+     "label": "tucked in",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "extended pickup",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "marker_yaw": {
+   "family": "standard",
+   "measure": null,
+   "sets": "object_yaw_deg",
+   "levels": [
+    {
+     "label": "near nominal",
+     "default": true
+    },
+    {
+     "label": "faces nearly aligned again",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "modest face skew",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "similar skew after a larger turn",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "diagonal pinch",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "marker_scale": {
+   "family": "standard",
+   "measure": null,
+   "sets": "object_size_scale",
+   "levels": [
+    {
+     "label": "large pinch surface",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "typical marker",
+     "default": true
+    },
+    {
+     "label": "small pinch surface",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "release_reach": {
+   "family": "standard",
+   "measure": "target_base_distance",
+   "sets": null,
+   "levels": [
+    {
+     "label": "comfortable reach",
+     "default": true
+    },
+    {
+     "label": "tucked-in mug",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "extended insertion",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "mug_aperture": {
+   "family": "standard",
+   "measure": null,
+   "sets": "target_size_scale",
+   "levels": [
+    {
+     "label": "wide mouth",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "ordinary mouth",
+     "default": true
+    },
+    {
+     "label": "narrow mouth",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "transfer_length": {
+   "family": "standard",
+   "measure": "carry_distance",
+   "sets": null,
+   "levels": [
+    {
+     "label": "short but separated",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "ordinary transfer",
+     "default": true
+    },
+    {
+     "label": "long traverse",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "transfer_direction": {
+   "family": "standard",
+   "measure": "degrees(atan2(sin(radians(carry_bearing_deg - 45)), cos(radians(carry_bearing_deg - 45))))",
+   "sets": null,
+   "levels": [
+    {
+     "label": "leftward as written",
+     "default": true
+    },
+    {
+     "label": "rightward mirror",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "back toward robot",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "out away from robot",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "rim_lift": {
+   "family": "task_specific",
+   "measure": null,
+   "sets": "target_height_scale",
+   "levels": [
+    {
+     "label": "low rim",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "ordinary rim",
+     "default": true
+    },
+    {
+     "label": "high rim",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "shaft_above_rim": {
+   "family": "task_specific",
+   "measure": "H - target_height",
+   "sets": null,
+   "levels": [
+    {
+     "label": "long exposed section",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "ordinary exposed section",
+     "default": true
+    },
+    {
+     "label": "little exposed shaft",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "descent_drift_budget": {
+   "family": "task_specific",
+   "measure": "fit_margin / target_height",
+   "sets": null,
+   "levels": [
+    {
+     "label": "forgiving descent",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "ordinary drift budget",
+     "default": true
+    },
+    {
+     "label": "straight descent needed",
+     "default": false,
+     "requested": 30,
+     "built": 30,
+     "scenes": 30,
+     "settles": 30,
+     "scripted_solves": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "by_policy": {
+      "better_s0": 30,
+      "better_s1": 30
+     },
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  }
+ }
+}

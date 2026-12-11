@@ -1,0 +1,1114 @@
+{
+ "task": "marker_in_mug",
+ "policies": [
+  "better_s0",
+  "better_s1"
+ ],
+ "default_pool": {
+  "scenes": 200,
+  "settles": 200,
+  "scripted": 200,
+  "trials": 400,
+  "wins": 400,
+  "percent": 100.0,
+  "scripted_percent": 100.0
+ },
+ "combined": {
+  "scenes": 300,
+  "settles": 299,
+  "scripted": 203,
+  "trials": 598,
+  "wins": 66,
+  "percent": 11.0,
+  "scripted_percent": 67.9
+ },
+ "factors": {
+  "tracker_jitter": {
+   "family": "sees_badly",
+   "levels": [
+    {
+     "label": "clean reading",
+     "default": true
+    },
+    {
+     "label": "millimetric jitter",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "jitter comparable to half the marker width",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "jitter comparable to the marker width",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 58,
+     "percent": 96.7,
+     "scripted_percent": 100.0,
+     "change_points": -3.3,
+     "z": -3.66,
+     "marked": true
+    }
+   ]
+  },
+  "tracker_registration": {
+   "family": "sees_badly",
+   "levels": [
+    {
+     "label": "registered",
+     "default": true
+    },
+    {
+     "label": "slightly off centre",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "near the edge of the marker",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "off by more than a marker width",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 29,
+     "percent": 48.3,
+     "scripted_percent": 100.0,
+     "change_points": -51.7,
+     "z": -14.89,
+     "marked": true
+    }
+   ]
+  },
+  "intermittent_occlusion": {
+   "family": "sees_badly",
+   "levels": [
+    {
+     "label": "fresh every frame",
+     "default": true
+    },
+    {
+     "label": "occasional repeat",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "frequent repeats",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "runs of stale positions",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "tracking_latency": {
+   "family": "sees_badly",
+   "levels": [
+    {
+     "label": "synchronous",
+     "default": true
+    },
+    {
+     "label": "67 to 133 ms old",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "200 to 333 ms old",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "400 to 667 ms old",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "table_contact": {
+   "family": "world_differs",
+   "levels": [
+    {
+     "label": "normal table",
+     "default": true
+    },
+    {
+     "label": "grabby mat",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "slick surface",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "very slick surface",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "pad_traction": {
+   "family": "world_differs",
+   "levels": [
+    {
+     "label": "clean rubber",
+     "default": true
+    },
+    {
+     "label": "worn pads",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "poor traction",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "almost no traction",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 27,
+     "trials": 60,
+     "wins": 55,
+     "percent": 91.7,
+     "scripted_percent": 90.0,
+     "change_points": -8.3,
+     "z": -5.81,
+     "marked": true
+    }
+   ]
+  },
+  "mass_at_fixed_size": {
+   "family": "world_differs",
+   "levels": [
+    {
+     "label": "expected mass",
+     "default": true
+    },
+    {
+     "label": "light shell",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "dense fill",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "heavy insert",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "closing_strength": {
+   "family": "robot_off",
+   "levels": [
+    {
+     "label": "rated force",
+     "default": true
+    },
+    {
+     "label": "derated",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "weak",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "barely closing under load",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 59,
+     "percent": 98.3,
+     "scripted_percent": 100.0,
+     "change_points": -1.7,
+     "z": -2.58,
+     "marked": true
+    }
+   ]
+  },
+  "fingertip_jitter": {
+   "family": "robot_off",
+   "levels": [
+    {
+     "label": "steady",
+     "default": true
+    },
+    {
+     "label": "fine tremor",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "several millimetres",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "marker-width excursions",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 55,
+     "percent": 91.7,
+     "scripted_percent": 100.0,
+     "change_points": -8.3,
+     "z": -5.81,
+     "marked": true
+    }
+   ]
+  },
+  "command_queue": {
+   "family": "robot_off",
+   "levels": [
+    {
+     "label": "no queue",
+     "default": true
+    },
+    {
+     "label": "one or two cycles",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "several cycles",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 41,
+     "percent": 68.3,
+     "scripted_percent": 100.0,
+     "change_points": -31.7,
+     "z": -11.49,
+     "marked": true
+    },
+    {
+     "label": "roughly half a second",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 0,
+     "percent": 0.0,
+     "scripted_percent": 100.0,
+     "change_points": -100.0,
+     "z": -21.45,
+     "marked": true
+    }
+   ]
+  },
+  "tool_point_registration": {
+   "family": "robot_off",
+   "levels": [
+    {
+     "label": "calibrated",
+     "default": true
+    },
+    {
+     "label": "small tool offset",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "half-width offset",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "large tool offset",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 32,
+     "percent": 53.3,
+     "scripted_percent": 100.0,
+     "change_points": -46.7,
+     "z": -14.1,
+     "marked": true
+    }
+   ]
+  },
+  "pregrasp_bump": {
+   "family": "changes_mid_task",
+   "levels": [
+    {
+     "label": "undisturbed",
+     "default": true
+    },
+    {
+     "label": "shift within about one marker width",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 0,
+     "percent": 0.0,
+     "scripted_percent": 100.0,
+     "change_points": -100.0,
+     "z": -21.45,
+     "marked": true
+    },
+    {
+     "label": "knocked clear of the intended grasp",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 0,
+     "percent": 0.0,
+     "scripted_percent": 100.0,
+     "change_points": -100.0,
+     "z": -21.45,
+     "marked": true
+    },
+    {
+     "label": "new pickup location",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 0,
+     "percent": 0.0,
+     "scripted_percent": 100.0,
+     "change_points": -100.0,
+     "z": -21.45,
+     "marked": true
+    }
+   ]
+  },
+  "marker_gauge": {
+   "family": "scene_unexpected",
+   "levels": [
+    {
+     "label": "thicker barrel",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "written dimensions",
+     "default": true
+    },
+    {
+     "label": "just below nominal width",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "slimmest real markers",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "mug_opening": {
+   "family": "scene_unexpected",
+   "levels": [
+    {
+     "label": "wide mouth",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "nominal mouth",
+     "default": true
+    },
+    {
+     "label": "slightly narrower",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "narrow mouth",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "mug_rim_height": {
+   "family": "scene_unexpected",
+   "levels": [
+    {
+     "label": "low rim",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "nominal rim",
+     "default": true
+    },
+    {
+     "label": "raised rim",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "tall rim",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "outer_reach": {
+   "family": "scene_unexpected",
+   "levels": [
+    {
+     "label": "both within ordinary reach",
+     "default": true
+    },
+    {
+     "label": "one farther endpoint",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "outer table reach",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  },
+  "desk_cup_contents": {
+   "family": "object_differs",
+   "levels": [
+    {
+     "label": "familiar object",
+     "default": true
+    },
+    {
+     "label": "substantial easy-to-pinch desk items",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "narrow upright writers",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "low block or flat desk piece",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 11,
+     "percent": 18.3,
+     "scripted_percent": 100.0,
+     "change_points": -81.7,
+     "z": -19.12,
+     "marked": true
+    },
+    {
+     "label": "tiny even when stood on end",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 1,
+     "trials": 60,
+     "wins": 0,
+     "percent": 0.0,
+     "scripted_percent": 3.3,
+     "change_points": -100.0,
+     "z": -21.45,
+     "marked": true
+    }
+   ]
+  },
+  "pickup_beside_mug_wall": {
+   "family": "task_specific",
+   "levels": [
+    {
+     "label": "separate pickup area",
+     "default": true
+    },
+    {
+     "label": "pickup near mug",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "pickup alongside wall",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 52,
+     "percent": 86.7,
+     "scripted_percent": 100.0,
+     "change_points": -13.3,
+     "z": -7.37,
+     "marked": true
+    }
+   ]
+  },
+  "mug_in_pickup_approach": {
+   "family": "task_specific",
+   "levels": [
+    {
+     "label": "mug clear of approach line",
+     "default": true
+    },
+    {
+     "label": "approach skirts rim",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    },
+    {
+     "label": "mug across approach line",
+     "default": false,
+     "scenes": 30,
+     "settles": 30,
+     "scripted": 30,
+     "trials": 60,
+     "wins": 60,
+     "percent": 100.0,
+     "scripted_percent": 100.0,
+     "change_points": 0.0,
+     "z": 0.0,
+     "marked": false
+    }
+   ]
+  }
+ },
+ "objects": {
+  "clip": {
+   "scenes": 16,
+   "settles": 16,
+   "scripted": 16,
+   "trials": 32,
+   "wins": 2,
+   "percent": 6.2,
+   "scripted_percent": 100.0,
+   "height_cm": 0.9,
+   "width_cm": 1.8,
+   "length_cm": 3.2
+  },
+  "crayon": {
+   "scenes": 7,
+   "settles": 7,
+   "scripted": 7,
+   "trials": 14,
+   "wins": 14,
+   "percent": 100.0,
+   "scripted_percent": 100.0,
+   "height_cm": 9.0,
+   "width_cm": 0.8,
+   "length_cm": 0.8
+  },
+  "dice": {
+   "scenes": 14,
+   "settles": 14,
+   "scripted": 14,
+   "trials": 28,
+   "wins": 9,
+   "percent": 32.1,
+   "scripted_percent": 100.0,
+   "height_cm": 1.6,
+   "width_cm": 1.6,
+   "length_cm": 1.6
+  },
+  "eraser": {
+   "scenes": 11,
+   "settles": 11,
+   "scripted": 11,
+   "trials": 22,
+   "wins": 22,
+   "percent": 100.0,
+   "scripted_percent": 100.0,
+   "height_cm": 8.5,
+   "width_cm": 2.5,
+   "length_cm": 3.7
+  },
+  "glue-stick": {
+   "scenes": 9,
+   "settles": 9,
+   "scripted": 9,
+   "trials": 18,
+   "wins": 18,
+   "percent": 100.0,
+   "scripted_percent": 100.0,
+   "height_cm": 8.0,
+   "width_cm": 2.5,
+   "length_cm": 2.5
+  },
+  "pen": {
+   "scenes": 5,
+   "settles": 5,
+   "scripted": 5,
+   "trials": 10,
+   "wins": 10,
+   "percent": 100.0,
+   "scripted_percent": 100.0,
+   "height_cm": 14.0,
+   "width_cm": 1.0,
+   "length_cm": 1.2
+  },
+  "pen barrel": {
+   "scenes": 7,
+   "settles": 7,
+   "scripted": 7,
+   "trials": 14,
+   "wins": 14,
+   "percent": 100.0,
+   "scripted_percent": 100.0,
+   "height_cm": 14.0,
+   "width_cm": 1.0,
+   "length_cm": 1.0
+  },
+  "pencil": {
+   "scenes": 11,
+   "settles": 11,
+   "scripted": 11,
+   "trials": 22,
+   "wins": 22,
+   "percent": 100.0,
+   "scripted_percent": 100.0,
+   "height_cm": 19.0,
+   "width_cm": 0.7,
+   "length_cm": 0.7
+  },
+  "pony bead": {
+   "scenes": 9,
+   "settles": 9,
+   "scripted": 0,
+   "trials": 18,
+   "wins": 0,
+   "percent": 0.0,
+   "scripted_percent": 0.0,
+   "height_cm": 0.8,
+   "width_cm": 0.8,
+   "length_cm": 0.8
+  },
+  "security screw": {
+   "scenes": 9,
+   "settles": 9,
+   "scripted": 0,
+   "trials": 18,
+   "wins": 0,
+   "percent": 0.0,
+   "scripted_percent": 0.0,
+   "height_cm": 0.8,
+   "width_cm": 0.8,
+   "length_cm": 1.5
+  },
+  "set screw": {
+   "scenes": 12,
+   "settles": 12,
+   "scripted": 1,
+   "trials": 24,
+   "wins": 0,
+   "percent": 0.0,
+   "scripted_percent": 8.3,
+   "height_cm": 1.0,
+   "width_cm": 0.6,
+   "length_cm": 0.6
+  },
+  "vial": {
+   "scenes": 10,
+   "settles": 10,
+   "scripted": 10,
+   "trials": 20,
+   "wins": 20,
+   "percent": 100.0,
+   "scripted_percent": 100.0,
+   "height_cm": 6.0,
+   "width_cm": 2.0,
+   "length_cm": 2.0
+  }
+ }
+}

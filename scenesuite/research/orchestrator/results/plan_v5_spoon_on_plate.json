@@ -1,0 +1,1243 @@
+{
+ "key": "spoon_on_plate",
+ "task": {
+  "id": "dev_v0_0094",
+  "text": "put the spoon on the white plate on the table",
+  "contract": {
+   "object": "spoon",
+   "target": "white plate",
+   "relation": "on",
+   "object_name": "spoon",
+   "target_name": "plate"
+  },
+  "donor_vote_passed": true
+ },
+ "base_scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.18,
+    0.04,
+    0.02
+   ],
+   "xy_m": [
+    0.45,
+    -0.18
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "surface",
+   "footprint": "round",
+   "half_m": 0.125,
+   "height_m": 0.02,
+   "xy_m": [
+    0.55,
+    0.12
+   ]
+  }
+ },
+ "from_plan": "plan_v4_spoon_on_plate.json",
+ "offered_objects": [
+  "afro pick",
+  "aligner",
+  "animal",
+  "apple",
+  "aspergill",
+  "banana",
+  "bar",
+  "barrel adjuster",
+  "bear",
+  "berry pick",
+  "block",
+  "bock",
+  "bottle",
+  "breakaway seal",
+  "brick",
+  "brittle shard",
+  "brow wax",
+  "brush",
+  "brussels sprout",
+  "burette",
+  "calculator",
+  "calk",
+  "callus file",
+  "can",
+  "candied peel",
+  "candy",
+  "candy melt",
+  "capsule",
+  "car",
+  "carrot",
+  "cart",
+  "case",
+  "catheter",
+  "cellular telephone",
+  "charger",
+  "chessman",
+  "circle",
+  "clip",
+  "cold mirror",
+  "commutator",
+  "conductivity probe",
+  "controller",
+  "cord end",
+  "corn",
+  "corner file",
+  "cover",
+  "crystal pickup",
+  "cube",
+  "cup",
+  "cupcake pick",
+  "cutlery",
+  "cylinder",
+  "dart tip",
+  "depth rule",
+  "detail trimmer",
+  "dibble",
+  "dice",
+  "diestock",
+  "dimple key",
+  "disk",
+  "doll",
+  "donut",
+  "door",
+  "driver",
+  "drum key",
+  "dumdum",
+  "durometer",
+  "egg",
+  "elastic",
+  "elastic placer",
+  "eraser",
+  "eyedropper",
+  "eyelash curler",
+  "filter screen",
+  "fishing pole",
+  "flashlight",
+  "fork",
+  "frankfurter",
+  "frother",
+  "fruit",
+  "funnel",
+  "garlic",
+  "gasket",
+  "glasses",
+  "golf club",
+  "grub screw",
+  "half-round file",
+  "head",
+  "hex bit",
+  "hex stock",
+  "holder",
+  "hotdog",
+  "ice pop",
+  "icing rose",
+  "irrigation tip",
+  "jar",
+  "jerky strip",
+  "key",
+  "key vise",
+  "knife",
+  "knockout plug",
+  "ladle",
+  "lash applicator",
+  "leash",
+  "lemon",
+  "leverback",
+  "lifeline",
+  "light panel",
+  "logic probe",
+  "loupe",
+  "machine screw",
+  "maker",
+  "marker",
+  "martingale",
+  "mascara cake",
+  "melodica mouthpiece",
+  "memory device",
+  "model tooth",
+  "mug",
+  "nail puller",
+  "navy bean",
+  "needle file",
+  "nose flute",
+  "orange",
+  "package",
+  "patriarchal cross",
+  "peep sight",
+  "pen",
+  "pencil",
+  "pencil extender",
+  "pepper",
+  "peridot",
+  "personal alarm",
+  "pin pusher",
+  "pine sprig",
+  "pineapple",
+  "plug",
+  "plush",
+  "pod",
+  "port blocker",
+  "potholder",
+  "push coupling",
+  "ramrod",
+  "rca jack",
+  "rectangle",
+  "remote",
+  "ring",
+  "ripcord",
+  "rose pick",
+  "sail slug",
+  "salsify",
+  "salt token",
+  "scissors",
+  "screwdriver",
+  "seam gauge",
+  "shaker",
+  "shark tooth",
+  "shedding blade",
+  "shumai",
+  "sloe",
+  "socket",
+  "socket extension",
+  "spatula",
+  "sponge",
+  "spoon",
+  "sprinkler riser",
+  "spudger",
+  "square",
+  "stent",
+  "stopper",
+  "strainer",
+  "straw",
+  "string mute",
+  "string straightener",
+  "sultana",
+  "sunglasses",
+  "sweet",
+  "switch lever",
+  "switch tip",
+  "tape",
+  "taw",
+  "teacup",
+  "tonette",
+  "tongs",
+  "tool",
+  "torch",
+  "toy",
+  "track spacer",
+  "treenail",
+  "triangle",
+  "trs plug",
+  "tube",
+  "ultrasonic tip",
+  "vial",
+  "video transmitter",
+  "wall plug",
+  "wasabi",
+  "waveguide",
+  "wax bead",
+  "wedge"
+ ],
+ "plan": {
+  "factors": [
+   {
+    "name": "reading_jitter",
+    "family": "sees_badly",
+    "source": "standard",
+    "sets": "obs_noise_m",
+    "meaning": "random error on the object position the policy reads, fresh every frame",
+    "real_world_cause": "Dim light or flickering reflections make the tracker localize the spoon inconsistently.",
+    "how_it_shows": "Only the reported object position gets a fresh error each frame. Even a resting spoon appears to move, so the fingertips can chase the reading instead of settling on opposite sides of the spoon.",
+    "planner_name": "tracking_jitter",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 0.0,
+      "high": 0.0
+     },
+     {
+      "label": "0.25 cm",
+      "low": 0.0025,
+      "high": 0.0025,
+      "value": 0.0025
+     },
+     {
+      "label": "0.5 cm",
+      "low": 0.005,
+      "high": 0.005,
+      "value": 0.005
+     },
+     {
+      "label": "1 cm",
+      "low": 0.01,
+      "high": 0.01,
+      "value": 0.01
+     },
+     {
+      "label": "2 cm",
+      "low": 0.02,
+      "high": 0.02,
+      "value": 0.02
+     },
+     {
+      "label": "3 cm",
+      "low": 0.03,
+      "high": 0.03,
+      "value": 0.03
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "reading_offset",
+    "family": "sees_badly",
+    "source": "standard",
+    "sets": "obs_bias_m",
+    "meaning": "constant offset on the object position the policy reads",
+    "real_world_cause": "A bumped camera leaves the utensil tracker registered to the wrong table coordinates.",
+    "how_it_shows": "The object reading is displaced in one fixed table-plane direction throughout the attempt. Averaging frames does not fix it; the reported grasp point and the real contact point stay apart.",
+    "planner_name": "tracker_misregistration",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 0.0,
+      "high": 0.0
+     },
+     {
+      "label": "0.5 cm",
+      "low": 0.005,
+      "high": 0.005,
+      "value": 0.005
+     },
+     {
+      "label": "1 cm",
+      "low": 0.01,
+      "high": 0.01,
+      "value": 0.01
+     },
+     {
+      "label": "1.5 cm",
+      "low": 0.015,
+      "high": 0.015,
+      "value": 0.015
+     },
+     {
+      "label": "2 cm",
+      "low": 0.02,
+      "high": 0.02,
+      "value": 0.02
+     },
+     {
+      "label": "3 cm",
+      "low": 0.03,
+      "high": 0.03,
+      "value": 0.03
+     },
+     {
+      "label": "4.5 cm",
+      "low": 0.045,
+      "high": 0.045,
+      "value": 0.045
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "stale_readings",
+    "family": "sees_badly",
+    "source": "standard",
+    "sets": "obs_dropout",
+    "meaning": "share of frames whose reading is the previous one",
+    "real_world_cause": "Glare or a hand in front of the camera intermittently prevents a fresh localization.",
+    "how_it_shows": "On affected frames the tracker repeats a position rather than returning zero. This can be inconsequential at rest but can hide a slide as the fingers approach or a slip during transport.",
+    "planner_name": "intermittent_visibility",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 0.0,
+      "high": 0.0
+     },
+     {
+      "label": "25% of frames",
+      "low": 0.25,
+      "high": 0.25,
+      "value": 0.25
+     },
+     {
+      "label": "50% of frames",
+      "low": 0.5,
+      "high": 0.5,
+      "value": 0.5
+     },
+     {
+      "label": "90% of frames",
+      "low": 0.9,
+      "high": 0.9,
+      "value": 0.9
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "late_readings",
+    "family": "sees_badly",
+    "source": "standard",
+    "sets": "obs_delay_frames",
+    "meaning": "age of the reading",
+    "real_world_cause": "A buffered tracking pipeline delivers object estimates late even when every frame is available.",
+    "how_it_shows": "The policy compares a current hand pose with an older object position. During motion these can indicate a grasp error that no longer exists, or conceal one that just occurred.",
+    "planner_name": "tracking_latency",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 0.0,
+      "high": 0.0
+     },
+     {
+      "label": "2 frames (0.13 s)",
+      "low": 2,
+      "high": 2,
+      "value": 2
+     },
+     {
+      "label": "5 frames (0.33 s)",
+      "low": 5,
+      "high": 5,
+      "value": 5
+     },
+     {
+      "label": "10 frames (0.67 s)",
+      "low": 10,
+      "high": 10,
+      "value": 10
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "table_friction",
+    "family": "world_differs",
+    "source": "standard",
+    "sets": "friction_table_scale",
+    "meaning": "friction between object and table",
+    "real_world_cause": "A rubberized placemat holds cutlery in place; a polished or greasy tabletop lets it skate.",
+    "how_it_shows": "Table friction is not an input. On first off-centre finger contact, the object position may barely change on the mat or move out of the closing gap on the slick table. This tests lateral resistance, not adhesion during lift.",
+    "planner_name": "table_slide_resistance",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "2 times normal",
+      "low": 2.0,
+      "high": 2.0,
+      "value": 2.0
+     },
+     {
+      "label": "0.25 times normal",
+      "low": 0.25,
+      "high": 0.25,
+      "value": 0.25
+     },
+     {
+      "label": "0.05 times normal",
+      "low": 0.05,
+      "high": 0.05,
+      "value": 0.05
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pad_friction",
+    "family": "world_differs",
+    "source": "standard",
+    "sets": "friction_finger_scale",
+    "meaning": "friction between object and finger pads",
+    "real_world_cause": "Worn, dusty or oily finger pads have less traction on cutlery than clean rubber.",
+    "how_it_shows": "The approach and close command can both be correct. The failure appears afterward: the object rises less than the hand, slides relative to it during the carry, or drops before release.",
+    "planner_name": "pad_traction",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "0.5 times normal",
+      "low": 0.5,
+      "high": 0.5,
+      "value": 0.5
+     },
+     {
+      "label": "0.2 times normal",
+      "low": 0.2,
+      "high": 0.2,
+      "value": 0.2
+     },
+     {
+      "label": "0.1 times normal",
+      "low": 0.1,
+      "high": 0.1,
+      "value": 0.1
+     },
+     {
+      "label": "0.03 times normal",
+      "low": 0.03,
+      "high": 0.03,
+      "value": 0.03
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "object_mass",
+    "family": "world_differs",
+    "source": "standard",
+    "sets": "object_mass_scale",
+    "meaning": "mass of the object",
+    "real_world_cause": "Hollow plastic and solid metal implements can have similar dimensions but very different weights.",
+    "how_it_shows": "The size reading is unchanged and there is no mass reading. A light object is easier to lift but easier to push aside; a heavy one can remain on the table or slide down between closed pads.",
+    "planner_name": "weight_for_size",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "0.5 times normal",
+      "low": 0.5,
+      "high": 0.5,
+      "value": 0.5
+     },
+     {
+      "label": "2.5 times normal",
+      "low": 2.5,
+      "high": 2.5,
+      "value": 2.5
+     },
+     {
+      "label": "6 times normal",
+      "low": 6.0,
+      "high": 6.0,
+      "value": 6.0
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "grip_force",
+    "family": "robot_off",
+    "source": "standard",
+    "sets": "grip_force_scale",
+    "meaning": "closing force of the gripper",
+    "real_world_cause": "A force limit or a weak actuator reduces the pinch force even with clean pads.",
+    "how_it_shows": "The same close command produces less clamping force. The hand can bracket the spoon accurately but fail to make its position follow the fingertips on lift.",
+    "planner_name": "weak_closure",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "0.6 times normal",
+      "low": 0.6,
+      "high": 0.6,
+      "value": 0.6
+     },
+     {
+      "label": "0.3 times normal",
+      "low": 0.3,
+      "high": 0.3,
+      "value": 0.3
+     },
+     {
+      "label": "0.15 times normal",
+      "low": 0.15,
+      "high": 0.15,
+      "value": 0.15
+     },
+     {
+      "label": "0.075 times normal",
+      "low": 0.075,
+      "high": 0.075,
+      "value": 0.075
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "command_jitter",
+    "family": "robot_off",
+    "source": "standard",
+    "sets": "action_noise_m",
+    "meaning": "random error on the commanded fingertip position, fresh every frame",
+    "real_world_cause": "Unsteady servo control makes the fingertips jitter near the requested point.",
+    "how_it_shows": "A fresh position error acts on the fingertip command each frame, not on the measured spoon. A steady requested pinch can become alternating misses or contacts with the tabletop.",
+    "planner_name": "endpoint_jitter",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 0.0,
+      "high": 0.0
+     },
+     {
+      "label": "0.25 cm",
+      "low": 0.0025,
+      "high": 0.0025,
+      "value": 0.0025
+     },
+     {
+      "label": "0.5 cm",
+      "low": 0.005,
+      "high": 0.005,
+      "value": 0.005
+     },
+     {
+      "label": "1 cm",
+      "low": 0.01,
+      "high": 0.01,
+      "value": 0.01
+     },
+     {
+      "label": "2 cm",
+      "low": 0.02,
+      "high": 0.02,
+      "value": 0.02
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "command_delay",
+    "family": "robot_off",
+    "source": "standard",
+    "sets": "action_delay_frames",
+    "meaning": "frames between a command and its execution",
+    "real_world_cause": "A queued controller executes commands generated for an earlier state.",
+    "how_it_shows": "Object readings can be current while the hand is still executing an old approach, closure or transfer command. A correction after a bump can be right when sent and wrong when executed.",
+    "planner_name": "command_latency",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 0.0,
+      "high": 0.0
+     },
+     {
+      "label": "1 frames (0.07 s)",
+      "low": 1,
+      "high": 1,
+      "value": 1
+     },
+     {
+      "label": "2 frames (0.13 s)",
+      "low": 2,
+      "high": 2,
+      "value": 2
+     },
+     {
+      "label": "3 frames (0.20 s)",
+      "low": 3,
+      "high": 3,
+      "value": 3
+     },
+     {
+      "label": "5 frames (0.33 s)",
+      "low": 5,
+      "high": 5,
+      "value": 5
+     },
+     {
+      "label": "8 frames (0.53 s)",
+      "low": 8,
+      "high": 8,
+      "value": 8
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "calibration_error",
+    "family": "robot_off",
+    "source": "standard",
+    "sets": "calibration_offset_m",
+    "meaning": "camera-to-robot error: object and target both read shifted",
+    "real_world_cause": "A miscalibrated tool centre shifts where the fingertips actually go.",
+    "how_it_shows": "Unlike a tracker bias, the object position is correct. The executed hand position is offset from the requested point in a consistent table-plane direction, affecting both pinch and release.",
+    "planner_name": "hand_calibration",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 0.0,
+      "high": 0.0
+     },
+     {
+      "label": "0.5 cm",
+      "low": 0.005,
+      "high": 0.005,
+      "value": 0.005
+     },
+     {
+      "label": "1 cm",
+      "low": 0.01,
+      "high": 0.01,
+      "value": 0.01
+     },
+     {
+      "label": "1.5 cm",
+      "low": 0.015,
+      "high": 0.015,
+      "value": 0.015
+     },
+     {
+      "label": "2 cm",
+      "low": 0.02,
+      "high": 0.02,
+      "value": 0.02
+     },
+     {
+      "label": "3 cm",
+      "low": 0.03,
+      "high": 0.03,
+      "value": 0.03
+     },
+     {
+      "label": "4.5 cm",
+      "low": 0.045,
+      "high": 0.045,
+      "value": 0.045
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "knock",
+    "family": "changes_mid_task",
+    "source": "standard",
+    "sets": "nudge_slide_m",
+    "meaning": "the object is knocked before the pickup, hard enough to slide this far",
+    "real_world_cause": "A diner or another utensil knocks the spoon during the approach.",
+    "how_it_shows": "At a sampled frame from 3 to 12 the actual object slides in a sampled direction. With live sensing its new position is available on the next frame. This tests whether the hand redirects before closing, not whether it hits the old point.",
+    "planner_name": "pregrasp_bump",
+    "levels": [
+     {
+      "label": "normal",
+      "low": 0.0,
+      "high": 0.0
+     },
+     {
+      "label": "1 cm",
+      "low": 0.01,
+      "high": 0.01,
+      "value": 0.01
+     },
+     {
+      "label": "3 cm",
+      "low": 0.03,
+      "high": 0.03,
+      "value": 0.03
+     },
+     {
+      "label": "6 cm",
+      "low": 0.06,
+      "high": 0.06,
+      "value": 0.06
+     },
+     {
+      "label": "12 cm",
+      "low": 0.12,
+      "high": 0.12,
+      "value": 0.12
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "utensil_heading",
+    "family": "scene_unexpected",
+    "real_world_cause": "The spoon has been laid diagonal or crosswise instead of pointing away from the robot.",
+    "how_it_shows": "Yaw rotates the long edge and the axis across which the fingers must bracket it. It does not change the reported local width or make the round plate larger or smaller.",
+    "sets": "object_yaw_deg",
+    "levels": [
+     {
+      "label": "length along x",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slanted",
+      "low": 12,
+      "high": 30,
+      "both_signs": true
+     },
+     {
+      "label": "diagonal",
+      "low": 40,
+      "high": 65,
+      "both_signs": true
+     },
+     {
+      "label": "crosswise",
+      "low": 76,
+      "high": 90,
+      "both_signs": true
+     }
+    ],
+    "default_level": 0,
+    "source": "planner"
+   },
+   {
+    "name": "utensil_size",
+    "family": "scene_unexpected",
+    "real_world_cause": "The diner uses a larger table spoon or a smaller, lower-profile one.",
+    "how_it_shows": "All three extent readings change. The stock spoon is 20 mm high; the smallest band brings it to about 15\u201316 mm, reducing pad contact height above the table. Realistic uniform shrinking alone cannot bring its 40 mm width below 15 mm.",
+    "sets": "object_size_scale",
+    "levels": [
+     {
+      "label": "more height for pad contact",
+      "low": 1.08,
+      "high": 1.22
+     },
+     {
+      "label": "stock",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "just below stock height",
+      "low": 0.88,
+      "high": 0.97
+     },
+     {
+      "label": "low small spoon",
+      "low": 0.73,
+      "high": 0.81
+     }
+    ],
+    "default_level": 1,
+    "source": "planner"
+   },
+   {
+    "name": "utensil_span",
+    "family": "scene_unexpected",
+    "real_world_cause": "A serving utensil has a longer handle without any extra thickness to grasp.",
+    "how_it_shows": "For the spoon, length increases without increasing W or H. The ends sweep farther than the centre and approach the plate edge even for a centred release.",
+    "sets": "object_length_scale",
+    "levels": [
+     {
+      "label": "stock span",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "long handle",
+      "low": 1.1,
+      "high": 1.22
+     },
+     {
+      "label": "nearly a plate diameter long",
+      "low": 1.32,
+      "high": 1.385
+     }
+    ],
+    "default_level": 0,
+    "source": "planner"
+   },
+   {
+    "name": "plate_landing_area",
+    "family": "scene_unexpected",
+    "real_world_cause": "A side plate is supplied instead of a dinner plate.",
+    "how_it_shows": "The reported target radius shrinks. On the smallest plate the stock spoon can overhang even when centred; it is still a valid surface placement, but an off-centre release leaves less support.",
+    "sets": "target_size_scale",
+    "levels": [
+     {
+      "label": "generous plate",
+      "low": 1.04,
+      "high": 1.115
+     },
+     {
+      "label": "regular plate",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "little room beyond the ends",
+      "low": 0.79,
+      "high": 0.88
+     },
+     {
+      "label": "overhanging ends",
+      "low": 0.605,
+      "high": 0.71
+     }
+    ],
+    "default_level": 1,
+    "source": "planner"
+   },
+   {
+    "name": "plate_step_height",
+    "family": "scene_unexpected",
+    "real_world_cause": "Plates of the same diameter can have different thicknesses.",
+    "how_it_shows": "Target height changes the elevation of the landing surface and the step the spoon must clear going from table to plate. The plate is not a container with a wall around the landing point.",
+    "sets": "target_height_scale",
+    "levels": [
+     {
+      "label": "low step",
+      "low": 0.76,
+      "high": 0.9
+     },
+     {
+      "label": "stock thickness",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "raised surface",
+      "low": 1.13,
+      "high": 1.28
+     },
+     {
+      "label": "thick plate",
+      "low": 1.35,
+      "high": 1.49
+     }
+    ],
+    "default_level": 1,
+    "source": "planner"
+   },
+   {
+    "name": "farther_endpoint",
+    "family": "scene_unexpected",
+    "real_world_cause": "Either the utensil or the plate is set out at the far side of the workspace.",
+    "how_it_shows": "At least one of the measured pickup and release positions requires greater horizontal extension from the base. This distinguishes failing to reach a grasp or release from losing the spoon during transport.",
+    "measure": "max(object_base_distance, target_base_distance)",
+    "levels": [
+     {
+      "label": "both comfortably inboard",
+      "low": 0.3,
+      "high": 0.64
+     },
+     {
+      "label": "one endpoint far",
+      "low": 0.64,
+      "high": 0.7
+     },
+     {
+      "label": "extended toward a far corner",
+      "low": 0.7,
+      "high": 0.761
+     }
+    ],
+    "default_level": 0,
+    "source": "planner"
+   },
+   {
+    "name": "other_plate_items",
+    "family": "object_differs",
+    "real_world_cause": "A place setting can have serving implements, flat cutlery, picks or small food items to put on the plate.",
+    "how_it_shows": "The policy gets a different box's actual extents and pose, not a name or a detailed shape. The serving tools test span and jaw opening with appreciable height. The later groups stress low height, then low height together with a closing width below 15 mm, which the stock spoon sweep misses.",
+    "sets": "object_variant",
+    "levels": [
+     {
+      "label": "original",
+      "objects": [
+       "spoon"
+      ]
+     },
+     {
+      "label": "full-bodied serving implements",
+      "objects": [
+       "tongs",
+       "ladle"
+      ]
+     },
+     {
+      "label": "similar span but lower cutlery",
+      "objects": [
+       "fork",
+       "cutlery"
+      ]
+     },
+     {
+      "label": "very low utensils and strips",
+      "objects": [
+       "knife",
+       "cupcake pick",
+       "jerky strip"
+      ]
+     },
+     {
+      "label": "low and narrower than 15 mm, long or tiny",
+      "objects": [
+       "straw",
+       "sultana",
+       "navy bean"
+      ]
+     },
+     {
+      "label": "objects the planner did not group",
+      "objects": [
+       "afro pick",
+       "aligner",
+       "animal",
+       "apple",
+       "aspergill",
+       "banana",
+       "bar",
+       "barrel adjuster",
+       "bear",
+       "berry pick",
+       "block",
+       "bock",
+       "bottle",
+       "breakaway seal",
+       "brick",
+       "brittle shard",
+       "brow wax",
+       "brush",
+       "brussels sprout",
+       "burette",
+       "calculator",
+       "calk",
+       "callus file",
+       "can",
+       "candied peel",
+       "candy",
+       "candy melt",
+       "capsule",
+       "car",
+       "carrot",
+       "cart",
+       "case",
+       "catheter",
+       "cellular telephone",
+       "charger",
+       "chessman",
+       "circle",
+       "clip",
+       "cold mirror",
+       "commutator",
+       "conductivity probe",
+       "controller",
+       "cord end",
+       "corn",
+       "corner file",
+       "cover",
+       "crystal pickup",
+       "cube",
+       "cup",
+       "cylinder",
+       "dart tip",
+       "depth rule",
+       "detail trimmer",
+       "dibble",
+       "dice",
+       "diestock",
+       "dimple key",
+       "disk",
+       "doll",
+       "donut",
+       "door",
+       "driver",
+       "drum key",
+       "dumdum",
+       "durometer",
+       "egg",
+       "elastic",
+       "elastic placer",
+       "eraser",
+       "eyedropper",
+       "eyelash curler",
+       "filter screen",
+       "fishing pole",
+       "flashlight",
+       "frankfurter",
+       "frother",
+       "fruit",
+       "funnel",
+       "garlic",
+       "gasket",
+       "glasses",
+       "golf club",
+       "grub screw",
+       "half-round file",
+       "head",
+       "hex bit",
+       "hex stock",
+       "holder",
+       "hotdog",
+       "ice pop",
+       "icing rose",
+       "irrigation tip",
+       "jar",
+       "key",
+       "key vise",
+       "knockout plug",
+       "lash applicator",
+       "leash",
+       "lemon",
+       "leverback",
+       "lifeline",
+       "light panel",
+       "logic probe",
+       "loupe",
+       "machine screw",
+       "maker",
+       "marker",
+       "martingale",
+       "mascara cake",
+       "melodica mouthpiece",
+       "memory device",
+       "model tooth",
+       "mug",
+       "nail puller",
+       "needle file",
+       "nose flute",
+       "orange",
+       "package",
+       "patriarchal cross",
+       "peep sight",
+       "pen",
+       "pencil",
+       "pencil extender",
+       "pepper",
+       "peridot",
+       "personal alarm",
+       "pin pusher",
+       "pine sprig",
+       "pineapple",
+       "plug",
+       "plush",
+       "pod",
+       "port blocker",
+       "potholder",
+       "push coupling",
+       "ramrod",
+       "rca jack",
+       "rectangle",
+       "remote",
+       "ring",
+       "ripcord",
+       "rose pick",
+       "sail slug",
+       "salsify",
+       "salt token",
+       "scissors",
+       "screwdriver",
+       "seam gauge",
+       "shaker",
+       "shark tooth",
+       "shedding blade",
+       "shumai",
+       "sloe",
+       "socket",
+       "socket extension",
+       "spatula",
+       "sponge",
+       "sprinkler riser",
+       "spudger",
+       "square",
+       "stent",
+       "stopper",
+       "strainer",
+       "string mute",
+       "string straightener",
+       "sunglasses",
+       "sweet",
+       "switch lever",
+       "switch tip",
+       "tape",
+       "taw",
+       "teacup",
+       "tonette",
+       "tool",
+       "torch",
+       "toy",
+       "track spacer",
+       "treenail",
+       "triangle",
+       "trs plug",
+       "tube",
+       "ultrasonic tip",
+       "vial",
+       "video transmitter",
+       "wall plug",
+       "wasabi",
+       "waveguide",
+       "wax bead",
+       "wedge"
+      ],
+      "random_pool": true
+     }
+    ],
+    "default_level": 0,
+    "source": "planner"
+   },
+   {
+    "name": "lift_room_before_plate",
+    "family": "task_specific",
+    "real_world_cause": "The spoon starts beside the plate with its leading end nearly at the plate edge.",
+    "how_it_shows": "The measure is the distance from the spoon's leading projection to the near tangent of the round plate, along the centre-to-centre carry direction. A small value means that a hand translating while still lifting has little travel before some part of the spoon can encounter the step. Centre distance alone misses the difference between carrying end-first and broadside.",
+    "measure": "carry_distance - target_half - (max(L, W)*cos(radians(yaw_to_carry_deg)) + min(L, W)*sin(radians(yaw_to_carry_deg)))/2",
+    "levels": [
+     {
+      "label": "room to finish lifting",
+      "low": 0.07,
+      "high": 0.72
+     },
+     {
+      "label": "near the plate",
+      "low": 0.045,
+      "high": 0.07
+     },
+     {
+      "label": "leading part close to the step",
+      "low": 0.02,
+      "high": 0.045
+     }
+    ],
+    "default_level": 0,
+    "source": "planner"
+   },
+   {
+    "name": "plate_in_pickup_approach",
+    "family": "task_specific",
+    "real_world_cause": "The spoon is behind the plate as seen from the arm, rather than beside it. A low approach from the robot side can brush the plate before reaching the spoon.",
+    "how_it_shows": "The measure is the closest planar distance from the base-to-spoon segment to the plate centre, in plate radii. Below one, that segment crosses the plate footprint. This tests whether the actual hand trajectory maintains clearance, without assuming the hand must take a straight path.",
+    "measure": "hypot(ox*ty - oy*tx, max(0, ox*tx + oy*ty - object_base_distance**2)) / (object_base_distance*target_half)",
+    "levels": [
+     {
+      "label": "plate clear of approach",
+      "low": 1.35,
+      "high": 10.0
+     },
+     {
+      "label": "passes close outside edge",
+      "low": 1.0,
+      "high": 1.35
+     },
+     {
+      "label": "cuts across plate edge",
+      "low": 0.55,
+      "high": 1.0
+     },
+     {
+      "label": "plate directly in front of spoon",
+      "low": 0.0,
+      "high": 0.55
+     }
+    ],
+    "default_level": 0,
+    "source": "planner"
+   }
+  ],
+  "not_applicable": []
+ }
+}

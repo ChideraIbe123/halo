@@ -1,0 +1,1476 @@
+{
+ "marker_in_mug": {
+  "task": {
+   "id": "dev_v0_0145",
+   "text": "put the red marker in the mug",
+   "contract": {
+    "object": "red marker",
+    "target": "mug",
+    "relation": "in",
+    "object_name": "marker",
+    "target_name": "mug"
+   },
+   "donor_vote_passed": true,
+   "key": "marker_in_mug"
+  },
+  "base_scene": {
+   "version": 0,
+   "object": {
+    "shape": "box",
+    "size_m": [
+     0.015,
+     0.015,
+     0.13
+    ],
+    "xy_m": [
+     0.45,
+     -0.2
+    ],
+    "yaw_rad": 0.0
+   },
+   "target": {
+    "kind": "container",
+    "footprint": "round",
+    "half_m": 0.04,
+    "height_m": 0.095,
+    "xy_m": [
+     0.5,
+     0.15
+    ]
+   }
+  },
+  "base_passes_checker": true,
+  "base_checks": {
+   "kind_matches_relation": true,
+   "graspable_width": true,
+   "object_fits_target": true,
+   "not_in_goal_at_start": true,
+   "object_size_plausible": true,
+   "target_size_plausible": true
+  },
+  "base_measures": {
+   "pickup_reach": {
+    "value": 0.4924,
+    "level": 0
+   },
+   "release_reach": {
+    "value": 0.522,
+    "level": 0
+   },
+   "transfer_length": {
+    "value": 0.3536,
+    "level": 1
+   },
+   "transfer_direction": {
+    "value": 36.8699,
+    "level": 0
+   },
+   "shaft_above_rim": {
+    "value": 0.035,
+    "level": 1
+   },
+   "descent_drift_budget": {
+    "value": 0.2041,
+    "level": 1
+   }
+  },
+  "factors": 18,
+  "sets": 12,
+  "measures": 6,
+  "cases": 804,
+  "sweep_cases": 504,
+  "combined_cases": 300,
+  "built": 566,
+  "sweep_built": 504,
+  "combined": {
+   "built": 62,
+   "infeasible": 238
+  },
+  "yield_by_factor_level": [
+   {
+    "factor": "pickup_reach",
+    "level": 0,
+    "label": "comfortable reach",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "pickup_reach",
+    "level": 1,
+    "label": "tucked in",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "pickup_reach",
+    "level": 2,
+    "label": "extended pickup",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_yaw",
+    "level": 0,
+    "label": "near nominal",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_yaw",
+    "level": 1,
+    "label": "faces nearly aligned again",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_yaw",
+    "level": 2,
+    "label": "modest face skew",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_yaw",
+    "level": 3,
+    "label": "similar skew after a larger turn",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_yaw",
+    "level": 4,
+    "label": "diagonal pinch",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_scale",
+    "level": 0,
+    "label": "large pinch surface",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_scale",
+    "level": 1,
+    "label": "typical marker",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_scale",
+    "level": 2,
+    "label": "small pinch surface",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "release_reach",
+    "level": 0,
+    "label": "comfortable reach",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "release_reach",
+    "level": 1,
+    "label": "tucked-in mug",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "release_reach",
+    "level": 2,
+    "label": "extended insertion",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "mug_aperture",
+    "level": 0,
+    "label": "wide mouth",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "mug_aperture",
+    "level": 1,
+    "label": "ordinary mouth",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "mug_aperture",
+    "level": 2,
+    "label": "narrow mouth",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_length",
+    "level": 0,
+    "label": "short but separated",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_length",
+    "level": 1,
+    "label": "ordinary transfer",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_length",
+    "level": 2,
+    "label": "long traverse",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_direction",
+    "level": 0,
+    "label": "leftward as written",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_direction",
+    "level": 1,
+    "label": "rightward mirror",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_direction",
+    "level": 2,
+    "label": "back toward robot",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_direction",
+    "level": 3,
+    "label": "out away from robot",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_count",
+    "level": 0,
+    "label": "empty table around task",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_count",
+    "level": 1,
+    "label": "one prop",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_count",
+    "level": 2,
+    "label": "two props",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_count",
+    "level": 3,
+    "label": "three props",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_kind",
+    "level": 0,
+    "label": "unrelated prop",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_kind",
+    "level": 1,
+    "label": "another marker-like prop",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_kind",
+    "level": 2,
+    "label": "another mug-like obstacle",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_location",
+    "level": 0,
+    "label": "clear of task",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_location",
+    "level": 1,
+    "label": "along transfer",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_location",
+    "level": 2,
+    "label": "crowded pickup",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_prop_location",
+    "level": 3,
+    "label": "crowded insertion",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "table_purchase",
+    "level": 0,
+    "label": "ordinary purchase",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "table_purchase",
+    "level": 1,
+    "label": "reduced purchase",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "table_purchase",
+    "level": 2,
+    "label": "slick table",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "finger_purchase",
+    "level": 0,
+    "label": "high traction",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "finger_purchase",
+    "level": 1,
+    "label": "ordinary traction",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "finger_purchase",
+    "level": 2,
+    "label": "weak traction",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "finger_purchase",
+    "level": 3,
+    "label": "slippery pinch",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_load",
+    "level": 0,
+    "label": "light",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_load",
+    "level": 1,
+    "label": "nominal load",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_load",
+    "level": 2,
+    "label": "heavy",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "marker_load",
+    "level": 3,
+    "label": "very heavy",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "state_precision",
+    "level": 0,
+    "label": "exact state",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "state_precision",
+    "level": 1,
+    "label": "fine jitter",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "state_precision",
+    "level": 2,
+    "label": "several millimetres",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "state_precision",
+    "level": 3,
+    "label": "shaft-scale error",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "initial_hand_offset",
+    "level": 0,
+    "label": "standard start",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "initial_hand_offset",
+    "level": 1,
+    "label": "small offset",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "initial_hand_offset",
+    "level": 2,
+    "label": "shifted approach",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "initial_hand_offset",
+    "level": 3,
+    "label": "large relocation",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "rim_lift",
+    "level": 0,
+    "label": "low rim",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "rim_lift",
+    "level": 1,
+    "label": "ordinary rim",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "rim_lift",
+    "level": 2,
+    "label": "high rim",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "shaft_above_rim",
+    "level": 0,
+    "label": "long exposed section",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "shaft_above_rim",
+    "level": 1,
+    "label": "ordinary exposed section",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "shaft_above_rim",
+    "level": 2,
+    "label": "little exposed shaft",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "descent_drift_budget",
+    "level": 0,
+    "label": "forgiving descent",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "descent_drift_budget",
+    "level": 1,
+    "label": "ordinary drift budget",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "descent_drift_budget",
+    "level": 2,
+    "label": "straight descent needed",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   }
+  ],
+  "infeasible_blockers": {
+   "shaft_above_rim": 127,
+   "descent_drift_budget": 71,
+   "pickup_reach": 16,
+   "release_reach": 13,
+   "transfer_length": 6,
+   "transfer_direction": 5
+  },
+  "infeasible_blockers_by_mode": {
+   "sweep": {},
+   "combined": {
+    "shaft_above_rim": 127,
+    "descent_drift_budget": 71,
+    "pickup_reach": 16,
+    "release_reach": 13,
+    "transfer_length": 6,
+    "transfer_direction": 5
+   }
+  },
+  "infeasible_at_parameter_stage": 198,
+  "draws_built": {
+   "mean": 70.7,
+   "max": 3559
+  },
+  "variety": {
+   "suite": {
+    "ox": {
+     "min": 0.301,
+     "max": 0.699,
+     "sd": 0.0874,
+     "distinct": 270
+    },
+    "oy": {
+     "min": -0.3,
+     "max": 0.296,
+     "sd": 0.1292,
+     "distinct": 319
+    },
+    "tx": {
+     "min": 0.302,
+     "max": 0.7,
+     "sd": 0.0882,
+     "distinct": 281
+    },
+    "ty": {
+     "min": -0.3,
+     "max": 0.3,
+     "sd": 0.1283,
+     "distinct": 315
+    },
+    "yaw_deg": {
+     "min": -88.694,
+     "max": 89.611,
+     "sd": 23.9334,
+     "distinct": 333
+    },
+    "L": {
+     "min": 0.0128,
+     "max": 0.0172,
+     "sd": 0.0009,
+     "distinct": 45
+    },
+    "W": {
+     "min": 0.0128,
+     "max": 0.0172,
+     "sd": 0.0009,
+     "distinct": 45
+    },
+    "H": {
+     "min": 0.1106,
+     "max": 0.1494,
+     "sd": 0.008,
+     "distinct": 258
+    },
+    "target_half": {
+     "min": 0.0352,
+     "max": 0.0449,
+     "sd": 0.0018,
+     "distinct": 87
+    },
+    "target_height": {
+     "min": 0.0804,
+     "max": 0.1148,
+     "sd": 0.0068,
+     "distinct": 233
+    }
+   },
+   "base": {
+    "ox": 0.45,
+    "oy": -0.2,
+    "tx": 0.5,
+    "ty": 0.15,
+    "yaw_deg": 0.0,
+    "L": 0.015,
+    "W": 0.015,
+    "H": 0.13,
+    "target_half": 0.04,
+    "target_height": 0.095
+   }
+  },
+  "build_seconds": 2.8,
+  "stage3": false,
+  "seed": 20261209,
+  "max_draws": 5000,
+  "param_tries": 200,
+  "plan_seconds": 348.98,
+  "plan_dollars": 0.60644,
+  "plan_attempts": 1,
+  "plan_first_errors": []
+ },
+ "spoon_on_plate": {
+  "task": {
+   "id": "dev_v0_0094",
+   "text": "put the spoon on the white plate on the table",
+   "contract": {
+    "object": "spoon",
+    "target": "white plate",
+    "relation": "on",
+    "object_name": "spoon",
+    "target_name": "plate"
+   },
+   "donor_vote_passed": true,
+   "key": "spoon_on_plate"
+  },
+  "base_scene": {
+   "version": 0,
+   "object": {
+    "shape": "box",
+    "size_m": [
+     0.18,
+     0.04,
+     0.02
+    ],
+    "xy_m": [
+     0.45,
+     -0.18
+    ],
+    "yaw_rad": 0.0
+   },
+   "target": {
+    "kind": "surface",
+    "footprint": "round",
+    "half_m": 0.125,
+    "height_m": 0.02,
+    "xy_m": [
+     0.55,
+     0.12
+    ]
+   }
+  },
+  "base_passes_checker": true,
+  "base_checks": {
+   "kind_matches_relation": true,
+   "graspable_width": true,
+   "object_fits_target": true,
+   "not_in_goal_at_start": true,
+   "object_size_plausible": true,
+   "target_size_plausible": true
+  },
+  "base_measures": {
+   "pickup_workspace_zone": {
+    "value": 0.6,
+    "level": 0
+   },
+   "release_reach": {
+    "value": 0.5629,
+    "level": 0
+   },
+   "transfer_length": {
+    "value": 0.3162,
+    "level": 1
+   },
+   "transfer_direction": {
+    "value": 71.5651,
+    "level": 1
+   },
+   "spoon_end_support": {
+    "value": 0.0328,
+    "level": 0
+   },
+   "spoon_sweep_angle": {
+    "value": 71.5651,
+    "level": 1
+   }
+  },
+  "factors": 19,
+  "sets": 13,
+  "measures": 6,
+  "cases": 820,
+  "sweep_cases": 520,
+  "combined_cases": 300,
+  "built": 564,
+  "sweep_built": 517,
+  "combined": {
+   "built": 47,
+   "infeasible": 253
+  },
+  "yield_by_factor_level": [
+   {
+    "factor": "pickup_workspace_zone",
+    "level": 0,
+    "label": "interior",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "pickup_workspace_zone",
+    "level": 1,
+    "label": "outer band",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "pickup_workspace_zone",
+    "level": 2,
+    "label": "edge or corner",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_yaw",
+    "level": 0,
+    "label": "near the written axis",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_yaw",
+    "level": 1,
+    "label": "diagonal",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_yaw",
+    "level": 2,
+    "label": "nearly crosswise",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_scale",
+    "level": 0,
+    "label": "thickest contact face",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_scale",
+    "level": 1,
+    "label": "ordinary spoon",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_scale",
+    "level": 2,
+    "label": "small and thin",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_stance",
+    "level": 0,
+    "label": "lying on largest face, as written",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_stance",
+    "level": 1,
+    "label": "balanced on smallest face",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "release_reach",
+    "level": 0,
+    "label": "middle reach",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "release_reach",
+    "level": 1,
+    "label": "close to the base",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "release_reach",
+    "level": 2,
+    "label": "extended",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "release_reach",
+    "level": 3,
+    "label": "most distant",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "plate_radius",
+    "level": 0,
+    "label": "large plate",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "plate_radius",
+    "level": 1,
+    "label": "ordinary plate",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "plate_radius",
+    "level": 2,
+    "label": "small plate",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_length",
+    "level": 0,
+    "label": "short legal transfer",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_length",
+    "level": 1,
+    "label": "ordinary transfer",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_length",
+    "level": 2,
+    "label": "long transfer",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_length",
+    "level": 3,
+    "label": "across much of the table",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_direction",
+    "level": 0,
+    "label": "mainly toward the base",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_direction",
+    "level": 1,
+    "label": "lateral or oblique, either side",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "transfer_direction",
+    "level": 2,
+    "label": "mainly away from the base",
+    "default": false,
+    "built": 7,
+    "infeasible": 1
+   },
+   {
+    "factor": "extra_object_count",
+    "level": 0,
+    "label": "none",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_count",
+    "level": 1,
+    "label": "one",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_count",
+    "level": 2,
+    "label": "two",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_count",
+    "level": 3,
+    "label": "three",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_kind",
+    "level": 0,
+    "label": "unrelated item",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_kind",
+    "level": 1,
+    "label": "spoon-like item",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_kind",
+    "level": 2,
+    "label": "plate-like item",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_location",
+    "level": 0,
+    "label": "away from the operation",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_location",
+    "level": 1,
+    "label": "along the transfer path",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_location",
+    "level": 2,
+    "label": "beside the landing area",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "extra_object_location",
+    "level": 3,
+    "label": "beside the pickup",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "table_traction",
+    "level": 0,
+    "label": "high traction",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "table_traction",
+    "level": 1,
+    "label": "ordinary traction",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "table_traction",
+    "level": 2,
+    "label": "low traction",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "table_traction",
+    "level": 3,
+    "label": "very slick",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "finger_traction",
+    "level": 0,
+    "label": "high grip",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "finger_traction",
+    "level": 1,
+    "label": "ordinary grip",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "finger_traction",
+    "level": 2,
+    "label": "poor grip",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "finger_traction",
+    "level": 3,
+    "label": "slippery fingers",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_load",
+    "level": 0,
+    "label": "light",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_load",
+    "level": 1,
+    "label": "nominal",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_load",
+    "level": 2,
+    "label": "heavy",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_load",
+    "level": 3,
+    "label": "very heavy",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "state_uncertainty",
+    "level": 0,
+    "label": "exact state",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "state_uncertainty",
+    "level": 1,
+    "label": "submillimetre noise",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "state_uncertainty",
+    "level": 2,
+    "label": "several millimetres",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "state_uncertainty",
+    "level": 3,
+    "label": "comparable to spoon thickness",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "hand_start_displacement",
+    "level": 0,
+    "label": "standard start",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "hand_start_displacement",
+    "level": 1,
+    "label": "small displacement",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "hand_start_displacement",
+    "level": 2,
+    "label": "moderate displacement",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "hand_start_displacement",
+    "level": 3,
+    "label": "large displacement",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_end_support",
+    "level": 0,
+    "label": "centred corners inside the rim",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_end_support",
+    "level": 1,
+    "label": "centred corners at the rim",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_end_support",
+    "level": 2,
+    "label": "centred corners overhang",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_sweep_angle",
+    "level": 0,
+    "label": "mostly lengthwise",
+    "default": false,
+    "built": 6,
+    "infeasible": 2
+   },
+   {
+    "factor": "spoon_sweep_angle",
+    "level": 1,
+    "label": "oblique sweep",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "spoon_sweep_angle",
+    "level": 2,
+    "label": "nearly broadside",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "plate_top_elevation",
+    "level": 0,
+    "label": "low-profile plate",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "plate_top_elevation",
+    "level": 1,
+    "label": "ordinary thickness",
+    "default": true,
+    "built": 8,
+    "infeasible": 0
+   },
+   {
+    "factor": "plate_top_elevation",
+    "level": 2,
+    "label": "raised landing plane",
+    "default": false,
+    "built": 8,
+    "infeasible": 0
+   }
+  ],
+  "infeasible_blockers": {
+   "spoon_end_support": 162,
+   "release_reach": 65,
+   "transfer_length": 17,
+   "spoon_sweep_angle": 7,
+   "transfer_direction": 5
+  },
+  "infeasible_blockers_by_mode": {
+   "sweep": {
+    "spoon_sweep_angle": 2,
+    "transfer_direction": 1
+   },
+   "combined": {
+    "spoon_end_support": 162,
+    "release_reach": 65,
+    "transfer_length": 17,
+    "spoon_sweep_angle": 5,
+    "transfer_direction": 4
+   }
+  },
+  "infeasible_at_parameter_stage": 162,
+  "draws_built": {
+   "mean": 136.8,
+   "max": 4395
+  },
+  "variety": {
+   "suite": {
+    "ox": {
+     "min": 0.307,
+     "max": 0.695,
+     "sd": 0.0924,
+     "distinct": 269
+    },
+    "oy": {
+     "min": -0.299,
+     "max": 0.292,
+     "sd": 0.1401,
+     "distinct": 351
+    },
+    "tx": {
+     "min": 0.301,
+     "max": 0.698,
+     "sd": 0.0989,
+     "distinct": 298
+    },
+    "ty": {
+     "min": -0.299,
+     "max": 0.298,
+     "sd": 0.1883,
+     "distinct": 360
+    },
+    "yaw_deg": {
+     "min": -89.381,
+     "max": 89.21,
+     "sd": 25.5046,
+     "distinct": 461
+    },
+    "L": {
+     "min": 0.0291,
+     "max": 0.2241,
+     "sd": 0.0358,
+     "distinct": 399
+    },
+    "W": {
+     "min": 0.0145,
+     "max": 0.0498,
+     "sd": 0.0059,
+     "distinct": 184
+    },
+    "H": {
+     "min": 0.0146,
+     "max": 0.2224,
+     "sd": 0.0388,
+     "distinct": 121
+    },
+    "target_half": {
+     "min": 0.0754,
+     "max": 0.1395,
+     "sd": 0.0122,
+     "distinct": 325
+    },
+    "target_height": {
+     "min": 0.0152,
+     "max": 0.0297,
+     "sd": 0.002,
+     "distinct": 86
+    }
+   },
+   "base": {
+    "ox": 0.45,
+    "oy": -0.18,
+    "tx": 0.55,
+    "ty": 0.12,
+    "yaw_deg": 0.0,
+    "L": 0.18,
+    "W": 0.04,
+    "H": 0.02,
+    "target_half": 0.125,
+    "target_height": 0.02
+   }
+  },
+  "build_seconds": 4.0,
+  "stage3": false,
+  "seed": 20261209,
+  "max_draws": 5000,
+  "param_tries": 200,
+  "plan_seconds": 366.5,
+  "plan_dollars": 0.62294,
+  "plan_attempts": 1,
+  "plan_first_errors": []
+ },
+ "gemma_dev_spread": {
+  "answers": 257,
+  "ox": {
+   "min": 0.4,
+   "max": 0.5,
+   "sd": 0.0164,
+   "distinct": 4
+  },
+  "oy": {
+   "min": -0.2,
+   "max": 0.18,
+   "sd": 0.0577,
+   "distinct": 11
+  },
+  "tx": {
+   "min": 0.5,
+   "max": 0.6,
+   "sd": 0.02,
+   "distinct": 5
+  },
+  "ty": {
+   "min": -0.18,
+   "max": 0.16,
+   "sd": 0.0513,
+   "distinct": 9
+  },
+  "yaw_deg": {
+   "min": 0.0,
+   "max": 0.0,
+   "sd": 0.0,
+   "distinct": 1
+  }
+ },
+ "verification": {
+  "marker_in_mug": {
+   "built_checked": 566,
+   "base_passes": true,
+   "scenes_lines": 566,
+   "rebuild_matches": "25/25",
+   "problems": [],
+   "problem_count": 0
+  },
+  "spoon_on_plate": {
+   "built_checked": 564,
+   "base_passes": true,
+   "scenes_lines": 564,
+   "rebuild_matches": "25/25",
+   "problems": [],
+   "problem_count": 0
+  }
+ }
+}

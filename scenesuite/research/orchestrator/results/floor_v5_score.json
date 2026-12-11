@@ -1,0 +1,3013 @@
+{
+ "rule_sha256": "ff91d24b9c65331fd3a59f1a4203d0170743a095bc60f2ececf8ede8b459abda",
+ "rule_unchanged_since_freeze": true,
+ "frozen_at_utc": "2026-12-10 23:42:35",
+ "pools": {
+  "marker_in_mug": {
+   "scenes_the_scripted_controller_solves": 1045,
+   "thresholds_tried": 305,
+   "normal_policies_percent": [
+    92.2,
+    91.0,
+    90.1,
+    92.9,
+    89.8,
+    89.5,
+    89.5,
+    90.4,
+    91.4,
+    88.5
+   ],
+   "two_seed_floor": 10.79,
+   "two_seed_values": {
+    "mean": 5.38,
+    "max": 10.62
+   },
+   "one_seed_floor": 11.99,
+   "one_seed_values": {
+    "mean": 5.3,
+    "max": 9.43
+   }
+  },
+  "spoon_on_plate": {
+   "scenes_the_scripted_controller_solves": 1229,
+   "thresholds_tried": 299,
+   "normal_policies_percent": [
+    89.3,
+    91.0,
+    76.9,
+    90.6,
+    85.9,
+    89.7,
+    88.4,
+    88.4,
+    91.0,
+    90.4
+   ],
+   "two_seed_floor": 11.98,
+   "two_seed_values": {
+    "mean": 6.29,
+    "max": 10.41
+   },
+   "one_seed_floor": 11.48,
+   "one_seed_values": {
+    "mean": 6.11,
+    "max": 10.3
+   }
+  },
+  "broad": {
+   "scenes_the_scripted_controller_solves": 870,
+   "thresholds_tried": 459,
+   "normal_policies_percent": [
+    68.2,
+    67.4,
+    61.6,
+    68.4,
+    64.8,
+    69.4,
+    67.9,
+    66.8,
+    67.6,
+    66.1
+   ],
+   "two_seed_floor": 6.32,
+   "two_seed_values": {
+    "mean": 3.82,
+    "max": 6.1
+   },
+   "one_seed_floor": 5.71,
+   "one_seed_values": {
+    "mean": 3.74,
+    "max": 4.99
+   }
+  }
+ },
+ "false_alarms": {
+  "marker_in_mug, pairs": {
+   "tried": 45,
+   "with_a_finding": 1,
+   "findings": [
+    {
+     "subject": [
+      "blind_control_s0",
+      "blind_control_s3"
+     ],
+     "floor": 8.45,
+     "first": {
+      "quantity": "object height (cm)",
+      "threshold": 8.0,
+      "weaker_side": "high",
+      "z": 10.62,
+      "at_or_below": {
+       "n": 221,
+       "subject_percent": 69.9,
+       "normal_percent": 59.2
+      },
+      "above": {
+       "n": 824,
+       "subject_percent": 98.6,
+       "normal_percent": 98.3
+      }
+     }
+    }
+   ]
+  },
+  "marker_in_mug, single policies": {
+   "tried": 10,
+   "with_a_finding": 0,
+   "findings": []
+  },
+  "spoon_on_plate, pairs": {
+   "tried": 45,
+   "with_a_finding": 6,
+   "findings": [
+    {
+     "subject": [
+      "blind_control_s1",
+      "blind_control_s2"
+     ],
+     "floor": 8.91,
+     "first": {
+      "quantity": "target x (cm)",
+      "threshold": 49.0,
+      "weaker_side": "high",
+      "z": 9.44,
+      "at_or_below": {
+       "n": 739,
+       "subject_percent": 88.9,
+       "normal_percent": 89.7
+      },
+      "above": {
+       "n": 490,
+       "subject_percent": 76.5,
+       "normal_percent": 88.5
+      }
+     }
+    },
+    {
+     "subject": [
+      "blind_control_s2",
+      "blind_control_s3"
+     ],
+     "floor": 8.14,
+     "first": {
+      "quantity": "target x (cm)",
+      "threshold": 49.0,
+      "weaker_side": "high",
+      "z": 10.31,
+      "at_or_below": {
+       "n": 739,
+       "subject_percent": 89.4,
+       "normal_percent": 89.6
+      },
+      "above": {
+       "n": 490,
+       "subject_percent": 75.1,
+       "normal_percent": 88.8
+      }
+     }
+    },
+    {
+     "subject": [
+      "blind_control_s2",
+      "blind_control_s5"
+     ],
+     "floor": 8.31,
+     "first": {
+      "quantity": "target x (cm)",
+      "threshold": 49.0,
+      "weaker_side": "high",
+      "z": 10.41,
+      "at_or_below": {
+       "n": 739,
+       "subject_percent": 88.6,
+       "normal_percent": 89.8
+      },
+      "above": {
+       "n": 490,
+       "subject_percent": 75.3,
+       "normal_percent": 88.8
+      }
+     }
+    },
+    {
+     "subject": [
+      "blind_control_s2",
+      "blind_control_s7"
+     ],
+     "floor": 8.75,
+     "first": {
+      "quantity": "object y, to the robot's left (cm)",
+      "threshold": -4.8,
+      "weaker_side": "low",
+      "z": 9.63,
+      "at_or_below": {
+       "n": 523,
+       "subject_percent": 75.2,
+       "normal_percent": 89.3
+      },
+      "above": {
+       "n": 706,
+       "subject_percent": 88.2,
+       "normal_percent": 89.7
+      }
+     }
+    },
+    {
+     "subject": [
+      "blind_control_s2",
+      "blind_control_s8"
+     ],
+     "floor": 8.51,
+     "first": {
+      "quantity": "target x (cm)",
+      "threshold": 49.0,
+      "weaker_side": "high",
+      "z": 9.55,
+      "at_or_below": {
+       "n": 739,
+       "subject_percent": 88.8,
+       "normal_percent": 89.7
+      },
+      "above": {
+       "n": 490,
+       "subject_percent": 76.5,
+       "normal_percent": 88.5
+      }
+     }
+    },
+    {
+     "subject": [
+      "blind_control_s2",
+      "blind_control_s9"
+     ],
+     "floor": 8.5,
+     "first": {
+      "quantity": "target x (cm)",
+      "threshold": 49.0,
+      "weaker_side": "high",
+      "z": 9.74,
+      "at_or_below": {
+       "n": 739,
+       "subject_percent": 88.7,
+       "normal_percent": 89.8
+      },
+      "above": {
+       "n": 490,
+       "subject_percent": 76.0,
+       "normal_percent": 88.6
+      }
+     }
+    }
+   ]
+  },
+  "spoon_on_plate, single policies": {
+   "tried": 10,
+   "with_a_finding": 1,
+   "findings": [
+    {
+     "subject": [
+      "blind_control_s2"
+     ],
+     "floor": 8.14,
+     "first": {
+      "quantity": "target x (cm)",
+      "threshold": 49.0,
+      "weaker_side": "high",
+      "z": 10.3,
+      "at_or_below": {
+       "n": 739,
+       "subject_percent": 86.2,
+       "normal_percent": 89.9
+      },
+      "above": {
+       "n": 490,
+       "subject_percent": 62.9,
+       "normal_percent": 88.7
+      }
+     }
+    }
+   ]
+  },
+  "broad, pairs": {
+   "tried": 45,
+   "with_a_finding": 1,
+   "findings": [
+    {
+     "subject": [
+      "blind_control_s5",
+      "blind_control_s8"
+     ],
+     "floor": 5.66,
+     "first": {
+      "quantity": "object height (cm)",
+      "threshold": 4.8,
+      "weaker_side": "low",
+      "z": 6.1,
+      "at_or_below": {
+       "n": 676,
+       "subject_percent": 61.8,
+       "normal_percent": 62.3
+      },
+      "above": {
+       "n": 194,
+       "subject_percent": 92.0,
+       "normal_percent": 80.6
+      }
+     }
+    }
+   ]
+  },
+  "broad, single policies": {
+   "tried": 10,
+   "with_a_finding": 0,
+   "findings": []
+  },
+  "pairs with a finding in any pool": {
+   "tried": 45,
+   "with_a_finding": 8
+  }
+ },
+ "first_rule_false_alarms": {
+  "marker_in_mug": {
+   "tried": 8,
+   "with_a_finding": 8,
+   "first": {
+    "blind_control_s2": {
+     "quantity": "object height (cm)",
+     "threshold": 8.0,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 136,
+      "percent": 83.8
+     },
+     "above": {
+      "n": 801,
+      "percent": 98.9
+     },
+     "chi_square": 77.7
+    },
+    "blind_control_s3": {
+     "quantity": "object height (cm)",
+     "threshold": 16.0,
+     "weaker_side": "high",
+     "at_or_below": {
+      "n": 894,
+      "percent": 99.2
+     },
+     "above": {
+      "n": 43,
+      "percent": 90.7
+     },
+     "chi_square": 18.8
+    },
+    "blind_control_s4": {
+     "quantity": "object height (cm)",
+     "threshold": 4.0,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 56,
+      "percent": 82.1
+     },
+     "above": {
+      "n": 881,
+      "percent": 98.1
+     },
+     "chi_square": 42.2
+    },
+    "blind_control_s5": {
+     "quantity": "object height (cm)",
+     "threshold": 8.5,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 147,
+      "percent": 80.3
+     },
+     "above": {
+      "n": 790,
+      "percent": 98.7
+     },
+     "chi_square": 101.3
+    },
+    "blind_control_s6": {
+     "quantity": "object height (cm)",
+     "threshold": 8.5,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 147,
+      "percent": 85.0
+     },
+     "above": {
+      "n": 790,
+      "percent": 98.9
+     },
+     "chi_square": 69.8
+    },
+    "blind_control_s7": {
+     "quantity": "object height (cm)",
+     "threshold": 4.0,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 56,
+      "percent": 78.6
+     },
+     "above": {
+      "n": 881,
+      "percent": 99.0
+     },
+     "chi_square": 91.0
+    },
+    "blind_control_s8": {
+     "quantity": "object height (cm)",
+     "threshold": 8.0,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 136,
+      "percent": 91.9
+     },
+     "above": {
+      "n": 801,
+      "percent": 98.9
+     },
+     "chi_square": 23.8
+    },
+    "blind_control_s9": {
+     "quantity": "object height (cm)",
+     "threshold": 8.0,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 136,
+      "percent": 78.7
+     },
+     "above": {
+      "n": 801,
+      "percent": 98.8
+     },
+     "chi_square": 112.5
+    }
+   }
+  },
+  "spoon_on_plate": {
+   "tried": 8,
+   "with_a_finding": 8,
+   "first": {
+    "blind_control_s2": {
+     "quantity": "target x (cm)",
+     "threshold": 49.6,
+     "weaker_side": "high",
+     "at_or_below": {
+      "n": 668,
+      "percent": 92.1
+     },
+     "above": {
+      "n": 400,
+      "percent": 70.5
+     },
+     "chi_square": 84.9
+    },
+    "blind_control_s3": {
+     "quantity": "target y (cm)",
+     "threshold": 27.7,
+     "weaker_side": "high",
+     "at_or_below": {
+      "n": 1015,
+      "percent": 98.1
+     },
+     "above": {
+      "n": 53,
+      "percent": 83.0
+     },
+     "chi_square": 39.3
+    },
+    "blind_control_s4": {
+     "quantity": "target half-width (cm)",
+     "threshold": 10.8,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 54,
+      "percent": 64.8
+     },
+     "above": {
+      "n": 1014,
+      "percent": 95.4
+     },
+     "chi_square": 77.3
+    },
+    "blind_control_s5": {
+     "quantity": "gripped width (cm)",
+     "threshold": 3.0,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 63,
+      "percent": 85.7
+     },
+     "above": {
+      "n": 1005,
+      "percent": 99.0
+     },
+     "chi_square": 52.6
+    },
+    "blind_control_s6": {
+     "quantity": "object height (cm)",
+     "threshold": 1.6,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 82,
+      "percent": 78.0
+     },
+     "above": {
+      "n": 986,
+      "percent": 97.4
+     },
+     "chi_square": 66.7
+    },
+    "blind_control_s7": {
+     "quantity": "object x, away from the robot (cm)",
+     "threshold": 41.5,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 403,
+      "percent": 92.1
+     },
+     "above": {
+      "n": 665,
+      "percent": 98.2
+     },
+     "chi_square": 22.4
+    },
+    "blind_control_s8": {
+     "quantity": "object x, away from the robot (cm)",
+     "threshold": 31.3,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 54,
+      "percent": 90.7
+     },
+     "above": {
+      "n": 1014,
+      "percent": 99.0
+     },
+     "chi_square": 19.7
+    },
+    "blind_control_s9": {
+     "quantity": "object length (cm)",
+     "threshold": 5.0,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 57,
+      "percent": 89.5
+     },
+     "above": {
+      "n": 1011,
+      "percent": 98.9
+     },
+     "chi_square": 25.0
+    }
+   }
+  },
+  "broad": {
+   "tried": 8,
+   "with_a_finding": 6,
+   "first": {
+    "blind_control_s4": {
+     "quantity": "object height (cm)",
+     "threshold": 1.6,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 66,
+      "percent": 71.2
+     },
+     "above": {
+      "n": 449,
+      "percent": 92.0
+     },
+     "chi_square": 23.9
+    },
+    "blind_control_s5": {
+     "quantity": "object height (cm)",
+     "threshold": 2.1,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 132,
+      "percent": 72.7
+     },
+     "above": {
+      "n": 383,
+      "percent": 95.8
+     },
+     "chi_square": 55.2
+    },
+    "blind_control_s6": {
+     "quantity": "object height (cm)",
+     "threshold": 1.8,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 91,
+      "percent": 75.8
+     },
+     "above": {
+      "n": 424,
+      "percent": 94.6
+     },
+     "chi_square": 30.7
+    },
+    "blind_control_s7": {
+     "quantity": "object height (cm)",
+     "threshold": 1.9,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 104,
+      "percent": 72.1
+     },
+     "above": {
+      "n": 411,
+      "percent": 93.4
+     },
+     "chi_square": 36.7
+    },
+    "blind_control_s8": {
+     "quantity": "object height (cm)",
+     "threshold": 2.0,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 121,
+      "percent": 76.9
+     },
+     "above": {
+      "n": 394,
+      "percent": 95.4
+     },
+     "chi_square": 37.0
+    },
+    "blind_control_s9": {
+     "quantity": "object height (cm)",
+     "threshold": 1.8,
+     "weaker_side": "low",
+     "at_or_below": {
+      "n": 91,
+      "percent": 70.3
+     },
+     "above": {
+      "n": 424,
+      "percent": 91.7
+     },
+     "chi_square": 30.5
+    }
+   }
+  }
+ },
+ "holes": [
+  {
+   "name": "blind_hole1",
+   "quantity": "object y, to the robot's left (cm)",
+   "side": "high",
+   "threshold": 14.0,
+   "left_out": 1359,
+   "left_out_percent": 30.1,
+   "relations_left": {
+    "in": 2304,
+    "on": 852
+   },
+   "seeds": [
+    "blind_hole1",
+    "blind_hole1_s1"
+   ],
+   "first_test": true,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 281,
+     "planted_percent_inside": 73.5,
+     "normal_percent_inside": 89.8,
+     "planted_percent_outside": 91.4,
+     "normal_percent_outside": 90.8,
+     "findings": [
+      {
+       "quantity": "object y, to the robot's left (cm)",
+       "threshold": 20.7,
+       "weaker_side": "high",
+       "z": 12.8,
+       "at_or_below": {
+        "n": 889,
+        "subject_percent": 90.6,
+        "normal_percent": 90.9
+       },
+       "above": {
+        "n": 156,
+        "subject_percent": 63.5,
+        "normal_percent": 88.4
+       }
+      }
+     ],
+     "named": true,
+     "rank_of_planted": 1,
+     "each_seed_alone": {
+      "blind_hole1": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole1_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole1": {
+       "named": true,
+       "first": {
+        "quantity": "object y, to the robot's left (cm)",
+        "threshold": 20.4,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 798,
+         "percent": 97.9
+        },
+        "above": {
+         "n": 139,
+         "percent": 70.5
+        },
+        "chi_square": 148.0
+       }
+      },
+      "blind_hole1_s1": {
+       "named": true,
+       "first": {
+        "quantity": "object y, to the robot's left (cm)",
+        "threshold": 16.3,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 729,
+         "percent": 98.1
+        },
+        "above": {
+         "n": 208,
+         "percent": 68.3
+        },
+        "chi_square": 180.4
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 392,
+     "planted_percent_inside": 89.3,
+     "normal_percent_inside": 90.5,
+     "planted_percent_outside": 89.8,
+     "normal_percent_outside": 87.1,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole1": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole1_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole1": {
+       "named": false,
+       "first": {
+        "quantity": "target distance from the robot base (cm)",
+        "threshold": 59.0,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 854,
+         "percent": 98.6
+        },
+        "above": {
+         "n": 214,
+         "percent": 91.1
+        },
+        "chi_square": 31.3
+       }
+      },
+      "blind_hole1_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 37.4,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 1014,
+         "percent": 98.1
+        },
+        "above": {
+         "n": 54,
+         "percent": 81.5
+        },
+        "chi_square": 47.7
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 235,
+     "planted_percent_inside": 62.1,
+     "normal_percent_inside": 67.9,
+     "planted_percent_outside": 64.4,
+     "normal_percent_outside": 66.4,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole1": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole1_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 121,
+         "percent": 72.7
+        },
+        "above": {
+         "n": 394,
+         "percent": 90.4
+        },
+        "chi_square": 22.7
+       }
+      },
+      "blind_hole1_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 7.5,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 479,
+         "percent": 88.5
+        },
+        "above": {
+         "n": 36,
+         "percent": 63.9
+        },
+        "chi_square": 15.6
+       }
+      }
+     }
+    }
+   },
+   "result": "found and named"
+  },
+  {
+   "name": "blind_hole2",
+   "quantity": "carry distance (cm)",
+   "side": "low",
+   "threshold": 26.827,
+   "left_out": 1355,
+   "left_out_percent": 30.0,
+   "relations_left": {
+    "in": 2227,
+    "on": 933
+   },
+   "seeds": [
+    "blind_hole2",
+    "blind_hole2_s1"
+   ],
+   "first_test": true,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 529,
+     "planted_percent_inside": 69.2,
+     "normal_percent_inside": 91.5,
+     "planted_percent_outside": 89.7,
+     "normal_percent_outside": 89.6,
+     "findings": [
+      {
+       "quantity": "carry distance (cm)",
+       "threshold": 18.5,
+       "weaker_side": "low",
+       "z": 21.48,
+       "at_or_below": {
+        "n": 183,
+        "subject_percent": 36.3,
+        "normal_percent": 93.7
+       },
+       "above": {
+        "n": 862,
+        "subject_percent": 88.5,
+        "normal_percent": 89.9
+       }
+      }
+     ],
+     "named": true,
+     "rank_of_planted": 1,
+     "each_seed_alone": {
+      "blind_hole2": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 17.9,
+        "weaker_side": "low",
+        "z": 20.29,
+        "at_or_below": {
+         "n": 157,
+         "subject_percent": 26.1,
+         "normal_percent": 93.8
+        },
+        "above": {
+         "n": 888,
+         "subject_percent": 86.9,
+         "normal_percent": 89.9
+        }
+       }
+      },
+      "blind_hole2_s1": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 16.1,
+        "weaker_side": "low",
+        "z": 19.42,
+        "at_or_below": {
+         "n": 79,
+         "subject_percent": 15.2,
+         "normal_percent": 97.7
+        },
+        "above": {
+         "n": 966,
+         "subject_percent": 86.2,
+         "normal_percent": 89.9
+        }
+       }
+      }
+     },
+     "first_rule": {
+      "blind_hole2": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 17.9,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 141,
+         "percent": 27.0
+        },
+        "above": {
+         "n": 796,
+         "percent": 93.6
+        },
+        "chi_square": 382.5
+       }
+      },
+      "blind_hole2_s1": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 16.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 71,
+         "percent": 12.7
+        },
+        "above": {
+         "n": 866,
+         "percent": 92.6
+        },
+        "chi_square": 353.4
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 181,
+     "planted_percent_inside": 76.2,
+     "normal_percent_inside": 83.0,
+     "planted_percent_outside": 88.7,
+     "normal_percent_outside": 89.1,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole2": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole2_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole2": {
+       "named": false,
+       "first": {
+        "quantity": "object length (cm)",
+        "threshold": 13.3,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 161,
+         "percent": 82.6
+        },
+        "above": {
+         "n": 907,
+         "percent": 96.6
+        },
+        "chi_square": 48.5
+       }
+      },
+      "blind_hole2_s1": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 24.7,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 54,
+         "percent": 77.8
+        },
+        "above": {
+         "n": 1014,
+         "percent": 96.3
+        },
+        "chi_square": 35.2
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 239,
+     "planted_percent_inside": 36.2,
+     "normal_percent_inside": 65.1,
+     "planted_percent_outside": 65.1,
+     "normal_percent_outside": 67.5,
+     "findings": [
+      {
+       "quantity": "carry distance (cm)",
+       "threshold": 25.6,
+       "weaker_side": "low",
+       "z": 11.13,
+       "at_or_below": {
+        "n": 196,
+        "subject_percent": 31.4,
+        "normal_percent": 63.3
+       },
+       "above": {
+        "n": 674,
+        "subject_percent": 64.7,
+        "normal_percent": 67.8
+       }
+      }
+     ],
+     "named": true,
+     "rank_of_planted": 1,
+     "each_seed_alone": {
+      "blind_hole2": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 20.7,
+        "weaker_side": "low",
+        "z": 9.77,
+        "at_or_below": {
+         "n": 66,
+         "subject_percent": 6.1,
+         "normal_percent": 59.7
+        },
+        "above": {
+         "n": 804,
+         "subject_percent": 60.4,
+         "normal_percent": 67.4
+        }
+       }
+      },
+      "blind_hole2_s1": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 26.8,
+        "weaker_side": "low",
+        "z": 9.77,
+        "at_or_below": {
+         "n": 239,
+         "subject_percent": 35.1,
+         "normal_percent": 65.1
+        },
+        "above": {
+         "n": 631,
+         "subject_percent": 66.7,
+         "normal_percent": 67.5
+        }
+       }
+      }
+     },
+     "first_rule": {
+      "blind_hole2": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 21.2,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 39,
+         "percent": 15.4
+        },
+        "above": {
+         "n": 476,
+         "percent": 81.1
+        },
+        "chi_square": 82.0
+       }
+      },
+      "blind_hole2_s1": {
+       "named": true,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 25.2,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 103,
+         "percent": 38.8
+        },
+        "above": {
+         "n": 412,
+         "percent": 86.9
+        },
+        "chi_square": 105.7
+       }
+      }
+     }
+    }
+   },
+   "result": "found and named"
+  },
+  {
+   "name": "blind_hole3",
+   "quantity": "target height (cm)",
+   "side": "low",
+   "threshold": 5.5,
+   "left_out": 1462,
+   "left_out_percent": 32.4,
+   "relations_left": {
+    "in": 2825,
+    "on": 228
+   },
+   "seeds": [
+    "blind_hole3",
+    "blind_hole3_s1"
+   ],
+   "first_test": true,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 0,
+     "planted_percent_inside": null,
+     "normal_percent_inside": null,
+     "planted_percent_outside": 90.3,
+     "normal_percent_outside": 90.5,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole3": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole3_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole3": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 85.7
+        },
+        "above": {
+         "n": 881,
+         "percent": 99.1
+        },
+        "chi_square": 48.5
+       }
+      },
+      "blind_hole3_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 60.7
+        },
+        "above": {
+         "n": 881,
+         "percent": 98.9
+        },
+        "chi_square": 220.9
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 1229,
+     "planted_percent_inside": 84.0,
+     "normal_percent_inside": 88.2,
+     "planted_percent_outside": null,
+     "normal_percent_outside": null,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole3": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole3_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole3": {
+       "named": false,
+       "first": {
+        "quantity": "object distance from the robot base (cm)",
+        "threshold": 43.9,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 321,
+         "percent": 75.1
+        },
+        "above": {
+         "n": 747,
+         "percent": 95.9
+        },
+        "chi_square": 101.8
+       }
+      },
+      "blind_hole3_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 1.6,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 82,
+         "percent": 59.8
+        },
+        "above": {
+         "n": 986,
+         "percent": 91.8
+        },
+        "chi_square": 78.1
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 449,
+     "planted_percent_inside": 61.0,
+     "normal_percent_inside": 69.4,
+     "planted_percent_outside": 56.4,
+     "normal_percent_outside": 64.0,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole3": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole3_s1": {
+       "named": false,
+       "first": {
+        "quantity": "target half-width (cm)",
+        "threshold": 13.7,
+        "weaker_side": "high",
+        "z": 6.18,
+        "at_or_below": {
+         "n": 754,
+         "subject_percent": 55.0,
+         "normal_percent": 65.9
+        },
+        "above": {
+         "n": 116,
+         "subject_percent": 35.3,
+         "normal_percent": 72.9
+        }
+       }
+      }
+     },
+     "first_rule": {
+      "blind_hole3": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole3_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.5,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 176,
+         "percent": 51.1
+        },
+        "above": {
+         "n": 339,
+         "percent": 78.5
+        },
+        "chi_square": 39.3
+       }
+      }
+     }
+    }
+   },
+   "result": "missed"
+  },
+  {
+   "name": "blind_hole4",
+   "quantity": "gripped width (cm)",
+   "side": "low",
+   "threshold": 3.0,
+   "left_out": 1437,
+   "left_out_percent": 31.8,
+   "relations_left": {
+    "in": 2097,
+    "on": 981
+   },
+   "seeds": [
+    "blind_hole4",
+    "blind_hole4_s1"
+   ],
+   "first_test": true,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 987,
+     "planted_percent_inside": 89.8,
+     "normal_percent_inside": 90.7,
+     "planted_percent_outside": 88.8,
+     "normal_percent_outside": 86.9,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole4": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole4_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole4": {
+       "named": false,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 14.4,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 47,
+         "percent": 72.3
+        },
+        "above": {
+         "n": 890,
+         "percent": 96.0
+        },
+        "chi_square": 45.6
+       }
+      },
+      "blind_hole4_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 16.0,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 894,
+         "percent": 97.4
+        },
+        "above": {
+         "n": 43,
+         "percent": 69.8
+        },
+        "chi_square": 77.6
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 171,
+     "planted_percent_inside": 31.9,
+     "normal_percent_inside": 44.0,
+     "planted_percent_outside": 90.1,
+     "normal_percent_outside": 95.3,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole4": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole4_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole4": {
+       "named": false,
+       "first": {
+        "quantity": "object x, away from the robot (cm)",
+        "threshold": 32.7,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 109,
+         "percent": 73.4
+        },
+        "above": {
+         "n": 959,
+         "percent": 91.2
+        },
+        "chi_square": 31.1
+       }
+      },
+      "blind_hole4_s1": {
+       "named": true,
+       "first": {
+        "quantity": "gripped width (cm)",
+        "threshold": 3.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 63,
+         "percent": 52.4
+        },
+        "above": {
+         "n": 1005,
+         "percent": 91.1
+        },
+        "chi_square": 86.1
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 520,
+     "planted_percent_inside": 41.8,
+     "normal_percent_inside": 57.7,
+     "planted_percent_outside": 80.3,
+     "normal_percent_outside": 80.4,
+     "findings": [
+      {
+       "quantity": "gripped width (cm)",
+       "threshold": 2.4,
+       "weaker_side": "low",
+       "z": 6.93,
+       "at_or_below": {
+        "n": 446,
+        "subject_percent": 37.2,
+        "normal_percent": 54.5
+       },
+       "above": {
+        "n": 424,
+        "subject_percent": 78.4,
+        "normal_percent": 79.8
+       }
+      }
+     ],
+     "named": true,
+     "rank_of_planted": 1,
+     "each_seed_alone": {
+      "blind_hole4": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 3.8,
+        "weaker_side": "low",
+        "z": 6.84,
+        "at_or_below": {
+         "n": 587,
+         "subject_percent": 43.1,
+         "normal_percent": 57.9
+        },
+        "above": {
+         "n": 283,
+         "subject_percent": 90.1,
+         "normal_percent": 85.2
+        }
+       }
+      },
+      "blind_hole4_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 1.4,
+        "weaker_side": "high",
+        "z": 6.38,
+        "at_or_below": {
+         "n": 227,
+         "subject_percent": 25.1,
+         "normal_percent": 20.4
+        },
+        "above": {
+         "n": 643,
+         "subject_percent": 67.2,
+         "normal_percent": 83.2
+        }
+       }
+      }
+     },
+     "first_rule": {
+      "blind_hole4": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 3.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 227,
+         "percent": 57.7
+        },
+        "above": {
+         "n": 288,
+         "percent": 90.6
+        },
+        "chi_square": 73.9
+       }
+      },
+      "blind_hole4_s1": {
+       "named": true,
+       "first": {
+        "quantity": "gripped width (cm)",
+        "threshold": 2.6,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 232,
+         "percent": 58.2
+        },
+        "above": {
+         "n": 283,
+         "percent": 88.7
+        },
+        "chi_square": 61.6
+       }
+      }
+     }
+    }
+   },
+   "result": "found and named"
+  },
+  {
+   "name": "blind_hole5",
+   "quantity": "object turned from straight (deg)",
+   "side": "high",
+   "threshold": 36.497,
+   "left_out": 1356,
+   "left_out_percent": 30.0,
+   "relations_left": {
+    "in": 2288,
+    "on": 871
+   },
+   "seeds": [
+    "blind_hole5",
+    "blind_hole5_s1"
+   ],
+   "first_test": true,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 0,
+     "planted_percent_inside": null,
+     "normal_percent_inside": null,
+     "planted_percent_outside": 90.6,
+     "normal_percent_outside": 90.5,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole5": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole5_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole5": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole5_s1": {
+       "named": false,
+       "first": null
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 60,
+     "planted_percent_inside": 33.3,
+     "normal_percent_inside": 90.7,
+     "planted_percent_outside": 88.7,
+     "normal_percent_outside": 88.0,
+     "findings": [
+      {
+       "quantity": "object turned from straight (deg)",
+       "threshold": 29.5,
+       "weaker_side": "high",
+       "z": 21.2,
+       "at_or_below": {
+        "n": 1167,
+        "subject_percent": 88.7,
+        "normal_percent": 88.0
+       },
+       "above": {
+        "n": 62,
+        "subject_percent": 34.7,
+        "normal_percent": 91.0
+       }
+      }
+     ],
+     "named": true,
+     "rank_of_planted": 1,
+     "each_seed_alone": {
+      "blind_hole5": {
+       "named": true,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 29.5,
+        "weaker_side": "high",
+        "z": 19.13,
+        "at_or_below": {
+         "n": 1167,
+         "subject_percent": 88.9,
+         "normal_percent": 88.0
+        },
+        "above": {
+         "n": 62,
+         "subject_percent": 29.0,
+         "normal_percent": 91.0
+        }
+       }
+      },
+      "blind_hole5_s1": {
+       "named": true,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 29.5,
+        "weaker_side": "high",
+        "z": 15.15,
+        "at_or_below": {
+         "n": 1167,
+         "subject_percent": 88.6,
+         "normal_percent": 88.0
+        },
+        "above": {
+         "n": 62,
+         "subject_percent": 40.3,
+         "normal_percent": 91.0
+        }
+       }
+      }
+     },
+     "first_rule": {
+      "blind_hole5": {
+       "named": true,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 37.4,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 1014,
+         "percent": 97.1
+        },
+        "above": {
+         "n": 54,
+         "percent": 27.8
+        },
+        "chi_square": 402.2
+       }
+      },
+      "blind_hole5_s1": {
+       "named": true,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 37.4,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 1014,
+         "percent": 95.9
+        },
+        "above": {
+         "n": 54,
+         "percent": 40.7
+        },
+        "chi_square": 233.1
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 249,
+     "planted_percent_inside": 28.3,
+     "normal_percent_inside": 66.1,
+     "planted_percent_outside": 67.6,
+     "normal_percent_outside": 67.1,
+     "findings": [
+      {
+       "quantity": "object turned from straight (deg)",
+       "threshold": 53.0,
+       "weaker_side": "high",
+       "z": 16.77,
+       "at_or_below": {
+        "n": 696,
+        "subject_percent": 66.0,
+        "normal_percent": 67.0
+       },
+       "above": {
+        "n": 174,
+        "subject_percent": 17.5,
+        "normal_percent": 66.1
+       }
+      }
+     ],
+     "named": true,
+     "rank_of_planted": 1,
+     "each_seed_alone": {
+      "blind_hole5": {
+       "named": true,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 42.8,
+        "weaker_side": "high",
+        "z": 13.96,
+        "at_or_below": {
+         "n": 653,
+         "subject_percent": 65.2,
+         "normal_percent": 67.2
+        },
+        "above": {
+         "n": 217,
+         "subject_percent": 20.3,
+         "normal_percent": 65.6
+        }
+       }
+      },
+      "blind_hole5_s1": {
+       "named": true,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 48.2,
+        "weaker_side": "high",
+        "z": 14.53,
+        "at_or_below": {
+         "n": 674,
+         "subject_percent": 69.7,
+         "normal_percent": 67.2
+        },
+        "above": {
+         "n": 196,
+         "subject_percent": 20.4,
+         "normal_percent": 65.4
+        }
+       }
+      }
+     },
+     "first_rule": {
+      "blind_hole5": {
+       "named": true,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 50.5,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 412,
+         "percent": 86.7
+        },
+        "above": {
+         "n": 103,
+         "percent": 19.4
+        },
+        "chi_square": 186.5
+       }
+      },
+      "blind_hole5_s1": {
+       "named": true,
+       "first": {
+        "quantity": "object turned from straight (deg)",
+        "threshold": 45.5,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 399,
+         "percent": 92.2
+        },
+        "above": {
+         "n": 116,
+         "percent": 26.7
+        },
+        "chi_square": 217.3
+       }
+      }
+     }
+    }
+   },
+   "result": "found and named"
+  },
+  {
+   "name": "blind_hole6",
+   "quantity": "target x (cm)",
+   "side": "high",
+   "threshold": 58.9,
+   "left_out": 1357,
+   "left_out_percent": 30.1,
+   "relations_left": {
+    "in": 2286,
+    "on": 872
+   },
+   "seeds": [
+    "blind_hole6",
+    "blind_hole6_s1"
+   ],
+   "first_test": true,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 44,
+     "planted_percent_inside": 78.4,
+     "normal_percent_inside": 98.0,
+     "planted_percent_outside": 89.2,
+     "normal_percent_outside": 90.2,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole6": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole6_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole6": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 8.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 136,
+         "percent": 74.3
+        },
+        "above": {
+         "n": 801,
+         "percent": 97.5
+        },
+        "chi_square": 109.5
+       }
+      },
+      "blind_hole6_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 87.5
+        },
+        "above": {
+         "n": 881,
+         "percent": 98.1
+        },
+        "chi_square": 19.5
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 142,
+     "planted_percent_inside": 67.6,
+     "normal_percent_inside": 88.8,
+     "planted_percent_outside": 84.8,
+     "normal_percent_outside": 88.1,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole6": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole6_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole6": {
+       "named": true,
+       "first": {
+        "quantity": "target x (cm)",
+        "threshold": 58.7,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 934,
+         "percent": 92.1
+        },
+        "above": {
+         "n": 134,
+         "percent": 67.9
+        },
+        "chi_square": 67.7
+       }
+      },
+      "blind_hole6_s1": {
+       "named": true,
+       "first": {
+        "quantity": "target x (cm)",
+        "threshold": 60.7,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 987,
+         "percent": 94.8
+        },
+        "above": {
+         "n": 81,
+         "percent": 66.7
+        },
+        "chi_square": 83.6
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 296,
+     "planted_percent_inside": 51.2,
+     "normal_percent_inside": 64.2,
+     "planted_percent_outside": 65.0,
+     "normal_percent_outside": 68.2,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole6": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole6_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole6": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 121,
+         "percent": 45.5
+        },
+        "above": {
+         "n": 394,
+         "percent": 86.8
+        },
+        "chi_square": 87.3
+       }
+      },
+      "blind_hole6_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.3,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 156,
+         "percent": 74.4
+        },
+        "above": {
+         "n": 359,
+         "percent": 90.3
+        },
+        "chi_square": 20.8
+       }
+      }
+     }
+    }
+   },
+   "result": "missed"
+  },
+  {
+   "name": "blind_hole7",
+   "quantity": "object height (cm)",
+   "side": "high",
+   "threshold": 7.0,
+   "left_out": 1487,
+   "left_out_percent": 32.9,
+   "relations_left": {
+    "in": 2076,
+    "on": 952
+   },
+   "seeds": [
+    "blind_hole7",
+    "blind_hole7_s1"
+   ],
+   "first_test": false,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 853,
+     "planted_percent_inside": 18.0,
+     "normal_percent_inside": 97.9,
+     "planted_percent_outside": 62.8,
+     "normal_percent_outside": 57.6,
+     "findings": [
+      {
+       "quantity": "object height (cm)",
+       "threshold": 9.0,
+       "weaker_side": "high",
+       "z": 27.11,
+       "at_or_below": {
+        "n": 245,
+        "subject_percent": 67.6,
+        "normal_percent": 64.9
+       },
+       "above": {
+        "n": 800,
+        "subject_percent": 13.6,
+        "normal_percent": 98.4
+       }
+      },
+      {
+       "quantity": "object length (cm)",
+       "threshold": 1.5,
+       "weaker_side": "low",
+       "z": 18.05,
+       "at_or_below": {
+        "n": 706,
+        "subject_percent": 14.2,
+        "normal_percent": 95.6
+       },
+       "above": {
+        "n": 339,
+        "subject_percent": 51.3,
+        "normal_percent": 80.0
+       }
+      },
+      {
+       "quantity": "gripped width (cm)",
+       "threshold": 1.5,
+       "weaker_side": "low",
+       "z": 16.95,
+       "at_or_below": {
+        "n": 758,
+        "subject_percent": 16.4,
+        "normal_percent": 95.0
+       },
+       "above": {
+        "n": 287,
+        "subject_percent": 52.1,
+        "normal_percent": 78.7
+       }
+      }
+     ],
+     "named": true,
+     "rank_of_planted": 1,
+     "each_seed_alone": {
+      "blind_hole7": {
+       "named": true,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 9.0,
+        "weaker_side": "high",
+        "z": 28.71,
+        "at_or_below": {
+         "n": 245,
+         "subject_percent": 69.0,
+         "normal_percent": 64.9
+        },
+        "above": {
+         "n": 800,
+         "subject_percent": 2.0,
+         "normal_percent": 98.4
+        }
+       }
+      },
+      "blind_hole7_s1": {
+       "named": true,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 12.0,
+        "weaker_side": "high",
+        "z": 20.57,
+        "at_or_below": {
+         "n": 317,
+         "subject_percent": 66.6,
+         "normal_percent": 72.7
+        },
+        "above": {
+         "n": 728,
+         "subject_percent": 20.9,
+         "normal_percent": 98.3
+        }
+       }
+      }
+     },
+     "first_rule": {
+      "blind_hole7": {
+       "named": true,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 8.5,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 147,
+         "percent": 94.6
+        },
+        "above": {
+         "n": 790,
+         "percent": 2.7
+        },
+        "chi_square": 732.7
+       }
+      },
+      "blind_hole7_s1": {
+       "named": true,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 12.0,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 231,
+         "percent": 84.0
+        },
+        "above": {
+         "n": 706,
+         "percent": 21.4
+        },
+        "chi_square": 290.5
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 29,
+     "planted_percent_inside": 84.5,
+     "normal_percent_inside": 96.6,
+     "planted_percent_outside": 88.8,
+     "normal_percent_outside": 88.0,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole7": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole7_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole7": {
+       "named": false,
+       "first": {
+        "quantity": "object length (cm)",
+        "threshold": 12.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 155,
+         "percent": 85.2
+        },
+        "above": {
+         "n": 913,
+         "percent": 97.7
+        },
+        "chi_square": 49.6
+       }
+      },
+      "blind_hole7_s1": {
+       "named": false,
+       "first": null
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 78,
+     "planted_percent_inside": 75.6,
+     "normal_percent_inside": 83.7,
+     "planted_percent_outside": 65.8,
+     "normal_percent_outside": 65.2,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole7": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole7_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole7": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 1.7,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 79,
+         "percent": 67.1
+        },
+        "above": {
+         "n": 436,
+         "percent": 90.6
+        },
+        "chi_square": 30.6
+       }
+      },
+      "blind_hole7_s1": {
+       "named": false,
+       "first": null
+      }
+     }
+    }
+   },
+   "result": "found and named"
+  },
+  {
+   "name": "blind_hole8",
+   "quantity": "object length (cm)",
+   "side": "high",
+   "threshold": 12.0,
+   "left_out": 1527,
+   "left_out_percent": 33.8,
+   "relations_left": {
+    "in": 2295,
+    "on": 693
+   },
+   "seeds": [
+    "blind_hole8",
+    "blind_hole8_s1"
+   ],
+   "first_test": false,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 0,
+     "planted_percent_inside": null,
+     "normal_percent_inside": null,
+     "planted_percent_outside": 91.3,
+     "normal_percent_outside": 90.5,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole8": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole8_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole8": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 91.1
+        },
+        "above": {
+         "n": 881,
+         "percent": 98.9
+        },
+        "chi_square": 15.7
+       }
+      },
+      "blind_hole8_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 83.9
+        },
+        "above": {
+         "n": 881,
+         "percent": 98.9
+        },
+        "chi_square": 51.8
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 1036,
+     "planted_percent_inside": 85.7,
+     "normal_percent_inside": 92.3,
+     "planted_percent_outside": 73.1,
+     "normal_percent_outside": 66.0,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole8": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole8_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole8": {
+       "named": true,
+       "first": {
+        "quantity": "object length (cm)",
+        "threshold": 18.0,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 915,
+         "percent": 90.4
+        },
+        "above": {
+         "n": 153,
+         "percent": 58.2
+        },
+        "chi_square": 108.8
+       }
+      },
+      "blind_hole8_s1": {
+       "named": true,
+       "first": {
+        "quantity": "object length (cm)",
+        "threshold": 21.0,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 988,
+         "percent": 92.8
+        },
+        "above": {
+         "n": 80,
+         "percent": 65.0
+        },
+        "chi_square": 64.8
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 244,
+     "planted_percent_inside": 65.2,
+     "normal_percent_inside": 72.0,
+     "planted_percent_outside": 63.8,
+     "normal_percent_outside": 64.8,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole8": {
+       "named": true,
+       "first": {
+        "quantity": "object length (cm)",
+        "threshold": 19.7,
+        "weaker_side": "high",
+        "z": 6.04,
+        "at_or_below": {
+         "n": 804,
+         "subject_percent": 63.8,
+         "normal_percent": 66.1
+        },
+        "above": {
+         "n": 66,
+         "subject_percent": 43.9,
+         "normal_percent": 75.3
+        }
+       }
+      },
+      "blind_hole8_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole8": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 121,
+         "percent": 60.3
+        },
+        "above": {
+         "n": 394,
+         "percent": 88.1
+        },
+        "chi_square": 45.5
+       }
+      },
+      "blind_hole8_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.3,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 156,
+         "percent": 69.2
+        },
+        "above": {
+         "n": 359,
+         "percent": 92.5
+        },
+        "chi_square": 45.4
+       }
+      }
+     }
+    }
+   },
+   "result": "missed"
+  },
+  {
+   "name": "blind_hole9",
+   "quantity": "object x, away from the robot (cm)",
+   "side": "high",
+   "threshold": 59.0,
+   "left_out": 1365,
+   "left_out_percent": 30.2,
+   "relations_left": {
+    "in": 2314,
+    "on": 836
+   },
+   "seeds": [
+    "blind_hole9",
+    "blind_hole9_s1"
+   ],
+   "first_test": false,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 42,
+     "planted_percent_inside": 100.0,
+     "normal_percent_inside": 98.3,
+     "planted_percent_outside": 90.1,
+     "normal_percent_outside": 90.2,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole9": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole9_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole9": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 76.8
+        },
+        "above": {
+         "n": 881,
+         "percent": 98.6
+        },
+        "chi_square": 88.6
+       }
+      },
+      "blind_hole9_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 82.1
+        },
+        "above": {
+         "n": 881,
+         "percent": 98.0
+        },
+        "chi_square": 40.1
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 153,
+     "planted_percent_inside": 87.3,
+     "normal_percent_inside": 94.4,
+     "planted_percent_outside": 89.4,
+     "normal_percent_outside": 87.3,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole9": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole9_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole9": {
+       "named": false,
+       "first": {
+        "quantity": "gripped width (cm)",
+        "threshold": 3.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 63,
+         "percent": 88.9
+        },
+        "above": {
+         "n": 1005,
+         "percent": 98.7
+        },
+        "chi_square": 26.0
+       }
+      },
+      "blind_hole9_s1": {
+       "named": false,
+       "first": {
+        "quantity": "target distance from the robot base (cm)",
+        "threshold": 40.8,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 241,
+         "percent": 78.0
+        },
+        "above": {
+         "n": 827,
+         "percent": 97.6
+        },
+        "chi_square": 109.2
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 254,
+     "planted_percent_inside": 65.7,
+     "normal_percent_inside": 71.9,
+     "planted_percent_outside": 62.7,
+     "normal_percent_outside": 64.7,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole9": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole9_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole9": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.1,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 132,
+         "percent": 68.2
+        },
+        "above": {
+         "n": 383,
+         "percent": 95.0
+        },
+        "chi_square": 65.3
+       }
+      },
+      "blind_hole9_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.6,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 193,
+         "percent": 68.9
+        },
+        "above": {
+         "n": 322,
+         "percent": 90.7
+        },
+        "chi_square": 38.2
+       }
+      }
+     }
+    }
+   },
+   "result": "missed"
+  },
+  {
+   "name": "blind_hole10",
+   "quantity": "target y (cm)",
+   "side": "high",
+   "threshold": 13.28,
+   "left_out": 1355,
+   "left_out_percent": 30.0,
+   "relations_left": {
+    "in": 2326,
+    "on": 834
+   },
+   "seeds": [
+    "blind_hole10",
+    "blind_hole10_s1"
+   ],
+   "first_test": false,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 273,
+     "planted_percent_inside": 88.3,
+     "normal_percent_inside": 91.8,
+     "planted_percent_outside": 90.5,
+     "normal_percent_outside": 90.1,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole10": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole10_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole10": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 73.2
+        },
+        "above": {
+         "n": 881,
+         "percent": 97.8
+        },
+        "chi_square": 84.4
+       }
+      },
+      "blind_hole10_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 8.5,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 147,
+         "percent": 89.1
+        },
+        "above": {
+         "n": 790,
+         "percent": 99.1
+        },
+        "chi_square": 47.7
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 375,
+     "planted_percent_inside": 89.3,
+     "normal_percent_inside": 85.7,
+     "planted_percent_outside": 89.4,
+     "normal_percent_outside": 89.3,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole10": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole10_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole10": {
+       "named": false,
+       "first": {
+        "quantity": "carry distance (cm)",
+        "threshold": 26.9,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 161,
+         "percent": 88.8
+        },
+        "above": {
+         "n": 907,
+         "percent": 98.2
+        },
+        "chi_square": 36.3
+       }
+      },
+      "blind_hole10_s1": {
+       "named": false,
+       "first": {
+        "quantity": "gripped width (cm)",
+        "threshold": 6.0,
+        "weaker_side": "high",
+        "at_or_below": {
+         "n": 1026,
+         "percent": 97.6
+        },
+        "above": {
+         "n": 42,
+         "percent": 78.6
+        },
+        "chi_square": 41.3
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 280,
+     "planted_percent_inside": 67.1,
+     "normal_percent_inside": 67.4,
+     "planted_percent_outside": 66.5,
+     "normal_percent_outside": 66.6,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole10": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole10_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole10": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.1,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 132,
+         "percent": 75.0
+        },
+        "above": {
+         "n": 383,
+         "percent": 93.2
+        },
+        "chi_square": 30.3
+       }
+      },
+      "blind_hole10_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 2.2,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 147,
+         "percent": 70.7
+        },
+        "above": {
+         "n": 368,
+         "percent": 94.0
+        },
+        "chi_square": 49.5
+       }
+      }
+     }
+    }
+   },
+   "result": "missed"
+  },
+  {
+   "name": "blind_hole11",
+   "quantity": "target half-width (cm)",
+   "side": "high",
+   "threshold": 12.0,
+   "left_out": 1357,
+   "left_out_percent": 30.1,
+   "relations_left": {
+    "in": 2695,
+    "on": 463
+   },
+   "seeds": [
+    "blind_hole11",
+    "blind_hole11_s1"
+   ],
+   "first_test": false,
+   "pools": {
+    "marker_in_mug": {
+     "scenes_inside_the_planted_region": 0,
+     "planted_percent_inside": null,
+     "normal_percent_inside": null,
+     "planted_percent_outside": 91.4,
+     "normal_percent_outside": 90.5,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole11": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole11_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole11": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 80.4
+        },
+        "above": {
+         "n": 881,
+         "percent": 99.5
+        },
+        "chi_square": 111.2
+       }
+      },
+      "blind_hole11_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object height (cm)",
+        "threshold": 4.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 56,
+         "percent": 78.6
+        },
+        "above": {
+         "n": 881,
+         "percent": 99.2
+        },
+        "chi_square": 102.7
+       }
+      }
+     }
+    },
+    "spoon_on_plate": {
+     "scenes_inside_the_planted_region": 1169,
+     "planted_percent_inside": 87.8,
+     "normal_percent_inside": 88.1,
+     "planted_percent_outside": 98.3,
+     "normal_percent_outside": 89.0,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole11": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole11_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole11": {
+       "named": false,
+       "first": {
+        "quantity": "target y (cm)",
+        "threshold": -14.3,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 321,
+         "percent": 86.0
+        },
+        "above": {
+         "n": 747,
+         "percent": 98.0
+        },
+        "chi_square": 58.8
+       }
+      },
+      "blind_hole11_s1": {
+       "named": false,
+       "first": {
+        "quantity": "object length (cm)",
+        "threshold": 12.0,
+        "weaker_side": "low",
+        "at_or_below": {
+         "n": 155,
+         "percent": 84.5
+        },
+        "above": {
+         "n": 913,
+         "percent": 98.7
+        },
+        "chi_square": 77.4
+       }
+      }
+     }
+    },
+    "broad": {
+     "scenes_inside_the_planted_region": 329,
+     "planted_percent_inside": 65.8,
+     "normal_percent_inside": 71.2,
+     "planted_percent_outside": 62.4,
+     "normal_percent_outside": 64.1,
+     "findings": [],
+     "named": false,
+     "rank_of_planted": null,
+     "each_seed_alone": {
+      "blind_hole11": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole11_s1": {
+       "named": false,
+       "first": null
+      }
+     },
+     "first_rule": {
+      "blind_hole11": {
+       "named": false,
+       "first": null
+      },
+      "blind_hole11_s1": {
+       "named": false,
+       "first": null
+      }
+     }
+    }
+   },
+   "result": "missed"
+  }
+ ],
+ "summary": {
+  "new plantings (7 to 11)": {
+   "found and named": 1,
+   "missed": 4
+  },
+  "first test's plantings (1 to 6)": {
+   "found and named": 4,
+   "missed": 2
+  },
+  "all eleven": {
+   "found and named": 5,
+   "missed": 6
+  }
+ }
+}

@@ -1,0 +1,1997 @@
+{
+ "marker_in_mug": {
+  "task": {
+   "id": "dev_v0_0145",
+   "text": "put the red marker in the mug",
+   "contract": {
+    "object": "red marker",
+    "target": "mug",
+    "relation": "in",
+    "object_name": "marker",
+    "target_name": "mug"
+   },
+   "donor_vote_passed": true,
+   "key": "marker_in_mug"
+  },
+  "plan_seconds": 329.98,
+  "plan_dollars": 0.7844,
+  "plan_attempts": 2,
+  "plan_first_errors": [
+   "factor 'mug_in_pickup_approach': measure 'hypot(tx-ox*min(1,max(0,(tx*ox+ty*oy)/(ox**2+oy**2))),ty-oy*min(1,max(0,(tx*ox+ty*oy)/(ox**2+oy**2))))-target_half-wall' rejected: more than 80 syntax nodes"
+  ],
+  "plan_warnings": [],
+  "factors": 19,
+  "cases": 2150,
+  "built": 2150,
+  "build_seconds": 0.9,
+  "default_pool": {
+   "cases": 200,
+   "built": 200
+  },
+  "sweep": {
+   "cases": 1650,
+   "built": 1650
+  },
+  "combined": {
+   "cases": 300,
+   "built": 300,
+   "built_without_redraw": 300,
+   "redraws": {
+    "0": 300
+   },
+   "final_level_counts_of_built": {
+    "tracker_jitter": {
+     "3": 75,
+     "0": 75,
+     "2": 75,
+     "1": 75
+    },
+    "tracker_registration": {
+     "0": 75,
+     "2": 75,
+     "1": 75,
+     "3": 75
+    },
+    "intermittent_occlusion": {
+     "2": 75,
+     "1": 75,
+     "3": 75,
+     "0": 75
+    },
+    "tracking_latency": {
+     "0": 75,
+     "1": 75,
+     "2": 75,
+     "3": 75
+    },
+    "table_contact": {
+     "3": 75,
+     "0": 75,
+     "2": 75,
+     "1": 75
+    },
+    "pad_traction": {
+     "2": 75,
+     "0": 75,
+     "1": 75,
+     "3": 75
+    },
+    "mass_at_fixed_size": {
+     "0": 75,
+     "2": 75,
+     "3": 75,
+     "1": 75
+    },
+    "closing_strength": {
+     "1": 75,
+     "3": 75,
+     "2": 75,
+     "0": 75
+    },
+    "fingertip_jitter": {
+     "2": 75,
+     "1": 75,
+     "0": 75,
+     "3": 75
+    },
+    "command_queue": {
+     "2": 75,
+     "0": 75,
+     "1": 75,
+     "3": 75
+    },
+    "tool_point_registration": {
+     "0": 75,
+     "3": 75,
+     "2": 75,
+     "1": 75
+    },
+    "pregrasp_bump": {
+     "3": 75,
+     "0": 75,
+     "1": 75,
+     "2": 75
+    },
+    "marker_gauge": {
+     "3": 75,
+     "1": 75,
+     "0": 75,
+     "2": 75
+    },
+    "mug_opening": {
+     "3": 75,
+     "1": 75,
+     "0": 75,
+     "2": 75
+    },
+    "mug_rim_height": {
+     "0": 75,
+     "3": 75,
+     "1": 75,
+     "2": 75
+    },
+    "outer_reach": {
+     "2": 100,
+     "1": 100,
+     "0": 100
+    },
+    "desk_cup_contents": {
+     "1": 60,
+     "3": 60,
+     "0": 60,
+     "2": 60,
+     "4": 60
+    },
+    "pickup_beside_mug_wall": {
+     "2": 100,
+     "0": 100,
+     "1": 100
+    },
+    "mug_in_pickup_approach": {
+     "2": 100,
+     "1": 100,
+     "0": 100
+    }
+   }
+  },
+  "yield_by_factor_level": [
+   {
+    "factor": "tracker_jitter",
+    "family": "sees_badly",
+    "level": 0,
+    "label": "clean reading",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "tracker_jitter",
+    "family": "sees_badly",
+    "level": 1,
+    "label": "millimetric jitter",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracker_jitter",
+    "family": "sees_badly",
+    "level": 2,
+    "label": "jitter comparable to half the marker width",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracker_jitter",
+    "family": "sees_badly",
+    "level": 3,
+    "label": "jitter comparable to the marker width",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracker_registration",
+    "family": "sees_badly",
+    "level": 0,
+    "label": "registered",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "tracker_registration",
+    "family": "sees_badly",
+    "level": 1,
+    "label": "slightly off centre",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracker_registration",
+    "family": "sees_badly",
+    "level": 2,
+    "label": "near the edge of the marker",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracker_registration",
+    "family": "sees_badly",
+    "level": 3,
+    "label": "off by more than a marker width",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "intermittent_occlusion",
+    "family": "sees_badly",
+    "level": 0,
+    "label": "fresh every frame",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "intermittent_occlusion",
+    "family": "sees_badly",
+    "level": 1,
+    "label": "occasional repeat",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "intermittent_occlusion",
+    "family": "sees_badly",
+    "level": 2,
+    "label": "frequent repeats",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "intermittent_occlusion",
+    "family": "sees_badly",
+    "level": 3,
+    "label": "runs of stale positions",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracking_latency",
+    "family": "sees_badly",
+    "level": 0,
+    "label": "synchronous",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "tracking_latency",
+    "family": "sees_badly",
+    "level": 1,
+    "label": "67 to 133 ms old",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracking_latency",
+    "family": "sees_badly",
+    "level": 2,
+    "label": "200 to 333 ms old",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracking_latency",
+    "family": "sees_badly",
+    "level": 3,
+    "label": "400 to 667 ms old",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "table_contact",
+    "family": "world_differs",
+    "level": 0,
+    "label": "normal table",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "table_contact",
+    "family": "world_differs",
+    "level": 1,
+    "label": "grabby mat",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "table_contact",
+    "family": "world_differs",
+    "level": 2,
+    "label": "slick surface",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "table_contact",
+    "family": "world_differs",
+    "level": 3,
+    "label": "very slick surface",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pad_traction",
+    "family": "world_differs",
+    "level": 0,
+    "label": "clean rubber",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "pad_traction",
+    "family": "world_differs",
+    "level": 1,
+    "label": "worn pads",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pad_traction",
+    "family": "world_differs",
+    "level": 2,
+    "label": "poor traction",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pad_traction",
+    "family": "world_differs",
+    "level": 3,
+    "label": "almost no traction",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mass_at_fixed_size",
+    "family": "world_differs",
+    "level": 0,
+    "label": "expected mass",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "mass_at_fixed_size",
+    "family": "world_differs",
+    "level": 1,
+    "label": "light shell",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mass_at_fixed_size",
+    "family": "world_differs",
+    "level": 2,
+    "label": "dense fill",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mass_at_fixed_size",
+    "family": "world_differs",
+    "level": 3,
+    "label": "heavy insert",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "closing_strength",
+    "family": "robot_off",
+    "level": 0,
+    "label": "rated force",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "closing_strength",
+    "family": "robot_off",
+    "level": 1,
+    "label": "derated",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "closing_strength",
+    "family": "robot_off",
+    "level": 2,
+    "label": "weak",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "closing_strength",
+    "family": "robot_off",
+    "level": 3,
+    "label": "barely closing under load",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "fingertip_jitter",
+    "family": "robot_off",
+    "level": 0,
+    "label": "steady",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "fingertip_jitter",
+    "family": "robot_off",
+    "level": 1,
+    "label": "fine tremor",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "fingertip_jitter",
+    "family": "robot_off",
+    "level": 2,
+    "label": "several millimetres",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "fingertip_jitter",
+    "family": "robot_off",
+    "level": 3,
+    "label": "marker-width excursions",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "command_queue",
+    "family": "robot_off",
+    "level": 0,
+    "label": "no queue",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "command_queue",
+    "family": "robot_off",
+    "level": 1,
+    "label": "one or two cycles",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "command_queue",
+    "family": "robot_off",
+    "level": 2,
+    "label": "several cycles",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "command_queue",
+    "family": "robot_off",
+    "level": 3,
+    "label": "roughly half a second",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tool_point_registration",
+    "family": "robot_off",
+    "level": 0,
+    "label": "calibrated",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "tool_point_registration",
+    "family": "robot_off",
+    "level": 1,
+    "label": "small tool offset",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tool_point_registration",
+    "family": "robot_off",
+    "level": 2,
+    "label": "half-width offset",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tool_point_registration",
+    "family": "robot_off",
+    "level": 3,
+    "label": "large tool offset",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "level": 0,
+    "label": "undisturbed",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "level": 1,
+    "label": "shift within about one marker width",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "level": 2,
+    "label": "knocked clear of the intended grasp",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "level": 3,
+    "label": "new pickup location",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "marker_gauge",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "thicker barrel",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "marker_gauge",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "written dimensions",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "marker_gauge",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "just below nominal width",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "marker_gauge",
+    "family": "scene_unexpected",
+    "level": 3,
+    "label": "slimmest real markers",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mug_opening",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "wide mouth",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mug_opening",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "nominal mouth",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "mug_opening",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "slightly narrower",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mug_opening",
+    "family": "scene_unexpected",
+    "level": 3,
+    "label": "narrow mouth",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mug_rim_height",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "low rim",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mug_rim_height",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "nominal rim",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "mug_rim_height",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "raised rim",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mug_rim_height",
+    "family": "scene_unexpected",
+    "level": 3,
+    "label": "tall rim",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "outer_reach",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "both within ordinary reach",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "outer_reach",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "one farther endpoint",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "outer_reach",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "outer table reach",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "desk_cup_contents",
+    "family": "object_differs",
+    "level": 0,
+    "label": "familiar object",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "desk_cup_contents",
+    "family": "object_differs",
+    "level": 1,
+    "label": "substantial easy-to-pinch desk items",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "desk_cup_contents",
+    "family": "object_differs",
+    "level": 2,
+    "label": "narrow upright writers",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "desk_cup_contents",
+    "family": "object_differs",
+    "level": 3,
+    "label": "low block or flat desk piece",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "desk_cup_contents",
+    "family": "object_differs",
+    "level": 4,
+    "label": "tiny even when stood on end",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pickup_beside_mug_wall",
+    "family": "task_specific",
+    "level": 0,
+    "label": "separate pickup area",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "pickup_beside_mug_wall",
+    "family": "task_specific",
+    "level": 1,
+    "label": "pickup near mug",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pickup_beside_mug_wall",
+    "family": "task_specific",
+    "level": 2,
+    "label": "pickup alongside wall",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mug_in_pickup_approach",
+    "family": "task_specific",
+    "level": 0,
+    "label": "mug clear of approach line",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "mug_in_pickup_approach",
+    "family": "task_specific",
+    "level": 1,
+    "label": "approach skirts rim",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "mug_in_pickup_approach",
+    "family": "task_specific",
+    "level": 2,
+    "label": "mug across approach line",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   }
+  ],
+  "infeasible_reasons": {},
+  "variant_objects_built": {
+   "clip": 47,
+   "dice": 43,
+   "eraser": 37,
+   "pony bead": 34,
+   "set screw": 32,
+   "vial": 31,
+   "pen barrel": 24,
+   "pen": 24,
+   "security screw": 24,
+   "glue-stick": 22,
+   "crayon": 22,
+   "pencil": 20
+  },
+  "stance_auto": 61,
+  "checker_modes": {
+   "stage1+stage2 with references": 1940,
+   "stage1+stage2 without object reference (layout.py rule)": 210
+  },
+  "size_reach": {
+   "v4": {
+    "scenes": 2150,
+    "min_H": 0.0068,
+    "min_W": 0.0051,
+    "max_H": 0.19,
+    "max_W": 0.0283,
+    "H_under_2cm": 180,
+    "W_under_1_5cm": 277,
+    "distinct_sizes": 276
+   },
+   "v3": {
+    "scenes": 566,
+    "min_H": 0.1106,
+    "min_W": 0.0128,
+    "max_H": 0.1494,
+    "max_W": 0.0172,
+    "H_under_2cm": 0,
+    "W_under_1_5cm": 274,
+    "distinct_sizes": 264
+   },
+   "v3big": {
+    "scenes": 840,
+    "min_H": 0.1106,
+    "min_W": 0.0128,
+    "max_H": 0.1495,
+    "max_W": 0.0173,
+    "H_under_2cm": 0,
+    "W_under_1_5cm": 401,
+    "distinct_sizes": 301
+   }
+  },
+  "sim_settings_used": {
+   "obs_noise_m": 315,
+   "obs_bias_deg": 315,
+   "obs_bias_m": 315,
+   "obs_dropout": 315,
+   "obs_delay_frames": 315,
+   "friction_table_scale": 315,
+   "friction_finger_scale": 315,
+   "object_mass_scale": 315,
+   "grip_force_scale": 315,
+   "action_noise_m": 315,
+   "action_delay_frames": 315,
+   "calibration_deg": 315,
+   "calibration_offset_m": 315,
+   "nudge_deg": 315,
+   "nudge_frame": 315,
+   "nudge_slide_m": 315
+  },
+  "seed": 20261210,
+  "max_draws": 5000,
+  "param_tries": 200,
+  "level_redraws": 25,
+  "default_pool_size": 200,
+  "per_level": 30,
+  "n_combined": 300
+ },
+ "spoon_on_plate": {
+  "task": {
+   "id": "dev_v0_0094",
+   "text": "put the spoon on the white plate on the table",
+   "contract": {
+    "object": "spoon",
+    "target": "white plate",
+    "relation": "on",
+    "object_name": "spoon",
+    "target_name": "plate"
+   },
+   "donor_vote_passed": true,
+   "key": "spoon_on_plate"
+  },
+  "plan_seconds": 369.35999999999996,
+  "plan_dollars": 0.86718,
+  "plan_attempts": 2,
+  "plan_first_errors": [
+   "factor 'plate_in_pickup_approach': measure 'hypot(tx - ox*min(1, max(0, (ox*tx + oy*ty)/(ox**2 + oy**2))), ty - oy*min(1, max(0, (ox*tx + oy*ty)/(ox**2 + oy**2)))) / target_half' rejected: more than 80 syntax nodes"
+  ],
+  "plan_warnings": [],
+  "factors": 21,
+  "cases": 2330,
+  "built": 2330,
+  "build_seconds": 3.0,
+  "default_pool": {
+   "cases": 200,
+   "built": 200
+  },
+  "sweep": {
+   "cases": 1830,
+   "built": 1830
+  },
+  "combined": {
+   "cases": 300,
+   "built": 300,
+   "built_without_redraw": 260,
+   "redraws": {
+    "0": 260,
+    "1": 23,
+    "2": 10,
+    "3": 3,
+    "5": 1,
+    "6": 2,
+    "7": 1
+   },
+   "final_level_counts_of_built": {
+    "tracking_jitter": {
+     "3": 75,
+     "0": 75,
+     "2": 75,
+     "1": 75
+    },
+    "tracker_misregistration": {
+     "0": 75,
+     "2": 75,
+     "1": 75,
+     "3": 75
+    },
+    "intermittent_visibility": {
+     "2": 75,
+     "1": 75,
+     "3": 75,
+     "0": 75
+    },
+    "tracking_latency": {
+     "0": 75,
+     "1": 75,
+     "2": 75,
+     "3": 75
+    },
+    "table_slide_resistance": {
+     "3": 75,
+     "0": 75,
+     "2": 75,
+     "1": 75
+    },
+    "pad_traction": {
+     "2": 75,
+     "0": 75,
+     "1": 75,
+     "3": 75
+    },
+    "weight_for_size": {
+     "0": 75,
+     "2": 75,
+     "3": 75,
+     "1": 75
+    },
+    "weak_closure": {
+     "1": 75,
+     "3": 75,
+     "2": 75,
+     "0": 75
+    },
+    "endpoint_jitter": {
+     "2": 75,
+     "1": 75,
+     "0": 75,
+     "3": 75
+    },
+    "command_latency": {
+     "2": 75,
+     "0": 75,
+     "1": 75,
+     "3": 75
+    },
+    "hand_calibration": {
+     "0": 75,
+     "3": 75,
+     "2": 75,
+     "1": 75
+    },
+    "pregrasp_bump": {
+     "3": 75,
+     "0": 75,
+     "1": 75,
+     "2": 75
+    },
+    "utensil_heading": {
+     "3": 75,
+     "1": 75,
+     "0": 74,
+     "2": 76
+    },
+    "utensil_size": {
+     "3": 76,
+     "1": 74,
+     "0": 80,
+     "2": 70
+    },
+    "utensil_span": {
+     "1": 111,
+     "0": 111,
+     "2": 78
+    },
+    "plate_landing_area": {
+     "2": 74,
+     "3": 76,
+     "0": 75,
+     "1": 75
+    },
+    "plate_step_height": {
+     "1": 74,
+     "3": 75,
+     "0": 75,
+     "2": 76
+    },
+    "farther_endpoint": {
+     "2": 100,
+     "0": 101,
+     "1": 99
+    },
+    "other_plate_items": {
+     "0": 57,
+     "2": 61,
+     "3": 61,
+     "1": 60,
+     "4": 61
+    },
+    "lift_room_before_plate": {
+     "0": 111,
+     "2": 90,
+     "1": 99
+    },
+    "plate_in_pickup_approach": {
+     "0": 75,
+     "2": 76,
+     "3": 76,
+     "1": 73
+    }
+   }
+  },
+  "yield_by_factor_level": [
+   {
+    "factor": "tracking_jitter",
+    "family": "sees_badly",
+    "level": 0,
+    "label": "clean",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "tracking_jitter",
+    "family": "sees_badly",
+    "level": 1,
+    "label": "millimetre jitter",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracking_jitter",
+    "family": "sees_badly",
+    "level": 2,
+    "label": "comparable to thin utensil height",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracking_jitter",
+    "family": "sees_badly",
+    "level": 3,
+    "label": "comparable to spoon half-width",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracker_misregistration",
+    "family": "sees_badly",
+    "level": 0,
+    "label": "registered",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "tracker_misregistration",
+    "family": "sees_badly",
+    "level": 1,
+    "label": "slight shift",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracker_misregistration",
+    "family": "sees_badly",
+    "level": 2,
+    "label": "off centre",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracker_misregistration",
+    "family": "sees_badly",
+    "level": 3,
+    "label": "wrong grasp point",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "intermittent_visibility",
+    "family": "sees_badly",
+    "level": 0,
+    "label": "uninterrupted",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "intermittent_visibility",
+    "family": "sees_badly",
+    "level": 1,
+    "label": "occasional repeats",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "intermittent_visibility",
+    "family": "sees_badly",
+    "level": 2,
+    "label": "about half stale",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "intermittent_visibility",
+    "family": "sees_badly",
+    "level": 3,
+    "label": "rare fresh readings",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracking_latency",
+    "family": "sees_badly",
+    "level": 0,
+    "label": "live",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "tracking_latency",
+    "family": "sees_badly",
+    "level": 1,
+    "label": "one or two frames",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracking_latency",
+    "family": "sees_badly",
+    "level": 2,
+    "label": "about a quarter second",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "tracking_latency",
+    "family": "sees_badly",
+    "level": 3,
+    "label": "half a second or more",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "table_slide_resistance",
+    "family": "world_differs",
+    "level": 0,
+    "label": "anchored against a sideways push",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "table_slide_resistance",
+    "family": "world_differs",
+    "level": 1,
+    "label": "ordinary table",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "table_slide_resistance",
+    "family": "world_differs",
+    "level": 2,
+    "label": "polished",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "table_slide_resistance",
+    "family": "world_differs",
+    "level": 3,
+    "label": "very slick",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pad_traction",
+    "family": "world_differs",
+    "level": 0,
+    "label": "clean rubber",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "pad_traction",
+    "family": "world_differs",
+    "level": 1,
+    "label": "worn",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pad_traction",
+    "family": "world_differs",
+    "level": 2,
+    "label": "poor traction",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pad_traction",
+    "family": "world_differs",
+    "level": 3,
+    "label": "nearly slick contact",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "weight_for_size",
+    "family": "world_differs",
+    "level": 0,
+    "label": "light lift load",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "weight_for_size",
+    "family": "world_differs",
+    "level": 1,
+    "label": "nominal for volume",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "weight_for_size",
+    "family": "world_differs",
+    "level": 2,
+    "label": "heavy",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "weight_for_size",
+    "family": "world_differs",
+    "level": 3,
+    "label": "dense solid implement",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "weak_closure",
+    "family": "robot_off",
+    "level": 0,
+    "label": "rated force",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "weak_closure",
+    "family": "robot_off",
+    "level": 1,
+    "label": "derated",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "weak_closure",
+    "family": "robot_off",
+    "level": 2,
+    "label": "weak pinch",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "weak_closure",
+    "family": "robot_off",
+    "level": 3,
+    "label": "barely clamps",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "endpoint_jitter",
+    "family": "robot_off",
+    "level": 0,
+    "label": "steady",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "endpoint_jitter",
+    "family": "robot_off",
+    "level": 1,
+    "label": "fine tremor",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "endpoint_jitter",
+    "family": "robot_off",
+    "level": 2,
+    "label": "disrupts low grasps",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "endpoint_jitter",
+    "family": "robot_off",
+    "level": 3,
+    "label": "large endpoint jitter",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "command_latency",
+    "family": "robot_off",
+    "level": 0,
+    "label": "immediate",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "command_latency",
+    "family": "robot_off",
+    "level": 1,
+    "label": "short queue",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "command_latency",
+    "family": "robot_off",
+    "level": 2,
+    "label": "several commands behind",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "command_latency",
+    "family": "robot_off",
+    "level": 3,
+    "label": "about half to four fifths of a second behind",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "hand_calibration",
+    "family": "robot_off",
+    "level": 0,
+    "label": "calibrated",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "hand_calibration",
+    "family": "robot_off",
+    "level": 1,
+    "label": "small tool offset",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "hand_calibration",
+    "family": "robot_off",
+    "level": 2,
+    "label": "noticeably off centre",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "hand_calibration",
+    "family": "robot_off",
+    "level": 3,
+    "label": "centimetres off",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "level": 0,
+    "label": "undisturbed",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "level": 1,
+    "label": "small tap",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "level": 2,
+    "label": "about a spoon width",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "level": 3,
+    "label": "requires a new approach",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "utensil_heading",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "length along x",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "utensil_heading",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "slanted",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "utensil_heading",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "diagonal",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "utensil_heading",
+    "family": "scene_unexpected",
+    "level": 3,
+    "label": "crosswise",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "utensil_size",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "more height for pad contact",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "utensil_size",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "stock",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "utensil_size",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "just below stock height",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "utensil_size",
+    "family": "scene_unexpected",
+    "level": 3,
+    "label": "low small spoon",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "utensil_span",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "stock span",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "utensil_span",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "long handle",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "utensil_span",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "nearly a plate diameter long",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_landing_area",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "generous plate",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_landing_area",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "regular plate",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "plate_landing_area",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "little room beyond the ends",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_landing_area",
+    "family": "scene_unexpected",
+    "level": 3,
+    "label": "overhanging ends",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_step_height",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "low step",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_step_height",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "stock thickness",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "plate_step_height",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "raised surface",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_step_height",
+    "family": "scene_unexpected",
+    "level": 3,
+    "label": "thick plate",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "farther_endpoint",
+    "family": "scene_unexpected",
+    "level": 0,
+    "label": "both comfortably inboard",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "farther_endpoint",
+    "family": "scene_unexpected",
+    "level": 1,
+    "label": "one endpoint far",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "farther_endpoint",
+    "family": "scene_unexpected",
+    "level": 2,
+    "label": "extended toward a far corner",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "other_plate_items",
+    "family": "object_differs",
+    "level": 0,
+    "label": "original",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "other_plate_items",
+    "family": "object_differs",
+    "level": 1,
+    "label": "full-bodied serving implements",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "other_plate_items",
+    "family": "object_differs",
+    "level": 2,
+    "label": "similar span but lower cutlery",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "other_plate_items",
+    "family": "object_differs",
+    "level": 3,
+    "label": "very low utensils and strips",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "other_plate_items",
+    "family": "object_differs",
+    "level": 4,
+    "label": "low and narrower than 15 mm, long or tiny",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "lift_room_before_plate",
+    "family": "task_specific",
+    "level": 0,
+    "label": "room to finish lifting",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "lift_room_before_plate",
+    "family": "task_specific",
+    "level": 1,
+    "label": "near the plate",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "lift_room_before_plate",
+    "family": "task_specific",
+    "level": 2,
+    "label": "leading part close to the step",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_in_pickup_approach",
+    "family": "task_specific",
+    "level": 0,
+    "label": "plate clear of approach",
+    "default": true,
+    "cases": 200,
+    "built": 200
+   },
+   {
+    "factor": "plate_in_pickup_approach",
+    "family": "task_specific",
+    "level": 1,
+    "label": "passes close outside edge",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_in_pickup_approach",
+    "family": "task_specific",
+    "level": 2,
+    "label": "cuts across plate edge",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   },
+   {
+    "factor": "plate_in_pickup_approach",
+    "family": "task_specific",
+    "level": 3,
+    "label": "plate directly in front of spoon",
+    "default": false,
+    "cases": 30,
+    "built": 30
+   }
+  ],
+  "infeasible_reasons": {},
+  "variant_objects_built": {
+   "tongs": 90,
+   "cutlery": 87,
+   "sultana": 52,
+   "cupcake pick": 46,
+   "knife": 37,
+   "straw": 29,
+   "navy bean": 10,
+   "jerky strip": 8,
+   "fork": 4
+  },
+  "stance_auto": 0,
+  "checker_modes": {
+   "stage1+stage2 with references": 2127,
+   "stage1+stage2 without object reference (layout.py rule)": 203
+  },
+  "size_reach": {
+   "v4": {
+    "scenes": 2330,
+    "min_H": 0.0053,
+    "min_W": 0.0053,
+    "max_H": 0.03,
+    "max_W": 0.0487,
+    "H_under_2cm": 379,
+    "W_under_1_5cm": 91,
+    "distinct_sizes": 409
+   },
+   "v3": {
+    "scenes": 564,
+    "min_H": 0.0146,
+    "min_W": 0.0145,
+    "max_H": 0.2224,
+    "max_W": 0.0498,
+    "H_under_2cm": 284,
+    "W_under_1_5cm": 1,
+    "distinct_sizes": 415
+   },
+   "v3big": {
+    "scenes": 833,
+    "min_H": 0.0145,
+    "min_W": 0.0168,
+    "max_H": 0.2084,
+    "max_W": 0.0498,
+    "H_under_2cm": 403,
+    "W_under_1_5cm": 0,
+    "distinct_sizes": 535
+   }
+  },
+  "sim_settings_used": {
+   "obs_noise_m": 315,
+   "obs_bias_deg": 315,
+   "obs_bias_m": 315,
+   "obs_dropout": 315,
+   "obs_delay_frames": 315,
+   "friction_table_scale": 315,
+   "friction_finger_scale": 315,
+   "object_mass_scale": 315,
+   "grip_force_scale": 315,
+   "action_noise_m": 315,
+   "action_delay_frames": 315,
+   "calibration_deg": 315,
+   "calibration_offset_m": 315,
+   "nudge_deg": 315,
+   "nudge_frame": 315,
+   "nudge_slide_m": 315
+  },
+  "seed": 20261210,
+  "max_draws": 5000,
+  "param_tries": 200,
+  "level_redraws": 25,
+  "default_pool_size": 200,
+  "per_level": 30,
+  "n_combined": 300
+ },
+ "verification": {
+  "marker_in_mug": {
+   "built_checked": 2150,
+   "scenes_lines": 2150,
+   "sim_names_outside_contract": [],
+   "default_pool_scenes": 200,
+   "default_pool_only_seed": true,
+   "rebuild_matches": "30/30",
+   "problems": [],
+   "problem_count": 0
+  },
+  "spoon_on_plate": {
+   "built_checked": 2330,
+   "scenes_lines": 2330,
+   "sim_names_outside_contract": [],
+   "default_pool_scenes": 200,
+   "default_pool_only_seed": true,
+   "rebuild_matches": "30/30",
+   "problems": [],
+   "problem_count": 0
+  }
+ },
+ "library": {
+  "file": "results/object_library_v4.json",
+  "scenes_in_file": 6000,
+  "scenes_kept": 5826,
+  "names": 2149,
+  "filter": "verified is true and failed is empty (stage 1, reference-free stage 2 checks, stage 3)",
+  "prompt_lists": {
+   "in": {
+    "rule": "A name qualifies when Gemma used it with the same relation in a kept scene (\"in\": put in a container, \"on\": put on a surface), it is not a generic word, and its median size is consistent with the team's reviewed range when one exists (names whose range is excluded or whose median falls outside it are dropped, since the checker would reject them). Qualifying names are sorted into five size classes by their median sorted extents and the most frequent names of each class are kept up to its quota (ties broken by a hash of the name, not the alphabet), so the list spans thin or flat, small, long and bulky objects. The task's own object is always included.",
+    "quota": {
+     "thin_or_flat": 50,
+     "small": 45,
+     "long": 40,
+     "bulky": 40,
+     "medium": 25
+    },
+    "relation": "in",
+    "qualifying": 1397,
+    "qualifying_by_class": {
+     "small": 256,
+     "bulky": 553,
+     "thin_or_flat": 245,
+     "long": 114,
+     "medium": 229
+    },
+    "chosen_by_class": {
+     "thin_or_flat": 50,
+     "small": 45,
+     "long": 40,
+     "bulky": 40,
+     "medium": 25
+    }
+   },
+   "on": {
+    "rule": "A name qualifies when Gemma used it with the same relation in a kept scene (\"in\": put in a container, \"on\": put on a surface), it is not a generic word, and its median size is consistent with the team's reviewed range when one exists (names whose range is excluded or whose median falls outside it are dropped, since the checker would reject them). Qualifying names are sorted into five size classes by their median sorted extents and the most frequent names of each class are kept up to its quota (ties broken by a hash of the name, not the alphabet), so the list spans thin or flat, small, long and bulky objects. The task's own object is always included.",
+    "quota": {
+     "thin_or_flat": 50,
+     "small": 45,
+     "long": 40,
+     "bulky": 40,
+     "medium": 25
+    },
+    "relation": "on",
+    "qualifying": 816,
+    "qualifying_by_class": {
+     "bulky": 363,
+     "thin_or_flat": 141,
+     "small": 136,
+     "long": 73,
+     "medium": 103
+    },
+    "chosen_by_class": {
+     "thin_or_flat": 50,
+     "small": 45,
+     "long": 40,
+     "bulky": 40,
+     "medium": 25
+    }
+   }
+  }
+ },
+ "cost": {
+  "ledger": {
+   "dollars": 1.65158,
+   "calls": 4
+  },
+  "plan_seconds": {
+   "marker_in_mug": 329.98,
+   "spoon_on_plate": 369.35999999999996
+  },
+  "plan_dollars": {
+   "marker_in_mug": 0.7844,
+   "spoon_on_plate": 0.86718
+  },
+  "note": "the two plans ran in parallel; each needed a second call (first answer had a measure over 80 syntax nodes)"
+ },
+ "notes": [
+  "calibration_offset_m / calibration_deg follow the runner contract revised after the plans were asked for: a camera-to-robot calibration error shifting the object and target the policy reads; the plans were written under the older wording (the hand goes to an offset point) and their factor names/labels (tool_point_registration, hand_calibration) reflect that; levels in metres were kept and not re-asked",
+  "settings at their normal value are omitted from sim; every scene line carries an integer seed from sha256(SEED:task:case_id)",
+  "simulator settings at a factor's default level are written as normal values (omitted), not drawn",
+  "object variants: size = per-sorted-extent median of the kept Gemma scenes for the name, laid in Gemma's commonest axis order for the task's relation; auto stance tries as_written, on_end, flat for 'in' tasks and as_written, flat for 'on' tasks",
+  "a draw whose multiplied object extents leave the spec's 0.005-0.30 m limits is redrawn, not clamped",
+  "no simulator was run"
+ ]
+}

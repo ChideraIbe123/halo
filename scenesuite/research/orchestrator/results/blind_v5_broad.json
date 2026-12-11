@@ -1,0 +1,155 @@
+{
+ "scenes_the_scripted_controller_solves": 438,
+ "controls": {
+  "blind_control_s0": 68.5,
+  "blind_control_s1": 68.3
+ },
+ "both_controls_solve": 268,
+ "holes": [
+  {
+   "name": "blind_hole1",
+   "quantity": "object y, to the robot's left (cm)",
+   "side": "high",
+   "threshold": 14.0,
+   "fails_percent": 13.4,
+   "first_ranked": null,
+   "named": false,
+   "rank_of_planted": null,
+   "quantities_reported": [],
+   "without_controls_rank": null,
+   "without_controls_first": "object height (cm)"
+  },
+  {
+   "name": "blind_hole2",
+   "quantity": "carry distance (cm)",
+   "side": "low",
+   "threshold": 26.827,
+   "fails_percent": 26.1,
+   "first_ranked": {
+    "quantity": "carry distance (cm)",
+    "threshold": 24.4,
+    "weaker_side": "low",
+    "at_or_below": {
+     "n": 41,
+     "percent": 34.1
+    },
+    "above": {
+     "n": 227,
+     "percent": 81.1
+    },
+    "chi_square": 37.2
+   },
+   "named": true,
+   "rank_of_planted": 1,
+   "quantities_reported": [
+    "carry distance (cm)",
+    "object height (cm)",
+    "target half-width (cm)"
+   ],
+   "without_controls_rank": 4,
+   "without_controls_first": "object height (cm)"
+  },
+  {
+   "name": "blind_hole3",
+   "quantity": "target height (cm)",
+   "side": "low",
+   "threshold": 5.5,
+   "fails_percent": 15.7,
+   "first_ranked": null,
+   "named": false,
+   "rank_of_planted": null,
+   "quantities_reported": [],
+   "without_controls_rank": null,
+   "without_controls_first": "object height (cm)"
+  },
+  {
+   "name": "blind_hole4",
+   "quantity": "gripped width (cm)",
+   "side": "low",
+   "threshold": 3.0,
+   "fails_percent": 26.1,
+   "first_ranked": {
+    "quantity": "gripped width (cm)",
+    "threshold": 2.2,
+    "weaker_side": "low",
+    "at_or_below": {
+     "n": 103,
+     "percent": 49.5
+    },
+    "above": {
+     "n": 165,
+     "percent": 89.1
+    },
+    "chi_square": 49.4
+   },
+   "named": true,
+   "rank_of_planted": 1,
+   "quantities_reported": [
+    "gripped width (cm)",
+    "object height (cm)",
+    "object length (cm)"
+   ],
+   "without_controls_rank": 2,
+   "without_controls_first": "object height (cm)"
+  },
+  {
+   "name": "blind_hole5",
+   "quantity": "object turned from straight (deg)",
+   "side": "high",
+   "threshold": 36.497,
+   "fails_percent": 25.0,
+   "first_ranked": {
+    "quantity": "object turned from straight (deg)",
+    "threshold": 52.1,
+    "weaker_side": "high",
+    "at_or_below": {
+     "n": 221,
+     "percent": 87.8
+    },
+    "above": {
+     "n": 47,
+     "percent": 14.9
+    },
+    "chi_square": 106.0
+   },
+   "named": true,
+   "rank_of_planted": 1,
+   "quantities_reported": [
+    "object turned from straight (deg)",
+    "object height (cm)"
+   ],
+   "without_controls_rank": 2,
+   "without_controls_first": "object height (cm)"
+  },
+  {
+   "name": "blind_hole6",
+   "quantity": "target x (cm)",
+   "side": "high",
+   "threshold": 58.9,
+   "fails_percent": 24.3,
+   "first_ranked": {
+    "quantity": "object height (cm)",
+    "threshold": 2.5,
+    "weaker_side": "low",
+    "at_or_below": {
+     "n": 96,
+     "percent": 51.0
+    },
+    "above": {
+     "n": 172,
+     "percent": 89.5
+    },
+    "chi_square": 47.6
+   },
+   "named": false,
+   "rank_of_planted": 3,
+   "quantities_reported": [
+    "object height (cm)",
+    "target distance from the robot base (cm)",
+    "target x (cm)"
+   ],
+   "without_controls_rank": null,
+   "without_controls_first": "object height (cm)"
+  }
+ ]
+}

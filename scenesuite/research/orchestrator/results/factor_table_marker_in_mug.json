@@ -1,0 +1,547 @@
+{
+ "task": "marker_in_mug",
+ "policies": [
+  "base_fewshot",
+  "base_plain",
+  "nall_s0",
+  "nall_s1",
+  "ours"
+ ],
+ "factors_not_applied_yet": [
+  "extra_prop_count",
+  "extra_prop_kind",
+  "extra_prop_location",
+  "table_purchase",
+  "finger_purchase",
+  "marker_load",
+  "state_precision",
+  "initial_hand_offset"
+ ],
+ "by_factor": {
+  "pickup_reach": {
+   "family": "standard",
+   "default_level": 0,
+   "levels": [
+    {
+     "label": "comfortable reach",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 1
+    },
+    {
+     "label": "tucked in",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 3,
+     "base_plain": 0,
+     "nall_s0": 7,
+     "nall_s1": 2,
+     "ours": 4
+    },
+    {
+     "label": "extended pickup",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    }
+   ]
+  },
+  "marker_yaw": {
+   "family": "standard",
+   "default_level": 0,
+   "levels": [
+    {
+     "label": "near nominal",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 1,
+     "ours": 0
+    },
+    {
+     "label": "faces nearly aligned again",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "modest face skew",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "similar skew after a larger turn",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "diagonal pinch",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    }
+   ]
+  },
+  "marker_scale": {
+   "family": "standard",
+   "default_level": 1,
+   "levels": [
+    {
+     "label": "large pinch surface",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 1,
+     "nall_s1": 1,
+     "ours": 0
+    },
+    {
+     "label": "typical marker",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 1,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 1,
+     "ours": 2
+    },
+    {
+     "label": "small pinch surface",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 1,
+     "base_plain": 0,
+     "nall_s0": 3,
+     "nall_s1": 2,
+     "ours": 1
+    }
+   ]
+  },
+  "release_reach": {
+   "family": "standard",
+   "default_level": 0,
+   "levels": [
+    {
+     "label": "comfortable reach",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 1,
+     "nall_s1": 1,
+     "ours": 2
+    },
+    {
+     "label": "tucked-in mug",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "extended insertion",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 2,
+     "base_plain": 0,
+     "nall_s0": 1,
+     "nall_s1": 0,
+     "ours": 1
+    }
+   ]
+  },
+  "mug_aperture": {
+   "family": "standard",
+   "default_level": 1,
+   "levels": [
+    {
+     "label": "wide mouth",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "ordinary mouth",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 1,
+     "base_plain": 0,
+     "nall_s0": 3,
+     "nall_s1": 1,
+     "ours": 1
+    },
+    {
+     "label": "narrow mouth",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 2,
+     "nall_s1": 2,
+     "ours": 3
+    }
+   ]
+  },
+  "transfer_length": {
+   "family": "standard",
+   "default_level": 1,
+   "levels": [
+    {
+     "label": "short but separated",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "ordinary transfer",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 1,
+     "base_plain": 0,
+     "nall_s0": 4,
+     "nall_s1": 2,
+     "ours": 4
+    },
+    {
+     "label": "long traverse",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 1,
+     "base_plain": 0,
+     "nall_s0": 5,
+     "nall_s1": 2,
+     "ours": 2
+    }
+   ]
+  },
+  "transfer_direction": {
+   "family": "standard",
+   "default_level": 0,
+   "levels": [
+    {
+     "label": "leftward as written",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 1,
+     "ours": 1
+    },
+    {
+     "label": "rightward mirror",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 3,
+     "nall_s0": 1,
+     "nall_s1": 1,
+     "ours": 1
+    },
+    {
+     "label": "back toward robot",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "out away from robot",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 2,
+     "nall_s0": 3,
+     "nall_s1": 2,
+     "ours": 4
+    }
+   ]
+  },
+  "rim_lift": {
+   "family": "task_specific",
+   "default_level": 1,
+   "levels": [
+    {
+     "label": "low rim",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 1,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "ordinary rim",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 1,
+     "base_plain": 0,
+     "nall_s0": 1,
+     "nall_s1": 1,
+     "ours": 2
+    },
+    {
+     "label": "high rim",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 1,
+     "ours": 0
+    }
+   ]
+  },
+  "shaft_above_rim": {
+   "family": "task_specific",
+   "default_level": 1,
+   "levels": [
+    {
+     "label": "long exposed section",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 0,
+     "nall_s1": 0,
+     "ours": 0
+    },
+    {
+     "label": "ordinary exposed section",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 1,
+     "nall_s1": 0,
+     "ours": 1
+    },
+    {
+     "label": "little exposed shaft",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 4,
+     "nall_s1": 2,
+     "ours": 1
+    }
+   ]
+  },
+  "descent_drift_budget": {
+   "family": "task_specific",
+   "default_level": 1,
+   "levels": [
+    {
+     "label": "forgiving descent",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 0,
+     "base_plain": 0,
+     "nall_s0": 3,
+     "nall_s1": 2,
+     "ours": 1
+    },
+    {
+     "label": "ordinary drift budget",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 1,
+     "base_plain": 0,
+     "nall_s0": 1,
+     "nall_s1": 0,
+     "ours": 1
+    },
+    {
+     "label": "straight descent needed",
+     "cases": 8,
+     "built": 8,
+     "simulated": 8,
+     "settles": 8,
+     "scripted_solves": 8,
+     "base_fewshot": 2,
+     "base_plain": 0,
+     "nall_s0": 5,
+     "nall_s1": 3,
+     "ours": 3
+    }
+   ]
+  }
+ },
+ "all_sweep_cases": {
+  "cases": 504,
+  "built": 504,
+  "simulated": 504,
+  "settles": 504,
+  "scripted_solves": 504,
+  "base_fewshot": 40,
+  "base_plain": 5,
+  "nall_s0": 95,
+  "nall_s1": 66,
+  "ours": 70
+ },
+ "combined_cases": {
+  "cases": 300,
+  "built": 62,
+  "simulated": 62,
+  "settles": 62,
+  "scripted_solves": 62,
+  "base_fewshot": 0,
+  "base_plain": 4,
+  "nall_s0": 3,
+  "nall_s1": 0,
+  "ours": 0
+ },
+ "default_scenes": {
+  "cases": 144,
+  "built": 144,
+  "simulated": 144,
+  "settles": 144,
+  "scripted_solves": 144,
+  "base_fewshot": 12,
+  "base_plain": 0,
+  "nall_s0": 22,
+  "nall_s1": 14,
+  "ours": 27
+ }
+}

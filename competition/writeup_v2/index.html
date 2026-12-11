@@ -153,7 +153,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 <nav><div class="wrap">
   <div class="brand">Task-to-Scene<small>Gemma 4 26B-A4B · Halo 1.3.0</small></div>
   <div class="tabs" id="tabs">
-    <a href="#demo">Live demo</a><a href="#benchmarks">Benchmarks</a><a href="#method">Method</a><a href="#honest">Evals</a><a href="#reproduce">Reproduce</a>
+    <a href="#problem">Problem</a><a href="#demo">Live demo</a><a href="#benchmarks">Benchmarks</a><a href="#method">Method</a><a href="#honest">Evals</a><a href="#reproduce">Reproduce</a>
   </div>
   <div class="navbtns">
     <a class="pill" href="https://youtu.be/kJhezc3-rQQ" target="_blank" rel="noopener">Video ↗</a>
@@ -191,8 +191,22 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
   <p class="cap">Two minutes: the same tasks given to base Gemma and to our model, built and run in MuJoCo.</p>
 </section>
 
+<section id="problem">
+  <div class="head"><div><p class="num mono">01 The problem</p><h2>Base Gemma knows sizes, not fit.</h2></div></div>
+  <div class="two">
+    <div>
+      <p>Robot learning needs a lot of simulated scenes, and right now people mostly build them by hand. Base Gemma can write the JSON, but it fails <b>182 of 257</b> tasks on our dev set. In our opening example it writes a 0.20 m fork and a bowl with a 0.16 m opening, so the fork can never go in.</p>
+      <p>Base Gemma mostly knows how big things are: 202 of its 245 object sizes are in a realistic range. What it misses is how objects relate, like whether the object fits in its container, or whether the task is already done before it starts. That is what fine-tuning taught it.</p>
+    </div>
+    <div class="box">
+      <div class="boxbar"><div class="meta mono">First failed check · 182 failed dev tasks</div></div>
+      <div class="gb" id="failBars"></div>
+    </div>
+  </div>
+</section>
+
 <section id="demo">
-  <div class="head"><div><p class="num mono">01 Live demo</p><h2>Type a task. Watch both models build it.</h2></div></div>
+  <div class="head"><div><p class="num mono">02 Live demo</p><h2>Type a task. Watch both models build it.</h2></div></div>
   <p>The demo runs base Gemma and our model on the same sentence, builds both scenes and runs the checks. Live requests are rate limited; the stored examples load instantly.</p>
   <div class="frame demo"><iframe src="https://chidera123-demo.static.hf.space" title="Live demo" loading="lazy" allow="clipboard-write; fullscreen"></iframe></div>
   <p class="cap">If the frame does not load, open the demo on <a href="https://huggingface.co/spaces/Chidera123/demo" target="_blank" rel="noopener">its own page</a>.</p>
@@ -200,9 +214,9 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 
 <section id="benchmarks">
   <div class="head">
-    <div><p class="num mono">02 Benchmarks</p><h2>How it compares.</h2></div>
+    <div><p class="num mono">03 Benchmarks</p><h2>How it compares.</h2></div>
     <div class="btabs" id="btabs">
-      <button class="on" data-p="lb">Leaderboard</button><button data-p="fresh">Fresh 1,000</button><button data-p="sets">Every set</button><button data-p="general">General skills</button><button data-p="fail">Why base fails</button>
+      <button class="on" data-p="lb">Leaderboard</button><button data-p="fresh">Fresh 1,000</button><button data-p="sets">Every set</button><button data-p="general">General skills</button>
     </div>
   </div>
   <div class="callout" id="bcallout"></div>
@@ -257,17 +271,10 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     </div>
   </div>
 
-  <div class="pane" id="p-fail">
-    <div class="box">
-      <div class="boxbar"><div class="meta mono">First failed check · base Gemma's 182 failed dev tasks</div></div>
-      <div class="gb" id="failBars"></div>
-      <div class="tnote">Base Gemma mostly knows how big things are: 202 of its 245 object sizes are in a realistic range. What it misses is how objects relate: whether the object fits its container, or whether the task is done before it starts.</div>
-    </div>
-  </div>
 </section>
 
 <section id="method">
-  <div class="head"><div><p class="num mono">03 Method</p><h2>The model writes the scene. Fixed code checks it.</h2></div></div>
+  <div class="head"><div><p class="num mono">04 Method</p><h2>The model writes the scene. Fixed code checks it.</h2></div></div>
   <div class="steps">
     <div class="step"><div class="k mono">Input</div><h5>A task sentence</h5><p>"put the fork in the bowl". Tasks come from DROID, a large public dataset of real robot arm recordings.</p></div>
     <div class="step"><div class="k mono">Model</div><h5>A JSON scene spec</h5><p>One object as a box and one target, each with a size, a spot on the table and a rotation.</p></div>
@@ -310,7 +317,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </section>
 
 <section id="honest">
-  <div class="head"><div><p class="num mono">04 Evals</p><h2>Keeping the evals honest.</h2></div></div>
+  <div class="head"><div><p class="num mono">05 Evals</p><h2>Keeping the evals honest.</h2></div></div>
   <div class="two">
     <ul>
       <li>One checker filters the training data and scores every eval, so a pass always means the same thing.</li>
@@ -326,7 +333,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </section>
 
 <section id="useful">
-  <div class="head"><div><p class="num mono">05 Why it matters</p><h2>Checked scenes, in bulk, for a quarter of a cent.</h2></div></div>
+  <div class="head"><div><p class="num mono">06 Why it matters</p><h2>Checked scenes, in bulk, for a quarter of a cent.</h2></div></div>
   <p>The hardest part of robotics simulation is building scenes quickly, and the toughest piece of that is getting sizes right: a fork a few centimetres too long won't fit the bowl, and the arm fails. Tools like <a href="https://scenesmith.github.io/" target="_blank" rel="noopener">SceneSmith</a> use several agents across stages per scene, and language models alone often get sizes wrong. We wanted something simpler for the setups people use all the time.</p>
   <div class="stats">
     <div class="stat"><div class="v">6,000</div><div class="l">task sentences in one run, 97.1% passed</div></div>
@@ -346,7 +353,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </section>
 
 <section id="reproduce">
-  <div class="head"><div><p class="num mono">06 Reproduce</p><h2>Three commands.</h2></div></div>
+  <div class="head"><div><p class="num mono">07 Reproduce</p><h2>Three commands.</h2></div></div>
   <p>Everything runs from our public repo in the Halo 1.3.0 container. The training recipe is <code>scenespec/configs/gemma4-26b-a4b-sft-lora.yaml</code>.</p>
   <h4>1. Train the model</h4>
 <pre><code>python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools \
@@ -361,7 +368,7 @@ python -m scenespec.eval --data /tmp/fresh_tasks.jsonl --seed 0 --bootstrap_mujo
 </section>
 
 <section id="partners">
-  <div class="head"><div><p class="num mono">07 Platforms</p><h2>Modal, Firecrawl and Nebius.</h2></div></div>
+  <div class="head"><div><p class="num mono">08 Platforms</p><h2>Modal, Firecrawl and Nebius.</h2></div></div>
   <div class="two">
     <div>
       <h4>Modal · about $216 of credit</h4>
@@ -445,8 +452,7 @@ const CALLOUT = {
   lb: "On the 257-task dev set our fine-tuned <b>26B</b> model passes <b>85.6%</b>, ahead of grok-4.7 (81.7%) and gpt-6.2-sol (77.4%) even when those get worked examples in the prompt, and ahead of all five open models we ran on Nebius.",
   fresh: "On 1,000 freshly generated tasks we pass <b>690</b>, against 677 for gpt-6.2-sol and 567 for grok-4.7, at about <b>a sixth of sol's cost</b> per passing scene. sol still leads on names we never trained on.",
   sets: "More than double base Gemma on every set: <b>84.7%</b> vs 34.5% on the sealed test, scored once.",
-  general: "Fine-tuning for scenes cost almost nothing elsewhere: every general check moved by <b>3 points or less</b> and stayed at or above its bar.",
-  fail: "Base Gemma writes valid-looking JSON but fails <b>182 of 257</b> dev tasks, mostly because the object does not fit the target."
+  general: "Fine-tuning for scenes cost almost nothing elsewhere: every general check moved by <b>3 points or less</b> and stayed at or above its bar."
 };
 function tab(p){
   document.querySelectorAll("#btabs button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
@@ -483,7 +489,7 @@ card("dev");
 // underline the nav tab of the section in view
 const links = [...document.querySelectorAll("#tabs a")];
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
-["demo","benchmarks","method","honest","reproduce"].forEach(id => obs.observe(document.getElementById(id)));
+["problem","demo","benchmarks","method","honest","reproduce"].forEach(id => obs.observe(document.getElementById(id)));
 </script>
 </body>
 </html>

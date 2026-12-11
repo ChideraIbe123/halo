@@ -2637,3 +2637,6 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Same day, at the participant's request: writeup "What we built" gains one paragraph saying why the scripted arm is
   not part of the pass and why the test is scored out of 229 (71 tasks have no size range to grade against). No
   score or rule changed; both facts were already stated elsewhere on the page.
+- 2026-12-11, on the participant's explicit instruction ("make it public"): the writeup Space Chidera123/writeup was
+  made public so a teammate (and later the judges) can open it without signing in. The model, dataset and policy
+  repos stay private.

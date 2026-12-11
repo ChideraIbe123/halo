@@ -2648,3 +2648,6 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Found while building it: the current writeup's "cost per passing scene" for sol ($0.0098) and grok ($0.0165) are
   per-answer costs; per passing scene on the 1,000 tasks they are $0.0143 (9.71/677) and $0.0224 (12.68/567).
   The draft uses the per-passing figures; the current writeup is unchanged pending the participant.
+- Same day: demo page restyled again to match the v2 draft (Inter Tight, Inter, JetBrains Mono; white, pill buttons,
+  joined before/after panel). Style block and font links only; everything after the style block is byte-identical to
+  the live Space. The same demo Space is embedded by both writeups.

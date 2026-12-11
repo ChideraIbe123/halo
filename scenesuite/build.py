@@ -41,6 +41,12 @@ def restance(size, stance):
     return {"as_written": list(size), "flat": [c, b, a], "on_end": [b, a, c]}[stance]
 
 
+def stance_kept(size, stance):
+    """Whether extents [L, W, H] still lie as the stance says once the multipliers are applied."""
+    length, width, height = size
+    return stance == "as_written" or (height <= width <= length if stance == "flat" else height >= max(length, width))
+
+
 def _interval(level_lo, level_hi, room):
     lo, hi = (
         max(level_lo, room[0] * (1 + 1e-3)),
@@ -113,8 +119,10 @@ def draw_sim(factors, levels, rng):
     return {k: v for k, v in sorted(out.items()) if not (SIM[k]["role"] in NORMAL and v == NORMAL[SIM[k]["role"]])}
 
 
-def draw_scene(factors, levels, room, rng):
-    """(values {scene parameter: value}, blocker or None); multipliers clipped to the case object's real range."""
+def draw_scene(factors, levels, room, rng, as_written=True):
+    """(values {scene parameter: value}, blocker or None); multipliers clipped to the case object's real range.
+    A multiplier of exactly 1 leaves a size as the scene has it, so it is never clipped for the target, nor for
+    the object when the case uses the scene's own object (`as_written`): the scene already passed the checker."""
     values = {}
     for f in factors:
         if not f.get("sets") or f["sets"] == VARIANT:
@@ -127,7 +135,8 @@ def draw_scene(factors, levels, room, rng):
             if s not in SCENE:
                 continue
             lo, hi = float(lo), float(hi)
-            if s in SCALE_PARAMS:
+            unchanged = lo == hi == 1.0 and (as_written or s.startswith("target_"))
+            if s in SCALE_PARAMS and not unchanged:
                 span = _interval(lo, hi, room[s])
                 if span is None:
                     return values, f"{f['name']}:outside_real_size_range"
@@ -241,7 +250,7 @@ class Builder:
         for tries in range(1, self.param_tries + 1):
             name = self.original if variant_default else rng.choice(ranges[self.variant["name"]]["objects"])
             obase, contract, has_ref, room = self.object_context(name)
-            values, blocker = draw_scene(self.factors, levels, room, rng)
+            values, blocker = draw_scene(self.factors, levels, room, rng, as_written=name == self.original)
             if blocker:
                 blocks[blocker] += 1
                 if variant_default:
@@ -264,6 +273,8 @@ class Builder:
                     if not pos and not _inside(self._measure(fn, q), ranges[f["name"]])
                 ]
                 bad += self._geometry_ok(scene, contract, has_ref, positions=False)
+                if not stance_kept(scene["object"]["size_m"], stance):  # a shortened length can undo the stance
+                    bad.append("object_stance:not_kept_after_scaling")
                 if not bad:
                     found = (name, obase, contract, has_ref, values, stance, scene)
                     break
@@ -468,3 +479,30 @@ def summary(suite_plan, records, size=SIZE):
         random_pool=dict(scenes=sum(pool.values()), objects=len(pool)),
         objects_used=len({r["object"] for r in built}),
     )
+
+
+def trial_errors(saved, key="trial", scale=0.1):
+    """Reasons a plan cannot be built as written (empty when it can), from a small trial suite: the pool with
+    nothing changed must build, and so must at least one scene of every cell."""
+    suite_plan, records, _ = build_suite(saved, key, size=scaled(scale))
+    made = summary(suite_plan, records, scaled(scale))
+    reasons = collections.Counter(r.get("blocker") for r in records if r["status"] != "built")
+    errors = []
+    if not made["built_by_kind"].get("default"):
+        errors.append(
+            f"no scene could be built with every factor at its default level; cases were blocked by {dict(reasons.most_common(3))}"
+        )
+    for cell in made["cells_empty"]:
+        blocked = collections.Counter(
+            r.get("blocker")
+            for r in records
+            if r["status"] != "built"
+            and r["mode"] == "sweep"
+            and r["varied"] == cell["factor"]
+            and r["labels"][cell["factor"]] == cell["level"]
+        )
+        errors.append(
+            f"factor {cell['factor']!r} level {cell['level']!r}: no scene could be built (blocked by {dict(blocked.most_common(2))}); "
+            "a multiplier must stay inside the real size range given in the prompt, and a measure's range must be reachable with the other factors at their defaults"
+        )
+    return errors

@@ -145,7 +145,7 @@ def table(key, suite_plan, records, outcomes, policies=None):
             ]
             got = cell(rows(own), policies, default)
             if (
-                f.get("sets") in DIRECTION
+                isinstance(f.get("sets"), str) and f["sets"] in DIRECTION
             ):  # a wrong position matters differently along and across the direction the fingers close in
                 along = lambda c, key=DIRECTION[f["sets"]]: (
                     abs(math.cos(math.radians(c["sim"][key] - c["scene"]["yaw_deg"] - 90)))

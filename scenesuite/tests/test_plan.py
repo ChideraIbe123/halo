@@ -101,3 +101,20 @@ def test_prompt_states_the_task_and_carries_findings_only_when_given(saved):
     plain, follow_up = plan.prompt(*args), plan.prompt(*args, findings="fails when the object is under 2 cm tall")
     assert saved["task"]["text"] in plain and "earlier round" not in plain and "{" + "findings" + "}" not in plain
     assert "fails when the object is under 2 cm tall" in follow_up and "earlier round" in follow_up
+
+
+def test_a_follow_up_plan_keeps_its_own_levels_for_a_standard_condition(saved):
+    first = plan.standard_plan(saved)
+    again = plan.standard_plan(dict(saved, planner=dict(findings="- reading_jitter: success drops from 3 cm")))
+    written = factor(saved["plan"], "obs_noise_m")
+    assert (
+        factor(first, "obs_noise_m")["source"] == "standard"
+        and factor(first, "obs_noise_m")["levels"][1]["label"] == "0.25 cm"
+    )
+    assert factor(again, "obs_noise_m")["source"] == "planner" and [
+        lv["label"] for lv in factor(again, "obs_noise_m")["levels"]
+    ] == [lv["label"] for lv in written["levels"]]
+    assert sum(f["source"] == "standard" for f in again["factors"]) == sum(
+        setting not in {f.get("sets") for f in saved["plan"]["factors"] if isinstance(f.get("sets"), str)}
+        for setting in STANDARD
+    )

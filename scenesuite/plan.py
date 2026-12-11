@@ -520,8 +520,11 @@ def saved_context(saved):
     )
 
 
-def ask_plan(key, ref, cache_dir, ledger, cap_dollars, findings=None, model=PLANNER, effort=EFFORT, attempts=3):
-    """Ask the planner for a plan and return the plan file's content. A rejected answer goes back with the reasons."""
+def ask_plan(
+    key, ref, cache_dir, ledger, cap_dollars, findings=None, model=PLANNER, effort=EFFORT, attempts=3, trial=None
+):
+    """Ask the planner for a plan and return the plan file's content. A rejected answer goes back with the reasons.
+    `trial(plan file content)` may give more reasons once the plan is well formed: a plan that cannot be built."""
     ctx = context_for(ref)
     task = ctx["task"]
     original = task["contract"]["object_name"]
@@ -540,6 +543,8 @@ def ask_plan(key, ref, cache_dir, ledger, cap_dollars, findings=None, model=PLAN
         )
         plan = read_plan(reply["text"])
         errors, _, warnings = validate(plan, offered=ctx["offered"], original=original, context=ctx)
+        if not errors and trial is not None:
+            errors = trial(dict(task=task, base_scene=ctx["base"], offered_objects=ctx["offered"], plan=plan))
         tried.append(
             dict(
                 seconds=reply["seconds"],
@@ -626,12 +631,18 @@ def baseline_plan(key, ref):
 def standard_plan(saved):
     """The plan a suite is built from: the standard conditions first, each with the planner's account of its
     real-world cause, then the planner's own factors, and one more object level holding every offered object the
-    planner did not group."""
+    planner did not group.
+
+    A follow-up plan, written from an earlier round's findings, keeps the planner's own levels for a standard
+    condition in place of the standard grid: that round is there to look closer where the first one broke."""
     by_setting = {f["sets"]: f for f in saved["plan"]["factors"] if isinstance(f.get("sets"), str)}
+    follow_up = bool((saved.get("planner") or {}).get("findings"))
     factors = []
     for setting, (name, meaning, values, show) in STANDARD.items():
         normal = NORMAL[SIM[setting]["role"]]
         was = by_setting.get(setting, {})
+        if follow_up and was:
+            continue
         factors.append(
             dict(
                 name=name,
@@ -649,7 +660,7 @@ def standard_plan(saved):
         )
     used = set()
     for f in saved["plan"]["factors"]:
-        if isinstance(f.get("sets"), str) and f["sets"] in STANDARD:
+        if isinstance(f.get("sets"), str) and f["sets"] in STANDARD and not follow_up:
             continue
         f = dict(json.loads(json.dumps(f)), source="planner")
         if f.get("sets") == VARIANT:

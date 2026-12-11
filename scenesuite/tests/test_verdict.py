@@ -108,3 +108,14 @@ def test_a_second_draw_is_pooled_and_checks_the_first():
     assert all(len(lv["draws"]) == 2 for f in two["findings"] for lv in f["levels"])
     with pytest.raises(ValueError, match="not another draw"):
         report.make("marker_in_mug", "three", second="spoon_on_plate_draw2")
+
+
+def test_a_factor_that_sets_several_settings_at_once_gets_its_cells():
+    # the toothpaste plan holds a factor that moves two settings together
+    _, made, suite_plan, records = report.rebuilt("toothpaste_in_cup_2001")
+    joint = [f for f in suite_plan["factors"] if isinstance(f.get("sets"), list)]
+    assert joint, "this plan is the example of a factor setting a list"
+    outcomes = runs.read_json(runs.run_dir("toothpaste_in_cup_2001") / "outcomes_three.json.gz")["rows"]
+    table = verdict.table(made["task_key"], suite_plan, records, outcomes, {"better_s0"})
+    cells = next(f for f in table["factors"] if f["name"] == joint[0]["name"])["levels"]
+    assert len(cells) == len(joint[0]["levels"]) - 1 and all(c["scenes"] > 0 for c in cells)

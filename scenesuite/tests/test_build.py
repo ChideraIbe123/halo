@@ -1,5 +1,6 @@
 """A suite rebuilds to the same scenes, every scene passes the team's checker, and a case changes only what it says."""
 
+import copy
 import json
 
 import pytest
@@ -93,3 +94,42 @@ def test_summary_counts_what_was_built(suite):
     assert s["built"] == len(scenes) == sum(s["built_by_kind"].values())
     assert s["built_by_kind"]["default"] == SMALL["default_pool"] and s["built_by_kind"]["pair"] <= SMALL["pairs"]
     assert s["random_pool"]["scenes"] <= SMALL["pool"] and s["random_pool"]["objects"] > 20
+
+
+def test_a_scene_on_the_edge_of_its_real_size_range_still_builds_unchanged():
+    # the tray of this task is exactly as low as its reviewed range allows; a multiplier of 1 must not be clipped away
+    saved = runs.read_json(runs.run_dir("block_on_tray_0100") / runs.PLAN)
+    sizes = load_sizes()
+    assert saved["base_scene"]["target"]["height_m"] == sizes["targets"]["tray"]["height_m"][0]
+    _, records, _ = build.build_suite(saved, "block_on_tray_0100", size=SMALL)
+    assert sum(r["status"] == "built" and r["mode"] == "default" for r in records) == SMALL["default_pool"]
+    assert build.trial_errors(saved) == []
+
+
+def test_a_plan_that_cannot_be_built_is_sent_back_with_the_reason():
+    saved = copy.deepcopy(runs.read_json(runs.run_dir("block_on_tray_0100") / runs.PLAN))
+    factor = next(f for f in saved["plan"]["factors"] if f.get("sets") == "target_height_scale")
+    factor["levels"][-1].update(label="far beyond any tray", low=3.6, high=4.0)
+    errors = build.trial_errors(saved)
+    assert (
+        len(errors) == 1
+        and factor["name"] in errors[0]
+        and "far beyond any tray" in errors[0]
+        and "outside_real_size_range" in errors[0]
+    )
+
+
+def test_a_stance_that_scaling_would_undo_is_not_built():
+    assert (
+        build.stance_kept([0.06, 0.05, 0.04], "flat")
+        and build.stance_kept([0.04, 0.05, 0.06], "on_end")
+        and build.stance_kept([0.05, 0.06, 0.04], "as_written")
+    )
+    assert not build.stance_kept([0.0469, 0.05, 0.05], "flat") and not build.stance_kept([0.05, 0.05, 0.042], "on_end")
+    # this follow-up plan pairs a stance factor with a length factor: the pairs that shorten the object out of its stance are redrawn
+    saved = runs.read_json(runs.run_dir("toy_in_bowl_0011_followup") / runs.PLAN)
+    _, records, _ = build.build_suite(saved, "toy_in_bowl_0011_followup")
+    built = [r for r in records if r["status"] == "built"]
+    assert len(built) > 3000 and all(
+        build.stance_kept(json.loads(r["spec"])["object"]["size_m"], r["stance"]) for r in built
+    )

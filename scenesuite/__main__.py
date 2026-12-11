@@ -50,6 +50,7 @@ def make_plan(args):
             PLANNER_CAP_DOLLARS,
             findings=findings,
             model=args.model,
+            trial=build.trial_errors,
         )
     runs.write_json(folder / runs.PLAN, saved)
     print(
@@ -112,6 +113,7 @@ def make_report(args):
     folder = runs.run_dir(args.key)
     runs.write_json(folder / f"{name}.json", result, indent=None)
     (folder / f"{name}.txt").write_text(report.text(result), encoding="utf-8")
+    (folder / f"{name}_findings.txt").write_text(report.findings_text(result), encoding="utf-8")
     print(report.text(result))
 
 

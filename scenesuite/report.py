@@ -61,10 +61,12 @@ def coverage(cases):
 def findings(table, draws=()):
     """Every affected cell, grouped by factor: the levels in the order tested with their verdicts. `draws` are the
     verdict tables of the single draws pooled in `table`; a level then says what each draw found on its own."""
-    alone = [{(f["name"], lv["label"]): lv["verdict"] for f in d["factors"] for lv in f["levels"]} for d in draws]
+    alone = [{(f["name"], k): lv["verdict"] for f in d["factors"] for k, lv in enumerate(f["levels"])} for d in draws]
     out = []
     for f in table["factors"]:
-        hit = [lv for lv in f["levels"] if lv["verdict"] not in ("no effect", "no scenes")]
+        hit = [
+            dict(lv, position=k) for k, lv in enumerate(f["levels"]) if lv["verdict"] not in ("no effect", "no scenes")
+        ]
         if hit:
             first = hit[0]
             out.append(
@@ -85,7 +87,7 @@ def findings(table, draws=()):
                             with_more_time_percent=lv["with_more_time_percent"],
                             reference_percent=lv["reference_percent"],
                             shared_percent=lv.get("shared_percent"),
-                            draws=[d[(f["name"], lv["label"])] for d in alone],
+                            draws=[d[(f["name"], lv["position"])] for d in alone],
                         )
                         for lv in hit
                     ],
@@ -168,6 +170,36 @@ def make(key, tag="main", policies=None, second=None):
         table=table,
         notes=list(NOTES),
     )
+
+
+def findings_text(report):
+    """What a report found, as the few plain lines a planner is given for a follow-up plan."""
+    out = []
+    for f in report["findings"]:
+        worst = min(f["levels"], key=lambda lv: lv["policy_percent"])
+        whose = {
+            "policy weakness": "the policy's own weakness (a careful controller copes)",
+            "slow, not wrong": "the policy succeeds when given three times the time limit",
+            "mixed": "partly the policy, partly a limit a careful controller shares",
+            "shared limit": "a careful controller fails as well",
+            "no reference": "the careful controller could not be run there",
+        }[f["verdict"]]
+        out.append(
+            f"- {f['factor']}"
+            + (f" (sets {f['sets']})" if isinstance(f["sets"], str) else "")
+            + f': success drops from level "{f["from_level"]}", '
+            f'down to {worst["policy_percent"]}% at "{worst["level"]}"; {whose}.'
+        )
+    tested = report["replicate"]["regions"]["tested"] if report["replicate"] else []
+    for t in tested:
+        if t["confirmed"]:
+            side = "at or below" if t["weaker_side"] == "at or below" else "above"
+            out.append(
+                f"- weak region nobody named, confirmed on fresh scenes: {t['quantity']} {side} {t['threshold']}: {t['fresh']['weaker_side']['percent']}% "
+                f"against {t['fresh']['other_side']['percent']}% elsewhere."
+            )
+    out.append("- no effect over the whole range tested: " + (", ".join(report["no_effect"]) or "nothing") + ".")
+    return "\n".join(out) + "\n"
 
 
 def text(report):

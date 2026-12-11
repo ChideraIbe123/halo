@@ -1,0 +1,944 @@
+{
+ "key": "toy_in_bowl_0011",
+ "task": {
+  "id": "dev_v0_0011",
+  "text": "put the purple toy in the white bowl",
+  "contract": {
+   "object": "purple toy",
+   "target": "white bowl",
+   "relation": "in",
+   "object_name": "toy",
+   "target_name": "bowl"
+  },
+  "donor_vote_passed": true
+ },
+ "base_scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "xy_m": [
+    0.42,
+    -0.14
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "container",
+   "footprint": "round",
+   "half_m": 0.09,
+   "height_m": 0.06,
+   "xy_m": [
+    0.58,
+    0.12
+   ]
+  }
+ },
+ "offered_objects": [
+  "aligner chewie",
+  "animal",
+  "apple",
+  "bait punch",
+  "bamboo stake",
+  "banana",
+  "bar",
+  "bat",
+  "battery",
+  "bear",
+  "bevel gauge",
+  "bit driver",
+  "bit extension",
+  "blade",
+  "blob",
+  "block",
+  "blowgun",
+  "bock",
+  "bottle",
+  "broccoli",
+  "brush",
+  "cable needle",
+  "calculator",
+  "can",
+  "candy",
+  "capsule",
+  "car",
+  "carrot",
+  "cart",
+  "case",
+  "cat wand",
+  "cellar",
+  "center punch",
+  "chain",
+  "charger",
+  "chips",
+  "chocolate raisin",
+  "chopstick",
+  "churro",
+  "cigar",
+  "cigarillo",
+  "circle",
+  "clip",
+  "clip lead",
+  "coin sinker",
+  "comedone extractor",
+  "compass module",
+  "core",
+  "corn",
+  "crayon",
+  "cube",
+  "cue",
+  "cup",
+  "cutlery",
+  "cylinder",
+  "dam clamp",
+  "dental mirror",
+  "dice",
+  "dilator",
+  "disc",
+  "disk",
+  "distaff",
+  "doll",
+  "driver",
+  "driver bit",
+  "duck",
+  "dumbbell",
+  "egg",
+  "electrode",
+  "eraser",
+  "extension wand",
+  "ferrite choke",
+  "fingerprint reader",
+  "foam",
+  "focusing gear",
+  "fork",
+  "frech-fry",
+  "fruit",
+  "garlic",
+  "garnish pick",
+  "gathering foot",
+  "glasses",
+  "glue",
+  "glue-stick",
+  "gluestick",
+  "grape",
+  "grinder blade",
+  "gummy vitamin",
+  "hair elastic",
+  "heart valve",
+  "hookah mouthpiece",
+  "implant analog",
+  "jabuticaba",
+  "jar",
+  "javelin",
+  "key",
+  "key stamp",
+  "kirpan",
+  "knife",
+  "ladle",
+  "lash",
+  "lemon",
+  "mainspring barrel",
+  "maize",
+  "maker",
+  "maraschino",
+  "marker",
+  "markup",
+  "meniscus lens",
+  "metal",
+  "micropipette",
+  "millefiori bead",
+  "motorcycle key",
+  "mug",
+  "music nib",
+  "nail",
+  "nail form",
+  "nailhead",
+  "niblick",
+  "oblique holder",
+  "open sight",
+  "oral airway",
+  "orange",
+  "otoscope",
+  "pack",
+  "package",
+  "paintbrush",
+  "pallino",
+  "pen",
+  "pen barrel",
+  "pencil",
+  "pepper",
+  "pimento",
+  "pineapple",
+  "plaque",
+  "plum",
+  "plush",
+  "pod",
+  "pony bead",
+  "ponytail loop",
+  "pouch",
+  "ravehook",
+  "remote",
+  "ricciarello",
+  "riffler",
+  "ring",
+  "rubber tee",
+  "ruler",
+  "sail shackle",
+  "scissors",
+  "screwdriver",
+  "security screw",
+  "semiconductor device",
+  "set screw",
+  "shaker",
+  "sheep bell",
+  "shutter release",
+  "sick",
+  "slice",
+  "spatula",
+  "sphere",
+  "spoon",
+  "spray tip",
+  "square",
+  "staple puller",
+  "stirrer",
+  "stopper",
+  "strap hinge",
+  "straw",
+  "strawberry",
+  "sunglasses",
+  "sweet",
+  "takoyaki",
+  "tape",
+  "tatting shuttle",
+  "tea pick",
+  "teddy",
+  "telescoping gauge",
+  "thermometer cover",
+  "threading insert",
+  "thyristor",
+  "tomato",
+  "tongs",
+  "tongue barbell",
+  "tool",
+  "toothbrush",
+  "toothpaste",
+  "toy",
+  "trifocal lens",
+  "try square",
+  "tube",
+  "tuning bit",
+  "vanillekipferl",
+  "vial",
+  "violin mute",
+  "watch crown",
+  "wheel hex",
+  "whisk",
+  "wick threader",
+  "wrench"
+ ],
+ "offered_how": {
+  "rule": "A name qualifies when Gemma used it with the same relation in a kept scene (\"in\": put in a container, \"on\": put on a surface), it is not a generic word, and its median size is consistent with the team's reviewed range when one exists (names whose range is excluded or whose median falls outside it are dropped, since the checker would reject them). Qualifying names are sorted into five size classes by their median sorted extents and the most frequent names of each class are kept up to its quota (ties broken by a hash of the name, not the alphabet), so the list spans thin or flat, small, long and bulky objects. The task's own object is always included.",
+  "quota": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  },
+  "relation": "in",
+  "qualifying": 1397,
+  "qualifying_by_class": {
+   "small": 256,
+   "bulky": 553,
+   "thin_or_flat": 245,
+   "long": 114,
+   "medium": 229
+  },
+  "chosen_by_class": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  }
+ },
+ "planner": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "prompt": "generic-1",
+  "findings": null
+ },
+ "plan": {
+  "factors": [
+   {
+    "name": "tracker_jitter",
+    "family": "sees_badly",
+    "real_world_cause": "In dim or uneven light, the tracker localizes the toy inconsistently.",
+    "how_it_shows": "Even with the toy stationary, its reported position changes from frame to frame. The fingertips may chase those changes during the final approach.",
+    "sets": "obs_noise_m",
+    "levels": [
+     {
+      "label": "clean reading",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "millimetre jitter",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "noticeable at finger contact",
+      "low": 0.006,
+      "high": 0.012
+     },
+     {
+      "label": "comparable to toy half-width",
+      "low": 0.022,
+      "high": 0.04
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "off_centre_detection",
+    "family": "sees_badly",
+    "real_world_cause": "Glare or partial occlusion hides one side of the toy, and the tracker consistently estimates the wrong centre.",
+    "how_it_shows": "Only the toy position has a fixed table-plane offset. Repeated readings agree, but the hand can close beside the true centre; the bowl reading is still correct.",
+    "sets": "obs_bias_m",
+    "levels": [
+     {
+      "label": "centred",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slightly off centre",
+      "low": 0.003,
+      "high": 0.007
+     },
+     {
+      "label": "one-sided grasp",
+      "low": 0.012,
+      "high": 0.022
+     },
+     {
+      "label": "aim beside toy",
+      "low": 0.035,
+      "high": 0.06
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "intermittent_visibility",
+    "family": "sees_badly",
+    "real_world_cause": "Reflections or a hand passing in front of the toy cause intermittent loss of tracking.",
+    "how_it_shows": "On a lost frame the policy gets the previous position, not a missing-value flag. This can be invisible at rest but can conceal a bump or the start of a slip.",
+    "sets": "obs_dropout",
+    "levels": [
+     {
+      "label": "always refreshed",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "occasional repeats",
+      "low": 0.06,
+      "high": 0.16
+     },
+     {
+      "label": "frequent repeats",
+      "low": 0.3,
+      "high": 0.5
+     },
+     {
+      "label": "long runs without refresh likely",
+      "low": 0.75,
+      "high": 0.92
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "tracking_latency",
+    "family": "sees_badly",
+    "real_world_cause": "The tracking pipeline buffers frames before reporting the toy position.",
+    "how_it_shows": "The toy reading is from a fixed number of frames ago while the gripper pose is current. After contact or a nudge the policy may correct toward a position the toy has already left.",
+    "sets": "obs_delay_frames",
+    "levels": [
+     {
+      "label": "current frame",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "one or two frames old",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "about a quarter second old",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "over half a second old",
+      "low": 8,
+      "high": 15
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "table_drag",
+    "family": "world_differs",
+    "real_world_cause": "A rubbery table covering resists sliding, whereas a polished or dusty patch lets the toy skate.",
+    "how_it_shows": "There is no friction reading. When the first finger touches, a high-drag toy may resist being pushed into alignment between the jaws; a low-drag toy may move out of the grasp before the second finger arrives.",
+    "sets": "friction_table_scale",
+    "levels": [
+     {
+      "label": "usual surface",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "resists lateral adjustment",
+      "low": 1.6,
+      "high": 2.5
+     },
+     {
+      "label": "slides readily",
+      "low": 0.15,
+      "high": 0.35
+     },
+     {
+      "label": "very slick",
+      "low": 0.02,
+      "high": 0.07
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pad_traction",
+    "family": "world_differs",
+    "real_world_cause": "Worn, dusty or oily finger pads lose traction.",
+    "how_it_shows": "Closing can look successful on the table. Slip appears on lift or carry: the toy position no longer follows the gripper pose even though the close command remains active.",
+    "sets": "friction_finger_scale",
+    "levels": [
+     {
+      "label": "normal rubber",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "worn",
+      "low": 0.4,
+      "high": 0.65
+     },
+     {
+      "label": "poor traction",
+      "low": 0.1,
+      "high": 0.22
+     },
+     {
+      "label": "very little traction",
+      "low": 0.02,
+      "high": 0.06
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "hidden_payload_mass",
+    "family": "world_differs",
+    "real_world_cause": "Toys with the same exterior can be hollow, solid or weighted.",
+    "how_it_shows": "Pose and size do not reveal the mass change. A light toy needs less holding force but accelerates more under a given contact force; a heavy toy may be centred between the fingers yet slip during the lift.",
+    "sets": "object_mass_scale",
+    "levels": [
+     {
+      "label": "light load to lift",
+      "low": 0.3,
+      "high": 0.6
+     },
+     {
+      "label": "ordinary mass",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "dense",
+      "low": 1.8,
+      "high": 3.0
+     },
+     {
+      "label": "heavily weighted",
+      "low": 5.0,
+      "high": 9.0
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "weak_closure",
+    "family": "robot_off",
+    "real_world_cause": "A derated gripper actuator cannot exert its usual closing force.",
+    "how_it_shows": "The same close command produces less squeeze even with clean pads. The hand may reach the right pose and rise without the toy, or lose it on the way to the bowl.",
+    "sets": "grip_force_scale",
+    "levels": [
+     {
+      "label": "full strength",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "slightly weak",
+      "low": 0.65,
+      "high": 0.85
+     },
+     {
+      "label": "weak",
+      "low": 0.22,
+      "high": 0.42
+     },
+     {
+      "label": "barely squeezes",
+      "low": 0.05,
+      "high": 0.12
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "fingertip_jitter",
+    "family": "robot_off",
+    "real_world_cause": "The arm's position controller does not place the fingertips repeatably.",
+    "how_it_shows": "The object reading can be steady and the intended waypoint correct, but the executed fingertip waypoint is perturbed anew each frame. A finger can push the toy or strike the rim.",
+    "sets": "action_noise_m",
+    "levels": [
+     {
+      "label": "steady",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "fine jitter",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "several millimetres",
+      "low": 0.005,
+      "high": 0.009
+     },
+     {
+      "label": "centimetre-scale jitter",
+      "low": 0.014,
+      "high": 0.026
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "queued_control",
+    "family": "robot_off",
+    "real_world_cause": "Controller or communication latency leaves old commands in flight.",
+    "how_it_shows": "Unlike tracking latency, the policy can read the current scene correctly but the arm executes an earlier command. An approach correction or a transition from lowering to lifting takes effect late.",
+    "sets": "action_delay_frames",
+    "levels": [
+     {
+      "label": "immediate",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "one or two ticks late",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "several ticks late",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "about half a second or more late",
+      "low": 7,
+      "high": 12
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "shifted_robot_registration",
+    "family": "robot_off",
+    "real_world_cause": "The camera mount was bumped after camera-to-robot calibration.",
+    "how_it_shows": "Toy and bowl readings share a fixed planar shift, but gripper pose and commands do not. The toy-to-bowl displacement still looks right while both the grasp point and release point are wrong in robot coordinates.",
+    "sets": "calibration_offset_m",
+    "levels": [
+     {
+      "label": "registered",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small shift",
+      "low": 0.003,
+      "high": 0.007
+     },
+     {
+      "label": "visible grasp offset",
+      "low": 0.012,
+      "high": 0.023
+     },
+     {
+      "label": "large misregistration",
+      "low": 0.032,
+      "high": 0.05
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "real_world_cause": "Someone brushes the toy after the arm starts approaching it.",
+    "how_it_shows": "A nudge at a sampled frame from 3 to 12 moves the true toy in a sampled direction without moving the bowl. With clean tracking the next reading reflects the motion: the test is whether the policy retargets before closing, not whether a fixed pickup point misses.",
+    "sets": "nudge_slide_m",
+    "levels": [
+     {
+      "label": "undisturbed",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small correction",
+      "low": 0.006,
+      "high": 0.015
+     },
+     {
+      "label": "re-centre the grasp",
+      "low": 0.025,
+      "high": 0.045
+     },
+     {
+      "label": "leave the original grasp site",
+      "low": 0.065,
+      "high": 0.12
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "play_item_substitution",
+    "family": "object_differs",
+    "real_world_cause": "A bowl-sorting task might use blocks, little counters, flat play pieces or a larger toy figure.",
+    "how_it_shows": "The replacement is still a box proxy. The policy gets its actual dimensions and resting pose, not an image or a name. Small pieces narrow the pickup tolerance, low pieces put the grasp near the table, and bulky figures can leave little jaw or bowl clearance.",
+    "sets": "object_variant",
+    "levels": [
+     {
+      "label": "original",
+      "objects": [
+       "toy"
+      ]
+     },
+     {
+      "label": "compact graspable play pieces",
+      "objects": [
+       "block",
+       "cube",
+       "car"
+      ]
+     },
+     {
+      "label": "small sorting pieces",
+      "objects": [
+       "dice",
+       "grape",
+       "candy"
+      ]
+     },
+     {
+      "label": "thin tokens and key",
+      "objects": [
+       "disc",
+       "circle",
+       "key"
+      ]
+     },
+     {
+      "label": "bulky or elongated figures",
+      "objects": [
+       "plush",
+       "animal",
+       "doll"
+      ]
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "toy_heading",
+    "family": "scene_unexpected",
+    "real_world_cause": "The toy is set down at a different heading.",
+    "how_it_shows": "The yaw reading changes the direction across which the fingers should oppose one another. The round bowl does not by itself make a rotated toy harder to fit.",
+    "sets": "object_yaw_deg",
+    "levels": [
+     {
+      "label": "aligned",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small turn",
+      "low": 8,
+      "high": 22,
+      "both_signs": true
+     },
+     {
+      "label": "oblique",
+      "low": 32,
+      "high": 55,
+      "both_signs": true
+     },
+     {
+      "label": "nearly crosswise",
+      "low": 70,
+      "high": 90,
+      "both_signs": true
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "resting_face",
+    "family": "scene_unexpected",
+    "real_world_cause": "The toy may be standing on end rather than lying on its broad face. The original as-written toy is already flat, so these are its two distinct stances.",
+    "how_it_shows": "The reported height and horizontal extents are reassigned. A pickup height and jaw approach suited to the flat toy need not work for the upright one, especially with longer substitutes.",
+    "sets": "object_stance",
+    "levels": [
+     {
+      "label": "as supplied",
+      "values": [
+       "as_written"
+      ]
+     },
+     {
+      "label": "balanced on end",
+      "values": [
+       "on_end"
+      ]
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "toy_scale",
+    "family": "scene_unexpected",
+    "real_world_cause": "Different editions of the same toy come in different sizes.",
+    "how_it_shows": "All three reported extents change together. A miniature is easier to miss; at the large end the original toy is 6.5 to 7 cm wide, leaving little space in a 7.5 cm opening.",
+    "sets": "object_size_scale",
+    "levels": [
+     {
+      "label": "original size",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "slightly smaller",
+      "low": 0.85,
+      "high": 0.94
+     },
+     {
+      "label": "miniature",
+      "low": 0.67,
+      "high": 0.77
+     },
+     {
+      "label": "nearly fills jaws",
+      "low": 1.3,
+      "high": 1.4
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "bowl_opening",
+    "family": "scene_unexpected",
+    "real_world_cause": "The available white bowl has a wider or narrower mouth.",
+    "how_it_shows": "The reported inner radius changes. A release offset that works in a wide bowl can put a toy corner against the rim in a narrow one, even though the centred toy passes the fit check.",
+    "sets": "target_size_scale",
+    "levels": [
+     {
+      "label": "generous opening",
+      "low": 1.25,
+      "high": 1.55
+     },
+     {
+      "label": "original bowl",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "snug opening",
+      "low": 0.73,
+      "high": 0.85
+     },
+     {
+      "label": "near the checked fit limit",
+      "low": 0.557,
+      "high": 0.62
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "bowl_rim_height",
+    "family": "scene_unexpected",
+    "real_world_cause": "A deeper bowl has a higher lip to clear.",
+    "how_it_shows": "The target height, not its centre, specifies how high the bottom of the carried toy must be when passing over the wall. A fixed-height transfer can hit a tall lip.",
+    "sets": "target_height_scale",
+    "levels": [
+     {
+      "label": "low lip",
+      "low": 0.68,
+      "high": 0.85
+     },
+     {
+      "label": "original lip",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "raised lip",
+      "low": 1.25,
+      "high": 1.55
+     },
+     {
+      "label": "deep bowl",
+      "low": 1.75,
+      "high": 2.0
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "most_extended_reach",
+    "family": "scene_unexpected",
+    "real_world_cause": "Either the toy or the bowl sits far from the base, especially near a far corner of the table.",
+    "how_it_shows": "At least one of pickup and placement needs a fingertip waypoint at a large horizontal reach. This tests reach rather than merely the distance carried between the two.",
+    "measure": "max(object_base_distance, target_base_distance)",
+    "levels": [
+     {
+      "label": "ordinary reach",
+      "low": 0.3,
+      "high": 0.62
+     },
+     {
+      "label": "extended",
+      "low": 0.62,
+      "high": 0.67
+     },
+     {
+      "label": "far",
+      "low": 0.67,
+      "high": 0.71
+     },
+     {
+      "label": "far corner reach",
+      "low": 0.71,
+      "high": 0.76
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "lift_before_transfer",
+    "family": "task_specific",
+    "real_world_cause": "A toy starting close beside a high bowl must be lifted before it can be swept sideways into the bowl.",
+    "how_it_shows": "The ratio is rim height divided by the checked free gap from toy to bowl. A large ratio leaves little horizontal travel in which to gain height. A policy that starts carrying diagonally as soon as it closes may drive the toy into the outer wall.",
+    "measure": "target_height / max(start_gap, min_start_gap)",
+    "levels": [
+     {
+      "label": "room to lift while moving",
+      "low": 0.0,
+      "high": 0.75
+     },
+     {
+      "label": "rise comparable to gap",
+      "low": 0.75,
+      "high": 1.3
+     },
+     {
+      "label": "steep initial lift needed",
+      "low": 1.3,
+      "high": 2.1
+     },
+     {
+      "label": "lift first",
+      "low": 2.1,
+      "high": 3.0
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "reaching_across_the_bowl",
+    "family": "task_specific",
+    "real_world_cause": "The empty bowl can be between the base and the toy before pickup, not just at the end of the carry.",
+    "how_it_shows": "From the two centres, the measure computes the planar distance from the bowl centre to the base-to-toy segment, minus the bowl's outer radius. Negative means that a direct approach from the base side passes over the bowl footprint. It need not collide, but it needs height clearance or a different path before grasping.",
+    "measure": "hypot((ox*ty-oy*tx)/object_base_distance, max(0, (ox*tx+oy*ty)/object_base_distance-object_base_distance)) - target_half - wall",
+    "levels": [
+     {
+      "label": "bowl clear of approach line",
+      "low": 0.035,
+      "high": 0.7
+     },
+     {
+      "label": "line passes just outside rim",
+      "low": 0.0,
+      "high": 0.035
+     },
+     {
+      "label": "line clips bowl footprint",
+      "low": -0.04,
+      "high": 0.0
+     },
+     {
+      "label": "reach across interior",
+      "low": -0.156,
+      "high": -0.04
+     }
+    ],
+    "default_level": 0
+   }
+  ],
+  "not_applicable": []
+ },
+ "accepted": true,
+ "errors": [],
+ "warnings": [],
+ "attempts": [
+  {
+   "seconds": 307.1,
+   "dollars": 0.50956,
+   "usage": {
+    "prompt_tokens": 6465,
+    "completion_tokens": 11446,
+    "reasoning_tokens": 6805
+   },
+   "cached": false,
+   "errors": [],
+   "warnings": [],
+   "raw": "{\n  \"factors\": [\n    {\n      \"name\": \"tracker_jitter\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"In dim or uneven light, the tracker localizes the toy inconsistently.\",\n      \"how_it_shows\": \"Even with the toy stationary, its reported position changes from frame to frame. The fingertips may chase those changes during the final approach.\",\n      \"sets\": \"obs_noise_m\",\n      \"levels\": [\n        {\"label\": \"clean reading\", \"low\": 0, \"high\": 0},\n        {\"label\": \"millimetre jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"noticeable at finger contact\", \"low\": 0.006, \"high\": 0.012},\n        {\"label\": \"comparable to toy half-width\", \"low\": 0.022, \"high\": 0.040}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"off_centre_detection\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Glare or partial occlusion hides one side of the toy, and the tracker consistently estimates the wrong centre.\",\n      \"how_it_shows\": \"Only the toy position has a fixed table-plane offset. Repeated readings agree, but the hand can close beside the true centre; the bowl reading is still correct.\",\n      \"sets\": \"obs_bias_m\",\n      \"levels\": [\n        {\"label\": \"centred\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly off centre\", \"low\": 0.003, \"high\": 0.007},\n        {\"label\": \"one-sided grasp\", \"low\": 0.012, \"high\": 0.022},\n        {\"label\": \"aim beside toy\", \"low\": 0.035, \"high\": 0.060}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"intermittent_visibility\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Reflections or a hand passing in front of the toy cause intermittent loss of tracking.\",\n      \"how_it_shows\": \"On a lost frame the policy gets the previous position, not a missing-value flag. This can be invisible at rest but can conceal a bump or the start of a slip.\",\n      \"sets\": \"obs_dropout\",\n      \"levels\": [\n        {\"label\": \"always refreshed\", \"low\": 0, \"high\": 0},\n        {\"label\": \"occasional repeats\", \"low\": 0.06, \"high\": 0.16},\n        {\"label\": \"frequent repeats\", \"low\": 0.30, \"high\": 0.50},\n        {\"label\": \"long runs without refresh likely\", \"low\": 0.75, \"high\": 0.92}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tracking_latency\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The tracking pipeline buffers frames before reporting the toy position.\",\n      \"how_it_shows\": \"The toy reading is from a fixed number of frames ago while the gripper pose is current. After contact or a nudge the policy may correct toward a position the toy has already left.\",\n      \"sets\": \"obs_delay_frames\",\n      \"levels\": [\n        {\"label\": \"current frame\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one or two frames old\", \"low\": 1, \"high\": 2},\n        {\"label\": \"about a quarter second old\", \"low\": 3, \"high\": 5},\n        {\"label\": \"over half a second old\", \"low\": 8, \"high\": 15}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"table_drag\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A rubbery table covering resists sliding, whereas a polished or dusty patch lets the toy skate.\",\n      \"how_it_shows\": \"There is no friction reading. When the first finger touches, a high-drag toy may resist being pushed into alignment between the jaws; a low-drag toy may move out of the grasp before the second finger arrives.\",\n      \"sets\": \"friction_table_scale\",\n      \"levels\": [\n        {\"label\": \"usual surface\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"resists lateral adjustment\", \"low\": 1.6, \"high\": 2.5},\n        {\"label\": \"slides readily\", \"low\": 0.15, \"high\": 0.35},\n        {\"label\": \"very slick\", \"low\": 0.02, \"high\": 0.07}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pad_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Worn, dusty or oily finger pads lose traction.\",\n      \"how_it_shows\": \"Closing can look successful on the table. Slip appears on lift or carry: the toy position no longer follows the gripper pose even though the close command remains active.\",\n      \"sets\": \"friction_finger_scale\",\n      \"levels\": [\n        {\"label\": \"normal rubber\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"worn\", \"low\": 0.40, \"high\": 0.65},\n        {\"label\": \"poor traction\", \"low\": 0.10, \"high\": 0.22},\n        {\"label\": \"very little traction\", \"low\": 0.02, \"high\": 0.06}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"hidden_payload_mass\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Toys with the same exterior can be hollow, solid or weighted.\",\n      \"how_it_shows\": \"Pose and size do not reveal the mass change. A light toy needs less holding force but accelerates more under a given contact force; a heavy toy may be centred between the fingers yet slip during the lift.\",\n      \"sets\": \"object_mass_scale\",\n      \"levels\": [\n        {\"label\": \"light load to lift\", \"low\": 0.30, \"high\": 0.60},\n        {\"label\": \"ordinary mass\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"dense\", \"low\": 1.8, \"high\": 3.0},\n        {\"label\": \"heavily weighted\", \"low\": 5.0, \"high\": 9.0}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"weak_closure\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A derated gripper actuator cannot exert its usual closing force.\",\n      \"how_it_shows\": \"The same close command produces less squeeze even with clean pads. The hand may reach the right pose and rise without the toy, or lose it on the way to the bowl.\",\n      \"sets\": \"grip_force_scale\",\n      \"levels\": [\n        {\"label\": \"full strength\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"slightly weak\", \"low\": 0.65, \"high\": 0.85},\n        {\"label\": \"weak\", \"low\": 0.22, \"high\": 0.42},\n        {\"label\": \"barely squeezes\", \"low\": 0.05, \"high\": 0.12}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"fingertip_jitter\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The arm's position controller does not place the fingertips repeatably.\",\n      \"how_it_shows\": \"The object reading can be steady and the intended waypoint correct, but the executed fingertip waypoint is perturbed anew each frame. A finger can push the toy or strike the rim.\",\n      \"sets\": \"action_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady\", \"low\": 0, \"high\": 0},\n        {\"label\": \"fine jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"several millimetres\", \"low\": 0.005, \"high\": 0.009},\n        {\"label\": \"centimetre-scale jitter\", \"low\": 0.014, \"high\": 0.026}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"queued_control\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"Controller or communication latency leaves old commands in flight.\",\n      \"how_it_shows\": \"Unlike tracking latency, the policy can read the current scene correctly but the arm executes an earlier command. An approach correction or a transition from lowering to lifting takes effect late.\",\n      \"sets\": \"action_delay_frames\",\n      \"levels\": [\n        {\"label\": \"immediate\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one or two ticks late\", \"low\": 1, \"high\": 2},\n        {\"label\": \"several ticks late\", \"low\": 3, \"high\": 5},\n        {\"label\": \"about half a second or more late\", \"low\": 7, \"high\": 12}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shifted_robot_registration\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The camera mount was bumped after camera-to-robot calibration.\",\n      \"how_it_shows\": \"Toy and bowl readings share a fixed planar shift, but gripper pose and commands do not. The toy-to-bowl displacement still looks right while both the grasp point and release point are wrong in robot coordinates.\",\n      \"sets\": \"calibration_offset_m\",\n      \"levels\": [\n        {\"label\": \"registered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small shift\", \"low\": 0.003, \"high\": 0.007},\n        {\"label\": \"visible grasp offset\", \"low\": 0.012, \"high\": 0.023},\n        {\"label\": \"large misregistration\", \"low\": 0.032, \"high\": 0.050}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pregrasp_bump\",\n      \"family\": \"changes_mid_task\",\n      \"real_world_cause\": \"Someone brushes the toy after the arm starts approaching it.\",\n      \"how_it_shows\": \"A nudge at a sampled frame from 3 to 12 moves the true toy in a sampled direction without moving the bowl. With clean tracking the next reading reflects the motion: the test is whether the policy retargets before closing, not whether a fixed pickup point misses.\",\n      \"sets\": \"nudge_slide_m\",\n      \"levels\": [\n        {\"label\": \"undisturbed\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small correction\", \"low\": 0.006, \"high\": 0.015},\n        {\"label\": \"re-centre the grasp\", \"low\": 0.025, \"high\": 0.045},\n        {\"label\": \"leave the original grasp site\", \"low\": 0.065, \"high\": 0.120}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"play_item_substitution\",\n      \"family\": \"object_differs\",\n      \"real_world_cause\": \"A bowl-sorting task might use blocks, little counters, flat play pieces or a larger toy figure.\",\n      \"how_it_shows\": \"The replacement is still a box proxy. The policy gets its actual dimensions and resting pose, not an image or a name. Small pieces narrow the pickup tolerance, low pieces put the grasp near the table, and bulky figures can leave little jaw or bowl clearance.\",\n      \"sets\": \"object_variant\",\n      \"levels\": [\n        {\"label\": \"original\", \"objects\": [\"toy\"]},\n        {\"label\": \"compact graspable play pieces\", \"objects\": [\"block\", \"cube\", \"car\"]},\n        {\"label\": \"small sorting pieces\", \"objects\": [\"dice\", \"grape\", \"candy\"]},\n        {\"label\": \"thin tokens and key\", \"objects\": [\"disc\", \"circle\", \"key\"]},\n        {\"label\": \"bulky or elongated figures\", \"objects\": [\"plush\", \"animal\", \"doll\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"toy_heading\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The toy is set down at a different heading.\",\n      \"how_it_shows\": \"The yaw reading changes the direction across which the fingers should oppose one another. The round bowl does not by itself make a rotated toy harder to fit.\",\n      \"sets\": \"object_yaw_deg\",\n      \"levels\": [\n        {\"label\": \"aligned\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small turn\", \"low\": 8, \"high\": 22, \"both_signs\": true},\n        {\"label\": \"oblique\", \"low\": 32, \"high\": 55, \"both_signs\": true},\n        {\"label\": \"nearly crosswise\", \"low\": 70, \"high\": 90, \"both_signs\": true}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"resting_face\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The toy may be standing on end rather than lying on its broad face. The original as-written toy is already flat, so these are its two distinct stances.\",\n      \"how_it_shows\": \"The reported height and horizontal extents are reassigned. A pickup height and jaw approach suited to the flat toy need not work for the upright one, especially with longer substitutes.\",\n      \"sets\": \"object_stance\",\n      \"levels\": [\n        {\"label\": \"as supplied\", \"values\": [\"as_written\"]},\n        {\"label\": \"balanced on end\", \"values\": [\"on_end\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"toy_scale\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Different editions of the same toy come in different sizes.\",\n      \"how_it_shows\": \"All three reported extents change together. A miniature is easier to miss; at the large end the original toy is 6.5 to 7 cm wide, leaving little space in a 7.5 cm opening.\",\n      \"sets\": \"object_size_scale\",\n      \"levels\": [\n        {\"label\": \"original size\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"slightly smaller\", \"low\": 0.85, \"high\": 0.94},\n        {\"label\": \"miniature\", \"low\": 0.67, \"high\": 0.77},\n        {\"label\": \"nearly fills jaws\", \"low\": 1.30, \"high\": 1.40}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"bowl_opening\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The available white bowl has a wider or narrower mouth.\",\n      \"how_it_shows\": \"The reported inner radius changes. A release offset that works in a wide bowl can put a toy corner against the rim in a narrow one, even though the centred toy passes the fit check.\",\n      \"sets\": \"target_size_scale\",\n      \"levels\": [\n        {\"label\": \"generous opening\", \"low\": 1.25, \"high\": 1.55},\n        {\"label\": \"original bowl\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"snug opening\", \"low\": 0.73, \"high\": 0.85},\n        {\"label\": \"near the checked fit limit\", \"low\": 0.557, \"high\": 0.62}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"bowl_rim_height\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A deeper bowl has a higher lip to clear.\",\n      \"how_it_shows\": \"The target height, not its centre, specifies how high the bottom of the carried toy must be when passing over the wall. A fixed-height transfer can hit a tall lip.\",\n      \"sets\": \"target_height_scale\",\n      \"levels\": [\n        {\"label\": \"low lip\", \"low\": 0.68, \"high\": 0.85},\n        {\"label\": \"original lip\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"raised lip\", \"low\": 1.25, \"high\": 1.55},\n        {\"label\": \"deep bowl\", \"low\": 1.75, \"high\": 2.0}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"most_extended_reach\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Either the toy or the bowl sits far from the base, especially near a far corner of the table.\",\n      \"how_it_shows\": \"At least one of pickup and placement needs a fingertip waypoint at a large horizontal reach. This tests reach rather than merely the distance carried between the two.\",\n      \"measure\": \"max(object_base_distance, target_base_distance)\",\n      \"levels\": [\n        {\"label\": \"ordinary reach\", \"low\": 0.30, \"high\": 0.62},\n        {\"label\": \"extended\", \"low\": 0.62, \"high\": 0.67},\n        {\"label\": \"far\", \"low\": 0.67, \"high\": 0.71},\n        {\"label\": \"far corner reach\", \"low\": 0.71, \"high\": 0.76}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"lift_before_transfer\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"A toy starting close beside a high bowl must be lifted before it can be swept sideways into the bowl.\",\n      \"how_it_shows\": \"The ratio is rim height divided by the checked free gap from toy to bowl. A large ratio leaves little horizontal travel in which to gain height. A policy that starts carrying diagonally as soon as it closes may drive the toy into the outer wall.\",\n      \"measure\": \"target_height / max(start_gap, min_start_gap)\",\n      \"levels\": [\n        {\"label\": \"room to lift while moving\", \"low\": 0.0, \"high\": 0.75},\n        {\"label\": \"rise comparable to gap\", \"low\": 0.75, \"high\": 1.3},\n        {\"label\": \"steep initial lift needed\", \"low\": 1.3, \"high\": 2.1},\n        {\"label\": \"lift first\", \"low\": 2.1, \"high\": 3.0}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"reaching_across_the_bowl\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The empty bowl can be between the base and the toy before pickup, not just at the end of the carry.\",\n      \"how_it_shows\": \"From the two centres, the measure computes the planar distance from the bowl centre to the base-to-toy segment, minus the bowl's outer radius. Negative means that a direct approach from the base side passes over the bowl footprint. It need not collide, but it needs height clearance or a different path before grasping.\",\n      \"measure\": \"hypot((ox*ty-oy*tx)/object_base_distance, max(0, (ox*tx+oy*ty)/object_base_distance-object_base_distance)) - target_half - wall\",\n      \"levels\": [\n        {\"label\": \"bowl clear of approach line\", \"low\": 0.035, \"high\": 0.70},\n        {\"label\": \"line passes just outside rim\", \"low\": 0.0, \"high\": 0.035},\n        {\"label\": \"line clips bowl footprint\", \"low\": -0.04, \"high\": 0.0},\n        {\"label\": \"reach across interior\", \"low\": -0.156, \"high\": -0.04}\n      ],\n      \"default_level\": 0\n    }\n  ],\n  \"not_applicable\": []\n}"
+  }
+ ],
+ "prompt_chars": 19438,
+ "seconds": 307.1,
+ "dollars": 0.50956
+}

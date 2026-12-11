@@ -1,10 +1,11 @@
 """The verdict rule on cells whose answer is known, and the example reports against their saved copies."""
 
+import hashlib
 import json
 
 import pytest
 
-from scenesuite import report, runs, verdict
+from scenesuite import regions, report, runs, verdict
 
 POLICY = "p"
 
@@ -63,9 +64,47 @@ def test_interval_holds_the_rate():
     assert verdict.wilson(0, 0) is None
 
 
-@pytest.mark.parametrize("key", ["marker_in_mug", "spoon_on_plate"])
-def test_example_report_is_reproduced(key):
-    saved = runs.read_json(runs.run_dir(key) / "report_main.json")
-    assert json.loads(json.dumps(report.make(key))) == saved
-    verdicts = {f["factor"]: f["verdict"] for f in saved["findings"]}
+# fingerprints of the verdict tables and weak regions the research code produced on 2026-12-10 from the same outcomes
+RESEARCH = {
+    "marker_in_mug": (
+        "8800a3b58a5d91d5cfdb1536564afd7994e9a11771a5ae0e89c46dea8a91b11d",
+        "6c37cdfae751396b46263dcbb27547244b0901368ad8c8a80e9e30e5671c931e",
+    ),
+    "spoon_on_plate": (
+        "5dcbe880448cd545c1155d7029d411f2046d1267080617245fd599a701194ba2",
+        "16c3ecefce351f39941d208619af241aa993dd22bc9ac64a54eed8415a8487e7",
+    ),
+}
+
+
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(json.loads(json.dumps(value)), sort_keys=True).encode()).hexdigest()
+
+
+@pytest.mark.parametrize("key", list(RESEARCH))
+def test_the_first_examples_come_out_as_the_research_code_had_them(key):
+    _, made, suite_plan, records = report.rebuilt(key)
+    outcomes = runs.read_json(runs.run_dir(key) / "outcomes_main.json.gz")["rows"]
+    table = verdict.table(made["task_key"], suite_plan, records, outcomes)
+    found = regions.search(made["task_key"], suite_plan, records, outcomes)
+    assert (fingerprint(table), fingerprint(found)) == RESEARCH[key]
+    verdicts = {f["factor"]: f["verdict"] for f in report.findings(table)}
     assert verdicts["reading_jitter"] == "policy weakness" and verdicts["command_delay"] == "slow, not wrong"
+
+
+def test_a_second_draw_is_pooled_and_checks_the_first():
+    one = report.make("marker_in_mug", "three", {"better_s0", "better_s1"})
+    two = report.make("marker_in_mug", "three", {"better_s0", "better_s1"}, second="marker_in_mug_draw2")
+    assert one["replicate"] is None and two["draws"] == ["marker_in_mug", "marker_in_mug_draw2"]
+    assert two["nothing_changed"]["scenes"] == 2 * one["nothing_changed"]["scenes"]
+    cell = lambda r: r["table"]["factors"][0]["levels"][-1]  # noqa: E731
+    assert (
+        cell(two)["scenes"] == 2 * cell(one)["scenes"]
+        and cell(two)["policy_interval"][1] - cell(two)["policy_interval"][0]
+        < cell(one)["policy_interval"][1] - cell(one)["policy_interval"][0]
+    )
+    assert two["replicate"]["agreement"]["cells"] == sum(len(f["levels"]) for f in two["table"]["factors"])
+    assert two["replicate"]["regions"]["regions"] == len(one["weak_regions"]["one_quantity"]) > 0
+    assert all(len(lv["draws"]) == 2 for f in two["findings"] for lv in f["levels"])
+    with pytest.raises(ValueError, match="not another draw"):
+        report.make("marker_in_mug", "three", second="spoon_on_plate_draw2")

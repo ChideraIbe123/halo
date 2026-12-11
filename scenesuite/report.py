@@ -9,7 +9,7 @@ import json
 
 import numpy as np
 
-from scenesuite import build, regions, runs, verdict
+from scenesuite import build, regions, replicate, runs, verdict
 from scenesuite.features import FEATURES
 
 GROUPS = (
@@ -19,6 +19,7 @@ GROUPS = (
     ("shared limit", "A LIMIT ANY CAREFUL CONTROLLER SHARES"),
     ("no reference", "DROPS, BUT THE REFERENCE CONTROLLER IS UNKNOWN THERE"),
 )
+POOL = "pool"  # the task key of several draws read as one suite
 NOTES = (
     "A number here describes these policy weights. Two policies trained the same way with different seeds differed by a median of 12 points "
     "in mid-range cells of 40 scenes, so a claim about a training recipe needs several seeds.",
@@ -35,8 +36,8 @@ def suite_hash(records):
 
 def rebuilt(key):
     """(saved plan, build record, suite plan, case records) of a run, the suite rebuilt as it was built."""
-    folder = runs.run_dir(key)
-    saved, made = runs.read_json(folder / runs.PLAN), runs.read_json(folder / runs.BUILD)
+    made = runs.read_json(runs.run_dir(key) / runs.BUILD)
+    saved = runs.read_json(runs.run_dir(made["plan_run"]) / runs.PLAN)
     suite_plan, records, _ = build.build_suite(saved, made["task_key"], seed=made["seed"], size=made["size"])
     if suite_hash(records) != made["suite_sha256"]:
         raise RuntimeError(
@@ -57,8 +58,10 @@ def coverage(cases):
     return out
 
 
-def findings(table):
-    """Every affected cell, grouped by factor: the levels in the order tested with their verdicts."""
+def findings(table, draws=()):
+    """Every affected cell, grouped by factor: the levels in the order tested with their verdicts. `draws` are the
+    verdict tables of the single draws pooled in `table`; a level then says what each draw found on its own."""
+    alone = [{(f["name"], lv["label"]): lv["verdict"] for f in d["factors"] for lv in f["levels"]} for d in draws]
     out = []
     for f in table["factors"]:
         hit = [lv for lv in f["levels"] if lv["verdict"] not in ("no effect", "no scenes")]
@@ -82,6 +85,7 @@ def findings(table):
                             with_more_time_percent=lv["with_more_time_percent"],
                             reference_percent=lv["reference_percent"],
                             shared_percent=lv.get("shared_percent"),
+                            draws=[d[(f["name"], lv["label"])] for d in alone],
                         )
                         for lv in hit
                     ],
@@ -90,18 +94,49 @@ def findings(table):
     return out
 
 
-def make(key, tag="main", policies=None):
-    """The report of one run for the named policies (all that ran when None), their runs pooled in every cell."""
+def pooled(draws):
+    """Several draws of one plan as one suite: (case records, outcome rows) with each draw's ids kept apart.
+    `draws` holds (task key, case records, outcome rows) per draw."""
+    records, rows = [], []
+    for n, (task_key, cases, outcomes) in enumerate(draws):
+        records += [dict(c, case_id=f"{n}:{c['case_id']}") for c in cases]
+        rows += [dict(r, id=f"{POOL}-{n}:{r['id'].removeprefix(task_key + '-')}") for r in outcomes]
+    return records, rows
+
+
+def make(key, tag="main", policies=None, second=None):
+    """The report of one run for the named policies (all that ran when None), their runs pooled in every cell.
+
+    With `second`, a run built from the same plan with another seed, every cell pools both draws, each finding says
+    what the draws found on their own, and the weak regions found on the first draw are tested on the second's
+    fresh scenes."""
     saved, made, suite_plan, records = rebuilt(key)
     outcomes = runs.read_json(runs.run_dir(key) / f"outcomes_{tag}.json.gz")
     task_key = made["task_key"]
     table = verdict.table(task_key, suite_plan, records, outcomes["rows"], policies)
     cases, rows = regions.undisturbed(task_key, suite_plan, records, outcomes["rows"])
     found = regions.search(task_key, suite_plan, records, outcomes["rows"], policies)
+    built, metas, alone, again = made["summary"]["built"], [outcomes["meta"]], (), None
+    if second:
+        _, made2, _, records2 = rebuilt(second)
+        if made2["plan_run"] != made["plan_run"] or made2["suite_sha256"] == made["suite_sha256"]:
+            raise ValueError(f"{second} is not another draw of the plan of {key}")
+        outcomes2 = runs.read_json(runs.run_dir(second) / f"outcomes_{tag}.json.gz")
+        alone = (table, verdict.table(made2["task_key"], suite_plan, records2, outcomes2["rows"], policies))
+        fresh = regions.undisturbed(made2["task_key"], suite_plan, records2, outcomes2["rows"])
+        again = dict(agreement=replicate.agreement(*alone), regions=replicate.confirm(found, *fresh, policies))
+        table = verdict.table(
+            POOL,
+            suite_plan,
+            *pooled([(task_key, records, outcomes["rows"]), (made2["task_key"], records2, outcomes2["rows"])]),
+            policies,
+        )
+        built, metas = built + made2["summary"]["built"], metas + [outcomes2["meta"]]
     planner = [f for f in suite_plan["factors"] if f["source"] == "planner"]
-    affected = findings(table)
+    affected = findings(table, alone)
     return dict(
         key=key,
+        draws=[key] + ([second] if second else []),
         task=saved["task"],
         tag=tag,
         policies=table["policies"],
@@ -110,13 +145,14 @@ def make(key, tag="main", policies=None):
         ),
         suite=dict(
             made["summary"],
+            scenes_in_every_draw=built,
             seed=made["seed"],
             suite_sha256=made["suite_sha256"],
             planner_factors=[f["name"] for f in planner],
             not_applicable=suite_plan.get("not_applicable", []),
             undisturbed_scenes_the_scripted_controller_solves=len(cases),
         ),
-        run=outcomes["meta"],
+        runs=metas,
         nothing_changed=table["default"],
         findings=affected,
         findings_by_source={s: sum(f["source"] == s for f in affected) for s in ("standard", "planner")},
@@ -127,6 +163,7 @@ def make(key, tag="main", policies=None):
         ],
         pairs=table["pairs"],
         weak_regions=found,
+        replicate=again,
         coverage=coverage(cases),
         table=table,
         notes=list(NOTES),
@@ -135,7 +172,7 @@ def make(key, tag="main", policies=None):
 
 def text(report):
     """The report as plain text."""
-    s, d, task = report["suite"], report["nothing_changed"], report["task"]
+    s, d, task, again = report["suite"], report["nothing_changed"], report["task"], report["replicate"]
     kinds = s["built_by_kind"]
     out = [
         f"TASK      {task['text']}   [{report['key']}]",
@@ -153,6 +190,15 @@ def text(report):
             or "none"
         )
         + ".",
+    ]
+    if again:
+        a = again["agreement"]
+        out += [
+            f"  A second draw of the same plan with fresh scenes ({report['draws'][1]}) is pooled into every cell below: {s['scenes_in_every_draw']} scenes in all.",
+            f"  On their own the two draws agree on affected or not in {a['same_affected_or_not_percent']}% of the {a['cells']} cells; "
+            f'a cell where they disagree is marked "draws differ".',
+        ]
+    out += [
         "",
         "WITH NOTHING CHANGED",
         f"  policies {d['policy_percent']}% of {d['trials']} runs (95% interval {d['policy_interval'][0]} to {d['policy_interval'][1]}); "
@@ -167,12 +213,24 @@ def text(report):
             out.append(f'  {f["factor"]} [{f["source"]}], from "{f["from_level"]}":')
             for lv in f["levels"]:
                 ref = "unknown" if lv["reference_percent"] is None else f"{lv['reference_percent']}%"
+                unsettled = len(lv["draws"]) == 2 and (lv["draws"][0] in replicate.AFFECTED) != (
+                    lv["draws"][1] in replicate.AFFECTED
+                )
                 out.append(
                     f"      {lv['level'][:44]:44} policies {lv['policy_percent']:5.1f}% ({lv['policy_interval'][0]} to {lv['policy_interval'][1]}), with more time "
                     f"{lv['with_more_time_percent']}%, reference {ref}  ->  {lv['verdict']}"
+                    + (f"   [draws differ: {lv['draws'][0]} / {lv['draws'][1]}]" if unsettled else "")
                 )
     out += ["", "NO EFFECT OVER THE WHOLE RANGE TESTED", "  " + (", ".join(report["no_effect"]) or "none")]
-    out += ["", "WEAK REGIONS NOBODY NAMED"] + ["  " + line for line in regions.lines(report["weak_regions"])[1:]]
+    if again:
+        out += [
+            "",
+            "WEAK REGIONS NOBODY NAMED (found on the first draw, then tested on the second draw's fresh scenes)",
+        ]
+        out += ["  " + line.strip() for line in replicate.region_lines(again["regions"])]
+    else:
+        out += ["", "WEAK REGIONS NOBODY NAMED (found and measured on the same scenes, so the rates overstate them)"]
+        out += ["  " + line for line in regions.lines(report["weak_regions"])[1:]]
     out += ["", "EVERY CELL"] + verdict.lines(report["table"])[1:]
     out += ["", "WHAT THE UNDISTURBED SCENES SPAN (lowest, 5th percentile, 95th percentile, highest)"]
     out += [

@@ -6,16 +6,21 @@
     modal run scenesuite/cloud.py::run --key marker_in_mug --policies better_s0,better_s1
     python -m scenesuite report marker_in_mug                    the verdict per condition and the weak regions
 
+A second draw of the same plan, with fresh scenes, lets a report check itself:
+
+    python -m scenesuite build marker_in_mug_draw2 --plan-from marker_in_mug --seed 20261212
+    modal run scenesuite/cloud.py::run --key marker_in_mug_draw2 --policies better_s0,better_s1
+    python -m scenesuite report marker_in_mug --second marker_in_mug_draw2
+
 Each run keeps its files in scenesuite/runs/<key>/.
 """
 
 import argparse
 import random
-import shutil
 import sys
 from pathlib import Path
 
-from scenesuite import build, check, objects, plan, report, runs, tasks
+from scenesuite import build, check, compare, objects, plan, report, runs, scorecard, tasks
 
 PLANNER_CAP_DOLLARS = 12.0
 
@@ -66,9 +71,7 @@ def make_plan(args):
 
 def make_suite(args):
     folder = runs.run_dir(args.key)
-    if args.plan_from:
-        shutil.copyfile(runs.run_dir(args.plan_from) / runs.PLAN, folder / runs.PLAN)
-    saved = runs.read_json(folder / runs.PLAN)
+    saved = runs.read_json(runs.run_dir(args.plan_from or args.key) / runs.PLAN)
     if not saved.get("accepted", True):
         sys.exit(f"{args.key}: the saved plan was not accepted: {saved['errors'][:5]}")
     size = build.scaled(args.scale) if args.scale != 1.0 else build.SIZE
@@ -77,10 +80,10 @@ def make_suite(args):
     summary = build.summary(suite_plan, records, size)
     problems = check.check_suite(task_key, saved, suite_plan, records, scenes, objects.load_library())
     runs.write_json(folder / runs.SUITE_PLAN, suite_plan)
-    runs.write_jsonl(folder / runs.SUITE, records)
     runs.write_jsonl(folder / runs.SCENES, scenes)
     made = dict(
         key=args.key,
+        plan_run=args.plan_from or args.key,
         task_key=task_key,
         seed=args.seed,
         size=size,
@@ -101,12 +104,25 @@ def make_suite(args):
 
 def make_report(args):
     only = set(args.policies.split(",")) if args.policies else None
-    result = report.make(args.key, args.tag, only)
+    result = report.make(args.key, args.tag, only, args.second or None)
     name = f"report_{args.tag}" + (f"_{args.name}" if args.name else "")
     folder = runs.run_dir(args.key)
-    runs.write_json(folder / f"{name}.json", result)
+    runs.write_json(folder / f"{name}.json", result, indent=None)
     (folder / f"{name}.txt").write_text(report.text(result), encoding="utf-8")
     print(report.text(result))
+
+
+def make_comparison(args):
+    _, made, suite_plan, records = report.rebuilt(args.key)
+    outcomes = runs.read_json(runs.run_dir(args.key) / f"outcomes_{args.tag}.json.gz")["rows"]
+    result = compare.table(
+        made["task_key"], suite_plan, records, outcomes, args.first.split(","), args.second.split(",")
+    )
+    folder = runs.run_dir(args.key)
+    runs.write_json(folder / f"compare_{args.tag}_{args.name}.json", result)
+    text = "\n".join(compare.lines(result)) + "\n"
+    (folder / f"compare_{args.tag}_{args.name}.txt").write_text(text, encoding="utf-8")
+    print(text)
 
 
 def main():
@@ -136,7 +152,20 @@ def main():
     p.add_argument("--tag", default="main", help="which outcomes file (outcomes_<tag>.json.gz)")
     p.add_argument("--policies", default="", help="comma-separated names to pool; default all that ran")
     p.add_argument("--name", default="", help="a suffix for the report's file name")
+    p.add_argument(
+        "--second", default="", help="a second draw of the same plan (build <key2> --plan-from <key> --seed N)"
+    )
     p.set_defaults(run=make_report)
+    p = sub.add_parser("compare", help="two policies or groups of policies on the same scenes")
+    p.add_argument("key")
+    p.add_argument("--tag", default="main")
+    p.add_argument("--first", required=True, help="comma-separated policy names")
+    p.add_argument("--second", required=True, help="comma-separated policy names")
+    p.add_argument("--name", required=True, help="a name for the comparison's files")
+    p.set_defaults(run=make_comparison)
+    p = sub.add_parser("scorecard", help="every example run side by side, from the reports already written")
+    p.add_argument("--tag", default="main")
+    p.set_defaults(run=lambda a: print(scorecard.make(a.tag)))
     args = ap.parse_args()
     args.run(args)
 

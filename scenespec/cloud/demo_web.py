@@ -1,8 +1,8 @@
 """The live demo as two Modal functions in one app.
 
-  front   a small CPU web function. It checks every request (the sentence with the task parser, a throttle, the daily
-          and total caps) and answers refusals, /status and repeated sentences by itself. No GPU starts for them.
-          There is no token: the caps, enforced here, are what bound the money. Browsers are allowed only from the
+  front   a small CPU web function. It checks every request (the sentence with the task parser, a throttle, the
+          per-person daily cap and the credit budget) and answers refusals, /status and repeated sentences by itself. No GPU
+          starts for them. There is no token: the per-person cap and the budget, enforced here, are what bound the money. Browsers are allowed only from the
           demo Space's own address (CORS).
   Web     the GPU class: the model stays loaded while requests come, and the container stops after IDLE_S idle seconds.
           It has no web address of its own; only `front` calls it. One container at most.
@@ -16,8 +16,8 @@ Settings are read from the environment at deploy time and fixed in the image:
     DEMO_NAMES      the names file the vote uses, a repo path                 (default: NAMES below)
     DEMO_GPU        GPU type                                                  (default: GPU below)
     DEMO_IDLE_S     seconds the GPU container stays up after a request        (default 30)
-    DEMO_DAILY_CAP  live requests a day, UTC; stored answers do not count    (default 3)
-    DEMO_TOTAL_CAP  live requests in all, ever; a hard stop                   (default 15)
+    DEMO_PERSON_CAP live requests a day per person, UTC (by network address)  (default 2)
+    DEMO_BUDGET_USD the GPU credit the demo may spend, counted at USD_PER_RUN a live request (default 12)
 
     modal deploy scenespec/cloud/demo_web.py                      # deploy (prints the URL of `front`)
     modal run scenespec/cloud/demo_web.py::render_test            # CPU-only check of the picture and clip path
@@ -37,13 +37,14 @@ ADAPTER_LABEL = os.environ.get("DEMO_ADAPTER_LABEL", "v12 plus multi-object rows
 NAMES = os.environ.get("DEMO_NAMES", "scenespec/data/train_names_v12.json")              # its names file (the names with a scene row in training set v12): the vote leaves these names alone
 GPU = os.environ.get("DEMO_GPU", "A100-80GB")          # 80 GB fits the model (54.4 GB peak); same request times as an H100 at 2.69 against 4.29 dollars an hour
 IDLE_S = int(os.environ.get("DEMO_IDLE_S", "30"))
-DAILY_CAP = int(os.environ.get("DEMO_DAILY_CAP", "3"))
-TOTAL_CAP = int(os.environ.get("DEMO_TOTAL_CAP", "15"))
+BUDGET_USD = float(os.environ.get("DEMO_BUDGET_USD", "12"))          # the account's remaining Modal credit, less a margin; live runs stop when it is spent
+USD_PER_RUN = 0.25          # counted per live request: a cold start (about 260 s to load, 55 s to answer on an A100) costs about this; a warm one about 0.06
+PERSON_CAP = int(os.environ.get("DEMO_PERSON_CAP", "2"))          # per person per UTC day; a person is a network address, kept only as a salted hash
 ORIGINS = ["https://chidera123-demo.static.hf.space", "https://chidera123-demo.hf.space"]          # the demo Space's page (a static Space is served from the first)
 RUNS_PER_MINUTE = 4          # live-request attempts a minute, all callers together
 GPU_LIMIT_S = 180          # one live request's GPU call is stopped after this (a warm request takes about 55 s)
 STARTUP_LIMIT_S = 300          # a GPU container that has not loaded the model by then is stopped (a first start on a new image took about 260 s)
-SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_ADAPTER_LABEL": ADAPTER_LABEL, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_DAILY_CAP": str(DAILY_CAP), "DEMO_TOTAL_CAP": str(TOTAL_CAP)}
+SETTINGS = {"DEMO_ADAPTER": ADAPTER, "DEMO_ADAPTER_LABEL": ADAPTER_LABEL, "DEMO_NAMES": NAMES, "DEMO_GPU": GPU, "DEMO_IDLE_S": str(IDLE_S), "DEMO_PERSON_CAP": str(PERSON_CAP), "DEMO_BUDGET_USD": str(BUDGET_USD)}
 SHAPE_CACHE = f"{MOUNT}/shape_cache"          # shapes for pictures are fetched from the private shape repo on first use and kept here on the volume
 MAX_CHARS = 300
 NEVER = ("results", "__pycache__", "*.pyc", "sft_*", "train_v*", "*test_v0*", "*fresh_v0*", "*heldout_v1*", "*heldout_v2*", "heldout_rare*", "rl_pool*", "broad_v10*", "name_pool*", "meshes_v0", "gallery_v3u", "compare_v0", "pictures",
@@ -68,6 +69,8 @@ stored = modal.Dict.from_name("web-job-stored", create_if_missing=True)
 jobs = modal.Dict.from_name("web-job-jobs", create_if_missing=True)          # {job id: the spawned call, its store key, its start time, its stage}
 JOB_LIMIT_S = 500          # a live request still running after this is reported as failed; the page offers a stored example
 TOTAL_KEY = "total v2"
+BUDGET_KEY = "spent estimate usd"
+OUT_OF_CREDIT = "The demo's GPU credit has run out, so live runs are off. The stored examples still work."
 
 
 def _menagerie():
@@ -122,7 +125,9 @@ def front():
     import time      # noqa: PLC0415
     import uuid      # noqa: PLC0415
 
-    from fastapi import FastAPI, HTTPException      # noqa: PLC0415
+    import secrets      # noqa: PLC0415
+
+    from fastapi import FastAPI, HTTPException, Request      # noqa: PLC0415
     from fastapi.middleware.cors import CORSMiddleware      # noqa: PLC0415
     from pydantic import BaseModel      # noqa: PLC0415
 
@@ -135,16 +140,30 @@ def front():
     api.add_middleware(CORSMiddleware, allow_origins=ORIGINS, allow_methods=["POST", "GET"], allow_headers=["content-type"])
     today = lambda: datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")      # noqa: E731
 
-    def limits():
-        used, total = counts.get(today(), 0), counts.get(TOTAL_KEY, 0)
-        return dict(daily_cap=DAILY_CAP, used_today=used, left_today=max(0, DAILY_CAP - used), total_cap=TOTAL_CAP, used_total=total, left_total=max(0, TOTAL_CAP - total))
+    if "person salt" not in counts:
+        counts["person salt"] = secrets.token_hex(16)
+    salt = counts["person salt"]
+
+    def person(request):
+        """A salted hash of the caller's network address (the last hop Modal's proxy saw, which a caller cannot forge); the address itself is never stored."""
+        forwarded = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+        address = forwarded[-1] if forwarded else (request.client.host if request.client else "")
+        return f"person {today()} " + hashlib.sha256(f"{salt}|{address}".encode()).hexdigest()[:16]
+
+    def limits(request=None):
+        spent = counts.get(BUDGET_KEY, 0.0)
+        out = dict(budget_usd=BUDGET_USD, spent_estimate_usd=round(spent, 2), runs_left=max(0, int((BUDGET_USD - spent) // USD_PER_RUN)), person_cap=PERSON_CAP)
+        if request is not None:
+            mine = counts.get(person(request), 0)
+            out.update(person_used_today=mine, person_left_today=max(0, PERSON_CAP - mine), person_code=person(request)[-6:])          # a short code of the salted hash, so a caller can tell the count is theirs
+        return out
 
     @api.get("/status")
-    def status():          # no GPU: what the page needs to know
-        return dict(limits(), gpu=GPU, idle_window_seconds=IDLE_S, adapter=ADAPTER_LABEL)
+    def status(request: Request):          # no GPU: what the page needs to know
+        return dict(limits(request), gpu=GPU, idle_window_seconds=IDLE_S, adapter=ADAPTER_LABEL)
 
     @api.post("/run")
-    def run(ask: Ask):
+    def run(ask: Ask, request: Request):
         recent = [t for t in counts.get("recent runs", []) if time.time() - t < 60]
         if len(recent) >= RUNS_PER_MINUTE:
             raise HTTPException(status_code=429, detail=dict(limit="minute", message="Too many live requests in the last minute; please wait a minute. The stored examples still work."))
@@ -160,20 +179,25 @@ def front():
         kept = stored.get(key)
         if kept is not None:
             return dict(kept, live=False)
-        day, now = today(), limits()
-        if now["left_total"] <= 0:
-            raise HTTPException(status_code=429, detail=dict(limit="total", message=f"The demo's total limit of {TOTAL_CAP} live requests is used up. The stored examples still work."))
-        if now["left_today"] <= 0:
-            raise HTTPException(status_code=429, detail=dict(limit="daily", message=f"Today's limit of {DAILY_CAP} live requests is used up. It resets at 00:00 UTC; the stored examples still work."))
-        counts[day], counts[TOTAL_KEY] = now["used_today"] + 1, now["used_total"] + 1
+        day, now = today(), limits(request)
+        if now["person_left_today"] <= 0:
+            raise HTTPException(status_code=429, detail=dict(limit="person", message=f"You've used your {PERSON_CAP} live tries for today. They reset at 00:00 UTC; the stored examples still work."))
+        if now["runs_left"] <= 0:
+            raise HTTPException(status_code=429, detail=dict(limit="credit", message=OUT_OF_CREDIT))
         job = uuid.uuid4().hex
+        try:
+            call = Web().run.spawn(sentence, job)          # answered at once; the page asks /job/<id> until the result is ready
+        except Exception:      # noqa: BLE001 - Modal would not start the GPU (no credit left): say so, count nothing
+            raise HTTPException(status_code=429, detail=dict(limit="credit", message=OUT_OF_CREDIT)) from None
+        counts[day] = counts.get(day, 0) + 1
+        counts[BUDGET_KEY] = counts.get(BUDGET_KEY, 0.0) + USD_PER_RUN
+        counts[person(request)] = now["person_used_today"] + 1
         jobs[job] = dict(key=key, started=time.time(), stage="starting GPU")
-        call = Web().run.spawn(sentence, job)          # answered at once; the page asks /job/<id> until the result is ready
         jobs[job] = dict(jobs[job], call=call.object_id)
-        return dict(job=job, done=False, stage="starting GPU", elapsed_s=0, limits=limits())
+        return dict(job=job, done=False, stage="starting GPU", elapsed_s=0, limits=limits(request))
 
     @api.get("/job/{job}")
-    def job_state(job: str):
+    def job_state(job: str, request: Request):
         info = jobs.get(job)
         if info is None or "call" not in info:
             raise HTTPException(status_code=404, detail="no such job")
@@ -187,11 +211,13 @@ def front():
                 return dict(job=job, done=True, failed=f"no answer after {JOB_LIMIT_S} s", elapsed_s=elapsed)
             return dict(job=job, done=False, stage=info.get("stage", "starting GPU"), elapsed_s=elapsed)
         except Exception as error:      # noqa: BLE001 - the job failed: say so plainly
+            if any(w in str(error).lower() for w in ("credit", "billing", "payment", "spend")):
+                return dict(job=job, done=True, failed=OUT_OF_CREDIT, credit=True, elapsed_s=elapsed)
             return dict(job=job, done=True, failed=f"the job failed ({type(error).__name__})", elapsed_s=elapsed)
         if not (isinstance(answer, dict) and any(isinstance(answer.get(s), dict) and answer[s].get("badges") and not answer[s].get("no_answer") for s in ("before", "after"))):
-            return dict(job=job, done=True, failed="the model gave no answer this time", elapsed_s=elapsed, limits=limits())          # never stored: asking again runs again
+            return dict(job=job, done=True, failed="the model gave no answer this time", elapsed_s=elapsed, limits=limits(request))          # never stored: asking again runs again
         stored[info["key"]] = answer
-        return dict(answer, job=job, done=True, live=True, elapsed_s=elapsed, limits=limits())
+        return dict(answer, job=job, done=True, live=True, elapsed_s=elapsed, limits=limits(request))
 
     return api
 

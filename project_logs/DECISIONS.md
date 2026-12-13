@@ -2678,3 +2678,18 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   which restated its bullets, are gone. No number changed.
 - Same day, at the participant's request: the How-we-judge block removed again (the benchmark section opens with the tabs and leaderboard as before); one short paragraph under the heading says what the benchmark is, and each tab's note again says what its set is for (the dev set's job, the sealed test and Set A facts, the generator and the unseen-name fairness note).
 - Same day: nine more repeats removed (each fact kept in one place; see the commit). The partner amounts stay in both the partner headings and the spend table, which the rules ask for.
+
+## 2026-12-13. Demo limits changed on the participant's instruction
+
+- The participant lifted the standing "do not change the endpoint, its limits" rule for this change.
+- Per person: 2 live requests a UTC day. A person is the network address Modal's proxy reports (the last hop of
+  X-Forwarded-For, which a caller cannot forge: checked, a forged header gives the same code, another machine a
+  different one), kept only as a salted hash. People behind one address share the 2; a VPN gets around it.
+- The fixed caps of 3 a day and 15 in all are removed. Live runs now go on until the account's credit is spent:
+  the front counts 0.25 dollars a live request (a cold start's cost; a warm one is about 0.06) against a budget of
+  12 dollars (balance about 12.85 of 230; credits used 217.15), so at least 48 runs. When the budget is spent, or
+  Modal refuses to start the GPU, the page says "The demo's GPU credit has run out, so live runs are off. The stored
+  examples still work." The 4-a-minute throttle and one GPU container at most stay. Stored answers stay free.
+- Page: shows "Your live tries today: N of 2"; a line under the box says objects not in NVIDIA's USDCraft-10K set
+  are drawn as a plain box of the same size, and each picture says which it is. Stored examples unchanged.
+- Deployed with `modal deploy` (CPU front only, no GPU start, no live request sent).

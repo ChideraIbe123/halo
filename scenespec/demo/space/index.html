@@ -46,6 +46,7 @@
   .badge { font-family: "JetBrains Mono", monospace; font-size: 11.5px; padding: 6px 10px; border-radius: 8px; }
   .badge.ok { background: var(--okbg); color: var(--ok); } .badge.bad { background: var(--badbg); color: var(--bad); font-weight: 500; } .badge.na { background: var(--nabg); color: var(--na); }
   .failed { color: var(--bad); font-weight: 400; margin: 12px 0 0; font-size: 13.5px; }
+  .shapenote { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--dim); margin: 6px 0 0; }
   .verdict { font-size: 13.5px; margin: 10px 0 0; color: var(--ok); font-weight: 400; }
   button.link { background: none; border: 0; color: var(--ink); padding: 0; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; border-radius: 0; }
   button.link:hover { background: none; color: var(--ours); }
@@ -64,6 +65,7 @@
       <button id="go">Build both scenes</button>
     </div>
     <p class="cap">Try "put the &lt;object&gt; in the &lt;target&gt;". About 1 minute, up to 5 if idle. <span id="limits"></span></p>
+    <p class="cap">Objects that aren't in NVIDIA's USDCraft-10K shape set are drawn as a plain box of the same size. The physics and checks always use the box.</p>
     <p class="cap" style="margin-top:12px">Examples:</p>
     <div class="chips" id="examples"></div>
     <div id="status" role="status"></div>
@@ -73,7 +75,7 @@
         <div class="side before" id="before"></div>
         <div class="side after" id="after"></div>
       </div>
-      <p class="cap">Objects not in our shape library show as a box of the same size. Checks always use the box. Shapes: NVIDIA USDCraft-10K (Apache 2.0). Robot: MuJoCo Menagerie.</p>
+      <p class="cap">Shapes: NVIDIA USDCraft-10K (Apache 2.0). Robot: MuJoCo Menagerie.</p>
     </div>
   </div>
 
@@ -110,6 +112,7 @@ function panel(name, s, live) {
   if (clip) html += `<video src="${clip}" controls muted loop playsinline autoplay ${pic ? `poster="${pic}"` : ""}></video>`;
   else if (pic) html += `<img src="${pic}" alt="${title}: the compiled scene">`;
   else html += `<div class="noscene">No scene: not a valid spec.</div>`;
+  if (clip || pic) html += `<p class="shapenote">${s.shape_source === "library" && s.shape ? `Shape: ${esc(s.shape.split(":")[0])}, from NVIDIA USDCraft-10K` : "No match in NVIDIA's shape set, so it's drawn as a box of the same size"}</p>`;
   html += `<div class="badges">${BADGES.map((b, k) => badge(b, s.badges[k])).join("")}</div>`;
   const reasons = s.reasons || [];          // reasons[k]: why badge k is red; the red badges and this text always agree
   const lines = BADGES.map((b, k) => reasons[k] && reasons[k].length ? `${b}: ${reasons[k].map(esc).join(", ")}` : "").filter(Boolean);
@@ -153,8 +156,9 @@ fetch("examples/index.json").then(r => r.json()).then(list => {
 }).catch(() => {});
 
 function showLimits(d) {
-  if (!d || d.left_today === undefined) return;
-  $("limits").textContent = `Live tries left: ${d.left_today} today, ${d.left_total} in all.`;
+  if (!d || d.person_left_today === undefined) return;
+  $("limits").textContent = d.runs_left <= 0 ? "Live runs are off: the demo's GPU credit has run out. The stored examples still work."
+    : `Your live tries today: ${d.person_left_today} of ${d.person_cap} (they reset at 00:00 UTC).`;
 }
 fetch(API + "/status").then(r => r.ok ? r.json() : null).then(showLimits).catch(() => {});
 
@@ -196,7 +200,7 @@ async function run() {
       d = await r.json();
       if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : ("HTTP " + r.status));
     }
-    if (d.failed) failed = d.failed === "the model gave no answer this time" ? NO_ANSWER : "The live run failed: " + d.failed + ".";
+    if (d.failed) failed = d.credit ? d.failed : d.failed === "the model gave no answer this time" ? NO_ANSWER : "The live run failed: " + d.failed + ".";
   } catch (e) { failed = String(e.message || e); }
   clearInterval(tick);
   $("go").disabled = false;

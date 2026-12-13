@@ -1,0 +1,51 @@
+BREADTH  breadth_240   policies feedback
+
+THE TASKS AND THEIR SCENES
+  240 task sentences from the planner; the task parser reads 236.
+  A usable scene: tuned Gemma 171 of 236 (77 pass the full checker), base Gemma 63 (27).
+  Writing them took 875.5 s of GPU after 45.7 s to load the model: about 0.69 dollars.
+  171 scenes run; the scripted controller solves 162. The rates below are over those.
+
+WHAT THE POLICY CAN DO   overall 92.6% of 162 runs (87.5 to 95.7)
+  by the planner's group:
+      small                               70.6%  of   17 runs  (46.9 to 86.7)
+      tall or tippy                       82.6%  of   23 runs  (62.9 to 93.0)
+      long                                88.2%  of   17 runs  (65.7 to 96.7)
+      bulky or wide                       96.2%  of   26 runs  (81.1 to 99.3)
+      everyday and easy to grip          100.0%  of   24 runs  (86.2 to 100.0)
+      soft or odd-shaped                 100.0%  of   21 runs  (84.5 to 100.0)
+      thin or flat                       100.0%  of   16 runs  (80.6 to 100.0)
+      tight fit into the target          100.0%  of   18 runs  (82.4 to 100.0)
+  by relation:
+      on                                  91.7%  of   72 runs  (83.0 to 96.1)
+      in                                  93.3%  of   90 runs  (86.2 to 96.9)
+  by the object's size class:
+      thin_or_flat                        78.1%  of   32 runs  (61.2 to 89.0)
+      long                                92.9%  of   14 runs  (68.5 to 98.7)
+      bulky                               94.0%  of   67 runs  (85.6 to 97.7)
+      medium                             100.0%  of   25 runs  (86.7 to 100.0)
+      small                              100.0%  of   24 runs  (86.2 to 100.0)
+  object name seen in the model's training:
+      False                               90.5%  of  116 runs  (83.8 to 94.6)
+      True                                97.8%  of   46 runs  (88.7 to 99.6)
+
+WEAK REGIONS (found and measured on the same scenes, so the rates overstate them)
+      none
+
+WHERE IN THE TASK A FAILED RUN STOPPED
+      never lifted the object                    11 runs
+      carried it, missed the target               1 runs
+
+EVERY TASK WITH A FAILED RUN (12)
+      put the almond in the lunchbox               [small]  never lifted the object
+      put the axle in the box                      [long]  never lifted the object
+      put the candlestick on the tray              [tall or tippy]  never lifted the object
+      put the crouton on the dish                  [small]  never lifted the object
+      put the cufflink in the box                  [small]  never lifted the object
+      put the diffuser in the box                  [bulky or wide]  carried it, missed the target
+      put the fuse in the case                     [small]  never lifted the object
+      put the keycap on the tray                   [small]  never lifted the object
+      put the letter opener on the book            [long]  never lifted the object
+      put the rain gauge on the mat                [tall or tippy]  never lifted the object
+      put the skittle in the crate                 [tall or tippy]  never lifted the object
+      put the trophy on the board                  [tall or tippy]  never lifted the object

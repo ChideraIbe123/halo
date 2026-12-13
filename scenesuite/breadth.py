@@ -19,6 +19,14 @@ from scenesuite.plan import PLANNER, read_plan
 from scenesuite.tasks import load_sizes
 from scenesuite.verdict import wilson
 
+STEPS = {
+    "path_reachable": "could not reach the object",
+    "object_lifted": "never lifted the object",
+    "object_carried": "lifted it, lost it on the way",
+    "goal_reached": "carried it, missed the target",
+    "object_released": "reached the target, did not let go",
+    "object_at_rest": "let go, object still moving",
+}
 GROUPS = (
     "everyday and easy to grip",
     "small",
@@ -88,6 +96,7 @@ def report(key, tag, policies=None):
                 size_class=size_class(sorted(json.loads(r["scene"])["object"]["size_m"])),
                 scene=scene,
                 policy=out["policy"],
+                failed=out.get("failed", {}),
             )
         )
     names = (
@@ -122,6 +131,17 @@ def report(key, tag, policies=None):
                 )
             )
     hardest = sorted(rows, key=lambda r: (solved(r), r["sentence"]))
+    first = lambda r, p: next((STEPS[k] for k in STEPS if k in r["failed"].get(p, [])), None)  # noqa: E731
+    stopped = collections.Counter(first(r, p) for r in rows for p in names if not r["policy"].get(p) and first(r, p))
+    where = [
+        dict(
+            sentence=r["sentence"],
+            group=r["group"],
+            stopped=sorted({first(r, p) for p in names if not r["policy"].get(p) and first(r, p)}),
+        )
+        for r in hardest
+        if solved(r) < len(names) and r["failed"]
+    ]
     return dict(
         key=key,
         tag=tag,
@@ -143,6 +163,8 @@ def report(key, tag, policies=None):
         by_size_class=by("size_class"),
         by_name_seen_in_training=by("seen_name"),
         weak_regions=sorted(found, key=lambda f: -f["chi_square"]),
+        failures_by_step=dict(stopped.most_common()),
+        failed_tasks=where,
         failed_by_every_policy=[r["sentence"] for r in hardest if solved(r) == 0][:40],
     )
 
@@ -176,7 +198,16 @@ def lines(result):
         f"      {f['quantity']:42} <= {f['threshold']:6.1f}: {f['at_or_below']['percent']:5.1f}% (n {f['at_or_below']['n']})   above: {f['above']['percent']:5.1f}% (n {f['above']['n']})"
         for f in result["weak_regions"]
     ] or ["      none"]
-    out += ["", f"TASKS NO POLICY SOLVED ({len(result['failed_by_every_policy'])} shown)"] + [
-        f"      {s}" for s in result["failed_by_every_policy"]
-    ]
+    if result["failures_by_step"]:
+        out += ["", "WHERE IN THE TASK A FAILED RUN STOPPED"] + [
+            f"      {step:40} {n:4} runs" for step, n in result["failures_by_step"].items()
+        ]
+        out += ["", f"EVERY TASK WITH A FAILED RUN ({len(result['failed_tasks'])})"] + [
+            f"      {w['sentence'][:44]:44} [{w['group'][:24]}]  {'; '.join(w['stopped'])}"
+            for w in result["failed_tasks"]
+        ]
+    else:
+        out += ["", f"TASKS NO POLICY SOLVED ({len(result['failed_by_every_policy'])} shown)"] + [
+            f"      {s}" for s in result["failed_by_every_policy"]
+        ]
     return out

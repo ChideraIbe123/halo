@@ -1,0 +1,928 @@
+{
+ "key": "wrench_in_box_live_a506",
+ "task": {
+  "id": "wrench_in_box_live_a506",
+  "text": "put the wrench in the box",
+  "contract": {
+   "object": "wrench",
+   "target": "box",
+   "relation": "in",
+   "object_name": "wrench",
+   "target_name": "box"
+  }
+ },
+ "base_scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.16,
+    0.035,
+    0.009
+   ],
+   "xy_m": [
+    0.42,
+    -0.16
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "container",
+   "footprint": "square",
+   "half_m": 0.1,
+   "height_m": 0.06,
+   "xy_m": [
+    0.58,
+    0.14
+   ]
+  }
+ },
+ "offered_objects": [
+  "aligner chewie",
+  "animal",
+  "apple",
+  "bait punch",
+  "bamboo stake",
+  "banana",
+  "bar",
+  "bat",
+  "battery",
+  "bear",
+  "bevel gauge",
+  "bit driver",
+  "bit extension",
+  "blade",
+  "blob",
+  "block",
+  "blowgun",
+  "bock",
+  "bottle",
+  "broccoli",
+  "brush",
+  "cable needle",
+  "calculator",
+  "can",
+  "candy",
+  "capsule",
+  "car",
+  "carrot",
+  "cart",
+  "case",
+  "cat wand",
+  "cellar",
+  "center punch",
+  "chain",
+  "charger",
+  "chips",
+  "chocolate raisin",
+  "chopstick",
+  "churro",
+  "cigar",
+  "cigarillo",
+  "circle",
+  "clip",
+  "clip lead",
+  "coin sinker",
+  "comedone extractor",
+  "compass module",
+  "core",
+  "corn",
+  "crayon",
+  "cube",
+  "cue",
+  "cup",
+  "cutlery",
+  "cylinder",
+  "dam clamp",
+  "dental mirror",
+  "dice",
+  "dilator",
+  "disc",
+  "disk",
+  "distaff",
+  "doll",
+  "driver",
+  "driver bit",
+  "duck",
+  "dumbbell",
+  "egg",
+  "electrode",
+  "eraser",
+  "extension wand",
+  "ferrite choke",
+  "fingerprint reader",
+  "foam",
+  "focusing gear",
+  "fork",
+  "frech-fry",
+  "fruit",
+  "garlic",
+  "garnish pick",
+  "gathering foot",
+  "glasses",
+  "glue",
+  "glue-stick",
+  "gluestick",
+  "grape",
+  "grinder blade",
+  "gummy vitamin",
+  "hair elastic",
+  "heart valve",
+  "hookah mouthpiece",
+  "implant analog",
+  "jabuticaba",
+  "jar",
+  "javelin",
+  "key",
+  "key stamp",
+  "kirpan",
+  "knife",
+  "ladle",
+  "lash",
+  "lemon",
+  "mainspring barrel",
+  "maize",
+  "maker",
+  "maraschino",
+  "marker",
+  "markup",
+  "meniscus lens",
+  "metal",
+  "micropipette",
+  "millefiori bead",
+  "motorcycle key",
+  "mug",
+  "music nib",
+  "nail",
+  "nail form",
+  "nailhead",
+  "niblick",
+  "oblique holder",
+  "open sight",
+  "oral airway",
+  "orange",
+  "otoscope",
+  "pack",
+  "package",
+  "paintbrush",
+  "pallino",
+  "pen",
+  "pen barrel",
+  "pencil",
+  "pepper",
+  "pimento",
+  "pineapple",
+  "plaque",
+  "plum",
+  "plush",
+  "pod",
+  "pony bead",
+  "ponytail loop",
+  "pouch",
+  "ravehook",
+  "remote",
+  "ricciarello",
+  "riffler",
+  "ring",
+  "rubber tee",
+  "ruler",
+  "sail shackle",
+  "scissors",
+  "screwdriver",
+  "security screw",
+  "semiconductor device",
+  "set screw",
+  "shaker",
+  "sheep bell",
+  "shutter release",
+  "sick",
+  "slice",
+  "spatula",
+  "sphere",
+  "spoon",
+  "spray tip",
+  "square",
+  "staple puller",
+  "stirrer",
+  "stopper",
+  "strap hinge",
+  "straw",
+  "strawberry",
+  "sunglasses",
+  "sweet",
+  "takoyaki",
+  "tape",
+  "tatting shuttle",
+  "tea pick",
+  "teddy",
+  "telescoping gauge",
+  "thermometer cover",
+  "threading insert",
+  "thyristor",
+  "tomato",
+  "tongs",
+  "tongue barbell",
+  "tool",
+  "toothbrush",
+  "toothpaste",
+  "toy",
+  "trifocal lens",
+  "try square",
+  "tube",
+  "tuning bit",
+  "vanillekipferl",
+  "vial",
+  "violin mute",
+  "watch crown",
+  "wheel hex",
+  "whisk",
+  "wick threader",
+  "wrench"
+ ],
+ "offered_how": {
+  "rule": "A name qualifies when Gemma used it with the same relation in a kept scene (\"in\": put in a container, \"on\": put on a surface), it is not a generic word, and its median size is consistent with the team's reviewed range when one exists (names whose range is excluded or whose median falls outside it are dropped, since the checker would reject them). Qualifying names are sorted into five size classes by their median sorted extents and the most frequent names of each class are kept up to its quota (ties broken by a hash of the name, not the alphabet), so the list spans thin or flat, small, long and bulky objects. The task's own object is always included.",
+  "quota": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  },
+  "relation": "in",
+  "qualifying": 1397,
+  "qualifying_by_class": {
+   "small": 256,
+   "bulky": 553,
+   "thin_or_flat": 245,
+   "long": 114,
+   "medium": 229
+  },
+  "chosen_by_class": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  }
+ },
+ "planner": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "prompt": "generic-2",
+  "findings": null
+ },
+ "plan": {
+  "factors": [
+   {
+    "name": "tracker_jitter",
+    "family": "sees_badly",
+    "real_world_cause": "Dim light or reflections off the wrench make its tracked centre wander.",
+    "how_it_shows": "The policy gets a fresh position error each frame. Even with the wrench at rest, successive reads can provoke fingertip corrections during closure.",
+    "sets": "obs_noise_m",
+    "levels": [
+     {
+      "label": "clean",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "millimetre wander",
+      "low": 0.001,
+      "high": 0.004
+     },
+     {
+      "label": "comparable to wrench thickness",
+      "low": 0.006,
+      "high": 0.012
+     },
+     {
+      "label": "centimetre wander",
+      "low": 0.02,
+      "high": 0.04
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "wrong_object_centre",
+    "family": "sees_badly",
+    "real_world_cause": "A partly hidden or reflective tool is consistently located off-centre.",
+    "how_it_shows": "Only the reported object position has a fixed table-plane offset. Repeated reads agree, but the fingers can close beside the shaft; the reported box centre is still correct.",
+    "sets": "obs_bias_m",
+    "levels": [
+     {
+      "label": "centred",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slightly off-centre",
+      "low": 0.003,
+      "high": 0.008
+     },
+     {
+      "label": "about half a shaft width",
+      "low": 0.013,
+      "high": 0.023
+     },
+     {
+      "label": "a shaft width or more",
+      "low": 0.035,
+      "high": 0.065
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "intermittent_track",
+    "family": "sees_badly",
+    "real_world_cause": "The approaching hand obscures the tool or glare intermittently defeats detection.",
+    "how_it_shows": "A dropped reading repeats the previous position rather than signalling that the tool vanished. This can be harmless at rest but hide a bump or the beginning of a slip.",
+    "sets": "obs_dropout",
+    "levels": [
+     {
+      "label": "live",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "occasional repeats",
+      "low": 0.1,
+      "high": 0.25
+     },
+     {
+      "label": "frequent repeats",
+      "low": 0.4,
+      "high": 0.6
+     },
+     {
+      "label": "long stale runs likely",
+      "low": 0.8,
+      "high": 0.94
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "late_track",
+    "family": "sees_badly",
+    "real_world_cause": "The tracking pipeline delivers buffered object poses.",
+    "how_it_shows": "The hand pose is current but the object position is from earlier in the motion. After contact or a nudge the controller can aim for a position the tool has already left.",
+    "sets": "obs_delay_frames",
+    "levels": [
+     {
+      "label": "current",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "one or two frames old",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "about a quarter second old",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "over half a second old",
+      "low": 9,
+      "high": 15
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "bench_drag",
+    "family": "world_differs",
+    "real_world_cause": "A tacky work mat or an oily tabletop changes how the tool moves under first finger contact.",
+    "how_it_shows": "The starting pose gives no warning. A push by one pad may fail to slide the tool into alignment on a grabby bench, or send it skidding out of the pinch on a slick one.",
+    "sets": "friction_table_scale",
+    "levels": [
+     {
+      "label": "usual bench",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "grabby mat",
+      "low": 1.5,
+      "high": 2.3
+     },
+     {
+      "label": "slick bench",
+      "low": 0.15,
+      "high": 0.35
+     },
+     {
+      "label": "very low drag",
+      "low": 0.02,
+      "high": 0.07
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pad_traction",
+    "family": "world_differs",
+    "real_world_cause": "Dust, wear or oil takes traction away from the rubber finger pads.",
+    "how_it_shows": "The fingers can reach the correct pinch pose and receive a close command, yet the object's height fails to follow the hand on lift, or its position drifts relative to the hand during carry.",
+    "sets": "friction_finger_scale",
+    "levels": [
+     {
+      "label": "clean rubber",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "reduced traction",
+      "low": 0.3,
+      "high": 0.5
+     },
+     {
+      "label": "poor traction",
+      "low": 0.08,
+      "high": 0.16
+     },
+     {
+      "label": "nearly slick pads",
+      "low": 0.02,
+      "high": 0.045
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "weight_for_size",
+    "family": "world_differs",
+    "real_world_cause": "Tools with the same outside dimensions can be hollow, solid or made of denser stock.",
+    "how_it_shows": "The size numbers stay the same and mass is not an input. A light tool is more readily knocked aside by contact; a heavy one puts more load on the same pinch during lift and acceleration.",
+    "sets": "object_mass_scale",
+    "levels": [
+     {
+      "label": "expected weight",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "light for size",
+      "low": 0.35,
+      "high": 0.65
+     },
+     {
+      "label": "dense",
+      "low": 2.0,
+      "high": 3.5
+     },
+     {
+      "label": "especially heavy",
+      "low": 5.5,
+      "high": 9.0
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "weak_closure",
+    "family": "robot_off",
+    "real_world_cause": "A current limit or a derated gripper motor reduces pinch force.",
+    "how_it_shows": "The same close command now gives less holding force, not a different aim point. A centred wrench can remain on the table or fall while the measured hand pose continues upwards.",
+    "sets": "grip_force_scale",
+    "levels": [
+     {
+      "label": "rated force",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "derated",
+      "low": 0.55,
+      "high": 0.75
+     },
+     {
+      "label": "weak",
+      "low": 0.2,
+      "high": 0.35
+     },
+     {
+      "label": "barely pinching",
+      "low": 0.05,
+      "high": 0.1
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "fingertip_jitter",
+    "family": "robot_off",
+    "real_world_cause": "Unsteady servo control perturbs the commanded fingertip position.",
+    "how_it_shows": "Even a steady policy output produces a different fingertip command error each frame. The hand can tap the flat wrench at pickup or strike a wall on entry without any tracker error.",
+    "sets": "action_noise_m",
+    "levels": [
+     {
+      "label": "steady",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "fine jitter",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "pickup-height jitter",
+      "low": 0.005,
+      "high": 0.01
+     },
+     {
+      "label": "centimetre excursions",
+      "low": 0.015,
+      "high": 0.028
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "queued_control",
+    "family": "robot_off",
+    "real_world_cause": "A command queue delays execution at the arm.",
+    "how_it_shows": "Unlike a late track, the policy can read the current tool position and issue the right correction immediately, but the arm continues executing older commands.",
+    "sets": "action_delay_frames",
+    "levels": [
+     {
+      "label": "immediate",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "short queue",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "several commands behind",
+      "low": 3,
+      "high": 6
+     },
+     {
+      "label": "long queue",
+      "low": 8,
+      "high": 14
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "shifted_robot_registration",
+    "family": "robot_off",
+    "real_world_cause": "The camera mount is bumped without updating its calibration to the robot base.",
+    "how_it_shows": "The reported wrench and box centres shift together, so their separation looks right. Neither is correctly registered to the hand, and the executed commands do not get the compensating shift.",
+    "sets": "calibration_offset_m",
+    "levels": [
+     {
+      "label": "registered",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small shift",
+      "low": 0.003,
+      "high": 0.008
+     },
+     {
+      "label": "pinch-scale shift",
+      "low": 0.013,
+      "high": 0.025
+     },
+     {
+      "label": "large common shift",
+      "low": 0.032,
+      "high": 0.05
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "bump_before_closure",
+    "family": "changes_mid_task",
+    "real_world_cause": "A hand or another item brushes the loose wrench during the approach.",
+    "how_it_shows": "The true position changes in a random table-plane direction at a frame from 3 to 12. A fresh reading lets the policy re-aim; failure means it did not recover in time, not that the original grasp point necessarily remained its goal.",
+    "sets": "nudge_slide_m",
+    "levels": [
+     {
+      "label": "undisturbed",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small brush",
+      "low": 0.006,
+      "high": 0.016
+     },
+     {
+      "label": "shaft-width slide",
+      "low": 0.028,
+      "high": 0.055
+     },
+     {
+      "label": "new pickup point",
+      "low": 0.08,
+      "high": 0.14
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "toolbox_substitutes",
+    "family": "object_differs",
+    "real_world_cause": "A toolbox put-away job presents other hand tools, fittings and loose hardware instead of the usual wrench.",
+    "how_it_shows": "The policy gets a new box-shaped object's extents and pose, not its name or an image. Handle-sized tools preserve a familiar pinch; compact parts shorten the contact region, flat parts put it near the table, and tiny fasteners have little contact region in any direction.",
+    "sets": "object_variant",
+    "levels": [
+     {
+      "label": "the original",
+      "objects": [
+       "wrench"
+      ]
+     },
+     {
+      "label": "similar hand-tool envelope",
+      "objects": [
+       "riffler",
+       "bit driver",
+       "try square"
+      ]
+     },
+     {
+      "label": "compact tools and fittings",
+      "objects": [
+       "key stamp",
+       "staple puller",
+       "sail shackle"
+      ]
+     },
+     {
+      "label": "thin against the bench",
+      "objects": [
+       "ruler",
+       "key",
+       "grinder blade"
+      ]
+     },
+     {
+      "label": "tiny loose hardware",
+      "objects": [
+       "driver bit",
+       "security screw",
+       "set screw"
+      ]
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "shaft_turn",
+    "family": "scene_unexpected",
+    "real_world_cause": "The tool was set down obliquely or crosswise.",
+    "how_it_shows": "The yaw readout changes the locations of the two sides to pinch and the projection of the tool ends toward the box walls, even at identical centre positions.",
+    "sets": "object_yaw_deg",
+    "levels": [
+     {
+      "label": "length along x",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "partly turned",
+      "low": 12,
+      "high": 30,
+      "both_signs": true
+     },
+     {
+      "label": "diagonal",
+      "low": 38,
+      "high": 60,
+      "both_signs": true
+     },
+     {
+      "label": "crosswise",
+      "low": 72,
+      "high": 90,
+      "both_signs": true
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "resting_face",
+    "family": "scene_unexpected",
+    "real_world_cause": "The wrench starts balanced on its end instead of lying on its broad face.",
+    "how_it_shows": "The written wrench is already flat, so there are two distinct postures here. On end, the long extent is vertical and the base is small; an approach to the usual low pinch height can tip it.",
+    "sets": "object_stance",
+    "levels": [
+     {
+      "label": "usual resting face",
+      "values": [
+       "as_written"
+      ]
+     },
+     {
+      "label": "standing on end",
+      "values": [
+       "on_end"
+      ]
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "handle_length",
+    "family": "scene_unexpected",
+    "real_world_cause": "Wrenches come with shorter or longer handles at much the same pinch width.",
+    "how_it_shows": "For the flat wrench the ends are closer to or farther from the reported centre. A centre-position error that was tolerable with a short handle can put a long end on the lip.",
+    "sets": "object_length_scale",
+    "levels": [
+     {
+      "label": "short handle",
+      "low": 0.77,
+      "high": 0.88
+     },
+     {
+      "label": "usual handle",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "extended handle",
+      "low": 1.04,
+      "high": 1.08
+     },
+     {
+      "label": "near the straight-in fit limit",
+      "low": 1.095,
+      "high": 1.12
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "box_opening",
+    "family": "scene_unexpected",
+    "real_world_cause": "The receiving box looks suitable but its inner opening may only just accommodate the tool.",
+    "how_it_shows": "The reported inner half-width changes. For the nominal flat wrench at zero yaw, the tightest band leaves only 0.5 to 2.5 mm of fit margin beyond the checker's 10 mm allowance.",
+    "sets": "target_size_scale",
+    "levels": [
+     {
+      "label": "roomy",
+      "low": 1.15,
+      "high": 1.35
+     },
+     {
+      "label": "usual opening",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "snug",
+      "low": 0.945,
+      "high": 0.975
+     },
+     {
+      "label": "just inside the fit check",
+      "low": 0.905,
+      "high": 0.925
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "rim_height",
+    "family": "scene_unexpected",
+    "real_world_cause": "A deeper parts box has taller sidewalls despite having the same opening.",
+    "how_it_shows": "The target height number increases. A transfer that clears the usual rim can drive the held wrench into a taller wall before the hand reaches the release point.",
+    "sets": "target_height_scale",
+    "levels": [
+     {
+      "label": "usual walls",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "raised walls",
+      "low": 1.3,
+      "high": 1.6
+     },
+     {
+      "label": "deep box",
+      "low": 1.9,
+      "high": 2.35
+     },
+     {
+      "label": "high-sided bin",
+      "low": 2.7,
+      "high": 3.25
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "farther_endpoint",
+    "family": "scene_unexpected",
+    "real_world_cause": "Either the loose tool or the receiving box is near the far edge of the work area.",
+    "how_it_shows": "At least one of the two required hand poses is farther from the base. This separates difficulty reaching a pickup or release pose from difficulty merely carrying a long distance between them.",
+    "measure": "max(object_base_distance,target_base_distance)",
+    "levels": [
+     {
+      "label": "ordinary reach",
+      "low": 0.3,
+      "high": 0.64
+     },
+     {
+      "label": "extended reach",
+      "low": 0.64,
+      "high": 0.7
+     },
+     {
+      "label": "outer reach",
+      "low": 0.7,
+      "high": 0.755
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "lift_room_before_lip",
+    "family": "task_specific",
+    "real_world_cause": "The wrench lies close beside a box wall, leaving little room to lift while already moving toward the box.",
+    "how_it_shows": "The centres and sizes give a conservative horizontal start gap. When that gap is small relative to wall height, a low diagonal transfer risks catching a tool end; a lift before translation can still succeed.",
+    "measure": "start_gap / target_height",
+    "levels": [
+     {
+      "label": "at least a wall height of run-up",
+      "low": 1.0,
+      "high": 15.0
+     },
+     {
+      "label": "less than a wall height",
+      "low": 0.65,
+      "high": 0.98
+     },
+     {
+      "label": "roughly half a wall height or less",
+      "low": 0.35,
+      "high": 0.57
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "square_corner_entry",
+    "family": "task_specific",
+    "real_world_cause": "The direct route from the tool to the middle of the square box may pass over a corner rather than the middle of a wall.",
+    "how_it_shows": "From the two centre positions, the smaller absolute travel component divided by the larger gives the rim crossing's fractional distance from mid-wall to corner. Near one, a premature descent with the wrench can clip either of two adjoining walls even though the centred tool fits.",
+    "measure": "min(abs(tx-ox),abs(ty-oy)) / max(0.001,max(abs(tx-ox),abs(ty-oy)))",
+    "levels": [
+     {
+      "label": "entry over a wall face",
+      "low": 0.0,
+      "high": 0.6
+     },
+     {
+      "label": "off-centre entry",
+      "low": 0.63,
+      "high": 0.82
+     },
+     {
+      "label": "corner entry",
+      "low": 0.87,
+      "high": 1.0
+     }
+    ],
+    "default_level": 0
+   }
+  ],
+  "not_applicable": []
+ },
+ "accepted": true,
+ "errors": [],
+ "warnings": [],
+ "attempts": [
+  {
+   "seconds": 374.91,
+   "dollars": 0.57991,
+   "usage": {
+    "prompt_tokens": 6499,
+    "completion_tokens": 13198,
+    "reasoning_tokens": 8685
+   },
+   "cached": false,
+   "errors": [],
+   "warnings": [],
+   "raw": "{\n  \"factors\": [\n    {\n      \"name\": \"tracker_jitter\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Dim light or reflections off the wrench make its tracked centre wander.\",\n      \"how_it_shows\": \"The policy gets a fresh position error each frame. Even with the wrench at rest, successive reads can provoke fingertip corrections during closure.\",\n      \"sets\": \"obs_noise_m\",\n      \"levels\": [\n        {\"label\": \"clean\", \"low\": 0, \"high\": 0},\n        {\"label\": \"millimetre wander\", \"low\": 0.001, \"high\": 0.004},\n        {\"label\": \"comparable to wrench thickness\", \"low\": 0.006, \"high\": 0.012},\n        {\"label\": \"centimetre wander\", \"low\": 0.020, \"high\": 0.040}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"wrong_object_centre\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"A partly hidden or reflective tool is consistently located off-centre.\",\n      \"how_it_shows\": \"Only the reported object position has a fixed table-plane offset. Repeated reads agree, but the fingers can close beside the shaft; the reported box centre is still correct.\",\n      \"sets\": \"obs_bias_m\",\n      \"levels\": [\n        {\"label\": \"centred\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly off-centre\", \"low\": 0.003, \"high\": 0.008},\n        {\"label\": \"about half a shaft width\", \"low\": 0.013, \"high\": 0.023},\n        {\"label\": \"a shaft width or more\", \"low\": 0.035, \"high\": 0.065}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"intermittent_track\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The approaching hand obscures the tool or glare intermittently defeats detection.\",\n      \"how_it_shows\": \"A dropped reading repeats the previous position rather than signalling that the tool vanished. This can be harmless at rest but hide a bump or the beginning of a slip.\",\n      \"sets\": \"obs_dropout\",\n      \"levels\": [\n        {\"label\": \"live\", \"low\": 0, \"high\": 0},\n        {\"label\": \"occasional repeats\", \"low\": 0.10, \"high\": 0.25},\n        {\"label\": \"frequent repeats\", \"low\": 0.40, \"high\": 0.60},\n        {\"label\": \"long stale runs likely\", \"low\": 0.80, \"high\": 0.94}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"late_track\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The tracking pipeline delivers buffered object poses.\",\n      \"how_it_shows\": \"The hand pose is current but the object position is from earlier in the motion. After contact or a nudge the controller can aim for a position the tool has already left.\",\n      \"sets\": \"obs_delay_frames\",\n      \"levels\": [\n        {\"label\": \"current\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one or two frames old\", \"low\": 1, \"high\": 2},\n        {\"label\": \"about a quarter second old\", \"low\": 3, \"high\": 5},\n        {\"label\": \"over half a second old\", \"low\": 9, \"high\": 15}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"bench_drag\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A tacky work mat or an oily tabletop changes how the tool moves under first finger contact.\",\n      \"how_it_shows\": \"The starting pose gives no warning. A push by one pad may fail to slide the tool into alignment on a grabby bench, or send it skidding out of the pinch on a slick one.\",\n      \"sets\": \"friction_table_scale\",\n      \"levels\": [\n        {\"label\": \"usual bench\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"grabby mat\", \"low\": 1.5, \"high\": 2.3},\n        {\"label\": \"slick bench\", \"low\": 0.15, \"high\": 0.35},\n        {\"label\": \"very low drag\", \"low\": 0.02, \"high\": 0.07}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pad_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Dust, wear or oil takes traction away from the rubber finger pads.\",\n      \"how_it_shows\": \"The fingers can reach the correct pinch pose and receive a close command, yet the object's height fails to follow the hand on lift, or its position drifts relative to the hand during carry.\",\n      \"sets\": \"friction_finger_scale\",\n      \"levels\": [\n        {\"label\": \"clean rubber\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"reduced traction\", \"low\": 0.30, \"high\": 0.50},\n        {\"label\": \"poor traction\", \"low\": 0.08, \"high\": 0.16},\n        {\"label\": \"nearly slick pads\", \"low\": 0.02, \"high\": 0.045}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"weight_for_size\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Tools with the same outside dimensions can be hollow, solid or made of denser stock.\",\n      \"how_it_shows\": \"The size numbers stay the same and mass is not an input. A light tool is more readily knocked aside by contact; a heavy one puts more load on the same pinch during lift and acceleration.\",\n      \"sets\": \"object_mass_scale\",\n      \"levels\": [\n        {\"label\": \"expected weight\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"light for size\", \"low\": 0.35, \"high\": 0.65},\n        {\"label\": \"dense\", \"low\": 2.0, \"high\": 3.5},\n        {\"label\": \"especially heavy\", \"low\": 5.5, \"high\": 9.0}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"weak_closure\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A current limit or a derated gripper motor reduces pinch force.\",\n      \"how_it_shows\": \"The same close command now gives less holding force, not a different aim point. A centred wrench can remain on the table or fall while the measured hand pose continues upwards.\",\n      \"sets\": \"grip_force_scale\",\n      \"levels\": [\n        {\"label\": \"rated force\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"derated\", \"low\": 0.55, \"high\": 0.75},\n        {\"label\": \"weak\", \"low\": 0.20, \"high\": 0.35},\n        {\"label\": \"barely pinching\", \"low\": 0.05, \"high\": 0.10}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"fingertip_jitter\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"Unsteady servo control perturbs the commanded fingertip position.\",\n      \"how_it_shows\": \"Even a steady policy output produces a different fingertip command error each frame. The hand can tap the flat wrench at pickup or strike a wall on entry without any tracker error.\",\n      \"sets\": \"action_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady\", \"low\": 0, \"high\": 0},\n        {\"label\": \"fine jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"pickup-height jitter\", \"low\": 0.005, \"high\": 0.010},\n        {\"label\": \"centimetre excursions\", \"low\": 0.015, \"high\": 0.028}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"queued_control\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A command queue delays execution at the arm.\",\n      \"how_it_shows\": \"Unlike a late track, the policy can read the current tool position and issue the right correction immediately, but the arm continues executing older commands.\",\n      \"sets\": \"action_delay_frames\",\n      \"levels\": [\n        {\"label\": \"immediate\", \"low\": 0, \"high\": 0},\n        {\"label\": \"short queue\", \"low\": 1, \"high\": 2},\n        {\"label\": \"several commands behind\", \"low\": 3, \"high\": 6},\n        {\"label\": \"long queue\", \"low\": 8, \"high\": 14}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shifted_robot_registration\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The camera mount is bumped without updating its calibration to the robot base.\",\n      \"how_it_shows\": \"The reported wrench and box centres shift together, so their separation looks right. Neither is correctly registered to the hand, and the executed commands do not get the compensating shift.\",\n      \"sets\": \"calibration_offset_m\",\n      \"levels\": [\n        {\"label\": \"registered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small shift\", \"low\": 0.003, \"high\": 0.008},\n        {\"label\": \"pinch-scale shift\", \"low\": 0.013, \"high\": 0.025},\n        {\"label\": \"large common shift\", \"low\": 0.032, \"high\": 0.050}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"bump_before_closure\",\n      \"family\": \"changes_mid_task\",\n      \"real_world_cause\": \"A hand or another item brushes the loose wrench during the approach.\",\n      \"how_it_shows\": \"The true position changes in a random table-plane direction at a frame from 3 to 12. A fresh reading lets the policy re-aim; failure means it did not recover in time, not that the original grasp point necessarily remained its goal.\",\n      \"sets\": \"nudge_slide_m\",\n      \"levels\": [\n        {\"label\": \"undisturbed\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small brush\", \"low\": 0.006, \"high\": 0.016},\n        {\"label\": \"shaft-width slide\", \"low\": 0.028, \"high\": 0.055},\n        {\"label\": \"new pickup point\", \"low\": 0.080, \"high\": 0.140}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"toolbox_substitutes\",\n      \"family\": \"object_differs\",\n      \"real_world_cause\": \"A toolbox put-away job presents other hand tools, fittings and loose hardware instead of the usual wrench.\",\n      \"how_it_shows\": \"The policy gets a new box-shaped object's extents and pose, not its name or an image. Handle-sized tools preserve a familiar pinch; compact parts shorten the contact region, flat parts put it near the table, and tiny fasteners have little contact region in any direction.\",\n      \"sets\": \"object_variant\",\n      \"levels\": [\n        {\"label\": \"the original\", \"objects\": [\"wrench\"]},\n        {\"label\": \"similar hand-tool envelope\", \"objects\": [\"riffler\", \"bit driver\", \"try square\"]},\n        {\"label\": \"compact tools and fittings\", \"objects\": [\"key stamp\", \"staple puller\", \"sail shackle\"]},\n        {\"label\": \"thin against the bench\", \"objects\": [\"ruler\", \"key\", \"grinder blade\"]},\n        {\"label\": \"tiny loose hardware\", \"objects\": [\"driver bit\", \"security screw\", \"set screw\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shaft_turn\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The tool was set down obliquely or crosswise.\",\n      \"how_it_shows\": \"The yaw readout changes the locations of the two sides to pinch and the projection of the tool ends toward the box walls, even at identical centre positions.\",\n      \"sets\": \"object_yaw_deg\",\n      \"levels\": [\n        {\"label\": \"length along x\", \"low\": 0, \"high\": 0},\n        {\"label\": \"partly turned\", \"low\": 12, \"high\": 30, \"both_signs\": true},\n        {\"label\": \"diagonal\", \"low\": 38, \"high\": 60, \"both_signs\": true},\n        {\"label\": \"crosswise\", \"low\": 72, \"high\": 90, \"both_signs\": true}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"resting_face\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The wrench starts balanced on its end instead of lying on its broad face.\",\n      \"how_it_shows\": \"The written wrench is already flat, so there are two distinct postures here. On end, the long extent is vertical and the base is small; an approach to the usual low pinch height can tip it.\",\n      \"sets\": \"object_stance\",\n      \"levels\": [\n        {\"label\": \"usual resting face\", \"values\": [\"as_written\"]},\n        {\"label\": \"standing on end\", \"values\": [\"on_end\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"handle_length\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Wrenches come with shorter or longer handles at much the same pinch width.\",\n      \"how_it_shows\": \"For the flat wrench the ends are closer to or farther from the reported centre. A centre-position error that was tolerable with a short handle can put a long end on the lip.\",\n      \"sets\": \"object_length_scale\",\n      \"levels\": [\n        {\"label\": \"short handle\", \"low\": 0.77, \"high\": 0.88},\n        {\"label\": \"usual handle\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"extended handle\", \"low\": 1.04, \"high\": 1.08},\n        {\"label\": \"near the straight-in fit limit\", \"low\": 1.095, \"high\": 1.12}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"box_opening\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The receiving box looks suitable but its inner opening may only just accommodate the tool.\",\n      \"how_it_shows\": \"The reported inner half-width changes. For the nominal flat wrench at zero yaw, the tightest band leaves only 0.5 to 2.5 mm of fit margin beyond the checker's 10 mm allowance.\",\n      \"sets\": \"target_size_scale\",\n      \"levels\": [\n        {\"label\": \"roomy\", \"low\": 1.15, \"high\": 1.35},\n        {\"label\": \"usual opening\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"snug\", \"low\": 0.945, \"high\": 0.975},\n        {\"label\": \"just inside the fit check\", \"low\": 0.905, \"high\": 0.925}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"rim_height\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A deeper parts box has taller sidewalls despite having the same opening.\",\n      \"how_it_shows\": \"The target height number increases. A transfer that clears the usual rim can drive the held wrench into a taller wall before the hand reaches the release point.\",\n      \"sets\": \"target_height_scale\",\n      \"levels\": [\n        {\"label\": \"usual walls\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"raised walls\", \"low\": 1.30, \"high\": 1.60},\n        {\"label\": \"deep box\", \"low\": 1.90, \"high\": 2.35},\n        {\"label\": \"high-sided bin\", \"low\": 2.70, \"high\": 3.25}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"farther_endpoint\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Either the loose tool or the receiving box is near the far edge of the work area.\",\n      \"how_it_shows\": \"At least one of the two required hand poses is farther from the base. This separates difficulty reaching a pickup or release pose from difficulty merely carrying a long distance between them.\",\n      \"measure\": \"max(object_base_distance,target_base_distance)\",\n      \"levels\": [\n        {\"label\": \"ordinary reach\", \"low\": 0.30, \"high\": 0.64},\n        {\"label\": \"extended reach\", \"low\": 0.64, \"high\": 0.70},\n        {\"label\": \"outer reach\", \"low\": 0.70, \"high\": 0.755}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"lift_room_before_lip\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The wrench lies close beside a box wall, leaving little room to lift while already moving toward the box.\",\n      \"how_it_shows\": \"The centres and sizes give a conservative horizontal start gap. When that gap is small relative to wall height, a low diagonal transfer risks catching a tool end; a lift before translation can still succeed.\",\n      \"measure\": \"start_gap / target_height\",\n      \"levels\": [\n        {\"label\": \"at least a wall height of run-up\", \"low\": 1.0, \"high\": 15.0},\n        {\"label\": \"less than a wall height\", \"low\": 0.65, \"high\": 0.98},\n        {\"label\": \"roughly half a wall height or less\", \"low\": 0.35, \"high\": 0.57}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"square_corner_entry\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The direct route from the tool to the middle of the square box may pass over a corner rather than the middle of a wall.\",\n      \"how_it_shows\": \"From the two centre positions, the smaller absolute travel component divided by the larger gives the rim crossing's fractional distance from mid-wall to corner. Near one, a premature descent with the wrench can clip either of two adjoining walls even though the centred tool fits.\",\n      \"measure\": \"min(abs(tx-ox),abs(ty-oy)) / max(0.001,max(abs(tx-ox),abs(ty-oy)))\",\n      \"levels\": [\n        {\"label\": \"entry over a wall face\", \"low\": 0.0, \"high\": 0.60},\n        {\"label\": \"off-centre entry\", \"low\": 0.63, \"high\": 0.82},\n        {\"label\": \"corner entry\", \"low\": 0.87, \"high\": 1.0}\n      ],\n      \"default_level\": 0\n    }\n  ],\n  \"not_applicable\": []\n}"
+  }
+ ],
+ "prompt_chars": 19588,
+ "seconds": 374.91,
+ "dollars": 0.57991
+}

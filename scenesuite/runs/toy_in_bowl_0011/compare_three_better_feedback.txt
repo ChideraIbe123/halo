@@ -1,0 +1,20 @@
+FIRST   better_s0, better_s1
+SECOND  feedback
+
+nothing changed          100.0% against 100.0%  (ahead in 0 and 0 of 200 scenes)
+two things changed        87.5% against  88.2%  (ahead in 18 and 25 of 400 scenes)
+every scene of the suite  88.8% against  91.2%  (ahead in 117 and 227 of 3680 scenes)
+
+CELLS WHERE better_s0, better_s1 DOES BETTER
+  late_readings / 10 frames (0.67 s)                         100.0% against   0.0%  (ahead in 40 and 0 of 40 scenes)
+
+CELLS WHERE feedback DOES BETTER
+  command_delay / 5 frames (0.33 s)                            7.5% against 100.0%  (ahead in 0 and 38 of 40 scenes)
+  knock / 12 cm                                               20.0% against  87.5%  (ahead in 0 and 27 of 40 scenes)
+  knock / 6 cm                                                50.0% against 100.0%  (ahead in 0 and 20 of 40 scenes)
+  play_item_substitution / small sorting pieces               68.3% against 100.0%  (ahead in 0 and 17 of 30 scenes)
+  knock / 3 cm                                                72.5% against 100.0%  (ahead in 0 and 11 of 40 scenes)
+  play_item_substitution / thin tokens and key                80.0% against 100.0%  (ahead in 0 and 9 of 30 scenes)
+  play_item_substitution / objects the planner did not group  80.5% against  87.7%  (ahead in 3 and 29 of 300 scenes)
+
+No difference beyond chance in 69 of 77 cells.

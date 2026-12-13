@@ -1,0 +1,35 @@
+{
+ "key": "spoon_on_plate_general",
+ "plan_run": "spoon_on_plate_general",
+ "task_key": "spoon_on_plate_general",
+ "seed": 20261211,
+ "size": {
+  "default_pool": 200,
+  "per_level": 40,
+  "planner_per_level": 30,
+  "pool": 300,
+  "pairs": 400
+ },
+ "suite_sha256": "bc715af32ef99a5cae6a88ae3c92b0da32fe76fcd59df9cd266340e8b2dc550a",
+ "summary": {
+  "factors": 20,
+  "standard_factors": 12,
+  "cases": 3530,
+  "built": 3530,
+  "built_by_kind": {
+   "default": 200,
+   "sweep": 2930,
+   "pair": 400
+  },
+  "cells": 72,
+  "cells_short": [],
+  "cells_empty": [],
+  "not_built": {},
+  "random_pool": {
+   "scenes": 300,
+   "objects": 141
+  },
+  "objects_used": 150
+ },
+ "independent_check_problems": 0
+}

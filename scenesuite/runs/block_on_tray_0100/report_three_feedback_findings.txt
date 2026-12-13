@@ -1,0 +1,11 @@
+- reading_jitter (sets obs_noise_m): success drops from level "3 cm", down to 51.2% at "3 cm"; the policy succeeds when given three times the time limit.
+- reading_offset (sets obs_bias_m): success drops from level "3 cm", down to 2.5% at "4.5 cm"; a careful controller fails as well.
+- stale_readings (sets obs_dropout): success drops from level "90% of frames", down to 93.8% at "90% of frames"; the policy succeeds when given three times the time limit.
+- late_readings (sets obs_delay_frames): success drops from level "10 frames (0.67 s)", down to 0.0% at "10 frames (0.67 s)"; the policy's own weakness (a careful controller copes).
+- command_delay (sets action_delay_frames): success drops from level "8 frames (0.53 s)", down to 80.0% at "8 frames (0.53 s)"; the policy's own weakness (a careful controller copes).
+- calibration_error (sets calibration_offset_m): success drops from level "3 cm", down to 3.8% at "4.5 cm"; a careful controller fails as well.
+- other_objects (sets object_variant): success drops from level "small pinch", down to 45.0% at "long and slender or long and near jaw limit"; the policy's own weakness (a careful controller copes).
+- weak region nobody named, confirmed on fresh scenes: gripped width (cm) at or below 2.0: 67.0% against 99.9% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: object height (cm) at or below 1.2: 71.6% against 99.9% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: object length (cm) at or below 3.5: 86.5% against 98.3% elsewhere.
+- no effect over the whole range tested: table_friction, pad_friction, object_mass, grip_force, command_jitter, knock, pickup_turn, block_bulk, block_proportions, tipped_block, tray_landing_area, raised_tray_top, furthest_required_reach, transfer_relative_to_square_top, reach_in_over_tray.

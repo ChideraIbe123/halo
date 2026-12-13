@@ -1,0 +1,9 @@
+- reading_jitter (sets obs_noise_m): success drops from level "2 cm", down to 46.2% at "3 cm"; the policy's own weakness (a careful controller copes).
+- reading_offset (sets obs_bias_m): success drops from level "3 cm", down to 35.0% at "4.5 cm"; partly the policy, partly a limit a careful controller shares.
+- pad_friction (sets friction_finger_scale): success drops from level "0.1 times normal", down to 42.5% at "0.03 times normal"; the policy's own weakness (a careful controller copes).
+- command_jitter (sets action_noise_m): success drops from level "2 cm", down to 88.8% at "2 cm"; a careful controller fails as well.
+- command_delay (sets action_delay_frames): success drops from level "5 frames (0.33 s)", down to 0.0% at "8 frames (0.53 s)"; the policy succeeds when given three times the time limit.
+- calibration_error (sets calibration_offset_m): success drops from level "3 cm", down to 36.2% at "4.5 cm"; the policy's own weakness (a careful controller copes).
+- knock (sets nudge_slide_m): success drops from level "12 cm", down to 88.8% at "12 cm"; a careful controller fails as well.
+- other_table_utensils (sets object_variant): success drops from level "thin blade or narrow food pick", down to 36.7% at "thin blade or narrow food pick"; the policy's own weakness (a careful controller copes).
+- no effect over the whole range tested: stale_readings, late_readings, table_friction, object_mass, grip_force, utensil_heading, smaller_spoon, side_plate_instead_of_dinner_plate, raised_plate_surface, far_plate_release, tip_first_delivery_to_round_plate, plate_in_pickup_approach.

@@ -1,0 +1,14 @@
+- reading_jitter (sets obs_noise_m): success drops from level "3 cm", down to 53.8% at "3 cm"; the policy succeeds when given three times the time limit.
+- reading_offset (sets obs_bias_m): success drops from level "4.5 cm", down to 42.5% at "4.5 cm"; a careful controller fails as well.
+- stale_readings (sets obs_dropout): success drops from level "90% of frames", down to 92.5% at "90% of frames"; the policy succeeds when given three times the time limit.
+- late_readings (sets obs_delay_frames): success drops from level "10 frames (0.67 s)", down to 0.0% at "10 frames (0.67 s)"; the policy's own weakness (a careful controller copes).
+- command_jitter (sets action_noise_m): success drops from level "0.5 cm", down to 81.2% at "2 cm"; a careful controller fails as well.
+- command_delay (sets action_delay_frames): success drops from level "8 frames (0.53 s)", down to 1.2% at "8 frames (0.53 s)"; the policy's own weakness (a careful controller copes).
+- calibration_error (sets calibration_offset_m): success drops from level "4.5 cm", down to 47.5% at "4.5 cm"; a careful controller fails as well.
+- knock (sets nudge_slide_m): success drops from level "12 cm", down to 91.2% at "12 cm"; a careful controller fails as well.
+- substitute_bowl_contents (sets object_variant): success drops from level "tiny loose parts", down to 15.0% at "tiny loose parts"; partly the policy, partly a limit a careful controller shares.
+- compact_instrument (sets object_size_scale): success drops from level "small", down to 0.0% at "miniature"; the policy's own weakness (a careful controller copes).
+- weak region nobody named, confirmed on fresh scenes: gripped width (cm) at or below 1.4: 43.8% against 98.4% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: object height (cm) at or below 1.3: 66.7% against 99.9% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: object length (cm) at or below 6.0: 85.6% against 99.2% elsewhere.
+- no effect over the whole range tested: table_friction, pad_friction, object_mass, grip_force, pickup_yaw, standing_piece, bowl_mouth, bowl_rim_height, outer_reach, end_leading_over_rim, bowl_blocks_pickup_approach.

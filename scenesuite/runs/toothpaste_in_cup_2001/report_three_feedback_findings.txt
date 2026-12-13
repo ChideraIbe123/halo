@@ -1,0 +1,15 @@
+- reading_jitter (sets obs_noise_m): success drops from level "1 cm", down to 38.8% at "3 cm"; the policy's own weakness (a careful controller copes).
+- reading_offset (sets obs_bias_m): success drops from level "1.5 cm", down to 0.0% at "4.5 cm"; a careful controller fails as well.
+- stale_readings (sets obs_dropout): success drops from level "90% of frames", down to 81.2% at "90% of frames"; the policy's own weakness (a careful controller copes).
+- late_readings (sets obs_delay_frames): success drops from level "10 frames (0.67 s)", down to 0.0% at "10 frames (0.67 s)"; the policy's own weakness (a careful controller copes).
+- pad_friction (sets friction_finger_scale): success drops from level "0.03 times normal", down to 93.8% at "0.03 times normal"; the policy's own weakness (a careful controller copes).
+- object_mass (sets object_mass_scale): success drops from level "6 times normal", down to 73.8% at "6 times normal"; the policy's own weakness (a careful controller copes).
+- grip_force (sets grip_force_scale): success drops from level "0.075 times normal", down to 86.2% at "0.075 times normal"; the policy's own weakness (a careful controller copes).
+- command_jitter (sets action_noise_m): success drops from level "1 cm", down to 55.0% at "2 cm"; a careful controller fails as well.
+- calibration_error (sets calibration_offset_m): success drops from level "1.5 cm", down to 0.0% at "4.5 cm"; a careful controller fails as well.
+- knock (sets nudge_slide_m): success drops from level "1 cm", down to 0.0% at "1 cm"; a careful controller fails as well.
+- bathroom_cup_contents (sets object_variant): success drops from level "objects the planner did not group", down to 92.3% at "objects the planner did not group"; partly the policy, partly a limit a careful controller shares.
+- weak region nobody named, confirmed on fresh scenes: object height (cm) at or below 1.6: 75.9% against 99.9% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: gripped width (cm) at or below 1.2: 89.0% against 99.6% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: object length (cm) at or below 1.5: 85.7% against 99.4% elsewhere.
+- no effect over the whole range tested: table_friction, command_delay, oblique_grasp_faces, cup_mouth, rim_height_relative_to_tube, outer_reach_endpoint, open_jaw_space_beside_rim, cup_across_inbound_approach.

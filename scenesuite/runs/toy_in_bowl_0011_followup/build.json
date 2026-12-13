@@ -1,0 +1,35 @@
+{
+ "key": "toy_in_bowl_0011_followup",
+ "plan_run": "toy_in_bowl_0011_followup",
+ "task_key": "toy_in_bowl_0011_followup",
+ "seed": 20261211,
+ "size": {
+  "default_pool": 200,
+  "per_level": 40,
+  "planner_per_level": 30,
+  "pool": 300,
+  "pairs": 400
+ },
+ "suite_sha256": "6a4d810c8550b12d126780365e452980bcbd4e2a6b6ad0cff1e22b32f1e12efa",
+ "summary": {
+  "factors": 21,
+  "standard_factors": 0,
+  "cases": 3060,
+  "built": 3060,
+  "built_by_kind": {
+   "default": 200,
+   "sweep": 2460,
+   "pair": 400
+  },
+  "cells": 73,
+  "cells_short": [],
+  "cells_empty": [],
+  "not_built": {},
+  "random_pool": {
+   "scenes": 300,
+   "objects": 143
+  },
+  "objects_used": 161
+ },
+ "independent_check_problems": 0
+}

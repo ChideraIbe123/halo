@@ -1,0 +1,181 @@
+TASK      put the spoon on the white plate on the table   [spoon_on_plate_general]
+POLICIES  better_s0, better_s1  (runs pooled)
+
+THE SUITE
+  3530 scenes built from 3530 cases: 200 with nothing changed, 2930 with one thing changed (72 cells), 400 with two things changed.
+  20 factors: 12 standard conditions and 8 written for this task by the planner (gpt-6.2-astra): utensil_heading, smaller_spoon, side_plate_instead_of_dinner_plate, raised_plate_surface, far_plate_release, other_table_utensils, tip_first_delivery_to_round_plate, plate_in_pickup_approach.
+  150 different objects; the random pool holds 300 scenes over 141 objects.
+  Cells short of scenes: none.
+
+WITH NOTHING CHANGED
+  policies 100.0% of 400 runs (95% interval 99.0 to 100.0); scripted controller 100.0% of 200 scenes.
+
+BREAKS THE POLICY, AND A CAREFUL CONTROLLER COPES
+  reading_jitter [standard], from "2 cm":
+      2 cm                                         policies  70.0% (59.2 to 78.9), with more time 70.0%, reference 100.0%  ->  policy weakness
+      3 cm                                         policies  46.2% (35.7 to 57.1), with more time 46.2%, reference 100.0%  ->  policy weakness
+  pad_friction [standard], from "0.1 times normal":
+      0.1 times normal                             policies  57.5% (46.6 to 67.7), with more time 57.5%, reference 100.0%  ->  policy weakness
+      0.03 times normal                            policies  42.5% (32.3 to 53.4), with more time 42.5%, reference 100.0%  ->  policy weakness
+  calibration_error [standard], from "3 cm":
+      3 cm                                         policies  70.0% (59.2 to 78.9), with more time 70.0%, reference 90.0%  ->  policy weakness
+      4.5 cm                                       policies  36.2% (26.6 to 47.2), with more time 37.5%, reference 47.5%  ->  shared limit
+  other_table_utensils [planner], from "thin blade or narrow food pick":
+      thin blade or narrow food pick               policies  36.7% (25.6 to 49.3), with more time 36.7%, reference 100.0%  ->  policy weakness
+      objects the planner did not group            policies  86.0% (83.0 to 88.5), with more time 86.0%, reference 96.0%  ->  policy weakness
+
+SLOW, NOT WRONG (succeeds with three times the time limit)
+  command_delay [standard], from "5 frames (0.33 s)":
+      5 frames (0.33 s)                            policies  11.2% (6.0 to 20.0), with more time 100.0%, reference 100.0%  ->  slow, not wrong
+      8 frames (0.53 s)                            policies   0.0% (0.0 to 4.6), with more time 100.0%, reference 100.0%  ->  slow, not wrong
+
+PARTLY THE POLICY, PARTLY A LIMIT ANY CONTROLLER SHARES
+  reading_offset [standard], from "3 cm":
+      3 cm                                         policies  68.8% (57.9 to 77.8), with more time 70.0%, reference 85.0%  ->  mixed
+      4.5 cm                                       policies  35.0% (25.5 to 45.9), with more time 35.0%, reference 42.5%  ->  shared limit
+
+A LIMIT ANY CAREFUL CONTROLLER SHARES
+  command_jitter [standard], from "2 cm":
+      2 cm                                         policies  88.8% (80.0 to 94.0), with more time 90.0%, reference 80.0%  ->  shared limit
+  knock [standard], from "12 cm":
+      12 cm                                        policies  88.8% (80.0 to 94.0), with more time 88.8%, reference 89.7%  ->  shared limit
+
+NO EFFECT OVER THE WHOLE RANGE TESTED
+  stale_readings, late_readings, table_friction, object_mass, grip_force, utensil_heading, smaller_spoon, side_plate_instead_of_dinner_plate, raised_plate_surface, far_plate_release, tip_first_delivery_to_round_plate, plate_in_pickup_approach
+
+WEAK REGIONS NOBODY NAMED (found and measured on the same scenes, so the rates overstate them)
+  one quantity at a time (only splits that chance does not explain):
+      gripped width (cm)                         <=    2.5:  53.3% (n  182)   above:  99.2% (n 2054)
+      object height (cm)                         <=    1.0:  48.4% (n  124)   above:  98.2% (n 2112)
+      object length (cm)                         <=   12.0:  85.7% (n  488)   above:  98.2% (n 1748)
+      carry distance (cm)                        <=   24.2:  86.9% (n  168)   above:  96.1% (n 2068)
+  weakest regions of a small tree over all quantities:
+        7.4% of   54 runs where gripped width (cm) <= 2.4 and object height (cm) <= 1.4 and carry distance (cm) <= 42.1
+       42.3% of   26 runs where gripped width (cm) <= 2.4 and object height (cm) <= 1.4 and carry distance (cm) > 42.1
+       59.1% of   44 runs where gripped width (cm) <= 2.4 and object height (cm) > 1.4 and gripped width (cm) <= 1.6
+       82.1% of   28 runs where gripped width (cm) > 2.4 and carry distance (cm) <= 21.7
+
+EVERY CELL
+factor / level                                         n  policy  +time  script    ref  shared  verdict
+[standard] reading_jitter (obs_noise_m)
+    0.25 cm                                           40  100.0%  100.0  100.0  100.0       .  .
+    0.5 cm                                            40   98.8%   98.8   97.5  100.0       .  .
+    1 cm                                              40   98.8%   98.8  100.0  100.0       .  .
+    2 cm                                              40   70.0%   70.0  100.0  100.0      0%  policy weakness
+    3 cm                                              40   46.2%   46.2  100.0  100.0      0%  policy weakness
+[standard] reading_offset (obs_bias_m)
+    0.5 cm                                            40  100.0%  100.0  100.0  100.0       .  .
+    1 cm                                              40  100.0%  100.0  100.0  100.0       .  .
+    1.5 cm                                            40  100.0%  100.0  100.0  100.0       .  .
+    2 cm                                              40   96.2%   96.2  100.0  100.0       .  .
+    3 cm                                              40   68.8%   70.0  100.0   85.0     48%  mixed
+        error along the fingers' closing direction    18   36.1%   38.9  100.0   66.7     52%  mixed
+        error across it                               22   95.5%   95.5  100.0  100.0       .  no effect
+    4.5 cm                                            40   35.0%   35.0  100.0   42.5     88%  shared limit
+        error along the fingers' closing direction    22    0.0%    0.0  100.0    0.0    100%  shared limit
+        error across it                               18   77.8%   77.8  100.0   94.4     25%  policy weakness
+[standard] stale_readings (obs_dropout)
+    25% of frames                                     40  100.0%  100.0  100.0  100.0       .  .
+    50% of frames                                     40  100.0%  100.0  100.0  100.0       .  .
+    90% of frames                                     40   98.8%   98.8  100.0  100.0       .  .
+[standard] late_readings (obs_delay_frames)
+    2 frames (0.13 s)                                 40  100.0%  100.0  100.0  100.0       .  .
+    5 frames (0.33 s)                                 40  100.0%  100.0  100.0  100.0       .  .
+    10 frames (0.67 s)                                40  100.0%  100.0  100.0  100.0       .  .
+[standard] table_friction (friction_table_scale)
+    2 times normal                                    40  100.0%  100.0   97.5   97.5       .  .
+    0.25 times normal                                 40  100.0%  100.0   97.5   97.5       .  .
+    0.05 times normal                                 40  100.0%  100.0  100.0  100.0       .  .
+[standard] pad_friction (friction_finger_scale)
+    0.5 times normal                                  40  100.0%  100.0  100.0  100.0       .  .
+    0.2 times normal                                  40   98.8%   98.8  100.0  100.0       .  .
+    0.1 times normal                                  40   57.5%   57.5  100.0  100.0      0%  policy weakness
+    0.03 times normal                                 40   42.5%   42.5  100.0  100.0      0%  policy weakness
+[standard] object_mass (object_mass_scale)
+    0.5 times normal                                  40  100.0%  100.0  100.0  100.0       .  .
+    2.5 times normal                                  40  100.0%  100.0  100.0  100.0       .  .
+    6 times normal                                    40  100.0%  100.0  100.0  100.0       .  .
+[standard] grip_force (grip_force_scale)
+    0.6 times normal                                  40  100.0%  100.0  100.0  100.0       .  .
+    0.3 times normal                                  40  100.0%  100.0  100.0  100.0       .  .
+    0.15 times normal                                 40  100.0%  100.0  100.0  100.0       .  .
+    0.075 times normal                                40   97.5%   98.8  100.0  100.0       .  .
+[standard] command_jitter (action_noise_m)
+    0.25 cm                                           40  100.0%  100.0  100.0  100.0       .  .
+    0.5 cm                                            40  100.0%  100.0  100.0  100.0       .  .
+    1 cm                                              40  100.0%  100.0  100.0  100.0       .  .
+    2 cm                                              40   88.8%   90.0   97.5   80.0    100%  shared limit
+[standard] command_delay (action_delay_frames)
+    1 frames (0.07 s)                                 40  100.0%  100.0  100.0  100.0       .  .
+    2 frames (0.13 s)                                 40  100.0%  100.0  100.0  100.0       .  .
+    3 frames (0.20 s)                                 40  100.0%  100.0  100.0  100.0       .  .
+    5 frames (0.33 s)                                 40   11.2%  100.0  100.0  100.0      0%  slow, not wrong
+    8 frames (0.53 s)                                 40    0.0%  100.0  100.0  100.0      0%  slow, not wrong
+[standard] calibration_error (calibration_offset_m)
+    0.5 cm                                            40  100.0%  100.0  100.0  100.0       .  .
+    1 cm                                              40  100.0%  100.0  100.0  100.0       .  .
+    1.5 cm                                            40  100.0%  100.0  100.0  100.0       .  .
+    2 cm                                              40  100.0%  100.0  100.0  100.0       .  .
+    3 cm                                              40   70.0%   70.0  100.0   90.0     33%  policy weakness
+        error along the fingers' closing direction    19   36.8%   36.8  100.0   78.9     33%  mixed
+        error across it                               21  100.0%  100.0  100.0  100.0       .  no effect
+    4.5 cm                                            40   36.2%   37.5  100.0   47.5     82%  shared limit
+        error along the fingers' closing direction    21    0.0%    0.0  100.0    4.8     95%  shared limit
+        error across it                               19   76.3%   78.9  100.0   94.7     22%  policy weakness
+[standard] knock (nudge_slide_m)
+    1 cm                                              40  100.0%  100.0  100.0  100.0       .  .  fell over 0.0%, moved 1.0 cm
+    3 cm                                              40  100.0%  100.0  100.0  100.0       .  .  fell over 0.0%, moved 3.0 cm
+    6 cm                                              40   98.8%   98.8  100.0   97.5       .  .  fell over 0.0%, moved 6.0 cm
+    12 cm                                             40   88.8%   88.8  100.0   89.7     92%  shared limit  fell over 0.0%, moved 12.0 cm  (reference unknown in 1)
+[planner] utensil_heading (object_yaw_deg)
+    slightly turned                                   30  100.0%  100.0  100.0  100.0       .  .
+    diagonal                                          30  100.0%  100.0  100.0  100.0       .  .
+    nearly crosswise                                  30   98.3%   98.3  100.0  100.0       .  .
+[planner] smaller_spoon (object_size_scale)
+    slightly smaller                                  30  100.0%  100.0  100.0  100.0       .  .
+    small                                             30   98.3%   98.3  100.0  100.0       .  .
+    near the small end of the spoon range             30  100.0%  100.0  100.0  100.0       .  .
+[planner] side_plate_instead_of_dinner_plate (target_size_scale)
+    less spare radius                                 30  100.0%  100.0  100.0  100.0       .  .
+    close to the spoon corner radius                  30  100.0%  100.0  100.0  100.0       .  .
+    small side plate                                  30  100.0%  100.0  100.0  100.0       .  .
+[planner] raised_plate_surface (target_height_scale)
+    several millimetres higher                        30  100.0%  100.0  100.0  100.0       .  .
+    near the thick end of the plate range             30  100.0%  100.0  100.0  100.0       .  .
+[planner] far_plate_release
+    extended reach                                    30  100.0%  100.0  100.0  100.0       .  .
+    far reach                                         30  100.0%  100.0  100.0  100.0       .  .
+[planner] other_table_utensils (object_variant)
+    similar table cutlery                             30  100.0%  100.0  100.0  100.0       .  .
+    longer implement with a moderate grasp width      30  100.0%  100.0  100.0  100.0       .  .
+    thin blade or narrow food pick                    30   36.7%   36.7  100.0  100.0      0%  policy weakness
+    wide serving head, little jaw clearance           30   96.7%   96.7  100.0  100.0       .  .
+    objects the planner did not group                300   86.0%   86.0   96.0   96.0     29%  policy weakness
+[planner] tip_first_delivery_to_round_plate
+    oblique delivery                                  30  100.0%  100.0  100.0  100.0       .  .
+    nearly tip-first                                  30  100.0%  100.0  100.0  100.0       .  .
+[planner] plate_in_pickup_approach
+    approach passes close to rim                      30  100.0%  100.0  100.0  100.0       .  .
+    approach crosses plate footprint                  30  100.0%  100.0  100.0  100.0       .  .
+two factors at once: 400 scenes, predicted from the single cells 87.6%, measured 87.0%, reference 97.8%; 86 of the 104 failures are in scenes the reference solves
+  factors whose pairs fall furthest below the prediction: none by 8 points or more
+
+WHAT THE UNDISTURBED SCENES SPAN (lowest, 5th percentile, 95th percentile, highest)
+  object height (cm)                               0.8     1.0     4.4    18.0
+  gripped width (cm)                               1.0     2.0     6.5     7.5
+  object length (cm)                               1.2     4.0    19.5    26.0
+  object x, away from the robot (cm)              30.0    31.7    67.8    70.0
+  object y, to the robot's left (cm)             -30.0   -27.4    28.3    30.0
+  target x (cm)                                   30.0    31.5    58.8    69.4
+  target y (cm)                                  -29.9   -27.2    27.7    30.0
+  object turned from straight (deg)                0.0     0.0    44.5    89.2
+  target half-width (cm)                           7.5    10.0    12.5    12.5
+  target height (cm)                               2.0     2.0     2.3     3.0
+  carry distance (cm)                             18.2    23.7    53.3    65.3
+  object distance from the robot base (cm)        30.5    34.9    70.5    75.7
+  target distance from the robot base (cm)        30.2    34.5    61.0    73.9
+
+HOW TO READ THIS
+  - A number here describes these policy weights. Two policies trained the same way with different seeds differed by a median of 12 points in mid-range cells of 40 scenes, so a claim about a training recipe needs several seeds.
+  - A verdict compares each cell with the pool where nothing changed and with a reference controller under the same condition; a cell counts as affected only when the drop is more than 5 points and more than chance at 0.001.
+  - Simulator only. The policy reads 24 numbers, not images, so "sees badly" means errors added to those numbers. Every object is a box.

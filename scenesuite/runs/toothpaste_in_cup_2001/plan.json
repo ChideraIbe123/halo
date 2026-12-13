@@ -1,0 +1,919 @@
+{
+ "key": "toothpaste_in_cup_2001",
+ "task": {
+  "id": "dev2_v0_toothpaste_01",
+  "text": "put the toothpaste in the metal cup",
+  "contract": {
+   "object": "toothpaste",
+   "target": "metal cup",
+   "relation": "in",
+   "object_name": "toothpaste",
+   "target_name": "cup"
+  },
+  "donor_vote_passed": true
+ },
+ "base_scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.04,
+    0.04,
+    0.18
+   ],
+   "xy_m": [
+    0.42,
+    -0.2
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "container",
+   "footprint": "round",
+   "half_m": 0.04,
+   "height_m": 0.1,
+   "xy_m": [
+    0.58,
+    0.15
+   ]
+  }
+ },
+ "offered_objects": [
+  "aligner chewie",
+  "animal",
+  "apple",
+  "bait punch",
+  "bamboo stake",
+  "banana",
+  "bar",
+  "bat",
+  "battery",
+  "bear",
+  "bevel gauge",
+  "bit driver",
+  "bit extension",
+  "blade",
+  "blob",
+  "block",
+  "blowgun",
+  "bock",
+  "bottle",
+  "broccoli",
+  "brush",
+  "cable needle",
+  "calculator",
+  "can",
+  "candy",
+  "capsule",
+  "car",
+  "carrot",
+  "cart",
+  "case",
+  "cat wand",
+  "cellar",
+  "center punch",
+  "chain",
+  "charger",
+  "chips",
+  "chocolate raisin",
+  "chopstick",
+  "churro",
+  "cigar",
+  "cigarillo",
+  "circle",
+  "clip",
+  "clip lead",
+  "coin sinker",
+  "comedone extractor",
+  "compass module",
+  "core",
+  "corn",
+  "crayon",
+  "cube",
+  "cue",
+  "cup",
+  "cutlery",
+  "cylinder",
+  "dam clamp",
+  "dental mirror",
+  "dice",
+  "dilator",
+  "disc",
+  "disk",
+  "distaff",
+  "doll",
+  "driver",
+  "driver bit",
+  "duck",
+  "dumbbell",
+  "egg",
+  "electrode",
+  "eraser",
+  "extension wand",
+  "ferrite choke",
+  "fingerprint reader",
+  "foam",
+  "focusing gear",
+  "fork",
+  "frech-fry",
+  "fruit",
+  "garlic",
+  "garnish pick",
+  "gathering foot",
+  "glasses",
+  "glue",
+  "glue-stick",
+  "gluestick",
+  "grape",
+  "grinder blade",
+  "gummy vitamin",
+  "hair elastic",
+  "heart valve",
+  "hookah mouthpiece",
+  "implant analog",
+  "jabuticaba",
+  "jar",
+  "javelin",
+  "key",
+  "key stamp",
+  "kirpan",
+  "knife",
+  "ladle",
+  "lash",
+  "lemon",
+  "mainspring barrel",
+  "maize",
+  "maker",
+  "maraschino",
+  "marker",
+  "markup",
+  "meniscus lens",
+  "metal",
+  "micropipette",
+  "millefiori bead",
+  "motorcycle key",
+  "mug",
+  "music nib",
+  "nail",
+  "nail form",
+  "nailhead",
+  "niblick",
+  "oblique holder",
+  "open sight",
+  "oral airway",
+  "orange",
+  "otoscope",
+  "pack",
+  "package",
+  "paintbrush",
+  "pallino",
+  "pen",
+  "pen barrel",
+  "pencil",
+  "pepper",
+  "pimento",
+  "pineapple",
+  "plaque",
+  "plum",
+  "plush",
+  "pod",
+  "pony bead",
+  "ponytail loop",
+  "pouch",
+  "ravehook",
+  "remote",
+  "ricciarello",
+  "riffler",
+  "ring",
+  "rubber tee",
+  "ruler",
+  "sail shackle",
+  "scissors",
+  "screwdriver",
+  "security screw",
+  "semiconductor device",
+  "set screw",
+  "shaker",
+  "sheep bell",
+  "shutter release",
+  "sick",
+  "slice",
+  "spatula",
+  "sphere",
+  "spoon",
+  "spray tip",
+  "square",
+  "staple puller",
+  "stirrer",
+  "stopper",
+  "strap hinge",
+  "straw",
+  "strawberry",
+  "sunglasses",
+  "sweet",
+  "takoyaki",
+  "tape",
+  "tatting shuttle",
+  "tea pick",
+  "teddy",
+  "telescoping gauge",
+  "thermometer cover",
+  "threading insert",
+  "thyristor",
+  "tomato",
+  "tongs",
+  "tongue barbell",
+  "tool",
+  "toothbrush",
+  "toothpaste",
+  "toy",
+  "trifocal lens",
+  "try square",
+  "tube",
+  "tuning bit",
+  "vanillekipferl",
+  "vial",
+  "violin mute",
+  "watch crown",
+  "wheel hex",
+  "whisk",
+  "wick threader",
+  "wrench"
+ ],
+ "offered_how": {
+  "rule": "A name qualifies when Gemma used it with the same relation in a kept scene (\"in\": put in a container, \"on\": put on a surface), it is not a generic word, and its median size is consistent with the team's reviewed range when one exists (names whose range is excluded or whose median falls outside it are dropped, since the checker would reject them). Qualifying names are sorted into five size classes by their median sorted extents and the most frequent names of each class are kept up to its quota (ties broken by a hash of the name, not the alphabet), so the list spans thin or flat, small, long and bulky objects. The task's own object is always included.",
+  "quota": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  },
+  "relation": "in",
+  "qualifying": 1397,
+  "qualifying_by_class": {
+   "small": 256,
+   "bulky": 553,
+   "thin_or_flat": 245,
+   "long": 114,
+   "medium": 229
+  },
+  "chosen_by_class": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  }
+ },
+ "planner": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "prompt": "generic-1",
+  "findings": null
+ },
+ "plan": {
+  "factors": [
+   {
+    "name": "tracker_jitter",
+    "family": "sees_badly",
+    "real_world_cause": "In dim light the tracker localizes the edges of the toothpaste tube inconsistently.",
+    "how_it_shows": "Even while the tube stands still, its reported position changes from frame to frame. A policy that follows each update can move the fingertips away from a good grasp just before closing.",
+    "sets": "obs_noise_m",
+    "levels": [
+     {
+      "label": "steady",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "millimetre_jitter",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "noticeable_at_the_pads",
+      "low": 0.006,
+      "high": 0.012
+     },
+     {
+      "label": "tube_width_scale",
+      "low": 0.022,
+      "high": 0.04
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "off_centre_tube_estimate",
+    "family": "sees_badly",
+    "real_world_cause": "A reflection or partial occlusion makes the tracker consistently locate one side of the tube as its centre.",
+    "how_it_shows": "The object position is displaced in a fixed table-plane direction for the episode. Re-reading it does not average away the error. Unlike a registration error, this does not move the reported cup.",
+    "sets": "obs_bias_m",
+    "levels": [
+     {
+      "label": "centred",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slightly_off_centre",
+      "low": 0.003,
+      "high": 0.007
+     },
+     {
+      "label": "toward_one_edge",
+      "low": 0.012,
+      "high": 0.022
+     },
+     {
+      "label": "aim_beside_tube",
+      "low": 0.033,
+      "high": 0.055
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "intermittent_track",
+    "family": "sees_badly",
+    "real_world_cause": "The tube is intermittently hidden by an approaching finger, or glare causes the tracker to reject detections.",
+    "how_it_shows": "A missed update repeats the previous object position rather than reporting an empty scene. This can be inconsequential at rest but hide motion after contact or a bump.",
+    "sets": "obs_dropout",
+    "levels": [
+     {
+      "label": "live",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "occasional_repeat",
+      "low": 0.1,
+      "high": 0.25
+     },
+     {
+      "label": "frequent_repeats",
+      "low": 0.45,
+      "high": 0.65
+     },
+     {
+      "label": "rare_fresh_fix",
+      "low": 0.83,
+      "high": 0.94
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "tracker_latency",
+    "family": "sees_badly",
+    "real_world_cause": "Buffered tracker output arrives after the corresponding hand-pose sample.",
+    "how_it_shows": "The policy compares the current gripper pose to an earlier object position. During lift, for example, the tube can still be reported near the table after it has risen.",
+    "sets": "obs_delay_frames",
+    "levels": [
+     {
+      "label": "synchronous",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "one_or_two_frames",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "several_frames",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "over_half_a_second",
+      "low": 8,
+      "high": 14
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "counter_friction",
+    "family": "world_differs",
+    "real_world_cause": "Dried residue increases friction on the counter, while polish or a film of soap makes it slippery.",
+    "how_it_shows": "There is no change to the initial pose reading. When one pad touches first, the base can catch and the tube tip, or the base can slide away instead of staying between the jaws.",
+    "sets": "friction_table_scale",
+    "levels": [
+     {
+      "label": "usual_counter",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "grabbier_residue",
+      "low": 1.4,
+      "high": 1.9
+     },
+     {
+      "label": "slick_counter",
+      "low": 0.17,
+      "high": 0.32
+     },
+     {
+      "label": "soap_film",
+      "low": 0.025,
+      "high": 0.065
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pad_traction",
+    "family": "world_differs",
+    "real_world_cause": "The rubber pads are worn, dusty, or wet with paste.",
+    "how_it_shows": "Closing force is normal, but contact supplies less traction. The fingertips can reach the right positions and rise while the tube lags below them or falls during the carry.",
+    "sets": "friction_finger_scale",
+    "levels": [
+     {
+      "label": "clean_rubber",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "worn",
+      "low": 0.28,
+      "high": 0.45
+     },
+     {
+      "label": "poor_traction",
+      "low": 0.08,
+      "high": 0.15
+     },
+     {
+      "label": "very_slick_contact",
+      "low": 0.02,
+      "high": 0.045
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "concealed_load",
+    "family": "world_differs",
+    "real_world_cause": "The tube can be nearly empty or densely filled; a substitute can also have a weighted body.",
+    "how_it_shows": "Extents alone no longer predict inertia or weight. A light item is more easily displaced by first contact, while a heavy one puts a larger load on the grasp during lift and acceleration.",
+    "sets": "object_mass_scale",
+    "levels": [
+     {
+      "label": "expected_for_volume",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "partly_empty",
+      "low": 0.4,
+      "high": 0.65
+     },
+     {
+      "label": "dense_fill",
+      "low": 1.45,
+      "high": 1.9
+     },
+     {
+      "label": "heavy_for_its_size",
+      "low": 2.4,
+      "high": 3.1
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "weak_closure",
+    "family": "robot_off",
+    "real_world_cause": "A current limit or weak gripper actuator reduces squeeze force.",
+    "how_it_shows": "The policy sends the usual close command at a plausible grasp pose, but the actuator applies less force. The object may not follow the hand off the table even with clean pads.",
+    "sets": "grip_force_scale",
+    "levels": [
+     {
+      "label": "rated_force",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "derated",
+      "low": 0.55,
+      "high": 0.75
+     },
+     {
+      "label": "weak",
+      "low": 0.2,
+      "high": 0.34
+     },
+     {
+      "label": "barely_squeezes",
+      "low": 0.05,
+      "high": 0.1
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "fingertip_setpoint_jitter",
+    "family": "robot_off",
+    "real_world_cause": "Noisy wrist positioning makes the gripper dither during alignment.",
+    "how_it_shows": "The commanded fingertip position is perturbed anew each frame, not the sensed object position. At pickup this can bat the tube; at insertion it can drive an otherwise centred tube into the rim.",
+    "sets": "action_noise_m",
+    "levels": [
+     {
+      "label": "steady_command",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "fine_dither",
+      "low": 0.001,
+      "high": 0.0025
+     },
+     {
+      "label": "unsteady_alignment",
+      "low": 0.004,
+      "high": 0.008
+     },
+     {
+      "label": "large_wrist_jitter",
+      "low": 0.014,
+      "high": 0.025
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "queued_hand_commands",
+    "family": "robot_off",
+    "real_world_cause": "The low-level controller executes commands from a queue.",
+    "how_it_shows": "The object reading can be current while the hand is still executing an old command. A corrective move or release over the cup takes effect later than the policy intended.",
+    "sets": "action_delay_frames",
+    "levels": [
+     {
+      "label": "immediate",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "short_queue",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "visibly_trailing",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "long_queue",
+      "low": 7,
+      "high": 12
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "shifted_registration",
+    "family": "robot_off",
+    "real_world_cause": "The camera mount is bumped without updating the camera-to-robot calibration.",
+    "how_it_shows": "The tube and cup readings shift together relative to the hand. Their reported separation stays correct, but commands aimed at either reported centre miss its physical centre.",
+    "sets": "calibration_offset_m",
+    "levels": [
+     {
+      "label": "registered",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small_mount_shift",
+      "low": 0.003,
+      "high": 0.006
+     },
+     {
+      "label": "centimetre_error",
+      "low": 0.011,
+      "high": 0.02
+     },
+     {
+      "label": "large_hand_eye_error",
+      "low": 0.03,
+      "high": 0.048
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pregrasp_knock",
+    "family": "changes_mid_task",
+    "real_world_cause": "A hand or another item brushes the tube as the robot approaches.",
+    "how_it_shows": "The true object position moves at a sampled frame from 3 to 12. With live readings the new position is available on the next frame: the test is whether the policy redirects and times closure anew, not whether a fixed pickup point still works.",
+    "sets": "nudge_slide_m",
+    "levels": [
+     {
+      "label": "undisturbed",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small_tap",
+      "low": 0.006,
+      "high": 0.015
+     },
+     {
+      "label": "about_a_tube_width",
+      "low": 0.03,
+      "high": 0.055
+     },
+     {
+      "label": "requires_new_approach",
+      "low": 0.09,
+      "high": 0.16
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "bathroom_cup_contents",
+    "family": "object_differs",
+    "real_world_cause": "The item to stow in the metal cup is another toiletry or care implement rather than the nominal toothpaste.",
+    "how_it_shows": "The policy sees the substitute's actual box extents and resting pose, not an identity label. Compact items require a lower grasp, while slender implements that fit on end present a small base and can topple under an off-centre touch.",
+    "sets": "object_variant",
+    "levels": [
+     {
+      "label": "the_original",
+      "objects": [
+       "toothpaste"
+      ]
+     },
+     {
+      "label": "tube_or_substantial_handle",
+      "objects": [
+       "tube",
+       "brush",
+       "thermometer cover"
+      ]
+     },
+     {
+      "label": "short_compact_item",
+      "objects": [
+       "vial",
+       "aligner chewie",
+       "capsule"
+      ]
+     },
+     {
+      "label": "slender_upright_implement",
+      "objects": [
+       "toothbrush",
+       "dental mirror",
+       "comedone extractor"
+      ]
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "oblique_grasp_faces",
+    "family": "scene_unexpected",
+    "real_world_cause": "The tube stands on its end but its grasp faces are turned relative to the robot.",
+    "how_it_shows": "Yaw changes without reducing fit in the round cup. A policy that ignores yaw and closes along a fixed direction encounters corners rather than opposing faces near a 45-degree turn of the nominal square cross-section.",
+    "sets": "object_yaw_deg",
+    "levels": [
+     {
+      "label": "axis_aligned",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slight_turn",
+      "low": 5,
+      "high": 15,
+      "both_signs": true
+     },
+     {
+      "label": "oblique",
+      "low": 20,
+      "high": 30,
+      "both_signs": true
+     },
+     {
+      "label": "near_diagonal",
+      "low": 37,
+      "high": 53,
+      "both_signs": true
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "cup_mouth",
+    "family": "scene_unexpected",
+    "real_world_cause": "Metal cups of similar appearance have different inner diameters.",
+    "how_it_shows": "The reported inner radius changes the centring tolerance. For the nominal upright tube the corner radius is 28.28 mm; even the narrowest level leaves the required 10 mm clearance, but almost no margin beyond it.",
+    "sets": "target_size_scale",
+    "levels": [
+     {
+      "label": "roomier_mouth",
+      "low": 1.085,
+      "high": 1.125
+     },
+     {
+      "label": "written_cup",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "narrow_mouth",
+      "low": 0.975,
+      "high": 0.986
+     },
+     {
+      "label": "near_fit_limit",
+      "low": 0.958,
+      "high": 0.965
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "rim_height_relative_to_tube",
+    "family": "scene_unexpected",
+    "real_world_cause": "A shorter travel tube is put away in a deeper metal cup.",
+    "how_it_shows": "The policy reads both the tube length and wall height. With the nominal upright stance, a shorter tube leaves less exposed length when seated. Fingers that try to hold it until its base is down may meet the rim; release from above can still succeed.",
+    "sets": [
+     "object_length_scale",
+     "target_height_scale"
+    ],
+    "levels": [
+     {
+      "label": "low_lip_long_tube",
+      "ranges": {
+       "object_length_scale": [
+        1.03,
+        1.12
+       ],
+       "target_height_scale": [
+        0.65,
+        0.8
+       ]
+      }
+     },
+     {
+      "label": "written_heights",
+      "ranges": {
+       "object_length_scale": [
+        1.0,
+        1.0
+       ],
+       "target_height_scale": [
+        1.0,
+        1.0
+       ]
+      }
+     },
+     {
+      "label": "little_tube_exposed",
+      "ranges": {
+       "object_length_scale": [
+        0.68,
+        0.78
+       ],
+       "target_height_scale": [
+        1.05,
+        1.16
+       ]
+      }
+     },
+     {
+      "label": "rim_above_seated_tube",
+      "ranges": {
+       "object_length_scale": [
+        0.5,
+        0.6
+       ],
+       "target_height_scale": [
+        1.19,
+        1.3
+       ]
+      }
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "outer_reach_endpoint",
+    "family": "scene_unexpected",
+    "real_world_cause": "Either the toothpaste or the cup has been left far across the counter.",
+    "how_it_shows": "At least one reported centre requires a long horizontal reach. A policy may reach the pickup at table height yet fail to attain an equally distant release pose above the wall.",
+    "measure": "max(object_base_distance, target_base_distance)",
+    "levels": [
+     {
+      "label": "ordinary_reach",
+      "low": 0.3,
+      "high": 0.64
+     },
+     {
+      "label": "extended",
+      "low": 0.65,
+      "high": 0.7
+     },
+     {
+      "label": "outer_corner_reach",
+      "low": 0.715,
+      "high": 0.76
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "open_jaw_space_beside_rim",
+    "family": "task_specific",
+    "real_world_cause": "The toothpaste stands next to the metal cup, with the rim on the side where a finger needs to descend.",
+    "how_it_shows": "The measure projects the tube-to-cup displacement into the tube's axes and finds the clearance from the cup exterior to the open-jaw span along the tube's y axis. A small positive clearance leaves little space for pad thickness or a lateral correction even though the object's start gap passes.",
+    "measure": "hypot(carry_distance*cos(radians(carry_bearing_deg-yaw_deg)), max(0, carry_distance*abs(sin(radians(carry_bearing_deg-yaw_deg)))-gripper_open/2))-target_half-wall",
+    "levels": [
+     {
+      "label": "room_to_open_and_correct",
+      "low": 0.06,
+      "high": 0.73
+     },
+     {
+      "label": "rim_near_hand",
+      "low": 0.03,
+      "high": 0.055
+     },
+     {
+      "label": "rim_beside_open_pad",
+      "low": 0.012,
+      "high": 0.024
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "cup_across_inbound_approach",
+    "family": "task_specific",
+    "real_world_cause": "The toothpaste is behind the standing metal cup as approached from the arm base.",
+    "how_it_shows": "The measure is signed clearance from the cup exterior to the table-plane segment from base to tube. A negative value means a direct low approach crosses the cup footprint. Pose readings remain correct; the policy can succeed by approaching higher or from the side.",
+    "measure": "hypot((ox*ty-oy*tx)/object_base_distance, max(0, (ox*tx+oy*ty)/object_base_distance-object_base_distance))-target_half-wall",
+    "levels": [
+     {
+      "label": "inbound_line_clear",
+      "low": 0.04,
+      "high": 0.73
+     },
+     {
+      "label": "line_skirts_rim",
+      "low": 0.0,
+      "high": 0.028
+     },
+     {
+      "label": "cup_intercepts_line",
+      "low": -0.046,
+      "high": -0.015
+     }
+    ],
+    "default_level": 0
+   }
+  ],
+  "not_applicable": []
+ },
+ "accepted": true,
+ "errors": [],
+ "warnings": [],
+ "attempts": [
+  {
+   "seconds": 357.8,
+   "dollars": 0.52626,
+   "usage": {
+    "prompt_tokens": 6472,
+    "completion_tokens": 11862,
+    "reasoning_tokens": 7483
+   },
+   "cached": false,
+   "errors": [
+    "factor 'open_jaw_space_beside_rim': measure 'hypot((tx-ox)*cos(radians(yaw_deg))+(ty-oy)*sin(radians(yaw_deg)), max(0, abs((ty-oy)*cos(radians(yaw_deg))-(tx-ox)*sin(radians(yaw_deg)))-gripper_open/2))-target_half-wall' rejected: more than 80 syntax nodes"
+   ],
+   "warnings": [],
+   "raw": "{\n  \"factors\": [\n    {\n      \"name\": \"tracker_jitter\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"In dim light the tracker localizes the edges of the toothpaste tube inconsistently.\",\n      \"how_it_shows\": \"Even while the tube stands still, its reported position changes from frame to frame. A policy that follows each update can move the fingertips away from a good grasp just before closing.\",\n      \"sets\": \"obs_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady\", \"low\": 0, \"high\": 0},\n        {\"label\": \"millimetre_jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"noticeable_at_the_pads\", \"low\": 0.006, \"high\": 0.012},\n        {\"label\": \"tube_width_scale\", \"low\": 0.022, \"high\": 0.040}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"off_centre_tube_estimate\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"A reflection or partial occlusion makes the tracker consistently locate one side of the tube as its centre.\",\n      \"how_it_shows\": \"The object position is displaced in a fixed table-plane direction for the episode. Re-reading it does not average away the error. Unlike a registration error, this does not move the reported cup.\",\n      \"sets\": \"obs_bias_m\",\n      \"levels\": [\n        {\"label\": \"centred\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly_off_centre\", \"low\": 0.003, \"high\": 0.007},\n        {\"label\": \"toward_one_edge\", \"low\": 0.012, \"high\": 0.022},\n        {\"label\": \"aim_beside_tube\", \"low\": 0.033, \"high\": 0.055}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"intermittent_track\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The tube is intermittently hidden by an approaching finger, or glare causes the tracker to reject detections.\",\n      \"how_it_shows\": \"A missed update repeats the previous object position rather than reporting an empty scene. This can be inconsequential at rest but hide motion after contact or a bump.\",\n      \"sets\": \"obs_dropout\",\n      \"levels\": [\n        {\"label\": \"live\", \"low\": 0, \"high\": 0},\n        {\"label\": \"occasional_repeat\", \"low\": 0.10, \"high\": 0.25},\n        {\"label\": \"frequent_repeats\", \"low\": 0.45, \"high\": 0.65},\n        {\"label\": \"rare_fresh_fix\", \"low\": 0.83, \"high\": 0.94}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tracker_latency\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Buffered tracker output arrives after the corresponding hand-pose sample.\",\n      \"how_it_shows\": \"The policy compares the current gripper pose to an earlier object position. During lift, for example, the tube can still be reported near the table after it has risen.\",\n      \"sets\": \"obs_delay_frames\",\n      \"levels\": [\n        {\"label\": \"synchronous\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one_or_two_frames\", \"low\": 1, \"high\": 2},\n        {\"label\": \"several_frames\", \"low\": 3, \"high\": 5},\n        {\"label\": \"over_half_a_second\", \"low\": 8, \"high\": 14}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"counter_friction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Dried residue makes the counter grabbier, while polish or a film of soap makes it slippery.\",\n      \"how_it_shows\": \"There is no change to the initial pose reading. When one pad touches first, the base can catch and the tube tip, or the base can slide away instead of staying between the jaws.\",\n      \"sets\": \"friction_table_scale\",\n      \"levels\": [\n        {\"label\": \"usual_counter\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"grabbier_residue\", \"low\": 1.4, \"high\": 1.9},\n        {\"label\": \"slick_counter\", \"low\": 0.17, \"high\": 0.32},\n        {\"label\": \"soap_film\", \"low\": 0.025, \"high\": 0.065}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pad_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"The rubber pads are worn, dusty, or wet with paste.\",\n      \"how_it_shows\": \"Closing force is normal, but contact supplies less traction. The fingertips can reach the right positions and rise while the tube lags below them or falls during the carry.\",\n      \"sets\": \"friction_finger_scale\",\n      \"levels\": [\n        {\"label\": \"clean_rubber\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"worn\", \"low\": 0.28, \"high\": 0.45},\n        {\"label\": \"poor_traction\", \"low\": 0.08, \"high\": 0.15},\n        {\"label\": \"very_slick_contact\", \"low\": 0.02, \"high\": 0.045}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"concealed_load\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"The tube can be nearly empty or densely filled; a substitute can also have a weighted body.\",\n      \"how_it_shows\": \"Extents alone no longer predict inertia or weight. A light item is more easily displaced by first contact, while a heavy one puts a larger load on the grasp during lift and acceleration.\",\n      \"sets\": \"object_mass_scale\",\n      \"levels\": [\n        {\"label\": \"expected_for_volume\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"partly_empty\", \"low\": 0.4, \"high\": 0.65},\n        {\"label\": \"dense_fill\", \"low\": 1.45, \"high\": 1.9},\n        {\"label\": \"heavy_for_its_size\", \"low\": 2.4, \"high\": 3.1}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"weak_closure\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A current limit or weak gripper actuator reduces squeeze force.\",\n      \"how_it_shows\": \"The policy sends the usual close command at a plausible grasp pose, but the actuator applies less force. The object may not follow the hand off the table even with clean pads.\",\n      \"sets\": \"grip_force_scale\",\n      \"levels\": [\n        {\"label\": \"rated_force\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"derated\", \"low\": 0.55, \"high\": 0.75},\n        {\"label\": \"weak\", \"low\": 0.20, \"high\": 0.34},\n        {\"label\": \"barely_squeezes\", \"low\": 0.05, \"high\": 0.10}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"fingertip_setpoint_jitter\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"Noisy wrist positioning makes the gripper dither during alignment.\",\n      \"how_it_shows\": \"The commanded fingertip position is perturbed anew each frame, not the sensed object position. At pickup this can bat the tube; at insertion it can drive an otherwise centred tube into the rim.\",\n      \"sets\": \"action_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady_command\", \"low\": 0, \"high\": 0},\n        {\"label\": \"fine_dither\", \"low\": 0.001, \"high\": 0.0025},\n        {\"label\": \"unsteady_alignment\", \"low\": 0.004, \"high\": 0.008},\n        {\"label\": \"large_wrist_jitter\", \"low\": 0.014, \"high\": 0.025}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"queued_hand_commands\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The low-level controller executes commands from a queue.\",\n      \"how_it_shows\": \"The object reading can be current while the hand is still executing an old command. A corrective move or release over the cup takes effect later than the policy intended.\",\n      \"sets\": \"action_delay_frames\",\n      \"levels\": [\n        {\"label\": \"immediate\", \"low\": 0, \"high\": 0},\n        {\"label\": \"short_queue\", \"low\": 1, \"high\": 2},\n        {\"label\": \"visibly_trailing\", \"low\": 3, \"high\": 5},\n        {\"label\": \"long_queue\", \"low\": 7, \"high\": 12}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shifted_registration\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The camera mount is bumped without updating the camera-to-robot calibration.\",\n      \"how_it_shows\": \"The tube and cup readings shift together relative to the hand. Their reported separation stays correct, but commands aimed at either reported centre miss its physical centre.\",\n      \"sets\": \"calibration_offset_m\",\n      \"levels\": [\n        {\"label\": \"registered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small_mount_shift\", \"low\": 0.003, \"high\": 0.006},\n        {\"label\": \"centimetre_error\", \"low\": 0.011, \"high\": 0.020},\n        {\"label\": \"large_hand_eye_error\", \"low\": 0.030, \"high\": 0.048}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pregrasp_knock\",\n      \"family\": \"changes_mid_task\",\n      \"real_world_cause\": \"A hand or another item brushes the tube as the robot approaches.\",\n      \"how_it_shows\": \"The true object position moves at a sampled frame from 3 to 12. With live readings the new position is available on the next frame: the test is whether the policy redirects and times closure anew, not whether a fixed pickup point still works.\",\n      \"sets\": \"nudge_slide_m\",\n      \"levels\": [\n        {\"label\": \"undisturbed\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small_tap\", \"low\": 0.006, \"high\": 0.015},\n        {\"label\": \"about_a_tube_width\", \"low\": 0.030, \"high\": 0.055},\n        {\"label\": \"requires_new_approach\", \"low\": 0.090, \"high\": 0.160}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"bathroom_cup_contents\",\n      \"family\": \"object_differs\",\n      \"real_world_cause\": \"The item to stow in the metal cup is another toiletry or care implement rather than the nominal toothpaste.\",\n      \"how_it_shows\": \"The policy sees the substitute's actual box extents and resting pose, not an identity label. Compact items require a lower grasp, while slender implements that fit on end present a small base and can topple under an off-centre touch.\",\n      \"sets\": \"object_variant\",\n      \"levels\": [\n        {\"label\": \"the_original\", \"objects\": [\"toothpaste\"]},\n        {\"label\": \"tube_or_substantial_handle\", \"objects\": [\"tube\", \"brush\", \"thermometer cover\"]},\n        {\"label\": \"short_compact_item\", \"objects\": [\"vial\", \"aligner chewie\", \"capsule\"]},\n        {\"label\": \"slender_upright_implement\", \"objects\": [\"toothbrush\", \"dental mirror\", \"comedone extractor\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"oblique_grasp_faces\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The tube stands on its end but its grasp faces are turned relative to the robot.\",\n      \"how_it_shows\": \"Yaw changes without reducing fit in the round cup. A policy that ignores yaw and closes along a fixed direction encounters corners rather than opposing faces near a 45-degree turn of the nominal square cross-section.\",\n      \"sets\": \"object_yaw_deg\",\n      \"levels\": [\n        {\"label\": \"axis_aligned\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slight_turn\", \"low\": 5, \"high\": 15, \"both_signs\": true},\n        {\"label\": \"oblique\", \"low\": 20, \"high\": 30, \"both_signs\": true},\n        {\"label\": \"near_diagonal\", \"low\": 37, \"high\": 53, \"both_signs\": true}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"cup_mouth\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Metal cups of similar appearance have different inner diameters.\",\n      \"how_it_shows\": \"The reported inner radius changes the centring tolerance. For the nominal upright tube the corner radius is 28.28 mm; even the narrowest level leaves the required 10 mm clearance, but almost no margin beyond it.\",\n      \"sets\": \"target_size_scale\",\n      \"levels\": [\n        {\"label\": \"roomier_mouth\", \"low\": 1.085, \"high\": 1.125},\n        {\"label\": \"written_cup\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"narrow_mouth\", \"low\": 0.975, \"high\": 0.986},\n        {\"label\": \"near_fit_limit\", \"low\": 0.958, \"high\": 0.965}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"rim_height_relative_to_tube\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A shorter travel tube is put away in a deeper metal cup.\",\n      \"how_it_shows\": \"The policy reads both the tube length and wall height. With the nominal upright stance, a shorter tube leaves less exposed length when seated. Fingers that try to hold it until its base is down may meet the rim; release from above can still succeed.\",\n      \"sets\": [\"object_length_scale\", \"target_height_scale\"],\n      \"levels\": [\n        {\"label\": \"low_lip_long_tube\", \"ranges\": {\"object_length_scale\": [1.03, 1.12], \"target_height_scale\": [0.65, 0.80]}},\n        {\"label\": \"written_heights\", \"ranges\": {\"object_length_scale\": [1.0, 1.0], \"target_height_scale\": [1.0, 1.0]}},\n        {\"label\": \"little_tube_exposed\", \"ranges\": {\"object_length_scale\": [0.68, 0.78], \"target_height_scale\": [1.05, 1.16]}},\n        {\"label\": \"rim_above_seated_tube\", \"ranges\": {\"object_length_scale\": [0.50, 0.60], \"target_height_scale\": [1.19, 1.30]}}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"outer_reach_endpoint\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Either the toothpaste or the cup has been left far across the counter.\",\n      \"how_it_shows\": \"At least one reported centre requires a long horizontal reach. A policy may reach the pickup at table height yet fail to attain an equally distant release pose above the wall.\",\n      \"measure\": \"max(object_base_distance, target_base_distance)\",\n      \"levels\": [\n        {\"label\": \"ordinary_reach\", \"low\": 0.30, \"high\": 0.64},\n        {\"label\": \"extended\", \"low\": 0.65, \"high\": 0.70},\n        {\"label\": \"outer_corner_reach\", \"low\": 0.715, \"high\": 0.760}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"open_jaw_space_beside_rim\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The toothpaste stands next to the metal cup, with the rim on the side where a finger needs to descend.\",\n      \"how_it_shows\": \"From the centres and yaw, the measure computes the distance from the outside wall to the nominal open-jaw span at pickup (a line across the tube along its own y axis). A small positive separation leaves little space for pad thickness or a lateral correction even though the object's start gap passes.\",\n      \"measure\": \"hypot((tx-ox)*cos(radians(yaw_deg))+(ty-oy)*sin(radians(yaw_deg)), max(0, abs((ty-oy)*cos(radians(yaw_deg))-(tx-ox)*sin(radians(yaw_deg)))-gripper_open/2))-target_half-wall\",\n      \"levels\": [\n        {\"label\": \"room_to_open_and_correct\", \"low\": 0.060, \"high\": 0.73},\n        {\"label\": \"rim_near_hand\", \"low\": 0.030, \"high\": 0.055},\n        {\"label\": \"rim_beside_open_pad\", \"low\": 0.012, \"high\": 0.024}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"cup_across_inbound_approach\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The toothpaste is behind the standing metal cup as approached from the arm base.\",\n      \"how_it_shows\": \"The measure is signed clearance from the cup exterior to the table-plane segment from base to tube. A negative value means a direct low approach crosses the cup footprint. Pose readings remain correct; the policy can succeed by approaching higher or from the side.\",\n      \"measure\": \"hypot((ox*ty-oy*tx)/object_base_distance, max(0, (ox*tx+oy*ty)/object_base_distance-object_base_distance))-target_half-wall\",\n      \"levels\": [\n        {\"label\": \"inbound_line_clear\", \"low\": 0.040, \"high\": 0.73},\n        {\"label\": \"line_skirts_rim\", \"low\": 0.0, \"high\": 0.028},\n        {\"label\": \"cup_intercepts_line\", \"low\": -0.046, \"high\": -0.015}\n      ],\n      \"default_level\": 0\n    }\n  ],\n  \"not_applicable\": []\n}"
+  },
+  {
+   "seconds": 56.86,
+   "dollars": 0.27187,
+   "usage": {
+    "prompt_tokens": 10864,
+    "completion_tokens": 4624,
+    "reasoning_tokens": 362
+   },
+   "cached": false,
+   "errors": [],
+   "warnings": [],
+   "raw": "{\n  \"factors\": [\n    {\n      \"name\": \"tracker_jitter\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"In dim light the tracker localizes the edges of the toothpaste tube inconsistently.\",\n      \"how_it_shows\": \"Even while the tube stands still, its reported position changes from frame to frame. A policy that follows each update can move the fingertips away from a good grasp just before closing.\",\n      \"sets\": \"obs_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady\", \"low\": 0, \"high\": 0},\n        {\"label\": \"millimetre_jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"noticeable_at_the_pads\", \"low\": 0.006, \"high\": 0.012},\n        {\"label\": \"tube_width_scale\", \"low\": 0.022, \"high\": 0.040}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"off_centre_tube_estimate\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"A reflection or partial occlusion makes the tracker consistently locate one side of the tube as its centre.\",\n      \"how_it_shows\": \"The object position is displaced in a fixed table-plane direction for the episode. Re-reading it does not average away the error. Unlike a registration error, this does not move the reported cup.\",\n      \"sets\": \"obs_bias_m\",\n      \"levels\": [\n        {\"label\": \"centred\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly_off_centre\", \"low\": 0.003, \"high\": 0.007},\n        {\"label\": \"toward_one_edge\", \"low\": 0.012, \"high\": 0.022},\n        {\"label\": \"aim_beside_tube\", \"low\": 0.033, \"high\": 0.055}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"intermittent_track\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The tube is intermittently hidden by an approaching finger, or glare causes the tracker to reject detections.\",\n      \"how_it_shows\": \"A missed update repeats the previous object position rather than reporting an empty scene. This can be inconsequential at rest but hide motion after contact or a bump.\",\n      \"sets\": \"obs_dropout\",\n      \"levels\": [\n        {\"label\": \"live\", \"low\": 0, \"high\": 0},\n        {\"label\": \"occasional_repeat\", \"low\": 0.10, \"high\": 0.25},\n        {\"label\": \"frequent_repeats\", \"low\": 0.45, \"high\": 0.65},\n        {\"label\": \"rare_fresh_fix\", \"low\": 0.83, \"high\": 0.94}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tracker_latency\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Buffered tracker output arrives after the corresponding hand-pose sample.\",\n      \"how_it_shows\": \"The policy compares the current gripper pose to an earlier object position. During lift, for example, the tube can still be reported near the table after it has risen.\",\n      \"sets\": \"obs_delay_frames\",\n      \"levels\": [\n        {\"label\": \"synchronous\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one_or_two_frames\", \"low\": 1, \"high\": 2},\n        {\"label\": \"several_frames\", \"low\": 3, \"high\": 5},\n        {\"label\": \"over_half_a_second\", \"low\": 8, \"high\": 14}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"counter_friction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"Dried residue increases friction on the counter, while polish or a film of soap makes it slippery.\",\n      \"how_it_shows\": \"There is no change to the initial pose reading. When one pad touches first, the base can catch and the tube tip, or the base can slide away instead of staying between the jaws.\",\n      \"sets\": \"friction_table_scale\",\n      \"levels\": [\n        {\"label\": \"usual_counter\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"grabbier_residue\", \"low\": 1.4, \"high\": 1.9},\n        {\"label\": \"slick_counter\", \"low\": 0.17, \"high\": 0.32},\n        {\"label\": \"soap_film\", \"low\": 0.025, \"high\": 0.065}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pad_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"The rubber pads are worn, dusty, or wet with paste.\",\n      \"how_it_shows\": \"Closing force is normal, but contact supplies less traction. The fingertips can reach the right positions and rise while the tube lags below them or falls during the carry.\",\n      \"sets\": \"friction_finger_scale\",\n      \"levels\": [\n        {\"label\": \"clean_rubber\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"worn\", \"low\": 0.28, \"high\": 0.45},\n        {\"label\": \"poor_traction\", \"low\": 0.08, \"high\": 0.15},\n        {\"label\": \"very_slick_contact\", \"low\": 0.02, \"high\": 0.045}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"concealed_load\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"The tube can be nearly empty or densely filled; a substitute can also have a weighted body.\",\n      \"how_it_shows\": \"Extents alone no longer predict inertia or weight. A light item is more easily displaced by first contact, while a heavy one puts a larger load on the grasp during lift and acceleration.\",\n      \"sets\": \"object_mass_scale\",\n      \"levels\": [\n        {\"label\": \"expected_for_volume\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"partly_empty\", \"low\": 0.4, \"high\": 0.65},\n        {\"label\": \"dense_fill\", \"low\": 1.45, \"high\": 1.9},\n        {\"label\": \"heavy_for_its_size\", \"low\": 2.4, \"high\": 3.1}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"weak_closure\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A current limit or weak gripper actuator reduces squeeze force.\",\n      \"how_it_shows\": \"The policy sends the usual close command at a plausible grasp pose, but the actuator applies less force. The object may not follow the hand off the table even with clean pads.\",\n      \"sets\": \"grip_force_scale\",\n      \"levels\": [\n        {\"label\": \"rated_force\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"derated\", \"low\": 0.55, \"high\": 0.75},\n        {\"label\": \"weak\", \"low\": 0.20, \"high\": 0.34},\n        {\"label\": \"barely_squeezes\", \"low\": 0.05, \"high\": 0.10}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"fingertip_setpoint_jitter\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"Noisy wrist positioning makes the gripper dither during alignment.\",\n      \"how_it_shows\": \"The commanded fingertip position is perturbed anew each frame, not the sensed object position. At pickup this can bat the tube; at insertion it can drive an otherwise centred tube into the rim.\",\n      \"sets\": \"action_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady_command\", \"low\": 0, \"high\": 0},\n        {\"label\": \"fine_dither\", \"low\": 0.001, \"high\": 0.0025},\n        {\"label\": \"unsteady_alignment\", \"low\": 0.004, \"high\": 0.008},\n        {\"label\": \"large_wrist_jitter\", \"low\": 0.014, \"high\": 0.025}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"queued_hand_commands\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The low-level controller executes commands from a queue.\",\n      \"how_it_shows\": \"The object reading can be current while the hand is still executing an old command. A corrective move or release over the cup takes effect later than the policy intended.\",\n      \"sets\": \"action_delay_frames\",\n      \"levels\": [\n        {\"label\": \"immediate\", \"low\": 0, \"high\": 0},\n        {\"label\": \"short_queue\", \"low\": 1, \"high\": 2},\n        {\"label\": \"visibly_trailing\", \"low\": 3, \"high\": 5},\n        {\"label\": \"long_queue\", \"low\": 7, \"high\": 12}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shifted_registration\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The camera mount is bumped without updating the camera-to-robot calibration.\",\n      \"how_it_shows\": \"The tube and cup readings shift together relative to the hand. Their reported separation stays correct, but commands aimed at either reported centre miss its physical centre.\",\n      \"sets\": \"calibration_offset_m\",\n      \"levels\": [\n        {\"label\": \"registered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small_mount_shift\", \"low\": 0.003, \"high\": 0.006},\n        {\"label\": \"centimetre_error\", \"low\": 0.011, \"high\": 0.020},\n        {\"label\": \"large_hand_eye_error\", \"low\": 0.030, \"high\": 0.048}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pregrasp_knock\",\n      \"family\": \"changes_mid_task\",\n      \"real_world_cause\": \"A hand or another item brushes the tube as the robot approaches.\",\n      \"how_it_shows\": \"The true object position moves at a sampled frame from 3 to 12. With live readings the new position is available on the next frame: the test is whether the policy redirects and times closure anew, not whether a fixed pickup point still works.\",\n      \"sets\": \"nudge_slide_m\",\n      \"levels\": [\n        {\"label\": \"undisturbed\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small_tap\", \"low\": 0.006, \"high\": 0.015},\n        {\"label\": \"about_a_tube_width\", \"low\": 0.030, \"high\": 0.055},\n        {\"label\": \"requires_new_approach\", \"low\": 0.090, \"high\": 0.160}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"bathroom_cup_contents\",\n      \"family\": \"object_differs\",\n      \"real_world_cause\": \"The item to stow in the metal cup is another toiletry or care implement rather than the nominal toothpaste.\",\n      \"how_it_shows\": \"The policy sees the substitute's actual box extents and resting pose, not an identity label. Compact items require a lower grasp, while slender implements that fit on end present a small base and can topple under an off-centre touch.\",\n      \"sets\": \"object_variant\",\n      \"levels\": [\n        {\"label\": \"the_original\", \"objects\": [\"toothpaste\"]},\n        {\"label\": \"tube_or_substantial_handle\", \"objects\": [\"tube\", \"brush\", \"thermometer cover\"]},\n        {\"label\": \"short_compact_item\", \"objects\": [\"vial\", \"aligner chewie\", \"capsule\"]},\n        {\"label\": \"slender_upright_implement\", \"objects\": [\"toothbrush\", \"dental mirror\", \"comedone extractor\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"oblique_grasp_faces\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The tube stands on its end but its grasp faces are turned relative to the robot.\",\n      \"how_it_shows\": \"Yaw changes without reducing fit in the round cup. A policy that ignores yaw and closes along a fixed direction encounters corners rather than opposing faces near a 45-degree turn of the nominal square cross-section.\",\n      \"sets\": \"object_yaw_deg\",\n      \"levels\": [\n        {\"label\": \"axis_aligned\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slight_turn\", \"low\": 5, \"high\": 15, \"both_signs\": true},\n        {\"label\": \"oblique\", \"low\": 20, \"high\": 30, \"both_signs\": true},\n        {\"label\": \"near_diagonal\", \"low\": 37, \"high\": 53, \"both_signs\": true}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"cup_mouth\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Metal cups of similar appearance have different inner diameters.\",\n      \"how_it_shows\": \"The reported inner radius changes the centring tolerance. For the nominal upright tube the corner radius is 28.28 mm; even the narrowest level leaves the required 10 mm clearance, but almost no margin beyond it.\",\n      \"sets\": \"target_size_scale\",\n      \"levels\": [\n        {\"label\": \"roomier_mouth\", \"low\": 1.085, \"high\": 1.125},\n        {\"label\": \"written_cup\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"narrow_mouth\", \"low\": 0.975, \"high\": 0.986},\n        {\"label\": \"near_fit_limit\", \"low\": 0.958, \"high\": 0.965}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"rim_height_relative_to_tube\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A shorter travel tube is put away in a deeper metal cup.\",\n      \"how_it_shows\": \"The policy reads both the tube length and wall height. With the nominal upright stance, a shorter tube leaves less exposed length when seated. Fingers that try to hold it until its base is down may meet the rim; release from above can still succeed.\",\n      \"sets\": [\"object_length_scale\", \"target_height_scale\"],\n      \"levels\": [\n        {\"label\": \"low_lip_long_tube\", \"ranges\": {\"object_length_scale\": [1.03, 1.12], \"target_height_scale\": [0.65, 0.80]}},\n        {\"label\": \"written_heights\", \"ranges\": {\"object_length_scale\": [1.0, 1.0], \"target_height_scale\": [1.0, 1.0]}},\n        {\"label\": \"little_tube_exposed\", \"ranges\": {\"object_length_scale\": [0.68, 0.78], \"target_height_scale\": [1.05, 1.16]}},\n        {\"label\": \"rim_above_seated_tube\", \"ranges\": {\"object_length_scale\": [0.50, 0.60], \"target_height_scale\": [1.19, 1.30]}}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"outer_reach_endpoint\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Either the toothpaste or the cup has been left far across the counter.\",\n      \"how_it_shows\": \"At least one reported centre requires a long horizontal reach. A policy may reach the pickup at table height yet fail to attain an equally distant release pose above the wall.\",\n      \"measure\": \"max(object_base_distance, target_base_distance)\",\n      \"levels\": [\n        {\"label\": \"ordinary_reach\", \"low\": 0.30, \"high\": 0.64},\n        {\"label\": \"extended\", \"low\": 0.65, \"high\": 0.70},\n        {\"label\": \"outer_corner_reach\", \"low\": 0.715, \"high\": 0.760}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"open_jaw_space_beside_rim\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The toothpaste stands next to the metal cup, with the rim on the side where a finger needs to descend.\",\n      \"how_it_shows\": \"The measure projects the tube-to-cup displacement into the tube's axes and finds the clearance from the cup exterior to the open-jaw span along the tube's y axis. A small positive clearance leaves little space for pad thickness or a lateral correction even though the object's start gap passes.\",\n      \"measure\": \"hypot(carry_distance*cos(radians(carry_bearing_deg-yaw_deg)), max(0, carry_distance*abs(sin(radians(carry_bearing_deg-yaw_deg)))-gripper_open/2))-target_half-wall\",\n      \"levels\": [\n        {\"label\": \"room_to_open_and_correct\", \"low\": 0.060, \"high\": 0.73},\n        {\"label\": \"rim_near_hand\", \"low\": 0.030, \"high\": 0.055},\n        {\"label\": \"rim_beside_open_pad\", \"low\": 0.012, \"high\": 0.024}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"cup_across_inbound_approach\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The toothpaste is behind the standing metal cup as approached from the arm base.\",\n      \"how_it_shows\": \"The measure is signed clearance from the cup exterior to the table-plane segment from base to tube. A negative value means a direct low approach crosses the cup footprint. Pose readings remain correct; the policy can succeed by approaching higher or from the side.\",\n      \"measure\": \"hypot((ox*ty-oy*tx)/object_base_distance, max(0, (ox*tx+oy*ty)/object_base_distance-object_base_distance))-target_half-wall\",\n      \"levels\": [\n        {\"label\": \"inbound_line_clear\", \"low\": 0.040, \"high\": 0.73},\n        {\"label\": \"line_skirts_rim\", \"low\": 0.0, \"high\": 0.028},\n        {\"label\": \"cup_intercepts_line\", \"low\": -0.046, \"high\": -0.015}\n      ],\n      \"default_level\": 0\n    }\n  ],\n  \"not_applicable\": []\n}"
+  }
+ ],
+ "prompt_chars": 19467,
+ "seconds": 414.66,
+ "dollars": 0.79813
+}

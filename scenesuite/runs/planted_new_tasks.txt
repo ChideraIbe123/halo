@@ -1,0 +1,46 @@
+=== toy_in_bowl_0011
+1270 undisturbed scenes the scripted controller solves; normal seeds solve 73.4% to 91.9%; noise floor 13.37.
+Named 2 of 11 recipes, flagged without naming 0; 0 of 45 pairs of normal seeds get a finding.
+
+left out of training                           scenes inside  planted  normal   cost       z  result
+object height (cm) >= 7                                  119    32.4%   89.7%   57.3   26.09  found and named: object height (cm) > 8.5
+object turned from straight (deg) >= 36.497               56    57.1%   79.3%   22.2   11.12  missed
+object x, away from the robot (cm) >= 59                  96    82.8%   97.2%   14.4    9.41  missed
+carry distance (cm) <= 26.827                            435    77.6%   88.4%   10.8   24.72  found and named: carry distance (cm) <= 18.6
+object y, to the robot's left (cm) >= 14                 352    77.3%   87.6%   10.3    8.01  missed
+object length (cm) >= 12                                  77    79.9%   86.4%    6.5    4.64  missed
+target height (cm) <= 5.5                                 30    90.0%   94.3%    4.3    5.31  missed
+target x (cm) >= 58.9                                    128    87.1%   89.7%    2.6    5.20  missed
+gripped width (cm) <= 3                                  197    66.2%   65.0%   -1.2    7.16  missed
+target y (cm) >= 13.28                                   374    88.4%   85.4%   -3.0   11.41  missed
+target half-width (cm) >= 12                              20    97.5%   87.0%  -10.5    6.99  missed
+
+=== cube_on_block_0115
+889 undisturbed scenes the scripted controller solves; normal seeds solve 63.2% to 85.5%; noise floor 9.73.
+Named 1 of 11 recipes, flagged without naming 1; 0 of 45 pairs of normal seeds get a finding.
+
+left out of training                           scenes inside  planted  normal   cost       z  result
+target x (cm) >= 58.9                                    107    48.6%   77.2%   28.6    9.09  missed
+carry distance (cm) <= 26.827                            757    49.0%   76.2%   27.2   22.06  found and named: carry distance (cm) <= 16.9
+object height (cm) >= 7                                    7    78.6%  100.0%   21.4    4.98  missed
+gripped width (cm) <= 3                                  275    31.8%   51.6%   19.8    9.02  missed
+object turned from straight (deg) >= 36.497               19    71.1%   88.4%   17.3    7.55  missed
+object length (cm) >= 12                                 135    49.3%   64.3%   15.0    8.56  missed
+target height (cm) <= 5.5                                889    66.1%   77.6%   11.5   14.34  flagged, not named: object height (cm) > 3.5
+target y (cm) >= 13.28                                   226    80.1%   79.6%   -0.5    4.81  missed
+target half-width (cm) >= 12                               0                            4.40  missed (no scene of this pool lies in the region)
+object x, away from the robot (cm) >= 59                 211    85.1%   83.1%   -2.0    4.14  missed
+object y, to the robot's left (cm) >= 14                 197    82.0%   77.4%   -4.6    4.93  missed
+
+IN AT LEAST ONE OF THE 2 POOLS: {'found and named': 2, 'flagged, not named': 1, 'missed': 8}
+  blind_hole1    missed
+  blind_hole2    found and named
+  blind_hole3    flagged, not named
+  blind_hole4    missed
+  blind_hole5    missed
+  blind_hole6    missed
+  blind_hole7    found and named
+  blind_hole8    missed
+  blind_hole9    missed
+  blind_hole10   missed
+  blind_hole11   missed

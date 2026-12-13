@@ -1,0 +1,12 @@
+- reading_jitter (sets obs_noise_m): success drops from level "3 cm", down to 65.6% at "3 cm"; the policy's own weakness (a careful controller copes).
+- reading_offset (sets obs_bias_m): success drops from level "1.5 cm", down to 8.8% at "4.5 cm"; partly the policy, partly a limit a careful controller shares.
+- command_jitter (sets action_noise_m): success drops from level "2 cm", down to 91.9% at "2 cm"; a careful controller fails as well.
+- command_delay (sets action_delay_frames): success drops from level "5 frames (0.33 s)", down to 0.0% at "8 frames (0.53 s)"; the policy succeeds when given three times the time limit.
+- calibration_error (sets calibration_offset_m): success drops from level "2 cm", down to 4.4% at "4.5 cm"; a careful controller fails as well.
+- knock (sets nudge_slide_m): success drops from level "3 cm", down to 16.9% at "12 cm"; the policy's own weakness (a careful controller copes).
+- play_item_substitution (sets object_variant): success drops from level "small sorting pieces", down to 68.3% at "small sorting pieces"; the policy's own weakness (a careful controller copes).
+- lift_before_transfer: success drops from level "lift first", down to 91.7% at "lift first"; the policy's own weakness (a careful controller copes).
+- weak region nobody named, confirmed on fresh scenes: object height (cm) at or below 1.5: 54.5% against 98.8% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: gripped width (cm) at or below 1.5: 48.0% against 96.9% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: object length (cm) at or below 2.4: 72.1% against 95.9% elsewhere.
+- no effect over the whole range tested: stale_readings, late_readings, table_friction, pad_friction, object_mass, grip_force, toy_heading, resting_face, toy_scale, bowl_opening, bowl_rim_height, most_extended_reach, reaching_across_the_bowl.

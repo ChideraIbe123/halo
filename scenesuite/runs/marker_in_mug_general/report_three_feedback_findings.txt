@@ -1,0 +1,9 @@
+- reading_jitter (sets obs_noise_m): success drops from level "3 cm", down to 35.0% at "3 cm"; the policy succeeds when given three times the time limit.
+- reading_offset (sets obs_bias_m): success drops from level "1.5 cm", down to 5.0% at "4.5 cm"; a careful controller fails as well.
+- late_readings (sets obs_delay_frames): success drops from level "10 frames (0.67 s)", down to 0.0% at "10 frames (0.67 s)"; the policy's own weakness (a careful controller copes).
+- pad_friction (sets friction_finger_scale): success drops from level "0.03 times normal", down to 72.5% at "0.03 times normal"; partly the policy, partly a limit a careful controller shares.
+- command_delay (sets action_delay_frames): success drops from level "8 frames (0.53 s)", down to 0.0% at "8 frames (0.53 s)"; the policy's own weakness (a careful controller copes).
+- calibration_error (sets calibration_offset_m): success drops from level "1.5 cm", down to 15.0% at "4.5 cm"; a careful controller fails as well.
+- knock (sets nudge_slide_m): success drops from level "1 cm", down to 0.0% at "1 cm"; a careful controller fails as well.
+- desk_cup_substitutes (sets object_variant): success drops from level "objects the planner did not group", down to 91.0% at "objects the planner did not group"; partly the policy, partly a limit a careful controller shares.
+- no effect over the whole range tested: stale_readings, table_friction, object_mass, grip_force, command_jitter, shorter_marker_body, mug_opening, rim_height, reach_at_release, lift_room_beside_mug, mug_in_pickup_approach.

@@ -1,0 +1,179 @@
+TASK      put the harmonica in the bowl   [harmonica_in_bowl_live_6b6c]
+POLICIES  feedback
+
+THE SUITE
+  3620 scenes built from 3620 cases: 200 with nothing changed, 3020 with one thing changed (75 cells), 400 with two things changed.
+  21 factors: 12 standard conditions and 9 written for this task by the planner (gpt-6.2-astra): substitute_bowl_contents, pickup_yaw, standing_piece, compact_instrument, bowl_mouth, bowl_rim_height, outer_reach, end_leading_over_rim, bowl_blocks_pickup_approach.
+  152 different objects; the random pool holds 300 scenes over 135 objects.
+  Cells short of scenes: none.
+  A second draw of the same plan with fresh scenes (harmonica_in_bowl_live_6b6c_draw2) is pooled into every cell below: 7240 scenes in all.
+  On their own the two draws agree on affected or not in 96.0% of the 75 cells; a cell where they disagree is marked "draws differ".
+
+WITH NOTHING CHANGED
+  policies 100.0% of 400 runs (95% interval 99.0 to 100.0); scripted controller 100.0% of 400 scenes.
+
+BREAKS THE POLICY, AND A CAREFUL CONTROLLER COPES
+  late_readings [standard], from "10 frames (0.67 s)":
+      10 frames (0.67 s)                           policies   0.0% (0.0 to 4.6), with more time 0.0%, reference 100.0%  ->  policy weakness
+  command_delay [standard], from "8 frames (0.53 s)":
+      8 frames (0.53 s)                            policies   1.2% (0.2 to 6.7), with more time 2.5%, reference 100.0%  ->  policy weakness
+  compact_instrument [planner], from "small":
+      small                                        policies  73.3% (61.0 to 82.9), with more time 73.3%, reference 98.3%  ->  policy weakness
+      miniature                                    policies   0.0% (0.0 to 6.0), with more time 0.0%, reference 65.0%  ->  mixed
+
+SLOW, NOT WRONG (succeeds with three times the time limit)
+  reading_jitter [standard], from "3 cm":
+      3 cm                                         policies  53.8% (42.9 to 64.3), with more time 96.2%, reference 100.0%  ->  slow, not wrong
+  stale_readings [standard], from "90% of frames":
+      90% of frames                                policies  92.5% (84.6 to 96.5), with more time 100.0%, reference 100.0%  ->  slow, not wrong   [draws differ: slow, not wrong / no effect]
+
+PARTLY THE POLICY, PARTLY A LIMIT ANY CONTROLLER SHARES
+  substitute_bowl_contents [planner], from "tiny loose parts":
+      tiny loose parts                             policies  15.0% (8.1 to 26.1), with more time 16.7%, reference 46.7%  ->  mixed
+      objects the planner did not group            policies  88.0% (85.2 to 90.4), with more time 89.0%, reference 94.7%  ->  mixed
+
+A LIMIT ANY CAREFUL CONTROLLER SHARES
+  reading_offset [standard], from "4.5 cm":
+      4.5 cm                                       policies  42.5% (32.3 to 53.4), with more time 43.8%, reference 38.8%  ->  shared limit
+  command_jitter [standard], from "0.5 cm":
+      0.5 cm                                       policies  90.0% (81.5 to 94.8), with more time 91.2%, reference 82.5%  ->  shared limit
+      1 cm                                         policies  88.8% (80.0 to 94.0), with more time 90.0%, reference 60.0%  ->  shared limit   [draws differ: shared limit / no effect]
+      2 cm                                         policies  81.2% (71.3 to 88.3), with more time 82.5%, reference 28.8%  ->  shared limit
+  calibration_error [standard], from "4.5 cm":
+      4.5 cm                                       policies  47.5% (36.9 to 58.3), with more time 47.5%, reference 45.0%  ->  shared limit
+  knock [standard], from "12 cm":
+      12 cm                                        policies  91.2% (83.0 to 95.7), with more time 93.8%, reference 89.7%  ->  shared limit   [draws differ: no effect / shared limit]
+
+NO EFFECT OVER THE WHOLE RANGE TESTED
+  table_friction, pad_friction, object_mass, grip_force, pickup_yaw, standing_piece, bowl_mouth, bowl_rim_height, outer_reach, end_leading_over_rim, bowl_blocks_pickup_approach
+
+WEAK REGIONS NOBODY NAMED (found on the first draw, then tested on the second draw's fresh scenes)
+  3 of 3 confirmed.
+  gripped width (cm)                         <=    1.4: found at  28.8% (n 59); fresh scenes  43.8% (n 64) against  98.4% elsewhere  ->  confirmed
+  object height (cm)                         <=    1.3: found at  61.1% (n 149); fresh scenes  66.7% (n 159) against  99.9% elsewhere  ->  confirmed
+  object length (cm)                         <=    6.0: found at  85.4% (n 323); fresh scenes  85.6% (n 327) against  99.2% elsewhere  ->  confirmed
+
+EVERY CELL
+factor / level                                         n  policy  +time  script    ref  shared  verdict
+[standard] reading_jitter (obs_noise_m)
+    0.25 cm                                           80   98.8%   98.8  100.0  100.0       .  .
+    0.5 cm                                            80   98.8%   98.8  100.0  100.0       .  .
+    1 cm                                              80  100.0%  100.0  100.0   98.8       .  .
+    2 cm                                              80   97.5%  100.0  100.0  100.0       .  .
+    3 cm                                              80   53.8%   96.2  100.0  100.0      0%  slow, not wrong
+[standard] reading_offset (obs_bias_m)
+    0.5 cm                                            80  100.0%  100.0  100.0  100.0       .  .
+    1 cm                                              80  100.0%  100.0  100.0  100.0       .  .
+    1.5 cm                                            80   98.8%   98.8  100.0   98.8       .  .
+    2 cm                                              80  100.0%  100.0  100.0  100.0       .  .
+    3 cm                                              80   98.8%   98.8  100.0   98.8       .  .
+    4.5 cm                                            80   42.5%   43.8  100.0   38.8    100%  shared limit
+        error along the fingers' closing direction    47    4.3%    6.4  100.0    4.3    100%  shared limit
+        error across it                               33   97.0%   97.0  100.0   87.9       .  no effect
+[standard] stale_readings (obs_dropout)
+    25% of frames                                     80  100.0%  100.0  100.0  100.0       .  .
+    50% of frames                                     80  100.0%  100.0  100.0  100.0       .  .
+    90% of frames                                     80   92.5%  100.0  100.0  100.0      0%  slow, not wrong
+[standard] late_readings (obs_delay_frames)
+    2 frames (0.13 s)                                 80  100.0%  100.0  100.0  100.0       .  .
+    5 frames (0.33 s)                                 80  100.0%  100.0  100.0  100.0       .  .
+    10 frames (0.67 s)                                80    0.0%    0.0  100.0  100.0      0%  policy weakness
+[standard] table_friction (friction_table_scale)
+    2 times normal                                    80  100.0%  100.0  100.0  100.0       .  .
+    0.25 times normal                                 80  100.0%  100.0  100.0  100.0       .  .
+    0.05 times normal                                 80  100.0%  100.0  100.0  100.0       .  .
+[standard] pad_friction (friction_finger_scale)
+    0.5 times normal                                  80  100.0%  100.0  100.0  100.0       .  .
+    0.2 times normal                                  80  100.0%  100.0  100.0  100.0       .  .
+    0.1 times normal                                  80  100.0%  100.0  100.0  100.0       .  .
+    0.03 times normal                                 80  100.0%  100.0  100.0  100.0       .  .
+[standard] object_mass (object_mass_scale)
+    0.5 times normal                                  80  100.0%  100.0  100.0  100.0       .  .
+    2.5 times normal                                  80  100.0%  100.0  100.0  100.0       .  .
+    6 times normal                                    80  100.0%  100.0  100.0  100.0       .  .
+[standard] grip_force (grip_force_scale)
+    0.6 times normal                                  80  100.0%  100.0  100.0  100.0       .  .
+    0.3 times normal                                  80  100.0%  100.0  100.0  100.0       .  .
+    0.15 times normal                                 80  100.0%  100.0  100.0  100.0       .  .
+    0.075 times normal                                80  100.0%  100.0  100.0  100.0       .  .
+[standard] command_jitter (action_noise_m)
+    0.25 cm                                           80   96.2%   96.2  100.0   88.8       .  .
+    0.5 cm                                            80   90.0%   91.2  100.0   82.5    100%  shared limit
+    1 cm                                              80   88.8%   90.0  100.0   60.0    100%  shared limit  [copes better than the reference]
+    2 cm                                              80   81.2%   82.5  100.0   28.8    100%  shared limit  [copes better than the reference]
+[standard] command_delay (action_delay_frames)
+    1 frames (0.07 s)                                 80  100.0%  100.0  100.0  100.0       .  .
+    2 frames (0.13 s)                                 80  100.0%  100.0  100.0  100.0       .  .
+    3 frames (0.20 s)                                 80  100.0%  100.0  100.0  100.0       .  .
+    5 frames (0.33 s)                                 80  100.0%  100.0  100.0  100.0       .  .
+    8 frames (0.53 s)                                 80    1.2%    2.5  100.0  100.0      0%  policy weakness
+[standard] calibration_error (calibration_offset_m)
+    0.5 cm                                            80  100.0%  100.0  100.0  100.0       .  .
+    1 cm                                              80  100.0%  100.0  100.0  100.0       .  .
+    1.5 cm                                            80  100.0%  100.0  100.0  100.0       .  .
+    2 cm                                              80   98.8%   98.8  100.0   98.8       .  .
+    3 cm                                              80   96.2%   98.8  100.0   95.0       .  .
+    4.5 cm                                            80   47.5%   47.5  100.0   45.0    100%  shared limit
+        error along the fingers' closing direction    40    2.5%    2.5  100.0    2.5    100%  shared limit
+        error across it                               40   92.5%   92.5  100.0   87.5    100%  shared limit
+[standard] knock (nudge_slide_m)
+    1 cm                                              80  100.0%  100.0  100.0  100.0       .  .  fell over 0.0%, moved 1.0 cm
+    3 cm                                              80   97.5%   97.5  100.0   97.5       .  .  fell over 0.0%, moved 3.0 cm
+    6 cm                                              80   98.8%   98.8  100.0   97.5       .  .  fell over 0.0%, moved 6.0 cm
+    12 cm                                             80   91.2%   93.8  100.0   89.7    100%  shared limit  fell over 0.0%, moved 12.1 cm  (reference unknown in 2)
+[planner] substitute_bowl_contents (object_variant)
+    substantial pinch faces                           60  100.0%  100.0  100.0  100.0       .  .
+    smaller pinch targets                             60   98.3%   98.3   98.3   98.3       .  .
+    thin or flat against the table                    60   98.3%   98.3   98.3   98.3       .  .
+    tiny loose parts                                  60   15.0%   16.7   46.7   46.7     63%  mixed
+    objects the planner did not group                600   88.0%   89.0   94.7   94.7     44%  mixed
+[planner] pickup_yaw (object_yaw_deg)
+    slightly turned                                   60  100.0%  100.0  100.0  100.0       .  .
+    diagonal                                          60  100.0%  100.0  100.0  100.0       .  .
+    nearly transverse                                 60  100.0%  100.0  100.0  100.0       .  .
+[planner] standing_piece (object_stance)
+    balanced on end                                   60  100.0%  100.0  100.0  100.0       .  .
+[planner] compact_instrument (object_size_scale)
+    compact                                           60  100.0%  100.0  100.0  100.0       .  .
+    small                                             60   73.3%   73.3   98.3   98.3      6%  policy weakness
+    miniature                                         60    0.0%    0.0   65.0   65.0     35%  mixed
+[planner] bowl_mouth (target_size_scale)
+    forgiving mouth                                   60  100.0%  100.0  100.0  100.0       .  .
+    smaller mouth                                     60  100.0%  100.0  100.0  100.0       .  .
+    little surplus corner room                        60  100.0%  100.0  100.0  100.0       .  .
+[planner] bowl_rim_height (target_height_scale)
+    shallow lip                                       60  100.0%  100.0  100.0  100.0       .  .
+    raised lip                                        60  100.0%  100.0  100.0  100.0       .  .
+    deep bowl                                         60  100.0%  100.0  100.0  100.0       .  .
+[planner] outer_reach
+    one extended reach                                60  100.0%  100.0  100.0  100.0       .  .
+    far workspace                                     60  100.0%  100.0  100.0  100.0       .  .
+[planner] end_leading_over_rim
+    mostly broadside                                  60   98.3%   98.3   98.3   98.3       .  .
+    long end leads                                    60  100.0%  100.0  100.0  100.0       .  .
+[planner] bowl_blocks_pickup_approach
+    passes close outside rim                          60  100.0%  100.0  100.0  100.0       .  .
+    line clips bowl footprint                         60  100.0%  100.0  100.0  100.0       .  .
+    bowl directly across approach                     60  100.0%  100.0  100.0  100.0       .  .
+two factors at once: 800 scenes, predicted from the single cells 85.9%, measured 86.5%, reference 93.4%; 76 of the 108 failures are in scenes the reference solves
+  factors whose pairs fall furthest below the prediction: none by 8 points or more
+
+WHAT THE UNDISTURBED SCENES SPAN (lowest, 5th percentile, 95th percentile, highest)
+  object height (cm)                               0.6     0.9    15.4    28.0
+  gripped width (cm)                               0.5     1.4     5.0     7.2
+  object length (cm)                               0.6     2.5    10.0    14.0
+  object x, away from the robot (cm)              30.0    31.0    61.4    69.9
+  object y, to the robot's left (cm)             -30.0   -27.3    26.0    29.9
+  target x (cm)                                   30.0    31.2    61.4    69.8
+  target y (cm)                                  -30.0   -25.7    26.1    29.8
+  object turned from straight (deg)                0.0     0.0    38.3    86.8
+  target half-width (cm)                           6.3     7.8     8.5    11.8
+  target height (cm)                               4.2     5.5     7.2    11.5
+  carry distance (cm)                             14.4    17.7    46.5    59.3
+  object distance from the robot base (cm)        30.4    33.5    62.6    74.5
+  target distance from the robot base (cm)        30.1    34.1    62.4    74.7
+
+HOW TO READ THIS
+  - A number here describes these policy weights. Two policies trained the same way with different seeds differed by a median of 12 points in mid-range cells of 40 scenes, so a claim about a training recipe needs several seeds.
+  - A verdict compares each cell with the pool where nothing changed and with a reference controller under the same condition; a cell counts as affected only when the drop is more than 5 points and more than chance at 0.001.
+  - Simulator only. The policy reads 24 numbers, not images, so "sees badly" means errors added to those numbers. Every object is a box.

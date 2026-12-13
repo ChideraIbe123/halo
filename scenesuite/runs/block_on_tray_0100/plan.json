@@ -1,0 +1,978 @@
+{
+ "key": "block_on_tray_0100",
+ "task": {
+  "id": "dev_v0_0100",
+  "text": "put the pink block on the wooden tray",
+  "contract": {
+   "object": "pink block",
+   "target": "wooden tray",
+   "relation": "on",
+   "object_name": "block",
+   "target_name": "tray"
+  },
+  "donor_vote_passed": true
+ },
+ "base_scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.05,
+    0.04,
+    0.03
+   ],
+   "xy_m": [
+    0.42,
+    -0.16
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "surface",
+   "footprint": "square",
+   "half_m": 0.12,
+   "height_m": 0.02,
+   "xy_m": [
+    0.55,
+    0.12
+   ]
+  }
+ },
+ "offered_objects": [
+  "afro pick",
+  "aligner",
+  "animal",
+  "apple",
+  "aspergill",
+  "banana",
+  "bar",
+  "barrel adjuster",
+  "bear",
+  "berry pick",
+  "block",
+  "bock",
+  "bottle",
+  "breakaway seal",
+  "brick",
+  "brittle shard",
+  "brow wax",
+  "brush",
+  "brussels sprout",
+  "burette",
+  "calculator",
+  "calk",
+  "callus file",
+  "can",
+  "candied peel",
+  "candy",
+  "candy melt",
+  "capsule",
+  "car",
+  "carrot",
+  "cart",
+  "case",
+  "catheter",
+  "cellular telephone",
+  "charger",
+  "chessman",
+  "circle",
+  "clip",
+  "cold mirror",
+  "commutator",
+  "conductivity probe",
+  "controller",
+  "cord end",
+  "corn",
+  "corner file",
+  "cover",
+  "crystal pickup",
+  "cube",
+  "cup",
+  "cupcake pick",
+  "cutlery",
+  "cylinder",
+  "dart tip",
+  "depth rule",
+  "detail trimmer",
+  "dibble",
+  "dice",
+  "diestock",
+  "dimple key",
+  "disk",
+  "doll",
+  "donut",
+  "door",
+  "driver",
+  "drum key",
+  "dumdum",
+  "durometer",
+  "egg",
+  "elastic",
+  "elastic placer",
+  "eraser",
+  "eyedropper",
+  "eyelash curler",
+  "filter screen",
+  "fishing pole",
+  "flashlight",
+  "fork",
+  "frankfurter",
+  "frother",
+  "fruit",
+  "funnel",
+  "garlic",
+  "gasket",
+  "glasses",
+  "golf club",
+  "grub screw",
+  "half-round file",
+  "head",
+  "hex bit",
+  "hex stock",
+  "holder",
+  "hotdog",
+  "ice pop",
+  "icing rose",
+  "irrigation tip",
+  "jar",
+  "jerky strip",
+  "key",
+  "key vise",
+  "knife",
+  "knockout plug",
+  "ladle",
+  "lash applicator",
+  "leash",
+  "lemon",
+  "leverback",
+  "lifeline",
+  "light panel",
+  "logic probe",
+  "loupe",
+  "machine screw",
+  "maker",
+  "marker",
+  "martingale",
+  "mascara cake",
+  "melodica mouthpiece",
+  "memory device",
+  "model tooth",
+  "mug",
+  "nail puller",
+  "navy bean",
+  "needle file",
+  "nose flute",
+  "orange",
+  "package",
+  "patriarchal cross",
+  "peep sight",
+  "pen",
+  "pencil",
+  "pencil extender",
+  "pepper",
+  "peridot",
+  "personal alarm",
+  "pin pusher",
+  "pine sprig",
+  "pineapple",
+  "plug",
+  "plush",
+  "pod",
+  "port blocker",
+  "potholder",
+  "push coupling",
+  "ramrod",
+  "rca jack",
+  "rectangle",
+  "remote",
+  "ring",
+  "ripcord",
+  "rose pick",
+  "sail slug",
+  "salsify",
+  "salt token",
+  "scissors",
+  "screwdriver",
+  "seam gauge",
+  "shaker",
+  "shark tooth",
+  "shedding blade",
+  "shumai",
+  "sloe",
+  "socket",
+  "socket extension",
+  "spatula",
+  "sponge",
+  "spoon",
+  "sprinkler riser",
+  "spudger",
+  "square",
+  "stent",
+  "stopper",
+  "strainer",
+  "straw",
+  "string mute",
+  "string straightener",
+  "sultana",
+  "sunglasses",
+  "sweet",
+  "switch lever",
+  "switch tip",
+  "tape",
+  "taw",
+  "teacup",
+  "tonette",
+  "tongs",
+  "tool",
+  "torch",
+  "toy",
+  "track spacer",
+  "treenail",
+  "triangle",
+  "trs plug",
+  "tube",
+  "ultrasonic tip",
+  "vial",
+  "video transmitter",
+  "wall plug",
+  "wasabi",
+  "waveguide",
+  "wax bead",
+  "wedge"
+ ],
+ "offered_how": {
+  "rule": "A name qualifies when Gemma used it with the same relation in a kept scene (\"in\": put in a container, \"on\": put on a surface), it is not a generic word, and its median size is consistent with the team's reviewed range when one exists (names whose range is excluded or whose median falls outside it are dropped, since the checker would reject them). Qualifying names are sorted into five size classes by their median sorted extents and the most frequent names of each class are kept up to its quota (ties broken by a hash of the name, not the alphabet), so the list spans thin or flat, small, long and bulky objects. The task's own object is always included.",
+  "quota": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  },
+  "relation": "on",
+  "qualifying": 816,
+  "qualifying_by_class": {
+   "bulky": 363,
+   "thin_or_flat": 141,
+   "small": 136,
+   "long": 73,
+   "medium": 103
+  },
+  "chosen_by_class": {
+   "thin_or_flat": 50,
+   "small": 45,
+   "long": 40,
+   "bulky": 40,
+   "medium": 25
+  }
+ },
+ "planner": {
+  "model": "gpt-6.2-astra",
+  "effort": "xhigh",
+  "prompt": "generic-1",
+  "findings": null
+ },
+ "plan": {
+  "factors": [
+   {
+    "name": "tracker_jitter",
+    "family": "sees_badly",
+    "real_world_cause": "Dim light or reflections make the estimated centre of the pink block wander.",
+    "how_it_shows": "Even with the block at rest, the policy reads a different position each frame. It may keep correcting the fingertips instead of settling for closure.",
+    "sets": "obs_noise_m",
+    "levels": [
+     {
+      "label": "steady",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "millimetre jitter",
+      "low": 0.001,
+      "high": 0.004
+     },
+     {
+      "label": "noticeable relative to a pad",
+      "low": 0.007,
+      "high": 0.013
+     },
+     {
+      "label": "comparable to a block half-width",
+      "low": 0.02,
+      "high": 0.04
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "biased_block_centre",
+    "family": "sees_badly",
+    "real_world_cause": "Glare or partial occlusion consistently hides one side of the block from the tracker.",
+    "how_it_shows": "Only the reported block position is offset. Repeated readings agree, but a hand centred on them may pinch a corner or close on air. The offset direction varies between cases, not frames.",
+    "sets": "obs_bias_m",
+    "levels": [
+     {
+      "label": "centred",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slightly off centre",
+      "low": 0.003,
+      "high": 0.007
+     },
+     {
+      "label": "aim near an edge",
+      "low": 0.012,
+      "high": 0.022
+     },
+     {
+      "label": "aim beside the block",
+      "low": 0.032,
+      "high": 0.055
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "intermittent_visibility",
+    "family": "sees_badly",
+    "real_world_cause": "A passing obstruction or the gripper itself intermittently hides the block.",
+    "how_it_shows": "The position repeats rather than becoming zero or missing. This is inconsequential while the block is stationary, but can hide a slide during approach or a slip during lift.",
+    "sets": "obs_dropout",
+    "levels": [
+     {
+      "label": "fresh",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "occasionally held",
+      "low": 0.1,
+      "high": 0.25
+     },
+     {
+      "label": "frequently held",
+      "low": 0.45,
+      "high": 0.65
+     },
+     {
+      "label": "long runs without an update",
+      "low": 0.85,
+      "high": 0.94
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "tracker_latency",
+    "family": "sees_badly",
+    "real_world_cause": "The object tracker delivers buffered estimates.",
+    "how_it_shows": "The hand pose is current but the block position is from a fixed number of frames ago. Once the block moves, the policy can chase a position it has already left.",
+    "sets": "obs_delay_frames",
+    "levels": [
+     {
+      "label": "current",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "one or two frames behind",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "about a quarter to a third of a second behind",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "about half to one second behind",
+      "low": 8,
+      "high": 15
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "table_drag",
+    "family": "world_differs",
+    "real_world_cause": "The pickup surface ranges from a high-traction mat to a polished, slippery tabletop.",
+    "how_it_shows": "There is no friction reading. On a grippy table an off-centre block resists sliding into alignment between the fingers; on a slick table a grazing finger can push it well away before closure.",
+    "sets": "friction_table_scale",
+    "levels": [
+     {
+      "label": "usual table",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "grippy mat",
+      "low": 1.6,
+      "high": 2.7
+     },
+     {
+      "label": "polished",
+      "low": 0.22,
+      "high": 0.45
+     },
+     {
+      "label": "very slick",
+      "low": 0.025,
+      "high": 0.08
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pad_traction",
+    "family": "world_differs",
+    "real_world_cause": "The rubber finger pads become worn, dusty or oily.",
+    "how_it_shows": "The initial positions and close command can be correct. The failure appears after contact: block height fails to follow hand height, or the block falls behind the hand before reaching the tray.",
+    "sets": "friction_finger_scale",
+    "levels": [
+     {
+      "label": "clean rubber",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "worn",
+      "low": 0.45,
+      "high": 0.65
+     },
+     {
+      "label": "poor traction",
+      "low": 0.12,
+      "high": 0.22
+     },
+     {
+      "label": "nearly slick pads",
+      "low": 0.02,
+      "high": 0.06
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "hidden_load",
+    "family": "world_differs",
+    "real_world_cause": "A hollow block and a dense solid block can have the same dimensions.",
+    "how_it_shows": "The size input is unchanged. A light load needs little support during lift; with a dense load the same pinch may close successfully but fail to lift or retain the block.",
+    "sets": "object_mass_scale",
+    "levels": [
+     {
+      "label": "light load",
+      "low": 0.35,
+      "high": 0.65
+     },
+     {
+      "label": "usual load for volume",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "dense",
+      "low": 2.0,
+      "high": 3.8
+     },
+     {
+      "label": "very dense",
+      "low": 6.0,
+      "high": 9.5
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "weak_closure",
+    "family": "robot_off",
+    "real_world_cause": "A gripper current limit or a weak actuator reduces closing force even with clean pads.",
+    "how_it_shows": "The policy sends the usual close command; the available pinch force, not the reported block pose, is wrong. The hand can rise without the block.",
+    "sets": "grip_force_scale",
+    "levels": [
+     {
+      "label": "rated",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "derated",
+      "low": 0.55,
+      "high": 0.75
+     },
+     {
+      "label": "weak",
+      "low": 0.2,
+      "high": 0.35
+     },
+     {
+      "label": "barely pinching",
+      "low": 0.05,
+      "high": 0.1
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "fingertip_command_jitter",
+    "family": "robot_off",
+    "real_world_cause": "An unsteady position controller introduces motion error.",
+    "how_it_shows": "The object estimate can be steady while the applied fingertip goal wanders each frame. The hand may clip the block on descent or shake it during transport.",
+    "sets": "action_noise_m",
+    "levels": [
+     {
+      "label": "steady execution",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "fine jitter",
+      "low": 0.001,
+      "high": 0.003
+     },
+     {
+      "label": "visible aim error",
+      "low": 0.006,
+      "high": 0.011
+     },
+     {
+      "label": "large relative to the grasp",
+      "low": 0.018,
+      "high": 0.029
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "queued_commands",
+    "family": "robot_off",
+    "real_world_cause": "Communication or servo buffering delays execution.",
+    "how_it_shows": "Unlike tracker latency, the readings can be current: it is an old command that the robot executes. Corrections can accumulate and overshoot, especially at the transitions from descent to pinch and carry to release.",
+    "sets": "action_delay_frames",
+    "levels": [
+     {
+      "label": "immediate",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "short queue",
+      "low": 1,
+      "high": 2
+     },
+     {
+      "label": "several corrections in flight",
+      "low": 3,
+      "high": 5
+     },
+     {
+      "label": "half-second or longer queue",
+      "low": 8,
+      "high": 13
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "shifted_reference_frame",
+    "family": "robot_off",
+    "real_world_cause": "The camera mount is bumped after camera-to-robot calibration.",
+    "how_it_shows": "Both block and tray positions shift together relative to the hand. The reported block-to-tray vector is still correct, but the commanded pickup and release can both be off in the same direction.",
+    "sets": "calibration_offset_m",
+    "levels": [
+     {
+      "label": "registered",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small mount shift",
+      "low": 0.003,
+      "high": 0.006
+     },
+     {
+      "label": "off-centre pinch",
+      "low": 0.012,
+      "high": 0.02
+     },
+     {
+      "label": "beside the intended grasp",
+      "low": 0.032,
+      "high": 0.05
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pregrasp_bump",
+    "family": "changes_mid_task",
+    "real_world_cause": "A person brushes the block while the robot is approaching.",
+    "how_it_shows": "The true block position moves during frames 3 to 12, with timing and direction drawn per case. With fresh readings the policy sees the motion at its next update. This tests whether it can redirect or postpone closure, not merely whether the bump displaced the block.",
+    "sets": "nudge_slide_m",
+    "levels": [
+     {
+      "label": "undisturbed",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "small recentering needed",
+      "low": 0.008,
+      "high": 0.016
+     },
+     {
+      "label": "about a block width",
+      "low": 0.03,
+      "high": 0.055
+     },
+     {
+      "label": "new pickup site",
+      "low": 0.08,
+      "high": 0.14
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "pickup_turn",
+    "family": "scene_unexpected",
+    "real_world_cause": "The block is set down at an angle rather than lengthwise away from the robot.",
+    "how_it_shows": "Yaw changes without moving the centre. Finger placements that straddle the short width at zero yaw need to turn with the block or risk contacting its corners.",
+    "sets": "object_yaw_deg",
+    "levels": [
+     {
+      "label": "as aligned",
+      "low": 0,
+      "high": 0
+     },
+     {
+      "label": "slightly turned",
+      "low": 8,
+      "high": 22,
+      "both_signs": true
+     },
+     {
+      "label": "diagonal",
+      "low": 35,
+      "high": 58,
+      "both_signs": true
+     },
+     {
+      "label": "nearly crosswise",
+      "low": 70,
+      "high": 90,
+      "both_signs": true
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "block_bulk",
+    "family": "scene_unexpected",
+    "real_world_cause": "Nominally similar blocks come in larger and smaller sizes.",
+    "how_it_shows": "All three extents change together. A larger block has less jaw clearance and more volume; a small low block leaves less side face above the table and less tolerance for a missed centre.",
+    "sets": "object_size_scale",
+    "levels": [
+     {
+      "label": "usual block",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "larger block",
+      "low": 1.1,
+      "high": 1.25
+     },
+     {
+      "label": "small block",
+      "low": 0.8,
+      "high": 0.9
+     },
+     {
+      "label": "smallest stock",
+      "low": 0.625,
+      "high": 0.73
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "block_proportions",
+    "family": "scene_unexpected",
+    "real_world_cause": "Blocks cut from similar stock need not be cut to the same length.",
+    "how_it_shows": "One extent changes without uniformly shrinking or enlarging the grasp. A long end can strike the table or project past the landing area even when the fingers have adequate opening.",
+    "sets": "object_length_scale",
+    "levels": [
+     {
+      "label": "compact footprint",
+      "low": 0.7,
+      "high": 0.83
+     },
+     {
+      "label": "usual cut",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "elongated",
+      "low": 1.18,
+      "high": 1.35
+     },
+     {
+      "label": "long cut",
+      "low": 1.45,
+      "high": 1.6
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "tipped_block",
+    "family": "scene_unexpected",
+    "real_world_cause": "The block has been left standing on its end.",
+    "how_it_shows": "The written block is already flat, so there are two distinct stances for it. Standing it up makes the long extent vertical, changes the useful pinch height and leaves a smaller base that can tip on contact.",
+    "sets": "object_stance",
+    "levels": [
+     {
+      "label": "written stance",
+      "values": [
+       "as_written"
+      ]
+     },
+     {
+      "label": "balanced on end",
+      "values": [
+       "on_end"
+      ]
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "tray_landing_area",
+    "family": "scene_unexpected",
+    "real_world_cause": "The available wooden serving tray is a different width.",
+    "how_it_shows": "The target half-width changes. This is a support surface, not a bin: a narrow top gives less room for a displaced grasp or release before the block overhangs.",
+    "sets": "target_size_scale",
+    "levels": [
+     {
+      "label": "roomy top",
+      "low": 1.12,
+      "high": 1.25
+     },
+     {
+      "label": "usual top",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "reduced top",
+      "low": 0.86,
+      "high": 0.94
+     },
+     {
+      "label": "compact top",
+      "low": 0.75,
+      "high": 0.82
+     }
+    ],
+    "default_level": 1
+   },
+   {
+    "name": "raised_tray_top",
+    "family": "scene_unexpected",
+    "real_world_cause": "A thicker wooden tray raises the landing surface above the tabletop.",
+    "how_it_shows": "The reported target height increases. A policy reusing its usual lift height may hit the side in transit, or keep descending after the block has already touched the top.",
+    "sets": "target_height_scale",
+    "levels": [
+     {
+      "label": "usual thickness",
+      "low": 1.0,
+      "high": 1.0
+     },
+     {
+      "label": "slightly raised",
+      "low": 1.25,
+      "high": 1.55
+     },
+     {
+      "label": "thick",
+      "low": 1.85,
+      "high": 2.25
+     },
+     {
+      "label": "highest reviewed top",
+      "low": 2.65,
+      "high": 3.0
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "furthest_required_reach",
+    "family": "scene_unexpected",
+    "real_world_cause": "Either the pickup site or the serving position is far out on the table.",
+    "how_it_shows": "At least one of the two fingertip goals must be reached with a more extended arm. This can expose poor approach or release control even for a modest block-to-tray distance.",
+    "measure": "max(object_base_distance, target_base_distance)",
+    "levels": [
+     {
+      "label": "comfortable reach",
+      "low": 0.3,
+      "high": 0.61
+     },
+     {
+      "label": "extended",
+      "low": 0.61,
+      "high": 0.66
+     },
+     {
+      "label": "far",
+      "low": 0.66,
+      "high": 0.7
+     },
+     {
+      "label": "outer reach",
+      "low": 0.7,
+      "high": 0.75
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "other_objects",
+    "family": "object_differs",
+    "real_world_cause": "Another small article is to be picked up and set on the same tray in place of the block.",
+    "how_it_shows": "There is no new name or colour input. The replacement has its own box dimensions and volume-derived load. Small pieces need accurate centring, flat pieces allow little clearance above the table, and long pieces can have either a very narrow pinch or a width close to the jaw limit.",
+    "sets": "object_variant",
+    "levels": [
+     {
+      "label": "original",
+      "objects": [
+       "block"
+      ]
+     },
+     {
+      "label": "block-like proportions",
+      "objects": [
+       "cube",
+       "brick",
+       "plug",
+       "stopper"
+      ]
+     },
+     {
+      "label": "small pinch",
+      "objects": [
+       "dice",
+       "candy",
+       "sweet",
+       "hex bit"
+      ]
+     },
+     {
+      "label": "thin side face",
+      "objects": [
+       "disk",
+       "key",
+       "gasket",
+       "memory device"
+      ]
+     },
+     {
+      "label": "long and slender or long and near jaw limit",
+      "objects": [
+       "pencil",
+       "straw",
+       "calculator",
+       "cellular telephone"
+      ]
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "transfer_relative_to_square_top",
+    "family": "task_specific",
+    "real_world_cause": "A short transfer to a broad tray tolerates early release; a long transfer to a compact tray may leave the block on the table just short of it.",
+    "how_it_shows": "The measure is the larger axis of the transfer in tray half-widths. On a straight carry, its reciprocal is the fraction of the transfer that can still remain when the block centre first gets above the square top. At high values the hand must finish more of the carry before opening; full footprint support can require going farther still.",
+    "measure": "max(abs(tx-ox), abs(ty-oy)) / target_half",
+    "levels": [
+     {
+      "label": "forgiving transfer",
+      "low": 0.0,
+      "high": 2.55
+     },
+     {
+      "label": "less room to release short",
+      "low": 2.55,
+      "high": 3.25
+     },
+     {
+      "label": "late tray entry",
+      "low": 3.25,
+      "high": 4.05
+     },
+     {
+      "label": "must nearly complete transfer",
+      "low": 4.05,
+      "high": 4.8
+     }
+    ],
+    "default_level": 0
+   },
+   {
+    "name": "reach_in_over_tray",
+    "family": "task_specific",
+    "real_world_cause": "The tray may already lie between the robot and the block at pickup, not just beneath the intended release.",
+    "how_it_shows": "The measure is the planar distance from the tray centre to the base-to-block segment, in tray half-widths. Above 1.42 the straight reach-in line clears even the corners; below 1 it crosses the top. A low radial approach can then hit the tray before pickup. This tests whether the hand stays high or routes around it, without assuming that the policy must follow the straight line.",
+    "measure": "hypot(ox*ty-oy*tx, max(0, -ox*tx-oy*ty, ox*(tx-ox)+oy*(ty-oy))) / (object_base_distance*target_half)",
+    "levels": [
+     {
+      "label": "clear approach",
+      "low": 1.42,
+      "high": 8.1
+     },
+     {
+      "label": "possible corner crossing",
+      "low": 1.0,
+      "high": 1.42
+     },
+     {
+      "label": "approach crosses the top",
+      "low": 0.5,
+      "high": 1.0
+     },
+     {
+      "label": "reach across the middle of the tray",
+      "low": 0.0,
+      "high": 0.5
+     }
+    ],
+    "default_level": 0
+   }
+  ],
+  "not_applicable": []
+ },
+ "accepted": true,
+ "errors": [],
+ "warnings": [],
+ "attempts": [
+  {
+   "seconds": 373.44,
+   "dollars": 0.60312,
+   "usage": {
+    "prompt_tokens": 6435,
+    "completion_tokens": 13791,
+    "reasoning_tokens": 8905
+   },
+   "cached": false,
+   "errors": [],
+   "warnings": [],
+   "raw": "{\n  \"factors\": [\n    {\n      \"name\": \"tracker_jitter\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Dim light or reflections make the estimated centre of the pink block wander.\",\n      \"how_it_shows\": \"Even with the block at rest, the policy reads a different position each frame. It may keep correcting the fingertips instead of settling for closure.\",\n      \"sets\": \"obs_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady\", \"low\": 0, \"high\": 0},\n        {\"label\": \"millimetre jitter\", \"low\": 0.001, \"high\": 0.004},\n        {\"label\": \"noticeable relative to a pad\", \"low\": 0.007, \"high\": 0.013},\n        {\"label\": \"comparable to a block half-width\", \"low\": 0.020, \"high\": 0.040}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"biased_block_centre\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"Glare or partial occlusion consistently hides one side of the block from the tracker.\",\n      \"how_it_shows\": \"Only the reported block position is offset. Repeated readings agree, but a hand centred on them may pinch a corner or close on air. The offset direction varies between cases, not frames.\",\n      \"sets\": \"obs_bias_m\",\n      \"levels\": [\n        {\"label\": \"centred\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly off centre\", \"low\": 0.003, \"high\": 0.007},\n        {\"label\": \"aim near an edge\", \"low\": 0.012, \"high\": 0.022},\n        {\"label\": \"aim beside the block\", \"low\": 0.032, \"high\": 0.055}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"intermittent_visibility\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"A passing obstruction or the gripper itself intermittently hides the block.\",\n      \"how_it_shows\": \"The position repeats rather than becoming zero or missing. This is inconsequential while the block is stationary, but can hide a slide during approach or a slip during lift.\",\n      \"sets\": \"obs_dropout\",\n      \"levels\": [\n        {\"label\": \"fresh\", \"low\": 0, \"high\": 0},\n        {\"label\": \"occasionally held\", \"low\": 0.10, \"high\": 0.25},\n        {\"label\": \"frequently held\", \"low\": 0.45, \"high\": 0.65},\n        {\"label\": \"long runs without an update\", \"low\": 0.85, \"high\": 0.94}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tracker_latency\",\n      \"family\": \"sees_badly\",\n      \"real_world_cause\": \"The object tracker delivers buffered estimates.\",\n      \"how_it_shows\": \"The hand pose is current but the block position is from a fixed number of frames ago. Once the block moves, the policy can chase a position it has already left.\",\n      \"sets\": \"obs_delay_frames\",\n      \"levels\": [\n        {\"label\": \"current\", \"low\": 0, \"high\": 0},\n        {\"label\": \"one or two frames behind\", \"low\": 1, \"high\": 2},\n        {\"label\": \"about a quarter to a third of a second behind\", \"low\": 3, \"high\": 5},\n        {\"label\": \"about half to one second behind\", \"low\": 8, \"high\": 15}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"table_drag\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"The pickup surface ranges from a high-traction mat to a polished, slippery tabletop.\",\n      \"how_it_shows\": \"There is no friction reading. On a grippy table an off-centre block resists sliding into alignment between the fingers; on a slick table a grazing finger can push it well away before closure.\",\n      \"sets\": \"friction_table_scale\",\n      \"levels\": [\n        {\"label\": \"usual table\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"grippy mat\", \"low\": 1.6, \"high\": 2.7},\n        {\"label\": \"polished\", \"low\": 0.22, \"high\": 0.45},\n        {\"label\": \"very slick\", \"low\": 0.025, \"high\": 0.080}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pad_traction\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"The rubber finger pads become worn, dusty or oily.\",\n      \"how_it_shows\": \"The initial positions and close command can be correct. The failure appears after contact: block height fails to follow hand height, or the block falls behind the hand before reaching the tray.\",\n      \"sets\": \"friction_finger_scale\",\n      \"levels\": [\n        {\"label\": \"clean rubber\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"worn\", \"low\": 0.45, \"high\": 0.65},\n        {\"label\": \"poor traction\", \"low\": 0.12, \"high\": 0.22},\n        {\"label\": \"nearly slick pads\", \"low\": 0.02, \"high\": 0.06}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"hidden_load\",\n      \"family\": \"world_differs\",\n      \"real_world_cause\": \"A hollow block and a dense solid block can have the same dimensions.\",\n      \"how_it_shows\": \"The size input is unchanged. A light load needs little support during lift; with a dense load the same pinch may close successfully but fail to lift or retain the block.\",\n      \"sets\": \"object_mass_scale\",\n      \"levels\": [\n        {\"label\": \"light load\", \"low\": 0.35, \"high\": 0.65},\n        {\"label\": \"usual load for volume\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"dense\", \"low\": 2.0, \"high\": 3.8},\n        {\"label\": \"very dense\", \"low\": 6.0, \"high\": 9.5}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"weak_closure\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"A gripper current limit or a weak actuator reduces closing force even with clean pads.\",\n      \"how_it_shows\": \"The policy sends the usual close command; the available pinch force, not the reported block pose, is wrong. The hand can rise without the block.\",\n      \"sets\": \"grip_force_scale\",\n      \"levels\": [\n        {\"label\": \"rated\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"derated\", \"low\": 0.55, \"high\": 0.75},\n        {\"label\": \"weak\", \"low\": 0.20, \"high\": 0.35},\n        {\"label\": \"barely pinching\", \"low\": 0.05, \"high\": 0.10}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"fingertip_command_jitter\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"An unsteady position controller introduces motion error.\",\n      \"how_it_shows\": \"The object estimate can be steady while the applied fingertip goal wanders each frame. The hand may clip the block on descent or shake it during transport.\",\n      \"sets\": \"action_noise_m\",\n      \"levels\": [\n        {\"label\": \"steady execution\", \"low\": 0, \"high\": 0},\n        {\"label\": \"fine jitter\", \"low\": 0.001, \"high\": 0.003},\n        {\"label\": \"visible aim error\", \"low\": 0.006, \"high\": 0.011},\n        {\"label\": \"large relative to the grasp\", \"low\": 0.018, \"high\": 0.029}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"queued_commands\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"Communication or servo buffering delays execution.\",\n      \"how_it_shows\": \"Unlike tracker latency, the readings can be current: it is an old command that the robot executes. Corrections can accumulate and overshoot, especially at the transitions from descent to pinch and carry to release.\",\n      \"sets\": \"action_delay_frames\",\n      \"levels\": [\n        {\"label\": \"immediate\", \"low\": 0, \"high\": 0},\n        {\"label\": \"short queue\", \"low\": 1, \"high\": 2},\n        {\"label\": \"several corrections in flight\", \"low\": 3, \"high\": 5},\n        {\"label\": \"half-second or longer queue\", \"low\": 8, \"high\": 13}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"shifted_reference_frame\",\n      \"family\": \"robot_off\",\n      \"real_world_cause\": \"The camera mount is bumped after camera-to-robot calibration.\",\n      \"how_it_shows\": \"Both block and tray positions shift together relative to the hand. The reported block-to-tray vector is still correct, but the commanded pickup and release can both be off in the same direction.\",\n      \"sets\": \"calibration_offset_m\",\n      \"levels\": [\n        {\"label\": \"registered\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small mount shift\", \"low\": 0.003, \"high\": 0.006},\n        {\"label\": \"off-centre pinch\", \"low\": 0.012, \"high\": 0.020},\n        {\"label\": \"beside the intended grasp\", \"low\": 0.032, \"high\": 0.050}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pregrasp_bump\",\n      \"family\": \"changes_mid_task\",\n      \"real_world_cause\": \"A person brushes the block while the robot is approaching.\",\n      \"how_it_shows\": \"The true block position moves during frames 3 to 12, with timing and direction drawn per case. With fresh readings the policy sees the motion at its next update. This tests whether it can redirect or postpone closure, not merely whether the bump displaced the block.\",\n      \"sets\": \"nudge_slide_m\",\n      \"levels\": [\n        {\"label\": \"undisturbed\", \"low\": 0, \"high\": 0},\n        {\"label\": \"small recentering needed\", \"low\": 0.008, \"high\": 0.016},\n        {\"label\": \"about a block width\", \"low\": 0.030, \"high\": 0.055},\n        {\"label\": \"new pickup site\", \"low\": 0.080, \"high\": 0.140}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"pickup_turn\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The block is set down at an angle rather than lengthwise away from the robot.\",\n      \"how_it_shows\": \"Yaw changes without moving the centre. Finger placements that straddle the short width at zero yaw need to turn with the block or risk contacting its corners.\",\n      \"sets\": \"object_yaw_deg\",\n      \"levels\": [\n        {\"label\": \"as aligned\", \"low\": 0, \"high\": 0},\n        {\"label\": \"slightly turned\", \"low\": 8, \"high\": 22, \"both_signs\": true},\n        {\"label\": \"diagonal\", \"low\": 35, \"high\": 58, \"both_signs\": true},\n        {\"label\": \"nearly crosswise\", \"low\": 70, \"high\": 90, \"both_signs\": true}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"block_bulk\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Nominally similar blocks come in larger and smaller sizes.\",\n      \"how_it_shows\": \"All three extents change together. A larger block has less jaw clearance and more volume; a small low block leaves less side face above the table and less tolerance for a missed centre.\",\n      \"sets\": \"object_size_scale\",\n      \"levels\": [\n        {\"label\": \"usual block\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"larger block\", \"low\": 1.10, \"high\": 1.25},\n        {\"label\": \"small block\", \"low\": 0.80, \"high\": 0.90},\n        {\"label\": \"smallest stock\", \"low\": 0.625, \"high\": 0.73}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"block_proportions\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Blocks cut from similar stock need not be cut to the same length.\",\n      \"how_it_shows\": \"One extent changes without uniformly shrinking or enlarging the grasp. A long end can strike the table or project past the landing area even when the fingers have adequate opening.\",\n      \"sets\": \"object_length_scale\",\n      \"levels\": [\n        {\"label\": \"compact footprint\", \"low\": 0.70, \"high\": 0.83},\n        {\"label\": \"usual cut\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"elongated\", \"low\": 1.18, \"high\": 1.35},\n        {\"label\": \"long cut\", \"low\": 1.45, \"high\": 1.60}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"tipped_block\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The block has been left standing on its end.\",\n      \"how_it_shows\": \"The written block is already flat, so there are two distinct stances for it. Standing it up makes the long extent vertical, changes the useful pinch height and leaves a smaller base that can tip on contact.\",\n      \"sets\": \"object_stance\",\n      \"levels\": [\n        {\"label\": \"written stance\", \"values\": [\"as_written\"]},\n        {\"label\": \"balanced on end\", \"values\": [\"on_end\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"tray_landing_area\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"The available wooden serving tray is a different width.\",\n      \"how_it_shows\": \"The target half-width changes. This is a support surface, not a bin: a narrow top gives less room for a displaced grasp or release before the block overhangs.\",\n      \"sets\": \"target_size_scale\",\n      \"levels\": [\n        {\"label\": \"roomy top\", \"low\": 1.12, \"high\": 1.25},\n        {\"label\": \"usual top\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"reduced top\", \"low\": 0.86, \"high\": 0.94},\n        {\"label\": \"compact top\", \"low\": 0.75, \"high\": 0.82}\n      ],\n      \"default_level\": 1\n    },\n    {\n      \"name\": \"raised_tray_top\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"A thicker wooden tray raises the landing surface above the tabletop.\",\n      \"how_it_shows\": \"The reported target height increases. A policy reusing its usual lift height may hit the side in transit, or keep descending after the block has already touched the top.\",\n      \"sets\": \"target_height_scale\",\n      \"levels\": [\n        {\"label\": \"usual thickness\", \"low\": 1.0, \"high\": 1.0},\n        {\"label\": \"slightly raised\", \"low\": 1.25, \"high\": 1.55},\n        {\"label\": \"thick\", \"low\": 1.85, \"high\": 2.25},\n        {\"label\": \"highest reviewed top\", \"low\": 2.65, \"high\": 3.0}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"furthest_required_reach\",\n      \"family\": \"scene_unexpected\",\n      \"real_world_cause\": \"Either the pickup site or the serving position is far out on the table.\",\n      \"how_it_shows\": \"At least one of the two fingertip goals must be reached with a more extended arm. This can expose poor approach or release control even for a modest block-to-tray distance.\",\n      \"measure\": \"max(object_base_distance, target_base_distance)\",\n      \"levels\": [\n        {\"label\": \"comfortable reach\", \"low\": 0.30, \"high\": 0.61},\n        {\"label\": \"extended\", \"low\": 0.61, \"high\": 0.66},\n        {\"label\": \"far\", \"low\": 0.66, \"high\": 0.70},\n        {\"label\": \"outer reach\", \"low\": 0.70, \"high\": 0.75}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"other_objects\",\n      \"family\": \"object_differs\",\n      \"real_world_cause\": \"Another small article is to be picked up and set on the same tray in place of the block.\",\n      \"how_it_shows\": \"There is no new name or colour input. The replacement has its own box dimensions and volume-derived load. Small pieces need accurate centring, flat pieces allow little clearance above the table, and long pieces can have either a very narrow pinch or a width close to the jaw limit.\",\n      \"sets\": \"object_variant\",\n      \"levels\": [\n        {\"label\": \"original\", \"objects\": [\"block\"]},\n        {\"label\": \"block-like proportions\", \"objects\": [\"cube\", \"brick\", \"plug\", \"stopper\"]},\n        {\"label\": \"small pinch\", \"objects\": [\"dice\", \"candy\", \"sweet\", \"hex bit\"]},\n        {\"label\": \"thin side face\", \"objects\": [\"disk\", \"key\", \"gasket\", \"memory device\"]},\n        {\"label\": \"long and slender or long and near jaw limit\", \"objects\": [\"pencil\", \"straw\", \"calculator\", \"cellular telephone\"]}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"transfer_relative_to_square_top\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"A short transfer to a broad tray tolerates early release; a long transfer to a compact tray may leave the block on the table just short of it.\",\n      \"how_it_shows\": \"The measure is the larger axis of the transfer in tray half-widths. On a straight carry, its reciprocal is the fraction of the transfer that can still remain when the block centre first gets above the square top. At high values the hand must finish more of the carry before opening; full footprint support can require going farther still.\",\n      \"measure\": \"max(abs(tx-ox), abs(ty-oy)) / target_half\",\n      \"levels\": [\n        {\"label\": \"forgiving transfer\", \"low\": 0.0, \"high\": 2.55},\n        {\"label\": \"less room to release short\", \"low\": 2.55, \"high\": 3.25},\n        {\"label\": \"late tray entry\", \"low\": 3.25, \"high\": 4.05},\n        {\"label\": \"must nearly complete transfer\", \"low\": 4.05, \"high\": 4.80}\n      ],\n      \"default_level\": 0\n    },\n    {\n      \"name\": \"reach_in_over_tray\",\n      \"family\": \"task_specific\",\n      \"real_world_cause\": \"The tray may already lie between the robot and the block at pickup, not just beneath the intended release.\",\n      \"how_it_shows\": \"The measure is the planar distance from the tray centre to the base-to-block segment, in tray half-widths. Above 1.42 the straight reach-in line clears even the corners; below 1 it crosses the top. A low radial approach can then hit the tray before pickup. This tests whether the hand stays high or routes around it, without assuming that the policy must follow the straight line.\",\n      \"measure\": \"hypot(ox*ty-oy*tx, max(0, -ox*tx-oy*ty, ox*(tx-ox)+oy*(ty-oy))) / (object_base_distance*target_half)\",\n      \"levels\": [\n        {\"label\": \"clear approach\", \"low\": 1.42, \"high\": 8.1},\n        {\"label\": \"possible corner crossing\", \"low\": 1.0, \"high\": 1.42},\n        {\"label\": \"approach crosses the top\", \"low\": 0.50, \"high\": 1.0},\n        {\"label\": \"reach across the middle of the tray\", \"low\": 0.0, \"high\": 0.50}\n      ],\n      \"default_level\": 0\n    }\n  ],\n  \"not_applicable\": []\n}"
+  }
+ ],
+ "prompt_chars": 19410,
+ "seconds": 373.44,
+ "dollars": 0.60312
+}

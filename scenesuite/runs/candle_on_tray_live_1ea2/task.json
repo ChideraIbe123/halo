@@ -1,0 +1,61 @@
+{
+ "id": "candle_on_tray_live_1ea2",
+ "text": "put the candle on the tray",
+ "contract": {
+  "object": "candle",
+  "target": "tray",
+  "relation": "on",
+  "object_name": "candle",
+  "target_name": "tray"
+ },
+ "scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "xy_m": [
+    0.42,
+    -0.16
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "surface",
+   "footprint": "square",
+   "half_m": 0.12,
+   "height_m": 0.02,
+   "xy_m": [
+    0.55,
+    0.12
+   ]
+  }
+ },
+ "written": {
+  "by": "the entry's adapter with its donor vote, live",
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "gpu": "A100-80GB",
+  "vote_step": "training name: plain answer",
+  "name_in_training_list": true,
+  "size_range_on_file": "supported",
+  "checks": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "passed": true,
+   "reason": ""
+  },
+  "base_scene": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.05, 0.05, 0.1], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.0}, \"target\": {\"kind\": \"surface\", \"footprint\": \"square\", \"half_m\": 0.1, \"height_m\": 0.02, \"xy_m\": [0.6, -0.1]}}",
+  "base_checks": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "passed": true,
+   "reason": ""
+  },
+  "seconds": 17.5
+ }
+}

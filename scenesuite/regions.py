@@ -1,0 +1,147 @@
+"""Weak regions nobody named in advance: over the scenes with no disturbance, where in the space of things a policy
+reads does it fail although the scripted controller succeeds?
+
+Two views of the same scenes: for each scene quantity the one threshold that best separates failures (with the rate
+on each side), and the leaves of a small decision tree over all quantities. A region is reported only when its
+failure rate differs from the rest by more than chance (chi-square, corrected for the number of quantities tried).
+"""
+
+import numpy as np
+from scipy.stats import chi2_contingency
+from sklearn.tree import DecisionTreeClassifier, _tree
+
+from scenesuite.features import FEATURES
+from scenesuite.settings import REST
+
+QUIET = (
+    "scene_unexpected",
+    "object_differs",
+    "task_specific",
+)  # factor families that only change what is on the table
+MIN_SIDE = 25
+ALPHA = 0.001
+
+
+def quiet(suite_plan, records):
+    """The cases with no disturbance, in suite order: the pool with nothing changed, the random pool of objects and
+    the planner's scene and object cells."""
+    family = {f["name"]: f["family"] for f in suite_plan["factors"]}
+    return [
+        c
+        for c in records
+        if c["status"] == "built"
+        and (c["mode"] == "default" or (c["mode"] == "sweep" and family[c["varied"]] in QUIET))
+    ]
+
+
+def undisturbed(key, suite_plan, records, outcomes, pool_only=False):
+    """(cases, rows) of the scenes with no disturbance that the scripted controller solves, in suite order; with
+    `pool_only` none of the planner's cells but the random pool."""
+    sim = {r["id"]: r for r in outcomes}
+    cases, rows = [], []
+    for c in quiet(suite_plan, records):
+        r = sim.get(f"{key}-{c['case_id']}")
+        if r is None or not r.get("scripted"):
+            continue
+        if not pool_only or c["mode"] == "default" or c["labels"].get(c["varied"]) == REST:
+            cases.append(c)
+            rows.append(r)
+    return cases, rows
+
+
+def runs_of(cases, rows, policies=None):
+    """(quantities, outcome, policy names): one line per policy run, scenes in suite order and policies by name."""
+    x, y, names = [], [], None
+    for c, r in zip(cases, rows):
+        names = sorted(p for p in r["policy"] if policies is None or p in policies)
+        for p in names:
+            x.append([fn(c["scene"]) for fn in FEATURES.values()])
+            y.append(bool(r["policy"][p]))
+    return np.array(x), np.array(y), names
+
+
+def best_threshold(values, ok):
+    """The threshold of one quantity that best separates failures: (chi-square, p, threshold, low side, high side)."""
+    best = None
+    for t in np.unique(np.quantile(values, np.linspace(0.05, 0.95, 37))):
+        low = values <= t
+        if low.sum() < MIN_SIDE or (~low).sum() < MIN_SIDE:
+            continue
+        counts = [[int(ok[low].sum()), int((~ok[low]).sum())], [int(ok[~low].sum()), int((~ok[~low]).sum())]]
+        if 0 in (counts[0][0] + counts[1][0], counts[0][1] + counts[1][1]):
+            continue
+        chi, p = chi2_contingency(counts)[:2]
+        if best is None or chi > best[0]:
+            best = (
+                float(chi),
+                float(p),
+                float(t),
+                dict(n=int(low.sum()), percent=round(100 * float(ok[low].mean()), 1)),
+                dict(n=int((~low).sum()), percent=round(100 * float(ok[~low].mean()), 1)),
+            )
+    return best
+
+
+def leaves(tree, names, ok_rate):
+    t, out = tree.tree_, []
+
+    def walk(node, rule):
+        if t.feature[node] == _tree.TREE_UNDEFINED:
+            n = int(t.n_node_samples[node])
+            out.append(
+                dict(
+                    rule=" and ".join(rule) or "all scenes",
+                    trials=n,
+                    percent=round(100 * float(t.value[node][0][1] / t.value[node][0].sum()), 1),
+                )
+            )
+            return
+        name, cut = names[t.feature[node]], float(t.threshold[node])
+        walk(t.children_left[node], rule + [f"{name} <= {cut:.1f}"])
+        walk(t.children_right[node], rule + [f"{name} > {cut:.1f}"])
+
+    walk(0, [])
+    return sorted(out, key=lambda leaf: leaf["percent"])
+
+
+def search(key, suite_plan, records, outcomes, policies=None, pool_only=False):
+    """The weak regions of the named policies' runs (pooled) on one suite's undisturbed scenes."""
+    x, y, ran = runs_of(*undisturbed(key, suite_plan, records, outcomes, pool_only), policies)
+    names = list(FEATURES)
+    scans = []
+    for k, name in enumerate(names):
+        got = best_threshold(x[:, k], y)
+        if got and got[1] * len(names) < ALPHA:  # corrected for the number of quantities tried
+            chi, p, cut, low, high = got
+            scans.append(
+                dict(quantity=name, threshold=round(cut, 1), at_or_below=low, above=high, chi_square=round(chi, 1))
+            )
+    scans.sort(key=lambda s: -s["chi_square"])
+    tree = DecisionTreeClassifier(max_depth=3, min_samples_leaf=MIN_SIDE, random_state=0).fit(x, y)
+    return dict(
+        task=key,
+        policies=ran,
+        trials=int(len(y)),
+        success_percent=round(100 * float(y.mean()), 1),
+        one_quantity=scans,
+        tree_leaves=leaves(tree, names, y.mean()),
+    )
+
+
+def lines(result):
+    """The findings as text lines."""
+    out = []
+    out.append(
+        f"\n=== {result['task']} === {result['policies']}: {result['trials']} runs with no disturbance on scenes the scripted controller solves, success {result['success_percent']}%"
+    )
+    out.append("one quantity at a time (only splits that chance does not explain):")
+    for s in result["one_quantity"]:
+        out.append(
+            f"    {s['quantity']:42} <= {s['threshold']:6.1f}: {s['at_or_below']['percent']:5.1f}% (n {s['at_or_below']['n']:4})   above: {s['above']['percent']:5.1f}% (n {s['above']['n']:4})"
+        )
+    if not result["one_quantity"]:
+        out.append("    none")
+    out.append("weakest regions of a small tree over all quantities:")
+    for leaf in result["tree_leaves"][:4]:
+        out.append(f"    {leaf['percent']:5.1f}% of {leaf['trials']:4} runs where {leaf['rule']}")
+    return out

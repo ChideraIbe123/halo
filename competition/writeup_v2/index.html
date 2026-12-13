@@ -375,7 +375,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 <section id="limits">
   <div class="head"><div><p class="num mono">07 Limits</p><h2>What didn't work.</h2></div></div>
   <ul>
-    <li><b>Not better for training, scene for scene.</b> Given the same number of passing scenes and the same layouts, a policy trained on ours does about as well as one trained on base Gemma's, 54.4% against 53.4 to 56.4%. What our model adds is yield: 85.6% of our scenes pass, against 29.2% for base Gemma. The policy test in section 06 depends on that yield, not on the scenes being better.</li>
+    <li><b>Not better for training, scene for scene.</b> With object layouts made equal, a policy trained on our scenes does about as well as one trained on base Gemma's passing scenes, 54.4% against 53.4 to 56.4%. What our model adds is yield: 85.6% of our scenes pass, against 29.2% for base Gemma. The policy test in section 06 depends on that yield, not on the scenes being better.</li>
     <li><b>Repeated layouts.</b> The model puts the object in the same spot in 47% of scenes.</li>
     <li><b>Unseen names.</b> gpt-6.2-sol beats our model on object names it never trained on, 266 to 238. grok-4.7 does not, at 221.</li>
     <li><b>One policy test.</b> We wrote and ran the 240-task set once. Each kind of object has only 16 to 26 scenes, so its rate could move 15 points on another run.</li>

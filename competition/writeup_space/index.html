@@ -359,6 +359,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
   <p>A policy can pass every scene it was tested on and still fail on the first small object it meets. The only way to find out is to try it on a lot of different tasks, and every task needs its own scene. That is the part our model makes cheap.</p>
   <p>We asked gpt-6.2-astra for 240 pick-and-place tasks, 30 for each of eight kinds of object: small, long, thin, bulky, tippy and so on. Our model wrote a scene for each one in about 15 minutes on one A100, for $0.69. 171 of the scenes were usable. Base Gemma got 63 from the same tasks.</p>
   <p>Then we ran a policy trained on our scenes through all of them. It solved 82% overall. On small objects it solved 44%: a nut, a cufflink, a die and a pebble all failed.</p>
+  <p>The report lists every task that failed and the step where the run stopped. Of the policy's 57 failed runs, 47 never lifted the object, 9 carried it to the target and did not let go, and 1 missed the target. So the weak point is the grasp on small things, not the carry or the placement.</p>
   <p>Making the same test set with an API model costs more and gives fewer good scenes:</p>
   <div class="box"><div class="tscroll"><table><thead><tr><th>Scene writer</th><th>Passed, of 1,000 fresh tasks</th><th>Cost per passing scene</th><th>Cost of 240 passing scenes</th></tr></thead>
   <tbody>
@@ -368,7 +369,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <tr><td>Base Gemma 4 26B<span class="badge">26B · Base</span></td><td>156</td><td>—</td><td>—</td></tr>
   </tbody></table></div>
   <div class="tnote">These are the numbers from the fresh 1,000-task comparison in section 04. The last column is the cost per scene times 240. We ran only our model and base Gemma on the 240 tasks themselves. "Usable" counts objects that have no size range on file; 77 of ours and 27 of base Gemma's pass the full checker.</div></div>
-  <p>When a task fails we can look closer. A second tool makes about 3,500 versions of that one scene: slippery fingers, a camera that is a few centimetres off, a knock before the pickup. A scripted arm runs next to the policy in every one. If the scripted arm fails too, the task got harder. If only the policy fails, the policy is the problem. The code is in <code>scenesuite/</code>.</p>
+  <p>When a task fails we can look closer. A second tool makes about 3,500 versions of that one scene: slippery fingers, a camera that is a few centimetres off, a knock before the pickup. A scripted arm runs next to the policy in every one. If the scripted arm fails too, the task got harder. If only the policy fails, the policy is the problem. It also gives the point where it breaks: on one task the policy held up with its position reading off by 1 cm and dropped to 66% at 2 cm. The code is in <code>scenesuite/</code>.</p>
 </section>
 
 <section id="limits">

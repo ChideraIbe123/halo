@@ -368,17 +368,36 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 
 <section id="reproduce">
   <div class="head"><div><p class="num mono">08 Reproduce</p><h2>Three commands.</h2></div></div>
-  <p>Everything runs from our public repo in the Halo 1.3.0 container. The training recipe is <code>scenespec/configs/gemma4-26b-a4b-sft-lora.yaml</code>.</p>
+  <p>Everything runs from our public repo in the Halo 1.3.0 container. The training recipe is <code style="white-space:nowrap">scenespec/configs/gemma4-26b-a4b-sft-lora.yaml</code>.</p>
   <h4>1. Train the model</h4>
-<pre><code>python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools \
-  --name run-m1 --out_dir /tmp/ckpt --report /tmp/ckpt/run-m1_train.json --epochs 2 --seed 0</code></pre>
+<pre><code>python -m scenespec.train_plain \
+  --data scenespec/multi/data/sft_multi_v1.jsonl \
+  --tools_field tools \
+  --name run-m1 \
+  --out_dir /tmp/ckpt \
+  --report /tmp/ckpt/run-m1_train.json \
+  --epochs 2 \
+  --seed 0</code></pre>
   <h4>2. Score the sealed test</h4>
-<pre><code>python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json \
-  --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote</code></pre>
+<pre><code>python -m scenespec.eval \
+  --data scenespec/data/test_v0.jsonl \
+  --sizes scenespec/data/sizes_v3_test_reviewed.json \
+  --frozen_test_ok \
+  --seed 0 \
+  --bootstrap_mujoco \
+  --adapter Chidera123/gemma4-26b-a4b-lora-main \
+  --self_splice \
+  --donor_vote</code></pre>
   <h4>3. Make and score fresh tasks</h4>
 <pre><code>python -m scenespec.make_items --n 50 --seed 20261209 --out /tmp/fresh_tasks.jsonl
-python -m scenespec.eval --data /tmp/fresh_tasks.jsonl --seed 0 --bootstrap_mujoco \
-  --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote</code></pre>
+
+python -m scenespec.eval \
+  --data /tmp/fresh_tasks.jsonl \
+  --seed 0 \
+  --bootstrap_mujoco \
+  --adapter Chidera123/gemma4-26b-a4b-lora-main \
+  --self_splice \
+  --donor_vote</code></pre>
 </section>
 
 <section id="partners">

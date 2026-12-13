@@ -2651,3 +2651,10 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Same day: demo page restyled again to match the v2 draft (Inter Tight, Inter, JetBrains Mono; white, pill buttons,
   joined before/after panel). Style block and font links only; everything after the style block is byte-identical to
   the live Space. The same demo Space is embedded by both writeups.
+
+## 2026-12-13. The v2 layout becomes the main writeup
+
+- Participant's instruction: the main writeup (Chidera123/writeup, the address in submission.yaml) shows the v2 page.
+  competition/writeup_v2/index.html copied over competition/writeup_space/index.html and uploaded to that Space;
+  its README (title, settings) is unchanged. The manifest's writeup field is unchanged. Chidera123/writeup-v2 stays
+  up as it was. Numbers on the page are the ones already checked for v2; no score changed.

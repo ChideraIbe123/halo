@@ -3,438 +3,507 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task Sentence to Checked Robot Scene</title>
+<title>Task-to-Scene · Checked Robot Scenes</title>
 <meta name="description" content="Gemma 4 26B-A4B fine-tuned with Halo turns a one-line robot task into a MuJoCo scene a Franka arm can complete. 84.7% on the sealed test against 34.5% for base Gemma.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf8f3; --dot:#e6e1d6; --ink:#222019; --muted:#6d675c; --rule:#ddd6c8;
-  --accent:#8a6d3b; --accent-soft:#b9a582; --base:#c9c1b2; --ours:#4d6378;
-  --panel:#f3efe6; --code:#f1ece2;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#191815; --dot:#26241f; --ink:#ece7dc; --muted:#a39c8e; --rule:#37342d;
-    --accent:#cfae74; --accent-soft:#8f7a55; --base:#5a554b; --ours:#8aa6c2;
-    --panel:#211f1b; --code:#24221d;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#191815; --dot:#26241f; --ink:#ece7dc; --muted:#a39c8e; --rule:#37342d;
-  --accent:#cfae74; --accent-soft:#8f7a55; --base:#5a554b; --ours:#8aa6c2;
-  --panel:#211f1b; --code:#24221d;
+  --bg:#ffffff; --ink:#1b1b1a; --soft:#3c3c3a; --muted:#77766f; --faint:#a5a49d; --rule:#e8e7e2; --panel:#fafaf8;
+  --cream:#faf6ec; --cream-line:#efe7d3; --ours:#3f8f55; --ours-soft:#e9f3ec; --base:#d9584c; --base-soft:#fbeceb; --bar:#cfcfca;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{
-  margin:0; color:var(--ink); background-color:var(--bg);
-  background-image:radial-gradient(var(--dot) 1px, transparent 1px); background-size:22px 22px;
-  font-family:"Source Serif 4", Georgia, serif; font-size:17.5px; line-height:1.72;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:var(--ours);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{color:var(--accent)}
-nav{
-  position:sticky; top:0; z-index:5; background:color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter:blur(6px); border-bottom:1px solid var(--rule);
-}
-nav .in{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-nav .brand{font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:.2px}
-nav .links{display:flex;gap:18px;flex-wrap:wrap;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17px}
-nav .links a{color:var(--accent);text-decoration:none}
-nav .links a:hover{text-decoration:underline}
-@media (max-width:720px){nav .links{display:none}}
-main{max-width:1040px;margin:0 auto;padding:0 16px 80px}
-.wide{max-width:1200px;margin-left:50%;transform:translateX(-50%);width:calc(100vw - 32px)}
-header{padding:44px 0 4px}
-.kicker{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--accent);font-size:17px;margin:0 0 14px}
-h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,6vw,56px);line-height:1.08;margin:0 0 26px;letter-spacing:-.3px}
-h1 em{color:var(--accent);font-weight:500}
-h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-style:italic;color:var(--accent);font-size:34px;line-height:1.2;margin:0 0 18px}
-h3{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px;margin:34px 0 10px}
-.part{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--muted);font-size:17px;margin:0 0 4px}
-section{padding-top:40px}
-section::before{content:"";display:block;width:36px;border-top:1px solid var(--accent-soft);margin-bottom:22px}
-p{margin:0 0 18px}
-strong{font-weight:600}
-.lede{font-size:18.5px}
-.team{color:var(--muted);font-size:15.5px;margin:0 0 22px}
-.linkrow{display:flex;flex-wrap:wrap;gap:6px 0;font-size:15.5px;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
-.linkrow a{margin-right:6px}
-.linkrow span{color:var(--muted);margin-right:6px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.2px}
+b,strong{font-weight:500}
 
-/* bars */
-.bars{margin:30px 0 4px;border-top:1px solid var(--rule)}
-.bar{padding:14px 0 12px;border-bottom:1px solid var(--rule)}
-.bar .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.bar .label{font-size:15px}
-.bar .val{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1}
-.track{height:7px;background:color-mix(in srgb, var(--base) 35%, transparent);border-radius:4px;margin-top:9px;overflow:hidden}
-.fill{height:100%;border-radius:4px;background:var(--base)}
-.fill.ours{background:var(--ours)}
-.fill.acc{background:var(--accent)}
-.bar .note{font-size:13.5px;color:var(--muted);margin-top:6px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{font-family:"Inter Tight",sans-serif;font-weight:400;font-size:19px;letter-spacing:-.3px;white-space:nowrap}
+.brand small{font-family:Inter,sans-serif;font-size:12.5px;color:var(--muted);margin-left:10px;font-weight:300;letter-spacing:0}
+.tabs{display:flex;gap:16px;margin-left:4px}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;font-weight:400;padding:17px 0;border-bottom:2px solid transparent}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.navbtns{margin-left:auto;display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfcfca;border-radius:999px;padding:7px 15px;font-size:13.5px;font-weight:400;text-decoration:none;color:var(--ink);background:#fff;white-space:nowrap;cursor:pointer;font-family:inherit}
+.pill.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pill:hover{border-color:var(--ink)}
+.pill.big{padding:11px 22px;font-size:15px}
+.brand small{display:none}
+@media (max-width:900px){.tabs{display:none}}
+@media (max-width:560px){.navbtns .pill:not(.dark){display:none}.brand small{display:none}}
 
-/* paired score bars */
-.pair{padding:16px 0;border-bottom:1px solid var(--rule)}
-.pair .name{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:8px}
-.pair .name span:last-child{color:var(--muted)}
-.row{display:grid;grid-template-columns:86px 1fr 92px;align-items:center;gap:10px;font-size:13.5px;margin:4px 0}
-.row .who{color:var(--muted)}
-.row .num{text-align:right;font-variant-numeric:tabular-nums}
-.row .num b{font-weight:600}
-.legend{display:flex;gap:18px;font-size:13.5px;color:var(--muted);margin:14px 0 0}
-.legend i{display:inline-block;width:12px;height:7px;border-radius:3px;margin-right:6px;vertical-align:middle}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:72px 0 64px;border-bottom:1px solid var(--rule)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px}}
+.eyebrow{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+h1{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(34px,4.6vw,46px);line-height:1.1;letter-spacing:-1px;margin:0 0 18px}
+.lede{font-size:17px;color:var(--soft);margin:0 0 26px}
+.lede b{color:var(--ink)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.team{font-size:13px;color:var(--muted);margin:22px 0 0}
 
-/* tables */
-.tbl{overflow-x:auto;margin:20px 0 10px}
-table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.5}
-th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-th{font-weight:600;font-size:13px;color:var(--muted);text-transform:none;border-bottom:1px solid var(--ink)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:0;padding-left:12px;white-space:nowrap}
-tr.hl td{font-weight:600}
-.cap{font-size:13.5px;color:var(--muted);margin-top:6px}
+.card{border:1px solid var(--rule);border-radius:16px;background:var(--panel);padding:20px 20px 14px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{font-family:"Inter Tight",sans-serif;font-weight:400;font-size:16px;margin:0}
+.card .sub{font-size:12.5px;color:var(--muted);margin:2px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;padding:2px;background:#fff;flex-shrink:0}
+.seg button{border:0;background:none;font:inherit;font-size:12px;padding:4px 9px;border-radius:6px;color:var(--muted);cursor:pointer}
+.seg button.on{background:#555;color:#fff}
+.rank{display:grid;grid-template-columns:1fr 46px 1.2fr 64px;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;font-size:13.5px}
+.rank.ours{background:var(--ours-soft);color:var(--ours);font-weight:500}
+.rank.base{color:var(--base)}
+.rank .tag{font-size:11px;color:var(--faint)}
+.rank .val{text-align:right;font-size:12.5px}
+.track{height:7px;background:#ecebe6;border-radius:4px;overflow:hidden}
+.fill{height:100%;border-radius:4px;background:var(--bar);transition:width .5s}
+.ours .fill,.fill.ours{background:var(--ours)} .base .fill,.fill.base{background:var(--base)}
+.card-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);margin-top:10px;padding-top:12px;font-size:12px;color:var(--muted)}
+.card-foot a{color:var(--soft)}
 
-/* figures */
-figure{margin:28px 0}
-.frame{border:1px solid var(--rule);background:var(--panel);border-radius:6px;overflow:hidden}
+/* sections */
+section{padding:64px 0;border-bottom:1px solid var(--rule)}
+.num{font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-family:"Inter Tight",sans-serif;font-weight:400;font-size:29px;letter-spacing:-.6px;line-height:1.2;margin:0}
+h4{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:16.5px;margin:30px 0 8px}
+p{margin:0 0 14px;color:var(--soft)}
+.callout{background:var(--cream);border:1px solid var(--cream-line);border-radius:12px;padding:14px 18px;color:var(--soft);font-size:15px;margin:0 0 18px}
+.callout b{color:var(--ink)}
+.box{border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:#fff}
+.boxbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--rule)}
+.chips{display:inline-flex;border:1px solid var(--rule);border-radius:9px;padding:3px;gap:2px;background:var(--panel)}
+.chips button{border:0;background:none;font:inherit;font-size:12.5px;padding:5px 10px;border-radius:6px;color:var(--muted);cursor:pointer}
+.chips button.on{background:var(--ink);color:#fff}
+.btabs{display:inline-flex;border:1px solid var(--rule);border-radius:10px;padding:3px;gap:2px;background:var(--panel);flex-wrap:wrap}
+.btabs button{border:0;background:none;font:inherit;font-size:13.5px;padding:7px 12px;border-radius:7px;color:var(--muted);cursor:pointer}
+.btabs button.on{background:var(--ink);color:#fff}
+.meta{font-size:11.5px;color:var(--muted);text-transform:uppercase}
+.meta .pill{padding:3px 10px;font-size:11.5px;margin-left:6px}
+.pane{display:none}.pane.on{display:block}
+
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tscroll{overflow-x:auto}
+th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:10.5px;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);text-align:right;padding:13px 18px;border-bottom:1px solid var(--rule);vertical-align:bottom;overflow-wrap:anywhere;cursor:pointer;user-select:none}
+th:first-child,td:first-child{text-align:left}
+th.sorted{color:var(--ink)}
+td{padding:11px 18px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top;overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:13px}
+td:first-child{font-family:Inter,sans-serif;font-size:14.5px;font-weight:400}
+tr:last-child td{border-bottom:0}
+tr.ours td{background:var(--cream);color:var(--ours)}
+tr.ours td:first-child{font-weight:600;color:var(--ink)}
+tr.base td:first-child{color:var(--ink)}
+.badge{display:inline-block;font-family:Inter,sans-serif;font-size:11px;font-weight:400;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;color:var(--muted);margin-left:8px;vertical-align:1px}
+tr.ours .badge{border-color:#b9d9c2;color:var(--ours);background:var(--ours-soft)}
+.cellbar{display:inline-flex;align-items:center;gap:10px}
+.cellbar .track{width:56px;height:5px}
+.na{color:var(--faint)}
+.tnote{font-size:12.5px;color:var(--muted);padding:12px 18px;border-top:1px solid var(--rule);background:var(--panel)}
+
+/* grouped bars */
+.gb{padding:8px 18px 14px}
+.gb .grp{padding:14px 0;border-bottom:1px solid var(--rule)}
+.gb .grp:last-child{border-bottom:0}
+.gb .name{display:flex;justify-content:space-between;font-size:14.5px;font-weight:400;margin-bottom:8px}
+.gb .name span:last-child{font-size:12px;color:var(--muted)}
+.gb .row{display:grid;grid-template-columns:120px 1fr 110px;gap:12px;align-items:center;font-size:12.5px;margin:5px 0}
+.gb .row .who{color:var(--muted)}
+.gb .row .v{text-align:right}
+.gb .row.ours .v{color:var(--ours);font-weight:500}
+@media (max-width:560px){.gb .row{grid-template-columns:78px 1fr 86px}}
+
+/* demo, video */
+.frame{border:1px solid var(--rule);border-radius:16px;overflow:hidden;background:var(--panel)}
 .video{position:relative;aspect-ratio:16/9}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.demo iframe{display:block;width:100%;height:900px;border:0;background:#fff}
-figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.demo iframe{display:block;width:100%;height:980px;border:0;background:#fff}
+.cap{font-size:13px;color:var(--muted);margin:10px 0 0}
 
-ol,ul{padding-left:22px;margin:0 0 18px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 22px}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--rule);border-radius:14px;padding:16px;background:var(--panel)}
+.step .k{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.step h5{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:15.5px;margin:0 0 6px}
+.step p{font-size:14px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+ul,ol{padding-left:20px;margin:0 0 14px;color:var(--soft)}
 li{margin:0 0 8px}
-pre{
-  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.6;
-  background:var(--code);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;overflow-x:auto;margin:12px 0 20px
+li b{color:var(--ink)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.6;background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;overflow-x:auto;margin:8px 0 16px;color:var(--ink)}
+code{font-family:"JetBrains Mono",monospace;font-size:.86em;background:var(--panel);border:1px solid var(--rule);border-radius:5px;padding:1px 5px}
+pre code{background:none;border:0;padding:0;font-size:inherit}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 18px}
+@media (max-width:720px){.stats{grid-template-columns:1fr 1fr}}
+.stat{border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.stat .v{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:28px;letter-spacing:-.5px;line-height:1.1}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+.hero>*,.two>*,.steps>*,.stats>*{min-width:0}
+td.l{text-align:left;font-family:Inter,sans-serif;font-size:13.5px}
+.nb{white-space:nowrap}
+@media (max-width:640px){
+  th,td{padding:9px 8px;font-size:11.5px} td:first-child{font-size:13px} th{font-size:9.5px}
+  .cellbar .track{display:none} .badge{display:block;margin:3px 0 0;width:max-content;max-width:100%}
+  .boxbar{padding:12px} .tnote{padding:12px} .card{padding:16px 12px 12px} .rank{grid-template-columns:1fr 34px 1fr 52px;gap:6px;padding:7px 6px}
 }
-code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.84em;background:var(--code);padding:1px 5px;border-radius:3px}
-pre code{background:none;padding:0;font-size:inherit}
-.task{font-style:italic}
-.small{font-size:15px;color:var(--muted)}
-footer{max-width:1040px;margin:0 auto;padding:0 16px 60px;font-size:13.5px;color:var(--muted)}
-.theme{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0}
-@media (min-width:820px){
-  .bars{display:grid;grid-template-columns:repeat(3,1fr);column-gap:28px}
-  #results > div[style*="border-top"]{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
-  #training ol, #partners ul{columns:2;column-gap:36px}
-  #training li, #partners li{break-inside:avoid}
-}
+footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
 
-<nav><div class="in">
-  <div class="brand">task-to-scene</div>
-  <div class="links">
-    <a href="#demo">Demo</a><a href="#results">Results</a><a href="#training">Training</a><a href="#useful">Why</a><a href="#reproduce">Reproduce</a>
-    <button class="theme" id="themeBtn" aria-label="Toggle theme">◐ Theme</button>
+<nav><div class="wrap">
+  <div class="brand">Task-to-Scene<small>Gemma 4 26B-A4B · Halo 1.3.0</small></div>
+  <div class="tabs" id="tabs">
+    <a href="#problem">Problem</a><a href="#demo">Live demo</a><a href="#benchmarks">Benchmarks</a><a href="#method">Method</a><a href="#honest">Evals</a><a href="#useful">Why</a><a href="#reproduce">Reproduce</a>
+  </div>
+  <div class="navbtns">
+    <a class="pill" href="https://youtu.be/kJhezc3-rQQ" target="_blank" rel="noopener">Video ↗</a>
+    <a class="pill dark" href="https://huggingface.co/Chidera123/gemma4-26b-a4b-lora-main" target="_blank" rel="noopener">Model weights ↗</a>
   </div>
 </div></nav>
 
-<main>
+<main class="wrap">
 
-<header>
-  <p class="kicker">White Circle Halo Competition · ft-gemma track</p>
-  <h1>One sentence in, a robot scene that <em>actually works</em>.</h1>
-  <p class="team"><strong>Team lead:</strong> @ChideraIbe123 · <strong>Team:</strong> Chidera Ibe, Sumanth Kalluru</p>
-  <p class="lede">We fine-tuned <strong>Gemma 4 26B-A4B</strong> with <strong>Halo</strong> so it can turn a one-line robot task, like <span class="task">"put the fork inside the red bowl"</span>, into a MuJoCo scene that a Franka arm can actually complete. Base Gemma writes valid-looking JSON, but most of its scenes are broken: the fork is longer than the bowl, or the task is done before it starts. After fine-tuning, <strong>84.7%</strong> of sealed test tasks pass, against <strong>34.5%</strong> for base Gemma.</p>
-
-  <div class="bars">
-    <div class="bar">
-      <div class="top"><span class="label">Base Gemma 4 26B-A4B · sealed test</span><span class="val">34.5%</span></div>
-      <div class="track"><div class="fill" style="width:34.5%"></div></div>
-      <div class="note">79 of 229 tasks</div>
+<div class="hero">
+  <div>
+    <p class="eyebrow mono">Halo Competition · ft-gemma track</p>
+    <h1>One sentence in. A robot scene that actually works.</h1>
+    <p class="lede">Type a task like <i>"put the fork inside the red bowl"</i>. Our fine-tuned <b>Gemma 4 26B-A4B</b> writes the MuJoCo scene, and a physics checker makes sure the fork really fits the bowl. <b>84.7%</b> of sealed test tasks pass, against <b>34.5%</b> for base Gemma.</p>
+    <div class="ctas">
+      <a class="pill dark big" href="#demo">Try the live demo ↘</a>
+      <a class="pill big" href="#benchmarks">Compare models</a>
     </div>
-    <div class="bar">
-      <div class="top"><span class="label">Fine-tuned with Halo · sealed test, scored once</span><span class="val">84.7%</span></div>
-      <div class="track"><div class="fill ours" style="width:84.7%"></div></div>
-      <div class="note">194 of 229 tasks, less than a point below our dev score of 85.6%</div>
-    </div>
-    <div class="bar">
-      <div class="top"><span class="label">1,000 fresh tasks · ours against gpt-6.2-sol and grok-4.7</span><span class="val">690</span></div>
-      <div class="track"><div class="fill acc" style="width:69%"></div></div>
-      <div class="note">sol 677, grok 567, base Gemma 156, at about a quarter of the cost per passing scene</div>
-    </div>
+    <p class="team">Team lead: @ChideraIbe123 · Team: Chidera Ibe, Sumanth Kalluru</p>
   </div>
-
-  <div class="linkrow">
-    <a href="https://youtu.be/kJhezc3-rQQ" target="_blank" rel="noopener">Video</a><span>·</span>
-    <a href="#demo">Live demo</a><span>·</span>
-    <a href="https://huggingface.co/Chidera123/gemma4-26b-a4b-lora-main" target="_blank" rel="noopener">Model</a><span>·</span>
-    <a href="https://huggingface.co/datasets/Chidera123/gemma4-lora-main-files" target="_blank" rel="noopener">Training data</a><span>·</span>
-    <a href="https://github.com/ChideraIbe123/halo" target="_blank" rel="noopener">Code</a>
-  </div>
-</header>
-
-<section>
-  <figure class="wide" style="max-width:1040px">
-    <div class="frame video">
-      <iframe src="https://www.youtube-nocookie.com/embed/kJhezc3-rQQ" title="Entry video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="card">
+    <div class="card-top">
+      <div><h3 id="cardTitle">#1 on our dev set</h3><p class="sub" id="cardSub">257 tasks · share of scenes that pass the checker</p></div>
+      <div class="seg" id="cardSeg"><button class="on" data-k="dev">Dev</button><button data-k="gen">Fresh 1,000</button></div>
     </div>
-    <figcaption>Two minutes: the same tasks given to base Gemma and to our model, built and run in MuJoCo.</figcaption>
-  </figure>
+    <div id="cardRows"></div>
+    <div class="card-foot"><span id="cardFoot">Best prompt per model · same checker for all</span><a href="#benchmarks">All 11 systems ↓</a></div>
+  </div>
+</div>
+
+<section style="padding-top:44px">
+  <div class="frame video">
+    <iframe src="https://www.youtube-nocookie.com/embed/kJhezc3-rQQ" title="Entry video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  <p class="cap">Two minutes: the same tasks given to base Gemma and to our model, built and run in MuJoCo.</p>
 </section>
 
 <section id="problem">
-  <p class="part">The problem</p>
-  <h2>Base Gemma knows sizes, not fit</h2>
-  <p>Robot learning needs a lot of simulated scenes, and right now people mostly build them by hand. Base Gemma can write the JSON, but it fails 182 of 257 tasks on our dev set. In our opening example it writes a 0.20 m fork and a bowl with a 0.16 m opening, so the fork can never go in.</p>
-  <div class="tbl"><table>
-    <thead><tr><th>First failed check, 182 failed dev tasks</th><th class="n">Tasks</th></tr></thead>
-    <tbody>
-      <tr><td>Object does not fit inside the target</td><td class="n">90</td></tr>
-      <tr><td>Target size outside its real range</td><td class="n">35</td></tr>
-      <tr><td>Object already inside the goal at the start</td><td class="n">21</td></tr>
-      <tr><td>Object size outside its real range</td><td class="n">20</td></tr>
-      <tr><td>Output that does not parse</td><td class="n">12</td></tr>
-      <tr><td>Wrong target type for the task</td><td class="n">4</td></tr>
-    </tbody>
-  </table></div>
-  <p>Base Gemma mostly knows how big things are: 202 of its 245 object sizes are in a realistic range. What it misses is how objects relate, like whether the object fits in its container, or whether the task is already done before it starts. That is what fine-tuning taught it.</p>
+  <div class="head"><div><p class="num mono">01 The problem</p><h2>Base Gemma knows sizes, not fit.</h2></div></div>
+  <div class="two">
+    <div>
+      <p>Robot learning needs a lot of simulated scenes, and right now people mostly build them by hand. Base Gemma can write the JSON, but it fails <b>182 of 257</b> tasks on our dev set. In our opening example it writes a 0.20 m fork and a bowl with a 0.16 m opening, so the fork can never go in.</p>
+      <p>Base Gemma mostly knows how big things are: 202 of its 245 object sizes are in a realistic range. What it misses is how objects relate, like whether the object fits in its container, or whether the task is already done before it starts. That is what fine-tuning taught it.</p>
+    </div>
+    <div class="box">
+      <div class="boxbar"><div class="meta mono">First failed check · 182 failed dev tasks</div></div>
+      <div class="gb" id="failBars"></div>
+    </div>
+  </div>
 </section>
 
 <section id="demo">
-  <p class="part">Try it</p>
-  <h2>Live demo</h2>
-  <p>Type a task. The demo runs base Gemma and our model on the same sentence, builds both scenes and runs the checks. Requests are rate limited, so a run may take a few seconds to start.</p>
-  <figure class="wide">
-    <div class="frame demo">
-      <iframe src="https://chidera123-demo.static.hf.space" title="Live demo" loading="lazy" allow="clipboard-write; fullscreen"></iframe>
+  <div class="head"><div><p class="num mono">02 Live demo</p><h2>Type a task. Watch both models build it.</h2></div></div>
+  <p>The demo runs base Gemma and our model on the same sentence, builds both scenes and runs the checks. Live requests are rate limited; the stored examples load instantly.</p>
+  <div class="frame demo"><iframe src="https://chidera123-demo.static.hf.space" title="Live demo" loading="lazy" allow="clipboard-write; fullscreen"></iframe></div>
+  <p class="cap">If the frame does not load, open the demo on <a href="https://huggingface.co/spaces/Chidera123/demo" target="_blank" rel="noopener">its own page</a>.</p>
+</section>
+
+<section id="benchmarks">
+  <div class="head">
+    <div><p class="num mono">03 Benchmarks</p><h2>How it compares.</h2></div>
+    <div class="btabs" id="btabs">
+      <button class="on" data-p="lb">Leaderboard</button><button data-p="fresh">Fresh 1,000</button><button data-p="sets">Every set</button><button data-p="general">General skills</button>
     </div>
-    <figcaption>If the frame does not load, open the demo on <a href="https://huggingface.co/spaces/Chidera123/demo" target="_blank" rel="noopener">its own page</a>.</figcaption>
-  </figure>
-</section>
-
-<section id="built">
-  <p class="part">The pipeline</p>
-  <h2>What we built</h2>
-  <p>The model writes a small JSON scene spec. Everything after that is fixed code, and the model never moves the arm.</p>
-  <ol>
-    <li><strong>Input.</strong> A short task sentence like <span class="task">"put the fork in the bowl"</span>. Our tasks come from DROID, a large public dataset of real robot arm recordings, where each recording is labeled with a sentence like that.</li>
-    <li><strong>The spec.</strong> The model writes one object as a box and one target, each with a size, a spot on the table and a rotation. The compiler works out height and mass.</li>
-    <li><strong>The scene.</strong> MuJoCo builds it with the Franka arm from MuJoCo Menagerie.</li>
-    <li><strong>The checks.</strong> The checker makes sure the output is valid, the sizes are realistic, the object fits, and the scene settles under gravity. A scripted arm then tries the task, and we report that separately.</li>
-  </ol>
-  <p>A task passes when the output is valid, the sizes and fit are right, and the scene settles. That is the score everywhere on this page. We also built a version for scenes with 2 to 4 objects.</p>
-  <p>The arm is left out of the pass on purpose. The model only writes the scene and the arm runs fixed scripted code, so a missed grasp would mostly measure the controller, not the model. The size check needs a real size range for the object and the target. 71 of the 300 test tasks name something with no range on file, so they can't be graded, and we score the test out of 229.</p>
-</section>
-
-<section id="results">
-  <p class="part">Results</p>
-  <h2>More than double on every set</h2>
-  <p>Each set has a job. The sealed test gives the headline number. Set A uses object names never seen in training. The generated tasks let anyone make fresh ones. Multi-object tests harder scenes. The general checks show nothing else broke.</p>
-
-  <div class="legend"><span><i style="background:var(--base)"></i>Base Gemma</span><span><i style="background:var(--ours)"></i>Fine-tuned entry</span></div>
-  <div style="border-top:1px solid var(--rule);margin-top:10px">
-    <div class="pair"><div class="name"><span><strong>Sealed test</strong>, scored once</span><span>229 tasks</span></div>
-      <div class="row"><span class="who">Base</span><div class="track" style="margin:0"><div class="fill" style="width:34.5%"></div></div><span class="num">79 · 34.5%</span></div>
-      <div class="row"><span class="who">Ours</span><div class="track" style="margin:0"><div class="fill ours" style="width:84.7%"></div></div><span class="num"><b>194 · 84.7%</b></span></div></div>
-    <div class="pair"><div class="name"><span><strong>Dev set</strong></span><span>257 tasks</span></div>
-      <div class="row"><span class="who">Base</span><div class="track" style="margin:0"><div class="fill" style="width:29.2%"></div></div><span class="num">75 · 29.2%</span></div>
-      <div class="row"><span class="who">Ours</span><div class="track" style="margin:0"><div class="fill ours" style="width:85.6%"></div></div><span class="num"><b>220 · 85.6%</b></span></div></div>
-    <div class="pair"><div class="name"><span><strong>Set A</strong>, 70 held-out object names</span><span>210 tasks</span></div>
-      <div class="row"><span class="who">Base</span><div class="track" style="margin:0"><div class="fill" style="width:28.1%"></div></div><span class="num">59 · 28.1%</span></div>
-      <div class="row"><span class="who">Ours</span><div class="track" style="margin:0"><div class="fill ours" style="width:80%"></div></div><span class="num"><b>168 · 80.0%</b></span></div></div>
-    <div class="pair"><div class="name"><span><strong>Generated tasks</strong>, seed 20261208</span><span>1,000 tasks</span></div>
-      <div class="row"><span class="who">Base</span><div class="track" style="margin:0"><div class="fill" style="width:15.6%"></div></div><span class="num">156 · 15.6%</span></div>
-      <div class="row"><span class="who">Ours</span><div class="track" style="margin:0"><div class="fill ours" style="width:69%"></div></div><span class="num"><b>690 · 69.0%</b></span></div></div>
-    <div class="pair"><div class="name"><span><strong>Multi-object</strong>, new templates</span><span>300 tasks</span></div>
-      <div class="row"><span class="who">Base</span><div class="track" style="margin:0"><div class="fill" style="width:4.7%"></div></div><span class="num">14 · 4.7%</span></div>
-      <div class="row"><span class="who">Ours</span><div class="track" style="margin:0"><div class="fill ours" style="width:51.7%"></div></div><span class="num"><b>155 · 51.7%</b></span></div></div>
   </div>
-  <p class="cap">71 of the 300 test tasks have no size range on file, so we score the test out of 229. Base Gemma on multi-object is given examples in the prompt.</p>
+  <div class="callout" id="bcallout"></div>
 
-  <h3>Against frontier models, same 1,000 tasks</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>System</th><th class="n">Passed</th><th class="n">Seen names, of 500</th><th class="n">Unseen names, of 500</th><th class="n">Cost per passing scene</th></tr></thead>
-    <tbody>
-      <tr class="hl"><td>Our entry, fine-tuned</td><td class="n">690</td><td class="n">452</td><td class="n">238</td><td class="n">$0.0024</td></tr>
-      <tr><td>gpt-6.2-sol, with examples</td><td class="n">677</td><td class="n">411</td><td class="n"><strong>266</strong></td><td class="n">$0.0098</td></tr>
-      <tr><td>grok-4.7, with examples</td><td class="n">567</td><td class="n">346</td><td class="n">221</td><td class="n">$0.0165</td></tr>
-    </tbody>
-  </table></div>
-  <p class="cap">We beat both models overall and on object names we trained on. Our cost is GPU time on Modal, measured on the 6,000-scene run with an earlier adapter. The other two are API prices.</p>
+  <div class="pane on" id="p-lb">
+    <div class="box">
+      <div class="boxbar">
+        <div class="chips" id="lbFilter"><button class="on" data-f="all">All models</button><button data-f="open">Open weights</button><button data-f="api">Closed APIs</button></div>
+        <div class="meta mono">Dev set · 257 tasks · stages 1 to 3<span class="pill" id="lbCount"></span></div>
+      </div>
+      <div class="tscroll"><table id="lbTable"><thead><tr>
+        <th data-s="name">Model</th><th data-s="best">Best ▾</th><th data-s="plain">Plain prompt</th><th data-s="ex">With examples</th>
+      </tr></thead><tbody></tbody></table></div>
+      <div class="tnote">Pass = valid output, real sizes, the object fits, and the scene settles. "With examples" adds a few worked examples to the prompt. Our entry uses its own short prompt; base Gemma's few-shot score on dev was not recorded.</div>
+    </div>
+  </div>
 
-  <h3>General skills</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Check</th><th class="n">Base</th><th class="n">Ours</th></tr></thead>
-    <tbody>
-      <tr><td>MMLU</td><td class="n">820</td><td class="n">817</td></tr>
-      <tr><td>GSM8K</td><td class="n">293</td><td class="n">290</td></tr>
-      <tr><td>IFEval</td><td class="n">169</td><td class="n">171</td></tr>
-      <tr><td>Tool calling</td><td class="n">166</td><td class="n">164</td></tr>
-    </tbody>
-  </table></div>
-  <p class="cap">All four stayed above the bars in our promotion rule. Tool calls landed exactly on the bar.</p>
+  <div class="pane" id="p-fresh">
+    <div class="box">
+      <div class="boxbar"><div class="meta mono">1,000 generated tasks · seed 20261208 · 500 seen names, 500 unseen</div></div>
+      <div class="tscroll"><table><thead><tr><th>System</th><th>Passed</th><th>Seen names, of 500</th><th>Unseen names, of 500</th><th>Cost per passing scene</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>Our entry<span class="badge">26B · Halo LoRA</span></td><td>690</td><td>452</td><td>238</td><td>$0.0024*</td></tr>
+        <tr><td>gpt-6.2-sol, with examples<span class="badge">OpenAI · API</span></td><td>677</td><td>411</td><td><b>266</b></td><td>$0.0143</td></tr>
+        <tr><td>grok-4.7, with examples<span class="badge">xAI · API</span></td><td>567</td><td>346</td><td>221</td><td>$0.0224</td></tr>
+        <tr class="base"><td>Base Gemma 4 26B<span class="badge">26B · Base</span></td><td>156</td><td>110</td><td>46</td><td class="na">—</td></tr>
+      </tbody></table></div>
+      <div class="tnote">Anyone can make these tasks again with our generator. sol beats us on names we never trained on, 266 to 238. API cost is the measured bill for the 1,000 answers (sol $9.71, grok $12.68) divided by passing scenes. *Ours is GPU time on Modal per passing scene, measured on the 6,000-scene run with an earlier adapter.</div>
+    </div>
+  </div>
+
+  <div class="pane" id="p-sets">
+    <div class="box">
+      <div class="boxbar"><div class="meta mono">Base Gemma vs our entry · every eval set</div>
+        <div class="meta mono"><span style="color:var(--base)">■</span> Base &nbsp; <span style="color:var(--ours)">■</span> Ours</div></div>
+      <div class="gb" id="setsBars"></div>
+      <div class="tnote">The sealed test was scored once, on December 8, with the rule written down first. 71 of its 300 tasks name something with no size range on file, so it is scored out of 229. Set A uses 70 object names never seen in training. Base Gemma on multi-object is given examples in the prompt.</div>
+    </div>
+  </div>
+
+  <div class="pane" id="p-general">
+    <div class="box">
+      <div class="boxbar"><div class="meta mono">General checks · base vs fine-tuned · bar set before training</div></div>
+      <div class="tscroll"><table><thead><tr><th>Check</th><th>Base Gemma</th><th>Ours</th><th>Bar to pass</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>MMLU</td><td>820</td><td>817</td><td>800</td><td>−3</td></tr>
+        <tr><td>GSM8K</td><td>293</td><td>290</td><td>287</td><td>−3</td></tr>
+        <tr><td>IFEval</td><td>169</td><td>171</td><td>165</td><td>+2</td></tr>
+        <tr><td>Tool calling</td><td>166</td><td>164</td><td>164</td><td>−2</td></tr>
+      </tbody></table></div>
+      <div class="tnote">Fine-tuning kept Gemma's other skills: all four checks stayed at or above the bar in our promotion rule. Tool calls landed exactly on it.</div>
+    </div>
+  </div>
+
 </section>
 
-<section id="training">
-  <p class="part">Method</p>
-  <h2>How we trained it</h2>
-  <h3>Training data</h3>
-  <p>26,679 rows, each a task sentence paired with a scene spec that passes the checker, made in five steps:</p>
-  <ol>
-    <li><strong>Sentences.</strong> A generator writes task sentences from the object and target names in the size table, using many sentence templates. Held-out names never go into training.</li>
-    <li><strong>Answers.</strong> Several writers propose a scene spec for each sentence: gpt-6.2-sol, base Gemma with a few examples, and our earlier adapters.</li>
-    <li><strong>Filter.</strong> The checker runs every answer, and we keep only the ones that pass, so every scene row is a scene that builds and settles. The size ranges it checks against come from real object sizes we pulled from the web with Firecrawl.</li>
-    <li><strong>Replay.</strong> We mix in general prompts from Alpaca, GSM8K and Glaive with base Gemma's own answers, so fine-tuning doesn't erase its other skills.</li>
-    <li><strong>Multi-object.</strong> 6,000 rows in the multi-object format, with 2 to 4 boxes per scene, also kept only if they pass the checker.</li>
-  </ol>
+<section id="method">
+  <div class="head"><div><p class="num mono">04 Method</p><h2>The model writes the scene. Fixed code checks it.</h2></div></div>
+  <div class="steps">
+    <div class="step"><div class="k mono">Input</div><h5>A task sentence</h5><p>"put the fork in the bowl". Tasks come from DROID, a large public dataset of real robot arm recordings.</p></div>
+    <div class="step"><div class="k mono">Model</div><h5>A JSON scene spec</h5><p>One object as a box and one target, each with a size, a spot on the table and a rotation.</p></div>
+    <div class="step"><div class="k mono">Compiler</div><h5>A MuJoCo scene</h5><p>Built with the Franka arm from MuJoCo Menagerie. The compiler works out height and mass.</p></div>
+    <div class="step"><div class="k mono">Checker</div><h5>Pass or fail</h5><p>Valid output, realistic sizes, the object fits, the scene settles under gravity.</p></div>
+  </div>
+  <p>A task passes when the output is valid, the sizes and fit are right, and the scene settles. That is the score everywhere on this page. A scripted arm then tries the task, and we report that separately. The arm is left out of the pass on purpose: the model only writes the scene and the arm runs fixed scripted code, so a missed grasp would mostly measure the controller, not the model.</p>
 
-  <h3>Example training row</h3>
-  <p>Each row is a prompt with the task and the format rules, and the answer the model learns to give: one JSON spec. A real row from our data, for <span class="task">"put the thimble inside the white mug"</span>:</p>
+  <div class="two">
+    <div>
+      <h4>Training data</h4>
+      <p>26,679 rows, each a task sentence paired with a scene spec that passes the checker:</p>
+      <ol>
+        <li><b>Sentences.</b> A generator writes tasks from the size table's names. Held-out names never go into training.</li>
+        <li><b>Answers.</b> gpt-6.2-sol, base Gemma with examples and our earlier adapters each propose a spec.</li>
+        <li><b>Filter.</b> Only answers that pass the checker are kept, against real sizes pulled from the web with Firecrawl.</li>
+        <li><b>Replay.</b> Alpaca, GSM8K and Glaive prompts with base Gemma's own answers, so other skills survive.</li>
+        <li><b>Multi-object.</b> 6,000 rows with 2 to 4 boxes per scene, also checker-filtered.</li>
+      </ol>
+    </div>
+    <div>
+      <h4>Example row: "put the thimble inside the white mug"</h4>
 <pre><code>{"version": 0,
  "object": {"shape": "box", "size_m": [0.018, 0.018, 0.023],
             "xy_m": [0.42, -0.12], "yaw_rad": 0.0},
- "target": {"kind": "container", "footprint": "round", "half_m": 0.038,
-            "height_m": 0.09, "xy_m": [0.57, 0.12]}}</code></pre>
-  <p>In words: a thimble about 1.8 cm across and 2.3 cm tall, and a round mug with a 3.8 cm radius and 9 cm height, so the thimble fits inside. Positions are in metres on the table.</p>
+ "target": {"kind": "container", "footprint": "round",
+            "half_m": 0.038, "height_m": 0.09, "xy_m": [0.57, 0.12]}}</code></pre>
+      <p>A thimble 1.8 cm across in a mug with a 3.8 cm radius, so it fits. Positions are in metres on the table.</p>
+    </div>
+  </div>
 
-  <h3>Training setup</h3>
-  <ul>
-    <li><strong>Size table.</strong> 7,775 object names with real size ranges, built with Firecrawl as described below.</li>
-    <li><strong>Fine-tuning.</strong> Halo SFT with LoRA, rank 64 and alpha 128, on the q, k, v and o projections. Learning rate 1e-4 with cosine decay, batch size 4, 2 epochs. One run takes about 85 minutes on one H200.</li>
-    <li><strong>New object names.</strong> When the model sees a name it never trained on, three quick helpers each guess a size: base Gemma with a few examples, our adapter at half strength, and a direct size question. We take the middle guess and put it into the answer. On the test set this raised unseen objects from 52 to 69 out of 89, and it takes about 2.6 times the GPU time.</li>
-  </ul>
+  <h4>Training setup</h4>
+  <div class="stats">
+    <div class="stat"><div class="v">7,775</div><div class="l">object names with real size ranges</div></div>
+    <div class="stat"><div class="v">r64 · α128</div><div class="l">LoRA on q, k, v, o</div></div>
+    <div class="stat"><div class="v">2 epochs</div><div class="l">lr 1e-4 cosine, batch 4</div></div>
+    <div class="stat"><div class="v">85 min</div><div class="l">one run on one H200</div></div>
+  </div>
+  <p><b>New object names.</b> When the model sees a name it never trained on, three quick helpers each guess a size: base Gemma with examples, our adapter at half strength, and a direct size question. We take the middle guess. On the test set this raised unseen objects from 52 to 69 of 89, for about 2.6 times the GPU time.</p>
 </section>
 
 <section id="honest">
-  <p class="part">Evaluation</p>
-  <h2>Keeping the evals honest</h2>
-  <ul>
-    <li>One checker filters the training data and scores every eval, so a pass always means the same thing.</li>
-    <li>Set A uses 70 object names that never appear in training. The unseen half of the 1,000 fresh tasks uses 229 held-out names.</li>
-    <li>We found zero exact matches between the training rows and any eval set.</li>
-    <li>We ran the sealed test once, on December 8, with the rule written down beforehand. Decoding is greedy, so reruns give the same answers.</li>
-    <li>Retraining from scratch gave 223 of 257 on dev, and rerunning the eval from a fresh clone gave the same scores.</li>
-  </ul>
+  <div class="head"><div><p class="num mono">05 Evals</p><h2>Keeping the evals honest.</h2></div></div>
+  <div class="two">
+    <ul>
+      <li>One checker filters the training data and scores every eval, so a pass always means the same thing.</li>
+      <li>Set A uses 70 object names that never appear in training. The unseen half of the 1,000 fresh tasks uses 229 held-out names.</li>
+      <li>Zero exact matches between training rows and any eval set.</li>
+    </ul>
+    <ul>
+      <li>The sealed test ran once, on December 8, with the rule written down beforehand. Decoding is greedy, so reruns give the same answers.</li>
+      <li>Retraining from scratch gave 223 of 257 on dev, and rerunning the eval from a fresh clone gave identical scores.</li>
+      <li>71 test tasks name something with no size range on file. They can't be graded, so the test is scored out of 229.</li>
+    </ul>
+  </div>
 </section>
 
 <section id="useful">
-  <p class="part">Applications</p>
-  <h2>Why it's useful</h2>
+  <div class="head"><div><p class="num mono">06 Applications</p><h2>Why it's useful.</h2></div></div>
   <p>We've worked in robotics simulation, and the hardest part we keep running into is building scenes quickly. The toughest piece of that is getting object sizes right. A scene only works if every object is close to its real size: a fork a few centimeters too long won't fit the bowl, and the arm fails. Tools that build scenes with AI, like <a href="https://scenesmith.github.io/" target="_blank" rel="noopener">SceneSmith</a>, use several agents across multiple stages to make one scene, and language models on their own often get sizes wrong. We wanted something simpler for the basic setups people use all the time in sim: one sentence in, a tabletop scene out, with sizes checked against real objects. Anyone with a GPU can use it to make checked robot scenes in bulk, for about a quarter of a cent each.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">6,000</div><div class="l">task sentences in one run, 97.1% passed</div></div>
+    <div class="stat"><div class="v">$14.20</div><div class="l">total for that run on Modal</div></div>
+    <div class="stat"><div class="v">62.0%</div><div class="l">pick-and-place policy trained on our scenes (scripted arm: 87.6%)</div></div>
+    <div class="stat"><div class="v">Offline</div><div class="l">open weights, no API bill</div></div>
+  </div>
   <ul>
-    <li><strong>Scale.</strong> We ran 6,000 task sentences, 4,012 from DROID and 1,988 generated. 97.1% of the scenes passed, for $14.20 in total. That run used an earlier adapter, and many of its 2,229 object names had no size range on file, so the size check couldn't apply to those.</li>
-    <li><strong>Training a policy.</strong> Once we spread out object positions with a layout sampler, a pick-and-place policy trained on these scenes scored 57.8% and 62.0% across two training seeds on a held-back test. The scripted arm reaches 87.6% there.</li>
-    <li><strong>Runs offline.</strong> The weights are open, so a lab can make data without an API bill or sending anything out.</li>
+    <li><b>Scale.</b> We ran 6,000 task sentences, 4,012 from DROID and 1,988 generated. 97.1% of the scenes passed, for $14.20 in total. That run used an earlier adapter, and many of its 2,229 object names had no size range on file, so the size check couldn't apply to those.</li>
+    <li><b>Training a policy.</b> Once we spread out object positions with a layout sampler, a pick-and-place policy trained on these scenes scored 57.8% and 62.0% across two training seeds on a held-back test. The scripted arm reaches 87.6% there.</li>
+    <li><b>Runs offline.</b> The weights are open, so a lab can make data without an API bill or sending anything out.</li>
   </ul>
 </section>
 
 <section id="limits">
-  <p class="part">Limits</p>
-  <h2>What didn't work</h2>
+  <div class="head"><div><p class="num mono">07 Limits</p><h2>What didn't work.</h2></div></div>
   <ul>
-    <li><strong>Not better scene for scene.</strong> A policy trained on our scenes does about as well as one trained on base Gemma's passing scenes, 54.4% against 53.4 to 56.4%. Our advantage is yield: 85.6% of our scenes pass, against 29.2% for base Gemma.</li>
-    <li><strong>Repeated layouts.</strong> The model puts the object in the same spot in 47% of scenes.</li>
-    <li><strong>Unseen names.</strong> gpt-6.2-sol beats our model on object names it never trained on, 266 to 238. grok-4.7 does not, at 221.</li>
-    <li><strong>Boxes only.</strong> The physics runs on the box sizes the model predicts. For the demo and video, we take a real 3D shape of the same kind of object from NVIDIA's USDCraft-10K set and scale it to fit that box, so it looks real while the physics stays the same.</li>
+    <li><b>Not better scene for scene.</b> A policy trained on our scenes does about as well as one trained on base Gemma's passing scenes, 54.4% against 53.4 to 56.4%. Our advantage is yield: 85.6% of our scenes pass, against 29.2% for base Gemma.</li>
+    <li><b>Repeated layouts.</b> The model puts the object in the same spot in 47% of scenes.</li>
+    <li><b>Unseen names.</b> gpt-6.2-sol beats our model on object names it never trained on, 266 to 238. grok-4.7 does not, at 221.</li>
+    <li><b>Boxes only.</b> The physics runs on the box sizes the model predicts. For the demo and video, we take a real 3D shape of the same kind of object from NVIDIA's USDCraft-10K set and scale it to fit that box, so it looks real while the physics stays the same.</li>
   </ul>
 </section>
 
 <section id="reproduce">
-  <p class="part">Reproduce</p>
-  <h2>How to reproduce</h2>
+  <div class="head"><div><p class="num mono">08 Reproduce</p><h2>Three commands.</h2></div></div>
   <p>Everything runs from our public repo in the Halo 1.3.0 container. The training recipe is <code>scenespec/configs/gemma4-26b-a4b-sft-lora.yaml</code>.</p>
-  <h3>1. Train the model</h3>
-<pre><code>python -m scenespec.train_plain \
-  --data scenespec/multi/data/sft_multi_v1.jsonl \
-  --tools_field tools \
-  --name run-m1 \
-  --out_dir /tmp/ckpt \
-  --report /tmp/ckpt/run-m1_train.json \
-  --epochs 2 \
-  --seed 0</code></pre>
-  <h3>2. Score the sealed test</h3>
-<pre><code>python -m scenespec.eval \
-  --data scenespec/data/test_v0.jsonl \
-  --sizes scenespec/data/sizes_v3_test_reviewed.json \
-  --frozen_test_ok \
-  --seed 0 \
-  --bootstrap_mujoco \
-  --adapter Chidera123/gemma4-26b-a4b-lora-main \
-  --self_splice \
-  --donor_vote</code></pre>
-  <h3>3. Make and score fresh tasks</h3>
+  <h4>1. Train the model</h4>
+<pre><code>python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools \
+  --name run-m1 --out_dir /tmp/ckpt --report /tmp/ckpt/run-m1_train.json --epochs 2 --seed 0</code></pre>
+  <h4>2. Score the sealed test</h4>
+<pre><code>python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json \
+  --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote</code></pre>
+  <h4>3. Make and score fresh tasks</h4>
 <pre><code>python -m scenespec.make_items --n 50 --seed 20261209 --out /tmp/fresh_tasks.jsonl
-
-python -m scenespec.eval \
-  --data /tmp/fresh_tasks.jsonl \
-  --seed 0 \
-  --bootstrap_mujoco \
-  --adapter Chidera123/gemma4-26b-a4b-lora-main \
-  --self_splice \
-  --donor_vote</code></pre>
+python -m scenespec.eval --data /tmp/fresh_tasks.jsonl --seed 0 --bootstrap_mujoco \
+  --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote</code></pre>
 </section>
 
 <section id="partners">
-  <p class="part">Partner tracks</p>
-  <h2>How we used Modal, Firecrawl and Nebius</h2>
-  <h3>Modal: every GPU job for the final entry, about $216 of credit</h3>
-  <ul>
-    <li><strong>Training.</strong> The final adapter in one H200 run of about 85 minutes, plus a clean retrain from a fresh copy that scored 223 of 257 on dev.</li>
-    <li><strong>Evaluation.</strong> The evals behind the final entry's numbers, including the sealed test in one H200 job of 1,256.5 seconds for about $2.01.</li>
-    <li><strong>Scale.</strong> The 6,000-scene run in 3 H200 jobs, 2.6 GPU hours and $14.20 in total including the CPU checks.</li>
-    <li><strong>Live demo.</strong> An endpoint that answers in under 5 seconds with a job id, then runs base Gemma and our model side by side on an A100. A warm request costs about $0.06 and a cold one about $0.20, under daily and total limits.</li>
-    <li><strong>Shapes and video.</strong> 5,280 NVIDIA USDCraft shapes converted to MuJoCo meshes, and the video rendered on Modal T4s and CPUs.</li>
-  </ul>
-  <h3>Firecrawl: real object sizes, 8,997 credits</h3>
-  <p>The checker grades every scene against a size table of 7,775 object names, so the table has to match real objects. Firecrawl ran web searches and page scrapes for pages that list real dimensions, gpt-6.2-sol read those pages to pull out sizes, and gpt-6.2-astra and grok-4.7 agreed on a range for each name. Firecrawl also supplied the size evidence for the dev, test and held-out names, and for the sample we checked by hand.</p>
-  <h3>Nebius Token Factory: open-model comparison, $23.52</h3>
-  <p>We ran five open models through Token Factory on our dev set and 150 generated tasks: DeepSeek-V4-Pro, Kimi-K3.1-Pro, GLM-5.4, Nemotron-3-Ultra and muse-spark-open. That took 4,201 requests and about 14 million tokens, and it let us compare our fine-tuned 26B model with much larger open models on the same tasks. All five scored below our model and below gpt-6.2-sol and grok-4.7, which is why the frontier table shows only those two. The best of them, Kimi-K3.1-Pro with examples, passed 193 of 257 dev tasks, against 220 for our entry.</p>
-</section>
+  <div class="head"><div><p class="num mono">09 Platforms</p><h2>Modal, Firecrawl and Nebius.</h2></div></div>
+  <div class="two">
+    <div>
+      <h4>Modal · about $216 of credit</h4>
+      <ul>
+        <li><b>Training.</b> The final adapter in one H200 run of about 85 minutes, plus a clean retrain that scored 223 of 257.</li>
+        <li><b>Evaluation.</b> Every eval behind the entry, including the sealed test: one H200 job, 1,256.5 s, about $2.01.</li>
+        <li><b>Scale.</b> The 6,000-scene run: 3 H200 jobs, 2.6 GPU hours, $14.20 with the CPU checks.</li>
+        <li><b>Live demo.</b> Base Gemma and our model side by side on an A100: about $0.06 warm, $0.20 cold, under daily and total limits.</li>
+        <li><b>Shapes and video.</b> 5,280 USDCraft shapes converted to MuJoCo meshes; the video rendered on T4s and CPUs.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Firecrawl · 8,997 credits</h4>
+      <p>The checker grades every scene against a size table of 7,775 names, so the table has to match real objects. Firecrawl searched and scraped pages listing real dimensions, gpt-6.2-sol read them, and gpt-6.2-astra and grok-4.7 agreed on a range per name.</p>
+      <h4>Nebius Token Factory · $23.52</h4>
+      <p>Five open models on dev and 150 generated tasks: 4,201 requests, about 14 million tokens. All five scored below our model; the best, Kimi-K3.1-Pro with examples, passed 193 of 257 against our 220.</p>
+    </div>
+  </div>
 
-<section id="platforms">
-  <p class="part">Platforms used</p>
-  <h2>Spend by platform</h2>
-  <div class="tbl"><table>
-    <thead><tr><th>Platform</th><th>What ran there</th><th class="n">Usage</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Halo</strong></td><td>SFT with LoRA, Halo 1.3.0</td><td class="n">Training framework</td></tr>
-      <tr><td><strong>Modal</strong></td><td>Final adapter on 1×H200, about 85 minutes. Also evals, the sealed test, the 6,000-scene run, the live demo backend, shape conversion and video renders</td><td class="n">~$216 credit</td></tr>
-      <tr><td><strong>Hugging Face</strong></td><td>H200 jobs for early training runs. Hosts the model, the dataset, this writeup and the demo</td><td class="n">~$139 credit</td></tr>
-      <tr><td><strong>OpenAI</strong></td><td>Size ranges with astra; sol as teacher, reader of Firecrawl pages, grader and baseline</td><td class="n">~$299 API</td></tr>
-      <tr><td><strong>xAI</strong></td><td>Second lab for size ranges and baseline benchmarking with grok-4.7</td><td class="n">~$160 API</td></tr>
-      <tr><td><strong>Nebius Token Factory</strong></td><td>Five open models on dev and 150 generated tasks for comparison</td><td class="n">$23.52 API</td></tr>
-      <tr><td><strong>Firecrawl</strong></td><td>Web search and page scrapes for the real object sizes behind the size table</td><td class="n">8,997 credits</td></tr>
-    </tbody>
-  </table></div>
+  <h4>Spend by platform</h4>
+  <div class="box"><div class="tscroll"><table><thead><tr><th>Platform</th><th style="text-align:left">What ran there</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><td>Halo</td><td class="l">SFT with LoRA, Halo 1.3.0</td><td>framework</td></tr>
+    <tr><td>Modal</td><td class="l">Training, evals, sealed test, scale run, demo, shapes, video</td><td>~$216 credit</td></tr>
+    <tr><td>Hugging Face</td><td class="l">Early H200 training jobs; hosts model, data, writeup, demo</td><td>~$139 credit</td></tr>
+    <tr><td>OpenAI</td><td class="l">Size ranges (astra); teacher, page reader, grader, baseline (sol)</td><td>~$299 API</td></tr>
+    <tr><td>xAI</td><td class="l">Second lab for size ranges; baseline with grok-4.7</td><td>~$160 API</td></tr>
+    <tr><td>Nebius</td><td class="l">Five open models for comparison</td><td>$23.52 API</td></tr>
+    <tr><td>Firecrawl</td><td class="l">Search and scrapes behind the size table</td><td>8,997 credits</td></tr>
+  </tbody></table></div></div>
 
-  <h3>Third-party materials</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Component</th><th>Use and version</th><th>License</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Gemma 4 26B-A4B</strong></td><td>Base model, google/gemma-4-26B-A4B-it at revision 4d7ae498</td><td>Apache 2.0</td></tr>
-      <tr><td><strong>MuJoCo and Menagerie</strong></td><td>Physics, MuJoCo 3.17.0. Franka arm from MuJoCo Menagerie at commit 370c4396</td><td>Apache 2.0 / BSD-2-Clause</td></tr>
-      <tr><td><strong>DROID</strong></td><td>Task sentences and camera frames, lerobot/droid_100</td><td>CC BY 4.0</td></tr>
-      <tr><td><strong>YCB</strong></td><td>Benchmark object names and measured sizes</td><td>CC BY 4.0</td></tr>
-      <tr><td><strong>LVIS, Open Images, Objects365, THINGS, WordNet</strong></td><td>Object name sources</td><td>CC BY 4.0; academic use for Objects365 and THINGS; WordNet license</td></tr>
-      <tr><td><strong>Alpaca, GSM8K, Glaive</strong></td><td>General replay rows: tatsu-lab/alpaca, GSM8K train split, glaive-function-calling-v2</td><td>CC BY-NC 4.0 / MIT / Apache 2.0</td></tr>
-      <tr><td><strong>NVIDIA USDCraft-10K</strong></td><td>Object shapes for the demo and video only, nvidia/USDCraft-10K</td><td>Apache 2.0</td></tr>
-    </tbody>
-  </table></div>
+  <h4>Third-party materials</h4>
+  <div class="box"><div class="tscroll"><table><thead><tr><th>Component</th><th style="text-align:left">Use and version</th><th>License</th></tr></thead>
+  <tbody>
+    <tr><td>Gemma 4 26B-A4B</td><td class="l">Base model, google/gemma-4-26B-A4B-it at 4d7ae498</td><td>Apache 2.0</td></tr>
+    <tr><td>MuJoCo, Menagerie</td><td class="l">MuJoCo 3.17.0; Franka arm, Menagerie 370c4396</td><td>Apache 2.0 / BSD-2</td></tr>
+    <tr><td>DROID</td><td class="l">Task sentences and camera frames, lerobot/droid_100</td><td>CC BY 4.0</td></tr>
+    <tr><td>YCB</td><td class="l">Benchmark object names and measured sizes</td><td>CC BY 4.0</td></tr>
+    <tr><td>LVIS, Open Images, Objects365, THINGS, WordNet</td><td class="l">Object name sources</td><td>CC BY 4.0; academic; WordNet</td></tr>
+    <tr><td>Alpaca, GSM8K, Glaive</td><td class="l">General replay rows</td><td>CC BY-NC 4.0 / MIT / Apache 2.0</td></tr>
+    <tr><td>NVIDIA USDCraft-10K</td><td class="l">Object shapes for the demo and video only</td><td>Apache 2.0</td></tr>
+  </tbody></table></div></div>
 </section>
 
 </main>
-
-<footer>Chidera Ibe and Sumanth Kalluru · White Circle Halo Competition, December 2026</footer>
+<footer class="wrap">Chidera Ibe and Sumanth Kalluru · White Circle Halo Competition, December 2026 · Draft layout v2</footer>
 
 <script>
-(function(){
-  var root=document.documentElement, btn=document.getElementById('themeBtn');
-  try{var s=localStorage.getItem('theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
-  btn.addEventListener('click',function(){
-    var cur=root.getAttribute('data-theme');
-    if(!cur){cur=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
-    var next=cur==='dark'?'light':'dark';
-    root.setAttribute('data-theme',next);
-    try{localStorage.setItem('theme',next);}catch(e){}
-  });
-})();
+// Dev set (257 tasks), stages 1 to 3. Source: competition/writeup_material/2_leaderboard.md and 13_entry_now.md.
+const LB = [
+  {name:"Our entry", tag:"26B · Halo LoRA", kind:"open", size:"26B", plain:220, ex:null, ours:true},
+  {name:"grok-4.7", tag:"xAI · API", kind:"api", size:"—", plain:172, ex:210},
+  {name:"gpt-6.2-sol", tag:"OpenAI · API", kind:"api", size:"—", plain:171, ex:199},
+  {name:"Kimi-K3.1-Pro", tag:"Nebius · Open", kind:"open", size:"—", plain:158, ex:193},
+  {name:"gpt-6.2-astra xhigh", tag:"OpenAI · API", kind:"api", size:"—", plain:154, ex:192},
+  {name:"GLM-5.4", tag:"Nebius · Open", kind:"open", size:"—", plain:133, ex:192},
+  {name:"grok-4.3", tag:"xAI · API", kind:"api", size:"—", plain:109, ex:189},
+  {name:"muse-spark-open", tag:"Nebius · Open", kind:"open", size:"—", plain:149, ex:176},
+  {name:"DeepSeek-V4-Pro", tag:"Nebius · Open", kind:"open", size:"—", plain:124, ex:168},
+  {name:"Nemotron-3-Ultra", tag:"Nebius · Open", kind:"open", size:"—", plain:92, ex:159},
+  {name:"Base Gemma 4 26B", tag:"26B · Base", kind:"open", size:"26B", plain:75, ex:null, base:true},
+];
+LB.forEach(r => r.best = Math.max(r.plain ?? 0, r.ex ?? 0));
+const pct = n => (100 * n / 257).toFixed(1) + "%";
+let lbFilter = "all", lbSort = "best", lbDir = -1;
+function drawLB(){
+  const rows = LB.filter(r => lbFilter === "all" || r.kind === lbFilter)
+    .sort((a,b) => { const x=a[lbSort], y=b[lbSort]; if (typeof x === "string") return lbDir*x.localeCompare(y); return -lbDir*((y??-1)-(x??-1)); });
+  document.querySelector("#lbTable tbody").innerHTML = rows.map(r => `<tr class="${r.ours?"ours":r.base?"base":""}">
+    <td>${r.name}<span class="badge">${r.tag}</span></td>
+    <td><span class="cellbar"><span class="track"><span class="fill ${r.ours?"ours":r.base?"base":""}" style="display:block;width:${100*r.best/257}%"></span></span>${pct(r.best)}</span></td>
+    <td>${r.plain==null?'<span class="na">—</span>':r.plain}</td><td>${r.ex==null?'<span class="na">—</span>':r.ex}</td></tr>`).join("");
+  document.getElementById("lbCount").textContent = rows.length + " systems";
+  document.querySelectorAll("#lbTable th").forEach(th => { th.classList.toggle("sorted", th.dataset.s === lbSort); });
+}
+document.querySelectorAll("#lbFilter button").forEach(b => b.onclick = () => { lbFilter = b.dataset.f; document.querySelectorAll("#lbFilter button").forEach(x => x.classList.toggle("on", x===b)); drawLB(); });
+document.querySelectorAll("#lbTable th").forEach(th => th.onclick = () => { const s = th.dataset.s; if (lbSort === s) lbDir *= -1; else { lbSort = s; lbDir = s === "name" ? 1 : -1; } drawLB(); });
+drawLB();
+
+const CALLOUT = {
+  lb: "On the 257-task dev set our fine-tuned <b>26B</b> model passes <b>85.6%</b>, ahead of grok-4.7 (81.7%) and gpt-6.2-sol (77.4%) even when those get worked examples in the prompt, and ahead of all five open models we ran on Nebius.",
+  fresh: "On 1,000 freshly generated tasks we pass <b>690</b>, against 677 for gpt-6.2-sol and 567 for grok-4.7, at about <b>a sixth of sol's cost</b> per passing scene. sol still leads on names we never trained on.",
+  sets: "More than double base Gemma on every set: <b>84.7%</b> vs 34.5% on the sealed test, scored once.",
+  general: "Fine-tuning for scenes cost almost nothing elsewhere: every general check moved by <b>3 points or less</b> and stayed at or above its bar."
+};
+function tab(p){
+  document.querySelectorAll("#btabs button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  document.querySelectorAll(".pane").forEach(x => x.classList.toggle("on", x.id === "p-" + p));
+  document.getElementById("bcallout").innerHTML = CALLOUT[p];
+}
+document.querySelectorAll("#btabs button").forEach(b => b.onclick = () => tab(b.dataset.p));
+tab("lb");
+
+function grp(name, right, rows){
+  return `<div class="grp"><div class="name"><span>${name}</span><span>${right}</span></div>` + rows.map(([who, n, of, cls]) =>
+    `<div class="row ${cls||""}"><span class="who">${who}</span><span class="track"><span class="fill ${cls||""}" style="display:block;width:${100*n/of}%"></span></span><span class="v">${n} · ${(100*n/of).toFixed(1)}%</span></div>`).join("") + `</div>`;
+}
+const SETS = [["Sealed test, scored once", 229, 79, 194], ["Dev set", 257, 75, 220], ["Set A, 70 held-out names", 210, 59, 168], ["Generated tasks, seed 20261208", 1000, 156, 690], ["Multi-object, new templates", 300, 14, 155]];
+document.getElementById("setsBars").innerHTML = SETS.map(([n, of, b, o]) => grp(n, of.toLocaleString() + " tasks", [["Base", b, of, "base"], ["Ours", o, of, "ours"]])).join("");
+const FAIL = [["Object does not fit inside the target", 90], ["Target size outside its real range", 35], ["Object already inside the goal at the start", 21], ["Object size outside its real range", 20], ["Output that does not parse", 12], ["Wrong target type for the task", 4]];
+document.getElementById("failBars").innerHTML = FAIL.map(([n, v]) => `<div class="grp" style="padding:10px 0"><div class="row" style="grid-template-columns:1fr 1.2fr 70px;margin:0"><span style="font-size:14px">${n}</span><span class="track"><span class="fill base" style="display:block;width:${100*v/90}%"></span></span><span class="v">${v}</span></div></div>`).join("");
+
+const CARD = {
+  dev: {title:"#1 on our dev set", sub:"257 tasks · share of scenes that pass the checker", foot:"Best prompt per model · same checker for all", of:257,
+        rows:[["Ours (26B)","26B",220,"ours"],["grok-4.7","API",210],["gpt-6.2-sol","API",199],["Kimi-K3.1-Pro","Open",193],["GLM-5.4","Open",192],["Base Gemma","26B",75,"base"]]},
+  gen: {title:"#1 on 1,000 fresh tasks", sub:"Generated with seed 20261208 · half the names unseen", foot:"Cost per passing scene: ours $0.0024, sol $0.0143", of:1000,
+        rows:[["Ours (26B)","26B",690,"ours"],["gpt-6.2-sol","API",677],["grok-4.7","API",567],["Base Gemma","26B",156,"base"]]}
+};
+function card(k){
+  const c = CARD[k];
+  document.querySelectorAll("#cardSeg button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+  cardTitle.textContent = c.title; cardSub.textContent = c.sub; cardFoot.textContent = c.foot;
+  cardRows.innerHTML = c.rows.map(([n, t, v, cls]) => `<div class="rank ${cls||""}"><span>${n}</span><span class="tag mono">${t}</span><span class="track"><span class="fill" style="display:block;width:${100*v/c.of}%"></span></span><span class="val mono">${(100*v/c.of).toFixed(1)}%</span></div>`).join("");
+}
+document.querySelectorAll("#cardSeg button").forEach(b => b.onclick = () => card(b.dataset.k));
+card("dev");
+
+// underline the nav tab of the section in view
+const links = [...document.querySelectorAll("#tabs a")];
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
+["problem","demo","benchmarks","method","honest","useful","reproduce"].forEach(id => obs.observe(document.getElementById(id)));
 </script>
 </body>
 </html>

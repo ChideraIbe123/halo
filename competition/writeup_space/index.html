@@ -358,9 +358,9 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
   <h4>Use case: finding what a policy can't do</h4>
   <p>A policy can pass every scene it was tested on and still fail on the first small object it meets. The only way to find out is to try it on a lot of different tasks, and every task needs its own scene. That is the part our model makes cheap.</p>
   <p>We asked gpt-6.2-astra for 240 pick-and-place tasks, 30 for each of eight kinds of object: small, long, thin, bulky, tippy and so on. Our model wrote a scene for each one in about 15 minutes on one A100, for $0.69. 171 of the scenes were usable. Base Gemma got 63 from the same tasks.</p>
-  <p>Then we ran a policy trained on our scenes through all of them. It solved 82% overall. On small objects it solved 44%: a nut, a cufflink, a die and a pebble all failed.</p>
-  <p>The report lists every task that failed and the step where the run stopped. Of the policy's 57 failed runs, 47 never lifted the object, 9 carried it to the target and did not let go, and 1 missed the target. So the weak point is the grasp on small things, not the carry or the placement.</p>
-  <p>Making the same test set with an API model costs more and gives fewer good scenes:</p>
+  <p>Then we took the two policies from the list above and ran them on the 162 scenes a scripted arm can solve. They solved 82% of their runs. On small objects they solved 44%: a nut, a cufflink, a die and a pebble all failed. These scenes are not the held-back test from the list above, so the 82% and the 57.8% and 62.0% there measure different things.</p>
+  <p>The report lists every task that failed and the step where the run stopped. Of the 57 failed runs, 47 never lifted the object, 9 carried it to the target and did not let go, and 1 missed the target. So the weak point is the grasp on small things, not the carry or the placement.</p>
+  <p>Making the same test set with an API model costs six to nine times as much, and does not give more good scenes overall:</p>
   <div class="box"><div class="tscroll"><table><thead><tr><th>Scene writer</th><th>Passed, of 1,000 fresh tasks</th><th>Cost per passing scene</th><th>Cost of 240 passing scenes</th></tr></thead>
   <tbody>
     <tr class="ours"><td>Our entry<span class="badge">26B · Halo LoRA</span></td><td>690</td><td>$0.0024</td><td>$0.58</td></tr>
@@ -368,14 +368,14 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <tr><td>grok-4.7, with examples<span class="badge">xAI · API</span></td><td>567</td><td>$0.0224</td><td>$5.38</td></tr>
     <tr><td>Base Gemma 4 26B<span class="badge">26B · Base</span></td><td>156</td><td>—</td><td>—</td></tr>
   </tbody></table></div>
-  <div class="tnote">These are the numbers from the fresh 1,000-task comparison in section 04. The last column is the cost per scene times 240. We ran only our model and base Gemma on the 240 tasks themselves. "Usable" counts objects that have no size range on file; 77 of ours and 27 of base Gemma's pass the full checker.</div></div>
-  <p>When a task fails we can look closer. A second tool makes about 3,500 versions of that one scene: slippery fingers, a camera that is a few centimetres off, a knock before the pickup. A scripted arm runs next to the policy in every one. If the scripted arm fails too, the task got harder. If only the policy fails, the policy is the problem. It also gives the point where it breaks: putting a block on a tray, the policy solved 98% with 1 cm of jitter on the position it reads, 78% with 2 cm and 52% with 3 cm, while the scripted arm stayed at 99% or better. The code is in <code>scenesuite/</code>.</p>
+  <div class="tnote">These are the numbers from the fresh 1,000-task comparison in section 04. The last column is the cost per scene times 240. We ran only our model and base Gemma on the 240 tasks themselves. "Usable" counts objects that have no size range on file; 77 of ours and 27 of base Gemma's pass the full checker. Most of the 240 tasks name objects our model never trained on. Those take three extra size guesses each, which is why our run cost $0.69 and not $0.58, and on such names gpt-6.2-sol passes more scenes than we do (266 to 238 of 500).</div></div>
+  <p style="margin-top:30px">When a task fails we can look closer. A second tool makes about 3,500 versions of that one scene: slippery fingers, a camera that is a few centimetres off, a knock before the pickup. A scripted arm runs next to the policy in every one. If the scripted arm fails too, the task got harder. If only the policy fails, the policy is the problem. It also gives the point where it breaks: putting a block on a tray, the policy solved 98% with 1 cm of jitter on the position it reads, 78% with 2 cm and 52% with 3 cm, while the scripted arm stayed at 99% or better. The code is in <code>scenesuite/</code>.</p>
 </section>
 
 <section id="limits">
   <div class="head"><div><p class="num mono">07 Limits</p><h2>What didn't work.</h2></div></div>
   <ul>
-    <li><b>Not better scene for scene.</b> A policy trained on our scenes does about as well as one trained on base Gemma's passing scenes, 54.4% against 53.4 to 56.4%. Our advantage is yield: 85.6% of our scenes pass, against 29.2% for base Gemma.</li>
+    <li><b>Not better for training, scene for scene.</b> Given the same number of passing scenes and the same layouts, a policy trained on ours does about as well as one trained on base Gemma's, 54.4% against 53.4 to 56.4%. What our model adds is yield: 85.6% of our scenes pass, against 29.2% for base Gemma. The policy test in section 06 depends on that yield, not on the scenes being better.</li>
     <li><b>Repeated layouts.</b> The model puts the object in the same spot in 47% of scenes.</li>
     <li><b>Unseen names.</b> gpt-6.2-sol beats our model on object names it never trained on, 266 to 238. grok-4.7 does not, at 221.</li>
     <li><b>One policy test.</b> We wrote and ran the 240-task set once. Each kind of object has only 16 to 26 scenes, so its rate could move 15 points on another run.</li>

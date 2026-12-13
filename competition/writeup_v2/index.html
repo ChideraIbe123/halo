@@ -220,7 +220,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <div class="step"><div class="k mono">Check 3</div><h5>It fits, and isn't done yet</h5><p>The object must fit its container with room to spare and start outside it. Otherwise the task is impossible, or finished before it starts.</p><p class="k mono" style="margin-top:10px">Base Gemma: 111 of 182</p></div>
     <div class="step"><div class="k mono">Check 4</div><h5>It settles</h5><p>MuJoCo builds the scene and runs it under gravity. Nothing may fall through, blow apart or keep moving.</p><p class="k mono" style="margin-top:10px">Base Gemma: 0 of 182, because none of its scenes that got this far fell apart</p></div>
   </div>
-  <p><b>Why a fixed checker, not a judge model.</b> The checks are cheap, give the same answer every time, and the same code filters our training data and scores every result, so a pass means the same thing everywhere on this page. Together they are what a scene needs before any robot can use it. Whether the scripted arm then completes the task depends on its controller, so we report that separately.</p>
+  <p><b>Why a fixed checker, not a judge model.</b> The checks are cheap, give the same answer every time, and the same code filters our training data and scores every result, so a pass means the same thing everywhere on this page.</p>
 </section>
 
 <section id="method">
@@ -229,9 +229,9 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <div class="step"><div class="k mono">Input</div><h5>A task sentence</h5><p>"put the fork in the bowl". Tasks come from DROID, a large public dataset of real robot arm recordings.</p></div>
     <div class="step"><div class="k mono">Model</div><h5>A JSON scene spec</h5><p>One object as a box and one target, each with a size, a spot on the table and a rotation.</p></div>
     <div class="step"><div class="k mono">Compiler</div><h5>A MuJoCo scene</h5><p>Built with the Franka arm from MuJoCo Menagerie. The compiler works out height and mass.</p></div>
-    <div class="step"><div class="k mono">Checker</div><h5>Pass or fail</h5><p>Valid output, realistic sizes, the object fits, the scene settles under gravity.</p></div>
+    <div class="step"><div class="k mono">Checker</div><h5>Pass or fail</h5><p>The four checks from section 01, run by the same fixed code for training data and every score.</p></div>
   </div>
-  <p>A task passes when the output is valid, the sizes and fit are right, and the scene settles. That is the score everywhere on this page. A scripted arm then tries the task, and we report that separately. The arm is left out of the pass on purpose: the model only writes the scene and the arm runs fixed scripted code, so a missed grasp would mostly measure the controller, not the model.</p>
+  <p>A scripted arm then tries each scene, and we report that separately. The arm is left out of the pass on purpose: the model only writes the scene and the arm runs fixed scripted code, so a missed grasp would mostly measure the controller, not the model.</p>
 
   <div class="two">
     <div>

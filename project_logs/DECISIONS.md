@@ -2668,3 +2668,4 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   original layout and wording (Modal, Firecrawl and Nebius each under its own heading, as in the first writeup),
   with "Spend by platform" and the third-party table back in a section of their own.
 - Same day: section order changed to problem, method, live demo, benchmarks, then the rest; numbers and the top bar follow.
+- Same day: problem and method say each point once: the four checks and the reason for a fixed checker in the problem section; method's checker card points back to them; the arm note only in method.

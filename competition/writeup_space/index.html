@@ -60,6 +60,8 @@ h1{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(34px,4.6
 .rank.base{color:var(--base)}
 .rank .tag{font-size:11px;color:var(--faint)}
 .rank .val{text-align:right;font-size:12.5px}
+.rank.c5{grid-template-columns:1fr 40px 1fr 56px 62px}
+.rank.hd{padding-top:0;padding-bottom:2px;font-size:11px;color:var(--faint)}
 .track{height:7px;background:#ecebe6;border-radius:4px;overflow:hidden}
 .fill{height:100%;border-radius:4px;background:var(--bar);transition:width .5s}
 .ours .fill,.fill.ours{background:var(--ours)} .base .fill,.fill.base{background:var(--base)}
@@ -151,7 +153,7 @@ td.l{text-align:left;font-family:Inter,sans-serif;font-size:13.5px}
 @media (max-width:640px){
   th,td{padding:9px 8px;font-size:11.5px} td:first-child{font-size:13px} th{font-size:9.5px}
   .cellbar .track{display:none} .badge{display:block;margin:3px 0 0;width:max-content;max-width:100%}
-  .boxbar{padding:12px} .tnote{padding:12px} .card{padding:16px 12px 12px} .rank{grid-template-columns:1fr 34px 1fr 52px;gap:6px;padding:7px 6px}
+  .boxbar{padding:12px} .tnote{padding:12px} .card{padding:16px 12px 12px} .rank{grid-template-columns:1fr 34px 1fr 52px;gap:6px;padding:7px 6px} .rank.c5{grid-template-columns:1fr 30px .7fr 48px 52px}
 }
 .ptitle{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
 #partners .ptitle:first-of-type{border-top:0;padding-top:0;margin-top:6px}
@@ -188,7 +190,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
   <div class="card">
     <div class="card-top">
       <div><h3 id="cardTitle">#1 on our dev set</h3><p class="sub" id="cardSub">257 tasks · share of scenes that pass the checker</p></div>
-      <div class="seg" id="cardSeg"><button class="on" data-k="dev">Dev</button><button data-k="gen">Fresh 1,000</button></div>
+      <div class="seg" id="cardSeg"><button data-k="gen">Fresh 1,000</button><button data-k="dev">Dev</button></div>
     </div>
     <div id="cardRows"></div>
     <div class="card-foot"><span id="cardFoot">Best prompt per model · same checker for all</span><a href="#benchmarks">All 11 systems ↓</a></div>
@@ -522,17 +524,19 @@ document.getElementById("setsBars").innerHTML = SETS.map(([n, of, b, o]) => grp(
 const CARD = {
   dev: {title:"#1 on our dev set", sub:"257 tasks · share of scenes that pass the checker", foot:"Best prompt per model · same checker for all", of:257,
         rows:[["Ours (26B)","26B",220,"ours"],["grok-4.7","API",210],["gpt-6.2-sol","API",199],["Kimi-K3.1-Pro","Open",193],["GLM-5.4","Open",192],["Base Gemma","26B",75,"base"]]},
-  gen: {title:"#1 on 1,000 fresh tasks", sub:"Generated with seed 20261208 · half the names unseen", foot:"Cost per passing scene: ours $0.0024, sol $0.0143", of:1000,
-        rows:[["Ours (26B)","26B",690,"ours"],["gpt-6.2-sol","API",677],["grok-4.7","API",567],["Base Gemma","26B",156,"base"]]}
+  gen: {title:"#1 on 1,000 fresh tasks", sub:"Generated with seed 20261208 · half the names unseen", foot:"Total cost of the 1,000 answers · ours is GPU time, estimated", of:1000, cost:true,
+        rows:[["Ours (26B)","26B",690,"ours","~$1.66"],["gpt-6.2-sol","API",677,"","$9.71"],["grok-4.7","API",567,"","$12.68"],["Base Gemma","26B",156,"base","—"]]}
 };
 function card(k){
   const c = CARD[k];
   document.querySelectorAll("#cardSeg button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
   cardTitle.textContent = c.title; cardSub.textContent = c.sub; cardFoot.textContent = c.foot;
-  cardRows.innerHTML = c.rows.map(([n, t, v, cls]) => `<div class="rank ${cls||""}"><span>${n}</span><span class="tag mono">${t}</span><span class="track"><span class="fill" style="display:block;width:${100*v/c.of}%"></span></span><span class="val mono">${(100*v/c.of).toFixed(1)}%</span></div>`).join("");
+  const c5 = c.cost ? " c5" : "";
+  const head = c.cost ? `<div class="rank c5 hd mono"><span></span><span></span><span></span><span class="val">Passed</span><span class="val">Total cost</span></div>` : "";
+  cardRows.innerHTML = head + c.rows.map(([n, t, v, cls, cost]) => `<div class="rank${c5} ${cls||""}"><span>${n}</span><span class="tag mono">${t}</span><span class="track"><span class="fill" style="display:block;width:${100*v/c.of}%"></span></span><span class="val mono">${(100*v/c.of).toFixed(1)}%</span>${c.cost ? `<span class="val mono">${cost}</span>` : ""}</div>`).join("");
 }
 document.querySelectorAll("#cardSeg button").forEach(b => b.onclick = () => card(b.dataset.k));
-card("dev");
+card("gen");
 
 // underline the nav tab of the last section whose top has passed just under the bar (short sections included)
 const links = [...document.querySelectorAll("#tabs a")];

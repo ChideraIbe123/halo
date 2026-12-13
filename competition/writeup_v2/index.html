@@ -354,6 +354,19 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <li><b>Training a policy.</b> Once we spread out object positions with a layout sampler, a pick-and-place policy trained on these scenes scored 57.8% and 62.0% across two training seeds on a held-back test. The scripted arm reaches 87.6% there.</li>
     <li><b>Runs offline.</b> The weights are open, so a lab can make data without an API bill or sending anything out.</li>
   </ul>
+
+  <h4>Use case: testing a robot policy</h4>
+  <p><b>Strategy.</b> A policy that passes its own test scenes can still fail on a new object. To find out what it can really do, we test it on many different tasks at once. A planner model writes a few hundred task sentences, spread over kinds of object: small, long, thin, bulky, tippy, tight fits. Our model writes a scene for every sentence, the checker keeps the valid ones, and a simulator runs the policy on each. The report says which kinds of task the policy can do.</p>
+  <p><b>Why it matters.</b> The scene writer is the bottleneck. Every task needs its own scene, and a scene that is the wrong size or cannot be solved says nothing about the policy. A test set like this is only practical when scenes are cheap and most of them are valid.</p>
+  <p><b>What we ran.</b> 240 planner-written tasks, 236 of them readable by the task parser. Our model gave a usable scene for 171 and base Gemma for 63 (77 and 27 pass the full checker; the rest are objects with no size range on file to grade against). Writing them took about 15 minutes on one A100, about $0.69. On those scenes a trained pick-and-place policy solved 82% overall but only 44% of the tasks with small objects.</p>
+  <div class="box"><div class="tscroll"><table><thead><tr><th>Scene writer</th><th>Fresh tasks passed, of 1,000</th><th>Cost per passing scene</th><th>240 passing scenes</th></tr></thead>
+  <tbody>
+    <tr class="ours"><td>Our entry<span class="badge">26B · Halo LoRA</span></td><td>690</td><td>$0.0024</td><td>$0.58</td></tr>
+    <tr><td>gpt-6.2-sol, with examples<span class="badge">OpenAI · API</span></td><td>677</td><td>$0.0143</td><td>$3.43</td></tr>
+    <tr><td>grok-4.7, with examples<span class="badge">xAI · API</span></td><td>567</td><td>$0.0224</td><td>$5.38</td></tr>
+    <tr><td>Base Gemma 4 26B<span class="badge">26B · Base</span></td><td>156</td><td>—</td><td>—</td></tr>
+  </tbody></table></div></div>
+  <p class="note">Pass counts and costs are the fresh 1,000-task comparison above; the last column is that cost times 240. Only our entry and base Gemma were run on the 240 planner-written tasks. For a task that fails, a second tool builds about 3,500 variations of its scene and runs a reference controller beside the policy, to separate the policy's weakness from a limit of the task. Code and results: <code>scenesuite/</code> and <code>project_logs/EVAL_SUITE.md</code>.</p>
 </section>
 
 <section id="limits">
@@ -362,6 +375,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <li><b>Not better scene for scene.</b> A policy trained on our scenes does about as well as one trained on base Gemma's passing scenes, 54.4% against 53.4 to 56.4%. Our advantage is yield: 85.6% of our scenes pass, against 29.2% for base Gemma.</li>
     <li><b>Repeated layouts.</b> The model puts the object in the same spot in 47% of scenes.</li>
     <li><b>Unseen names.</b> gpt-6.2-sol beats our model on object names it never trained on, 266 to 238. grok-4.7 does not, at 221.</li>
+    <li><b>Policy testing is one run.</b> The 240-task test set was written and run once, with 16 to 26 scenes per kind of object, so a kind's success rate is good to about 15 points either way.</li>
     <li><b>Boxes only.</b> The physics runs on the box sizes the model predicts. For the demo and video, we take a real 3D shape of the same kind of object from NVIDIA's USDCraft-10K set and scale it to fit that box, so it looks real while the physics stays the same.</li>
   </ul>
 </section>
@@ -427,6 +441,8 @@ python -m scenespec.eval \
     <tr><td>xAI</td><td class="l">Second lab for size ranges; baseline with grok-4.7</td><td>~$160 API</td></tr>
     <tr><td>Nebius</td><td class="l">Five open models for comparison</td><td>$23.52 API</td></tr>
     <tr><td>Firecrawl</td><td class="l">Search and scrapes behind the size table</td><td>8,997 credits</td></tr>
+    <tr><td>Modal, policy testing</td><td class="l">Simulator runs on CPUs; scene writing for the 240-task test set on an A100</td><td>~$10 credit</td></tr>
+    <tr><td>OpenAI, policy testing</td><td class="l">Planner that writes the test tasks and test plans (astra)</td><td>~$6 API</td></tr>
   </tbody></table></div></div>
 
   <h4>Third-party materials</h4>

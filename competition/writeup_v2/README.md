@@ -1,5 +1,5 @@
 ---
-title: Task-to-Scene writeup (draft v2)
+title: Task-to-Sim writeup (draft v2)
 emoji: 🤖
 colorFrom: gray
 colorTo: green

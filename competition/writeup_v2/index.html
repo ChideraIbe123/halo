@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Task-to-Scene · Checked Robot Scenes</title>
+<title>Task-to-Sim · Checked Robot Scenes</title>
 <meta name="description" content="Gemma 4 26B-A4B fine-tuned with Halo turns a one-line robot task into a MuJoCo scene a Franka arm can complete. 84.7% on the sealed test against 34.5% for base Gemma.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,11 +60,14 @@ h1{font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(34px,4.6
 .rank.base{color:var(--base)}
 .rank .tag{font-size:11px;color:var(--faint)}
 .rank .val{text-align:right;font-size:12.5px}
+.rank.c5{grid-template-columns:1fr 34px 1fr 52px 74px}
+.rank.hd{padding-top:0;padding-bottom:2px;font-size:11px;color:var(--faint);white-space:nowrap}
+.rank.hd .val{font-size:11px}
 .track{height:7px;background:#ecebe6;border-radius:4px;overflow:hidden}
 .fill{height:100%;border-radius:4px;background:var(--bar);transition:width .5s}
 .ours .fill,.fill.ours{background:var(--ours)} .base .fill,.fill.base{background:var(--base)}
 .card-foot{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);margin-top:10px;padding-top:12px;font-size:12px;color:var(--muted)}
-.card-foot a{color:var(--soft)}
+.card-foot a{color:var(--soft);white-space:nowrap}
 
 /* sections */
 section{padding:40px 0;border-bottom:1px solid var(--rule)}
@@ -151,7 +154,7 @@ td.l{text-align:left;font-family:Inter,sans-serif;font-size:13.5px}
 @media (max-width:640px){
   th,td{padding:9px 8px;font-size:11.5px} td:first-child{font-size:13px} th{font-size:9.5px}
   .cellbar .track{display:none} .badge{display:block;margin:3px 0 0;width:max-content;max-width:100%}
-  .boxbar{padding:12px} .tnote{padding:12px} .card{padding:16px 12px 12px} .rank{grid-template-columns:1fr 34px 1fr 52px;gap:6px;padding:7px 6px}
+  .boxbar{padding:12px} .tnote{padding:12px} .card{padding:16px 12px 12px} .rank{grid-template-columns:1fr 34px 1fr 52px;gap:6px;padding:7px 6px} .rank.c5{grid-template-columns:1fr 28px .6fr 46px 66px}
 }
 .ptitle{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
 #partners .ptitle:first-of-type{border-top:0;padding-top:0;margin-top:6px}
@@ -162,7 +165,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 <body>
 
 <nav><div class="wrap">
-  <div class="brand">Task-to-Scene<small>Gemma 4 26B-A4B · Halo 1.3.0</small></div>
+  <div class="brand">Task-to-Sim<small>Gemma 4 26B-A4B · Halo 1.3.0</small></div>
   <div class="tabs" id="tabs">
     <a href="#problem">Problem</a><a href="#method">Method</a><a href="#demo">Live demo</a><a href="#benchmarks">Benchmarks</a><a href="#honest">Evals</a><a href="#useful">Why</a><a href="#reproduce">Reproduce</a>
   </div>
@@ -177,8 +180,8 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 <div class="hero">
   <div>
     <p class="eyebrow mono">Halo Competition · ft-gemma track</p>
-    <h1>One sentence in. A robot scene that actually works.</h1>
-    <p class="lede">Type a task like <i>"put the fork inside the red bowl"</i>. Our fine-tuned <b>Gemma 4 26B-A4B</b> writes the MuJoCo scene, and a physics checker makes sure the fork really fits the bowl. <b>84.7%</b> of sealed test tasks pass all four checks, against <b>34.5%</b> for base Gemma.</p>
+    <h1>Physics-checked robot scenes, 6x cheaper than frontier models.</h1>
+    <p class="lede">Type a task like <i>"put the fork inside the red bowl"</i>. Our fine-tuned <b>Gemma 4 26B-A4B</b> writes the MuJoCo scene, and a physics checker makes sure the fork really fits the bowl. <b>84.7%</b> of sealed test tasks pass all four checks, against <b>34.5%</b> for base Gemma. On 1,000 fresh tasks it passes as many scenes as gpt-6.2-sol, at a sixth of the cost per scene.</p>
     <div class="ctas">
       <a class="pill dark big" href="#demo">Try the live demo ↘</a>
       <a class="pill big" href="#benchmarks">Compare models</a>
@@ -354,14 +357,31 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <li><b>Training a policy.</b> Once we spread out object positions with a layout sampler, a pick-and-place policy trained on these scenes scored 57.8% and 62.0% across two training seeds on a held-back test. The scripted arm reaches 87.6% there.</li>
     <li><b>Runs offline.</b> The weights are open, so a lab can make data without an API bill or sending anything out.</li>
   </ul>
+
+  <h4>Use case: finding what a policy can't do</h4>
+  <p>A policy can pass every scene it was tested on and still fail on the first small object it meets. The only way to find out is to try it on a lot of different tasks, and every task needs its own scene. That is the part our model makes cheap.</p>
+  <p>We asked gpt-6.2-astra for 240 pick-and-place tasks, 30 for each of eight kinds of object: small, long, thin, bulky, tippy and so on. Our model wrote a scene for each one in about 15 minutes on one A100, for $0.69. 171 of the scenes were usable. Base Gemma got 63 from the same tasks.</p>
+  <p>Then we took the two policies from the list above and ran them on the 162 scenes a scripted arm can solve. They solved 82% of their runs. On small objects they solved 44%: a nut, a cufflink, a die and a pebble all failed. These scenes are not the held-back test from the list above, so the 82% and the 57.8% and 62.0% there measure different things.</p>
+  <p>The report lists every task that failed and the step where the run stopped. Of the 57 failed runs, 47 never lifted the object, 9 carried it to the target and did not let go, and 1 missed the target. So the weak point is the grasp on small things, not the carry or the placement.</p>
+  <p>Making the same test set with an API model costs six to nine times as much, and does not give more good scenes overall:</p>
+  <div class="box"><div class="tscroll"><table><thead><tr><th>Scene writer</th><th>Passed, of 1,000 fresh tasks</th><th>Cost per passing scene</th><th>Cost of 240 passing scenes</th></tr></thead>
+  <tbody>
+    <tr class="ours"><td>Our entry<span class="badge">26B · Halo LoRA</span></td><td>690</td><td>$0.0024</td><td>$0.58</td></tr>
+    <tr><td>gpt-6.2-sol, with examples<span class="badge">OpenAI · API</span></td><td>677</td><td>$0.0143</td><td>$3.43</td></tr>
+    <tr><td>grok-4.7, with examples<span class="badge">xAI · API</span></td><td>567</td><td>$0.0224</td><td>$5.38</td></tr>
+    <tr><td>Base Gemma 4 26B<span class="badge">26B · Base</span></td><td>156</td><td>—</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="tnote">These are the numbers from the fresh 1,000-task comparison in section 04. The last column is the cost per scene times 240. We ran only our model and base Gemma on the 240 tasks themselves. "Usable" counts objects that have no size range on file; 77 of ours and 27 of base Gemma's pass the full checker. Most of the 240 tasks name objects our model never trained on. Those take three extra size guesses each, which is why our run cost $0.69 and not $0.58, and on such names gpt-6.2-sol passes more scenes than we do (266 to 238 of 500).</div></div>
+  <p style="margin-top:30px">When a task fails we can look closer. A second tool makes about 3,500 versions of that one scene: slippery fingers, a camera that is a few centimetres off, a knock before the pickup. A scripted arm runs next to the policy in every one. If the scripted arm fails too, the task got harder. If only the policy fails, the policy is the problem. It also gives the point where it breaks: putting a block on a tray, the policy solved 98% with 1 cm of jitter on the position it reads, 78% with 2 cm and 52% with 3 cm, while the scripted arm stayed at 99% or better. The code is in <code>scenesuite/</code>.</p>
 </section>
 
 <section id="limits">
   <div class="head"><div><p class="num mono">07 Limits</p><h2>What didn't work.</h2></div></div>
   <ul>
-    <li><b>Not better scene for scene.</b> A policy trained on our scenes does about as well as one trained on base Gemma's passing scenes, 54.4% against 53.4 to 56.4%. Our advantage is yield: 85.6% of our scenes pass, against 29.2% for base Gemma.</li>
+    <li><b>Not better for training, scene for scene.</b> With object layouts made equal, a policy trained on our scenes does about as well as one trained on base Gemma's passing scenes, 54.4% against 53.4 to 56.4%. What our model adds is yield: 85.6% of our scenes pass, against 29.2% for base Gemma. The policy test in section 06 depends on that yield, not on the scenes being better.</li>
     <li><b>Repeated layouts.</b> The model puts the object in the same spot in 47% of scenes.</li>
     <li><b>Unseen names.</b> gpt-6.2-sol beats our model on object names it never trained on, 266 to 238. grok-4.7 does not, at 221.</li>
+    <li><b>One policy test.</b> We wrote and ran the 240-task set once. Each kind of object has only 16 to 26 scenes, so its rate could move 15 points on another run.</li>
     <li><b>Boxes only.</b> The physics runs on the box sizes the model predicts. For the demo and video, we take a real 3D shape of the same kind of object from NVIDIA's USDCraft-10K set and scale it to fit that box, so it looks real while the physics stays the same.</li>
   </ul>
 </section>
@@ -427,6 +447,8 @@ python -m scenespec.eval \
     <tr><td>xAI</td><td class="l">Second lab for size ranges; baseline with grok-4.7</td><td>~$160 API</td></tr>
     <tr><td>Nebius</td><td class="l">Five open models for comparison</td><td>$23.52 API</td></tr>
     <tr><td>Firecrawl</td><td class="l">Search and scrapes behind the size table</td><td>8,997 credits</td></tr>
+    <tr><td>Modal, policy testing</td><td class="l">Simulator runs on CPUs; scene writing for the 240-task test set on an A100</td><td>~$10 credit</td></tr>
+    <tr><td>OpenAI, policy testing</td><td class="l">Planner that writes the test tasks and test plans (astra)</td><td>~$6 API</td></tr>
   </tbody></table></div></div>
 
   <h4>Third-party materials</h4>
@@ -503,14 +525,16 @@ document.getElementById("setsBars").innerHTML = SETS.map(([n, of, b, o]) => grp(
 const CARD = {
   dev: {title:"#1 on our dev set", sub:"257 tasks · share of scenes that pass the checker", foot:"Best prompt per model · same checker for all", of:257,
         rows:[["Ours (26B)","26B",220,"ours"],["grok-4.7","API",210],["gpt-6.2-sol","API",199],["Kimi-K3.1-Pro","Open",193],["GLM-5.4","Open",192],["Base Gemma","26B",75,"base"]]},
-  gen: {title:"#1 on 1,000 fresh tasks", sub:"Generated with seed 20261208 · half the names unseen", foot:"Cost per passing scene: ours $0.0024, sol $0.0143", of:1000,
-        rows:[["Ours (26B)","26B",690,"ours"],["gpt-6.2-sol","API",677],["grok-4.7","API",567],["Base Gemma","26B",156,"base"]]}
+  gen: {title:"#1 on 1,000 fresh tasks", sub:"Generated with seed 20261208 · half the names unseen", foot:"Cost of all 1,000 answers · ours estimated", of:1000, cost:true,
+        rows:[["Ours (26B)","26B",690,"ours","~$1.66"],["gpt-6.2-sol","API",677,"","$9.71"],["grok-4.7","API",567,"","$12.68"],["Base Gemma","26B",156,"base","—"]]}
 };
 function card(k){
   const c = CARD[k];
   document.querySelectorAll("#cardSeg button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
   cardTitle.textContent = c.title; cardSub.textContent = c.sub; cardFoot.textContent = c.foot;
-  cardRows.innerHTML = c.rows.map(([n, t, v, cls]) => `<div class="rank ${cls||""}"><span>${n}</span><span class="tag mono">${t}</span><span class="track"><span class="fill" style="display:block;width:${100*v/c.of}%"></span></span><span class="val mono">${(100*v/c.of).toFixed(1)}%</span></div>`).join("");
+  const c5 = c.cost ? " c5" : "";
+  const head = c.cost ? `<div class="rank c5 hd mono"><span></span><span></span><span></span><span class="val">Passed</span><span class="val">Total cost</span></div>` : "";
+  cardRows.innerHTML = head + c.rows.map(([n, t, v, cls, cost]) => `<div class="rank${c5} ${cls||""}"><span>${n}</span><span class="tag mono">${t}</span><span class="track"><span class="fill" style="display:block;width:${100*v/c.of}%"></span></span><span class="val mono">${(100*v/c.of).toFixed(1)}%</span>${c.cost ? `<span class="val mono">${cost}</span>` : ""}</div>`).join("");
 }
 document.querySelectorAll("#cardSeg button").forEach(b => b.onclick = () => card(b.dataset.k));
 card("dev");

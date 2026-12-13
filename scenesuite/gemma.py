@@ -170,6 +170,133 @@ class Writer:
             model_load_seconds=self.load_seconds,
         )
 
+    @modal.method()
+    def write_many(self, sentences: list[str], batch: int = 12) -> dict:
+        """The entry's scene for every sentence, written in batches, with base Gemma's beside it and the seconds
+        each part took. The answers are the ones `Pipeline.write` makes one at a time."""
+        from scenespec.checker import check_output  # noqa: PLC0415
+        from scenespec.demo.pipeline import NEW_TOKENS, STRENGTH  # noqa: PLC0415
+        from scenespec.eval import DONOR_DIRECT_TOKENS, donor_voted_answers  # noqa: PLC0415
+        from scenespec.geometry import Contract, check_geometry  # noqa: PLC0415
+        from scenespec.make_items import one_sentence  # noqa: PLC0415
+        from scenespec.prompt import build_fewshot_messages, build_prompt, build_size_question  # noqa: PLC0415
+        from scenespec.simcheck import check_sim  # noqa: PLC0415
+        from scenespec.spec import parse_spec  # noqa: PLC0415
+
+        pipe, torch, seconds = self.pipeline, self.pipeline.torch, {}
+
+        def answers(chats, new_tokens, batch=batch):
+            out = []
+            for k in range(0, len(chats), batch):
+                encoded = pipe.tokenizer.apply_chat_template(
+                    chats[k : k + batch],
+                    add_generation_prompt=True,
+                    enable_thinking=False,
+                    padding=True,
+                    return_tensors="pt",
+                    return_dict=True,
+                ).to(pipe.model.device)
+                with torch.inference_mode():
+                    rows = pipe.model.generate(**encoded, max_new_tokens=new_tokens, do_sample=False)
+                out += [
+                    pipe.tokenizer.decode(row[encoded["input_ids"].shape[1] :], skip_special_tokens=True).strip()
+                    for row in rows
+                ]
+                del encoded, rows
+                torch.cuda.empty_cache()
+            return out
+
+        def timed(name, work):
+            start = time.time()
+            result = work()
+            seconds[name] = round(time.time() - start, 1)
+            return result
+
+        read, refused = [], []
+        for n, sentence in enumerate(sentences):
+            try:
+                task, sizes, status = one_sentence(sentence)
+                read.append((dict(task, id=f"breadth_{n:04d}"), sizes, status, sentence))
+            except SystemExit as refusal:
+                refused.append(dict(sentence=sentence, read=False, reason=str(refusal)[:160]))
+        tasks = [r[0] for r in read]
+        plain = [[{"role": "user", "content": build_prompt(t["text"], t["contract"])}] for t in tasks]
+        entry = {
+            t["id"]: dict(greedy=g)
+            for t, g in zip(tasks, timed("tuned_scenes", lambda: answers(plain, NEW_TOKENS)), strict=True)
+        }
+        with pipe.model.disable_adapter():
+            for t, b in zip(tasks, timed("base_scenes", lambda: answers(plain, NEW_TOKENS)), strict=True):
+                entry[t["id"]]["base"] = b
+        unseen = [t for t in tasks if t["object_name"] not in pipe.names]
+        if unseen:
+            chats = [[{"role": "user", "content": build_prompt(t["text"], t["contract"])}] for t in unseen]
+            for module, original in pipe.layers:
+                for name, value in original.items():
+                    module.scaling[name] = value * STRENGTH
+            donors = timed("donor_reduced_strength", lambda: answers(chats, NEW_TOKENS))
+            for module, original in pipe.layers:
+                module.scaling.update(original)
+            with pipe.model.disable_adapter():
+                fewshot = timed(
+                    "donor_fewshot",
+                    lambda: answers(
+                        [build_fewshot_messages(t["text"], t["contract"], pipe.examples) for t in unseen],
+                        NEW_TOKENS,
+                        4,
+                    ),
+                )
+                direct = timed(
+                    "donor_size_question",
+                    lambda: answers(
+                        [[{"role": "user", "content": build_size_question(t["contract"]["object"])}] for t in unseen],
+                        DONOR_DIRECT_TOKENS,
+                    ),
+                )
+            for t, a, b, c in zip(unseen, donors, fewshot, direct, strict=True):
+                entry[t["id"]].update(donor=a, fewshot=b, size_direct=c)
+        settles = lambda spec, relation: check_sim(spec, relation, pipe.menagerie)  # noqa: E731
+        voted, _ = timed("vote_and_checks", lambda: donor_voted_answers(tasks, entry, pipe.names, settles))
+
+        def verdict(text, contract, sizes, relation):
+            report = check_output(text, contract, sizes, sim=settles)
+            usable = report["passed"]
+            if report["stage1"] and not usable:
+                spec = parse_spec(text)
+                geometry = check_geometry(spec, contract, sizes)
+                usable = (
+                    geometry.get("object_size_plausible") is None
+                    and all(v is True for k, v in geometry.items() if k != "object_size_plausible")
+                    and all(settles(spec, relation)[0].values())
+                )
+            return dict(passed=report["passed"], usable=bool(usable), reason=report["reason"])
+
+        start, results = time.time(), []
+        for task, sizes, status, sentence in read:
+            contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
+            scene, base = voted[task["id"]]["greedy"], entry[task["id"]]["base"]
+            results.append(
+                dict(
+                    sentence=sentence,
+                    read=True,
+                    task=task,
+                    size_range_on_file=status,
+                    name_in_training_list=task["object_name"] in pipe.names,
+                    scene=scene,
+                    checks=verdict(scene, contract, sizes, task["contract"]["relation"]),
+                    base_scene=base,
+                    base_checks=verdict(base, contract, sizes, task["contract"]["relation"]),
+                )
+            )
+        seconds["final_checks"] = round(time.time() - start, 1)
+        return dict(
+            results=results + refused,
+            seconds=seconds,
+            model_load_seconds=self.load_seconds,
+            unseen_names=len(unseen),
+            batch=batch,
+        )
+
 
 def _need_token():
     if not os.environ.get("HF_TOKEN"):
@@ -242,3 +369,50 @@ def write(sentences: str):
             estimated_dollars=round(gpu_seconds * DOLLARS_PER_GPU_SECOND, 2),
         )
     )
+
+
+@app.local_entrypoint()
+def breadth(key: str):
+    """Write a scene for every task sentence of runs/<key>/tasks.json in batches, and save the answers and the
+    scenes lines a policy run reads: scenes.jsonl from the tuned model, scenes_base.jsonl from base Gemma."""
+    _need_token()
+    sys.path.insert(0, str(REPO))
+    from scenesuite import runs  # noqa: PLC0415 - the entry point is loaded from its file, before the repository is on the path
+
+    folder = runs.run_dir(key)
+    sentences = [t["sentence"] for t in runs.read_json(folder / "tasks.json")["tasks"]]
+    began = time.time()
+    got = Writer().write_many.remote(sentences)
+    wall = round(time.time() - began)
+    generation = sum(v for k, v in got["seconds"].items() if k not in ("base_scenes", "final_checks"))
+    meta = dict(
+        key=key,
+        sentences=len(sentences),
+        read=sum(r["read"] for r in got["results"]),
+        seconds=got["seconds"],
+        model_load_seconds=got["model_load_seconds"],
+        unseen_names=got["unseen_names"],
+        wall_seconds=wall,
+        tuned_seconds_without_base=round(generation, 1),
+        image=HALO_IMAGE,
+        gpu=GPU,
+        estimated_dollars_whole_run=round(wall * DOLLARS_PER_GPU_SECOND, 2),
+        estimated_dollars_tuned_only=round((generation + got["model_load_seconds"]) * DOLLARS_PER_GPU_SECOND, 2),
+    )
+    for name in ("checks", "base_checks"):
+        meta[name] = dict(
+            passed=sum(r["read"] and r[name]["passed"] for r in got["results"]),
+            usable=sum(r["read"] and r[name]["usable"] for r in got["results"]),
+        )
+    runs.write_json(folder / "scenes_live.json.gz", dict(meta=meta, results=got["results"]), indent=None)
+    line = lambda r, which: dict(
+        id=f"{key}-{r['task']['id']}", spec=r[which], relation=r["task"]["contract"]["relation"], sim={}
+    )  # noqa: E731
+    runs.write_jsonl(
+        folder / "scenes.jsonl", [line(r, "scene") for r in got["results"] if r["read"] and r["checks"]["usable"]]
+    )
+    runs.write_jsonl(
+        folder / "scenes_base.jsonl",
+        [line(r, "base_scene") for r in got["results"] if r["read"] and r["base_checks"]["usable"]],
+    )
+    print(meta)

@@ -20,7 +20,7 @@ import random
 import sys
 from pathlib import Path
 
-from scenesuite import build, check, compare, objects, plan, planted, regions, report, runs, scorecard, tasks
+from scenesuite import breadth, build, check, compare, objects, plan, planted, regions, report, runs, scorecard, tasks
 
 PLANNER_CAP_DOLLARS = 12.0
 
@@ -158,6 +158,24 @@ def make_planted(args):
     print(text)
 
 
+def breadth_tasks(args):
+    folder = runs.run_dir(args.key)
+    kept, call = breadth.ask_tasks(
+        args.n, runs.RUNS / "_planner_cache", runs.RUNS / "planner_ledger.json", PLANNER_CAP_DOLLARS, model=args.model
+    )
+    runs.write_json(folder / "tasks.json", dict(key=args.key, planner=call, groups=list(breadth.GROUPS), tasks=kept))
+    print(call, {g: sum(t["group"] == g for t in kept) for g in breadth.GROUPS})
+
+
+def breadth_report(args):
+    result = breadth.report(args.key, args.tag, set(args.policies.split(",")) if args.policies else None)
+    name = f"breadth_{args.tag}" + (f"_{args.name}" if args.name else "")
+    text = "\n".join(breadth.lines(result)) + "\n"
+    runs.write_json(runs.run_dir(args.key) / f"{name}.json", result, indent=None)
+    (runs.run_dir(args.key) / f"{name}.txt").write_text(text, encoding="utf-8")
+    print(text)
+
+
 def main():
     ap = argparse.ArgumentParser(
         prog="python -m scenesuite", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -211,6 +229,20 @@ def main():
         "--neutral", action="store_true", help="add the pool of the team's two neutral tests (runs/neutral)"
     )
     p.set_defaults(run=make_planted)
+    p = sub.add_parser(
+        "breadth-tasks",
+        help="the planner writes many different task sentences (then: modal run scenesuite/gemma.py::breadth --key KEY)",
+    )
+    p.add_argument("key")
+    p.add_argument("--n", type=int, default=240)
+    p.add_argument("--model", default=plan.PLANNER)
+    p.set_defaults(run=breadth_tasks)
+    p = sub.add_parser("breadth-report", help="which kinds of task a policy can do, over scenes the tuned model wrote")
+    p.add_argument("key")
+    p.add_argument("--tag", default="main")
+    p.add_argument("--policies", default="")
+    p.add_argument("--name", default="")
+    p.set_defaults(run=breadth_report)
     p = sub.add_parser("scorecard", help="every example run side by side, from the reports already written")
     p.add_argument("--tag", default="main")
     p.set_defaults(run=lambda a: print(scorecard.make(a.tag)))

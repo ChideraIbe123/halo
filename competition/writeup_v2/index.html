@@ -200,17 +200,17 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </section>
 
 <section id="problem">
-  <div class="head"><div><p class="num mono">01 The problem</p><h2>Base Gemma knows sizes, not fit.</h2></div></div>
-  <div class="two">
-    <div>
-      <p>Robot learning needs a lot of simulated scenes, and right now people mostly build them by hand. Base Gemma can write the JSON, but it fails <b>182 of 257</b> tasks on our dev set. In our opening example it writes a 0.20 m fork and a bowl with a 0.16 m opening, so the fork can never go in.</p>
-      <p>Base Gemma mostly knows how big things are: 202 of its 245 object sizes are in a realistic range. What it misses is how objects relate, like whether the object fits in its container, or whether the task is already done before it starts. That is what fine-tuning taught it.</p>
-    </div>
-    <div class="box">
-      <div class="boxbar"><div class="meta mono">First failed check · 182 failed dev tasks</div></div>
-      <div class="gb" id="failBars"></div>
-    </div>
+  <div class="head"><div><p class="num mono">01 The problem</p><h2>Scenes that look right but can't work.</h2></div></div>
+  <p>Robot learning needs a lot of simulated scenes, and right now people mostly build them by hand. A language model can write a scene in a second, but a scene is only useful if it physically works. Asked to <i>"put the fork inside the red bowl"</i>, base Gemma writes a 0.20 m fork and a bowl with a 0.16 m opening: the JSON is fine, and the fork can never go in. On our dev set base Gemma fails <b>182 of 257</b> tasks this way.</p>
+  <h4>The four checks every scene must pass</h4>
+  <div class="steps">
+    <div class="step"><div class="k mono">Check 1</div><h5>Valid output</h5><p>The compiler builds only what the format allows. Broken JSON, or a flat surface when the task says "inside", gives no scene at all.</p><p class="k mono" style="margin-top:10px">Base Gemma: 16 of its 182 failures</p></div>
+    <div class="step"><div class="k mono">Check 2</div><h5>Real sizes</h5><p>Each size must sit in the real range for that object, taken from web pages gathered with Firecrawl. A robot trained on a 20 cm fork learns the wrong world.</p><p class="k mono" style="margin-top:10px">Base Gemma: 55 of 182</p></div>
+    <div class="step"><div class="k mono">Check 3</div><h5>It fits, and isn't done yet</h5><p>The object must fit its container with room to spare and start outside it. Otherwise the task is impossible, or finished before it starts.</p><p class="k mono" style="margin-top:10px">Base Gemma: 111 of 182</p></div>
+    <div class="step"><div class="k mono">Check 4</div><h5>It settles</h5><p>MuJoCo builds the scene and runs it under gravity. Nothing may fall through, blow apart or keep moving.</p><p class="k mono" style="margin-top:10px">Base Gemma: 0 of 182, because none of its scenes that got this far fell apart</p></div>
   </div>
+  <p><b>Why a fixed checker, not a judge model.</b> The checks are cheap, give the same answer every time, and the same code filters our training data and scores every result, so a pass means the same thing everywhere on this page. Together they are what a scene needs before any robot can use it. Whether the scripted arm then completes the task depends on its controller, so we report that separately.</p>
+  <p>Base Gemma mostly knows how big things are on their own: 202 of its 245 object sizes are in range. What it misses is how they relate: whether the object fits its container, or whether the task is already done. That is what fine-tuning taught it.</p>
 </section>
 
 <section id="demo">
@@ -482,8 +482,6 @@ function grp(name, right, rows){
 }
 const SETS = [["Sealed test, scored once", 229, 79, 194], ["Dev set", 257, 75, 220], ["Set A, 70 held-out names", 210, 59, 168], ["Generated tasks, seed 20261208", 1000, 156, 690], ["Multi-object, new templates", 300, 14, 155]];
 document.getElementById("setsBars").innerHTML = SETS.map(([n, of, b, o]) => grp(n, of.toLocaleString() + " tasks", [["Base", b, of, "base"], ["Ours", o, of, "ours"]])).join("");
-const FAIL = [["Object does not fit inside the target", 90], ["Target size outside its real range", 35], ["Object already inside the goal at the start", 21], ["Object size outside its real range", 20], ["Output that does not parse", 12], ["Wrong target type for the task", 4]];
-document.getElementById("failBars").innerHTML = FAIL.map(([n, v]) => `<div class="grp" style="padding:10px 0"><div class="row" style="grid-template-columns:1fr 1.2fr 70px;margin:0"><span style="font-size:14px">${n}</span><span class="track"><span class="fill base" style="display:block;width:${100*v/90}%"></span></span><span class="v">${v}</span></div></div>`).join("");
 
 const CARD = {
   dev: {title:"#1 on our dev set", sub:"257 tasks · share of scenes that pass the checker", foot:"Best prompt per model · same checker for all", of:257,

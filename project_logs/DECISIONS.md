@@ -2658,3 +2658,8 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   competition/writeup_v2/index.html copied over competition/writeup_space/index.html and uploaded to that Space;
   its README (title, settings) is unchanged. The manifest's writeup field is unchanged. Chidera123/writeup-v2 stays
   up as it was. Numbers on the page are the ones already checked for v2; no score changed.
+- Same day, at the participant's request: the problem section rewritten around the four checks (valid output, real
+  sizes, fits and not already done, settles), each with why it matters and how many of base Gemma's 182 failed dev
+  tasks failed there first (the six first-failed categories grouped: 12 + 4 = 16; 35 + 20 = 55; 90 + 21 = 111; 0),
+  plus why a fixed checker rather than a judge model. The dangling "opening example" now names the fork sentence.
+  Same change in writeup_v2/index.html; both Spaces updated.

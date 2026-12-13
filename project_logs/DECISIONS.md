@@ -2663,3 +2663,7 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   tasks failed there first (the six first-failed categories grouped: 12 + 4 = 16; 35 + 20 = 55; 90 + 21 = 111; 0),
   plus why a fixed checker rather than a judge model. The dangling "opening example" now names the fork sentence.
   Same change in writeup_v2/index.html; both Spaces updated.
+- Same day, at the participant's request: section padding 64 to 40 px; the problem graph's labels shortened to one
+  line each (same six categories and counts) so it sits level with the text; the partner tracks restored to the
+  original layout and wording (Modal, Firecrawl and Nebius each under its own heading, as in the first writeup),
+  with "Spend by platform" and the third-party table back in a section of their own.

@@ -1,0 +1,17 @@
+- reading_jitter (sets obs_noise_m): success drops from level "0.5 cm", down to 10.0% at "3 cm"; the policy's own weakness (a careful controller copes).
+- reading_offset (sets obs_bias_m): success drops from level "3 cm", down to 29.4% at "4.5 cm"; the policy's own weakness (a careful controller copes).
+- command_jitter (sets action_noise_m): success drops from level "1 cm", down to 61.2% at "2 cm"; a careful controller fails as well.
+- command_delay (sets action_delay_frames): success drops from level "5 frames (0.33 s)", down to 0.0% at "8 frames (0.53 s)"; the policy succeeds when given three times the time limit.
+- calibration_error (sets calibration_offset_m): success drops from level "3 cm", down to 31.9% at "4.5 cm"; the policy's own weakness (a careful controller copes).
+- substitute_bowl_contents (sets object_variant): success drops from level "smaller pinch targets", down to 0.8% at "tiny loose parts"; the policy's own weakness (a careful controller copes).
+- compact_instrument (sets object_size_scale): success drops from level "compact", down to 2.5% at "miniature"; the policy's own weakness (a careful controller copes).
+- bowl_rim_height (sets target_height_scale): success drops from level "raised lip", down to 68.3% at "deep bowl"; the policy's own weakness (a careful controller copes).
+- bowl_blocks_pickup_approach: success drops from level "passes close outside rim", down to 70.0% at "passes close outside rim"; the policy's own weakness (a careful controller copes).
+- weak region nobody named, confirmed on fresh scenes: object height (cm) at or below 1.3: 25.5% against 90.3% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: gripped width (cm) at or below 2.4: 48.6% against 89.2% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: object length (cm) at or below 8.5: 70.2% against 88.3% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: target y (cm) at or below 11.4: 77.8% against 89.6% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: object y, to the robot's left (cm) above -8.8: 78.8% against 86.9% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: target distance from the robot base (cm) at or below 43.8: 76.8% against 83.7% elsewhere.
+- weak region nobody named, confirmed on fresh scenes: carry distance (cm) at or below 37.1: 79.5% against 89.6% elsewhere.
+- no effect over the whole range tested: stale_readings, late_readings, table_friction, pad_friction, object_mass, grip_force, knock, pickup_yaw, standing_piece, bowl_mouth, outer_reach, end_leading_over_rim.

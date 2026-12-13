@@ -224,7 +224,13 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
   whole suite with two draws (`wrench_in_box_live_a506`): 3,590 scenes each, the draws agree in 74 of 74 cells. The
   networks solve 63% with nothing changed (the wrench is 0.9 cm tall), the hand-written controller 100%.
 - **Dec 11.** The harmonica plan set a knock together with its direction, and the suite then held two factors for
-  one setting. Such a factor now counts as the standard condition. The plan itself is not yet saved or run.
+  one setting. Such a factor now counts as the standard condition.
+- **Dec 13.** The harmonica task, an object the model never wrote before, through the whole suite with two draws
+  (`harmonica_in_bowl_live_6b6c`): 3,620 scenes each, no cell short. The networks solve 93% with nothing changed, the
+  hand-written controller 100%. Over all 16 reports with two draws (eight tasks, two kinds of policy) the draws
+  agree on affected or not in 1,140 of 1,172 cells (97.3%), and 58 of 64 weak regions hold on fresh scenes.
+- **Spending in all for Dec 11 to 13.** About 8 dollars of Modal credit (6.94 for the kept simulator runs, about
+  0.64 of GPU time, small checks) and 5.49 dollars on OpenAI for twelve planner calls.
 - **Dec 11, spending.** About 5.90 dollars of Modal credit (15 suite runs with three policies at about 0.30 each, two
   runs of the 32 blind-test policies at 0.73 and 0.47, small checks) and 4.38 dollars on OpenAI for ten planner
   calls (seven plans by gpt-6.2-astra at 0.49 to 0.80, one by gpt-6.2-sol at 0.14).

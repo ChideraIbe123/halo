@@ -366,8 +366,8 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <tr><td>gpt-6.2-sol, with examples<span class="badge">OpenAI · API</span></td><td>677</td><td>$0.0143</td><td>$3.43</td></tr>
     <tr><td>grok-4.7, with examples<span class="badge">xAI · API</span></td><td>567</td><td>$0.0224</td><td>$5.38</td></tr>
     <tr><td>Base Gemma 4 26B<span class="badge">26B · Base</span></td><td>156</td><td>—</td><td>—</td></tr>
-  </tbody></table>
-  <div class="tnote">These are the numbers from the fresh 1,000-task comparison in section 04. The last column is the cost per scene times 240. We ran only our model and base Gemma on the 240 tasks themselves. "Usable" counts objects that have no size range on file; 77 of ours and 27 of base Gemma's pass the full checker.</div></div></div>
+  </tbody></table></div>
+  <div class="tnote">These are the numbers from the fresh 1,000-task comparison in section 04. The last column is the cost per scene times 240. We ran only our model and base Gemma on the 240 tasks themselves. "Usable" counts objects that have no size range on file; 77 of ours and 27 of base Gemma's pass the full checker.</div></div>
   <p>When a task fails we can look closer. A second tool makes about 3,500 versions of that one scene: slippery fingers, a camera that is a few centimetres off, a knock before the pickup. A scripted arm runs next to the policy in every one. If the scripted arm fails too, the task got harder. If only the policy fails, the policy is the problem. The code is in <code>scenesuite/</code>.</p>
 </section>
 

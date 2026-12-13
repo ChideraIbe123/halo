@@ -515,10 +515,19 @@ function card(k){
 document.querySelectorAll("#cardSeg button").forEach(b => b.onclick = () => card(b.dataset.k));
 card("dev");
 
-// underline the nav tab of the section in view
+// underline the nav tab of the last section whose top has passed just under the bar (short sections included)
 const links = [...document.querySelectorAll("#tabs a")];
-const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
-["problem","method","demo","benchmarks","honest","useful","reproduce"].forEach(id => obs.observe(document.getElementById(id)));
+const ids = links.map(a => a.getAttribute("href").slice(1));
+function markTab() {
+  const line = 120;
+  let current = null;
+  for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= line) current = id; }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = ids[ids.length - 1];
+  links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + current));
+}
+window.addEventListener("scroll", markTab, {passive: true});
+links.forEach(a => a.addEventListener("click", () => setTimeout(markTab, 700)));
+markTab();
 </script>
 </body>
 </html>

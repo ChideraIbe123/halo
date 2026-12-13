@@ -190,7 +190,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
   <div class="card">
     <div class="card-top">
       <div><h3 id="cardTitle">#1 on our dev set</h3><p class="sub" id="cardSub">257 tasks · share of scenes that pass the checker</p></div>
-      <div class="seg" id="cardSeg"><button data-k="gen">Fresh 1,000</button><button data-k="dev">Dev</button></div>
+      <div class="seg" id="cardSeg"><button class="on" data-k="dev">Dev</button><button data-k="gen">Fresh 1,000</button></div>
     </div>
     <div id="cardRows"></div>
     <div class="card-foot"><span id="cardFoot">Best prompt per model · same checker for all</span><a href="#benchmarks">All 11 systems ↓</a></div>
@@ -536,7 +536,7 @@ function card(k){
   cardRows.innerHTML = head + c.rows.map(([n, t, v, cls, cost]) => `<div class="rank${c5} ${cls||""}"><span>${n}</span><span class="tag mono">${t}</span><span class="track"><span class="fill" style="display:block;width:${100*v/c.of}%"></span></span><span class="val mono">${(100*v/c.of).toFixed(1)}%</span>${c.cost ? `<span class="val mono">${cost}</span>` : ""}</div>`).join("");
 }
 document.querySelectorAll("#cardSeg button").forEach(b => b.onclick = () => card(b.dataset.k));
-card("gen");
+card("dev");
 
 // underline the nav tab of the last section whose top has passed just under the bar (short sections included)
 const links = [...document.querySelectorAll("#tabs a")];

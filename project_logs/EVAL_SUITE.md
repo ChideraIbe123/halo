@@ -5,22 +5,20 @@ Sumanth's part of the project, on branch `eval-suite`. It adds one folder, `scen
 
 ## What it is
 
-A framework that tests a robot policy on one task and says where it fails and whose fault each failure is.
+A framework that finds out what a robot policy can do, using the tuned Gemma model to write the test scenes.
 
-1. **Plan.** A planner model (gpt-6.2-astra) reads the task sentence and the scene the tuned Gemma model wrote for it,
-   and writes a test plan: what goes wrong with this task in the real world, as factors with levels. Code checks the
-   plan and sends it back with the reasons when it is wrong.
-2. **Build.** Code draws the cases. Gemma's scene supplies the objects and their sizes, code moves, turns and
-   resizes them, and every scene has to pass the team's checker. A second implementation re-checks the built suite.
-3. **Run.** MuJoCo runs each scene three ways: the team's scripted controller with perfect information, the same
-   controller under the case's own conditions (the reference), and the policies.
-4. **Report.** For every condition: did the policy drop, and did the reference drop with it? A drop the reference
-   shares is a limit of the task. A drop it does not share is the policy's weakness. A search then looks for weak
-   regions nobody named.
+**Breadth, the main use.** A planner model writes hundreds of different task sentences, spread over kinds of object.
+The tuned Gemma writes a simulation scene for every one, in batches on one GPU in the Halo image. The team's checker
+keeps the valid ones, MuJoCo runs a scripted controller and the policy on each, and the report says which kinds of
+task the policy can do. This is where a scene writer that costs a quarter of a cent per scene matters.
+
+**Depth, for the tasks that fail.** For one task the planner writes a test plan (what goes wrong with this task in
+the real world), code makes about 3,500 checked variations of Gemma's scene, and each runs three ways: the scripted
+controller, the same controller under the case's conditions (the reference), and the policy. A drop the reference
+shares is a limit of the task; a drop it does not share is the policy's weakness. Every suite is drawn twice.
 
 The policy can be anything that maps the environment's 24 state numbers to its 6 action numbers
-(`scenesuite/policies.py`). The task can be any development task with a checked scene, or a task file of your own
-(`scenesuite/tasks.py`).
+(`scenesuite/policies.py`). A task is a typed sentence, a development task, or a task file (`scenesuite/tasks.py`).
 
 ## Where Halo comes in
 

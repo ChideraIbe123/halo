@@ -56,57 +56,36 @@ select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); o
 
 <div class="wrap">
   <header style="display:flex;flex-direction:column;gap:12px">
-    <h1>SceneSuite: test suites for robot policies, built on a Halo-tuned Gemma</h1>
-    <p class="lede">Type one task sentence. A Gemma model post-trained with Halo writes the scene, a planner decides what to test, code builds thousands of checked scenes, and a simulator says where a policy fails and whose fault each failure is.</p>
+    <h1>SceneSuite: hundreds of test tasks for a robot policy, every scene written by a Halo-tuned Gemma</h1>
+    <p class="lede">A planner writes hundreds of different robot tasks. A Gemma model post-trained with Halo writes a simulation scene for every one, in minutes and for cents. A simulator then says which kinds of task a policy can do, and a deeper suite says why it fails the ones it cannot.</p>
     <p class="note">Draft by the coding agent from the project log, for Sumanth and Chidera to make their own before anything is published. Every number is from a run recorded in <code>scenesuite/runs/</code> on branch <code>eval-suite</code>.</p>
   </header>
 
   <section>
     <h2>The problem</h2>
-    <p>A robot policy that scores 100% on its test scenes still fails in a kitchen. Finding out where takes many varied scenes, and each one has to be physically sensible and actually solvable, or a failure tells you nothing.</p>
-    <p>Frontier models can write such scenes but are slow and costly per scene. Plain code can vary positions but does not know that a marker goes into a mug standing on end, or how big a harmonica is. Our team's entry post-trains Gemma 4 with Halo to write a valid simulation scene from a task sentence: 84.7% of sealed test tasks pass the checker, against 34.5% for base Gemma.</p>
-    <p>This part of the project asks what that model is good for. The answer we built is an evaluation framework for robot policies.</p>
+    <p>A robot policy that scores 100% on its own test scenes still fails in a kitchen. To learn what it can really do, you have to try it on many different tasks: other objects, other targets, other sizes. Each task needs a simulation scene that is physically sensible and actually solvable, or a failure tells you nothing.</p>
+    <p>Writing those scenes is the bottleneck. A flagship model can do it but costs about 4 cents a scene with examples, and gets fewer right. Plain code can shuffle positions but does not know how big a harmonica is or that a marker goes into a mug standing on end.</p>
+    <p>Our team's entry post-trains Gemma 4 with Halo to write a valid scene from a task sentence: 84.7% of sealed test tasks pass the checker, against 34.5% for base Gemma, at about a quarter of a cent per scene. This part of the project puts that model to work: it makes broad test sets for robot policies cheap enough to generate on demand.</p>
   </section>
 
   <section>
     <h2>How it works</h2>
     <div class="steps">
-      <div class="step"><span class="who">HALO-TUNED GEMMA</span><b>1. Scene</b><span>Writes the object, its size, the target and the layout for the sentence. Runs live in the Halo image on a Modal GPU.</span></div>
-      <div class="step"><span class="who">PLANNER MODEL</span><b>2. Plan</b><span>Lists what goes wrong with this task in the real world, as factors with levels. Code checks the plan and sends it back with reasons.</span></div>
-      <div class="step"><span class="who">CODE</span><b>3. Build</b><span>Draws about 3,500 cases, each a scene the team's checker passes. A second implementation re-checks every scene.</span></div>
-      <div class="step"><span class="who">MUJOCO, MODAL CPUS</span><b>4. Run</b><span>Each scene runs three ways: a scripted controller, the same controller under the case's conditions, and the policy.</span></div>
-      <div class="step"><span class="who">CODE</span><b>5. Report</b><span>For every condition: did the policy drop, and did a careful controller drop with it?</span></div>
+      <div class="step"><span class="who">PLANNER MODEL</span><b>1. Tasks</b><span>Writes hundreds of different task sentences a policy should be able to do, spread over kinds of object: small, long, thin, bulky, tippy, tight fits.</span></div>
+      <div class="step"><span class="who">HALO-TUNED GEMMA</span><b>2. Scenes</b><span>Writes a scene for every sentence, in batches on one GPU inside the Halo image: the object, its size, the target, the layout.</span></div>
+      <div class="step"><span class="who">TEAM'S CHECKER</span><b>3. Check</b><span>Keeps a scene only if it is valid, physically plausible and settles in the simulator.</span></div>
+      <div class="step"><span class="who">MUJOCO, MODAL CPUS</span><b>4. Run</b><span>A scripted controller and the policy each try every scene.</span></div>
+      <div class="step"><span class="who">CODE</span><b>5. Report</b><span>Which kinds of task the policy can do, over scenes the scripted controller solves.</span></div>
     </div>
-    <p>Every suite holds the same twelve standard conditions on one physical scale (reading jitter, a calibration error, slippery finger pads, a knock before the pickup, late commands and so on), the planner's own factors for the task, a random pool of other objects, and pairs of conditions.</p>
-    <h3>Three ideas carry the framework</h3>
-    <ul>
-      <li><b>A reference for every condition.</b> If the object is read 3 cm off, nobody can grasp it. The same scripted controller runs under each condition as a careful controller would meet it. A drop it shares is a limit of the task. A drop it does not share is the policy's weakness.</li>
-      <li><b>Every report checks itself.</b> The suite is drawn twice with fresh scenes. Cells where the two draws disagree are marked, and a weak region found on the first draw has to hold on the second.</li>
-      <li><b>General by test, not by claim.</b> No task or policy is built in. We ran it on tasks drawn by a seeded rule and on sentences typed in fresh, and fixed what broke.</li>
-    </ul>
-    <pre>python -m scenesuite plan dev_v0_0011
-python -m scenesuite build toy_in_bowl_0011
-modal run scenesuite/cloud.py::run --key toy_in_bowl_0011 --policies better_s0,better_s1
-python -m scenesuite report toy_in_bowl_0011 --second toy_in_bowl_0011_draw2</pre>
+    <pre>python -m scenesuite breadth-tasks breadth_240 --n 240
+modal run scenesuite/gemma.py::breadth --key breadth_240
+modal run scenesuite/cloud.py::run --key breadth_240 --policies better_s0,better_s1
+python -m scenesuite breadth-report breadth_240</pre>
   </section>
 
   <section>
-    <h2>Demo: what a report says</h2>
-    <p>Real results from eight tasks and two kinds of policy: the team's two trained networks, and a hand-written closed-loop controller we added to test the framework on something that is not a network. Pick a task and a policy.</p>
-    <div class="demo">
-      <div class="controls">
-        <label for="task">Task<select id="task"></select></label>
-        <label>Policy<div class="seg"><button id="p-better" type="button" aria-pressed="true">Trained networks</button><button id="p-feedback" type="button" aria-pressed="false">Hand-written controller</button></div></label>
-      </div>
-      <div class="facts" id="facts"></div>
-      <div><h3>Conditions that lower success</h3><div id="findings"></div></div>
-      <div><h3>Weak regions nobody named, measured on fresh scenes</h3><div id="regions"></div></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Breadth: 240 tasks, every scene written by the tuned Gemma</h2>
-    <p>The suite above goes deep on one task. This mode goes wide, and it is where a cheap, fast scene writer matters. The planner wrote 240 different task sentences, 30 in each of eight groups by what the object is like for a gripper. The Halo-tuned Gemma then wrote a scene for every one, and the policies ran each scene as written.</p>
+    <h2>The run: 240 tasks</h2>
+    <p>The planner wrote 240 different task sentences, 30 in each of eight groups by what the object is like for a gripper. The Halo-tuned Gemma then wrote a scene for every one, and the policies ran each scene as written.</p>
     <div class="tablebox"><table>
       <tr><th>Step</th><th>Result</th></tr>
       <tr><td>Task sentences the parser could read</td><td class="num">236 of 240</td></tr>
@@ -131,10 +110,25 @@ python -m scenesuite report toy_in_bowl_0011 --second toy_in_bowl_0011_draw2</pr
   </section>
 
   <section>
-    <h2>Results</h2>
+    <h2>Going deeper on one task</h2>
+    <p>The breadth run says which tasks fail. To learn why, the framework takes one task and its Gemma scene and builds about 3,500 variations in code: twelve standard real-world conditions on one physical scale (reading jitter, a calibration error, slippery pads, a knock, late commands), the planner's own factors for the task, other objects, and pairs. Each scene also runs with a reference controller under the same condition, so a drop the reference shares counts as a limit of the task and not the policy's weakness. Every suite is drawn twice, and findings have to hold on the second draw.</p>
+    <p>Demo: real reports from eight tasks, two of them typed in fresh, and two kinds of policy. Pick a task and a policy.</p>
+    <div class="demo">
+      <div class="controls">
+        <label for="task">Task<select id="task"></select></label>
+        <label>Policy<div class="seg"><button id="p-better" type="button" aria-pressed="true">Trained networks</button><button id="p-feedback" type="button" aria-pressed="false">Hand-written controller</button></div></label>
+      </div>
+      <div class="facts" id="facts"></div>
+      <div><h3>Conditions that lower success</h3><div id="findings"></div></div>
+      <div><h3>Weak regions nobody named, measured on fresh scenes</h3><div id="regions"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Does the framework hold up?</h2>
     <div class="tablebox"><table>
       <tr><th>Question</th><th>Result</th></tr>
-      <tr><td>Does the Halo-tuned Gemma write a usable scene for a sentence it has never seen?</td><td class="num">5 of 5<br><span style="font-weight:400;color:var(--muted)">base Gemma 2 of 5</span></td></tr>
+      <tr><td>Does the Halo-tuned Gemma write a usable scene for a task the planner made up? 236 tasks.</td><td class="num">171<br><span style="font-weight:400;color:var(--muted)">base Gemma 63</span></td></tr>
       <tr><td>Do new tasks run with no hand edits? Six new tasks, two from typed sentences.</td><td class="num">6 of 6<br><span style="font-weight:400;color:var(--muted)">after fixing five bugs they exposed</span></td></tr>
       <tr><td>Do two independent draws of a suite give the same verdict per cell? 16 reports.</td><td class="num">1,140 of 1,172<br><span style="font-weight:400;color:var(--muted)">97.3%</span></td></tr>
       <tr><td>Do weak regions found on one draw hold on fresh scenes?</td><td class="num">58 of 64</td></tr>

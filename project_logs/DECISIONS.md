@@ -2740,3 +2740,12 @@ starts and finds its data. This is a check that the commands still run after the
 reported result; it changes nothing in the manifest whatever it prints. The same items scored 34 of 50 on all three
 lines on 2026-12-09 (`m_fresh50`). The sealed test set is not scored: for the judged eval command only the presence
 of its data files and its flags are checked.
+- 2026-12-13, outcome (`m_submit50`, fresh clone of `submit` at 8831ab7d, 314 s, about 0.44 dollars): the adapter
+  alone, the self-splice and the donor vote each pass 34 of 50, the same as `m_fresh50` on December 9. The training
+  command downloaded its 26,679 rows, ran one step and wrote an adapter (return code 0, 73.7 s). Raw lines:
+  `scenespec/results/modal/m_submit50.json`. Not a reported result; the manifest is unchanged.
+- Same day: trufflehog 3.100.1 over the git history of `submit` since base_commit reports 0 verified and 3
+  unverified findings, all 40-character commit hashes. The dataset and model repos were downloaded and scanned
+  before going public: no key; 19 email addresses, all placeholders inside the public glaive prompts.
+  `solvers_v0/` was removed from the dataset repo on the participant's instruction (the files stay on the
+  `solvers-v0` branch).

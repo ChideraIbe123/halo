@@ -2730,3 +2730,13 @@ On the participant's instruction. `work` is not changed and nothing is force pus
   points at the published writeup; the dataset card says where the five files are used; `.gitignore` keeps the
   removed paths out; `competition/final_push.sh` and `competition/redact_trajectories.py` are added (not run).
 - None of the removed files is read by the training command, the eval command or the fresh-items generator.
+
+## 2026-12-13. Smoke check of `submit` from a fresh clone (logged before it runs)
+
+One Modal job on our own account (`gpu-job`, one H200, cap 1 dollar, timeout 680 s), run from a fresh clone of
+`submit`, with the commands as written in the writeup: `make_items --n 50 --seed 20261209`, then the eval command on
+those 50 items with the adapter, then the training command with `--max_steps 1` under a 150 s limit to see that it
+starts and finds its data. This is a check that the commands still run after the large files were removed, not a
+reported result; it changes nothing in the manifest whatever it prints. The same items scored 34 of 50 on all three
+lines on 2026-12-09 (`m_fresh50`). The sealed test set is not scored: for the judged eval command only the presence
+of its data files and its flags are checked.

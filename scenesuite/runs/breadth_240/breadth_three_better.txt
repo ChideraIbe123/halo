@@ -1,0 +1,60 @@
+BREADTH  breadth_240   policies better_s0, better_s1
+
+THE TASKS AND THEIR SCENES
+  240 task sentences from the planner; the task parser reads 236.
+  A usable scene: tuned Gemma 171 of 236 (77 pass the full checker), base Gemma 63 (27).
+  Writing them took 875.5 s of GPU after 45.7 s to load the model: about 0.69 dollars.
+  171 scenes run; the scripted controller solves 162. The rates below are over those.
+
+WHAT THE POLICY CAN DO   overall 82.4% of 324 runs (77.9 to 86.2)
+  by the planner's group:
+      small                               44.1%  of   34 runs  (28.9 to 60.5)
+      long                                64.7%  of   34 runs  (47.9 to 78.5)
+      everyday and easy to grip           83.3%  of   48 runs  (70.4 to 91.3)
+      tall or tippy                       84.8%  of   46 runs  (71.8 to 92.4)
+      tight fit into the target           88.9%  of   36 runs  (74.7 to 95.6)
+      soft or odd-shaped                  92.9%  of   42 runs  (81.0 to 97.5)
+      thin or flat                        93.8%  of   32 runs  (79.9 to 98.3)
+      bulky or wide                       96.2%  of   52 runs  (87.0 to 98.9)
+  by relation:
+      in                                  79.4%  of  180 runs  (73.0 to 84.7)
+      on                                  86.1%  of  144 runs  (79.5 to 90.8)
+  by the object's size class:
+      thin_or_flat                        64.1%  of   64 runs  (51.8 to 74.7)
+      small                               68.8%  of   48 runs  (54.7 to 80.1)
+      long                                71.4%  of   28 runs  (52.9 to 84.7)
+      bulky                               93.3%  of  134 runs  (87.7 to 96.4)
+      medium                              96.0%  of   50 runs  (86.5 to 98.9)
+  object name seen in the model's training:
+      False                               81.0%  of  232 runs  (75.5 to 85.6)
+      True                                85.9%  of   92 runs  (77.3 to 91.6)
+
+WEAK REGIONS (found and measured on the same scenes, so the rates overstate them)
+      object height (cm)                         <=    1.5:  30.8% (n 52)   above:  92.3% (n 272)
+      gripped width (cm)                         <=    2.5:  61.5% (n 122)   above:  95.0% (n 202)
+      object length (cm)                         <=    4.5:  65.7% (n 108)   above:  90.7% (n 216)
+      carry distance (cm)                        <=   30.0:  58.3% (n 60)   above:  87.9% (n 264)
+      object distance from the robot base (cm)   <=   43.7:  57.7% (n 52)   above:  87.1% (n 272)
+      object y, to the robot's left (cm)         <=  -16.0:  89.8% (n 216)   above:  67.6% (n 108)
+
+TASKS NO POLICY SOLVED (20 shown)
+      put the almond in the lunchbox
+      put the axle in the box
+      put the baguette on the tray
+      put the bamboo cane in the bucket
+      put the bobbin in the case
+      put the cashew in the jar
+      put the crouton on the dish
+      put the cufflink in the box
+      put the die in the cup
+      put the domino in the box
+      put the earbud in the case
+      put the fuse in the case
+      put the juicer in the bin
+      put the keycap on the tray
+      put the magnet on the board
+      put the nut in the tin
+      put the pebble in the pot
+      put the sharpener in the box
+      put the skittle in the crate
+      put the whisk in the jug

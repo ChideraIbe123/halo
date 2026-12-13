@@ -229,8 +229,12 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
   (`harmonica_in_bowl_live_6b6c`): 3,620 scenes each, no cell short. The networks solve 93% with nothing changed, the
   hand-written controller 100%. Over all 16 reports with two draws (eight tasks, two kinds of policy) the draws
   agree on affected or not in 1,140 of 1,172 cells (97.3%), and 58 of 64 weak regions hold on fresh scenes.
-- **Spending in all for Dec 11 to 13.** About 8 dollars of Modal credit (6.94 for the kept simulator runs, about
-  0.64 of GPU time, small checks) and 5.49 dollars on OpenAI for twelve planner calls.
-- **Dec 11, spending.** About 5.90 dollars of Modal credit (15 suite runs with three policies at about 0.30 each, two
-  runs of the 32 blind-test policies at 0.73 and 0.47, small checks) and 4.38 dollars on OpenAI for ten planner
-  calls (seven plans by gpt-6.2-astra at 0.49 to 0.80, one by gpt-6.2-sol at 0.14).
+- **Dec 13.** Breadth mode (`breadth.py`, `gemma.py::breadth`): the planner writes many different task sentences
+  and the tuned model writes a scene for every one. Run `breadth_240`: 240 sentences in eight groups, 236 read by
+  the task parser, a usable scene for 171 from the tuned model (77 pass the full checker) and for 63 from base Gemma
+  (27). Writing took 876 s on one A100-80GB, about 0.69 dollars: 223 s for the adapter's own 236 scenes and the rest
+  for the donor answers of the 172 names outside its training list. On the 162 scenes the scripted controller
+  solves, the networks solve 82% and the hand-written controller 93%; small objects are the hardest group for both
+  (44% and 71%). One run, no second draw. A first attempt at batch 32 ran out of GPU memory and saved nothing.
+- **Spending in all for Dec 11 to 13.** About 10 dollars of Modal credit (6.95 for the kept simulator runs, about
+  2.50 of GPU time with the failed attempt, small checks) and 5.99 dollars on OpenAI for thirteen planner calls.

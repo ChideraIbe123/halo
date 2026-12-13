@@ -155,11 +155,7 @@ td.l{text-align:left;font-family:Inter,sans-serif;font-size:13.5px}
 }
 .ptitle{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
 #partners .ptitle:first-of-type{border-top:0;padding-top:0;margin-top:6px}
-.judge{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start;margin:0 0 22px}
-@media (max-width:860px){.judge{grid-template-columns:1fr}}
-.judge>*{min-width:0}
-.judge td:nth-child(-n+2),.judge th:nth-child(-n+2){white-space:nowrap;overflow-wrap:normal}
-.judge td,.judge th{padding:10px 12px}
+.bintro{margin:0 0 16px;max-width:860px}
 footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -285,26 +281,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
       <button class="on" data-p="lb">Leaderboard</button><button data-p="fresh">Fresh 1,000</button><button data-p="sets">Every set</button><button data-p="general">General skills</button>
     </div>
   </div>
-  <div class="judge">
-    <div>
-      <h4 style="margin-top:0">How we judge</h4>
-      <p><b>The task.</b> Every task is one pick-and-place sentence, <i>"put the X in the Y"</i> or <i>"put the X on the Y"</i>: one object, and one container or surface. The model answers with a scene spec.</p>
-      <p><b>The score.</b> The share of tasks whose scene passes all four checks from section 01. One answer per task, no retries.</p>
-      <p><b>The contestants.</b> Every model gets the same sentences and the same checker. Our model uses the short prompt it was trained on, plus the size guess for new names described in Method. Base Gemma gets the plain prompt, and worked examples on multi-object. gpt-6.2-sol, grok-4.7 and five open models are scored with the plain prompt and with worked examples, and we show both.</p>
-      <p class="cap"><b>Fairness note.</b> For names we never trained on, the size ranges were set partly with OpenAI and xAI models, which slightly favours sol and grok there.</p>
-    </div>
-    <div class="box"><div class="tscroll"><table>
-      <thead><tr><th>Set</th><th>Tasks</th><th style="text-align:left">Its job</th></tr></thead>
-      <tbody>
-        <tr><td>Sealed test</td><td>229</td><td class="l">The headline. 300 tasks, scored once on December 8; 71 name something with no size range on file, so 229 are graded.</td></tr>
-        <tr><td>Dev set</td><td>257</td><td class="l">Used during development to choose the model.</td></tr>
-        <tr><td>Set A</td><td>210</td><td class="l">70 object names never seen in training: does it generalise?</td></tr>
-        <tr><td>Fresh tasks</td><td>1,000</td><td class="l">Made by our generator (seed 20261208), half with unseen names. Anyone can regenerate them. Used to compare with frontier models.</td></tr>
-        <tr><td>Multi-object</td><td>300</td><td class="l">Harder scenes with 2 to 4 objects.</td></tr>
-        <tr><td>General skills</td><td>4 checks</td><td class="l">MMLU, GSM8K, IFEval and tool calling: nothing else broke.</td></tr>
-      </tbody>
-    </table></div></div>
-  </div>
+  <p class="bintro"><b>The benchmark:</b> every model gets the same pick-and-place sentences, <i>"put the X in the Y"</i> or <i>"put the X on the Y"</i>, and writes one scene for each, with no retries. A task counts when its scene passes all four checks from section 01. Each tab below is a different set of tasks.</p>
   <div class="callout" id="bcallout"></div>
 
   <div class="pane on" id="p-lb">
@@ -316,7 +293,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
       <div class="tscroll"><table id="lbTable"><thead><tr>
         <th data-s="name">Model</th><th data-s="best">Best ▾</th><th data-s="plain">Plain prompt</th><th data-s="ex">With examples</th>
       </tr></thead><tbody></tbody></table></div>
-      <div class="tnote">"With examples" adds a few worked examples to the prompt. Base Gemma's score with examples on dev was not recorded.</div>
+      <div class="tnote">Dev set: 257 tasks, used during development to choose the model. "With examples" adds a few worked examples to the prompt. Our entry uses its own short prompt; base Gemma's score with examples on dev was not recorded.</div>
     </div>
   </div>
 
@@ -330,7 +307,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
         <tr><td>grok-4.7, with examples<span class="badge">xAI · API</span></td><td>567</td><td>346</td><td>221</td><td>$0.0224</td></tr>
         <tr class="base"><td>Base Gemma 4 26B<span class="badge">26B · Base</span></td><td>156</td><td>110</td><td>46</td><td class="na">—</td></tr>
       </tbody></table></div>
-      <div class="tnote">API cost is the measured bill for the 1,000 answers (sol $9.71, grok $12.68) divided by passing scenes. *Ours is GPU time on Modal per passing scene, measured on the 6,000-scene run with an earlier adapter.</div>
+      <div class="tnote">Anyone can make these tasks again with our generator. For names we never trained on, the size ranges were set partly with OpenAI and xAI models, which slightly favours sol and grok there. API cost is the measured bill for the 1,000 answers (sol $9.71, grok $12.68) divided by passing scenes. *Ours is GPU time on Modal per passing scene, measured on the 6,000-scene run with an earlier adapter.</div>
     </div>
   </div>
 
@@ -339,7 +316,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
       <div class="boxbar"><div class="meta mono">Base Gemma vs our entry · every eval set</div>
         <div class="meta mono"><span style="color:var(--base)">■</span> Base &nbsp; <span style="color:var(--ours)">■</span> Ours</div></div>
       <div class="gb" id="setsBars"></div>
-      <div class="tnote">What each set is for: see "How we judge" above. Base Gemma on multi-object is given worked examples in the prompt.</div>
+      <div class="tnote">The sealed test was scored once, on December 8, with the rule written down first. 71 of its 300 tasks name something with no size range on file, so it is scored out of 229. Set A uses 70 object names never seen in training. Base Gemma on multi-object is given worked examples in the prompt.</div>
     </div>
   </div>
 

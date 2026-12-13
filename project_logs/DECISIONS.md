@@ -2676,3 +2676,4 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   section keeps only held-out names, no overlap, one sealed run and the clean retrain; the leaderboard, fresh-tasks
   and every-set notes no longer restate the checks, the prompt or the sets; the usefulness section's stat tiles,
   which restated its bullets, are gone. No number changed.
+- Same day, at the participant's request: the How-we-judge block removed again (the benchmark section opens with the tabs and leaderboard as before); one short paragraph under the heading says what the benchmark is, and each tab's note again says what its set is for (the dev set's job, the sealed test and Set A facts, the generator and the unseen-name fairness note).

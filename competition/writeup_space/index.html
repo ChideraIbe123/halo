@@ -155,6 +155,11 @@ td.l{text-align:left;font-family:Inter,sans-serif;font-size:13.5px}
 }
 .ptitle{margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
 #partners .ptitle:first-of-type{border-top:0;padding-top:0;margin-top:6px}
+.judge{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start;margin:0 0 22px}
+@media (max-width:860px){.judge{grid-template-columns:1fr}}
+.judge>*{min-width:0}
+.judge td:nth-child(-n+2),.judge th:nth-child(-n+2){white-space:nowrap;overflow-wrap:normal}
+.judge td,.judge th{padding:10px 12px}
 footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -177,7 +182,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
   <div>
     <p class="eyebrow mono">Halo Competition · ft-gemma track</p>
     <h1>One sentence in. A robot scene that actually works.</h1>
-    <p class="lede">Type a task like <i>"put the fork inside the red bowl"</i>. Our fine-tuned <b>Gemma 4 26B-A4B</b> writes the MuJoCo scene, and a physics checker makes sure the fork really fits the bowl. <b>84.7%</b> of sealed test tasks pass, against <b>34.5%</b> for base Gemma.</p>
+    <p class="lede">Type a task like <i>"put the fork inside the red bowl"</i>. Our fine-tuned <b>Gemma 4 26B-A4B</b> writes the MuJoCo scene, and a physics checker makes sure the fork really fits the bowl. <b>84.7%</b> of sealed test tasks pass all four checks, against <b>34.5%</b> for base Gemma.</p>
     <div class="ctas">
       <a class="pill dark big" href="#demo">Try the live demo ↘</a>
       <a class="pill big" href="#benchmarks">Compare models</a>
@@ -280,18 +285,38 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
       <button class="on" data-p="lb">Leaderboard</button><button data-p="fresh">Fresh 1,000</button><button data-p="sets">Every set</button><button data-p="general">General skills</button>
     </div>
   </div>
+  <div class="judge">
+    <div>
+      <h4 style="margin-top:0">How we judge</h4>
+      <p><b>The task.</b> Every task is one pick-and-place sentence, <i>"put the X in the Y"</i> or <i>"put the X on the Y"</i>: one object, and one container or surface. The model answers with a scene spec.</p>
+      <p><b>The score.</b> The share of tasks whose scene passes all four checks from section 01. One answer per task, no retries.</p>
+      <p><b>The contestants.</b> Every model gets the same sentences and the same checker. Our model uses the short prompt it was trained on, plus the size guess for new names described in Method. Base Gemma gets the plain prompt, and worked examples on multi-object. gpt-6.2-sol, grok-4.7 and five open models are scored with the plain prompt and with worked examples, and we show both.</p>
+      <p class="cap"><b>Fairness note.</b> For names we never trained on, the size ranges were set partly with OpenAI and xAI models, which slightly favours sol and grok there.</p>
+    </div>
+    <div class="box"><div class="tscroll"><table>
+      <thead><tr><th>Set</th><th>Tasks</th><th style="text-align:left">Its job</th></tr></thead>
+      <tbody>
+        <tr><td>Sealed test</td><td>229</td><td class="l">The headline. 300 tasks, scored once on December 8; 71 name something with no size range on file, so 229 are graded.</td></tr>
+        <tr><td>Dev set</td><td>257</td><td class="l">Used during development to choose the model.</td></tr>
+        <tr><td>Set A</td><td>210</td><td class="l">70 object names never seen in training: does it generalise?</td></tr>
+        <tr><td>Fresh tasks</td><td>1,000</td><td class="l">Made by our generator (seed 20261208), half with unseen names. Anyone can regenerate them. Used to compare with frontier models.</td></tr>
+        <tr><td>Multi-object</td><td>300</td><td class="l">Harder scenes with 2 to 4 objects.</td></tr>
+        <tr><td>General skills</td><td>4 checks</td><td class="l">MMLU, GSM8K, IFEval and tool calling: nothing else broke.</td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
   <div class="callout" id="bcallout"></div>
 
   <div class="pane on" id="p-lb">
     <div class="box">
       <div class="boxbar">
         <div class="chips" id="lbFilter"><button class="on" data-f="all">All models</button><button data-f="open">Open weights</button><button data-f="api">Closed APIs</button></div>
-        <div class="meta mono">Dev set · 257 tasks · stages 1 to 3<span class="pill" id="lbCount"></span></div>
+        <div class="meta mono">Dev set · 257 tasks · all four checks<span class="pill" id="lbCount"></span></div>
       </div>
       <div class="tscroll"><table id="lbTable"><thead><tr>
         <th data-s="name">Model</th><th data-s="best">Best ▾</th><th data-s="plain">Plain prompt</th><th data-s="ex">With examples</th>
       </tr></thead><tbody></tbody></table></div>
-      <div class="tnote">Pass = valid output, real sizes, the object fits, and the scene settles. "With examples" adds a few worked examples to the prompt. Our entry uses its own short prompt; base Gemma's few-shot score on dev was not recorded.</div>
+      <div class="tnote">"With examples" adds a few worked examples to the prompt. Base Gemma's score with examples on dev was not recorded.</div>
     </div>
   </div>
 
@@ -305,7 +330,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
         <tr><td>grok-4.7, with examples<span class="badge">xAI · API</span></td><td>567</td><td>346</td><td>221</td><td>$0.0224</td></tr>
         <tr class="base"><td>Base Gemma 4 26B<span class="badge">26B · Base</span></td><td>156</td><td>110</td><td>46</td><td class="na">—</td></tr>
       </tbody></table></div>
-      <div class="tnote">Anyone can make these tasks again with our generator. sol beats us on names we never trained on, 266 to 238. API cost is the measured bill for the 1,000 answers (sol $9.71, grok $12.68) divided by passing scenes. *Ours is GPU time on Modal per passing scene, measured on the 6,000-scene run with an earlier adapter.</div>
+      <div class="tnote">API cost is the measured bill for the 1,000 answers (sol $9.71, grok $12.68) divided by passing scenes. *Ours is GPU time on Modal per passing scene, measured on the 6,000-scene run with an earlier adapter.</div>
     </div>
   </div>
 
@@ -314,7 +339,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
       <div class="boxbar"><div class="meta mono">Base Gemma vs our entry · every eval set</div>
         <div class="meta mono"><span style="color:var(--base)">■</span> Base &nbsp; <span style="color:var(--ours)">■</span> Ours</div></div>
       <div class="gb" id="setsBars"></div>
-      <div class="tnote">The sealed test was scored once, on December 8, with the rule written down first. 71 of its 300 tasks name something with no size range on file, so it is scored out of 229. Set A uses 70 object names never seen in training. Base Gemma on multi-object is given examples in the prompt.</div>
+      <div class="tnote">What each set is for: see "How we judge" above. Base Gemma on multi-object is given worked examples in the prompt.</div>
     </div>
   </div>
 
@@ -336,29 +361,17 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 
 <section id="honest">
   <div class="head"><div><p class="num mono">05 Evals</p><h2>Keeping the evals honest.</h2></div></div>
-  <div class="two">
-    <ul>
-      <li>One checker filters the training data and scores every eval, so a pass always means the same thing.</li>
-      <li>Set A uses 70 object names that never appear in training. The unseen half of the 1,000 fresh tasks uses 229 held-out names.</li>
-      <li>Zero exact matches between training rows and any eval set.</li>
-    </ul>
-    <ul>
-      <li>The sealed test ran once, on December 8, with the rule written down beforehand. Decoding is greedy, so reruns give the same answers.</li>
-      <li>Retraining from scratch gave 223 of 257 on dev, and rerunning the eval from a fresh clone gave identical scores.</li>
-      <li>71 test tasks name something with no size range on file. They can't be graded, so the test is scored out of 229.</li>
-    </ul>
-  </div>
+  <ul>
+    <li><b>Held-out names.</b> Set A's 70 object names and the 229 unseen names in the fresh tasks never appear in training.</li>
+    <li><b>No overlap.</b> Zero exact matches between the training rows and any eval set.</li>
+    <li><b>One sealed run.</b> The sealed test ran once, with the rule written down beforehand. Decoding is greedy, so a rerun gives the same answers.</li>
+    <li><b>Reproduced.</b> Retraining from scratch gave 223 of 257 on dev, and rerunning the eval from a fresh clone gave identical scores.</li>
+  </ul>
 </section>
 
 <section id="useful">
   <div class="head"><div><p class="num mono">06 Applications</p><h2>Why it's useful.</h2></div></div>
   <p>We've worked in robotics simulation, and the hardest part we keep running into is building scenes quickly. The toughest piece of that is getting object sizes right. A scene only works if every object is close to its real size: a fork a few centimeters too long won't fit the bowl, and the arm fails. Tools that build scenes with AI, like <a href="https://scenesmith.github.io/" target="_blank" rel="noopener">SceneSmith</a>, use several agents across multiple stages to make one scene, and language models on their own often get sizes wrong. We wanted something simpler for the basic setups people use all the time in sim: one sentence in, a tabletop scene out, with sizes checked against real objects. Anyone with a GPU can use it to make checked robot scenes in bulk, for about a quarter of a cent each.</p>
-  <div class="stats">
-    <div class="stat"><div class="v">6,000</div><div class="l">task sentences in one run, 97.1% passed</div></div>
-    <div class="stat"><div class="v">$14.20</div><div class="l">total for that run on Modal</div></div>
-    <div class="stat"><div class="v">62.0%</div><div class="l">pick-and-place policy trained on our scenes (scripted arm: 87.6%)</div></div>
-    <div class="stat"><div class="v">Offline</div><div class="l">open weights, no API bill</div></div>
-  </div>
   <ul>
     <li><b>Scale.</b> We ran 6,000 task sentences, 4,012 from DROID and 1,988 generated. 97.1% of the scenes passed, for $14.20 in total. That run used an earlier adapter, and many of its 2,229 object names had no size range on file, so the size check couldn't apply to those.</li>
     <li><b>Training a policy.</b> Once we spread out object positions with a layout sampler, a pick-and-place policy trained on these scenes scored 57.8% and 62.0% across two training seeds on a held-back test. The scripted arm reaches 87.6% there.</li>

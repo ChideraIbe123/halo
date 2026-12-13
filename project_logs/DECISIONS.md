@@ -2669,3 +2669,10 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   with "Spend by platform" and the third-party table back in a section of their own.
 - Same day: section order changed to problem, method, live demo, benchmarks, then the rest; numbers and the top bar follow.
 - Same day: problem and method say each point once: the four checks and the reason for a fixed checker in the problem section; method's checker card points back to them; the arm note only in method.
+- Same day, at the participant's request: a "How we judge" block opens the benchmarks section (the task's scope, in
+  and on; the score as the share passing all four checks, one answer each; each set's size and job; how each model is
+  prompted; the note that unseen-name size ranges came partly from OpenAI and xAI models). Hero now says "pass all
+  four checks"; the leaderboard header says "all four checks" instead of "stages 1 to 3". Repeats removed: the evals
+  section keeps only held-out names, no overlap, one sealed run and the clean retrain; the leaderboard, fresh-tasks
+  and every-set notes no longer restate the checks, the prompt or the sets; the usefulness section's stat tiles,
+  which restated its bullets, are gone. No number changed.

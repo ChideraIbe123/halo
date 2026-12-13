@@ -1,0 +1,61 @@
+{
+ "id": "banana_on_plate_live_728a",
+ "text": "put the banana on the plate",
+ "contract": {
+  "object": "banana",
+  "target": "plate",
+  "relation": "on",
+  "object_name": "banana",
+  "target_name": "plate"
+ },
+ "scene": {
+  "version": 0,
+  "object": {
+   "shape": "box",
+   "size_m": [
+    0.19,
+    0.065,
+    0.04
+   ],
+   "xy_m": [
+    0.42,
+    -0.17
+   ],
+   "yaw_rad": 0.0
+  },
+  "target": {
+   "kind": "surface",
+   "footprint": "round",
+   "half_m": 0.13,
+   "height_m": 0.02,
+   "xy_m": [
+    0.55,
+    0.12
+   ]
+  }
+ },
+ "written": {
+  "by": "the entry's adapter with its donor vote, live",
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "gpu": "A100-80GB",
+  "vote_step": "training name: plain answer",
+  "name_in_training_list": true,
+  "size_range_on_file": "supported",
+  "checks": {
+   "stage1": true,
+   "stage2": true,
+   "stage3": true,
+   "passed": true,
+   "reason": ""
+  },
+  "base_scene": "{\"version\": 0, \"object\": {\"shape\": \"box\", \"size_m\": [0.18, 0.04, 0.04], \"xy_m\": [0.4, 0.1], \"yaw_rad\": 0.5}, \"target\": {\"kind\": \"surface\", \"footprint\": \"round\", \"half_m\": 0.1, \"height_m\": 0.02, \"xy_m\": [0.5, 0.0]}}",
+  "base_checks": {
+   "stage1": true,
+   "stage2": false,
+   "stage3": null,
+   "passed": false,
+   "reason": "stage2:not_in_goal_at_start"
+  },
+  "seconds": 17.3
+ }
+}

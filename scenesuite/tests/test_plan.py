@@ -118,3 +118,50 @@ def test_a_follow_up_plan_keeps_its_own_levels_for_a_standard_condition(saved):
         setting not in {f.get("sets") for f in saved["plan"]["factors"] if isinstance(f.get("sets"), str)}
         for setting in STANDARD
     )
+
+
+def test_a_knock_written_with_its_direction_is_still_the_standard_knock(saved):
+    written = copy.deepcopy(saved)
+    knock = factor(written["plan"], "nudge_slide_m")
+    knock.update(
+        sets=["nudge_slide_m", "nudge_deg"],
+        levels=[
+            dict(label=lv["label"], ranges=dict(nudge_slide_m=[lv["low"], lv["high"]], nudge_deg=[0, 90]))
+            for lv in knock["levels"]
+        ],
+    )
+    assert plan.standard_setting(knock) == "nudge_slide_m" and plan.compound_errors(written["plan"]) == []
+    suite_plan = plan.standard_plan(written)
+    setters = [
+        f["name"]
+        for f in suite_plan["factors"]
+        if "nudge_slide_m" in ([f["sets"]] if isinstance(f.get("sets"), str) else (f.get("sets") or []))
+    ]
+    assert setters == ["knock"] and factor(suite_plan, "nudge_slide_m")["planner_name"] == knock["name"]
+    assert (
+        plan.validate(
+            suite_plan,
+            offered=saved["offered_objects"],
+            original=saved["task"]["contract"]["object_name"],
+            max_levels=plan.SUITE_MAX_LEVELS,
+        )[0]
+        == []
+    )
+
+
+def test_two_simulator_settings_in_one_factor_are_sent_back(saved):
+    written = copy.deepcopy(saved["plan"])
+    noise = factor(written, "obs_noise_m")
+    noise.update(
+        sets=["obs_noise_m", "obs_dropout"],
+        levels=[
+            dict(label=lv["label"], ranges=dict(obs_noise_m=[lv["low"], lv["high"]], obs_dropout=[0, 0]))
+            for lv in noise["levels"]
+        ],
+    )
+    errors = plan.compound_errors(written)
+    assert len(errors) == 1 and noise["name"] in errors[0] and "its own factor" in errors[0]
+    assert (
+        plan.standard_setting(noise) is None
+        and plan.standard_setting(factor(written, "friction_table_scale")) == "friction_table_scale"
+    )

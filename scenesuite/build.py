@@ -484,7 +484,10 @@ def summary(suite_plan, records, size=SIZE):
 def trial_errors(saved, key="trial", scale=0.1):
     """Reasons a plan cannot be built as written (empty when it can), from a small trial suite: the pool with
     nothing changed must build, and so must at least one scene of every cell."""
-    suite_plan, records, _ = build_suite(saved, key, size=scaled(scale))
+    try:
+        suite_plan, records, _ = build_suite(saved, key, size=scaled(scale))
+    except ValueError as refusal:  # the suite's plan itself is not valid
+        return [str(refusal)]
     made = summary(suite_plan, records, scaled(scale))
     reasons = collections.Counter(r.get("blocker") for r in records if r["status"] != "built")
     errors = []

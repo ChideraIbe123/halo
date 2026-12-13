@@ -27,6 +27,7 @@ HALO_IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"  # the image the ent
 GPU = "A100-80GB"  # the model peaks at 54 GB; the team's demo runs on the same card
 DOLLARS_PER_GPU_SECOND = 2.69 / 3600  # Modal's list price for that card, for the estimate only
 DEMO = "scenespec/cloud/demo_web.py"
+LIVE = "live_scenes.jsonl"  # every answer the model gave in a live run, under runs/
 
 
 def never_shipped():
@@ -120,9 +121,10 @@ class Writer:
         """The entry's scene for one sentence with its checks, and base Gemma's scene with its checks."""
         from scenespec.checker import check_output  # noqa: PLC0415
         from scenespec.eval import donor_voted_answers  # noqa: PLC0415
-        from scenespec.geometry import Contract  # noqa: PLC0415
+        from scenespec.geometry import Contract, check_geometry  # noqa: PLC0415
         from scenespec.make_items import one_sentence  # noqa: PLC0415
         from scenespec.simcheck import check_sim  # noqa: PLC0415
+        from scenespec.spec import parse_spec  # noqa: PLC0415
 
         start = time.time()
         try:
@@ -133,11 +135,25 @@ class Writer:
         answers = self.pipeline.write(task)
         voted, steps = donor_voted_answers([task], {task["id"]: answers}, self.pipeline.names, settles)
         contract = Contract(object_name=task["object_name"], target_name=task["target_name"], **task["contract"])
-        verdict = lambda text: {
-            k: v
-            for k, v in check_output(text, contract, sizes, sim=settles).items()
-            if k in ("stage1", "stage2", "stage3", "passed", "reason")
-        }  # noqa: E731
+
+        def verdict(text):
+            """The checker's verdict, and whether a suite can start from the scene: it passes, or its only gap is
+            that no size range is on file to grade the object against (the rule of the team's scene library)."""
+            report = check_output(text, contract, sizes, sim=settles)
+            usable = report["passed"]
+            if report["stage1"] and not usable:
+                spec = parse_spec(text)
+                geometry = check_geometry(spec, contract, sizes)
+                ungraded = geometry.get("object_size_plausible") is None
+                usable = (
+                    ungraded
+                    and all(v is True for k, v in geometry.items() if k != "object_size_plausible")
+                    and all(settles(spec, task["contract"]["relation"])[0].values())
+                )
+            return dict(
+                {k: report[k] for k in ("stage1", "stage2", "stage3", "passed", "reason")}, usable=bool(usable)
+            )
+
         scene = voted[task["id"]]["greedy"]
         return dict(
             sentence=sentence,
@@ -176,6 +192,8 @@ def write(sentences: str):
     began = time.time()
     results = list(Writer().write.map([s.strip() for s in sentences.split("|") if s.strip()]))
     gpu_seconds = round(time.time() - began)
+    with open(runs.RUNS / LIVE, "a", encoding="utf-8") as kept:  # every answer of a paid run is kept, usable or not
+        kept.writelines(json.dumps(dict(r, image=HALO_IMAGE, gpu=GPU)) + "\n" for r in results)
     for r in results:
         if not r["read"]:
             print(f'NOT READ   "{r["sentence"]}": {r["reason"][:200]}')
@@ -187,29 +205,29 @@ def write(sentences: str):
             ),
         )
         key = run_key(task)
-        record = dict(
-            id=key,
-            text=task["text"],
-            contract=task["contract"],
-            scene=json.loads(r["scene"]) if r["checks"]["stage1"] else r["scene"],
-            written=dict(
-                by="the entry's adapter with its donor vote, live",
-                image=HALO_IMAGE,
-                gpu=GPU,
-                vote_step=r["vote_step"],
-                name_in_training_list=r["name_in_training_list"],
-                size_range_on_file=r["size_range_on_file"],
-                checks=r["checks"],
-                base_scene=r["base_scene"],
-                base_checks=r["base_checks"],
-                seconds=r["seconds"],
-            ),
-        )
-        if r["checks"]["passed"]:
+        if r["checks"]["usable"]:
+            record = dict(
+                id=key,
+                text=task["text"],
+                contract=task["contract"],
+                scene=json.loads(r["scene"]),
+                written=dict(
+                    by="the entry's adapter with its donor vote, live",
+                    image=HALO_IMAGE,
+                    gpu=GPU,
+                    vote_step=r["vote_step"],
+                    name_in_training_list=r["name_in_training_list"],
+                    size_range_on_file=r["size_range_on_file"],
+                    checks=r["checks"],
+                    base_scene=r["base_scene"],
+                    base_checks=r["base_checks"],
+                    seconds=r["seconds"],
+                ),
+            )
             runs.write_json(runs.run_dir(key) / "task.json", record)
+        said = lambda c: "passes" if c["passed"] else ("usable, " if c["usable"] else "fails, ") + c["reason"]  # noqa: E731
         print(
-            f'{"PASSED" if r["checks"]["passed"] else "FAILED":10} "{r["sentence"]}" -> {key}: tuned {r["checks"]["reason"] or "passes"}; base Gemma '
-            f"{'passes' if r['base_checks']['passed'] else 'fails (' + r['base_checks']['reason'] + ')'}; {r['seconds']} s; {r['size_range_on_file'][:60]}"
+            f'{"USABLE" if r["checks"]["usable"] else "NOT USABLE":10} "{r["sentence"]}" -> {key}: tuned {said(r["checks"])}; base Gemma {said(r["base_checks"])}; {r["seconds"]} s; {r["size_range_on_file"][:50]}'
         )
     read = [r for r in results if r["read"]]
     print(
@@ -217,7 +235,9 @@ def write(sentences: str):
             sentences=len(results),
             read=len(read),
             tuned_passed=sum(r["checks"]["passed"] for r in read),
+            tuned_usable=sum(r["checks"]["usable"] for r in read),
             base_passed=sum(r["base_checks"]["passed"] for r in read),
+            base_usable=sum(r["base_checks"]["usable"] for r in read),
             wall_seconds=gpu_seconds,
             estimated_dollars=round(gpu_seconds * DOLLARS_PER_GPU_SECOND, 2),
         )

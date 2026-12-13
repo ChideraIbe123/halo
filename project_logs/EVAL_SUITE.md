@@ -28,7 +28,7 @@ The policy can be anything that maps the environment's 24 state numbers to its 6
 |---|---|---|
 | Training the scene writer | Halo SFT, a LoRA on Gemma 4 26B-A4B: the team's entry | Yes |
 | The scene of a development task | The entry's saved answers, made in the Halo image | The Halo-trained model |
-| The scene of a new sentence | `scenesuite/gemma.py`: the entry's own model code in the Halo image on a Modal GPU, with base Gemma's answer checked beside it | The Halo-trained model, live. Written on Dec 11 and not yet run: the workspace `sumanthk123` refuses every GPU type until a payment method is on file |
+| The scene of a new sentence | `scenesuite/gemma.py`: the entry's own model code in the Halo image on a Modal GPU, with base Gemma's answer checked beside it | The Halo-trained model, live. Run on Dec 11 for five new sentences: a usable scene for 5 of 5 (base Gemma 2 of 5), about 0.64 dollars of GPU time |
 | The planner | An OpenAI model (gpt-6.2-astra, or gpt-6.2-sol) | No |
 | Building, checking, simulating, reporting | Python, and MuJoCo on Modal CPUs | No |
 | The policies under test | Small networks trained with the team's own code, and a hand-written controller | No |
@@ -217,6 +217,14 @@ The seeded rule for new tasks: shuffle the 220 tasks with a checked scene (seed 
   the token passed as a secret of the run. The Halo image built in the workspace (11 minutes). The run stopped
   there: Modal answers "Please add a payment method" for every GPU type in `sumanthk123`. Nothing was downloaded.
   An object name the model never wrote before now goes through planning and building (it broke both).
+- **Dec 11.** The live scene step ran on an A100-80GB in the Halo image. Five sentences outside the development
+  set (sponge in basket, banana on plate, wrench in box, harmonica in bowl, candle on tray): the tuned model's scene
+  passes the checker for 3 and is usable for the other 2, which only lack a size range on file; base Gemma's passes
+  for 1 and is usable for 2. `runs/live_scenes.jsonl` keeps every answer. The wrench task then went through the
+  whole suite with two draws (`wrench_in_box_live_a506`): 3,590 scenes each, the draws agree in 74 of 74 cells. The
+  networks solve 63% with nothing changed (the wrench is 0.9 cm tall), the hand-written controller 100%.
+- **Dec 11.** The harmonica plan set a knock together with its direction, and the suite then held two factors for
+  one setting. Such a factor now counts as the standard condition. The plan itself is not yet saved or run.
 - **Dec 11, spending.** About 5.90 dollars of Modal credit (15 suite runs with three policies at about 0.30 each, two
   runs of the 32 blind-test policies at 0.73 and 0.47, small checks) and 4.38 dollars on OpenAI for ten planner
   calls (seven plans by gpt-6.2-astra at 0.49 to 0.80, one by gpt-6.2-sol at 0.14).

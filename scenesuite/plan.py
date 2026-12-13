@@ -546,6 +546,7 @@ def ask_plan(
         )
         plan = read_plan(reply["text"])
         errors, _, warnings = validate(plan, offered=ctx["offered"], original=original, context=ctx)
+        errors = errors or compound_errors(plan)
         if not errors and trial is not None:
             errors = trial(dict(task=task, base_scene=ctx["base"], offered_objects=ctx["offered"], plan=plan))
         tried.append(
@@ -631,6 +632,30 @@ def baseline_plan(key, ref):
 
 
 # ---------------------------------------------------------------------------------------------- the suite's plan
+def standard_setting(f):
+    """The standard condition a planner's factor stands for, or None: its one setting, or the one size in a list
+    whose other entries are that size's own direction or frame."""
+    sets = f.get("sets")
+    names = [sets] if isinstance(sets, str) else (sets if isinstance(sets, list) else [])
+    sizes = [s for s in names if s in STANDARD]
+    if len(sizes) == 1 and all(s == sizes[0] or s in SIM[sizes[0]].get("pair", ()) for s in names):
+        return sizes[0]
+    return None
+
+
+def compound_errors(plan):
+    """Reasons for a factor that moves a standard simulator setting together with another setting: the suite runs
+    every standard condition on its own scale, so such a factor would set one setting twice."""
+    errors = []
+    for f in plan.get("factors", []):
+        sets = f.get("sets")
+        if isinstance(sets, list) and any(s in STANDARD for s in sets) and not standard_setting(f):
+            errors.append(
+                f"factor {f.get('name')!r}: sets {sets} together; a simulator setting may share a factor only with its own direction or frame, so give each of these settings its own factor"
+            )
+    return errors
+
+
 def standard_plan(saved):
     """The plan a suite is built from: the standard conditions first, each with the planner's account of its
     real-world cause, then the planner's own factors, and one more object level holding every offered object the
@@ -638,7 +663,7 @@ def standard_plan(saved):
 
     A follow-up plan, written from an earlier round's findings, keeps the planner's own levels for a standard
     condition in place of the standard grid: that round is there to look closer where the first one broke."""
-    by_setting = {f["sets"]: f for f in saved["plan"]["factors"] if isinstance(f.get("sets"), str)}
+    by_setting = {standard_setting(f): f for f in saved["plan"]["factors"] if standard_setting(f)}
     follow_up = bool((saved.get("planner") or {}).get("findings"))
     factors = []
     for setting, (name, meaning, values, show) in STANDARD.items():
@@ -663,7 +688,7 @@ def standard_plan(saved):
         )
     used = set()
     for f in saved["plan"]["factors"]:
-        if isinstance(f.get("sets"), str) and f["sets"] in STANDARD and not follow_up:
+        if standard_setting(f) and not follow_up:
             continue
         f = dict(json.loads(json.dumps(f)), source="planner")
         if f.get("sets") == VARIANT:

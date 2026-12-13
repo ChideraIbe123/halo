@@ -2712,3 +2712,21 @@ or score changed.
   five tracked files over 10 MB (scenespec/data/sft_v3u, v5, v6a, v6b, v7 .jsonl) and the changed files since
   base_commit total 478 MB in the tree, 594 MB of blobs in history, 129 MB as a packed bundle, against a 100 MB
   limit. Nothing was made public in this pass.
+
+## 2026-12-13. Branch `submit`: the tree that is handed in (no score involved)
+
+On the participant's instruction. `work` is not changed and nothing is force pushed.
+
+- `submit` is `work` at 5f0db972 with these paths removed from every commit since base_commit (git filter-branch,
+  same commit messages, authors and dates): `scenespec/data/sft_v3u.jsonl`, `sft_v5.jsonl`, `sft_v6a.jsonl`,
+  `sft_v6b.jsonl`, `sft_v7.jsonl` (each over 10 MB) and `scenespec/media/video_v0`, `video_v4` to `video_v10` (earlier
+  cuts of the video). `video_v11`, the final cut, and the small picture folders stay. No result file was removed.
+- All of them are in the dataset repo Chidera123/gemma4-lora-main-files at the same paths: the five training files
+  were already there with matching SHA-256 (they are listed in scenespec/large_files.json); the 61 earlier video
+  files were uploaded today before the rewrite.
+- Packed history since base_commit: 128.9 MB on `work`, 45.4 MB on `submit` (git bundle). Largest file 8.9 MB.
+- On `submit` only: the three builders that read `sft_v3u.jsonl` and the one that reads `sft_v6b.jsonl` fetch the
+  file through `scenespec/large_files.ensure`; the Ministral trial config says how to fetch it; SUBMISSION.md
+  points at the published writeup; the dataset card says where the five files are used; `.gitignore` keeps the
+  removed paths out; `competition/final_push.sh` and `competition/redact_trajectories.py` are added (not run).
+- None of the removed files is read by the training command, the eval command or the fresh-items generator.

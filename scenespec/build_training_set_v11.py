@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 from scenespec.analysis.general_check import tool_calls
+from scenespec.large_files import ensure
 
 DATA = Path(__file__).parent / "data"
 
@@ -27,7 +28,7 @@ def main():
     args = ap.parse_args()
     answers = json.loads(Path(args.answers).read_text())["outputs"]
     prompts = [json.loads(line) for line in (DATA / "replay_prompts_v11.jsonl").read_text().splitlines() if line.strip()]
-    scene = [dict(prompt=[dict(m, tool_calls=None) for m in json.loads(line)["prompt"]], tools=None) for line in (DATA / "sft_v3u.jsonl").read_text().splitlines() if line.strip()]
+    scene = [dict(prompt=[dict(m, tool_calls=None) for m in json.loads(line)["prompt"]], tools=None) for line in ensure(DATA / "sft_v3u.jsonl").read_text().splitlines() if line.strip()]
     rows, scene_rows, kept, dropped, with_call = [], len(scene), collections.Counter(), collections.Counter(), 0
     for p in prompts:
         a = answers.get(p["id"])

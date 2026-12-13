@@ -25,8 +25,8 @@ project code is under `scenespec/`. The judged entry is one LoRA adapter (traini
 from the adapter at full strength, and for object names with no scene row in training the object size is the
 median of three size answers (the three fast donors): the same adapter at LoRA strength 0.5, base Gemma with a
 few-shot prompt, and base Gemma's answer to a direct size question. No other model and no size reference is used.
-With no adapter it does nothing. The draft of the full writeup, with dev
-numbers only, is `competition/WRITEUP_DRAFT.md`.
+With no adapter it does nothing. The full writeup is at
+https://huggingface.co/spaces/Chidera123/writeup.
 
 ## Result
 

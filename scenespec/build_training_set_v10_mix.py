@@ -14,6 +14,7 @@ import hashlib
 import json
 from pathlib import Path
 
+from scenespec.large_files import ensure
 from scenespec.prompt import build_prompt
 
 DATA = Path(__file__).parent / "data"
@@ -25,7 +26,7 @@ def main():
     ap.add_argument("--broad", required=True)
     args = ap.parse_args()
     read = lambda path: [json.loads(line) for line in Path(path).expanduser().read_text().splitlines() if line.strip()]      # noqa: E731
-    v3u, v3u_rows, broad = read(DATA / "sft_v3u_verified.jsonl"), read(DATA / "sft_v3u.jsonl"), read(args.broad)
+    v3u, v3u_rows, broad = read(DATA / "sft_v3u_verified.jsonl"), read(ensure(DATA / "sft_v3u.jsonl")), read(args.broad)
     labels = {r["name"]: r for r in json.loads((DATA / "broad_v10_labels.json").read_text())["names"]}
     fresh = json.loads((DATA / "fresh_v0_names.json").read_text())["names"]
     groups, kept = collections.defaultdict(list), []

@@ -34,6 +34,8 @@ Team lead: @ChideraIbe123
 Model: [Chidera123/gemma4-26b-a4b-lora-main](https://huggingface.co/Chidera123/gemma4-26b-a4b-lora-main) ·
 Code: [github.com/ChideraIbe123/halo](https://github.com/ChideraIbe123/halo) (folder `scenespec/`)
 
+`scenespec/data/sft_v3u.jsonl`, `sft_v5.jsonl`, `sft_v6a.jsonl`, `sft_v6b.jsonl` and `sft_v7.jsonl` are held only here, not in the code repo: `scenespec/build_training_set_v10_mix.py`, `build_training_set_v11.py`, `trial/build_set_second.py` and `tasks/build_heldout_v1_names.py` download the ones they read through `scenespec/large_files.py`, and `python -m scenespec.large_files --fetch <name>` fetches any of them by hand.
+
 The viewer previews three configs: `sft_multi_v1` (the training set of the final entry), `sft_v12` and
 `scenes_6000`.
 

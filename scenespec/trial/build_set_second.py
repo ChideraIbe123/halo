@@ -12,6 +12,8 @@ import json
 import re
 from pathlib import Path
 
+from scenespec.large_files import ensure
+
 DATA = Path(__file__).parents[1] / "data"
 
 
@@ -39,7 +41,7 @@ def main():
     for file in args.answers.split(","):
         answers.update(json.loads(Path(file).read_text())["outputs"])
     prompts = [json.loads(line) for line in Path(args.prompts).read_text().splitlines() if line.strip()]
-    scene = [dict(prompt=[dict(m, tool_calls=None) for m in json.loads(line)["prompt"]], tools=None) for line in (DATA / "sft_v3u.jsonl").read_text().splitlines() if line.strip()]
+    scene = [dict(prompt=[dict(m, tool_calls=None) for m in json.loads(line)["prompt"]], tools=None) for line in ensure(DATA / "sft_v3u.jsonl").read_text().splitlines() if line.strip()]
     rows, kept, dropped, with_call = [], collections.Counter(), collections.Counter(), 0
     for p in prompts:
         a = answers.get(p["id"])

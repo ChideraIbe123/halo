@@ -18,6 +18,7 @@ import json
 import random
 from pathlib import Path
 
+from scenespec.large_files import ensure
 from scenespec.sizes.review_auto_v5 import sentence_phrase
 from scenespec.tasks.build_name_pool_v10 import read_wordnet, shares
 from scenespec.tasks.parse import head_noun, parse
@@ -29,7 +30,7 @@ SEED, WANTED = 20261204, 200
 def prompt_names(file):
     """Object names of a training file, read from the "Object to move" line of each prompt."""
     names = set()
-    for line in (DATA / file).read_text().splitlines():
+    for line in ensure(DATA / file).read_text().splitlines():
         user = json.loads(line)["prompt"][0]["content"]
         phrase = next(row.split(":", 1)[1].strip() for row in user.splitlines() if row.lower().startswith("object to move"))
         names.add(head_noun(phrase.split(" (")[0]))

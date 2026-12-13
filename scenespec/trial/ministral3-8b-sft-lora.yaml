@@ -8,6 +8,8 @@ model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
 use_liger_kernel: false               # Liger has no applier for this class
 
 # --- Dataset: rows of {"prompt": [user, assistant]}, the v3u scene rows only ---
+# The file is kept in the HuggingFace dataset Chidera123/gemma4-lora-main-files, not in git. Fetch it first:
+#   python -m scenespec.large_files --fetch sft_v3u.jsonl
 dataset:
 - scenespec/data/sft_v3u.jsonl
 

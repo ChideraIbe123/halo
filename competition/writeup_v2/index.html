@@ -163,7 +163,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 <nav><div class="wrap">
   <div class="brand">Task-to-Scene<small>Gemma 4 26B-A4B · Halo 1.3.0</small></div>
   <div class="tabs" id="tabs">
-    <a href="#problem">Problem</a><a href="#demo">Live demo</a><a href="#benchmarks">Benchmarks</a><a href="#method">Method</a><a href="#honest">Evals</a><a href="#useful">Why</a><a href="#reproduce">Reproduce</a>
+    <a href="#problem">Problem</a><a href="#method">Method</a><a href="#demo">Live demo</a><a href="#benchmarks">Benchmarks</a><a href="#honest">Evals</a><a href="#useful">Why</a><a href="#reproduce">Reproduce</a>
   </div>
   <div class="navbtns">
     <a class="pill" href="https://youtu.be/kJhezc3-rQQ" target="_blank" rel="noopener">Video ↗</a>
@@ -223,8 +223,51 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
   <p><b>Why a fixed checker, not a judge model.</b> The checks are cheap, give the same answer every time, and the same code filters our training data and scores every result, so a pass means the same thing everywhere on this page. Together they are what a scene needs before any robot can use it. Whether the scripted arm then completes the task depends on its controller, so we report that separately.</p>
 </section>
 
+<section id="method">
+  <div class="head"><div><p class="num mono">02 Method</p><h2>The model writes the scene. Fixed code checks it.</h2></div></div>
+  <div class="steps">
+    <div class="step"><div class="k mono">Input</div><h5>A task sentence</h5><p>"put the fork in the bowl". Tasks come from DROID, a large public dataset of real robot arm recordings.</p></div>
+    <div class="step"><div class="k mono">Model</div><h5>A JSON scene spec</h5><p>One object as a box and one target, each with a size, a spot on the table and a rotation.</p></div>
+    <div class="step"><div class="k mono">Compiler</div><h5>A MuJoCo scene</h5><p>Built with the Franka arm from MuJoCo Menagerie. The compiler works out height and mass.</p></div>
+    <div class="step"><div class="k mono">Checker</div><h5>Pass or fail</h5><p>Valid output, realistic sizes, the object fits, the scene settles under gravity.</p></div>
+  </div>
+  <p>A task passes when the output is valid, the sizes and fit are right, and the scene settles. That is the score everywhere on this page. A scripted arm then tries the task, and we report that separately. The arm is left out of the pass on purpose: the model only writes the scene and the arm runs fixed scripted code, so a missed grasp would mostly measure the controller, not the model.</p>
+
+  <div class="two">
+    <div>
+      <h4>Training data</h4>
+      <p>26,679 rows, each a task sentence paired with a scene spec that passes the checker:</p>
+      <ol>
+        <li><b>Sentences.</b> A generator writes tasks from the size table's names. Held-out names never go into training.</li>
+        <li><b>Answers.</b> gpt-6.2-sol, base Gemma with examples and our earlier adapters each propose a spec.</li>
+        <li><b>Filter.</b> Only answers that pass the checker are kept, against real sizes pulled from the web with Firecrawl.</li>
+        <li><b>Replay.</b> Alpaca, GSM8K and Glaive prompts with base Gemma's own answers, so other skills survive.</li>
+        <li><b>Multi-object.</b> 6,000 rows with 2 to 4 boxes per scene, also checker-filtered.</li>
+      </ol>
+    </div>
+    <div>
+      <h4>Example row: "put the thimble inside the white mug"</h4>
+<pre><code>{"version": 0,
+ "object": {"shape": "box", "size_m": [0.018, 0.018, 0.023],
+            "xy_m": [0.42, -0.12], "yaw_rad": 0.0},
+ "target": {"kind": "container", "footprint": "round",
+            "half_m": 0.038, "height_m": 0.09, "xy_m": [0.57, 0.12]}}</code></pre>
+      <p>A thimble 1.8 cm across in a mug with a 3.8 cm radius, so it fits. Positions are in metres on the table.</p>
+    </div>
+  </div>
+
+  <h4>Training setup</h4>
+  <div class="stats">
+    <div class="stat"><div class="v">7,775</div><div class="l">object names with real size ranges</div></div>
+    <div class="stat"><div class="v">r64 · α128</div><div class="l">LoRA on q, k, v, o</div></div>
+    <div class="stat"><div class="v">2 epochs</div><div class="l">lr 1e-4 cosine, batch 4</div></div>
+    <div class="stat"><div class="v">85 min</div><div class="l">one run on one H200</div></div>
+  </div>
+  <p><b>New object names.</b> When the model sees a name it never trained on, three quick helpers each guess a size: base Gemma with examples, our adapter at half strength, and a direct size question. We take the middle guess. On the test set this raised unseen objects from 52 to 69 of 89, for about 2.6 times the GPU time.</p>
+</section>
+
 <section id="demo">
-  <div class="head"><div><p class="num mono">02 Live demo</p><h2>Type a task. Watch both models build it.</h2></div></div>
+  <div class="head"><div><p class="num mono">03 Live demo</p><h2>Type a task. Watch both models build it.</h2></div></div>
   <p>The demo runs base Gemma and our model on the same sentence, builds both scenes and runs the checks. Live requests are rate limited; the stored examples load instantly.</p>
   <div class="frame demo"><iframe src="https://chidera123-demo.static.hf.space" title="Live demo" loading="lazy" allow="clipboard-write; fullscreen"></iframe></div>
   <p class="cap">If the frame does not load, open the demo on <a href="https://huggingface.co/spaces/Chidera123/demo" target="_blank" rel="noopener">its own page</a>.</p>
@@ -232,7 +275,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
 
 <section id="benchmarks">
   <div class="head">
-    <div><p class="num mono">03 Benchmarks</p><h2>How it compares.</h2></div>
+    <div><p class="num mono">04 Benchmarks</p><h2>How it compares.</h2></div>
     <div class="btabs" id="btabs">
       <button class="on" data-p="lb">Leaderboard</button><button data-p="fresh">Fresh 1,000</button><button data-p="sets">Every set</button><button data-p="general">General skills</button>
     </div>
@@ -289,49 +332,6 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     </div>
   </div>
 
-</section>
-
-<section id="method">
-  <div class="head"><div><p class="num mono">04 Method</p><h2>The model writes the scene. Fixed code checks it.</h2></div></div>
-  <div class="steps">
-    <div class="step"><div class="k mono">Input</div><h5>A task sentence</h5><p>"put the fork in the bowl". Tasks come from DROID, a large public dataset of real robot arm recordings.</p></div>
-    <div class="step"><div class="k mono">Model</div><h5>A JSON scene spec</h5><p>One object as a box and one target, each with a size, a spot on the table and a rotation.</p></div>
-    <div class="step"><div class="k mono">Compiler</div><h5>A MuJoCo scene</h5><p>Built with the Franka arm from MuJoCo Menagerie. The compiler works out height and mass.</p></div>
-    <div class="step"><div class="k mono">Checker</div><h5>Pass or fail</h5><p>Valid output, realistic sizes, the object fits, the scene settles under gravity.</p></div>
-  </div>
-  <p>A task passes when the output is valid, the sizes and fit are right, and the scene settles. That is the score everywhere on this page. A scripted arm then tries the task, and we report that separately. The arm is left out of the pass on purpose: the model only writes the scene and the arm runs fixed scripted code, so a missed grasp would mostly measure the controller, not the model.</p>
-
-  <div class="two">
-    <div>
-      <h4>Training data</h4>
-      <p>26,679 rows, each a task sentence paired with a scene spec that passes the checker:</p>
-      <ol>
-        <li><b>Sentences.</b> A generator writes tasks from the size table's names. Held-out names never go into training.</li>
-        <li><b>Answers.</b> gpt-6.2-sol, base Gemma with examples and our earlier adapters each propose a spec.</li>
-        <li><b>Filter.</b> Only answers that pass the checker are kept, against real sizes pulled from the web with Firecrawl.</li>
-        <li><b>Replay.</b> Alpaca, GSM8K and Glaive prompts with base Gemma's own answers, so other skills survive.</li>
-        <li><b>Multi-object.</b> 6,000 rows with 2 to 4 boxes per scene, also checker-filtered.</li>
-      </ol>
-    </div>
-    <div>
-      <h4>Example row: "put the thimble inside the white mug"</h4>
-<pre><code>{"version": 0,
- "object": {"shape": "box", "size_m": [0.018, 0.018, 0.023],
-            "xy_m": [0.42, -0.12], "yaw_rad": 0.0},
- "target": {"kind": "container", "footprint": "round",
-            "half_m": 0.038, "height_m": 0.09, "xy_m": [0.57, 0.12]}}</code></pre>
-      <p>A thimble 1.8 cm across in a mug with a 3.8 cm radius, so it fits. Positions are in metres on the table.</p>
-    </div>
-  </div>
-
-  <h4>Training setup</h4>
-  <div class="stats">
-    <div class="stat"><div class="v">7,775</div><div class="l">object names with real size ranges</div></div>
-    <div class="stat"><div class="v">r64 · α128</div><div class="l">LoRA on q, k, v, o</div></div>
-    <div class="stat"><div class="v">2 epochs</div><div class="l">lr 1e-4 cosine, batch 4</div></div>
-    <div class="stat"><div class="v">85 min</div><div class="l">one run on one H200</div></div>
-  </div>
-  <p><b>New object names.</b> When the model sees a name it never trained on, three quick helpers each guess a size: base Gemma with examples, our adapter at half strength, and a direct size question. We take the middle guess. On the test set this raised unseen objects from 52 to 69 of 89, for about 2.6 times the GPU time.</p>
 </section>
 
 <section id="honest">
@@ -509,7 +509,7 @@ card("dev");
 // underline the nav tab of the section in view
 const links = [...document.querySelectorAll("#tabs a")];
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
-["problem","demo","benchmarks","method","honest","useful","reproduce"].forEach(id => obs.observe(document.getElementById(id)));
+["problem","method","demo","benchmarks","honest","useful","reproduce"].forEach(id => obs.observe(document.getElementById(id)));
 </script>
 </body>
 </html>

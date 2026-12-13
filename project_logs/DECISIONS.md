@@ -2667,3 +2667,4 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
   line each (same six categories and counts) so it sits level with the text; the partner tracks restored to the
   original layout and wording (Modal, Firecrawl and Nebius each under its own heading, as in the first writeup),
   with "Spend by platform" and the third-party table back in a section of their own.
+- Same day: section order changed to problem, method, live demo, benchmarks, then the rest; numbers and the top bar follow.

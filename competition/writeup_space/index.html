@@ -230,7 +230,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
     <div class="step"><div class="k mono">Input</div><h5>A task sentence</h5><p>"put the fork in the bowl". Tasks come from DROID, a large public dataset of real robot arm recordings.</p></div>
     <div class="step"><div class="k mono">Model</div><h5>A JSON scene spec</h5><p>One object as a box and one target, each with a size, a spot on the table and a rotation.</p></div>
     <div class="step"><div class="k mono">Compiler</div><h5>A MuJoCo scene</h5><p>Built with the Franka arm from MuJoCo Menagerie. The compiler works out height and mass.</p></div>
-    <div class="step"><div class="k mono">Checker</div><h5>Pass or fail</h5><p>The four checks from section 01, run by the same fixed code for training data and every score.</p></div>
+    <div class="step"><div class="k mono">Checker</div><h5>Pass or fail</h5><p>The four checks from section 01.</p></div>
   </div>
   <p>A scripted arm then tries each scene, and we report that separately. The arm is left out of the pass on purpose: the model only writes the scene and the arm runs fixed scripted code, so a missed grasp would mostly measure the controller, not the model.</p>
 
@@ -239,9 +239,9 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
       <h4>Training data</h4>
       <p>26,679 rows, each a task sentence paired with a scene spec that passes the checker:</p>
       <ol>
-        <li><b>Sentences.</b> A generator writes tasks from the size table's names. Held-out names never go into training.</li>
+        <li><b>Sentences.</b> A generator writes tasks from the size table's names.</li>
         <li><b>Answers.</b> gpt-6.2-sol, base Gemma with examples and our earlier adapters each propose a spec.</li>
-        <li><b>Filter.</b> Only answers that pass the checker are kept, against real sizes pulled from the web with Firecrawl.</li>
+        <li><b>Filter.</b> Only answers that pass the checker are kept.</li>
         <li><b>Replay.</b> Alpaca, GSM8K and Glaive prompts with base Gemma's own answers, so other skills survive.</li>
         <li><b>Multi-object.</b> 6,000 rows with 2 to 4 boxes per scene, also checker-filtered.</li>
       </ol>
@@ -316,7 +316,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
       <div class="boxbar"><div class="meta mono">Base Gemma vs our entry · every eval set</div>
         <div class="meta mono"><span style="color:var(--base)">■</span> Base &nbsp; <span style="color:var(--ours)">■</span> Ours</div></div>
       <div class="gb" id="setsBars"></div>
-      <div class="tnote">The sealed test was scored once, on December 8, with the rule written down first. 71 of its 300 tasks name something with no size range on file, so it is scored out of 229. Set A uses 70 object names never seen in training. Base Gemma on multi-object is given worked examples in the prompt.</div>
+      <div class="tnote">71 of the sealed test's 300 tasks name something with no size range on file, so it is scored out of 229. Base Gemma on multi-object is given worked examples in the prompt.</div>
     </div>
   </div>
 
@@ -330,7 +330,7 @@ footer{padding:36px 0 60px;font-size:13px;color:var(--muted)}
         <tr><td>IFEval</td><td>169</td><td>171</td><td>165</td><td>+2</td></tr>
         <tr><td>Tool calling</td><td>166</td><td>164</td><td>164</td><td>−2</td></tr>
       </tbody></table></div>
-      <div class="tnote">Fine-tuning kept Gemma's other skills: all four checks stayed at or above the bar in our promotion rule. Tool calls landed exactly on it.</div>
+      <div class="tnote">The bar is our promotion rule, set before training. Tool calls landed exactly on it.</div>
     </div>
   </div>
 
@@ -404,9 +404,9 @@ python -m scenespec.eval \
   <div class="head"><div><p class="num mono">09 Partner tracks</p><h2>How we used Modal, Firecrawl and Nebius.</h2></div></div>
   <h4 class="ptitle">Modal: every GPU job for the final entry, about $216 of credit</h4>
   <ul>
-    <li><b>Training.</b> The final adapter in one H200 run of about 85 minutes, plus a clean retrain from a fresh copy that scored 223 of 257 on dev.</li>
+    <li><b>Training.</b> The final adapter in one H200 run of about 85 minutes, plus a clean retrain from a fresh copy.</li>
     <li><b>Evaluation.</b> The evals behind the final entry's numbers, including the sealed test in one H200 job of 1,256.5 seconds for about $2.01.</li>
-    <li><b>Scale.</b> The 6,000-scene run in 3 H200 jobs, 2.6 GPU hours and $14.20 in total including the CPU checks.</li>
+    <li><b>Scale.</b> The 6,000-scene run in 3 H200 jobs and 2.6 GPU hours, CPU checks included.</li>
     <li><b>Live demo.</b> An endpoint that answers in under 5 seconds with a job id, then runs base Gemma and our model side by side on an A100. A warm request costs about $0.06 and a cold one about $0.20, under daily and total limits.</li>
     <li><b>Shapes and video.</b> 5,280 NVIDIA USDCraft shapes converted to MuJoCo meshes, and the video rendered on Modal T4s and CPUs.</li>
   </ul>
@@ -479,7 +479,7 @@ drawLB();
 
 const CALLOUT = {
   lb: "On the 257-task dev set our fine-tuned <b>26B</b> model passes <b>85.6%</b>, ahead of grok-4.7 (81.7%) and gpt-6.2-sol (77.4%) even when those get worked examples in the prompt, and ahead of all five open models we ran on Nebius.",
-  fresh: "On 1,000 freshly generated tasks we pass <b>690</b>, against 677 for gpt-6.2-sol and 567 for grok-4.7, at about <b>a sixth of sol's cost</b> per passing scene. sol still leads on names we never trained on.",
+  fresh: "On 1,000 freshly generated tasks we pass <b>690</b>, against 677 for gpt-6.2-sol and 567 for grok-4.7, at about <b>a sixth of sol's cost</b> per passing scene.",
   sets: "More than double base Gemma on every set: <b>84.7%</b> vs 34.5% on the sealed test, scored once.",
   general: "Fine-tuning for scenes cost almost nothing elsewhere: every general check moved by <b>3 points or less</b> and stayed at or above its bar."
 };

@@ -2693,3 +2693,22 @@ No training, no scoring, no paid calls. Both Hugging Face repos stay private.
 - Page: shows "Your live tries today: N of 2"; a line under the box says objects not in NVIDIA's USDCraft-10K set
   are drawn as a plain box of the same size, and each picture says which it is. Stored examples unchanged.
 - Deployed with `modal deploy` (CPU front only, no GPU start, no live request sent).
+
+## 2026-12-13. Submission readiness pass (no score involved)
+
+On the participant's instruction, following the "How to submit" page. No training, data, model weights, eval command
+or score changed.
+
+- Pulled Sumanth's merge f9177dc9 (writeup: policy-testing use case, new headline, name "Task-to-Sim"; scenesuite:
+  where a failed run stopped). He did not touch competition/submission.yaml or competition/SUBMISSION.md.
+- Writeup Space Chidera123/writeup synced to competition/writeup_space/ (both files byte-identical).
+- Manifest: trajectories set to the Hub dataset Chidera123/halo-trajectories; partner.url set to the demo Space and
+  partner.video to the entry video. finetune.post and final_review left as they were.
+- Model and dataset cards: "trained with Halo" now says Halo 1.3.0; the model card's writeup placeholder is the link.
+- Trajectories: session folder copied, 39 key values, 13 sk- strings and 77 email addresses replaced with
+  [REDACTED]; trufflehog 3.100.1 then reports 0 verified and 46 unverified findings, all read by hand as base64
+  image data, commit hashes and UUIDs, left as they are. Uploaded private.
+- Checks that FAIL and are not fixed here, because the fix is a history rewrite the participant has to decide:
+  five tracked files over 10 MB (scenespec/data/sft_v3u, v5, v6a, v6b, v7 .jsonl) and the changed files since
+  base_commit total 478 MB in the tree, 594 MB of blobs in history, 129 MB as a packed bundle, against a 100 MB
+  limit. Nothing was made public in this pass.

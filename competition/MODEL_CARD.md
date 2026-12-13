@@ -13,13 +13,13 @@ license: apache-2.0
 It turns one robot task sentence, such as "put the blue pen in the bowl", into a JSON scene spec that a fixed
 compiler builds in MuJoCo and a staged checker verifies.
 
-**This model was made for the White Circle Halo competition (track `ft-gemma`) and was trained with Halo** (Halo SFT
+**This model was made for the White Circle Halo competition (track `ft-gemma`) and was trained with Halo 1.3.0** (Halo SFT
 with LoRA on the attention projections).
 
 Team lead: @ChideraIbe123
 
 [Video](https://youtu.be/kJhezc3-rQQ) · [Demo](https://huggingface.co/spaces/Chidera123/demo) ·
-[Code](https://github.com/ChideraIbe123/halo) · Writeup: ______ (link to add)
+[Code](https://github.com/ChideraIbe123/halo) · [Writeup](https://huggingface.co/spaces/Chidera123/writeup)
 
 Platforms used: Halo, Modal, Hugging Face, Firecrawl, Nebius Token Factory, OpenAI and xAI.
 

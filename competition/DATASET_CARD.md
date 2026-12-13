@@ -27,7 +27,7 @@ Training rows that teach Gemma 4 26B-A4B to turn a robot task sentence into a JS
 a staged checker verifies, plus 6,000 scenes the model made and the checker judged, and the earlier training sets,
 saved answers, pictures and videos of the project.
 
-**This dataset was made for the White Circle Halo competition (track `ft-gemma`) and used to train with Halo.**
+**This dataset was made for the White Circle Halo competition (track `ft-gemma`) and used to train with Halo 1.3.0.**
 
 Team lead: @ChideraIbe123
 

@@ -33,11 +33,17 @@ https://huggingface.co/spaces/Chidera123/writeup.
 <!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
 count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
 
-Draft, `final_review: false`. The headline is the frozen test set, which has not been scored yet: `result.baseline`
-and `result.value` are empty. Metric: percent of tasks whose single greedy answer passes checker stages 1 to 3.
-Conditions: one H200, bf16, thinking off, batch 8, seed 0; greedy decoding does not depend on the seed.
+Metric: percent of tasks whose single greedy answer passes checker stages 1 to 3. Headline: the sealed test set
+(`scenespec/data/test_v0.jsonl`, 300 tasks, 229 scored, 71 unsupported: no size range on file), scored once, on
+December 8, with the judged eval command (job t1, one H200 on Modal, seed 0): **34.5 for base Gemma (79 of 229),
+84.7 for the entry (194 of 229)**. Conditions: one H200, bf16, thinking off, batch 8, at most 256 new tokens, MuJoCo
+3.17.0. One measurement per side where the template asks for 3; greedy decoding does not depend on the seed.
 
-- Dev, both dev sets pooled, 257 tasks, the official entry (adapter with `--donor_vote`): 29.2 for base Gemma, 85.6.
+- Test set, same run: the same adapter with the self-splice only 80.3 (184 of 229); the adapter alone 77.3 (177).
+- Test set, same run, by group (56 seen object, 89 unseen object, 84 unseen pair): the entry passes 50, 69 and 75;
+  base Gemma 18, 39 and 22.
+- Dev, both dev sets pooled, 257 tasks, the official entry (adapter with `--donor_vote`): 29.2 for base Gemma (75 of
+  257), 85.6 (220 of 257).
 - Dev, 257 tasks, the same adapter with the self-splice only: 82.5. The same adapter alone: 77.0.
 - Held-out set A, 210 tasks: 28.1 for base Gemma, 80.0 with the donor vote, 85.7 with the self-splice only, 81.4
   for the adapter alone.
@@ -57,22 +63,17 @@ needed, the general-check bars, and a retrain from a clean copy at 223 on dev an
 ## How to reproduce
 
 ```bash
-# fine-tuning run (run.command): one GPU, H200, about 85 minutes; prints the adapter folder
-python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools --name run-m1 \
-    --out_dir /tmp/ckpt --report /tmp/ckpt/run-m1_train.json --epochs 2 --seed 0
-# eval (finetune.eval_command): about 18 minutes with the adapter
-python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json \
-    --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote
-# fresh items: generate, then eval
-python -m scenespec.make_items --n 300 --seed 1 --out items.jsonl --sizes_out items_sizes.json
-python -m scenespec.eval --data items.jsonl --sizes items_sizes.json --seed 0 --bootstrap_mujoco \
-    --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote
+# fine-tuning run (run.command, finetune.command): one GPU, H200, about 85 minutes; prints the adapter folder
+python -m scenespec.train_plain --data scenespec/multi/data/sft_multi_v1.jsonl --tools_field tools --name run-m1 --out_dir /tmp/ckpt --report /tmp/ckpt/run-m1_train.json --epochs 2 --seed 0
+# eval (finetune.eval_command): about 18 minutes with the adapter, about 5 for base Gemma (drop --adapter)
+python -m scenespec.eval --data scenespec/data/test_v0.jsonl --sizes scenespec/data/sizes_v3_test_reviewed.json --frozen_test_ok --seed 0 --bootstrap_mujoco --adapter Chidera123/gemma4-26b-a4b-lora-main --self_splice --donor_vote
+# fresh items: generate with any seed, then score them with the eval's --data items.jsonl --sizes items_sizes.json
+python -m scenespec.make_items --n 1000 --seed <seed> --out items.jsonl --sizes_out items_sizes.json
 # multi-object extension (not the judged eval): generate items, write prompts, answer, score
-python -m scenespec.multi.make_items --n 300 --seed 1 --new_templates --out m_items.jsonl --sizes_out m_sizes.json
-python -m scenespec.multi.score prompts --items m_items.jsonl --mode plain --out m_prompts.jsonl
-python -m scenespec.infer_plain --prompts --tasks m_prompts.jsonl --adapter Chidera123/gemma4-26b-a4b-lora-main \
-    --max_new_tokens 512 --out m_answers.json
-python -m scenespec.multi.score score --items m_items.jsonl --sizes m_sizes.json --answers m_answers.json --bootstrap_mujoco
+python -m scenespec.multi.make_items --n 300 --seed <seed> --new_templates --out items.jsonl --sizes_out sizes.json
+python -m scenespec.multi.score prompts --items items.jsonl --mode plain --out prompts.jsonl
+python -m scenespec.infer_plain --prompts --tasks prompts.jsonl --adapter Chidera123/gemma4-26b-a4b-lora-main --max_new_tokens 512 --out answers.json
+python -m scenespec.multi.score score --items items.jsonl --sizes sizes.json --answers answers.json --bootstrap_mujoco
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
@@ -88,6 +89,13 @@ named in a printed line and counted as unsupported. The eval takes about 4.5 min
 ## What it builds on
 
 <!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+
+The official model, its data and its eval depend on: google/gemma-4-26B-A4B-it (base model); DROID episode metadata
+(task strings); MuJoCo 3.17.0 and MuJoCo Menagerie at commit 370c4396 (Franka Panda, Robotiq 2F-85); the LVIS v1,
+THINGS, Open Images, WordNet 3.1 and Objects365 name lists; YCB published sizes (arXiv:1502.03143); public prompts
+from tatsu-lab/alpaca, openai/gsm8k (train) and glaiveai/glaive-function-calling-v2 for the replay rows.
+Experiments or pictures only: pi-star-0.6 (arXiv:2511.14759), MMLU, GSM8K (test), google/IFEval, Google Scanned
+Objects, Objaverse 1.0 and nvidia/USDCraft-10K (arXiv:2610.11322). `builds_on` in the manifest has each entry.
 
 ## Limits
 
